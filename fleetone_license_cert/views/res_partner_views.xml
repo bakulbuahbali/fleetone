@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_view_form_inherit_license_cert" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.fleetone.license.cert</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="fleetone_driver.res_partner_view_form_inherit_fleetone_driver"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_driver_licenses" type="object" class="oe_stat_button" icon="fa-id-card" groups="fleetone_license_cert.group_license_cert_user" invisible="driver_license_count == 0"><field name="driver_license_count" widget="statinfo" string="Licenses"/></button>
+                <button name="action_view_driver_certifications" type="object" class="oe_stat_button" icon="fa-certificate" groups="fleetone_license_cert.group_license_cert_user" invisible="driver_certification_count == 0"><field name="driver_certification_count" widget="statinfo" string="Certifications"/></button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="fleetone_license_cert_partner" string="License / Certification" groups="fleetone_license_cert.group_license_cert_officer">
+                    <group>
+                        <group string="Roles">
+                            <field name="is_license_cert_issuer"/>
+                            <field name="is_license_cert_authority"/>
+                            <field name="is_license_cert_provider"/>
+                            <field name="is_license_cert_vendor"/>
+                            <field name="is_driver_emergency_contact"/>
+                            <field name="is_vehicle_license_owner"/>
+                        </group>
+                        <group string="Administration">
+                            <field name="license_cert_code"/>
+                            <field name="license_cert_reference"/>
+                            <field name="license_cert_active"/>
+                            <field name="has_license_cert_role" readonly="1"/>
+                            <field name="total_license_cert_record_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <div class="d-flex gap-2 my-2">
+                        <button name="action_mark_as_issuer" type="object" string="Mark Issuer" class="btn-secondary"/>
+                        <button name="action_mark_as_authority" type="object" string="Mark Authority" class="btn-secondary"/>
+                        <button name="action_mark_as_provider" type="object" string="Mark Provider" class="btn-secondary"/>
+                        <button name="action_mark_as_emergency_contact" type="object" string="Emergency Contact" class="btn-secondary"/>
+                        <button name="action_clear_license_cert_roles" type="object" string="Clear Roles" class="btn-secondary" groups="fleetone_license_cert.group_license_cert_manager"/>
+                    </div>
+                    <field name="license_cert_notes" nolabel="1" placeholder="License/certification coordination notes..."/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

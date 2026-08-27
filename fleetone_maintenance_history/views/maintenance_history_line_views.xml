@@ -1,0 +1,380 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <!-- Repair Code snapshot -->
+  <record id="view_mh_job_search" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.history.job.search</field>
+    <field name="model">fleetone.maintenance.history.job</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="history_id"/>
+        <field name="vehicle_id"/>
+        <field name="repair_code_id"/>
+        <field name="component_category_id"/>
+        <field name="cost_code_id"/>
+        <filter name="completed" string="Completed" domain="[('completed','=',True)]"/>
+        <filter name="open_job" string="Not Completed" domain="[('completed','=',False)]"/>
+        <group>
+          <filter name="group_code" string="Repair Code" context="{'group_by':'repair_code_id'}"/>
+          <filter name="group_unit" string="Unit" context="{'group_by':'vehicle_id'}"/>
+          <filter name="group_cost" string="Cost Code" context="{'group_by':'cost_code_id'}"/>
+          <filter name="group_assembly" string="Assembly" context="{'group_by':'component_category_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="view_mh_job_list" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.history.job.list</field>
+    <field name="model">fleetone.maintenance.history.job</field>
+    <field name="arch" type="xml">
+      <list create="false" edit="false" delete="false" decoration-success="completed">
+        <field name="history_id"/>
+        <field name="vehicle_id" optional="show"/>
+        <field name="repair_code_id"/>
+        <field name="component_category_id"/>
+        <field name="cost_code_id"/>
+        <field name="standard_hours" optional="show"/>
+        <field name="is_tire_procedure" optional="hide"/>
+        <field name="labor_total" sum="Labor"/>
+        <field name="part_total" sum="Parts"/>
+        <field name="total_amount" sum="Total"/>
+        <field name="completed"/>
+        <field name="currency_id" column_invisible="True"/>
+        <button name="action_open_history" type="object" string="History" icon="fa-history"/>
+        <button name="action_open_review" type="object" string="Review" icon="fa-eye"/>
+        <button name="action_open_source_job" type="object" string="Source" icon="fa-external-link"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_mh_job_form" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.history.job.form</field>
+    <field name="model">fleetone.maintenance.history.job</field>
+    <field name="arch" type="xml">
+      <form create="false" edit="false" delete="false" string="Maintenance History Repair Code">
+        <header>
+          <button name="action_open_history" type="object" string="Open History" class="btn-primary"/>
+          <button name="action_open_source_job" type="object" string="Open Source Job"/>
+        </header>
+        <sheet>
+          <group>
+            <group string="Repair Code">
+              <field name="history_id"/>
+              <field name="vehicle_id"/>
+              <field name="repair_code_id"/>
+              <field name="component_category_id"/>
+              <field name="cost_code_id"/>
+              <field name="pm_schedule_id"/>
+              <field name="tickler_id"/>
+            </group>
+            <group string="Completion &amp; Cost">
+              <field name="standard_hours"/>
+              <field name="is_tire_procedure"/>
+              <field name="completed"/>
+              <field name="completed_at"/>
+              <field name="labor_total"/>
+              <field name="part_total"/>
+              <field name="total_amount"/>
+              <field name="currency_id" invisible="True"/>
+            </group>
+          </group>
+          <field name="description" widget="html"/>
+          <notebook>
+            <page string="Labor / Vendor">
+              <field name="labor_line_ids">
+                <list create="false" edit="false" delete="false">
+                  <field name="work_date"/>
+                  <field name="work_type" widget="badge"/>
+                  <field name="mechanic_id"/>
+                  <field name="vendor_id"/>
+                  <field name="hours" sum="Hours"/>
+                  <field name="amount" sum="Total"/>
+                  <field name="currency_id" column_invisible="True"/>
+                  <button name="action_open_source_labor" type="object" string="Source" icon="fa-external-link"/>
+                </list>
+              </field>
+            </page>
+            <page string="Parts">
+              <field name="part_line_ids">
+                <list create="false" edit="false" delete="false">
+                  <field name="part_id"/>
+                  <field name="quantity" sum="Qty"/>
+                  <field name="unit_cost"/>
+                  <field name="subtotal" sum="Total"/>
+                  <field name="warranty_part"/>
+                  <field name="part_state" widget="badge"/>
+                  <field name="currency_id" column_invisible="True"/>
+                  <button name="action_open_source_part" type="object" string="Source" icon="fa-external-link"/>
+                </list>
+              </field>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_mh_jobs" model="ir.actions.act_window">
+    <field name="name">Maintenance Repair Codes</field>
+    <field name="res_model">fleetone.maintenance.history.job</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_mh_job_search"/>
+  </record>
+  <!-- Labor / Vendor snapshot -->
+  <record id="view_mh_labor_search" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.history.labor.search</field>
+    <field name="model">fleetone.maintenance.history.labor</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="history_id"/>
+        <field name="vehicle_id"/>
+        <field name="work_type"/>
+        <field name="mechanic_id"/>
+        <field name="employee_id"/>
+        <field name="vendor_id"/>
+        <filter name="work_date" string="Work Date" date="work_date"/>
+        <group>
+          <filter name="group_unit" string="Unit" context="{'group_by':'vehicle_id'}"/>
+          <filter name="group_type" string="Work Type" context="{'group_by':'work_type'}"/>
+          <filter name="group_mechanic" string="Mechanic" context="{'group_by':'mechanic_id'}"/>
+          <filter name="group_vendor" string="Vendor" context="{'group_by':'vendor_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="view_mh_labor_list" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.history.labor.list</field>
+    <field name="model">fleetone.maintenance.history.labor</field>
+    <field name="arch" type="xml">
+      <list create="false" edit="false" delete="false">
+        <field name="history_id"/>
+        <field name="vehicle_id"/>
+        <field name="work_date"/>
+        <field name="work_type" widget="badge"/>
+        <field name="mechanic_id" optional="show"/>
+        <field name="employee_id" optional="hide"/>
+        <field name="vendor_id" optional="show"/>
+        <field name="hours" sum="Hours"/>
+        <field name="rate" optional="hide"/>
+        <field name="amount" sum="Amount"/>
+        <field name="currency_id" column_invisible="True"/>
+        <button name="action_open_history" type="object" string="History" icon="fa-history"/>
+        <button name="action_open_source_labor" type="object" string="Source" icon="fa-external-link"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_mh_labor_form" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.history.labor.form</field>
+    <field name="model">fleetone.maintenance.history.labor</field>
+    <field name="arch" type="xml">
+      <form create="false" edit="false" delete="false" string="Maintenance History Labor / Vendor">
+        <header>
+          <button name="action_open_history" type="object" string="Open History" class="btn-primary"/>
+          <button name="action_open_source_labor" type="object" string="Open Source Labor"/>
+        </header>
+        <sheet>
+          <group>
+            <group>
+              <field name="history_id"/>
+              <field name="history_job_id"/>
+              <field name="vehicle_id"/>
+              <field name="work_type"/>
+              <field name="work_date"/>
+            </group>
+            <group>
+              <field name="mechanic_id"/>
+              <field name="employee_id"/>
+              <field name="vendor_id"/>
+              <field name="hours"/>
+              <field name="rate"/>
+              <field name="amount"/>
+              <field name="currency_id" invisible="True"/>
+              <field name="vendor_reference"/>
+            </group>
+          </group>
+          <field name="note"/>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_mh_labor" model="ir.actions.act_window">
+    <field name="name">Maintenance Labor / Vendor</field>
+    <field name="res_model">fleetone.maintenance.history.labor</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_mh_labor_search"/>
+  </record>
+  <!-- Part snapshot -->
+  <record id="view_mh_part_search" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.history.part.search</field>
+    <field name="model">fleetone.maintenance.history.part</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="history_id"/>
+        <field name="unit_id_snapshot" string="Unit ID"/>
+        <field name="vehicle_id"/>
+        <field name="vehicle_model_id"/>
+        <field name="part_id"/>
+        <field name="vendor_id"/>
+        <field name="part_state"/>
+        <filter name="repair_date" string="Repair Date" date="repair_open_date"/>
+        <filter name="warranty" string="Warranty Part" domain="[('warranty_part','=',True)]"/>
+        <filter name="vendor_part" string="Direct Vendor" domain="[('from_vendor','=',True)]"/>
+        <group>
+          <filter name="group_unit" string="Unit" context="{'group_by':'vehicle_id'}"/>
+          <filter name="group_model" string="Vehicle Model" context="{'group_by':'vehicle_model_id'}"/>
+          <filter name="group_part" string="Part" context="{'group_by':'part_id'}"/>
+          <filter name="group_vendor" string="Vendor" context="{'group_by':'vendor_id'}"/>
+          <filter name="group_state" string="State" context="{'group_by':'part_state'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="view_mh_part_list" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.history.part.list</field>
+    <field name="model">fleetone.maintenance.history.part</field>
+    <field name="arch" type="xml">
+      <list create="false" edit="false" delete="false">
+        <field name="history_id"/>
+        <field name="unit_id_snapshot" optional="show"/>
+        <field name="vehicle_id" optional="hide"/>
+        <field name="vehicle_model_id" optional="show"/>
+        <field name="repair_open_date" optional="show"/>
+        <field name="part_id"/>
+        <field name="quantity" sum="Qty"/>
+        <field name="uom_id" optional="show"/>
+        <field name="unit_cost" optional="hide"/>
+        <field name="subtotal" sum="Amount"/>
+        <field name="from_vendor" optional="show"/>
+        <field name="vendor_id" optional="show"/>
+        <field name="warranty_part" optional="show"/>
+        <field name="part_state" widget="badge"/>
+        <field name="currency_id" column_invisible="True"/>
+        <button name="action_open_history" type="object" string="History" icon="fa-history"/>
+        <button name="action_open_source_part" type="object" string="Source" icon="fa-external-link"/>
+        <button name="action_open_picking" type="object" string="Stock" icon="fa-cubes" invisible="not picking_id"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_mh_part_form" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.history.part.form</field>
+    <field name="model">fleetone.maintenance.history.part</field>
+    <field name="arch" type="xml">
+      <form create="false" edit="false" delete="false" string="Maintenance History Part">
+        <header>
+          <button name="action_open_history" type="object" string="Open History" class="btn-primary"/>
+          <button name="action_open_source_part" type="object" string="Open Source Part"/>
+          <button name="action_open_picking" type="object" string="Open Stock Picking" invisible="not picking_id"/>
+        </header>
+        <sheet>
+          <group>
+            <group>
+              <field name="history_id"/>
+              <field name="history_job_id"/>
+              <field name="vehicle_id"/>
+              <field name="part_id"/>
+              <field name="product_id"/>
+              <field name="uom_id"/>
+            </group>
+            <group>
+              <field name="quantity"/>
+              <field name="unit_cost"/>
+              <field name="subtotal"/>
+              <field name="currency_id" invisible="True"/>
+              <field name="from_vendor"/>
+              <field name="vendor_id"/>
+              <field name="warranty_part"/>
+              <field name="part_state" widget="badge"/>
+              <field name="picking_id"/>
+            </group>
+          </group>
+          <field name="note"/>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_mh_parts" model="ir.actions.act_window">
+    <field name="name">Maintenance Part Usage</field>
+    <field name="res_model">fleetone.maintenance.history.part</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_mh_part_search"/>
+  </record>
+  <!-- User-owned saved filters -->
+  <record id="view_mh_saved_filter_search" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.history.saved.filter.search</field>
+    <field name="model">fleetone.maintenance.history.saved.filter</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <field name="vehicle_id"/>
+        <field name="filter_type"/>
+        <field name="user_id" groups="fleetone_maintenance_history.group_fleetone_mh_manager"/>
+        <filter name="active" string="Active" domain="[('active','=',True)]"/>
+        <group>
+          <filter name="group_vehicle" string="Unit" context="{'group_by':'vehicle_id'}"/>
+          <filter name="group_type" string="Filter Type" context="{'group_by':'filter_type'}"/>
+          <filter name="group_user" string="User" context="{'group_by':'user_id'}" groups="fleetone_maintenance_history.group_fleetone_mh_manager"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="view_mh_saved_filter_list" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.history.saved.filter.list</field>
+    <field name="model">fleetone.maintenance.history.saved.filter</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="vehicle_id"/>
+        <field name="date_from"/>
+        <field name="date_to"/>
+        <field name="state_scope"/>
+        <field name="filter_type"/>
+        <field name="repair_code_id" optional="show"/>
+        <field name="assembly_id" optional="show"/>
+        <field name="cost_code_id" optional="show"/>
+        <field name="user_id" groups="fleetone_maintenance_history.group_fleetone_mh_manager" optional="show"/>
+        <field name="active"/>
+        <button name="action_open_results" type="object" string="Review" class="btn-link" icon="fa-search"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_mh_saved_filter_form" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.history.saved.filter.form</field>
+    <field name="model">fleetone.maintenance.history.saved.filter</field>
+    <field name="arch" type="xml">
+      <form string="Maintenance History Saved Filter">
+        <header>
+          <button name="action_open_results" type="object" string="Review History" class="btn-primary"/>
+        </header>
+        <sheet>
+          <div class="oe_title">
+            <label for="name"/>
+            <h1>
+              <field name="name"/>
+            </h1>
+          </div>
+          <group>
+            <group>
+              <field name="company_id" groups="base.group_multi_company"/>
+              <field name="user_id" groups="fleetone_maintenance_history.group_fleetone_mh_manager"/>
+              <field name="vehicle_id"/>
+              <field name="date_from"/>
+              <field name="date_to"/>
+              <field name="state_scope"/>
+            </group>
+            <group>
+              <field name="filter_type"/>
+              <field name="repair_code_id" invisible="filter_type != 'repair_code'" required="filter_type == 'repair_code'"/>
+              <field name="assembly_id" invisible="filter_type != 'assembly'" required="filter_type == 'assembly'"/>
+              <field name="cost_code_id" invisible="filter_type != 'cost_code'" required="filter_type == 'cost_code'"/>
+              <field name="active"/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_mh_saved_filters" model="ir.actions.act_window">
+    <field name="name">My Saved History Filters</field>
+    <field name="res_model">fleetone.maintenance.history.saved.filter</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_mh_saved_filter_search"/>
+    <field name="context">{'default_user_id': uid}</field>
+  </record>
+</odoo>

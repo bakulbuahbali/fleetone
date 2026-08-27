@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="fleetone_class_code_light_duty" model="fleetone.class.code">
+            <field name="company_id" eval="False" />
+            <field name="name">LIGHT DUTY</field>
+            <field name="code">LD</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_class_code_heavy_duty" model="fleetone.class.code">
+            <field name="company_id" eval="False" />
+            <field name="name">HEAVY DUTY</field>
+            <field name="code">HD</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_class_code_trailer" model="fleetone.class.code">
+            <field name="company_id" eval="False" />
+            <field name="name">TRAILER</field>
+            <field name="code">TRL</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_class_code_equipment" model="fleetone.class.code">
+            <field name="company_id" eval="False" />
+            <field name="name">EQUIPMENT</field>
+            <field name="code">EQP</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_unit_status_active" model="fleetone.unit.status">
+            <field name="company_id" eval="False" />
+            <field name="name">ACTIVE</field>
+            <field name="code">ACTIVE</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_unit_status_inactive" model="fleetone.unit.status">
+            <field name="company_id" eval="False" />
+            <field name="name">INACTIVE</field>
+            <field name="code">INACTIVE</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_unit_status_out_of_service" model="fleetone.unit.status">
+            <field name="company_id" eval="False" />
+            <field name="name">OUT OF SERVICE</field>
+            <field name="code">OOS</field>
+            <field name="active">True</field>
+            <field name="status_category">out_of_service</field>
+            <field name="pm_active">False</field>
+            <field name="is_operational">False</field>
+            <field name="is_available">False</field>
+        </record>
+        <record id="fleetone_unit_status_sold" model="fleetone.unit.status">
+            <field name="company_id" eval="False" />
+            <field name="name">SOLD</field>
+            <field name="code">SOLD</field>
+            <field name="active">True</field>
+            <field name="status_category">sold</field>
+            <field name="pm_active">False</field>
+            <field name="is_operational">False</field>
+            <field name="is_available">False</field>
+        </record>
+        <record id="fleetone_department_operations" model="fleetone.department">
+            <field name="company_id" eval="False" />
+            <field name="name">Operations</field>
+            <field name="code">OPS</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_department_maintenance" model="fleetone.department">
+            <field name="company_id" eval="False" />
+            <field name="name">Maintenance</field>
+            <field name="code">MNT</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_department_finance" model="fleetone.department">
+            <field name="company_id" eval="False" />
+            <field name="name">Finance</field>
+            <field name="code">FIN</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_department_admin" model="fleetone.department">
+            <field name="company_id" eval="False" />
+            <field name="name">Administration</field>
+            <field name="code">ADM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_location_main_yard" model="fleetone.location">
+            <field name="company_id" eval="False" />
+            <field name="name">Main Yard</field>
+            <field name="code">YARD</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_location_workshop" model="fleetone.location">
+            <field name="company_id" eval="False" />
+            <field name="name">Workshop</field>
+            <field name="code">WS</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_location_site" model="fleetone.location">
+            <field name="company_id" eval="False" />
+            <field name="name">Job Site</field>
+            <field name="code">SITE</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_location_vendor" model="fleetone.location">
+            <field name="company_id" eval="False" />
+            <field name="name">Vendor Location</field>
+            <field name="code">VEND</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_pm_group_a_service" model="fleetone.pm.group">
+            <field name="company_id" eval="False" />
+            <field name="name">A-Service</field>
+            <field name="code">A</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_pm_group_b_service" model="fleetone.pm.group">
+            <field name="company_id" eval="False" />
+            <field name="name">B-Service</field>
+            <field name="code">B</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_pm_group_inspection" model="fleetone.pm.group">
+            <field name="company_id" eval="False" />
+            <field name="name">Inspection</field>
+            <field name="code">INSP</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_cost_code_pm" model="fleetone.cost.code">
+            <field name="company_id" eval="False" />
+            <field name="name">Preventive Maintenance</field>
+            <field name="code">PM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_cost_code_repair" model="fleetone.cost.code">
+            <field name="company_id" eval="False" />
+            <field name="name">Repair</field>
+            <field name="code">REP</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_cost_code_fuel" model="fleetone.cost.code">
+            <field name="company_id" eval="False" />
+            <field name="name">Fuel</field>
+            <field name="code">FUEL</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_cost_code_tire" model="fleetone.cost.code">
+            <field name="company_id" eval="False" />
+            <field name="name">Tire</field>
+            <field name="code">TIRE</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_cost_code_insurance" model="fleetone.cost.code">
+            <field name="company_id" eval="False" />
+            <field name="name">Insurance</field>
+            <field name="code">INS</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_tax_code_standard" model="fleetone.tax.code">
+            <field name="company_id" eval="False" />
+            <field name="name">Standard Tax</field>
+            <field name="code">STD</field>
+            <field name="tax_rate" eval="11.0" />
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_tax_code_exempt" model="fleetone.tax.code">
+            <field name="company_id" eval="False" />
+            <field name="name">Tax Exempt</field>
+            <field name="code">EXEMPT</field>
+            <field name="tax_rate" eval="0.0" />
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_terms_code_net_7" model="fleetone.terms.code">
+            <field name="company_id" eval="False" />
+            <field name="name">Net 7</field>
+            <field name="code">NET7</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_terms_code_net_30" model="fleetone.terms.code">
+            <field name="company_id" eval="False" />
+            <field name="name">Net 30</field>
+            <field name="code">NET30</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_terms_code_net_45" model="fleetone.terms.code">
+            <field name="company_id" eval="False" />
+            <field name="name">Net 45</field>
+            <field name="code">NET45</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_price_level_standard" model="fleetone.price.level">
+            <field name="company_id" eval="False" />
+            <field name="name">Standard</field>
+            <field name="code">STD</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_price_level_contract" model="fleetone.price.level">
+            <field name="company_id" eval="False" />
+            <field name="name">Contract</field>
+            <field name="code">CON</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fleetone_price_level_internal" model="fleetone.price.level">
+            <field name="company_id" eval="False" />
+            <field name="name">Internal</field>
+            <field name="code">INT</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+</odoo>

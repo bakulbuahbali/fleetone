@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <menuitem id="menu_fleetone_trip_root" name="Trips" parent="fleetone_base.menu_fleetone_root" sequence="270" groups="fleetone_trip.group_fleetone_trip_viewer"/>
+  <menuitem id="menu_trip_operations" name="Operations" parent="menu_fleetone_trip_root" sequence="10"/>
+  <menuitem id="menu_trip_plan" name="Plan New Trip" parent="menu_trip_operations" action="action_trip_plan_wizard" sequence="5" groups="fleetone_trip.group_fleetone_trip_user"/>
+  <menuitem id="menu_trip" name="Trips" parent="menu_trip_operations" action="action_trip" sequence="10"/>
+  <menuitem id="menu_trip_stop" name="Stops" parent="menu_trip_operations" action="action_trip_stop" sequence="20"/>
+  <menuitem id="menu_trip_inspection" name="Inspections" parent="menu_trip_operations" action="action_trip_inspection" sequence="30"/>
+  <menuitem id="menu_trip_expense" name="Expenses" parent="menu_trip_operations" action="action_trip_expense" sequence="40"/>
+  <menuitem id="menu_trip_line" name="Manifest" parent="menu_trip_operations" action="action_trip_line" sequence="50"/>
+  <menuitem id="menu_trip_audit" name="Audit" parent="menu_fleetone_trip_root" sequence="60" groups="fleetone_trip.group_fleetone_trip_auditor,fleetone_trip.group_fleetone_trip_manager"/>
+  <menuitem id="menu_trip_event" name="Trip Events" parent="menu_trip_audit" action="action_trip_event" sequence="10"/>
+  <menuitem id="menu_trip_config" name="Configuration" parent="menu_fleetone_trip_root" sequence="90" groups="fleetone_trip.group_fleetone_trip_manager"/>
+  <menuitem id="menu_trip_route" name="Routes" parent="menu_trip_config" action="action_trip_route" sequence="10"/>
+  <menuitem id="menu_trip_inspection_template" name="Inspection Templates" parent="menu_trip_config" action="action_trip_inspection_template" sequence="20"/>
+  <menuitem id="menu_trip_tag" name="Tags" parent="menu_trip_config" action="action_trip_tag" sequence="30"/>
+</odoo>

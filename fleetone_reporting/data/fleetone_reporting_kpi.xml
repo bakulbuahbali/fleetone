@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+    <record id="kpi_unit_total" model="fleetone.reporting.kpi">
+      <field name="name">Total Managed Units</field>
+      <field name="code">UNIT_TOTAL</field>
+      <field name="source_code">unit_total</field>
+      <field name="unit_label">Count</field>
+      <field name="direction">higher</field>
+      <field name="company_id" eval="False"/>
+      <field name="sequence">10</field>
+    </record>
+    <record id="kpi_driver_operational" model="fleetone.reporting.kpi">
+      <field name="name">Operational Drivers</field>
+      <field name="code">DRIVER_OPERATIONAL</field>
+      <field name="source_code">driver_operational</field>
+      <field name="unit_label">Count</field>
+      <field name="direction">higher</field>
+      <field name="company_id" eval="False"/>
+      <field name="sequence">20</field>
+    </record>
+    <record id="kpi_maintenance_cost" model="fleetone.reporting.kpi">
+      <field name="name">Maintenance Cost</field>
+      <field name="code">MAINTENANCE_COST</field>
+      <field name="source_code">maintenance_cost</field>
+      <field name="unit_label">Currency</field>
+      <field name="direction">lower</field>
+      <field name="company_id" eval="False"/>
+      <field name="sequence">30</field>
+    </record>
+    <record id="kpi_open_repair" model="fleetone.reporting.kpi">
+      <field name="name">Open Repair Orders</field>
+      <field name="code">OPEN_REPAIR</field>
+      <field name="source_code">open_repair</field>
+      <field name="unit_label">Count</field>
+      <field name="direction">lower</field>
+      <field name="company_id" eval="False"/>
+      <field name="sequence">40</field>
+    </record>
+    <record id="kpi_pm_overdue" model="fleetone.reporting.kpi">
+      <field name="name">Overdue PM</field>
+      <field name="code">PM_OVERDUE</field>
+      <field name="source_code">pm_overdue</field>
+      <field name="unit_label">Count</field>
+      <field name="direction">lower</field>
+      <field name="company_id" eval="False"/>
+      <field name="sequence">50</field>
+    </record>
+    <record id="kpi_fuel_anomaly" model="fleetone.reporting.kpi">
+      <field name="name">Fuel Anomalies</field>
+      <field name="code">FUEL_ANOMALY</field>
+      <field name="source_code">fuel_anomaly</field>
+      <field name="unit_label">Count</field>
+      <field name="direction">lower</field>
+      <field name="company_id" eval="False"/>
+      <field name="sequence">60</field>
+    </record>
+    <record id="kpi_inventory_value" model="fleetone.reporting.kpi">
+      <field name="name">Inventory Value</field>
+      <field name="code">INVENTORY_VALUE</field>
+      <field name="source_code">inventory_value</field>
+      <field name="unit_label">Currency</field>
+      <field name="direction">neutral</field>
+      <field name="company_id" eval="False"/>
+      <field name="sequence">70</field>
+    </record>
+    <record id="kpi_tire_attention" model="fleetone.reporting.kpi">
+      <field name="name">Tires Requiring Attention</field>
+      <field name="code">TIRE_ATTENTION</field>
+      <field name="source_code">tire_attention</field>
+      <field name="unit_label">Count</field>
+      <field name="direction">lower</field>
+      <field name="company_id" eval="False"/>
+      <field name="sequence">80</field>
+    </record>
+    <record id="kpi_tracker_expected_revenue" model="fleetone.reporting.kpi">
+      <field name="name">Tracker Expected Revenue</field>
+      <field name="code">TRACKER_EXPECTED_REVENUE</field>
+      <field name="source_code">tracker_expected_revenue</field>
+      <field name="unit_label">Currency</field>
+      <field name="direction">higher</field>
+      <field name="company_id" eval="False"/>
+      <field name="sequence">90</field>
+    </record>
+    <record id="kpi_active_trip" model="fleetone.reporting.kpi">
+      <field name="name">Active Trips</field>
+      <field name="code">ACTIVE_TRIP</field>
+      <field name="source_code">active_trip</field>
+      <field name="unit_label">Count</field>
+      <field name="direction">neutral</field>
+      <field name="company_id" eval="False"/>
+      <field name="sequence">100</field>
+    </record>
+    <record id="kpi_open_violation" model="fleetone.reporting.kpi">
+      <field name="name">Open Driver Violations</field>
+      <field name="code">OPEN_VIOLATION</field>
+      <field name="source_code">open_violation</field>
+      <field name="unit_label">Count</field>
+      <field name="direction">lower</field>
+      <field name="company_id" eval="False"/>
+      <field name="sequence">110</field>
+    </record>
+    <record id="kpi_contract_expiring" model="fleetone.reporting.kpi">
+      <field name="name">Expiring Contracts</field>
+      <field name="code">CONTRACT_EXPIRING</field>
+      <field name="source_code">contract_expiring</field>
+      <field name="unit_label">Count</field>
+      <field name="direction">lower</field>
+      <field name="company_id" eval="False"/>
+      <field name="sequence">120</field>
+    </record>
+    <record id="kpi_insurance_expiring" model="fleetone.reporting.kpi">
+      <field name="name">Expiring Insurance Policies</field>
+      <field name="code">INSURANCE_EXPIRING</field>
+      <field name="source_code">insurance_expiring</field>
+      <field name="unit_label">Count</field>
+      <field name="direction">lower</field>
+      <field name="company_id" eval="False"/>
+      <field name="sequence">130</field>
+    </record>
+    <record id="kpi_compliance_issue" model="fleetone.reporting.kpi">
+      <field name="name">Open Compliance Violations</field>
+      <field name="code">COMPLIANCE_ISSUE</field>
+      <field name="source_code">compliance_issue</field>
+      <field name="unit_label">Count</field>
+      <field name="direction">lower</field>
+      <field name="company_id" eval="False"/>
+      <field name="sequence">140</field>
+    </record>
+    <record id="kpi_open_alert" model="fleetone.reporting.kpi">
+      <field name="name">Open Alerts</field>
+      <field name="code">OPEN_ALERT</field>
+      <field name="source_code">open_alert</field>
+      <field name="unit_label">Count</field>
+      <field name="direction">lower</field>
+      <field name="company_id" eval="False"/>
+      <field name="sequence">150</field>
+    </record>
+  </data>
+</odoo>

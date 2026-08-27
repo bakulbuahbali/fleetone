@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_fleetone_security" model="ir.ui.view">
+        <field name="name">res.company.form.fleetone.security</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="fleetone_security_policy" string="FleetOne Security"
+                      groups="base.group_system">
+                    <div class="alert alert-info" role="alert">
+                        These are FleetOne policy controls and audit metadata. Odoo authentication remains authoritative for login, passwords, sessions, and 2FA.
+                    </div>
+                    <group>
+                        <group string="Policy">
+                            <field name="fleetone_security_policy_enabled"/>
+                            <field name="fleetone_enforce_2fa_globally"/>
+                            <field name="fleetone_session_timeout_minutes"/>
+                            <field name="fleetone_security_contact_user_id"/>
+                            <field name="fleetone_security_alert_email"/>
+                        </group>
+                        <group string="Password Policy Metadata">
+                            <field name="fleetone_password_min_length"/>
+                            <field name="fleetone_password_require_mixed_case"/>
+                            <field name="fleetone_password_require_number"/>
+                            <field name="fleetone_password_require_special"/>
+                            <field name="fleetone_password_expiration_days"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Login Throttling Metadata">
+                            <field name="fleetone_login_throttle_enabled"/>
+                            <field name="fleetone_login_throttle_threshold"/>
+                            <field name="fleetone_login_throttle_window_minutes"/>
+                            <field name="fleetone_login_throttle_lock_minutes"/>
+                        </group>
+                        <group string="Network Policy Metadata">
+                            <field name="fleetone_allowed_ip_ranges"/>
+                            <field name="fleetone_blocked_ip_ranges"/>
+                            <field name="fleetone_security_modules_scope"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Lockdown">
+                            <field name="fleetone_lockdown_mode"/>
+                            <field name="fleetone_lockdown_reason"/>
+                            <field name="fleetone_lockdown_until"/>
+                            <div class="d-flex gap-2">
+                                <button name="action_fleetone_enable_lockdown" type="object" string="Enable Lockdown"
+                                        class="btn-danger" invisible="fleetone_lockdown_mode"/>
+                                <button name="action_fleetone_disable_lockdown" type="object" string="Disable Lockdown"
+                                        class="btn-secondary" invisible="not fleetone_lockdown_mode"/>
+                            </div>
+                        </group>
+                        <group string="Default Roles">
+                            <field name="fleetone_default_internal_role_id"/>
+                            <field name="fleetone_default_portal_role_id"/>
+                        </group>
+                    </group>
+                    <group string="Policy Review">
+                        <field name="fleetone_policy_last_review"/>
+                        <field name="fleetone_policy_next_review"/>
+                        <field name="fleetone_policy_review_frequency"/>
+                        <button name="action_fleetone_mark_policy_reviewed" type="object" string="Mark Policy Reviewed"
+                                class="btn-primary"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

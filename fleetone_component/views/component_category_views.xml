@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ========================================================= -->
+    <!-- LIST VIEW -->
+    <!-- ========================================================= -->
+    <record id="view_fleetone_component_category_list" model="ir.ui.view">
+        <field name="name">fleetone.component.category.list</field>
+        <field name="model">fleetone.component.category</field>
+        <field name="arch" type="xml">
+            <list string="Component Categories">
+                <field name="sequence"/>
+                <field name="complete_name"/>
+                <field name="name"/>
+                <field name="parent_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ========================================================= -->
+    <!-- FORM VIEW -->
+    <!-- ========================================================= -->
+    <record id="view_fleetone_component_category_form" model="ir.ui.view">
+        <field name="name">fleetone.component.category.form</field>
+        <field name="model">fleetone.component.category</field>
+        <field name="arch" type="xml">
+            <form string="Component Category">
+
+                <sheet>
+
+                    <!-- Header Info -->
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="parent_id"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+
+                    <!-- Display Hierarchy -->
+                    <group>
+                        <field name="complete_name" readonly="1"/>
+                    </group>                    
+
+                </sheet>                
+                <chatter/>
+            </form>
+            <!-- Chatter -->
+            <!-- <div class="oe_chatter">
+                <field name="message_follower_ids"/>
+                <field name="activity_ids"/>
+                <field name="message_ids"/>
+            </div> -->
+        </field>
+    </record>
+
+    <!-- ========================================================= -->
+    <!-- SEARCH VIEW -->
+    <!-- ========================================================= -->
+    <record id="view_fleetone_component_category_search" model="ir.ui.view">
+        <field name="name">fleetone.component.category.search</field>
+        <field name="model">fleetone.component.category</field>
+        <field name="arch" type="xml">
+            <search>
+
+                <!-- Fields -->
+                <field name="name"/>
+                <field name="complete_name"/>
+                <field name="parent_id"/>
+
+                <separator/>
+
+                <!-- Filters -->
+                <filter name="filter_active" string="Active"
+                        domain="[('active','=',True)]"/>
+
+                <filter name="filter_inactive" string="Inactive"
+                        domain="[('active','=',False)]"/>
+
+                <separator/>
+
+                <!-- Group By -->
+                <group>
+                    <filter name="group_parent"
+                            string="Parent Category"
+                            domain="[]"
+                            context="{'group_by':'parent_id'}"/>
+                </group>
+
+            </search>
+        </field>
+    </record>
+
+</odoo>

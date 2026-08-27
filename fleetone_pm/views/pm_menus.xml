@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fleetone_pm_root" name="Preventive Maintenance" parent="fleetone_base.menu_fleetone_root" sequence="55" groups="fleetone_pm.group_fleetone_pm_viewer"/>
+
+    <menuitem id="menu_fleetone_pm_due" name="Due PM" parent="menu_fleetone_pm_root" action="action_fleetone_due_pm" sequence="10" groups="fleetone_pm.group_fleetone_pm_viewer"/>
+    <menuitem id="menu_fleetone_pm_schedules" name="Unit PM Schedules" parent="menu_fleetone_pm_root" action="action_fleetone_vehicle_pm_schedule" sequence="20" groups="fleetone_pm.group_fleetone_pm_viewer"/>
+    <menuitem id="menu_fleetone_pm_history" name="PM History" parent="menu_fleetone_pm_root" action="action_fleetone_pm_completion" sequence="30" groups="fleetone_pm.group_fleetone_pm_viewer"/>
+
+    <menuitem id="menu_fleetone_pm_configuration" name="Configuration" parent="menu_fleetone_pm_root" sequence="80" groups="fleetone_pm.group_fleetone_pm_manager"/>
+    <menuitem id="menu_fleetone_pm_groups" name="PM Groups" parent="menu_fleetone_pm_configuration" action="fleetone_base.action_fleetone_pm_group" sequence="10" groups="fleetone_pm.group_fleetone_pm_manager"/>
+    <menuitem id="menu_fleetone_pm_group_lines" name="PM Group Schedule" parent="menu_fleetone_pm_configuration" action="action_fleetone_pm_group_line" sequence="20" groups="fleetone_pm.group_fleetone_pm_manager"/>
+    <menuitem id="menu_fleetone_pm_repair_codes" name="PM Repair Codes" parent="menu_fleetone_pm_configuration" action="action_fleetone_pm_repair_code" sequence="30" groups="fleetone_pm.group_fleetone_pm_manager"/>
+    <menuitem id="menu_fleetone_pm_settings" name="Settings" parent="menu_fleetone_pm_configuration" action="fleetone_base.action_fleetone_settings" sequence="90" groups="fleetone_pm.group_fleetone_pm_manager"/>
+</odoo>

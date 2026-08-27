@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="view_fleetone_tire_move_wizard_form" model="ir.ui.view">
+    <field name="name">fleetone.tire.move.wizard.form</field>
+    <field name="model">fleetone.tire.move.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Move / Mount Tire">
+        <group>
+          <group string="Current Position">
+            <field name="tire_id"/>
+            <field name="company_id" groups="base.group_multi_company"/>
+            <field name="current_vehicle_id"/>
+            <field name="current_location_id"/>
+          </group>
+          <group string="Operation">
+            <field name="operation"/>
+            <field name="event_date"/>
+            <field name="target_vehicle_id" invisible="operation == 'dismount'" required="operation != 'dismount'"/>
+            <field name="target_location_id"/>
+            <field name="swap_tire_id" invisible="operation != 'rotate'" readonly="1"/>
+          </group>
+        </group>
+        <div class="alert alert-info" role="alert" invisible="operation != 'rotate'">If the target position is occupied, FleetOne will swap both mounted Tires atomically and preserve mileage evidence for both positions.</div>
+        <div class="alert alert-warning" role="alert" invisible="operation != 'dismount'">Dismount requires a Tire Location marked as Spare / Inventory and Not Mounted.</div>
+        <group>
+          <field name="note" placeholder="Movement reason / handover note..."/>
+        </group>
+        <footer>
+          <button name="action_confirm" type="object" string="Confirm Tire Movement" class="btn-primary"/>
+          <button string="Cancel" special="cancel" class="btn-secondary"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+  <record id="action_fleetone_tire_move_wizard" model="ir.actions.act_window">
+    <field name="name">Move / Mount Tire</field>
+    <field name="res_model">fleetone.tire.move.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+  </record>
+</odoo>

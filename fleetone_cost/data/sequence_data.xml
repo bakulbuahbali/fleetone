@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- =========================================================
+             Sequences: FleetOne Cost
+             Digunakan untuk penomoran internal (wizard/import/allocation/analytics job ref).
+             ========================================================= -->
+
+        <record id="seq_fleetone_cost_allocation" model="ir.sequence">
+            <field name="name">FleetOne Cost Allocation</field>
+            <field name="code">fleetone.cost.allocation</field>
+            <field name="prefix">FCA/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_fleetone_cost_import" model="ir.sequence">
+            <field name="name">FleetOne Cost Import</field>
+            <field name="code">fleetone.cost.import</field>
+            <field name="prefix">FCI/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_fleetone_cost_internal_ref" model="ir.sequence">
+            <field name="name">FleetOne Cost Internal Reference</field>
+            <field name="code">fleetone.cost.internal.ref</field>
+            <field name="prefix">FCR/%(year)s/%(month)s/</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+    </data>
+</odoo>

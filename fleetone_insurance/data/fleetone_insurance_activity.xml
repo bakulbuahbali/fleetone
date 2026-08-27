@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="mail_activity_type_insurance_renewal" model="mail.activity.type">
+            <field name="name">Insurance Renewal Review</field>
+            <field name="summary">Review expiring FleetOne Insurance Policy</field>
+            <field name="category">default</field>
+            <field name="delay_count">0</field>
+            <field name="icon">fa-shield</field>
+            <field name="active">1</field>
+        </record>
+        <record id="mail_activity_type_insurance_claim_followup" model="mail.activity.type">
+            <field name="name">Insurance Claim Follow-up</field>
+            <field name="summary">Follow up FleetOne Insurance Claim</field>
+            <field name="category">default</field>
+            <field name="delay_count">0</field>
+            <field name="icon">fa-clipboard</field>
+            <field name="active">1</field>
+        </record>
+    </data>
+</odoo>

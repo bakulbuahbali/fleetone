@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tool_kit_search" model="ir.ui.view">
+        <field name="name">fleetone.tool.kit.search</field>
+        <field name="model">fleetone.tool.kit</field>
+        <field name="arch" type="xml">
+            <search string="Tool Kits">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="vehicle_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter name="active_kits" string="Active" domain="[('state','=','active'),('active','=',True)]"/>
+                <filter name="draft_kits" string="Draft" domain="[('state','=','draft')]"/>
+                <filter name="default_kits" string="Default" domain="[('is_default','=',True)]"/>
+                <filter name="employee_kits" string="Employee Kits" domain="[('owner_type','=','employee')]"/>
+                <filter name="vehicle_kits" string="Unit Kits" domain="[('owner_type','=','vehicle')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active','=',False)]"/>
+                <group>
+                    <filter name="group_owner" string="Owner Type" context="{'group_by':'owner_type'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by':'state'}"/>
+                    <filter name="group_employee" string="Employee" context="{'group_by':'employee_id'}"/>
+                    <filter name="group_vehicle" string="Unit" context="{'group_by':'vehicle_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_tool_kit_list" model="ir.ui.view">
+        <field name="name">fleetone.tool.kit.list</field>
+        <field name="model">fleetone.tool.kit</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not active" decoration-success="state == 'active'" decoration-info="state == 'draft'">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="owner_type" widget="badge"/>
+                <field name="employee_id" optional="show"/>
+                <field name="vehicle_id" optional="show"/>
+                <field name="total_required_quantity" optional="show"/>
+                <field name="mandatory_line_count" optional="hide"/>
+                <field name="tool_assignment_count" optional="show"/>
+                <field name="is_default" optional="show"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tool_kit_form" model="ir.ui.view">
+        <field name="name">fleetone.tool.kit.form</field>
+        <field name="model">fleetone.tool.kit</field>
+        <field name="arch" type="xml">
+            <form string="Tool Kit">
+                <header>
+                    <button name="action_activate_kit" type="object" string="Activate" class="btn-primary" groups="fleetone_tool.group_fleetone_tool_manager" invisible="state != 'draft'"/>
+                    <button name="action_reset_to_draft" type="object" string="Back to Draft" groups="fleetone_tool.group_fleetone_tool_manager" invisible="state != 'active'"/>
+                    <button name="action_retire_kit" type="object" string="Retire" groups="fleetone_tool.group_fleetone_tool_manager" invisible="state == 'retired'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,retired"/>
+                </header>
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_tool_assignments" type="object" class="oe_stat_button" icon="fa-exchange" groups="fleetone_tool.group_fleetone_tool_viewer">
+                            <field name="tool_assignment_count" widget="statinfo" string="Assignments"/>
+                        </button>
+                        <button name="action_open_employee" type="object" class="oe_stat_button" icon="fa-user" invisible="not employee_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Employee</span></div>
+                        </button>
+                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck" invisible="not vehicle_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Unit</span></div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Mobile Technician Standard Kit"/></h1>
+                        <field name="code"/>
+                    </div>
+                    <group>
+                        <group string="Ownership">
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="owner_type" readonly="state != 'draft'"/>
+                            <field name="employee_id" invisible="owner_type != 'employee'" readonly="state != 'draft'"/>
+                            <field name="vehicle_id" invisible="owner_type != 'vehicle'" readonly="state != 'draft'"/>
+                            <field name="is_default" readonly="state == 'retired'"/>
+                        </group>
+                        <group string="Validity &amp; Policy">
+                            <field name="effective_date" readonly="state == 'retired'"/>
+                            <field name="expiration_date" readonly="state == 'retired'"/>
+                            <field name="mandatory_assignment" readonly="state == 'retired'"/>
+                            <field name="allow_partial_assignment" readonly="state == 'retired'"/>
+                            <field name="auto_prepare_assignment" readonly="state == 'retired'"/>
+                            <field name="kit_readiness_state" widget="badge" readonly="1"/>
+                        </group>
+                    </group>
+                    <div class="mb-3">
+                        <button name="action_issue_kit" type="object" string="Issue This Kit" class="btn btn-secondary" icon="fa-share-square-o" groups="fleetone_tool.group_fleetone_tool_user" invisible="state != 'active'"/>
+                        <button name="action_open_tool_assignments" type="object" string="Review Assignment History" class="btn btn-secondary" icon="fa-history"/>
+                    </div>
+                    <notebook>
+                        <page string="Kit Requirements">
+                            <field name="line_ids" readonly="state == 'retired'">
+                                <list editable="bottom" decoration-warning="is_mandatory" decoration-muted="not active">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="item_code_snapshot"/>
+                                    <field name="item_name_snapshot"/>
+                                    <field name="tool_inventory_id" optional="show"/>
+                                    <field name="required_quantity"/>
+                                    <field name="minimum_quantity"/>
+                                    <field name="is_mandatory"/>
+                                    <field name="active" optional="hide"/>
+                                    <button name="action_open_tool" type="object" string="Open Tool" icon="fa-external-link" invisible="not tool_inventory_id"/>
+                                </list>
+                            </field>
+                            <group>
+                                <field name="total_line_count" readonly="1"/>
+                                <field name="mandatory_line_count" readonly="1"/>
+                                <field name="total_required_quantity" readonly="1"/>
+                                <field name="active_tool_assignment_count" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Notes"><field name="note" placeholder="Purpose, replenishment policy, special handling, or role guidance..."/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tool_kit" model="ir.actions.act_window">
+        <field name="name">Tool Kits</field>
+        <field name="res_model">fleetone.tool.kit</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_tool_kit_search"/>
+    </record>
+</odoo>

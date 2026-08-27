@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="view_tracker_history_form_inherit_alerts" model="ir.ui.view">
+    <field name="name">fleetone.tracker.history.form.inherit.alerts</field>
+    <field name="model">fleetone.tracker.history</field>
+    <field name="inherit_id" ref="fleetone_tracker.view_fleetone_tracker_history_form" />
+    <field name="arch" type="xml">
+      <xpath expr="//header" position="inside">
+        <button name="action_generate_fleetone_alert" type="object" string="Create Alert" icon="fa-bell" invisible="alert_candidate_state == 'none'" groups="fleetone_alerts.group_fleetone_alerts_operator" />
+      </xpath>
+      <xpath expr="//sheet/group[1]" position="before">
+        <group string="Alert Candidate">
+          <field name="alerts_bridge_enabled" groups="fleetone_alerts.group_fleetone_alerts_manager" />
+          <field name="alert_candidate_state" widget="badge" />
+          <field name="alert_candidate_note" readonly="1" />
+        </group>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_tracker_unit_form_inherit_alerts" model="ir.ui.view">
+    <field name="name">fleetone.tracker.unit.form.inherit.alerts</field>
+    <field name="model">fleetone.tracker.unit</field>
+    <field name="inherit_id" ref="fleetone_tracker.view_fleetone_tracker_unit_form" />
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_fleetone_alerts" type="object" class="oe_stat_button" icon="fa-bell" groups="fleetone_alerts.group_fleetone_alerts_viewer">
+          <field name="fleetone_alert_count" widget="statinfo" string="Alerts" />
+        </button>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_vehicle_form_inherit_alerts" model="ir.ui.view">
+    <field name="name">fleet.vehicle.form.inherit.alerts</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="inherit_id" ref="fleetone_vehicle.fleet_vehicle_view_form_inherit_fleetone_vehicle" />
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_fleetone_alerts" type="object" class="oe_stat_button" icon="fa-bell" groups="fleetone_alerts.group_fleetone_alerts_viewer">
+          <field name="fleetone_alert_count" widget="statinfo" string="Alerts" />
+        </button>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_driver_form_inherit_alerts" model="ir.ui.view">
+    <field name="name">fleetone.driver.form.inherit.alerts</field>
+    <field name="model">fleetone.driver</field>
+    <field name="inherit_id" ref="fleetone_driver.view_fleetone_driver_form" />
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_fleetone_alerts" type="object" class="oe_stat_button" icon="fa-bell" groups="fleetone_alerts.group_fleetone_alerts_viewer">
+          <field name="fleetone_alert_count" widget="statinfo" string="Alerts" />
+        </button>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_compliance_task_form_inherit_alerts" model="ir.ui.view">
+    <field name="name">fleetone.compliance.task.form.inherit.alerts</field>
+    <field name="model">fleetone.compliance.task</field>
+    <field name="inherit_id" ref="fleetone_compliance.view_compliance_task_form" />
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_fleetone_alerts" type="object" class="oe_stat_button" icon="fa-bell" groups="fleetone_alerts.group_fleetone_alerts_viewer">
+          <field name="fleetone_alert_count" widget="statinfo" string="Alerts" />
+        </button>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_insurance_policy_form_inherit_alerts" model="ir.ui.view">
+    <field name="name">fleetone.insurance.policy.form.inherit.alerts</field>
+    <field name="model">fleetone.insurance.policy</field>
+    <field name="inherit_id" ref="fleetone_insurance.view_insurance_policy_form" />
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_fleetone_alerts" type="object" class="oe_stat_button" icon="fa-bell" groups="fleetone_alerts.group_fleetone_alerts_viewer">
+          <field name="fleetone_alert_count" widget="statinfo" string="Alerts" />
+        </button>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_contract_form_inherit_alerts" model="ir.ui.view">
+    <field name="name">fleetone.contract.form.inherit.alerts</field>
+    <field name="model">fleetone.contract</field>
+    <field name="inherit_id" ref="fleetone_contract.view_contract_form" />
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_fleetone_alerts" type="object" class="oe_stat_button" icon="fa-bell" groups="fleetone_alerts.group_fleetone_alerts_viewer">
+          <field name="fleetone_alert_count" widget="statinfo" string="Alerts" />
+        </button>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_repair_order_form_inherit_alerts" model="ir.ui.view">
+    <field name="name">fleetone.repair.order.form.inherit.alerts</field>
+    <field name="model">fleetone.repair.order</field>
+    <field name="inherit_id" ref="fleetone_repair.view_fleetone_repair_order_form" />
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_fleetone_alerts" type="object" class="oe_stat_button" icon="fa-bell" groups="fleetone_alerts.group_fleetone_alerts_viewer">
+          <field name="fleetone_alert_count" widget="statinfo" string="Alerts" />
+        </button>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_compliance_certification_form_inherit_alerts" model="ir.ui.view">
+    <field name="name">fleetone.compliance.certification.form.inherit.alerts</field>
+    <field name="model">fleetone.compliance.certification</field>
+    <field name="inherit_id" ref="fleetone_compliance.view_compliance_certification_form" />
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_fleetone_alerts" type="object" class="oe_stat_button" icon="fa-bell" groups="fleetone_alerts.group_fleetone_alerts_viewer">
+          <field name="fleetone_alert_count" widget="statinfo" string="Alerts" />
+        </button>
+      </xpath>
+    </field>
+  </record>
+</odoo>

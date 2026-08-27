@@ -1,0 +1,599 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- =========================================================
+        Partners
+        ========================================================= -->
+        <record id="partner_component_vendor_cummins" model="res.partner">
+            <field name="name">Cummins Authorized Vendor</field>
+            <field name="email">cummins.vendor@example.com</field>
+            <field name="phone">+62-361-000111</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="partner_component_vendor_allison" model="res.partner">
+            <field name="name">Allison Service Partner</field>
+            <field name="email">allison.service@example.com</field>
+            <field name="phone">+62-361-000222</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="partner_component_workshop_internal" model="res.partner">
+            <field name="name">Internal Workshop FleetOne</field>
+            <field name="email">workshop@example.com</field>
+            <field name="phone">+62-361-000333</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- =========================================================
+        Activity Type
+        ========================================================= -->
+        <record id="mail_activity_type_component_warranty" model="mail.activity.type">
+            <field name="name">Component Warranty Reminder</field>
+            <field name="summary">Component Warranty Reminder</field>
+            <field name="category">default</field>
+            <field name="icon">fa-shield</field>
+        </record>
+
+        <!-- =========================================================
+        Categories
+        ========================================================= -->
+        <record id="component_category_powertrain" model="fleetone.component.category">
+            <field name="name">Powertrain</field>
+            <field name="code">PWR</field>
+            <field name="sequence">10</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="description">Kategori induk untuk komponen powertrain.</field>
+        </record>
+
+        <record id="component_category_engine" model="fleetone.component.category">
+            <field name="name">Engine</field>
+            <field name="code">ENG</field>
+            <field name="sequence">20</field>
+            <field name="parent_id" ref="component_category_powertrain"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="description">Kategori mesin utama kendaraan.</field>
+        </record>
+
+        <record id="component_category_transmission" model="fleetone.component.category">
+            <field name="name">Transmission</field>
+            <field name="code">TRN</field>
+            <field name="sequence">30</field>
+            <field name="parent_id" ref="component_category_powertrain"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="description">Kategori transmisi kendaraan.</field>
+        </record>
+
+        <record id="component_category_electrical" model="fleetone.component.category">
+            <field name="name">Electrical</field>
+            <field name="code">ELEC</field>
+            <field name="sequence">40</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="description">Kategori electrical dan control.</field>
+        </record>
+
+        <!-- =========================================================
+        Brands
+        ========================================================= -->
+        <record id="component_brand_cummins" model="fleetone.component.brand">
+            <field name="name">Cummins</field>
+            <field name="code">CUM</field>
+            <field name="sequence">10</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="website">https://www.cummins.com</field>
+            <field name="support_email">support@cummins.example.com</field>
+            <field name="support_phone">+62-361-100100</field>
+            <field name="description">Brand engine untuk heavy vehicle.</field>
+        </record>
+
+        <record id="component_brand_allison" model="fleetone.component.brand">
+            <field name="name">Allison</field>
+            <field name="code">ALL</field>
+            <field name="sequence">20</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="website">https://www.allisontransmission.com</field>
+            <field name="support_email">support@allison.example.com</field>
+            <field name="support_phone">+62-361-200200</field>
+            <field name="description">Brand transmission untuk fleet operation.</field>
+        </record>
+
+        <record id="component_brand_bosch" model="fleetone.component.brand">
+            <field name="name">Bosch</field>
+            <field name="code">BOS</field>
+            <field name="sequence">30</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="website">https://www.bosch.com</field>
+            <field name="support_email">support@bosch.example.com</field>
+            <field name="support_phone">+62-361-300300</field>
+            <field name="description">Brand electrical dan control module.</field>
+        </record>
+
+        <!-- =========================================================
+        Warranty Policies
+        ========================================================= -->
+        <record id="component_warranty_std_engine" model="fleetone.component.warranty">
+            <field name="name">Standard Engine 24 Months / 120000 km</field>
+            <field name="code">STD-ENG-24M-120K</field>
+            <field name="sequence">10</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="partner_id" ref="partner_component_vendor_cummins"/>
+            <field name="warranty_months">24</field>
+            <field name="warranty_km">120000</field>
+            <field name="warranty_hours">0</field>
+            <field name="require_install_date">1</field>
+            <field name="start_rule">install</field>
+            <field name="expiry_rule">any</field>
+            <field name="reminder_enabled">1</field>
+            <field name="reminder_days_before">30</field>
+            <field name="reminder_km_before">1000</field>
+            <field name="reminder_hours_before">50</field>
+            <field name="reminder_activity_type_id" ref="mail_activity_type_component_warranty"/>
+            <field name="reminder_summary">Engine warranty expiry reminder</field>
+            <field name="description">Policy standar engine fleet.</field>
+        </record>
+
+        <record id="component_warranty_std_transmission" model="fleetone.component.warranty">
+            <field name="name">Standard Transmission 12 Months / 80000 km</field>
+            <field name="code">STD-TRN-12M-80K</field>
+            <field name="sequence">20</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="partner_id" ref="partner_component_vendor_allison"/>
+            <field name="warranty_months">12</field>
+            <field name="warranty_km">80000</field>
+            <field name="warranty_hours">0</field>
+            <field name="require_install_date">1</field>
+            <field name="start_rule">install</field>
+            <field name="expiry_rule">any</field>
+            <field name="reminder_enabled">1</field>
+            <field name="reminder_days_before">21</field>
+            <field name="reminder_km_before">800</field>
+            <field name="reminder_hours_before">25</field>
+            <field name="reminder_activity_type_id" ref="mail_activity_type_component_warranty"/>
+            <field name="reminder_summary">Transmission warranty expiry reminder</field>
+            <field name="description">Policy standar transmission fleet.</field>
+        </record>
+
+        <record id="component_warranty_ecm_hours" model="fleetone.component.warranty">
+            <field name="name">ECM 18 Months / 3000 hours</field>
+            <field name="code">ECM-18M-3000H</field>
+            <field name="sequence">30</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="partner_id" ref="partner_component_workshop_internal"/>
+            <field name="warranty_months">18</field>
+            <field name="warranty_km">0</field>
+            <field name="warranty_hours">3000</field>
+            <field name="require_install_date">1</field>
+            <field name="start_rule">install</field>
+            <field name="expiry_rule">any</field>
+            <field name="reminder_enabled">1</field>
+            <field name="reminder_days_before">20</field>
+            <field name="reminder_km_before">0</field>
+            <field name="reminder_hours_before">100</field>
+            <field name="reminder_activity_type_id" ref="mail_activity_type_component_warranty"/>
+            <field name="reminder_summary">ECM warranty reminder</field>
+            <field name="description">Policy untuk modul electrical berbasis jam.</field>
+        </record>
+
+        <!-- =========================================================
+        Component Models
+        ========================================================= -->
+        <record id="component_model_cummins_isx15" model="fleetone.component.model">
+            <field name="name">ISX15 500HP</field>
+            <field name="code">ISX15-500</field>
+            <field name="sequence">10</field>
+            <field name="category_id" ref="component_category_engine"/>
+            <field name="brand_id" ref="component_brand_cummins"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="spec_power">500</field>
+            <field name="spec_capacity">15</field>
+            <field name="spec_capacity_uom">L</field>
+            <field name="spec_weight_kg">1315</field>
+            <field name="spec_serial_pattern">CUM-ENG-######</field>
+            <field name="spec_life_km">600000</field>
+            <field name="spec_life_hours">15000</field>
+            <field name="description">Model engine heavy duty 15 liter.</field>
+        </record>
+
+        <record id="component_model_allison_4500" model="fleetone.component.model">
+            <field name="name">4500 Series</field>
+            <field name="code">ALL-4500</field>
+            <field name="sequence">20</field>
+            <field name="category_id" ref="component_category_transmission"/>
+            <field name="brand_id" ref="component_brand_allison"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="spec_capacity">4500</field>
+            <field name="spec_capacity_uom">series</field>
+            <field name="spec_weight_kg">385</field>
+            <field name="spec_serial_pattern">ALL-TRN-######</field>
+            <field name="spec_life_km">400000</field>
+            <field name="description">Automatic transmission untuk heavy operation.</field>
+        </record>
+
+        <record id="component_model_bosch_ecm_x1" model="fleetone.component.model">
+            <field name="name">ECM X1</field>
+            <field name="code">ECM-X1</field>
+            <field name="sequence">30</field>
+            <field name="category_id" ref="component_category_electrical"/>
+            <field name="brand_id" ref="component_brand_bosch"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="spec_weight_kg">4.5</field>
+            <field name="spec_serial_pattern">BOS-ECM-######</field>
+            <field name="spec_life_hours">8000</field>
+            <field name="description">Electronic control module untuk engine monitoring.</field>
+        </record>
+
+        <!-- =========================================================
+        Component Templates
+        ========================================================= -->
+        <record id="component_template_engine_assy" model="fleetone.component.template">
+            <field name="name">Engine Assembly</field>
+            <field name="code">TMP-ENG-001</field>
+            <field name="sequence">10</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="category_id" ref="component_category_engine"/>
+            <field name="brand_id" ref="component_brand_cummins"/>
+            <field name="model_id" ref="component_model_cummins_isx15"/>
+            <field name="manufacturer_part_no">CUM-ENG-ISX15-500</field>
+            <field name="internal_part_no">INT-ENG-0001</field>
+            <field name="serial_required">1</field>
+            <field name="track_installation">1</field>
+            <field name="warranty_policy_id" ref="component_warranty_std_engine"/>
+            <field name="warranty_months">24</field>
+            <field name="warranty_km">120000</field>
+            <field name="warranty_hours">0</field>
+            <field name="pm_enabled">1</field>
+            <field name="pm_interval_type">km</field>
+            <field name="pm_interval_km">20000</field>
+            <field name="pm_interval_hours">0</field>
+            <field name="pm_interval_days">0</field>
+            <field name="pm_due_advance_days">14</field>
+            <field name="pm_due_advance_km">1000</field>
+            <field name="pm_due_advance_hours">20</field>
+            <field name="description">Template untuk engine assembly utama.</field>
+        </record>
+
+        <record id="component_template_transmission_assy" model="fleetone.component.template">
+            <field name="name">Transmission Assembly</field>
+            <field name="code">TMP-TRN-001</field>
+            <field name="sequence">20</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="category_id" ref="component_category_transmission"/>
+            <field name="brand_id" ref="component_brand_allison"/>
+            <field name="model_id" ref="component_model_allison_4500"/>
+            <field name="manufacturer_part_no">ALL-TRN-4500</field>
+            <field name="internal_part_no">INT-TRN-0001</field>
+            <field name="serial_required">1</field>
+            <field name="track_installation">1</field>
+            <field name="warranty_policy_id" ref="component_warranty_std_transmission"/>
+            <field name="warranty_months">12</field>
+            <field name="warranty_km">80000</field>
+            <field name="warranty_hours">0</field>
+            <field name="pm_enabled">1</field>
+            <field name="pm_interval_type">mixed</field>
+            <field name="pm_interval_km">30000</field>
+            <field name="pm_interval_hours">1000</field>
+            <field name="pm_interval_days">180</field>
+            <field name="pm_due_advance_days">14</field>
+            <field name="pm_due_advance_km">800</field>
+            <field name="pm_due_advance_hours">50</field>
+            <field name="description">Template untuk transmission assembly.</field>
+        </record>
+
+        <record id="component_template_ecm_module" model="fleetone.component.template">
+            <field name="name">Engine Control Module</field>
+            <field name="code">TMP-ECM-001</field>
+            <field name="sequence">30</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="category_id" ref="component_category_electrical"/>
+            <field name="brand_id" ref="component_brand_bosch"/>
+            <field name="model_id" ref="component_model_bosch_ecm_x1"/>
+            <field name="manufacturer_part_no">BOS-ECM-X1</field>
+            <field name="internal_part_no">INT-ECM-0001</field>
+            <field name="serial_required">1</field>
+            <field name="track_installation">1</field>
+            <field name="warranty_policy_id" ref="component_warranty_ecm_hours"/>
+            <field name="warranty_months">18</field>
+            <field name="warranty_km">0</field>
+            <field name="warranty_hours">3000</field>
+            <field name="pm_enabled">1</field>
+            <field name="pm_interval_type">hours</field>
+            <field name="pm_interval_km">0</field>
+            <field name="pm_interval_hours">750</field>
+            <field name="pm_interval_days">0</field>
+            <field name="pm_due_advance_days">10</field>
+            <field name="pm_due_advance_km">0</field>
+            <field name="pm_due_advance_hours">50</field>
+            <field name="description">Template ECM untuk monitoring dan kontrol engine.</field>
+        </record>
+
+        <!-- =========================================================
+        Component Registries
+        ========================================================= -->
+        <record id="component_registry_engine_001" model="fleetone.component.registry">
+            <field name="name">REG-ENG-0001</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="owner_partner_id" ref="partner_component_vendor_cummins"/>
+            <field name="template_id" ref="component_template_engine_assy"/>
+            <field name="serial_no">CUM-ENG-240001</field>
+            <field name="manufacturer_part_no">CUM-ENG-ISX15-500</field>
+            <field name="internal_part_no">INT-ENG-0001</field>
+            <field name="barcode">ENG-BC-0001</field>
+            <field name="state">in_stock</field>
+            <field name="warranty_policy_id" ref="component_warranty_std_engine"/>
+            <field name="warranty_start_date">2026-01-15</field>
+            <field name="warranty_months">24</field>
+            <field name="warranty_limit_km">120000</field>
+            <field name="warranty_limit_hours">0</field>
+        </record>
+
+        <record id="component_registry_transmission_001" model="fleetone.component.registry">
+            <field name="name">REG-TRN-0001</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="owner_partner_id" ref="partner_component_vendor_allison"/>
+            <field name="template_id" ref="component_template_transmission_assy"/>
+            <field name="serial_no">ALL-TRN-240001</field>
+            <field name="manufacturer_part_no">ALL-TRN-4500</field>
+            <field name="internal_part_no">INT-TRN-0001</field>
+            <field name="barcode">TRN-BC-0001</field>
+            <field name="state">removed</field>
+            <field name="install_date">2024-01-10</field>
+            <field name="remove_date">2025-03-15</field>
+            <field name="install_note">Installed on operational vehicle in prior cycle.</field>
+            <field name="remove_note">Removed during overhaul cycle.</field>
+            <field name="install_odometer_km">120000</field>
+            <field name="remove_odometer_km">178500</field>
+            <field name="install_hours">2100</field>
+            <field name="remove_hours">3120</field>
+            <field name="warranty_policy_id" ref="component_warranty_std_transmission"/>
+            <field name="warranty_start_date">2024-01-10</field>
+            <field name="warranty_months">12</field>
+            <field name="warranty_limit_km">80000</field>
+            <field name="warranty_limit_hours">0</field>
+        </record>
+
+        <record id="component_registry_ecm_001" model="fleetone.component.registry">
+            <field name="name">REG-ECM-0001</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="owner_partner_id" ref="partner_component_workshop_internal"/>
+            <field name="template_id" ref="component_template_ecm_module"/>
+            <field name="serial_no">BOS-ECM-250001</field>
+            <field name="manufacturer_part_no">BOS-ECM-X1</field>
+            <field name="internal_part_no">INT-ECM-0001</field>
+            <field name="barcode">ECM-BC-0001</field>
+            <field name="state">draft</field>
+            <field name="warranty_policy_id" ref="component_warranty_ecm_hours"/>
+            <field name="warranty_start_date">2025-11-01</field>
+            <field name="warranty_months">18</field>
+            <field name="warranty_limit_km">0</field>
+            <field name="warranty_limit_hours">3000</field>
+        </record>
+
+        <!-- =========================================================
+        Component Events
+        ========================================================= -->
+        <record id="component_event_engine_create" model="fleetone.component.event">
+            <field name="name">EV-ENG-0001</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="template_id" ref="component_template_engine_assy"/>
+            <field name="registry_id" ref="component_registry_engine_001"/>
+            <field name="event_date">2026-01-15 08:30:00</field>
+            <field name="event_type">create</field>
+            <field name="description">Created / Registered</field>
+            <field name="external_reference">DOGFOOD-ENG-CREATE-001</field>
+            <field name="parts_cost">0.0</field>
+            <field name="labor_cost">0.0</field>
+            <field name="other_cost">0.0</field>
+        </record>
+
+        <record id="component_event_engine_receive" model="fleetone.component.event">
+            <field name="name">EV-ENG-0002</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="template_id" ref="component_template_engine_assy"/>
+            <field name="registry_id" ref="component_registry_engine_001"/>
+            <field name="event_date">2026-01-16 10:00:00</field>
+            <field name="event_type">receive</field>
+            <field name="description">Received / In Stock</field>
+            <field name="external_reference">GRN-ENG-2026-001</field>
+            <field name="parts_cost">450000000.0</field>
+            <field name="labor_cost">0.0</field>
+            <field name="other_cost">2500000.0</field>
+        </record>
+
+        <record id="component_event_transmission_inspect" model="fleetone.component.event">
+            <field name="name">EV-TRN-0001</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="template_id" ref="component_template_transmission_assy"/>
+            <field name="registry_id" ref="component_registry_transmission_001"/>
+            <field name="event_date">2025-02-10 14:00:00</field>
+            <field name="event_type">inspect</field>
+            <field name="description">Inspection before removal</field>
+            <field name="odometer_km">176000</field>
+            <field name="hour_meter">3050</field>
+            <field name="parts_cost">0.0</field>
+            <field name="labor_cost">850000.0</field>
+            <field name="other_cost">150000.0</field>
+            <field name="external_reference">INSP-TRN-2025-010</field>
+        </record>
+
+        <record id="component_event_transmission_failure" model="fleetone.component.event">
+            <field name="name">EV-TRN-0002</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="template_id" ref="component_template_transmission_assy"/>
+            <field name="registry_id" ref="component_registry_transmission_001"/>
+            <field name="event_date">2025-03-10 16:15:00</field>
+            <field name="event_type">failure</field>
+            <field name="description">Transmission slip detected</field>
+            <field name="odometer_km">178200</field>
+            <field name="hour_meter">3110</field>
+            <field name="parts_cost">4500000.0</field>
+            <field name="labor_cost">1750000.0</field>
+            <field name="other_cost">300000.0</field>
+            <field name="external_reference">FAIL-TRN-2025-003</field>
+        </record>
+
+        <record id="component_event_ecm_note" model="fleetone.component.event">
+            <field name="name">EV-ECM-0001</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="template_id" ref="component_template_ecm_module"/>
+            <field name="registry_id" ref="component_registry_ecm_001"/>
+            <field name="event_date">2025-11-02 09:00:00</field>
+            <field name="event_type">note</field>
+            <field name="description">Initial bench test note</field>
+            <field name="parts_cost">0.0</field>
+            <field name="labor_cost">250000.0</field>
+            <field name="other_cost">0.0</field>
+            <field name="external_reference">NOTE-ECM-2025-001</field>
+        </record>
+
+        <!-- =========================================================
+        Component Meter Readings
+        ========================================================= -->
+        <record id="component_meter_trn_hours_001" model="fleetone.component.meter">
+            <field name="name">MTR-TRN-H-0001</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="registry_id" ref="component_registry_transmission_001"/>
+            <field name="meter_type">hours</field>
+            <field name="reading_date">2024-06-01 08:00:00</field>
+            <field name="value">2400</field>
+            <field name="source">manual</field>
+            <field name="user_id" ref="base.user_admin"/>
+        </record>
+
+        <record id="component_meter_trn_hours_002" model="fleetone.component.meter">
+            <field name="name">MTR-TRN-H-0002</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="registry_id" ref="component_registry_transmission_001"/>
+            <field name="meter_type">hours</field>
+            <field name="reading_date">2024-12-15 08:00:00</field>
+            <field name="value">2890</field>
+            <field name="source">workshop</field>
+            <field name="user_id" ref="base.user_admin"/>
+        </record>
+
+        <record id="component_meter_trn_hours_003" model="fleetone.component.meter">
+            <field name="name">MTR-TRN-H-0003</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="registry_id" ref="component_registry_transmission_001"/>
+            <field name="meter_type">hours</field>
+            <field name="reading_date">2025-03-10 10:00:00</field>
+            <field name="value">3110</field>
+            <field name="source">workshop</field>
+            <field name="user_id" ref="base.user_admin"/>
+        </record>
+
+        <record id="component_meter_trn_km_001" model="fleetone.component.meter">
+            <field name="name">MTR-TRN-KM-0001</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="registry_id" ref="component_registry_transmission_001"/>
+            <field name="meter_type">km</field>
+            <field name="reading_date">2024-06-01 08:05:00</field>
+            <field name="value">135500</field>
+            <field name="source">manual</field>
+            <field name="user_id" ref="base.user_admin"/>
+        </record>
+
+        <record id="component_meter_trn_km_002" model="fleetone.component.meter">
+            <field name="name">MTR-TRN-KM-0002</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="registry_id" ref="component_registry_transmission_001"/>
+            <field name="meter_type">km</field>
+            <field name="reading_date">2025-03-10 10:05:00</field>
+            <field name="value">178200</field>
+            <field name="source">workshop</field>
+            <field name="user_id" ref="base.user_admin"/>
+        </record>
+
+        <record id="component_meter_ecm_runtime_001" model="fleetone.component.meter">
+            <field name="name">MTR-ECM-RT-0001</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="registry_id" ref="component_registry_ecm_001"/>
+            <field name="meter_type">runtime</field>
+            <field name="reading_date">2025-11-03 11:00:00</field>
+            <field name="value">12</field>
+            <field name="source">manual</field>
+            <field name="user_id" ref="base.user_admin"/>
+        </record>
+
+        <record id="component_meter_ecm_other_001" model="fleetone.component.meter">
+            <field name="name">MTR-ECM-OT-0001</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="registry_id" ref="component_registry_ecm_001"/>
+            <field name="meter_type">other</field>
+            <field name="meter_label">Bench Cycle</field>
+            <field name="reading_date">2025-11-03 11:30:00</field>
+            <field name="value">3</field>
+            <field name="source">manual</field>
+            <field name="user_id" ref="base.user_admin"/>
+        </record>
+
+        <!-- =========================================================
+        IR Attachments
+        ========================================================= -->
+        <record id="ir_attachment_component_template_engine_manual" model="ir.attachment">
+            <field name="name">engine_manual_link.pdf</field>
+            <field name="type">url</field>
+            <field name="url">https://example.com/docs/engine_manual_link.pdf</field>
+        </record>
+
+        <record id="ir_attachment_component_registry_invoice" model="ir.attachment">
+            <field name="name">registry_engine_invoice.pdf</field>
+            <field name="type">url</field>
+            <field name="url">https://example.com/docs/registry_engine_invoice.pdf</field>
+        </record>
+
+        <record id="ir_attachment_component_event_failure_report" model="ir.attachment">
+            <field name="name">failure_report_transmission.pdf</field>
+            <field name="type">url</field>
+            <field name="url">https://example.com/docs/failure_report_transmission.pdf</field>
+        </record>
+
+        <!-- =========================================================
+        Component Attachments
+        ========================================================= -->
+        <record id="component_attachment_template_engine_manual" model="fleetone.component.attachment">
+            <field name="name">Engine Manual Datasheet</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="template_id" ref="component_template_engine_assy"/>
+            <field name="document_type">manual</field>
+            <field name="document_date">2026-01-15</field>
+            <field name="reference">DOC-TMP-ENG-001</field>
+            <field name="partner_id" ref="partner_component_vendor_cummins"/>
+            <field name="description">Datasheet umum untuk template engine assembly.</field>
+            <field name="attachment_id" ref="ir_attachment_component_template_engine_manual"/>
+        </record>
+
+        <record id="component_attachment_registry_engine_invoice" model="fleetone.component.attachment">
+            <field name="name">Engine Purchase Invoice</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="registry_id" ref="component_registry_engine_001"/>
+            <field name="template_id" ref="component_template_engine_assy"/>
+            <field name="document_type">invoice</field>
+            <field name="document_date">2026-01-16</field>
+            <field name="reference">INV-ENG-2026-001</field>
+            <field name="partner_id" ref="partner_component_vendor_cummins"/>
+            <field name="description">Invoice pembelian unit engine registry.</field>
+            <field name="attachment_id" ref="ir_attachment_component_registry_invoice"/>
+        </record>
+
+        <record id="component_attachment_event_failure_report" model="fleetone.component.attachment">
+            <field name="name">Transmission Failure Report</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="event_id" ref="component_event_transmission_failure"/>
+            <field name="registry_id" ref="component_registry_transmission_001"/>
+            <field name="template_id" ref="component_template_transmission_assy"/>
+            <field name="document_type">inspection</field>
+            <field name="document_date">2025-03-10</field>
+            <field name="reference">RPT-TRN-FAIL-001</field>
+            <field name="partner_id" ref="partner_component_workshop_internal"/>
+            <field name="description">Failure analysis report untuk transmission.</field>
+            <field name="attachment_id" ref="ir_attachment_component_event_failure_report"/>
+        </record>
+
+    </data>
+</odoo>

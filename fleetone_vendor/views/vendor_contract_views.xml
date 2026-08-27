@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_fleetone_vendor_contract" model="ir.actions.act_window">
+        <field name="name">Vendor Contracts</field>
+        <field name="res_model">fleetone.vendor.contract</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_current': 1}</field>
+    </record>
+
+    <record id="view_fleetone_vendor_contract_search" model="ir.ui.view">
+        <field name="name">fleetone.vendor.contract.search</field>
+        <field name="model">fleetone.vendor.contract</field>
+        <field name="arch" type="xml">
+            <search string="Vendor Contracts">
+                <field name="contract_code"/>
+                <field name="name"/>
+                <field name="vendor_id"/>
+                <field name="reference"/>
+                <field name="service_scope"/>
+                <separator/>
+                <filter name="filter_current" string="Current" domain="[('state','in',('draft','active','suspended'))]"/>
+                <filter name="filter_active" string="Active" domain="[('state','=','active')]"/>
+                <filter name="filter_draft" string="Draft" domain="[('state','=','draft')]"/>
+                <filter name="filter_expired" string="Expired" domain="[('state','=','expired')]"/>
+                <filter name="filter_terminated" string="Terminated" domain="[('state','=','terminated')]"/>
+                <filter name="filter_auto_renew" string="Auto Renew" domain="[('auto_renew','=',True)]"/>
+                <group>
+                    <filter name="group_vendor" string="Vendor" context="{'group_by':'vendor_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by':'state'}"/>
+                    <filter name="group_scope" string="Scope" context="{'group_by':'service_scope'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_vendor_contract_list" model="ir.ui.view">
+        <field name="name">fleetone.vendor.contract.list</field>
+        <field name="model">fleetone.vendor.contract</field>
+        <field name="arch" type="xml">
+            <list string="Vendor Contracts" default_order="date_start desc, id desc"
+                  decoration-success="state == 'active'"
+                  decoration-warning="state == 'suspended'"
+                  decoration-muted="state in ('expired','terminated')">
+                <field name="contract_code"/>
+                <field name="name"/>
+                <field name="vendor_id"/>
+                <field name="state"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="renewal_date" optional="show"/>
+                <field name="service_scope"/>
+                <field name="sla_enabled" optional="hide"/>
+                <field name="contract_value" optional="show"/>
+                <field name="auto_renew" optional="hide"/>
+                <field name="company_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_vendor_contract_line_list" model="ir.ui.view">
+        <field name="name">fleetone.vendor.contract.line.list</field>
+        <field name="model">fleetone.vendor.contract.line</field>
+        <field name="arch" type="xml">
+            <list string="Contract Lines" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="service_scope" readonly="1"/>
+                <field name="qty"/>
+                <field name="uom_text"/>
+                <field name="price_unit"/>
+                <field name="subtotal" readonly="1"/>
+                <button name="action_duplicate_line" type="object" icon="fa-copy" title="Duplicate line"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_vendor_contract_form" model="ir.ui.view">
+        <field name="name">fleetone.vendor.contract.form</field>
+        <field name="model">fleetone.vendor.contract</field>
+        <field name="arch" type="xml">
+            <form string="Vendor Contract">
+                <header>
+                    <button name="action_set_draft" type="object" string="Set Draft"
+                            groups="fleetone_base.group_fleetone_manager"
+                            invisible="state == 'draft'"/>
+                    <button name="action_activate" type="object" string="Activate" class="btn-primary"
+                            groups="fleetone_base.group_fleetone_manager"
+                            invisible="state == 'active'"/>
+                    <button name="action_suspend" type="object" string="Suspend"
+                            groups="fleetone_base.group_fleetone_manager"
+                            invisible="state != 'active'"/>
+                    <button name="action_expire" type="object" string="Mark Expired"
+                            groups="fleetone_base.group_fleetone_manager"
+                            invisible="state in ('expired','terminated')"/>
+                    <button name="action_renew_copy" type="object" string="Renew"
+                            groups="fleetone_base.group_fleetone_manager"
+                            invisible="state not in ('active','expired')"/>
+                    <button name="action_terminate" type="object" string="Terminate" class="btn-secondary"
+                            groups="fleetone_base.group_fleetone_manager"
+                            invisible="state == 'terminated'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,suspended,expired,terminated"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-paperclip">
+                            <field name="document_count" widget="statinfo" string="Documents"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                        <h2><field name="contract_code" placeholder="Contract code"/></h2>
+                    </div>
+                    <group>
+                        <group string="Vendor">
+                            <field name="company_id"/>
+                            <field name="vendor_id"/>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="reference"/>
+                        </group>
+                        <group string="Lifecycle">
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="renewal_date"/>
+                            <field name="auto_renew"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Commercial">
+                            <group>
+                                <group>
+                                    <field name="contract_value"/>
+                                    <field name="payment_term_id"/>
+                                    <field name="price_level_id"/>
+                                    <field name="tax_note"/>
+                                </group>
+                                <group>
+                                    <field name="labor_rate"/>
+                                    <field name="parts_markup_pct"/>
+                                    <field name="discount_pct"/>
+                                    <field name="warranty_days"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Service &amp; SLA">
+                            <group>
+                                <group>
+                                    <field name="service_scope"/>
+                                    <field name="sla_enabled"/>
+                                    <field name="sla_response_hours" invisible="not sla_enabled"/>
+                                    <field name="sla_resolution_hours" invisible="not sla_enabled"/>
+                                </group>
+                                <group>
+                                    <field name="kpi_target_rating"/>
+                                    <field name="kpi_notes"/>
+                                </group>
+                            </group>
+                            <field name="covered_unit_ids" widget="many2many_tags"/>
+                            <field name="scope_notes"/>
+                        </page>
+                        <page string="Contract Lines">
+                            <field name="line_ids" context="{'default_contract_id': id}">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="qty"/>
+                                    <field name="uom_text"/>
+                                    <field name="price_unit"/>
+                                    <field name="subtotal" readonly="1"/>
+                                    <button name="action_duplicate_line" type="object" icon="fa-copy" title="Duplicate line"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Contact">
+                            <group>
+                                <field name="vendor_contact_phone"/>
+                                <field name="vendor_contact_mobile"/>
+                                <field name="vendor_contact_email"/>
+                            </group>
+                        </page>
+                        <page string="Termination" invisible="state != 'terminated'">
+                            <group>
+                                <field name="termination_date"/>
+                                <field name="termination_reason"/>
+                            </group>
+                        </page>
+                        <page string="Audit Snapshot">
+                            <field name="pricing_snapshot_json" readonly="1"/>
+                            <field name="internal_notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_vendor_contract_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="10"/><field name="view_mode">list</field>
+        <field name="view_id" ref="view_fleetone_vendor_contract_list"/>
+        <field name="act_window_id" ref="action_fleetone_vendor_contract"/>
+    </record>
+    <record id="action_fleetone_vendor_contract_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="20"/><field name="view_mode">form</field>
+        <field name="view_id" ref="view_fleetone_vendor_contract_form"/>
+        <field name="act_window_id" ref="action_fleetone_vendor_contract"/>
+    </record>
+</odoo>

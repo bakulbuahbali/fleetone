@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fleetone_assignment_root"
+              name="Assignments"
+              parent="fleetone_base.menu_fleetone_root"
+              sequence="260"
+              groups="fleetone_assignment.group_fleetone_assignment_viewer"/>
+
+    <menuitem id="menu_fleetone_assignment_operations"
+              name="Operations"
+              parent="menu_fleetone_assignment_root"
+              sequence="10"/>
+    <menuitem id="menu_fleetone_assignments"
+              name="Assignments"
+              parent="menu_fleetone_assignment_operations"
+              action="action_assignment"
+              sequence="10"/>
+    <menuitem id="menu_fleetone_assignment_lines"
+              name="Unit / Driver Lines"
+              parent="menu_fleetone_assignment_operations"
+              action="action_assignment_line"
+              sequence="20"/>
+    <menuitem id="menu_fleetone_driver_assignment_periods"
+              name="Unit / Driver Periods"
+              parent="menu_fleetone_assignment_operations"
+              action="action_driver_assignment"
+              sequence="30"/>
+    <menuitem id="menu_fleetone_assignment_history"
+              name="Audit History"
+              parent="menu_fleetone_assignment_operations"
+              action="action_assignment_history"
+              sequence="40"
+              groups="fleetone_assignment.group_fleetone_assignment_auditor,fleetone_assignment.group_fleetone_assignment_manager"/>
+
+    <menuitem id="menu_fleetone_assignment_configuration"
+              name="Configuration"
+              parent="menu_fleetone_assignment_root"
+              sequence="90"
+              groups="fleetone_assignment.group_fleetone_assignment_manager"/>
+    <menuitem id="menu_fleetone_assignment_types"
+              name="Assignment Types"
+              parent="menu_fleetone_assignment_configuration"
+              action="action_assignment_type"
+              sequence="10"/>
+    <menuitem id="menu_fleetone_assignment_policies"
+              name="Assignment Policies"
+              parent="menu_fleetone_assignment_configuration"
+              action="action_assignment_policy"
+              sequence="20"/>
+    <menuitem id="menu_fleetone_assignment_rules"
+              name="Selection Rules"
+              parent="menu_fleetone_assignment_configuration"
+              action="action_assignment_rule"
+              sequence="30"/>
+    <menuitem id="menu_fleetone_assignment_stages"
+              name="Display Stages"
+              parent="menu_fleetone_assignment_configuration"
+              action="action_assignment_stage"
+              sequence="40"/>
+</odoo>
+

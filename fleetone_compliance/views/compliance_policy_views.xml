@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="view_compliance_policy_search" model="ir.ui.view">
+    <field name="name">fleetone.compliance.policy.search</field>
+    <field name="model">fleetone.compliance.policy</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <field name="code"/>
+        <field name="version"/>
+        <field name="category_id"/>
+        <field name="policy_type"/>
+        <field name="owner_user_id"/>
+        <field name="effective_date"/>
+        <field name="review_date"/>
+        <filter name="active_policy" string="Active Policies" domain="[('state','=','active')]"/>
+        <filter name="review_due" string="Review Due" domain="[('review_date','&lt;=',context_today()),('state','=','active')]"/>
+        <group>
+          <filter name="group_state" string="Status" context="{'group_by':'state'}"/>
+          <filter name="group_type" string="Policy Type" context="{'group_by':'policy_type'}"/>
+          <filter name="group_category" string="Category" context="{'group_by':'category_id'}"/>
+          <filter name="group_owner" string="Owner" context="{'group_by':'owner_user_id'}"/>
+          <filter name="group_company" string="Company" context="{'group_by':'company_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="view_compliance_policy_list" model="ir.ui.view">
+    <field name="name">fleetone.compliance.policy.list</field>
+    <field name="model">fleetone.compliance.policy</field>
+    <field name="arch" type="xml">
+      <list string="Compliance Policies &amp; SOPs" decoration-success="state == 'active'" decoration-warning="state == 'approved'" decoration-muted="state in ('superseded','retired')">
+        <field name="code"/>
+        <field name="version"/>
+        <field name="name"/>
+        <field name="policy_type" widget="badge"/>
+        <field name="category_id"/>
+        <field name="effective_date"/>
+        <field name="review_date"/>
+        <field name="owner_user_id"/>
+        <field name="state" widget="badge"/>
+        <field name="company_id" optional="hide"/>
+        <field name="active" optional="hide"/>
+        <button name="action_new_version" type="object" icon="fa-copy" title="New Version" groups="fleetone_compliance.group_fleetone_compliance_manager"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_compliance_policy_form" model="ir.ui.view">
+    <field name="name">fleetone.compliance.policy.form</field>
+    <field name="model">fleetone.compliance.policy</field>
+    <field name="arch" type="xml">
+      <form string="Compliance Policy / SOP">
+        <header>
+          <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'draft'" groups="fleetone_compliance.group_fleetone_compliance_manager"/>
+          <button name="action_activate" type="object" string="Activate" class="btn-primary" invisible="state != 'approved'" groups="fleetone_compliance.group_fleetone_compliance_manager"/>
+          <button name="action_supersede" type="object" string="Supersede" invisible="state != 'active'" groups="fleetone_compliance.group_fleetone_compliance_manager"/>
+          <button name="action_retire" type="object" string="Retire" invisible="state not in ('approved','active','superseded')" groups="fleetone_compliance.group_fleetone_compliance_manager"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,approved,active,superseded,retired"/>
+        </header>
+        <sheet>
+          <div class="oe_title">
+            <label for="name"/>
+            <h1>
+              <field name="name"/>
+            </h1>
+            <h2><field name="code"/> — Version <field name="version"/></h2>
+          </div>
+          <group>
+            <group string="Controlled Identity">
+              <field name="company_id"/>
+              <field name="category_id"/>
+              <field name="policy_type"/>
+              <field name="owner_user_id"/>
+              <field name="active"/>
+            </group>
+            <group string="Publication">
+              <field name="effective_date"/>
+              <field name="review_date"/>
+              <field name="approver_user_id" readonly="1"/>
+              <field name="approved_at" readonly="1"/>
+            </group>
+          </group>
+          <div class="d-flex gap-2 my-2">
+            <button name="action_new_version" type="object" string="Create New Version" class="btn btn-secondary" icon="fa-copy" groups="fleetone_compliance.group_fleetone_compliance_manager"/>
+          </div>
+          <notebook>
+            <page string="Purpose">
+              <field name="purpose"/>
+            </page>
+            <page string="Controlled Content">
+              <field name="content" widget="html"/>
+            </page>
+            <page string="Version Notes">
+              <field name="change_summary"/>
+              <field name="attachment_ids" widget="many2many_binary"/>
+            </page>
+          </notebook>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="action_compliance_policy" model="ir.actions.act_window">
+    <field name="name">Policies &amp; SOPs</field>
+    <field name="res_model">fleetone.compliance.policy</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_compliance_policy_search"/>
+  </record>
+</odoo>

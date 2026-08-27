@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Vendor Alpha: history entries -->
+        <record id="fleetone_vendor_history_demo_alpha_001" model="fleetone.vendor.history">
+            <field name="vendor_id" ref="fleetone_vendor_demo_alpha"/>
+            <field name="date">2025-01-10 09:15:00</field>
+        </record>
+
+        <record id="fleetone_vendor_history_demo_alpha_002" model="fleetone.vendor.history">
+            <field name="vendor_id" ref="fleetone_vendor_demo_alpha"/>
+            <field name="date">2025-02-02 13:20:00</field>
+        </record>
+
+        <!-- Vendor Beta: history entries -->
+        <record id="fleetone_vendor_history_demo_beta_001" model="fleetone.vendor.history">
+            <field name="vendor_id" ref="fleetone_vendor_demo_beta"/>
+            <field name="date">2025-03-05 10:00:00</field>
+        </record>
+
+    </data>
+</odoo>

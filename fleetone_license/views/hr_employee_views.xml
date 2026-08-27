@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_employee_view_form_inherit_fleetone_license" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.fleetone.license</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="fleetone_license_cert.hr_employee_view_form_inherit_license_cert"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_fleetone_employee_licenses" type="object" class="oe_stat_button" icon="fa-archive"
+                        groups="fleetone_license.group_vehicle_license_user"
+                        invisible="fleetone_employee_license_count == 0">
+                    <field name="fleetone_employee_license_count" widget="statinfo" string="All Evidence"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

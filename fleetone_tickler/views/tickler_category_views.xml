@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_tickler_category_search" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.tickler.category.search</field>
+        <field name="model">fleetone.vehicle.tickler.category</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="code"/><field name="name"/><field name="company_id"/>
+                <filter name="active" string="Active" domain="[('active','=',True)]"/>
+                <filter name="archived" string="Archived" domain="[('active','=',False)]"/>
+                <group><filter name="company" string="Company" context="{'group_by':'company_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="view_fleetone_tickler_category_list" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.tickler.category.list</field>
+        <field name="model">fleetone.vehicle.tickler.category</field>
+        <field name="arch" type="xml">
+            <list string="Tickler Categories" default_order="sequence,code" multi_edit="1">
+                <field name="sequence" widget="handle"/><field name="code"/><field name="name"/><field name="company_id" optional="show"/><field name="active" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_fleetone_tickler_category_form" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.tickler.category.form</field>
+        <field name="model">fleetone.vehicle.tickler.category</field>
+        <field name="arch" type="xml">
+            <form string="Tickler Category">
+                <sheet><div class="oe_title"><label for="name"/><h1><field name="name" placeholder="Category name"/></h1></div>
+                    <group><group><field name="code"/><field name="sequence"/><field name="active"/></group><group><field name="company_id"/><field name="color" widget="color_picker"/></group></group>
+                    <group><field name="description" placeholder="When should this category be used?"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_fleetone_tickler_category" model="ir.actions.act_window">
+        <field name="name">Tickler Categories</field><field name="res_model">fleetone.vehicle.tickler.category</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_fleetone_tickler_category_search"/>
+    </record>
+</odoo>
+

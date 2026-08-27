@@ -1,0 +1,14 @@
+FLEETONE_VIOLATION_NEGATIVE_GUARDRAIL_VALIDATION
+DIGIT_BACKUP: PASS — return=1; FAIL: Digit-prefixed backup artifact is forbidden: 0_runtime_backup.py
+LEGACY_SQL_CONSTRAINT: PASS — return=1; FAIL: Legacy _sql_constraints is forbidden: models/common.py
+LATER_ADDON_DEPENDENCY: PASS — return=1; FAIL: Later FleetOne dependency forbidden for addon #29: fleetone_tool_inventory
+DRIVER_HANDOFF_FIELD_LOSS: PASS — return=1; FAIL: Driver #7 violation handoff fields missing: ['notes']
+DRIVER_HANDOFF_METHOD_LOSS: PASS — return=1; FAIL: Driver #7 violation handoff methods missing: ['action_mark_paid']
+LINE_HANDOFF_FIELD_LOSS: PASS — return=1; FAIL: Driver #7 violation-line handoff fields missing: ['is_payroll_deduct']
+TRACKER_BRIDGE_LOSS: PASS — return=1; FAIL: Tracker Violation bridge contract missing token: def _prepare_violation_bridge_payload
+ODOO19_SEARCH_GROUP: PASS — return=1; FAIL: Odoo 19 search <group> invalid attrs ['string']: views/driver_violation_views.xml model=fleetone.driver.violation
+POSTGRES_IDENTIFIER: PASS — return=1; FAIL: PostgreSQL identifier >63 bytes (m2m): this_relation_name_is_deliberately_far_too_long_for_postgresql_identifier_safety_violation
+INLINE_CHILD_FIELD: PASS — return=1; FAIL: Inline relational child field 'nonexistent_child_field' does not exist on 'fleetone.driver.violation.line': views/driver_violation_views.xml
+PUBLIC_CONTROLLER: PASS — return=1; FAIL: Controller package is forbidden: no proven public/portal API is owned by addon #29
+NEGATIVE_FAILURE_CLASSES: 11
+NEGATIVE_GUARDRAIL_VALIDATION: PASS

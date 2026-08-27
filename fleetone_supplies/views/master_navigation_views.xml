@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Supplies history belongs to the Supplies owner; these are navigation only. -->
+    <record id="view_fleetone_driver_form_inherit_supplies" model="ir.ui.view">
+        <field name="name">fleetone.driver.form.inherit.supplies</field>
+        <field name="model">fleetone.driver</field>
+        <field name="inherit_id" ref="fleetone_driver.view_fleetone_driver_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_supplies_issues" type="object"
+                        class="oe_stat_button" icon="fa-shopping-basket"
+                        groups="fleetone_supplies.group_fleetone_supplies_viewer">
+                    <field name="supplies_issue_count" widget="statinfo" string="Supplies Issues"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_fleetone_part_form_inherit_supplies" model="ir.ui.view">
+        <field name="name">fleetone.part.form.inherit.supplies</field>
+        <field name="model">fleetone.part</field>
+        <field name="inherit_id" ref="fleetone_inventory.view_fleetone_part_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_supplies_issue_lines" type="object"
+                        class="oe_stat_button" icon="fa-shopping-basket"
+                        groups="fleetone_supplies.group_fleetone_supplies_viewer">
+                    <field name="supplies_issue_line_count" widget="statinfo" string="Supplies Issues"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_fleet_vehicle_form_inherit_supplies" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.inherit.supplies</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleetone_inventory.fleet_vehicle_view_form_inherit_fleetone_inventory"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_fleetone_supplies_issues" type="object"
+                        class="oe_stat_button" icon="fa-shopping-basket"
+                        invisible="not fleetone_unit_id"
+                        groups="fleetone_supplies.group_fleetone_supplies_viewer">
+                    <field name="fleetone_supplies_issue_count" widget="statinfo" string="Supplies Issues"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

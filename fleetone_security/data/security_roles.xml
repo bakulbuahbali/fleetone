@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="role_security_auditor" model="fleetone.security.role">
+            <field name="name">Security Auditor</field>
+            <field name="code">security_auditor</field>
+            <field name="level">readonly</field>
+            <field name="is_global">True</field>
+            <field name="group_ids" eval="[Command.set([ref('fleetone_security.group_fleetone_security_auditor')])]"/>
+            <field name="description">Read-only security review and immutable audit access.</field>
+        </record>
+        <record id="role_security_manager" model="fleetone.security.role">
+            <field name="name">Security Manager</field>
+            <field name="code">security_manager</field>
+            <field name="level">manager</field>
+            <field name="is_global">True</field>
+            <field name="group_ids" eval="[Command.set([ref('fleetone_security.group_fleetone_security_manager')])]"/>
+            <field name="description">Manages FleetOne role assignments and access-review workflow.</field>
+        </record>
+        <record id="role_security_admin" model="fleetone.security.role">
+            <field name="name">Security Administrator</field>
+            <field name="code">security_admin</field>
+            <field name="level">admin</field>
+            <field name="is_global">True</field>
+            <field name="group_ids" eval="[Command.set([ref('fleetone_security.group_fleetone_security_admin')])]"/>
+            <field name="description">Administers FleetOne Security without automatically granting Odoo Settings administration.</field>
+        </record>
+    </data>
+</odoo>

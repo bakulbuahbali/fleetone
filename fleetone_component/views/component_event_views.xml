@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+
+        <!-- =========================================================
+             Form View
+             ========================================================= -->
+        <record id="fleetone_component_event_view_form" model="ir.ui.view">
+            <field name="name">fleetone.component.event.view.form</field>
+            <field name="model">fleetone.component.event</field>
+            <field name="arch" type="xml">
+                <form string="Component Event">
+                    <sheet>
+
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_registry"
+                                    type="object"
+                                    class="oe_stat_button"
+                                    icon="fa-cube"
+                                    string="Component Registry"/>
+                        </div>
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                            <div class="text-muted">
+                                <field name="display_name_full" readonly="1"/>
+                            </div>
+                        </div>
+
+                        <group>
+                            <group>
+                                <field name="active"/>
+                                <field name="event_date"/>
+                                <field name="event_type"/>
+                                <field name="description"/>
+                                <field name="external_reference"/>
+                            </group>
+                            <group>
+                                <field name="company_id"/>
+                                <field name="user_id"/>
+                                <field name="currency_id"/>
+                            </group>
+                        </group>
+
+                        <group>
+                            <group string="Component Links">
+                                <field name="template_id"/>
+                                <field name="registry_id"/>
+                                <field name="vehicle_id"/>
+                                <field name="replaced_registry_id"/>
+                                <field name="linked_document_ref"/>
+                            </group>
+                            <group string="Meter Snapshot">
+                                <field name="odometer_km"/>
+                                <field name="hour_meter"/>
+                            </group>
+                        </group>
+
+                        <group>
+                            <group string="Cost Snapshot">
+                                <field name="parts_cost"/>
+                                <field name="labor_cost"/>
+                                <field name="other_cost"/>
+                                <field name="total_cost" readonly="1"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page name="details" string="Details">
+                                <field name="note"/>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             List View
+             ========================================================= -->
+        <record id="fleetone_component_event_view_list" model="ir.ui.view">
+            <field name="name">fleetone.component.event.view.list</field>
+            <field name="model">fleetone.component.event</field>
+            <field name="arch" type="xml">
+                <list string="Component Events" default_order="event_date desc, id desc">
+                    <field name="name"/>
+                    <field name="event_date"/>
+                    <field name="event_type"/>
+                    <field name="template_id"/>
+                    <field name="registry_id"/>
+                    <field name="vehicle_id"/>
+                    <field name="description"/>
+                    <field name="currency_id" column_invisible="1"/>
+                    <field name="total_cost" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                    <field name="company_id"/>
+                    <field name="user_id"/>
+                    <field name="active" optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             Search View
+             ========================================================= -->
+        <record id="fleetone_component_event_view_search" model="ir.ui.view">
+            <field name="name">fleetone.component.event.view.search</field>
+            <field name="model">fleetone.component.event</field>
+            <field name="arch" type="xml">
+                <search string="Search Component Events">
+                    <field name="name"/>
+                    <field name="event_type"/>
+                    <field name="event_date"/>
+                    <field name="template_id"/>
+                    <field name="registry_id"/>
+                    <field name="vehicle_id"/>
+                    <separator/>
+                    <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+                    <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                    <filter name="filter_install" string="Installed" domain="[('event_type', '=', 'install')]"/>
+                    <filter name="filter_remove" string="Removed" domain="[('event_type', '=', 'remove')]"/>
+                    <filter name="filter_replace" string="Replaced" domain="[('event_type', '=', 'replace')]"/>
+                    <filter name="filter_failure" string="Failure" domain="[('event_type', '=', 'failure')]"/>
+                    <filter name="filter_scrap" string="Scrapped" domain="[('event_type', '=', 'scrap')]"/>
+                    <group>
+                        <filter name="group_by_event_type" string="Event Type" context="{'group_by': 'event_type'}"/>
+                        <filter name="group_by_event_date" string="Event Date" context="{'group_by': 'event_date'}"/>
+                        <filter name="group_by_template" string="Component Template" context="{'group_by': 'template_id'}"/>
+                        <filter name="group_by_registry" string="Component Registry" context="{'group_by': 'registry_id'}"/>
+                        <filter name="group_by_vehicle" string="Vehicle" context="{'group_by': 'vehicle_id'}"/>
+                        <filter name="group_by_user" string="Recorded By" context="{'group_by': 'user_id'}"/>
+                        <filter name="group_by_company" string="Company" context="{'group_by': 'company_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             Action
+             ========================================================= -->
+        <record id="fleetone_component_event_action" model="ir.actions.act_window">
+            <field name="name">Component Events</field>
+            <field name="res_model">fleetone.component.event</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="fleetone_component_event_view_search"/>
+            <field name="help" type="html">
+                <p>Create and manage component lifecycle events.</p>
+            </field>
+        </record>
+
+    </data>
+
+</odoo>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fleet_vehicle_view_form_inherit_fleetone_pm" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.inherit.fleetone.pm</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleetone_vehicle.fleet_vehicle_view_form_inherit_fleetone_vehicle"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_fleetone_sync_pm_schedule" type="object" string="Create / Update PM Schedule" class="btn-secondary" invisible="not fleetone_unit_id or not fleetone_pm_group_id" groups="fleetone_pm.group_fleetone_pm_manager"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_fleetone_open_pm_schedules" type="object" class="oe_stat_button" icon="fa-calendar" groups="fleetone_pm.group_fleetone_pm_viewer">
+                    <field name="fleetone_pm_schedule_count" widget="statinfo" string="PM Schedules"/>
+                </button>
+                <button name="action_fleetone_open_due_pm" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" groups="fleetone_pm.group_fleetone_pm_viewer">
+                    <field name="fleetone_pm_due_count" widget="statinfo" string="Due PM"/>
+                </button>
+                <button name="action_fleetone_open_pm_history" type="object" class="oe_stat_button" icon="fa-history" groups="fleetone_pm.group_fleetone_pm_viewer">
+                    <field name="fleetone_pm_completion_count" widget="statinfo" string="PM History"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='fleetone_pm_group_id']" position="attributes">
+                <attribute name="groups">fleetone_pm.group_fleetone_pm_user</attribute>
+            </xpath>
+            <xpath expr="//field[@name='fleetone_pm_group_id']" position="after">
+                <field name="fleetone_pm_group_id" readonly="1" groups="!fleetone_pm.group_fleetone_pm_user"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Preventive Maintenance" name="fleetone_pm_control" groups="fleetone_pm.group_fleetone_pm_viewer">
+                    <group>
+                        <group string="PM Assignment">
+                            <field name="fleetone_pm_group_id" readonly="1"/>
+                            <field name="fleetone_pm_schedule_count" readonly="1"/>
+                            <field name="fleetone_pm_due_count" readonly="1"/>
+                            <field name="fleetone_pm_overdue_count" readonly="1"/>
+                            <field name="fleetone_pm_completion_count" readonly="1"/>
+                        </group>
+                        <group string="Operations">
+                            <div class="d-flex flex-column gap-2">
+                                <button name="action_fleetone_open_due_pm" type="object" string="Open Due PM" class="btn-primary"/>
+                                <button name="action_fleetone_open_pm_schedules" type="object" string="Open All PM Schedules" class="btn-secondary"/>
+                                <button name="action_fleetone_open_pm_history" type="object" string="Open PM History" class="btn-secondary"/>
+                                <button name="action_fleetone_sync_pm_schedule" type="object" string="Synchronize from PM Group" class="btn-link" groups="fleetone_pm.group_fleetone_pm_manager" invisible="not fleetone_pm_group_id"/>
+                            </div>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

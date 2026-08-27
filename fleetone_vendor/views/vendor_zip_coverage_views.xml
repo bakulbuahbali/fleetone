@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_fleetone_vendor_zip_coverage" model="ir.actions.act_window">
+        <field name="name">Vendor ZIP Coverage</field>
+        <field name="res_model">fleetone.vendor.zip.coverage</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_active': 1}</field>
+    </record>
+    <record id="view_fleetone_vendor_zip_coverage_search" model="ir.ui.view">
+        <field name="name">fleetone.vendor.zip.coverage.search</field>
+        <field name="model">fleetone.vendor.zip.coverage</field>
+        <field name="arch" type="xml">
+            <search string="ZIP Coverage">
+                <field name="vendor_id"/>
+                <field name="zip"/>
+                <field name="zip_from"/>
+                <field name="zip_to"/>
+                <field name="center_zip"/>
+                <field name="city"/>
+                <field name="state_id"/>
+                <field name="country_id"/>
+                <separator/>
+                <filter name="filter_active" string="Active" domain="[('active','=',True)]"/>
+                <filter name="filter_single" string="Single ZIP" domain="[('coverage_type','=','zip_single')]"/>
+                <filter name="filter_range" string="ZIP Range" domain="[('coverage_type','=','zip_range')]"/>
+                <filter name="filter_radius" string="Radius" domain="[('coverage_type','=','radius')]"/>
+                <filter name="filter_express" string="Express/Premium" domain="[('service_level','in',('express','premium'))]"/>
+                <group>
+                    <filter name="group_vendor" string="Vendor" context="{'group_by':'vendor_id'}"/>
+                    <filter name="group_type" string="Coverage Type" context="{'group_by':'coverage_type'}"/>
+                    <filter name="group_level" string="Service Level" context="{'group_by':'service_level'}"/>
+                    <filter name="group_state" string="State" context="{'group_by':'state_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_fleetone_vendor_zip_coverage_list" model="ir.ui.view">
+        <field name="name">fleetone.vendor.zip.coverage.list</field>
+        <field name="model">fleetone.vendor.zip.coverage</field>
+        <field name="arch" type="xml">
+            <list string="Vendor ZIP Coverage" default_order="priority desc, zip_from, zip_to, zip"
+                  decoration-muted="not active">
+                <field name="vendor_id"/>
+                <field name="coverage_type"/>
+                <field name="zip"/>
+                <field name="zip_from"/>
+                <field name="zip_to"/>
+                <field name="center_zip" optional="hide"/>
+                <field name="radius_km" optional="hide"/>
+                <field name="city"/>
+                <field name="state_id" optional="show"/>
+                <field name="service_level"/>
+                <field name="priority"/>
+                <field name="available_weekdays" optional="hide"/>
+                <field name="company_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_fleetone_vendor_zip_coverage_form" model="ir.ui.view">
+        <field name="name">fleetone.vendor.zip.coverage.form</field>
+        <field name="model">fleetone.vendor.zip.coverage</field>
+        <field name="arch" type="xml">
+            <form string="Vendor ZIP Coverage">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-secondary" invisible="active"/>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group string="Vendor">
+                            <field name="active"/>
+                            <field name="company_id"/>
+                            <field name="vendor_id"/>
+                            <field name="vendor_partner_id" readonly="1"/>
+                            <field name="priority"/>
+                            <field name="service_level"/>
+                        </group>
+                        <group string="Coverage">
+                            <field name="coverage_type"/>
+                            <field name="zip" invisible="coverage_type != 'zip_single'"/>
+                            <field name="zip_from" invisible="coverage_type != 'zip_range'"/>
+                            <field name="zip_to" invisible="coverage_type != 'zip_range'"/>
+                            <field name="center_zip" invisible="coverage_type != 'radius'"/>
+                            <field name="radius_km" invisible="coverage_type != 'radius'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Location">
+                            <group>
+                                <field name="city"/>
+                                <field name="state_id"/>
+                                <field name="country_id"/>
+                                <field name="latitude"/>
+                                <field name="longitude"/>
+                            </group>
+                        </page>
+                        <page string="Availability">
+                            <group>
+                                <field name="available_weekdays"/>
+                                <field name="available_time_start"/>
+                                <field name="available_time_end"/>
+                                <field name="custom_availability_note" invisible="available_weekdays != 'custom'"/>
+                            </group>
+                            <field name="service_notes"/>
+                        </page>
+                        <page string="Search Keys">
+                            <group>
+                                <field name="normalized_zip" readonly="1"/>
+                                <field name="normalized_zip_from" readonly="1"/>
+                                <field name="normalized_zip_to" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_fleetone_vendor_zip_coverage_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="10"/><field name="view_mode">list</field>
+        <field name="view_id" ref="view_fleetone_vendor_zip_coverage_list"/><field name="act_window_id" ref="action_fleetone_vendor_zip_coverage"/>
+    </record>
+    <record id="action_fleetone_vendor_zip_coverage_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="20"/><field name="view_mode">form</field>
+        <field name="view_id" ref="view_fleetone_vendor_zip_coverage_form"/><field name="act_window_id" ref="action_fleetone_vendor_zip_coverage"/>
+    </record>
+</odoo>

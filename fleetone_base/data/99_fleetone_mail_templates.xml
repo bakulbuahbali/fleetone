@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Legacy non-loaded source file retained because its basename does not start
+        with 0. The duplicate template it once contained is canonicalized in
+        data/fleetone_mail_templates.xml and intentionally not defined twice.
+    -->
+</odoo>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_inventory_adjustment_list" model="ir.ui.view">
+        <field name="name">fleetone.inventory.adjustment.list</field>
+        <field name="model">fleetone.inventory.adjustment</field>
+        <field name="arch" type="xml">
+            <list string="Inventory Adjustments" decoration-success="state == 'posted'" decoration-muted="state == 'cancelled'" decoration-warning="state == 'waiting_stock'">
+                <field name="name"/>
+                <field name="transaction_date"/>
+                <field name="location_id"/>
+                <field name="reason"/>
+                <field name="responsible_user_id" optional="show"/>
+                <field name="state" widget="badge"/>
+                <field name="transaction_count" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_inventory_adjustment_search" model="ir.ui.view">
+        <field name="name">fleetone.inventory.adjustment.search</field>
+        <field name="model">fleetone.inventory.adjustment</field>
+        <field name="arch" type="xml">
+            <search string="Search Inventory Adjustments">
+                <field name="name"/>
+                <field name="location_id"/>
+                <field name="reason"/>
+                <field name="responsible_user_id"/>
+                <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
+                <filter name="waiting_stock" string="Waiting for Stock" domain="[('state','=','waiting_stock')]"/>
+                <filter name="posted" string="Posted" domain="[('state','=','posted')]"/>
+                <filter name="cancelled" string="Cancelled" domain="[('state','=','cancelled')]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by':'state'}"/>
+                    <filter name="group_location" string="Location" context="{'group_by':'location_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by':'transaction_date:month'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_inventory_adjustment_form" model="ir.ui.view">
+        <field name="name">fleetone.inventory.adjustment.form</field>
+        <field name="model">fleetone.inventory.adjustment</field>
+        <field name="arch" type="xml">
+            <form string="Inventory Adjustment">
+                <header>
+                    <button name="action_mark_ready" type="object" string="Mark Ready" class="oe_highlight" invisible="state != 'draft'" groups="fleetone_inventory.group_fleetone_inventory_user"/>
+                    <button name="action_post" type="object" string="Post Adjustment" class="oe_highlight" invisible="state not in ('ready','waiting_stock')" groups="fleetone_inventory.group_fleetone_inventory_user"/>
+                    <button name="action_sync_stock_result" type="object" string="Sync Stock Result" invisible="state != 'waiting_stock'" groups="fleetone_inventory.group_fleetone_inventory_user"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('posted','cancelled')" groups="fleetone_inventory.group_fleetone_inventory_manager"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" invisible="state not in ('ready','cancelled')" groups="fleetone_inventory.group_fleetone_inventory_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,ready,waiting_stock,posted,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_transactions" type="object" class="oe_stat_button" icon="fa-history"><field name="transaction_count" widget="statinfo" string="Transactions"/></button>
+                        <button name="action_open_physical_inventory" type="object" class="oe_stat_button" icon="fa-cubes"><div class="o_stat_info"><span class="o_stat_text">Physical Inventory</span></div></button>
+                    </div>
+                    <div class="oe_title"><label for="name"/><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Adjustment Header">
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="transaction_date" readonly="state != 'draft'"/>
+                            <field name="location_id" readonly="state != 'draft'"/>
+                            <field name="reason" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Responsibility">
+                            <field name="responsible_user_id" readonly="state != 'draft'"/>
+                            <field name="posted_at" readonly="1" invisible="not posted_at"/>
+                            <field name="posted_by_id" readonly="1" invisible="not posted_by_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Adjustment Lines">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom" string="Adjustment Lines">
+                                    <field name="adjustment_type"/>
+                                    <field name="part_id"/>
+                                    <field name="lot_id" optional="hide" invisible="adjustment_type == 'cost'"/>
+                                    <field name="inventory_master_id" readonly="1" optional="hide"/>
+                                    <field name="system_quantity" readonly="1" invisible="adjustment_type == 'cost'"/>
+                                    <field name="counted_quantity" invisible="adjustment_type == 'cost'"/>
+                                    <field name="difference_quantity" readonly="1" invisible="adjustment_type == 'cost'"/>
+                                    <field name="uom_id" readonly="1" invisible="adjustment_type == 'cost'"/>
+                                    <field name="system_unit_cost" readonly="1" invisible="adjustment_type == 'quantity'" groups="fleetone_inventory.group_fleetone_inventory_manager,fleetone_inventory.group_fleetone_inventory_auditor"/>
+                                    <field name="new_unit_cost" invisible="adjustment_type == 'quantity'" groups="fleetone_inventory.group_fleetone_inventory_manager"/>
+                                    <field name="cost_difference" readonly="1" invisible="adjustment_type == 'quantity'" groups="fleetone_inventory.group_fleetone_inventory_manager,fleetone_inventory.group_fleetone_inventory_auditor"/>
+                                    <field name="note" optional="hide"/>
+                                    <button name="action_refresh_system_quantity" type="object" icon="fa-refresh" title="Refresh Inventory Snapshot"/>
+                                    <button name="action_open_part" type="object" icon="fa-cube" title="Open Part"/>
+                                    <button name="action_open_inventory_master" type="object" icon="fa-database" title="Open Inventory Master" invisible="not inventory_master_id"/>
+                                </list>
+                            </field>
+                            <div class="text-muted mt-2">Quantity Adjustment changes physical on-hand through Odoo Inventory Adjustment. Part Cost Adjustment changes the FleetWise location average-cost snapshot without fabricating stock quantity.</div>
+                        </page>
+                        <page string="Stock Resolution" invisible="state != 'waiting_stock'">
+                            <field name="stock_resolution_note" nolabel="1" readonly="1"/>
+                        </page>
+                        <page string="Notes"><field name="note" nolabel="1"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_inventory_adjustment" model="ir.actions.act_window">
+        <field name="name">Inventory Adjustments</field>
+        <field name="res_model">fleetone.inventory.adjustment</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_inventory_adjustment_search"/>
+    </record>
+</odoo>

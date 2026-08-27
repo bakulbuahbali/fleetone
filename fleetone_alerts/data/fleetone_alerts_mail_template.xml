@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data noupdate="1">
+  <record id="mail_template_alert_event" model="mail.template">
+    <field name="name">FleetOne Alert Notification</field>
+    <field name="model_id" ref="model_fleetone_alert_event"/>
+    <field name="subject">FleetOne Alert: {{ object.title }}</field>
+    <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+    <field name="body_html" type="html"><div><p>Hello,</p><p>A FleetOne alert requires attention:</p><p><strong><t t-out="object.title"/></strong></p><p><t t-out="object.message"/></p><p>Severity: <t t-out="object.severity"/> | Alert: <t t-out="object.name"/></p></div></field>
+  </record>
+
+  <record id="mail_template_alert_digest" model="mail.template">
+    <field name="name">FleetOne Daily Alert Digest</field>
+    <field name="model_id" ref="model_fleetone_alert_digest"/>
+    <field name="subject">FleetOne Alert Digest: {{ object.name }}</field>
+    <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+    <field name="body_html" type="html"><div><p>Hello <t t-out="object.recipient_user_id.name"/>,</p><p>Your FleetOne Alert Digest contains <t t-out="object.event_count"/> alert(s), including <t t-out="object.critical_count"/> critical alert(s).</p><ul><li t-foreach="object.event_ids" t-as="e"><strong><t t-out="e.title"/></strong> — <t t-out="e.severity"/> / <t t-out="e.state"/></li></ul></div></field>
+  </record>
+  <record id="channel_email" model="fleetone.alert.channel"><field name="name">Email Notification</field><field name="code">EMAIL</field><field name="sequence">30</field><field name="channel_type">email</field><field name="send_email">1</field><field name="mail_template_id" ref="mail_template_alert_event"/></record>
+</data></odoo>

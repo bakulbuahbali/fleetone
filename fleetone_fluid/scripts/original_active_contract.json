@@ -1,0 +1,74 @@
+{
+  "source": "latest supplied active fleetone_fluid baseline",
+  "active_file_count": 12,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "47a7bf8df62470f56f1a25a39753109529432fabee2d8343d2e4dddb4c980ce2",
+      "size": 4580
+    },
+    {
+      "path": "__init__.py",
+      "sha256": "b31955b9058e506822b6d32a11fe3072ea510fce0f5bf7fc2b1a7b6ff2a88ba8",
+      "size": 73
+    },
+    {
+      "path": "__manifest__.py",
+      "sha256": "4a2c35ef838faec053e2f39f2c51d1b0ae4e079663f0dda9166e69281946610e",
+      "size": 832
+    },
+    {
+      "path": "controllers/__init__.py",
+      "sha256": "a7ad3b768bb6494bec6fa0488e946f26402e60e15e1b66f98065784d0901b96b",
+      "size": 52
+    },
+    {
+      "path": "controllers/controllers.py",
+      "sha256": "b4fed4fece3606b15d0a01f13d88a7e914c8fb6ecdfadd93e9a094071f157c73",
+      "size": 805
+    },
+    {
+      "path": "demo/demo.xml",
+      "sha256": "15a1b4e4851661bebdd985458f340d922a62c937839933427d24f7576f058de9",
+      "size": 956
+    },
+    {
+      "path": "docs/folder_file_structure.md",
+      "sha256": "400631ea3ae969ca5df5fbd8f4d508d82b21f9a341e1e1288ec2395f11bcb4b3",
+      "size": 4011
+    },
+    {
+      "path": "models/__init__.py",
+      "sha256": "e220b5a8e8cf2d1e6bbcb717940fb84a28556b683477d8be5a40fdd0933e0770",
+      "size": 47
+    },
+    {
+      "path": "models/models.py",
+      "sha256": "d2615ae92d3a53b722ec20ba14b4a6769351c4e6624f3ec644b40ca47fea6703",
+      "size": 501
+    },
+    {
+      "path": "security/ir.model.access.csv",
+      "sha256": "c8321d714fc5ad8544855690615d4900cbdc04e589f9d4c86b65dc598baac537",
+      "size": 205
+    },
+    {
+      "path": "views/templates.xml",
+      "sha256": "6c3bdcae9dcacb4704cd17f5fc3bf186cb09a1d3cd1629654904f28cb4cc7643",
+      "size": 632
+    },
+    {
+      "path": "views/views.xml",
+      "sha256": "d85852b194320f51c1720acb0d5ff17b8646d6bfa7dd114e335c6659a5f268e5",
+      "size": 1903
+    }
+  ],
+  "model_identities": [],
+  "fields": [],
+  "methods": [],
+  "xml_ids": [],
+  "acl_ids": [
+    "access_fleetone_fluid_fleetone_fluid"
+  ],
+  "legacy_sql_constraints": 0
+}

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_driver_certification_list" model="ir.ui.view">
+        <field name="name">fleetone.driver.certification.list</field>
+        <field name="model">fleetone.driver.certification</field>
+        <field name="arch" type="xml">
+            <list string="Driver Certifications"
+                  decoration-danger="compliance_status == 'non_compliant' or expiry_status == 'expired' or result_status == 'fail'"
+                  decoration-warning="compliance_status == 'warning' or expiry_status == 'expiring' or result_status in ('pending', 'conditional')"
+                  decoration-success="compliance_status == 'compliant' and result_status == 'pass' and state == 'active'"
+                  decoration-muted="not active or state == 'cancel'">
+                <field name="code" optional="show"/>
+                <field name="driver_id" optional="show"/>
+                <field name="certification_type_id" optional="show"/>
+                <field name="certification_category" widget="badge" optional="show"/>
+                <field name="certificate_number" optional="show"/>
+                <field name="result_status" widget="badge" optional="show"/>
+                <field name="medical_status" widget="badge" optional="hide"/>
+                <field name="expiry_date" optional="show"/>
+                <field name="expiry_status" widget="badge" optional="show"/>
+                <field name="state" widget="badge" optional="show"/>
+                <field name="compliance_status" widget="badge" optional="show"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_driver_certification_search" model="ir.ui.view">
+        <field name="name">fleetone.driver.certification.search</field>
+        <field name="model">fleetone.driver.certification</field>
+        <field name="arch" type="xml">
+            <search string="Search Driver Certifications">
+                <field name="code"/>
+                <field name="driver_id"/>
+                <field name="employee_id"/>
+                <field name="certification_type_id"/>
+                <field name="certificate_number"/>
+                <field name="provider_partner_id"/>
+                <field name="issuer_partner_id"/>
+                <field name="authority_partner_id"/>
+                <separator/>
+                <filter name="filter_active_state" string="Active" domain="[('state', '=', 'active')]"/>
+                <filter name="filter_passed" string="Passed" domain="[('result_status', '=', 'pass')]"/>
+                <filter name="filter_pending" string="Pending" domain="[('result_status', '=', 'pending')]"/>
+                <filter name="filter_failed" string="Failed" domain="[('result_status', '=', 'fail')]"/>
+                <filter name="filter_medical" string="Medical" domain="[('certification_category', '=', 'medical')]"/>
+                <filter name="filter_training" string="Training" domain="[('certification_category', '=', 'training')]"/>
+                <filter name="filter_expiring" string="Expiring Soon" domain="[('expiry_status', '=', 'expiring')]"/>
+                <filter name="filter_expired" string="Expired" domain="[('expiry_status', '=', 'expired')]"/>
+                <filter name="filter_non_compliant" string="Non-Compliant" domain="[('compliance_status', '=', 'non_compliant')]"/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_driver" string="Driver" context="{'group_by': 'driver_id'}"/>
+                    <filter name="group_type" string="Certification Type" context="{'group_by': 'certification_type_id'}"/>
+                    <filter name="group_category" string="Category" context="{'group_by': 'certification_category'}"/>
+                    <filter name="group_result" string="Result" context="{'group_by': 'result_status'}"/>
+                    <filter name="group_state" string="Workflow State" context="{'group_by': 'state'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_driver_certification_form" model="ir.ui.view">
+        <field name="name">fleetone.driver.certification.form</field>
+        <field name="model">fleetone.driver.certification</field>
+        <field name="arch" type="xml">
+            <form string="Driver Certification">
+                <header>
+                    <button name="action_activate_record" type="object" string="Activate" class="btn-primary"
+                            invisible="state != 'draft'" groups="fleetone_license_cert.group_license_cert_officer"/>
+                    <button name="action_open_renewal_wizard" type="object" string="Renew" class="btn-primary"
+                            invisible="state == 'cancel' or not renewable" groups="fleetone_license_cert.group_license_cert_officer"/>
+                    <button name="action_mark_pending_result" type="object" string="Pending"
+                            invisible="result_status == 'pending'" groups="fleetone_license_cert.group_license_cert_officer"/>
+                    <button name="action_mark_passed" type="object" string="Pass" class="btn-primary"
+                            invisible="result_status == 'pass'" groups="fleetone_license_cert.group_license_cert_officer"/>
+                    <button name="action_mark_failed" type="object" string="Fail"
+                            invisible="result_status == 'fail'" groups="fleetone_license_cert.group_license_cert_officer"/>
+                    <button name="action_suspend_record" type="object" string="Suspend"
+                            invisible="state != 'active'" groups="fleetone_license_cert.group_license_cert_officer"/>
+                    <button name="action_cancel_record" type="object" string="Cancel"
+                            invisible="state == 'cancel'" groups="fleetone_license_cert.group_license_cert_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,suspended,expired,cancel"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_driver" type="object" class="oe_stat_button" icon="fa-id-card"><div class="o_stat_info"><span class="o_stat_text">Driver</span></div></button>
+                        <button name="action_open_employee" type="object" class="oe_stat_button" icon="fa-user"><div class="o_stat_info"><span class="o_stat_text">HR Employee</span></div></button>
+                        <button name="action_view_attachments" type="object" class="oe_stat_button" icon="fa-paperclip"><field name="attachment_count" widget="statinfo" string="Attachments"/></button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Certification title"/></h1>
+                        <div class="o_row"><field name="code" readonly="1"/><field name="compliance_status" widget="badge" readonly="1"/><field name="result_status" widget="badge" readonly="1"/></div>
+                    </div>
+                    <group>
+                        <group string="Driver &amp; Certification">
+                            <field name="driver_id"/>
+                            <field name="employee_id" readonly="1"/>
+                            <field name="partner_id"/>
+                            <field name="badge_id"/>
+                            <field name="certification_type_id"/>
+                            <field name="certification_category"/>
+                            <field name="certificate_number"/>
+                        </group>
+                        <group string="Validity">
+                            <field name="issue_date"/>
+                            <field name="effective_date"/>
+                            <field name="expiry_date"/>
+                            <field name="renewal_due_date" readonly="1"/>
+                            <field name="days_to_expiry" readonly="1"/>
+                            <field name="expiry_status" widget="badge" readonly="1"/>
+                            <field name="renewable"/>
+                            <field name="mandatory"/>
+                        </group>
+                    </group>
+                    <div class="d-flex gap-2 my-2" groups="fleetone_license_cert.group_license_cert_officer">
+                        <button name="action_receive_document" type="object" string="Receive Certificate" class="btn-secondary" icon="fa-check" invisible="document_received"/>
+                        <button name="action_schedule_expiry_activity" type="object" string="Schedule Review Activity" class="btn-secondary" icon="fa-clock-o"/>
+                        <button name="action_set_last_notification_today" type="object" string="Mark Notification Sent" class="btn-secondary" icon="fa-bell"/>
+                    </div>
+                    <notebook>
+                        <page string="Assessment" name="assessment">
+                            <group>
+                                <group><field name="provider_partner_id"/><field name="trainer_name"/><field name="score"/><field name="result_status" readonly="1"/><field name="level"/></group>
+                                <group><field name="medical_status"/><field name="restriction_notes"/><field name="training_required"/><field name="medical_followup_required"/></group>
+                            </group>
+                        </page>
+                        <page string="Operational Scope" name="scope">
+                            <group><field name="validity_scope"/><field name="vehicle_type_notes"/><field name="site_location"/></group>
+                        </page>
+                        <page string="Authority &amp; Document" name="authority_document">
+                            <group>
+                                <group><field name="issuer_partner_id"/><field name="authority_partner_id"/><field name="country_id"/></group>
+                                <group><field name="document_received"/><field name="document_received_date"/><field name="last_notification_date"/><field name="reminder_days"/><field name="next_review_date"/><field name="lifecycle_note" readonly="1"/></group>
+                            </group>
+                        </page>
+                        <page string="Financial" name="financial"><group><field name="currency_id"/><field name="certification_fee"/><field name="penalty_amount"/></group></page>
+                        <page string="Notes" name="notes"><field name="notes" nolabel="1"/></page>
+                    </notebook>
+                    <group><field name="company_id" groups="base.group_multi_company"/><field name="active" groups="fleetone_license_cert.group_license_cert_manager"/></group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_driver_certification" model="ir.actions.act_window">
+        <field name="name">Driver Certifications</field>
+        <field name="res_model">fleetone.driver.certification</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_driver_certification_search"/>
+    </record>
+</odoo>

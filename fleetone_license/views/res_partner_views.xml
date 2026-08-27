@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_view_form_inherit_fleetone_license" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.fleetone.license</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="fleetone_license_cert.res_partner_view_form_inherit_license_cert"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_vehicle_licenses" type="object" class="oe_stat_button" icon="fa-truck"
+                        groups="fleetone_license.group_vehicle_license_user"
+                        invisible="vehicle_license_count == 0">
+                    <field name="vehicle_license_count" widget="statinfo" string="Vehicle Licenses"/>
+                </button>
+                <button name="action_view_permits" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                        groups="fleetone_license.group_vehicle_license_user"
+                        invisible="permit_count == 0">
+                    <field name="permit_count" widget="statinfo" string="Permits"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='fleetone_license_cert_partner']" position="inside">
+                <div class="d-flex gap-2 my-2" groups="fleetone_license.group_vehicle_license_officer">
+                    <button name="action_create_vehicle_license" type="object" string="New Vehicle License" class="btn-secondary"/>
+                    <button name="action_create_vehicle_permit" type="object" string="New Permit" class="btn-secondary"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

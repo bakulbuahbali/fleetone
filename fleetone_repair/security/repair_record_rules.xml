@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="rule_repair_order_company" model="ir.rule">
+    <field name="name">Repair Order allowed companies</field><field name="model_id" ref="model_fleetone_repair_order"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_repair_viewer'))]"/>
+  </record>
+  <record id="rule_repair_job_company" model="ir.rule">
+    <field name="name">Repair Job allowed companies</field><field name="model_id" ref="model_fleetone_repair_job"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_repair_viewer'))]"/>
+  </record>
+  <record id="rule_repair_labor_company" model="ir.rule">
+    <field name="name">Repair Labor allowed companies</field><field name="model_id" ref="model_fleetone_repair_labor"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_repair_viewer'))]"/>
+  </record>
+  <record id="rule_repair_part_company" model="ir.rule">
+    <field name="name">Repair Part allowed companies</field><field name="model_id" ref="model_fleetone_repair_part"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_repair_viewer'))]"/>
+  </record>
+  <record id="rule_repair_part_tx_company" model="ir.rule">
+    <field name="name">RO Part Transaction allowed companies</field><field name="model_id" ref="model_fleetone_repair_part_transaction"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_repair_viewer'))]"/>
+  </record>
+  <record id="rule_repair_update_log_company" model="ir.rule">
+    <field name="name">RO Update Logging allowed companies</field><field name="model_id" ref="model_fleetone_repair_update_log"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_repair_viewer'))]"/>
+  </record>
+
+    <record id="rule_repair_driver_company" model="ir.rule">
+        <field name="name">Repair Mechanic allowed companies</field>
+        <field name="model_id" ref="fleetone_driver.model_fleetone_driver"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_fleetone_repair_viewer'))]"/>
+    </record>
+</odoo>

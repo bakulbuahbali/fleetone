@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="trip_tag_linehaul" model="fleetone.trip.tag"><field name="name">Line Haul</field><field name="color">1</field></record>
+        <record id="trip_tag_lastmile" model="fleetone.trip.tag"><field name="name">Last Mile</field><field name="color">2</field></record>
+        <record id="trip_tag_shuttle" model="fleetone.trip.tag"><field name="name">Shuttle</field><field name="color">3</field></record>
+        <record id="trip_tag_urgent" model="fleetone.trip.tag"><field name="name">Urgent</field><field name="color">4</field></record>
+
+        <record id="trip_inspection_template_standard" model="fleetone.trip.inspection.template">
+            <field name="name">Standard Pre/Post Trip Safety Inspection</field>
+            <field name="code">STANDARD-SAFETY</field>
+            <field name="inspection_type">both</field>
+            <field name="line_ids" eval="[
+                Command.create({'sequence': 10, 'name': 'Lights and indicators', 'category': 'lights', 'required': True}),
+                Command.create({'sequence': 20, 'name': 'Service and parking brakes', 'category': 'brakes', 'required': True}),
+                Command.create({'sequence': 30, 'name': 'Tires, wheels, and visible damage', 'category': 'tires', 'required': True}),
+                Command.create({'sequence': 40, 'name': 'Steering and controls', 'category': 'safety', 'required': True}),
+                Command.create({'sequence': 50, 'name': 'Mirrors, glass, and visibility', 'category': 'safety', 'required': True}),
+                Command.create({'sequence': 60, 'name': 'Fluid leaks / abnormal condition', 'category': 'fluids', 'required': True}),
+                Command.create({'sequence': 70, 'name': 'Body, doors, and load security', 'category': 'body', 'required': True}),
+                Command.create({'sequence': 80, 'name': 'Required documents available', 'category': 'documents', 'required': True})
+            ]"/>
+        </record>
+    </data>
+</odoo>

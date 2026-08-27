@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="view_compliance_violation_search" model="ir.ui.view">
+    <field name="name">fleetone.compliance.violation.search</field>
+    <field name="model">fleetone.compliance.violation</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <field name="title"/>
+        <field name="requirement_id"/>
+        <field name="task_id"/>
+        <field name="audit_id"/>
+        <field name="vehicle_id"/>
+        <field name="driver_id"/>
+        <field name="employee_id"/>
+        <field name="contract_id"/>
+        <field name="owner_user_id"/>
+        <field name="due_date"/>
+        <filter name="open" string="Open" domain="[('state','not in',('closed','waived'))]"/>
+        <filter name="critical" string="Critical" domain="[('severity','=','critical')]"/>
+        <filter name="overdue" string="Overdue" domain="[('due_date','&lt;',context_today()),('state','not in',('closed','waived'))]"/>
+        <group>
+          <filter name="group_state" string="Status" context="{'group_by':'state'}"/>
+          <filter name="group_severity" string="Severity" context="{'group_by':'severity'}"/>
+          <filter name="group_owner" string="Owner" context="{'group_by':'owner_user_id'}"/>
+          <filter name="group_requirement" string="Requirement" context="{'group_by':'requirement_id'}"/>
+          <filter name="group_month" string="Detected Month" context="{'group_by':'detected_date:month'}"/>
+          <filter name="group_company" string="Company" context="{'group_by':'company_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="view_compliance_violation_list" model="ir.ui.view">
+    <field name="name">fleetone.compliance.violation.list</field>
+    <field name="model">fleetone.compliance.violation</field>
+    <field name="arch" type="xml">
+      <list string="Compliance Findings" decoration-danger="severity == 'critical' and state not in ('closed','waived')" decoration-warning="is_overdue" decoration-success="state == 'closed'" decoration-muted="state == 'waived'">
+        <field name="name"/>
+        <field name="title"/>
+        <field name="severity" widget="badge"/>
+        <field name="requirement_id"/>
+        <field name="vehicle_id" optional="show"/>
+        <field name="driver_id" optional="show"/>
+        <field name="employee_id" optional="show"/>
+        <field name="detected_date"/>
+        <field name="due_date"/>
+        <field name="owner_user_id"/>
+        <field name="state" widget="badge"/>
+        <field name="is_overdue" column_invisible="True"/>
+        <field name="company_id" optional="hide"/>
+        <button name="action_open_task" type="object" icon="fa-tasks" title="Open Task" invisible="not task_id"/>
+        <button name="action_open_audit" type="object" icon="fa-search" title="Open Audit" invisible="not audit_id"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_compliance_violation_kanban" model="ir.ui.view">
+    <field name="name">fleetone.compliance.violation.kanban</field>
+    <field name="model">fleetone.compliance.violation</field>
+    <field name="arch" type="xml">
+      <kanban default_group_by="state" class="o_kanban_small_column">
+        <field name="name"/>
+        <field name="title"/>
+        <field name="severity"/>
+        <field name="due_date"/>
+        <field name="owner_user_id"/>
+        <field name="state"/>
+        <templates>
+          <t t-name="card">
+            <div class="d-flex justify-content-between">
+              <strong>
+                <field name="name"/>
+              </strong>
+              <field name="severity" widget="badge"/>
+            </div>
+            <div>
+              <field name="title"/>
+            </div>
+            <div class="text-muted">
+              <field name="owner_user_id"/>
+            </div>
+            <div>Due: <field name="due_date"/></div>
+            <field name="state" widget="badge"/>
+          </t>
+        </templates>
+      </kanban>
+    </field>
+  </record>
+  <record id="view_compliance_violation_calendar" model="ir.ui.view">
+    <field name="name">fleetone.compliance.violation.calendar</field>
+    <field name="model">fleetone.compliance.violation</field>
+    <field name="arch" type="xml">
+      <calendar string="Compliance Finding Due Calendar" date_start="due_date" color="severity">
+        <field name="name"/>
+        <field name="title"/>
+        <field name="severity"/>
+        <field name="state"/>
+      </calendar>
+    </field>
+  </record>
+  <record id="view_compliance_violation_pivot" model="ir.ui.view">
+    <field name="name">fleetone.compliance.violation.pivot</field>
+    <field name="model">fleetone.compliance.violation</field>
+    <field name="arch" type="xml">
+      <pivot string="Compliance Finding Analysis">
+        <field name="state" type="row"/>
+        <field name="severity" type="col"/>
+      </pivot>
+    </field>
+  </record>
+  <record id="view_compliance_violation_graph" model="ir.ui.view">
+    <field name="name">fleetone.compliance.violation.graph</field>
+    <field name="model">fleetone.compliance.violation</field>
+    <field name="arch" type="xml">
+      <graph string="Compliance Findings by Severity" type="bar">
+        <field name="severity"/>
+      </graph>
+    </field>
+  </record>
+  <record id="view_compliance_violation_form" model="ir.ui.view">
+    <field name="name">fleetone.compliance.violation.form</field>
+    <field name="model">fleetone.compliance.violation</field>
+    <field name="arch" type="xml">
+      <form string="Compliance Finding">
+        <header>
+          <button name="action_investigate" type="object" string="Investigate" class="btn-primary" invisible="state != 'open'" groups="fleetone_compliance.group_fleetone_compliance_officer"/>
+          <button name="action_action_plan" type="object" string="Corrective Action" class="btn-primary" invisible="state not in ('open','investigating')" groups="fleetone_compliance.group_fleetone_compliance_officer"/>
+          <button name="action_verify" type="object" string="Verify" class="btn-primary" invisible="state != 'action_plan'" groups="fleetone_compliance.group_fleetone_compliance_officer"/>
+          <button name="action_open_close_wizard" type="object" string="Close" class="btn-primary" invisible="state != 'verification'" groups="fleetone_compliance.group_fleetone_compliance_manager"/>
+          <button name="action_open_waive_wizard" type="object" string="Waive" invisible="state in ('closed','waived')" groups="fleetone_compliance.group_fleetone_compliance_manager"/>
+          <field name="state" widget="statusbar" statusbar_visible="open,investigating,action_plan,verification,closed,waived"/>
+        </header>
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_open_task" type="object" class="oe_stat_button" icon="fa-tasks" invisible="not task_id">
+              <div class="o_stat_info">
+                <span class="o_stat_text">Task</span>
+              </div>
+            </button>
+            <button name="action_open_audit" type="object" class="oe_stat_button" icon="fa-search" invisible="not audit_id">
+              <div class="o_stat_info">
+                <span class="o_stat_text">Audit</span>
+              </div>
+            </button>
+            <button name="action_open_events" type="object" class="oe_stat_button" icon="fa-history">
+              <field name="event_count" widget="statinfo" string="Events"/>
+            </button>
+          </div>
+          <widget name="web_ribbon" title="OVERDUE" bg_color="text-bg-warning" invisible="not is_overdue"/>
+          <div class="oe_title">
+            <label for="name"/>
+            <h1>
+              <field name="name" readonly="1"/>
+            </h1>
+            <h2>
+              <field name="title"/>
+            </h2>
+          </div>
+          <group>
+            <group string="Finding">
+              <field name="company_id"/>
+              <field name="severity"/>
+              <field name="detected_date"/>
+              <field name="due_date"/>
+              <field name="owner_user_id"/>
+              <field name="requirement_id"/>
+              <field name="task_id"/>
+              <field name="audit_id"/>
+            </group>
+            <group string="Affected Resources">
+              <field name="vehicle_id"/>
+              <field name="driver_id"/>
+              <field name="employee_id"/>
+              <field name="contract_id"/>
+              <field name="audit_line_id" readonly="1"/>
+              <field name="closed_at" readonly="1"/>
+              <field name="closed_by_id" readonly="1"/>
+              <field name="is_overdue" invisible="1"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Finding &amp; Root Cause">
+              <field name="description"/>
+              <field name="root_cause"/>
+            </page>
+            <page string="Corrective Action">
+              <field name="corrective_action"/>
+              <field name="verification_note" readonly="1"/>
+              <field name="resolution_note" readonly="1"/>
+              <field name="waiver_reason" readonly="1"/>
+            </page>
+            <page string="Evidence">
+              <field name="attachment_ids" widget="many2many_binary"/>
+            </page>
+          </notebook>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="action_compliance_violation" model="ir.actions.act_window">
+    <field name="name">Compliance Findings</field>
+    <field name="res_model">fleetone.compliance.violation</field>
+    <field name="view_mode">list,kanban,form,calendar,pivot,graph</field>
+    <field name="search_view_id" ref="view_compliance_violation_search"/>
+  </record>
+</odoo>

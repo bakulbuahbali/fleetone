@@ -1,0 +1,14 @@
+FLEETONE_ASSIGNMENT_NEGATIVE_GUARDRAIL_VALIDATION
+VERSION: 19.0.2.0.2
+DIGIT_BACKUP: PASS — validator return=1; FAIL: Digit-prefixed backup artifact is forbidden: 0_runtime_backup.py
+LEGACY_SQL_CONSTRAINT: PASS — validator return=1; FAIL: Legacy _sql_constraints is forbidden: models/common.py
+UNSAFE_ORM_MULTIPLE_BASE: PASS — validator return=1; FAIL: Unsafe ORM multiple inheritance in models/common.py:44: bases=['models.Model', 'object']
+ODOO19_SEARCH_GROUP: PASS — validator return=1; FAIL: Odoo 19 search-view <group> uses legacy/invalid attribute(s) ['expand', 'string']: views/assignment_views.xml model=fleetone.assignment. Use plain <group>.
+POSTGRES_M2M_IDENTIFIER: PASS — validator return=1; FAIL: Potential PostgreSQL identifier >63 bytes in models/common.py: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+LATER_ADDON_DEPENDENCY: PASS — validator return=1; FAIL: Later FleetOne dependency forbidden for addon #26: ['fleetone_trip']
+DRIVER_HANDOFF_FIELD_LOSS: PASS — validator return=1; FAIL: Driver #7 handoff fields missing from fleetone.driver.assignment: ['notes']
+DRIVER_HANDOFF_METHOD_LOSS: PASS — validator return=1; FAIL: Driver #7 handoff methods missing from fleetone.driver.assignment: ['action_reopen']
+CONTROLLED_ASSIGNMENT_ANTI_BYPASS_LOSS: PASS — validator return=1; FAIL: Backend Unit–Driver anti-bypass/synchronization guard missing: Use the controlled Reassign/Close workflow instead
+INLINE_RELATIONAL_CHILD_FIELD: PASS — validator return=1; FAIL: Inline relational view field 'status' does not exist on owned child model 'fleetone.driver.assignment': views/assignment_views.xml
+NEGATIVE_FAILURE_CLASSES: 10
+NEGATIVE_GUARDRAIL_VALIDATION: PASS

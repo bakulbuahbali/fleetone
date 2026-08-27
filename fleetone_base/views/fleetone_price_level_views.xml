@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_price_level_list" model="ir.ui.view">
+        <field name="name">fleetone.price.level.list</field>
+        <field name="model">fleetone.price.level</field>
+        <field name="arch" type="xml">
+            <list string="Price Levels" multi_edit="1" default_order="sequence, code, name">
+                <field name="sequence" widget="handle"/>
+                    <field name="code" optional="show"/>
+                    <field name="name" optional="show"/>
+                    <field name="level_type" optional="show"/>
+                    <field name="applies_to" optional="show"/>
+                    <field name="labor_rate" optional="show"/>
+                    <field name="parts_markup_percent" optional="hide"/>
+                    <field name="date_start" optional="hide"/>
+                    <field name="date_end" optional="hide"/>
+                    <field name="active_range" optional="hide"/>
+                    <field name="company_id" optional="hide"/>
+                    <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_price_level_form" model="ir.ui.view">
+        <field name="name">fleetone.price.level.form</field>
+        <field name="model">fleetone.price.level</field>
+        <field name="arch" type="xml">
+            <form string="Price Level">
+                <header>
+                    <button name="action_merge_master_code_wizard" type="object" string="Replace &amp; Delete" class="btn-secondary" groups="fleetone_base.group_fleetone_manager"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Price Level name"/></h1>
+                        <div class="o_row"><field name="code" placeholder="Code" class="oe_inline"/></div>
+                    </div>
+                    <group>
+                        <group string="Control">
+                            <field name="active"/>
+                            <field name="sequence"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Business Definition">
+                                    <field name="level_type"/>
+                                    <field name="applies_to"/>
+                                    <field name="labor_rate_mode"/>
+                                    <field name="currency_id"/>
+                                    <field name="labor_rate"/>
+                                    <field name="labor_multiplier"/>
+                                    <field name="parts_pricing_basis"/>
+                                    <field name="parts_markup_percent"/>
+                                    <field name="tire_markup_percent"/>
+                                    <field name="fluid_markup_percent"/>
+                                    <field name="min_markup_percent"/>
+                                    <field name="max_markup_percent"/>
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                    <field name="active_range"/>
+                                    <field name="show_on_pricing_dashboard"/>
+                                    <field name="color"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Business purpose, policy, and internal notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fleetone_price_level_search" model="ir.ui.view">
+        <field name="name">fleetone.price.level.search</field>
+        <field name="model">fleetone.price.level</field>
+        <field name="arch" type="xml">
+            <search string="Search Price Levels">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="level_type"/>
+                    <field name="applies_to"/>
+                    <field name="currency_id"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <separator/>
+                    <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+                    <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                    <filter name="filter_show_on_pricing_dashboard" string="Show On Pricing Dashboard" domain="[('show_on_pricing_dashboard', '=', True)]"/>
+                    <group>
+                        <filter name="group_level_type" string="Level Type" context="{'group_by': 'level_type'}"/>
+                        <filter name="group_applies_to" string="Applies To" context="{'group_by': 'applies_to'}"/>
+                        <filter name="group_company_id" string="Company Id" context="{'group_by': 'company_id'}"/>
+                    </group>
+            </search>
+        </field>
+    </record>
+</odoo>

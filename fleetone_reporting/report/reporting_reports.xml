@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_report_reporting_run" model="ir.actions.report">
+    <field name="name">FleetOne Enterprise Report Summary</field>
+    <field name="model">fleetone.reporting.run</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">fleetone_reporting.report_reporting_run_document</field>
+    <field name="report_file">fleetone_reporting.report_reporting_run_document</field>
+    <field name="binding_model_id" ref="model_fleetone_reporting_run"/>
+    <field name="binding_type">report</field>
+    <field name="print_report_name">'FleetOne_Report_%s' % (object.name)</field>
+  </record>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_tool_inventory_root" name="Tool Inventory" parent="fleetone_base.menu_fleetone_root" sequence="70" groups="fleetone_tool_inventory.group_tool_inventory_viewer"/>
+    <menuitem id="menu_tool_inventory_items" name="Tool Inventory" parent="menu_tool_inventory_root" action="action_tool_inventory" sequence="10" groups="fleetone_tool_inventory.group_tool_inventory_viewer"/>
+    <menuitem id="menu_tool_inventory_operations" name="Operations" parent="menu_tool_inventory_root" sequence="30" groups="fleetone_tool_inventory.group_tool_inventory_user"/>
+    <menuitem id="menu_tool_inspections" name="Inspections" parent="menu_tool_inventory_operations" action="action_tool_inspection" sequence="10"/>
+    <menuitem id="menu_tool_calibrations" name="Calibrations" parent="menu_tool_inventory_operations" action="action_tool_calibration" sequence="20"/>
+    <menuitem id="menu_tool_counts" name="Physical Counts" parent="menu_tool_inventory_operations" action="action_tool_count" sequence="30"/>
+    <menuitem id="menu_tool_inventory_evidence" name="Evidence" parent="menu_tool_inventory_root" sequence="50" groups="fleetone_tool_inventory.group_tool_inventory_viewer"/>
+    <menuitem id="menu_tool_movements" name="Movements" parent="menu_tool_inventory_evidence" action="action_tool_movement" sequence="10"/>
+    <menuitem id="menu_tool_events" name="Audit Events" parent="menu_tool_inventory_evidence" action="action_tool_event" sequence="20"/>
+    <menuitem id="menu_tool_inventory_config" name="Configuration" parent="menu_tool_inventory_root" sequence="90" groups="fleetone_tool_inventory.group_tool_inventory_manager"/>
+    <menuitem id="menu_tool_categories" name="Tool Categories" parent="menu_tool_inventory_config" action="action_tool_category" sequence="10"/>
+</odoo>

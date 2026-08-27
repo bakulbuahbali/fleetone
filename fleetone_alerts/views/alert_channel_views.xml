@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="view_alert_channel_search" model="ir.ui.view">
+    <field name="name">fleetone.alert.channel.search</field>
+    <field name="model">fleetone.alert.channel</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name" />
+        <field name="code" />
+        <field name="channel_type" />
+        <field name="company_id" />
+        <filter name="active" string="Active" domain="[('active','=',True)]" />
+        <group>
+          <filter name="group_type" string="Channel Type" context="{'group_by':'channel_type'}" />
+          <filter name="group_company" string="Company" context="{'group_by':'company_id'}" />
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="view_alert_channel_list" model="ir.ui.view">
+    <field name="name">fleetone.alert.channel.list</field>
+    <field name="model">fleetone.alert.channel</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="sequence" widget="handle" />
+        <field name="name" />
+        <field name="code" />
+        <field name="channel_type" widget="badge" />
+        <field name="company_id" optional="show" />
+        <field name="create_activity" optional="hide" />
+        <field name="send_email" optional="hide" />
+        <field name="active" widget="boolean_toggle" />
+      </list>
+    </field>
+  </record>
+  <record id="view_alert_channel_form" model="ir.ui.view">
+    <field name="name">fleetone.alert.channel.form</field>
+    <field name="model">fleetone.alert.channel</field>
+    <field name="arch" type="xml">
+      <form string="Alert Channel">
+        <sheet>
+          <div class="oe_title">
+            <label for="name" />
+            <h1>
+              <field name="name" />
+            </h1>
+          </div>
+          <group>
+            <group>
+              <field name="code" />
+              <field name="channel_type" />
+              <field name="company_id" />
+            </group>
+            <group>
+              <field name="active" />
+              <field name="create_activity" />
+              <field name="send_email" />
+            </group>
+          </group>
+          <group>
+            <field name="activity_type_id" invisible="channel_type != 'activity'" />
+            <field name="mail_template_id" invisible="channel_type != 'email'" />
+          </group>
+          <field name="description" placeholder="Explain when and how this channel is used..." />
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_alert_channel" model="ir.actions.act_window">
+    <field name="name">Alert Channels</field>
+    <field name="res_model">fleetone.alert.channel</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_alert_channel_search" />
+  </record>
+</odoo>

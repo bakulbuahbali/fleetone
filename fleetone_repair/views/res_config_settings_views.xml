@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="res_config_settings_view_form_inherit_repair" model="ir.ui.view">
+    <field name="name">res.config.settings.form.inherit.fleetone.repair</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+    <field name="priority" eval="220"/>
+    <field name="arch" type="xml">
+      <xpath expr="//form" position="inside">
+        <app string="FleetOne Repair" name="fleetone_repair">
+          <block title="Repair Order Defaults">
+            <setting string="Default to Inside Repair" help="FleetOne Base System Control authority.">
+              <field name="fleetone_ro_default_inside"/>
+            </setting>
+            <setting string="Default Repair Location Code" help="FleetOne Base System Control authority.">
+              <field name="fleetone_ro_default_location_code"/>
+            </setting>
+            <setting string="Default Repair Order Note" help="Stored on Company by FleetOne Base.">
+              <field name="fleetone_repair_base_default_note"/>
+            </setting>
+            <setting string="Default Parts Inventory Location" help="Source location owned by FleetOne Base / Inventory.">
+              <field name="fleetone_repair_base_inventory_location_id"/>
+            </setting>
+            <setting string="Repair Consumption Location" help="Repair-owned destination for physically consumed Parts.">
+              <field name="fleetone_repair_consumption_location_id"/>
+            </setting>
+          </block>
+        </app>
+      </xpath>
+    </field>
+  </record>
+</odoo>

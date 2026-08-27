@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_fleetone_fuel_type_list" model="ir.ui.view">
+    <field name="name">fleetone.fuel.type.list</field><field name="model">fleetone.fuel.type</field>
+    <field name="arch" type="xml"><list decoration-muted="not active"><field name="sequence" widget="handle"/><field name="code"/><field name="name"/><field name="fuel_class"/><field name="uom_id"/><field name="part_id" optional="show"/><field name="efficiency_mode"/><field name="require_meter"/><field name="company_id" groups="base.group_multi_company" optional="show"/><field name="active" optional="hide"/></list></field>
+  </record>
+  <record id="view_fleetone_fuel_type_form" model="ir.ui.view">
+    <field name="name">fleetone.fuel.type.form</field><field name="model">fleetone.fuel.type</field>
+    <field name="arch" type="xml"><form string="Fuel Type"><sheet><widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/><div class="oe_title"><label for="name"/><h1><field name="name" placeholder="e.g. Diesel B35"/></h1></div><group><group><field name="code"/><field name="fuel_class"/><field name="uom_id"/><field name="part_id"/><field name="cost_code_id"/></group><group><field name="company_id" groups="base.group_multi_company"/><field name="sequence"/><field name="active"/><field name="efficiency_mode"/><field name="require_meter"/><field name="allow_external_purchase"/></group></group><notebook><page string="Efficiency Validation"><group><group string="MPG / Distance per Volume"><field name="mpg_min"/><field name="mpg_max"/></group><group string="GPH / Volume per Hour"><field name="gph_min"/><field name="gph_max"/></group><group><field name="max_quantity_per_ticket"/></group></group></page><page string="Notes"><field name="notes"/></page></notebook></sheet><chatter/></form></field>
+  </record>
+  <record id="view_fleetone_fuel_type_search" model="ir.ui.view">
+    <field name="name">fleetone.fuel.type.search</field><field name="model">fleetone.fuel.type</field>
+    <field name="arch" type="xml"><search string="Fuel Types"><field name="code"/><field name="name"/><field name="fuel_class"/><field name="part_id"/><filter name="active" string="Active" domain="[('active','=',True)]"/><filter name="archived" string="Archived" domain="[('active','=',False)]"/><group><filter name="group_class" string="Fuel Class" context="{'group_by':'fuel_class'}"/><filter name="group_company" string="Company" context="{'group_by':'company_id'}"/></group></search></field>
+  </record>
+  <record id="action_fleetone_fuel_type" model="ir.actions.act_window"><field name="name">Fuel Types</field><field name="res_model">fleetone.fuel.type</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_fleetone_fuel_type_search"/></record>
+</odoo>

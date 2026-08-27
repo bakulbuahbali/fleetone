@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fleetone_meter_root"
+              name="Meters"
+              parent="fleetone_base.menu_fleetone_root"
+              sequence="120"
+              groups="fleetone_meter.group_fleetone_meter_viewer,fleetone_meter.group_fleetone_meter_user"/>
+
+    <menuitem id="menu_fleetone_meter_master"
+              name="Unit Meters"
+              parent="menu_fleetone_meter_root"
+              action="action_fleetone_vehicle_meter"
+              sequence="10"/>
+
+    <menuitem id="menu_fleetone_meter_readings"
+              name="Meter Readings"
+              parent="menu_fleetone_meter_root"
+              action="action_fleetone_meter_reading"
+              sequence="20"/>
+
+    <menuitem id="menu_fleetone_meter_replacements"
+              name="Meter Replacements"
+              parent="menu_fleetone_meter_root"
+              action="action_fleetone_meter_replacement"
+              sequence="30"
+              groups="fleetone_meter.group_fleetone_meter_manager,fleetone_meter.group_fleetone_meter_auditor"/>
+
+    <menuitem id="menu_fleetone_meter_utilities"
+              name="Utilities"
+              parent="menu_fleetone_meter_root"
+              sequence="80"
+              groups="fleetone_meter.group_fleetone_meter_user"/>
+
+    <menuitem id="menu_fleetone_meter_close_gap"
+              name="Close Meter Gap"
+              parent="menu_fleetone_meter_utilities"
+              action="action_fleetone_meter_close_gap_wizard"
+              sequence="10"/>
+
+    <menuitem id="menu_fleetone_meter_recalculate"
+              name="Recalculate Meter Chain"
+              parent="menu_fleetone_meter_utilities"
+              action="action_fleetone_meter_recalculate_wizard"
+              sequence="20"
+              groups="fleetone_meter.group_fleetone_meter_manager"/>
+
+    <menuitem id="menu_fleetone_meter_configuration"
+              name="Configuration"
+              parent="menu_fleetone_meter_root"
+              sequence="90"
+              groups="fleetone_meter.group_fleetone_meter_manager"/>
+
+    <menuitem id="menu_fleetone_meter_rules"
+              name="Validation Rules"
+              parent="menu_fleetone_meter_configuration"
+              action="action_fleetone_meter_rule"
+              sequence="10"/>
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data noupdate="1">
+  <record id="seq_fleetone_repair_order" model="ir.sequence">
+    <field name="name">FleetOne Repair Order</field><field name="code">fleetone.repair.order</field><field name="prefix">RO/%(year)s/</field><field name="padding">6</field>
+  </record>
+  <record id="seq_fleetone_repair_part_transaction" model="ir.sequence">
+    <field name="name">FleetOne RO Part Transaction</field><field name="code">fleetone.repair.part.transaction</field><field name="prefix">ROPT/%(year)s/</field><field name="padding">7</field>
+  </record>
+</data></odoo>

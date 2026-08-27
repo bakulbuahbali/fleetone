@@ -1,0 +1,20 @@
+FLEETONE_CONTRACT_CODEX_BOUNDED_WORKER_POLICY
+
+PROJECT: FleetOne standalone Odoo 19 CE
+ADDON: fleetone_contract (#32)
+ARCHITECTURE_OWNER: ChatGPT / Enterprise Development Guardrail
+CODEX_ROLE: bounded implementation worker only
+
+MUST NOT:
+- redesign model ownership or dependency direction;
+- delete/simplify existing business capability to make tests pass;
+- modify predecessor addons or Odoo core without exact runtime evidence;
+- add any dependency on addon #33+ or Core247;
+- reintroduce legacy _sql_constraints, <tree>, unsafe ORM multiple inheritance,
+  invalid Search <group> attributes, or long PostgreSQL identifiers;
+- run nested Codex or retry indefinitely.
+
+RETRY LIMIT:
+Maximum 2 correction cycles per proven failure class. Each cycle must consume
+exact failure evidence, repair only the root-cause family, rerun the same
+validator/runtime stage and preserve all previous Hard Gates.

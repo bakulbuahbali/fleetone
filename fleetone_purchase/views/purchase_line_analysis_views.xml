@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_purchase_line_list" model="ir.ui.view">
+        <field name="name">fleetone.purchase.line.analysis.list</field>
+        <field name="model">purchase.order.line</field>
+        <field name="arch" type="xml">
+            <list string="FleetOne Purchase Lines" create="0" edit="0" delete="0"
+                  decoration-success="fleetone_purchase_lifecycle_state == 'closed'"
+                  decoration-warning="fleetone_purchase_lifecycle_state in ('issued','partial')">
+                <field name="order_id"/>
+                <field name="fleetone_part_id"/>
+                <field name="fleetone_vendor_id"/>
+                <field name="fleetone_receipt_location_id"/>
+                <field name="fleetone_vehicle_id" optional="hide"/>
+                <field name="product_qty" sum="Ordered"/>
+                <field name="qty_received" sum="Received"/>
+                <field name="fleetone_short_closed_qty" sum="Closed Qty" optional="hide"/>
+                <field name="fleetone_remaining_qty" sum="Open"/>
+                <field name="price_unit" optional="show"/>
+                <field name="discount" optional="hide"/>
+                <field name="price_subtotal" sum="Subtotal"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="fleetone_inventory_master_id" column_invisible="True"/>
+                <field name="fleetone_purchase_lifecycle_state" widget="badge"/>
+                <button name="action_open_fleetone_part" type="object" icon="fa-cube" title="Open Part"/>
+                <button name="action_open_fleetone_inventory_profile" type="object" icon="fa-cubes" title="Open Inventory Profile"
+                        invisible="not fleetone_inventory_master_id"/>
+                <button name="action_open_fleetone_vendor_price" type="object" icon="fa-tags" title="Open Vendor Price"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_purchase_line_search" model="ir.ui.view">
+        <field name="name">fleetone.purchase.line.analysis.search</field>
+        <field name="model">purchase.order.line</field>
+        <field name="arch" type="xml">
+            <search string="Search FleetOne Purchase Lines">
+                <field name="order_id"/>
+                <field name="fleetone_part_id"/>
+                <field name="fleetone_vendor_id"/>
+                <field name="fleetone_receipt_location_id"/>
+                <field name="fleetone_vehicle_id"/>
+                <filter name="open" string="Open Quantity" domain="[('fleetone_remaining_qty','>',0)]"/>
+                <filter name="partial" string="Partially Received" domain="[('qty_received','>',0),('fleetone_remaining_qty','>',0)]"/>
+                <filter name="closed" string="Closed" domain="[('fleetone_purchase_lifecycle_state','=','closed')]"/>
+                <group>
+                    <filter name="group_part" string="Part" context="{'group_by':'fleetone_part_id'}"/>
+                    <filter name="group_vendor" string="Vendor" context="{'group_by':'fleetone_vendor_id'}"/>
+                    <filter name="group_location" string="Receipt Location" context="{'group_by':'fleetone_receipt_location_id'}"/>
+                    <filter name="group_vehicle" string="Unit / Vehicle" context="{'group_by':'fleetone_vehicle_id'}"/>
+                    <filter name="group_state" string="PO Status" context="{'group_by':'fleetone_purchase_lifecycle_state'}"/>
+                    <filter name="group_order" string="Purchase Order" context="{'group_by':'order_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_purchase_line_pivot" model="ir.ui.view">
+        <field name="name">fleetone.purchase.line.analysis.pivot</field>
+        <field name="model">purchase.order.line</field>
+        <field name="arch" type="xml">
+            <pivot string="FleetOne Purchase Analysis">
+                <field name="fleetone_vendor_id" type="row"/>
+                <field name="fleetone_part_id" type="row"/>
+                <field name="fleetone_receipt_location_id" type="col"/>
+                <field name="product_qty" type="measure"/>
+                <field name="qty_received" type="measure"/>
+                <field name="fleetone_remaining_qty" type="measure"/>
+                <field name="price_subtotal" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_fleetone_purchase_line_graph" model="ir.ui.view">
+        <field name="name">fleetone.purchase.line.analysis.graph</field>
+        <field name="model">purchase.order.line</field>
+        <field name="arch" type="xml">
+            <graph string="FleetOne Purchased Value by Vendor" type="bar">
+                <field name="fleetone_vendor_id"/>
+                <field name="price_subtotal" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_fleetone_purchase_line_analysis" model="ir.actions.act_window">
+        <field name="name">Purchase Analysis</field>
+        <field name="res_model">purchase.order.line</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="domain">[('order_id.fleetone_purchase_managed','=',True),('display_type','=',False)]</field>
+        <field name="search_view_id" ref="view_fleetone_purchase_line_search"/>
+    </record>
+</odoo>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_driver_form_inherit_license_cert" model="ir.ui.view">
+        <field name="name">fleetone.driver.form.inherit.license.cert</field>
+        <field name="model">fleetone.driver</field>
+        <field name="inherit_id" ref="fleetone_driver.view_fleetone_driver_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_driver_licenses" type="object" class="oe_stat_button" icon="fa-id-card" groups="fleetone_license_cert.group_license_cert_user">
+                    <field name="license_count" widget="statinfo" string="Licenses"/>
+                </button>
+                <button name="action_view_driver_certifications" type="object" class="oe_stat_button" icon="fa-certificate" groups="fleetone_license_cert.group_license_cert_user">
+                    <field name="certification_count" widget="statinfo" string="Certifications"/>
+                </button>
+                <button name="action_view_driver_medical" type="object" class="oe_stat_button" icon="fa-heartbeat" groups="fleetone_license_cert.group_license_cert_user">
+                    <field name="medical_count" widget="statinfo" string="Medical"/>
+                </button>
+                <button name="action_view_driver_training" type="object" class="oe_stat_button" icon="fa-graduation-cap" groups="fleetone_license_cert.group_license_cert_user">
+                    <field name="training_count" widget="statinfo" string="Training"/>
+                </button>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page name="license_cert_compliance" string="Licenses &amp; Certifications" groups="fleetone_license_cert.group_license_cert_user">
+                    <group>
+                        <group string="Compliance Overview">
+                            <field name="license_cert_compliance_status" widget="badge" readonly="1"/>
+                            <field name="license_cert_operationally_compliant" readonly="1"/>
+                            <field name="expiring_license_cert_count" readonly="1"/>
+                            <field name="expired_license_cert_count" readonly="1"/>
+                        </group>
+                        <group string="Quick Actions" groups="fleetone_license_cert.group_license_cert_officer">
+                            <button name="action_view_driver_licenses" type="object" string="Manage Licenses" class="btn-secondary" icon="fa-id-card"/>
+                            <button name="action_view_driver_certifications" type="object" string="Manage Certifications" class="btn-secondary" icon="fa-certificate"/>
+                            <button name="action_view_driver_medical" type="object" string="Manage Medical" class="btn-secondary" icon="fa-heartbeat"/>
+                            <button name="action_view_driver_training" type="object" string="Manage Training" class="btn-secondary" icon="fa-graduation-cap"/>
+                        </group>
+                    </group>
+                    <separator string="Driver Licenses"/>
+                    <field name="license_ids" context="{'default_driver_id': id}" readonly="1">
+                        <list create="0" delete="0" edit="0"
+                              decoration-danger="compliance_status == 'non_compliant' or expiry_status == 'expired'"
+                              decoration-warning="compliance_status == 'warning' or expiry_status == 'expiring'">
+                            <field name="license_type_id"/>
+                            <field name="license_number"/>
+                            <field name="expiry_date"/>
+                            <field name="expiry_status" widget="badge"/>
+                            <field name="state" widget="badge"/>
+                            <field name="compliance_status" widget="badge"/>
+                            <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+                        </list>
+                    </field>
+                    <separator string="Certifications"/>
+                    <field name="certification_ids" context="{'default_driver_id': id}" readonly="1">
+                        <list create="0" delete="0" edit="0"
+                              decoration-danger="compliance_status == 'non_compliant' or result_status == 'fail'"
+                              decoration-warning="compliance_status == 'warning' or result_status in ('pending', 'conditional')">
+                            <field name="certification_type_id"/>
+                            <field name="result_status" widget="badge"/>
+                            <field name="expiry_date"/>
+                            <field name="expiry_status" widget="badge"/>
+                            <field name="compliance_status" widget="badge"/>
+                            <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+                        </list>
+                    </field>
+                    <separator string="Medical / Screening"/>
+                    <field name="medical_ids" context="{'default_driver_id': id}" readonly="1">
+                        <list create="0" delete="0" edit="0" decoration-danger="result_state == 'unfit' or validity_state == 'expired'" decoration-warning="validity_state == 'expiring'">
+                            <field name="medical_kind"/>
+                            <field name="title"/>
+                            <field name="result_state" widget="badge"/>
+                            <field name="expiry_date"/>
+                            <field name="validity_state" widget="badge"/>
+                            <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+                        </list>
+                    </field>
+                    <separator string="Training"/>
+                    <field name="training_ids" context="{'default_driver_id': id}" readonly="1">
+                        <list create="0" delete="0" edit="0" decoration-danger="state == 'done' and is_expired">
+                            <field name="date"/>
+                            <field name="training_type"/>
+                            <field name="duration_hours"/>
+                            <field name="valid_until"/>
+                            <field name="is_expired"/>
+                            <field name="state" widget="badge"/>
+                            <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_fleetone_driver_search_inherit_license_cert" model="ir.ui.view">
+        <field name="name">fleetone.driver.search.inherit.license.cert</field>
+        <field name="model">fleetone.driver</field>
+        <field name="inherit_id" ref="fleetone_driver.view_fleetone_driver_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="filter_license_non_compliant" string="License Non-Compliant" domain="[('license_cert_compliance_status', '=', 'non_compliant')]" groups="fleetone_license_cert.group_license_cert_user"/>
+                <filter name="filter_license_warning" string="License Warning" domain="[('license_cert_compliance_status', '=', 'warning')]" groups="fleetone_license_cert.group_license_cert_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

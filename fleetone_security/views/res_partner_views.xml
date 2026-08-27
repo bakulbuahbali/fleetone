@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_fleetone_security" model="ir.ui.view">
+        <field name="name">res.partner.form.fleetone.security</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="fleetone_security" string="FleetOne Security"
+                      groups="fleetone_security.group_fleetone_security_auditor">
+                    <group>
+                        <group string="Risk &amp; KYC">
+                            <field name="fleetone_security_risk_level"/>
+                            <field name="fleetone_risk_notes"/>
+                            <field name="fleetone_kyc_required"/>
+                            <field name="fleetone_kyc_status" widget="badge"/>
+                            <field name="fleetone_kyc_last_check"/>
+                            <field name="fleetone_kyc_next_check"/>
+                            <field name="fleetone_kyc_notes"/>
+                        </group>
+                        <group string="Portal &amp; Security Contact">
+                            <field name="fleetone_portal_access_allowed"/>
+                            <field name="fleetone_portal_access_required"/>
+                            <field name="fleetone_portal_comment"/>
+                            <field name="fleetone_is_security_contact"/>
+                            <field name="fleetone_security_tags"/>
+                        </group>
+                    </group>
+                    <div class="d-flex flex-wrap gap-2"
+                         groups="fleetone_security.group_fleetone_security_manager">
+                        <button name="action_fleetone_mark_kyc_not_required" type="object" string="KYC Not Required" class="btn-secondary"/>
+                        <button name="action_fleetone_mark_kyc_pending" type="object" string="KYC Pending" class="btn-secondary"/>
+                        <button name="action_fleetone_mark_kyc_verified" type="object" string="KYC Verified" class="btn-primary"/>
+                        <button name="action_fleetone_mark_kyc_rejected" type="object" string="KYC Rejected" class="btn-danger"/>
+                        <button name="action_fleetone_allow_portal" type="object" string="Allow Portal" class="btn-secondary"/>
+                        <button name="action_fleetone_disallow_portal" type="object" string="Disallow Portal" class="btn-secondary"/>
+                        <button name="action_fleetone_require_portal" type="object" string="Portal Required" class="btn-secondary"/>
+                        <button name="action_fleetone_unrequire_portal" type="object" string="Portal Not Required" class="btn-secondary"/>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

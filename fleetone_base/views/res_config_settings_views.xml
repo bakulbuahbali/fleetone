@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_fleetone" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.fleetone.base</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="95"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="FleetOne" id="fleetone" string="FleetOne" name="fleetone" groups="fleetone_base.group_fleetone_manager">
+                    <block title="Company Master Defaults">
+                        <setting id="fleetone_default_class_status_setting" string="Unit Classification"><field name="fleetone_default_class_id"/><field name="fleetone_default_unit_status_id"/></setting>
+                        <setting id="fleetone_default_department_location_setting" string="Organization"><field name="fleetone_default_department_id"/><field name="fleetone_default_location_id"/></setting>
+                        <setting id="fleetone_default_pm_group_setting" string="Maintenance"><field name="fleetone_default_pm_group_id"/></setting>
+                        <setting id="fleetone_default_highway_tax_setting" string="Highway Tax"><field name="fleetone_default_highway_tax_code_id"/></setting>
+                        <setting id="fleetone_default_cost_tax_setting" string="Cost &amp; Tax"><field name="fleetone_default_cost_code_id"/><field name="fleetone_default_tax_code_id"/></setting>
+                        <setting id="fleetone_default_terms_price_setting" string="Terms &amp; Price"><field name="fleetone_default_terms_code_id"/><field name="fleetone_default_price_level_id"/></setting>
+                    </block>
+                    <block title="Due &amp; Reminder Buffers">
+                        <setting string="Startup Reminders"><field name="fleetone_show_reminders_on_startup"/></setting>
+                        <setting string="PM Buffers"><field name="fleetone_pm_buffer_days"/><field name="fleetone_pm_buffer_miles"/><field name="fleetone_pm_buffer_hours"/></setting>
+                        <setting string="Tickler &amp; License Warnings"><field name="fleetone_tickler_buffer_days"/><field name="fleetone_driver_license_warn_days"/><field name="fleetone_vehicle_license_warn_days"/></setting>
+                    </block>
+                    <block title="Meter &amp; Consumption Validation">
+                        <setting string="Meter Validation"><field name="fleetone_enforce_meter_increase"/><field name="fleetone_max_meter_jump"/></setting>
+                        <setting string="MPG Validation"><field name="fleetone_validate_mpg_range"/><field name="fleetone_mpg_min"/><field name="fleetone_mpg_max"/></setting>
+                        <setting string="GPH Validation"><field name="fleetone_validate_gph_range"/><field name="fleetone_gph_min"/><field name="fleetone_gph_max"/></setting>
+                        <setting string="Tank Capacity"><field name="fleetone_check_tank_capacity"/></setting>
+                    </block>
+                    <block title="Repair &amp; PM Defaults">
+                        <setting string="Repair Order"><field name="fleetone_ro_default_inside"/><field name="fleetone_ro_default_location_code"/></setting>
+                        <setting string="PM Reschedule"><field name="fleetone_pm_reschedule_type"/></setting>
+                    </block>
+                    <block title="Numbering">
+                        <setting string="Sequences"><field name="seq_vehicle_code_id"/><field name="seq_driver_code_id"/><field name="seq_ro_code_id"/><field name="seq_pm_code_id"/><field name="seq_ticket_code_id"/><field name="seq_component_code_id"/><field name="seq_tire_code_id"/><field name="seq_tool_code_id"/><button name="action_open_fleetone_sequences" type="object" string="Open FleetOne Sequences" class="btn-link"/></setting>
+                    </block>
+                    <block title="Company Scope">
+                        <setting string="Multi-Company Isolation"><field name="fleetone_enable_multicompany_isolation"/></setting>
+                        <setting id="fleetone_info_defaults_setting" string="FleetOne Standalone Foundation"><div class="text-muted">Company-specific master defaults are stored on the active company; operational buffers remain system settings.</div></setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_fleetone_settings" model="ir.actions.act_window">
+        <field name="name">FleetOne Settings</field><field name="res_model">res.config.settings</field><field name="view_mode">form</field><field name="context">{'module':'fleetone_base','bin_size':False}</field>
+    </record>
+</odoo>

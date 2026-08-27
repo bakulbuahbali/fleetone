@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_tracker_unit_form_inherit_meter" model="ir.ui.view">
+        <field name="name">fleetone.tracker.unit.form.inherit.meter</field>
+        <field name="model">fleetone.tracker.unit</field>
+        <field name="inherit_id" ref="fleetone_tracker.view_fleetone_tracker_unit_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_meters" type="object" class="oe_stat_button" icon="fa-tachometer"
+                        groups="fleetone_meter.group_fleetone_meter_user">
+                    <field name="meter_count" widget="statinfo" string="Meters"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="fleetone_tracker_meter_summary" string="Meter" groups="fleetone_meter.group_fleetone_meter_user">
+                    <group>
+                        <group string="Primary Meter">
+                            <field name="primary_meter_id" readonly="1"/>
+                            <field name="primary_meter_type" readonly="1"/>
+                            <field name="primary_meter_value" readonly="1"/>
+                            <field name="primary_meter_lifetime_value" readonly="1"/>
+                        </group>
+                        <group string="Operations">
+                            <button name="action_record_meter_reading" type="object" string="Record Meter Reading"
+                                    class="btn-primary" invisible="not primary_meter_id"
+                                    groups="fleetone_meter.group_fleetone_meter_user"/>
+                            <button name="action_open_meters" type="object" string="Open Unit Meters"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

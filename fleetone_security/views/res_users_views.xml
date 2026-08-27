@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_fleetone_security" model="ir.ui.view">
+        <field name="name">res.users.form.fleetone.security</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_fleetone_security_roles" type="object" class="oe_stat_button"
+                        icon="fa-shield" groups="fleetone_security.group_fleetone_security_auditor">
+                    <field name="fleetone_security_role_count" widget="statinfo" string="FleetOne Roles"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='page_security']" position="inside">
+                <group string="FleetOne Security Policy"
+                       groups="fleetone_security.group_fleetone_security_auditor">
+                    <group>
+                        <field name="fleetone_security_level"/>
+                        <field name="fleetone_security_role_ids" widget="many2many_tags" readonly="1"/>
+                        <field name="fleetone_last_access_review_date" readonly="1"/>
+                        <field name="fleetone_last_access_review_state" widget="badge" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="fleetone_enforce_2fa"/>
+                        <field name="fleetone_force_password_reset"/>
+                        <field name="fleetone_is_locked"/>
+                        <field name="fleetone_lock_reason"/>
+                        <field name="fleetone_lock_until"/>
+                        <field name="fleetone_login_failure_count" readonly="1"/>
+                        <field name="fleetone_last_login_failure" readonly="1"/>
+                    </group>
+                    <div class="d-flex gap-2" colspan="2" groups="fleetone_security.group_fleetone_security_manager">
+                        <button name="action_fleetone_lock_account" type="object" string="Mark Locked"
+                                class="btn-secondary" invisible="fleetone_is_locked"/>
+                        <button name="action_fleetone_unlock_account" type="object" string="Clear Lock"
+                                class="btn-secondary" invisible="not fleetone_is_locked"/>
+                        <button name="action_mark_access_review_ok" type="object" string="Mark Access Reviewed"
+                                class="btn-primary"/>
+                    </div>
+                    <div class="alert alert-info" role="alert" colspan="2">
+                        FleetOne lock, 2FA, and password-reset fields are policy metadata. Authentication and passwords remain controlled by standard Odoo.
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

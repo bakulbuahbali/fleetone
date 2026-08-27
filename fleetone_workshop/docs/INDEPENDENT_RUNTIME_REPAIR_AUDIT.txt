@@ -1,0 +1,33 @@
+FLEETONE_WORKSHOP_RUNTIME_REPAIR_CYCLE_2_INDEPENDENT_AUDIT
+AUTHORITATIVE_INPUT: fleetone(20260820-110256).md
+TARGET_ADDON: fleetone_workshop #23
+REPAIR_VERSION: 19.0.2.0.2
+PREVIOUS_REPAIR_VERSION: 19.0.2.0.1
+PROVEN_RUNTIME_FAILURE: Odoo 19 rejected fleetone.workshop.order.search because computed field overdue was unsearchable
+REPAIR_DECISION: preserve live/non-stored overdue semantics; add explicit search translator and audit the complete computed-searchability family
+
+CYCLE_1_FIX_PRESERVED: PASS — env.su module-data authorization remains in models/common.py
+OVERDUE_FIELD_LIVE_NONSTORED: PASS — compute retained; store=True not introduced
+OVERDUE_SEARCH_TRANSLATOR: PASS — search="_search_overdue" + _search_overdue() present
+OVERDUE_TRUE_DOMAIN: PASS — promised_date exists + promised_date < now + state open
+OVERDUE_FALSE_DOMAIN: PASS — no promise OR promise >= now OR final state
+WORKSHOP_SEARCH_FILTER_PRESERVED: PASS — filter name/string/domain semantics retained
+WORKSHOP_LIST_DECORATION_EVIDENCE: PASS — overdue loaded explicitly with column_invisible=True
+COMPUTED_SEARCHABILITY_FAMILY_AUDIT: PASS — no Workshop search-view filter references a local non-stored computed field without search=
+REGRESSION_TEST: PASS SOURCE — exact [("overdue","=",True)] ORM search executed by prepared post-install test
+DEPENDENCY_SET_UNCHANGED: PASS
+NO_SOURCE_FILE_REMOVED: PASS
+NO_LEGACY_SQL_CONSTRAINTS: PASS
+NO_DIGIT_PREFIX_FILES: PASS
+NO_CORE247_DEP: PASS
+NO_FORWARD_DEPENDENCY_24_PLUS: PASS
+REPAIR_CANONICAL_OWNER: PASS
+CODEX_EXECUTED: NO
+WINDOWS_RETRY_EXECUTED_FOR_19.0.2.0.2: NO
+ODOO_TESTS_EXECUTED: NO
+RUNTIME_REPAIR_CYCLE: 2/3
+REMAINING_BOUNDED_CYCLES: 1
+
+CHECKS: 21
+PASS: 21
+FAIL: 0

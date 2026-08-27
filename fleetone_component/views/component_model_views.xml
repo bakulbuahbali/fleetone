@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- =========================================================
+    List View
+    ========================================================= -->
+    <record id="view_fleetone_component_model_list" model="ir.ui.view">
+        <field name="name">fleetone.component.model.list</field>
+        <field name="model">fleetone.component.model</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence"/>
+                <field name="display_name_with_brand"/>
+                <field name="category_id"/>
+                <field name="brand_id"/>
+                <field name="company_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- =========================================================
+    Form View
+    ========================================================= -->
+    <record id="view_fleetone_component_model_form" model="ir.ui.view">
+        <field name="name">fleetone.component.model.form</field>
+        <field name="model">fleetone.component.model</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+
+                    <!-- Smart Buttons -->
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object"
+                                name="action_view_templates"
+                                class="oe_stat_button"
+                                icon="fa-cube">
+                            <field name="template_count" widget="statinfo" string="Templates"/>
+                        </button>
+                        <button type="object"
+                                name="action_view_registries"
+                                class="oe_stat_button"
+                                icon="fa-database">
+                            <field name="registry_count" widget="statinfo" string="Registries"/>
+                        </button>
+                    </div>
+
+                    <!-- Title -->
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                        <div>
+                            <field name="code"/>
+                        </div>
+                    </div>
+
+                    <!-- Main -->
+                    <group>
+                        <group>
+                            <field name="category_id"/>
+                            <field name="brand_id"/>
+                            <field name="product_id"/>
+                            <field name="uom_id"/>
+                        </group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+
+                    <!-- Image -->
+                    <group>
+                        <field name="image_1920" widget="image"/>
+                    </group>
+
+                    <!-- Tabs -->
+                    <notebook>
+
+                        <!-- Description -->
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+
+                        <!-- Specifications -->
+                        <page string="Specifications">
+                            <group>
+                                <group>
+                                    <field name="spec_power"/>
+                                    <field name="spec_capacity"/>
+                                    <field name="spec_capacity_uom"/>
+                                </group>
+                                <group>
+                                    <field name="spec_weight_kg"/>
+                                    <field name="spec_serial_pattern"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group>
+                                    <field name="spec_life_km"/>
+                                    <field name="spec_life_hours"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Notes -->
+                        <page string="Internal Notes">
+                            <field name="note"/>
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+                <chatter/>
+                <!-- Chatter -->
+                <!-- <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div> -->
+
+            </form>
+        </field>
+    </record>
+
+    <!-- =========================================================
+    Search View
+    ========================================================= -->
+    <record id="view_fleetone_component_model_search" model="ir.ui.view">
+        <field name="name">fleetone.component.model.search</field>
+        <field name="model">fleetone.component.model</field>
+        <field name="arch" type="xml">
+            <search>
+
+                <!-- Fields -->
+                <field name="name"/>
+                <field name="code"/>
+                <field name="brand_id"/>
+                <field name="category_id"/>
+                <field name="company_id"/>
+
+                <separator/>
+
+                <!-- Filters -->
+                <filter name="filter_active"
+                        string="Active"
+                        domain="[('active','=',True)]"/>
+                <filter name="filter_inactive"
+                        string="Inactive"
+                        domain="[('active','=',False)]"/>
+
+                <!-- Group By -->
+                <group>
+                    <filter name="group_by_brand"
+                            string="Brand"
+                            context="{'group_by':'brand_id'}"/>
+                    <filter name="group_by_category"
+                            string="Category"
+                            context="{'group_by':'category_id'}"/>
+                    <filter name="group_by_company"
+                            string="Company"
+                            context="{'group_by':'company_id'}"/>
+                </group>
+
+            </search>
+        </field>
+    </record>
+
+    <!-- =========================================================
+    Action
+    ========================================================= -->
+    <record id="action_fleetone_component_model" model="ir.actions.act_window">
+        <field name="name">Component Models</field>
+        <field name="res_model">fleetone.component.model</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_component_model_search"/>
+    </record>
+
+</odoo>

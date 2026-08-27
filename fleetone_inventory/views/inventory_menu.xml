@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fleetone_inventory_root" name="Inventory" parent="fleetone_base.menu_fleetone_root" sequence="35" groups="fleetone_inventory.group_fleetone_inventory_viewer"/>
+
+    <menuitem id="menu_fleetone_inventory_operations" name="Operations" parent="menu_fleetone_inventory_root" sequence="10" groups="fleetone_inventory.group_fleetone_inventory_user"/>
+    <menuitem id="menu_fleetone_inventory_quick_receive" name="Quick Receive" parent="menu_fleetone_inventory_operations" action="action_fleetone_inventory_quick_receive" sequence="10" groups="fleetone_inventory.group_fleetone_inventory_user"/>
+    <menuitem id="menu_fleetone_inventory_adjustment" name="Adjustments" parent="menu_fleetone_inventory_operations" action="action_fleetone_inventory_adjustment" sequence="20" groups="fleetone_inventory.group_fleetone_inventory_user"/>
+    <menuitem id="menu_fleetone_inventory_return" name="Vendor Returns" parent="menu_fleetone_inventory_operations" action="action_fleetone_inventory_return" sequence="30" groups="fleetone_inventory.group_fleetone_inventory_user"/>
+
+    <menuitem id="menu_fleetone_inventory_master_data" name="Inventory Master" parent="menu_fleetone_inventory_root" sequence="20" groups="fleetone_inventory.group_fleetone_inventory_viewer"/>
+    <menuitem id="menu_fleetone_inventory_parts" name="Parts" parent="menu_fleetone_inventory_master_data" action="action_fleetone_part" sequence="10"/>
+    <menuitem id="menu_fleetone_inventory_profiles" name="Stock by Location" parent="menu_fleetone_inventory_master_data" action="action_fleetone_inventory_master" sequence="20"/>
+    <menuitem id="menu_fleetone_inventory_bins" name="Bins / Shelves" parent="menu_fleetone_inventory_master_data" action="action_fleetone_inventory_bin" sequence="30" groups="fleetone_inventory.group_fleetone_inventory_manager"/>
+    <menuitem id="menu_fleetone_inventory_locations" name="Inventory Locations" parent="menu_fleetone_inventory_master_data" action="action_fleetone_inventory_locations" sequence="40" groups="fleetone_inventory.group_fleetone_inventory_manager"/>
+
+    <menuitem id="menu_fleetone_inventory_analysis" name="Analysis" parent="menu_fleetone_inventory_root" sequence="30" groups="fleetone_inventory.group_fleetone_inventory_viewer"/>
+    <menuitem id="menu_fleetone_inventory_low_stock" name="Low Stock" parent="menu_fleetone_inventory_analysis" action="action_fleetone_inventory_low_stock" sequence="10"/>
+    <menuitem id="menu_fleetone_inventory_transactions" name="Transaction History" parent="menu_fleetone_inventory_analysis" action="action_fleetone_inventory_transaction" sequence="20"/>
+
+    <menuitem id="menu_fleetone_inventory_settings" name="Settings" parent="menu_fleetone_inventory_root" action="fleetone_base.action_fleetone_settings" sequence="90" groups="fleetone_inventory.group_fleetone_inventory_manager"/>
+</odoo>

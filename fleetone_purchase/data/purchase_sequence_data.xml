@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Standard Odoo purchase.order numbering remains authoritative. No parallel PO sequence is created. -->
+</odoo>

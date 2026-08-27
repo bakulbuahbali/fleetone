@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_fleetone_component" model="ir.ui.view">
+        <field name="name">res.config.settings.form.inherit.fleetone.component</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="fleetone_base.res_config_settings_view_form_fleetone"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='fleetone']" position="inside">
+                <block title="Component Management" groups="fleetone_component.group_fleetone_component_manager">
+                    <setting id="fleetone_component_integrations_setting" string="Standard Odoo Bridges"
+                             help="Enable bounded stock and maintenance evidence bridges. Lifecycle authority remains in FleetOne Component.">
+                        <field name="fleetone_component_enable_stock_integration"/>
+                        <field name="fleetone_component_enable_maintenance_integration"/>
+                    </setting>
+                    <setting id="fleetone_component_registry_setting" string="Registry Control">
+                        <field name="fleetone_component_registry_auto_sequence"/>
+                        <field name="fleetone_component_registry_serial_unique_company"/>
+                        <field name="fleetone_component_registry_default_state"/>
+                    </setting>
+                    <setting id="fleetone_component_warranty_setting" string="Warranty Defaults">
+                        <field name="fleetone_component_warranty_default_months"/>
+                        <field name="fleetone_component_warranty_default_km"/>
+                        <field name="fleetone_component_warranty_default_hours"/>
+                        <field name="fleetone_component_warranty_expiry_rule"/>
+                    </setting>
+                    <setting id="fleetone_component_meter_setting" string="Component Readings">
+                        <field name="fleetone_component_meter_default_type"/>
+                        <field name="fleetone_component_meter_enforce_monotonic"/>
+                    </setting>
+                    <setting id="fleetone_component_event_setting" string="Event Evidence">
+                        <field name="fleetone_component_event_auto_sync_registry"/>
+                        <field name="fleetone_component_event_default_timezone_note"/>
+                    </setting>
+                    <setting id="fleetone_component_attachment_setting" string="Component Documents">
+                        <field name="fleetone_component_attachment_sync_ir_attachment"/>
+                        <field name="fleetone_component_attachment_default_public"/>
+                    </setting>
+                    <setting id="fleetone_component_company_policy_setting" string="Company Scope">
+                        <field name="fleetone_component_default_company_policy"/>
+                        <field name="fleetone_component_settings_hint" readonly="1"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

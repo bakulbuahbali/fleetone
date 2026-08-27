@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- =========================================================
+             Cron Jobs: FleetOne Cost (Odoo 19 CE)
+             Notes:
+             - Odoo 19: ir.cron tidak punya field doall/numbercall, jangan digunakan.
+             - Method target:
+               model: fleetone.cost.analytics
+               method: cron_recompute_cost_kpi
+             ========================================================= -->
+
+        <record id="ir_cron_fleetone_cost_recompute_kpi_daily" model="ir.cron">
+            <field name="name">FleetOne Cost: Recompute KPI (Daily)</field>
+            <field name="active">1</field>
+
+            <!-- run once a day -->
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+
+            <!-- safety -->
+            <field name="priority">10</field>
+
+            <!-- target -->
+            <field name="model_id" ref="model_fleetone_cost_analytics"/>
+            <field name="state">code</field>
+
+            <!-- recompute last 6 months -->
+            <field name="code">model.cron_recompute_cost_kpi(months_back=6)</field>
+        </record>
+
+        <record id="ir_cron_fleetone_cost_recompute_kpi_weekly" model="ir.cron">
+            <field name="name">FleetOne Cost: Recompute KPI (Weekly)</field>
+            <field name="active">0</field>
+
+            <!-- optional weekly deeper recompute -->
+            <field name="interval_number">7</field>
+            <field name="interval_type">days</field>
+
+            <field name="priority">20</field>
+
+            <field name="model_id" ref="model_fleetone_cost_analytics"/>
+            <field name="state">code</field>
+
+            <!-- recompute last 12 months -->
+            <field name="code">model.cron_recompute_cost_kpi(months_back=12)</field>
+        </record>
+
+    </data>
+</odoo>

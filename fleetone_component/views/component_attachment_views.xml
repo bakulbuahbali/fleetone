@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+
+        <!-- =========================================================
+             Form View
+             ========================================================= -->
+        <record id="fleetone_component_attachment_view_form" model="ir.ui.view">
+            <field name="name">fleetone.component.attachment.view.form</field>
+            <field name="model">fleetone.component.attachment</field>
+            <field name="arch" type="xml">
+                <form string="Component Attachment">
+                    <sheet>
+
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_open_file"
+                                    type="object"
+                                    class="oe_stat_button"
+                                    icon="fa-paperclip"
+                                    string="Open File"/>
+                            <button name="action_view_registry"
+                                    type="object"
+                                    class="oe_stat_button"
+                                    icon="fa-cube"
+                                    string="Registry"/>
+                            <button name="action_view_template"
+                                    type="object"
+                                    class="oe_stat_button"
+                                    icon="fa-clone"
+                                    string="Template"/>
+                            <button name="action_view_event"
+                                    type="object"
+                                    class="oe_stat_button"
+                                    icon="fa-history"
+                                    string="Event"/>
+                            <button name="action_view_vehicle"
+                                    type="object"
+                                    class="oe_stat_button"
+                                    icon="fa-truck"
+                                    string="Vehicle"/>
+                        </div>
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                            <div class="text-muted">
+                                <field name="display_name_full" readonly="1"/>
+                            </div>
+                        </div>
+
+                        <group>
+                            <group>
+                                <field name="active"/>
+                                <field name="document_type"/>
+                                <field name="document_date"/>
+                                <field name="reference"/>
+                                <field name="company_id"/>
+                                <field name="partner_id"/>
+                            </group>
+                            <group>
+                                <field name="attachment_id"/>
+                                <field name="file_name" readonly="1"/>
+                                <field name="mimetype" readonly="1"/>
+                                <field name="file_size" readonly="1"/>
+                                <field name="url" readonly="1"/>
+                                <field name="is_public"/>
+                            </group>
+                        </group>
+
+                        <group>
+                            <group string="Target">
+                                <field name="template_id"/>
+                                <field name="registry_id"/>
+                                <field name="event_id"/>
+                                <field name="vehicle_id"/>
+                                <field name="linked_document_ref"/>
+                            </group>
+                            <group string="Description">
+                                <field name="description"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page name="internal_note" string="Internal Note">
+                                <field name="note"/>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             List View
+             ========================================================= -->
+        <record id="fleetone_component_attachment_view_list" model="ir.ui.view">
+            <field name="name">fleetone.component.attachment.view.list</field>
+            <field name="model">fleetone.component.attachment</field>
+            <field name="arch" type="xml">
+                <list string="Component Attachments" default_order="document_date desc, id desc">
+                    <field name="name"/>
+                    <field name="document_type"/>
+                    <field name="document_date"/>
+                    <field name="reference"/>
+                    <field name="registry_id"/>
+                    <field name="template_id"/>
+                    <field name="event_id"/>
+                    <field name="vehicle_id"/>
+                    <field name="partner_id"/>
+                    <field name="file_name"/>
+                    <field name="mimetype" optional="hide"/>
+                    <field name="is_public" optional="hide"/>
+                    <field name="active" optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             Search View
+             ========================================================= -->
+        <record id="fleetone_component_attachment_view_search" model="ir.ui.view">
+            <field name="name">fleetone.component.attachment.view.search</field>
+            <field name="model">fleetone.component.attachment</field>
+            <field name="arch" type="xml">
+                <search string="Search Component Attachments">
+                    <field name="name"/>
+                    <field name="document_type"/>
+                    <field name="document_date"/>
+                    <field name="reference"/>
+                    <field name="registry_id"/>
+                    <field name="vehicle_id"/>
+                    <separator/>
+                    <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+                    <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                    <filter name="filter_photo" string="Photo" domain="[('document_type', '=', 'photo')]"/>
+                    <filter name="filter_invoice" string="Invoice" domain="[('document_type', '=', 'invoice')]"/>
+                    <filter name="filter_warranty" string="Warranty" domain="[('document_type', '=', 'warranty')]"/>
+                    <filter name="filter_manual" string="Manual" domain="[('document_type', '=', 'manual')]"/>
+                    <filter name="filter_inspection" string="Inspection" domain="[('document_type', '=', 'inspection')]"/>
+                    <filter name="filter_public" string="Public" domain="[('is_public', '=', True)]"/>
+                    <group>
+                        <filter name="group_by_document_type" string="Document Type" context="{'group_by': 'document_type'}"/>
+                        <filter name="group_by_document_date" string="Document Date" context="{'group_by': 'document_date'}"/>
+                        <filter name="group_by_registry" string="Registry" context="{'group_by': 'registry_id'}"/>
+                        <filter name="group_by_template" string="Template" context="{'group_by': 'template_id'}"/>
+                        <filter name="group_by_event" string="Event" context="{'group_by': 'event_id'}"/>
+                        <filter name="group_by_vehicle" string="Vehicle" context="{'group_by': 'vehicle_id'}"/>
+                        <filter name="group_by_partner" string="Partner" context="{'group_by': 'partner_id'}"/>
+                        <filter name="group_by_company" string="Company" context="{'group_by': 'company_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             Action
+             ========================================================= -->
+        <record id="fleetone_component_attachment_action" model="ir.actions.act_window">
+            <field name="name">Component Attachments</field>
+            <field name="res_model">fleetone.component.attachment</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="fleetone_component_attachment_view_search"/>
+            <field name="help" type="html">
+                <p>Create and manage component attachments.</p>
+            </field>
+        </record>
+
+    </data>
+
+</odoo>

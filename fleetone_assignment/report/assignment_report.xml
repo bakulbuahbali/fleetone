@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_assignment_order" model="ir.actions.report">
+        <field name="name">Assignment Order</field>
+        <field name="model">fleetone.assignment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fleetone_assignment.report_assignment_order</field>
+        <field name="report_file">fleetone_assignment.report_assignment_order</field>
+        <field name="binding_model_id" ref="model_fleetone_assignment"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Assignment - %s' % (object.name)</field>
+    </record>
+
+    <record id="action_report_assignment_handover" model="ir.actions.report">
+        <field name="name">Assignment Handover</field>
+        <field name="model">fleetone.assignment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fleetone_assignment.report_assignment_handover</field>
+        <field name="report_file">fleetone_assignment.report_assignment_handover</field>
+        <field name="binding_model_id" ref="model_fleetone_assignment"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Assignment Handover - %s' % (object.name)</field>
+    </record>
+</odoo>
+

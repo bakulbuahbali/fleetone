@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="view_alert_resolve_wizard_form" model="ir.ui.view">
+    <field name="name">fleetone.alert.resolve.wizard.form</field>
+    <field name="model">fleetone.alert.resolve.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Resolve / Dismiss Alert">
+        <group>
+          <field name="event_id" />
+          <field name="resolution_mode" />
+          <field name="note" placeholder="Document the resolution or governed dismissal reason..." />
+        </group>
+        <footer>
+          <button name="action_confirm" type="object" string="Confirm" class="btn-primary" />
+          <button string="Cancel" special="cancel" />
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fleetone_license_cert_root"
+              name="Licenses &amp; Certifications"
+              parent="fleetone_driver.menu_fleetone_driver_root"
+              sequence="40"
+              groups="fleetone_license_cert.group_license_cert_user"/>
+
+    <menuitem id="menu_fleetone_driver_licenses" name="Driver Licenses" parent="menu_fleetone_license_cert_root" action="action_fleetone_driver_license" sequence="10" groups="fleetone_license_cert.group_license_cert_user"/>
+    <menuitem id="menu_fleetone_driver_certifications" name="Certifications" parent="menu_fleetone_license_cert_root" action="action_fleetone_driver_certification" sequence="20" groups="fleetone_license_cert.group_license_cert_user"/>
+    <menuitem id="menu_fleetone_driver_medical" name="Medical / Screening" parent="menu_fleetone_license_cert_root" action="action_fleetone_driver_medical" sequence="30" groups="fleetone_license_cert.group_license_cert_user"/>
+    <menuitem id="menu_fleetone_driver_training" name="Training" parent="menu_fleetone_license_cert_root" action="action_fleetone_driver_training" sequence="40" groups="fleetone_license_cert.group_license_cert_user"/>
+
+    <menuitem id="menu_fleetone_license_cert_configuration" name="Configuration" parent="menu_fleetone_license_cert_root" sequence="90" groups="fleetone_license_cert.group_license_cert_manager"/>
+    <menuitem id="menu_fleetone_license_types" name="License Types" parent="menu_fleetone_license_cert_configuration" action="action_fleetone_license_type" sequence="10" groups="fleetone_license_cert.group_license_cert_manager"/>
+    <menuitem id="menu_fleetone_certification_types" name="Certification Types" parent="menu_fleetone_license_cert_configuration" action="action_fleetone_certification_type" sequence="20" groups="fleetone_license_cert.group_license_cert_manager"/>
+</odoo>

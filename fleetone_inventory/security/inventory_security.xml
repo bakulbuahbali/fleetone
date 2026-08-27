@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_fleetone_inventory" model="res.groups.privilege">
+        <field name="name">FleetOne Inventory</field>
+        <field name="sequence">53</field>
+        <field name="category_id" ref="fleetone_base.module_category_fleetone"/>
+    </record>
+
+    <record id="group_fleetone_inventory_viewer" model="res.groups">
+        <field name="name">Inventory Viewer</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="fleetone_inventory.res_groups_privilege_fleetone_inventory"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_base.group_fleetone_viewer'))]"/>
+        <field name="comment">Read FleetOne Part, inventory profile, document and immutable transaction information without stock mutation rights.</field>
+    </record>
+
+    <record id="group_fleetone_inventory_user" model="res.groups">
+        <field name="name">Inventory User</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="fleetone_inventory.res_groups_privilege_fleetone_inventory"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_inventory.group_fleetone_inventory_viewer')), (4, ref('fleetone_base.group_fleetone_user')), (4, ref('stock.group_stock_user'))]"/>
+        <field name="comment">Operate Quick Receive and Vendor Return and maintain draft inventory documents through controlled workflows.</field>
+    </record>
+
+    <record id="group_fleetone_inventory_auditor" model="res.groups">
+        <field name="name">Inventory Auditor</field>
+        <field name="sequence">25</field>
+        <field name="privilege_id" ref="fleetone_inventory.res_groups_privilege_fleetone_inventory"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_inventory.group_fleetone_inventory_viewer'))]"/>
+        <field name="comment">Read-only audit access to FleetOne Inventory documents and historical transactions.</field>
+    </record>
+
+    <record id="group_fleetone_inventory_manager" model="res.groups">
+        <field name="name">Inventory Manager</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="fleetone_inventory.res_groups_privilege_fleetone_inventory"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_inventory.group_fleetone_inventory_user')), (4, ref('fleetone_inventory.group_fleetone_inventory_auditor')), (4, ref('fleetone_base.group_fleetone_manager')), (4, ref('stock.group_stock_manager'))]"/>
+        <field name="comment">Manage Part/bin/location policies and post controlled inventory adjustments.</field>
+    </record>
+
+    <record id="group_fleetone_inventory_admin" model="res.groups">
+        <field name="name">Inventory Administrator</field>
+        <field name="sequence">40</field>
+        <field name="privilege_id" ref="fleetone_inventory.res_groups_privilege_fleetone_inventory"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_inventory.group_fleetone_inventory_manager')), (4, ref('fleetone_base.group_fleetone_admin'))]"/>
+        <field name="comment">FleetOne Inventory configuration administration; immutable posted history remains protected.</field>
+    </record>
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_insurance_coverage_search" model="ir.ui.view">
+    <field name="name">fleetone.insurance.coverage.search</field><field name="model">fleetone.insurance.coverage</field>
+    <field name="arch" type="xml"><search><field name="code"/><field name="name"/><field name="coverage_type"/><field name="company_id"/><filter name="active" string="Active" domain="[('active','=',True)]"/><group><filter name="group_type" string="Coverage Type" context="{'group_by':'coverage_type'}"/><filter name="group_company" string="Company" context="{'group_by':'company_id'}"/></group></search></field>
+  </record>
+  <record id="view_insurance_coverage_list" model="ir.ui.view">
+    <field name="name">fleetone.insurance.coverage.list</field><field name="model">fleetone.insurance.coverage</field>
+    <field name="arch" type="xml"><list string="Insurance Coverages" decoration-muted="not active"><field name="sequence" widget="handle"/><field name="code"/><field name="name"/><field name="coverage_type" widget="badge"/><field name="default_limit" sum="Limit"/><field name="default_deductible" sum="Deductible"/><field name="currency_id" optional="show"/><field name="company_id" optional="show"/><field name="active" optional="show"/></list></field>
+  </record>
+  <record id="view_insurance_coverage_form" model="ir.ui.view">
+    <field name="name">fleetone.insurance.coverage.form</field><field name="model">fleetone.insurance.coverage</field>
+    <field name="arch" type="xml"><form string="Insurance Coverage"><sheet><group><group><field name="code"/><field name="name"/><field name="coverage_type"/><field name="sequence"/></group><group><field name="company_id"/><field name="currency_id"/><field name="default_limit"/><field name="default_deductible"/><field name="active"/></group></group><group string="Applicability"><field name="requires_vehicle"/><field name="requires_driver"/></group><field name="notes" placeholder="Coverage definition, exclusions, and operating notes..."/></sheet></form></field>
+  </record>
+  <record id="action_insurance_coverage" model="ir.actions.act_window"><field name="name">Coverage Master</field><field name="res_model">fleetone.insurance.coverage</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_insurance_coverage_search"/></record>
+</odoo>

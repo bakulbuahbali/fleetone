@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <data noupdate="1">
+    <record id="channel_in_app" model="fleetone.alert.channel">
+      <field name="name">In-App Alert</field>
+      <field name="code">IN_APP</field>
+      <field name="sequence">10</field>
+      <field name="channel_type">in_app</field>
+    </record>
+    <record id="channel_activity" model="fleetone.alert.channel">
+      <field name="name">Review Activity</field>
+      <field name="code">ACTIVITY</field>
+      <field name="sequence">20</field>
+      <field name="channel_type">activity</field>
+      <field name="create_activity">1</field>
+      <field name="activity_type_id" ref="mail_activity_type_alert_review" />
+    </record>
+  </data>
+</odoo>

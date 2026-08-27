@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_view_form_inherit_fleetone_driver" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.fleetone.driver</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_fleetone_driver" type="object"
+                        class="oe_stat_button" icon="fa-id-card"
+                        invisible="not is_fleetone_driver and not fleetone_driver_id"
+                        groups="fleetone_driver.group_driver_user">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">FleetOne Driver</span>
+                        <span class="o_stat_value"><field name="fleetone_driver_code"/></span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="FleetOne Driver" name="fleetone_driver_contact"
+                      groups="fleetone_driver.group_driver_user">
+                    <group>
+                        <group string="Driver Link">
+                            <field name="is_fleetone_driver"/>
+                            <field name="fleetone_driver_id" readonly="1"/>
+                            <field name="fleetone_driver_code" readonly="1"/>
+                            <field name="fleetone_driver_active" readonly="1"/>
+                        </group>
+                        <group string="Actions">
+                            <button name="action_open_fleetone_driver" type="object"
+                                    string="Open / Create Driver Profile" class="btn-primary"
+                                    icon="fa-external-link"
+                                    groups="fleetone_driver.group_driver_manager"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

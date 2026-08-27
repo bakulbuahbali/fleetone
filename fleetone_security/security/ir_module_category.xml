@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Historical compatibility source.
+
+        The original FleetOne Security addon created its own FleetOne root and
+        Security module categories with these local XML IDs:
+
+          - module_category_fleetone_root
+          - module_category_fleetone_security
+
+        The corrected FleetOne Base now owns the canonical categories. This
+        file is intentionally NOT manifest-loaded, because loading the old
+        records would recreate duplicate FleetOne roots. On fresh install,
+        hooks.post_init_hook preserves both historical fleetone_security.*
+        external IDs as aliases to the Base-owned canonical category records.
+    -->
+</odoo>

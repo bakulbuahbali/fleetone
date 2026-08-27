@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="view_alert_send_digest_wizard_form" model="ir.ui.view">
+    <field name="name">fleetone.alert.send.digest.wizard.form</field>
+    <field name="model">fleetone.alert.send.digest.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Prepare Alert Digest">
+        <group>
+          <field name="company_id" />
+          <field name="recipient_user_id" />
+          <field name="minimum_severity" />
+          <field name="include_acknowledged" />
+        </group>
+        <footer>
+          <button name="action_prepare" type="object" string="Prepare Digest" class="btn-primary" />
+          <button string="Cancel" special="cancel" />
+        </footer>
+      </form>
+    </field>
+  </record>
+  <record id="action_alert_send_digest_wizard" model="ir.actions.act_window">
+    <field name="name">Prepare Alert Digest</field>
+    <field name="res_model">fleetone.alert.send.digest.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+  </record>
+</odoo>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_driver_status_wizard_form" model="ir.ui.view">
+        <field name="name">fleetone.driver.status.wizard.form</field>
+        <field name="model">fleetone.driver.status.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Driver Status Change">
+                <sheet>
+                    <group>
+                        <field name="driver_id" readonly="1"/>
+                        <field name="target_state" readonly="1"/>
+                        <field name="effective_date"/>
+                    </group>
+                    <group string="Business Reason">
+                        <field name="reason" nolabel="1"
+                               placeholder="State the reason for this controlled lifecycle change..."/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm Status Change"
+                            class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_driver_status_wizard" model="ir.actions.act_window">
+        <field name="name">Driver Status Change</field>
+        <field name="res_model">fleetone.driver.status.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

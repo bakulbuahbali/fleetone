@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <menuitem id="menu_fleetone_alerts_root" name="Monitoring &amp; Alerts" parent="fleetone_base.menu_fleetone_root" sequence="85" groups="fleetone_alerts.group_fleetone_alerts_viewer" />
+  <menuitem id="menu_fleetone_alert_center" name="Alert Center" parent="menu_fleetone_alerts_root" action="action_alert_event" sequence="10" />
+  <menuitem id="menu_fleetone_alert_run" name="Run Rules" parent="menu_fleetone_alerts_root" action="action_alert_run_rules_wizard" sequence="20" groups="fleetone_alerts.group_fleetone_alerts_operator" />
+  <menuitem id="menu_fleetone_alert_digest_prepare" name="Prepare Digest" parent="menu_fleetone_alerts_root" action="action_alert_send_digest_wizard" sequence="30" groups="fleetone_alerts.group_fleetone_alerts_operator" />
+  <menuitem id="menu_fleetone_alert_monitoring" name="Monitoring Evidence" parent="menu_fleetone_alerts_root" sequence="40" />
+  <menuitem id="menu_fleetone_alert_deliveries" name="Delivery Evidence" parent="menu_fleetone_alert_monitoring" action="action_alert_delivery" sequence="10" />
+  <menuitem id="menu_fleetone_alert_executions" name="Rule Executions" parent="menu_fleetone_alert_monitoring" action="action_alert_execution" sequence="20" />
+  <menuitem id="menu_fleetone_alert_digests" name="Alert Digests" parent="menu_fleetone_alert_monitoring" action="action_alert_digest" sequence="30" />
+  <menuitem id="menu_fleetone_alert_configuration" name="Configuration" parent="menu_fleetone_alerts_root" sequence="90" groups="fleetone_alerts.group_fleetone_alerts_manager" />
+  <menuitem id="menu_fleetone_alert_rules" name="Alert Rules" parent="menu_fleetone_alert_configuration" action="action_alert_rule" sequence="10" />
+  <menuitem id="menu_fleetone_alert_subscriptions" name="Subscriptions" parent="menu_fleetone_alert_configuration" action="action_alert_subscription" sequence="20" />
+  <menuitem id="menu_fleetone_alert_channels" name="Channels" parent="menu_fleetone_alert_configuration" action="action_alert_channel" sequence="30" />
+  <menuitem id="menu_fleetone_alert_settings" name="Settings" parent="menu_fleetone_alert_configuration" action="fleetone_base.action_fleetone_settings" sequence="40" />
+</odoo>

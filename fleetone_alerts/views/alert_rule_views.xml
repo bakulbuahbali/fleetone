@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="view_alert_rule_search" model="ir.ui.view">
+    <field name="name">fleetone.alert.rule.search</field>
+    <field name="model">fleetone.alert.rule</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name" />
+        <field name="code" />
+        <field name="source_type" />
+        <field name="default_severity" />
+        <field name="company_id" />
+        <filter name="active" string="Active" domain="[('active','=',True)]" />
+        <filter name="run_error" string="Last Run Error" domain="[('last_run_state','=','error')]" />
+        <filter name="has_open" string="Open Alerts" domain="[('event_ids.state','in',('open','acknowledged'))]" />
+        <group>
+          <filter name="group_source" string="Source Type" context="{'group_by':'source_type'}" />
+          <filter name="group_severity" string="Severity" context="{'group_by':'default_severity'}" />
+          <filter name="group_company" string="Company" context="{'group_by':'company_id'}" />
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="view_alert_rule_list" model="ir.ui.view">
+    <field name="name">fleetone.alert.rule.list</field>
+    <field name="model">fleetone.alert.rule</field>
+    <field name="arch" type="xml">
+      <list decoration-danger="last_run_state == 'error'">
+        <field name="sequence" widget="handle" />
+        <field name="name" />
+        <field name="code" />
+        <field name="source_type" />
+        <field name="default_severity" widget="badge" />
+        <field name="lead_days" optional="hide" />
+        <field name="stale_hours" optional="hide" />
+        <field name="cooldown_hours" optional="show" />
+        <field name="open_event_count" string="Open" />
+        <field name="last_run_state" widget="badge" />
+        <field name="last_run_at" optional="show" />
+        <field name="company_id" optional="hide" />
+        <field name="active" widget="boolean_toggle" />
+      </list>
+    </field>
+  </record>
+  <record id="view_alert_rule_form" model="ir.ui.view">
+    <field name="name">fleetone.alert.rule.form</field>
+    <field name="model">fleetone.alert.rule</field>
+    <field name="arch" type="xml">
+      <form string="Alert Rule">
+        <header>
+          <button name="action_run_now" type="object" string="Run Now" class="btn-primary" groups="fleetone_alerts.group_fleetone_alerts_operator" />
+        </header>
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-bell">
+              <field name="event_count" widget="statinfo" string="Alerts" />
+            </button>
+            <button name="action_view_executions" type="object" class="oe_stat_button" icon="fa-history">
+              <field name="execution_count" widget="statinfo" string="Executions" />
+            </button>
+          </div>
+          <div class="oe_title">
+            <label for="name" />
+            <h1>
+              <field name="name" />
+            </h1>
+          </div>
+          <group>
+            <group string="Rule Identity">
+              <field name="code" />
+              <field name="source_type" />
+              <field name="company_id" />
+              <field name="active" />
+            </group>
+            <group string="Alert Policy">
+              <field name="default_severity" />
+              <field name="lead_days" />
+              <field name="stale_hours" />
+              <field name="cooldown_hours" />
+              <field name="auto_resolve" />
+            </group>
+          </group>
+          <group>
+            <field name="responsible_user_id" />
+            <field name="channel_ids" widget="many2many_tags" />
+          </group>
+          <notebook>
+            <page string="Subscriptions">
+              <field name="subscription_ids" context="{'default_company_id': company_id}">
+                <list editable="bottom">
+                  <field name="sequence" widget="handle" />
+                  <field name="name" />
+                  <field name="user_id" />
+                  <field name="minimum_severity" />
+                  <field name="vehicle_id" optional="hide" />
+                  <field name="driver_id" optional="hide" />
+                  <field name="active" />
+                  <button name="action_open_user" type="object" string="Open User" icon="fa-user" />
+                </list>
+              </field>
+            </page>
+            <page string="Execution Evidence">
+              <group>
+                <field name="last_run_state" readonly="1" />
+                <field name="last_run_at" readonly="1" />
+                <field name="run_count" readonly="1" />
+                <field name="open_event_count" readonly="1" />
+              </group>
+              <field name="last_run_message" readonly="1" />
+            </page>
+            <page string="Description">
+              <field name="description" />
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_alert_rule" model="ir.actions.act_window">
+    <field name="name">Alert Rules</field>
+    <field name="res_model">fleetone.alert.rule</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_alert_rule_search" />
+  </record>
+</odoo>

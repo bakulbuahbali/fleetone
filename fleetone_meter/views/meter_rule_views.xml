@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_meter_rule_search" model="ir.ui.view">
+        <field name="name">fleetone.meter.rule.search</field>
+        <field name="model">fleetone.meter.rule</field>
+        <field name="arch" type="xml">
+            <search string="Meter Validation Rules">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="vehicle_class_id"/>
+                <field name="meter_type"/>
+                <field name="company_id"/>
+                <filter name="filter_active" string="Active" domain="[('active','=',True)]"/>
+                <filter name="filter_archived" string="Archived" domain="[('active','=',False)]"/>
+                <filter name="filter_vehicle_scope" string="Vehicle Specific" domain="[('scope','=','vehicle')]"/>
+                <filter name="filter_class_scope" string="Class Specific" domain="[('scope','=','class')]"/>
+                <separator/>
+                <group>
+                    <filter name="group_scope" string="Scope" context="{'group_by':'scope'}"/>
+                    <filter name="group_meter_type" string="Meter Type" context="{'group_by':'meter_type'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_meter_rule_list" model="ir.ui.view">
+        <field name="name">fleetone.meter.rule.list</field>
+        <field name="model">fleetone.meter.rule</field>
+        <field name="arch" type="xml">
+            <list string="Meter Validation Rules" default_order="sequence, code" decoration-muted="not active">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="scope" widget="badge"/>
+                <field name="vehicle_class_id" optional="show"/>
+                <field name="vehicle_id" optional="show"/>
+                <field name="meter_type" widget="badge"/>
+                <field name="enforce_increase" optional="show"/>
+                <field name="max_jump" optional="show"/>
+                <field name="allow_backdated" optional="show"/>
+                <field name="max_backdate_days" optional="show"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_meter_rule_form" model="ir.ui.view">
+        <field name="name">fleetone.meter.rule.form</field>
+        <field name="model">fleetone.meter.rule</field>
+        <field name="arch" type="xml">
+            <form string="Meter Validation Rule">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Meter validation policy"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identity">
+                            <field name="code"/>
+                            <field name="sequence"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Applicability">
+                            <field name="scope"/>
+                            <field name="meter_type"/>
+                            <field name="vehicle_class_id" invisible="scope != 'class'"/>
+                            <field name="vehicle_id" invisible="scope != 'vehicle'"/>
+                        </group>
+                    </group>
+                    <group string="Validation Policy">
+                        <group>
+                            <field name="enforce_increase"/>
+                            <field name="max_jump"/>
+                            <field name="jump_is_warning" invisible="not max_jump"/>
+                        </group>
+                        <group>
+                            <field name="allow_backdated"/>
+                            <field name="max_backdate_days" invisible="not allow_backdated"/>
+                        </group>
+                    </group>
+                    <group string="Notes">
+                        <field name="note" nolabel="1" placeholder="Explain why this rule exists and when it should be changed..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_meter_rule" model="ir.actions.act_window">
+        <field name="name">Meter Validation Rules</field>
+        <field name="res_model">fleetone.meter.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_meter_rule_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a meter validation rule</p>
+            <p>Vehicle-specific rules take priority over class rules, then company-wide rules.</p>
+        </field>
+    </record>
+</odoo>

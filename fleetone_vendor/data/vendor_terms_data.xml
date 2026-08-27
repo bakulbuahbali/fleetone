@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- =========================================================
+             Vendor Terms (Seed Data)
+             Model: fleetone.vendor.terms
+             ========================================================= -->
+
+        <record id="fleetone_vendor_terms_due_on_receipt" model="fleetone.vendor.terms">
+            <field name="name">Due on Receipt</field>
+            <field name="code">DOR</field>
+            <field name="terms_type">cod</field>
+            <field name="due_days">0</field>
+            <field name="discount_days">0</field>
+            <field name="active">1</field>
+            <field name="notes">Payment is due immediately upon receipt of invoice.</field>
+        </record>
+
+        <record id="fleetone_vendor_terms_net_7" model="fleetone.vendor.terms">
+            <field name="name">Net 7</field>
+            <field name="code">N7</field>
+            <field name="terms_type">net</field>
+            <field name="due_days">7</field>
+            <field name="discount_days">0</field>
+            <field name="active">1</field>
+            <field name="notes">Payment due within 7 days.</field>
+        </record>
+
+        <record id="fleetone_vendor_terms_net_14" model="fleetone.vendor.terms">
+            <field name="name">Net 14</field>
+            <field name="code">N14</field>
+            <field name="terms_type">net</field>
+            <field name="due_days">14</field>
+            <field name="discount_days">0</field>
+            <field name="active">1</field>
+            <field name="notes">Payment due within 14 days.</field>
+        </record>
+
+        <record id="fleetone_vendor_terms_net_30" model="fleetone.vendor.terms">
+            <field name="name">Net 30</field>
+            <field name="code">N30</field>
+            <field name="terms_type">net</field>
+            <field name="due_days">30</field>
+            <field name="discount_days">0</field>
+            <field name="active">1</field>
+            <field name="notes">Payment due within 30 days.</field>
+        </record>
+
+        <record id="fleetone_vendor_terms_net_45" model="fleetone.vendor.terms">
+            <field name="name">Net 45</field>
+            <field name="code">N45</field>
+            <field name="terms_type">net</field>
+            <field name="due_days">45</field>
+            <field name="discount_days">0</field>
+            <field name="active">1</field>
+            <field name="notes">Payment due within 45 days.</field>
+        </record>
+
+        <record id="fleetone_vendor_terms_net_60" model="fleetone.vendor.terms">
+            <field name="name">Net 60</field>
+            <field name="code">N60</field>
+            <field name="terms_type">net</field>
+            <field name="due_days">60</field>
+            <field name="discount_days">0</field>
+            <field name="active">1</field>
+            <field name="notes">Payment due within 60 days.</field>
+        </record>
+
+        <record id="fleetone_vendor_terms_2_10_net_30" model="fleetone.vendor.terms">
+            <field name="name">2/10 Net 30</field>
+            <field name="code">2-10-N30</field>
+            <field name="terms_type">net</field>
+            <field name="due_days">30</field>
+            <field name="allow_early_payment_discount">1</field>
+            <field name="discount_percent">2</field>
+            <field name="discount_days">10</field>
+            <field name="active">1</field>
+            <field name="notes">2% discount if paid within 10 days; otherwise due in 30 days.</field>
+        </record>
+
+        <record id="fleetone_vendor_terms_1_10_net_30" model="fleetone.vendor.terms">
+            <field name="name">1/10 Net 30</field>
+            <field name="code">1-10-N30</field>
+            <field name="terms_type">net</field>
+            <field name="due_days">30</field>
+            <field name="allow_early_payment_discount">1</field>
+            <field name="discount_percent">1</field>
+            <field name="discount_days">10</field>
+            <field name="active">1</field>
+            <field name="notes">1% discount if paid within 10 days; otherwise due in 30 days.</field>
+        </record>
+
+        <record id="fleetone_vendor_terms_50_advance_net_30" model="fleetone.vendor.terms">
+            <field name="name">50% Advance, Net 30</field>
+            <field name="code">ADV50-N30</field>
+            <field name="terms_type">custom</field>
+            <field name="due_days">30</field>
+            <field name="discount_days">0</field>
+            <field name="active">1</field>
+            <field name="notes">Requires 50% advance payment; remaining balance due within 30 days.</field>
+        </record>
+
+    </data>
+</odoo>

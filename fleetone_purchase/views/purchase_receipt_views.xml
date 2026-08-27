@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_purchase_receipt_list" model="ir.ui.view">
+        <field name="name">fleetone.purchase.receipt.list</field>
+        <field name="model">stock.picking</field>
+        <field name="arch" type="xml">
+            <list string="FleetOne PO Receipts"
+                  decoration-success="state == 'done' and fleetone_receipt_finalized"
+                  decoration-warning="state != 'done' and state != 'cancel'"
+                  decoration-danger="state == 'done' and not fleetone_receipt_finalized"
+                  decoration-muted="state == 'cancel'">
+                <field name="name"/>
+                <field name="scheduled_date"/>
+                <field name="purchase_id"/>
+                <field name="partner_id" string="Vendor"/>
+                <field name="location_dest_id" string="Receipt Location"/>
+                <field name="fleetone_receipt_freight_amount" optional="show"/>
+                <field name="fleetone_purchase_currency_id" column_invisible="True"/>
+                <field name="fleetone_receipt_finalized" optional="show"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_purchase_receipt_search" model="ir.ui.view">
+        <field name="name">fleetone.purchase.receipt.search</field>
+        <field name="model">stock.picking</field>
+        <field name="arch" type="xml">
+            <search string="Search FleetOne PO Receipts">
+                <field name="name"/>
+                <field name="origin"/>
+                <field name="purchase_id"/>
+                <field name="partner_id"/>
+                <field name="location_dest_id"/>
+                <filter name="waiting" string="Open Receipts" domain="[('state','not in',('done','cancel'))]"/>
+                <filter name="posted" string="Posted" domain="[('state','=','done'),('fleetone_receipt_finalized','=',True)]"/>
+                <filter name="needs_sync" string="Done / Needs FleetOne Sync" domain="[('state','=','done'),('fleetone_receipt_finalized','=',False)]"/>
+                <filter name="cancelled" string="Cancelled" domain="[('state','=','cancel')]"/>
+                <group>
+                    <filter name="group_po" string="Purchase Order" context="{'group_by':'purchase_id'}"/>
+                    <filter name="group_vendor" string="Vendor" context="{'group_by':'partner_id'}"/>
+                    <filter name="group_location" string="Receipt Location" context="{'group_by':'location_dest_id'}"/>
+                    <filter name="group_state" string="Stock Status" context="{'group_by':'state'}"/>
+                    <filter name="group_month" string="Scheduled Month" context="{'group_by':'scheduled_date:month'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_stock_picking_form_fleetone_purchase" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.fleetone.purchase</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="priority" eval="175"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="fleetone_is_purchase_receipt" invisible="1"/>
+                <field name="fleetone_receipt_finalized" invisible="1"/>
+                <button name="action_fleetone_check_receipt" type="object" string="Check FleetOne Receipt"
+                        class="btn-secondary" icon="fa-check-circle"
+                        groups="fleetone_purchase.group_fleetone_purchase_user"
+                        invisible="not fleetone_is_purchase_receipt or state in ('done','cancel')"/>
+                <button name="action_fleetone_receive_po" type="object" string="Receive PO"
+                        class="btn-primary" icon="fa-download"
+                        groups="fleetone_purchase.group_fleetone_purchase_user"
+                        invisible="not fleetone_is_purchase_receipt or state in ('done','cancel')"/>
+                <button name="action_fleetone_sync_receipt" type="object" string="Sync FleetOne Evidence"
+                        class="btn-secondary" icon="fa-refresh"
+                        groups="fleetone_purchase.group_fleetone_purchase_user"
+                        invisible="not fleetone_is_purchase_receipt or state != 'done' or fleetone_receipt_finalized"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_fleetone_purchase_order" type="object" class="oe_stat_button" icon="fa-shopping-cart"
+                        groups="fleetone_purchase.group_fleetone_purchase_viewer" invisible="not fleetone_is_purchase_receipt">
+                    <div class="o_stat_info"><span class="o_stat_text">FleetOne PO</span></div>
+                </button>
+                <button name="action_view_fleetone_purchase_transactions" type="object" class="oe_stat_button" icon="fa-exchange"
+                        groups="fleetone_purchase.group_fleetone_purchase_viewer"
+                        invisible="not fleetone_is_purchase_receipt or fleetone_purchase_inventory_transaction_count == 0">
+                    <field name="fleetone_purchase_inventory_transaction_count" widget="statinfo" string="Inventory Tx"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="FleetOne Receive PO" name="fleetone_purchase_receipt" invisible="not fleetone_is_purchase_receipt">
+                    <group>
+                        <group string="Purchase Control">
+                            <field name="purchase_id" readonly="1"/>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="location_id" readonly="1"/>
+                            <field name="location_dest_id" readonly="1"/>
+                            <field name="fleetone_receipt_freight_amount" readonly="state == 'done'"/>
+                            <field name="fleetone_purchase_currency_id" readonly="1"/>
+                        </group>
+                        <group string="Receipt Approval Evidence">
+                            <field name="fleetone_receipt_approver_ids" widget="many2many_tags" readonly="state == 'done'"
+                                   domain="[('company_ids','in',[company_id])]"/>
+                            <field name="fleetone_receipt_approval_note" readonly="state == 'done'"/>
+                            <field name="fleetone_receipt_finalized" readonly="1"/>
+                            <field name="fleetone_receipt_posted_at" readonly="1" invisible="not fleetone_receipt_finalized"/>
+                            <field name="fleetone_receipt_posted_by_id" readonly="1" invisible="not fleetone_receipt_finalized"/>
+                        </group>
+                    </group>
+                    <separator string="Parts and Receipt Cost"/>
+                    <field name="move_ids" readonly="state == 'done'">
+                        <list string="PO Receipt Parts">
+                            <field name="purchase_line_id"/>
+                            <field name="fleetone_part_id"/>
+                            <field name="product_id"/>
+                            <field name="product_uom_qty" string="Expected"/>
+                            <field name="quantity" string="Received"/>
+                            <field name="product_uom"/>
+                            <field name="fleetone_purchase_currency_id" column_invisible="True"/>
+                            <field name="fleetone_received_unit_cost"/>
+                            <field name="fleetone_received_unit_cost_company" readonly="1" optional="hide"/>
+                            <field name="fleetone_purchase_inventory_master_id" readonly="1" optional="hide"/>
+                            <field name="fleetone_purchase_quantity_before" readonly="1" optional="hide"/>
+                            <field name="fleetone_purchase_quantity_after" readonly="1" optional="hide"/>
+                            <field name="fleetone_purchase_average_cost_before" readonly="1" optional="hide"
+                                   groups="fleetone_purchase.group_fleetone_purchase_auditor,fleetone_purchase.group_fleetone_purchase_manager"/>
+                            <field name="fleetone_purchase_average_cost_after" readonly="1" optional="hide"
+                                   groups="fleetone_purchase.group_fleetone_purchase_auditor,fleetone_purchase.group_fleetone_purchase_manager"/>
+                            <field name="fleetone_purchase_ledger_finalized" readonly="1" optional="show"/>
+                            <button name="action_open_fleetone_purchase_part" type="object" icon="fa-cube" title="Open FleetOne Part"/>
+                            <button name="action_open_fleetone_purchase_inventory_profile" type="object" icon="fa-cubes" title="Open Inventory Profile"
+                                    invisible="not fleetone_purchase_inventory_master_id"/>
+                        </list>
+                    </field>
+                    <div class="mt-3" invisible="state != 'done'">
+                        <button name="action_print_fleetone_receipt" type="object" string="Print Receipt Evidence"
+                                class="btn-secondary" icon="fa-print"
+                                groups="fleetone_purchase.group_fleetone_purchase_viewer"/>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_fleetone_purchase_receipts" model="ir.actions.act_window">
+        <field name="name">PO Receipts</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('purchase_id.fleetone_purchase_managed','=',True)]</field>
+        <field name="search_view_id" ref="view_fleetone_purchase_receipt_search"/>
+    </record>
+    <record id="action_fleetone_purchase_receipt_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_fleetone_purchase_receipt_list"/>
+        <field name="act_window_id" ref="action_fleetone_purchase_receipts"/>
+    </record>
+    <record id="action_fleetone_purchase_receipt_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="stock.view_picking_form"/>
+        <field name="act_window_id" ref="action_fleetone_purchase_receipts"/>
+    </record>
+</odoo>

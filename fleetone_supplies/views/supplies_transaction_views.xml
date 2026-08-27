@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_supplies_tx_list" model="ir.ui.view">
+        <field name="name">fleetone.supplies.tx.list</field>
+        <field name="model">fleetone.supplies.tx</field>
+        <field name="arch" type="xml">
+            <list string="Supplies Issues" decoration-success="state == 'posted'" decoration-warning="state == 'waiting_stock'" decoration-muted="state == 'cancelled'">
+                <field name="transaction_date"/>
+                <field name="name"/>
+                <field name="recipient_id"/>
+                <field name="vehicle_id" optional="show"/>
+                <field name="department_id" optional="show"/>
+                <field name="source_location_id"/>
+                <field name="purpose" optional="hide"/>
+                <field name="external_reference" optional="hide"/>
+                <field name="line_count" optional="show"/>
+                <field name="total_quantity" sum="Total Quantity"/>
+                <field name="total_issue_value" sum="Issue Value" optional="show" groups="fleetone_supplies.group_fleetone_supplies_manager,fleetone_supplies.group_fleetone_supplies_auditor"/>
+                <field name="state" widget="badge"/>
+                <field name="responsible_user_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_supplies_tx_search" model="ir.ui.view">
+        <field name="name">fleetone.supplies.tx.search</field>
+        <field name="model">fleetone.supplies.tx</field>
+        <field name="arch" type="xml">
+            <search string="Search Supplies Issues">
+                <field name="name"/>
+                <field name="recipient_id"/>
+                <field name="vehicle_id"/>
+                <field name="department_id"/>
+                <field name="cost_code_id"/>
+                <field name="source_location_id"/>
+                <field name="purpose"/>
+                <field name="external_reference"/>
+                <filter name="filter_draft" string="Draft" domain="[('state','=','draft')]"/>
+                <filter name="filter_ready" string="Ready" domain="[('state','=','ready')]"/>
+                <filter name="filter_waiting_stock" string="Waiting for Stock" domain="[('state','=','waiting_stock')]"/>
+                <filter name="filter_posted" string="Posted" domain="[('state','=','posted')]"/>
+                <filter name="filter_cancelled" string="Cancelled" domain="[('state','=','cancelled')]"/>
+                <separator/>
+                <filter name="filter_my_issues" string="My Documents" domain="[('responsible_user_id','=',uid)]"/>
+                <filter name="filter_has_vehicle" string="With Unit" domain="[('vehicle_id','!=',False)]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by':'state'}"/>
+                    <filter name="group_recipient" string="Employee / Driver" context="{'group_by':'recipient_id'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by':'department_id'}"/>
+                    <filter name="group_location" string="Issue From" context="{'group_by':'source_location_id'}"/>
+                    <filter name="group_day" string="Transaction Date" context="{'group_by':'transaction_date:day'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_supplies_tx_form" model="ir.ui.view">
+        <field name="name">fleetone.supplies.tx.form</field>
+        <field name="model">fleetone.supplies.tx</field>
+        <field name="arch" type="xml">
+            <form string="Supplies Issue">
+                <header>
+                    <button name="action_check_availability" type="object" string="Check Availability" class="btn-secondary" icon="fa-search" invisible="state != 'draft'" groups="fleetone_supplies.group_fleetone_supplies_user"/>
+                    <button name="action_mark_ready" type="object" string="Mark Ready" class="btn-primary" icon="fa-check" invisible="state != 'draft'" groups="fleetone_supplies.group_fleetone_supplies_user"/>
+                    <button name="action_post_issue" type="object" string="Post Supplies Issue" class="btn-primary" icon="fa-arrow-circle-right" invisible="state != 'ready'" groups="fleetone_supplies.group_fleetone_supplies_user"/>
+                    <button name="action_sync_stock_result" type="object" string="Sync Stock Result" class="btn-primary" icon="fa-refresh" invisible="state != 'waiting_stock'" groups="fleetone_supplies.group_fleetone_supplies_user"/>
+                    <button name="action_cancel" type="object" string="Cancel" class="btn-secondary" icon="fa-times" invisible="state in ['posted', 'cancelled']" groups="fleetone_supplies.group_fleetone_supplies_manager"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" class="btn-secondary" icon="fa-undo" invisible="state not in ['ready', 'cancelled']" groups="fleetone_supplies.group_fleetone_supplies_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,ready,waiting_stock,posted,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_picking" type="object" class="oe_stat_button" icon="fa-exchange" invisible="not picking_id" groups="fleetone_supplies.group_fleetone_supplies_user">
+                            <div class="o_stat_info"><span class="o_stat_text">Odoo Stock Issue</span></div>
+                        </button>
+                        <button name="action_view_transactions" type="object" class="oe_stat_button" icon="fa-list-alt">
+                            <field name="transaction_count" widget="statinfo" string="Transactions"/>
+                        </button>
+                        <button name="action_view_source_inventory" type="object" class="oe_stat_button" icon="fa-cubes">
+                            <field name="source_inventory_count" widget="statinfo" string="Source Inventory"/>
+                        </button>
+                        <button name="action_open_recipient" type="object" class="oe_stat_button" icon="fa-user" invisible="not recipient_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Employee / Driver</span></div>
+                        </button>
+                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck" invisible="not vehicle_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Unit / Vehicle</span></div>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <group>
+                        <group string="Employee &amp; Operational Context">
+                            <field name="recipient_id" options="{'no_create': True}" readonly="state != 'draft'"/>
+                            <field name="employee_id" readonly="1" groups="hr.group_hr_user"/>
+                            <field name="vehicle_id" options="{'no_create': True}" readonly="state != 'draft'"/>
+                            <field name="department_id" options="{'no_create': True}" readonly="state != 'draft'"/>
+                            <field name="cost_code_id" options="{'no_create': True}" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Issue Control">
+                            <field name="transaction_date" readonly="state != 'draft'"/>
+                            <field name="source_location_id" options="{'no_create': True}" readonly="state != 'draft'"/>
+                            <field name="consumption_location_id" options="{'no_create': True}" readonly="state != 'draft'" groups="fleetone_supplies.group_fleetone_supplies_manager"/>
+                            <field name="responsible_user_id" readonly="state != 'draft'"/>
+                            <field name="external_reference" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="purpose" placeholder="Request number, operational purpose, PPE issue, cleaning supplies, etc." readonly="state != 'draft'"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Supplies" name="supplies_lines">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom" string="Supplies to Issue">
+                                    <field name="part_id" options="{'no_create': True}"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id" readonly="1" optional="show"/>
+                                    <field name="analytic_tag_ids" widget="many2many_tags" optional="show" options="{'no_create': True}"/>
+                                    <field name="source_on_hand_now" readonly="1" optional="show"/>
+                                    <field name="source_available_now" readonly="1" optional="show"/>
+                                    <field name="source_average_cost_now" readonly="1" optional="hide" groups="fleetone_supplies.group_fleetone_supplies_manager,fleetone_supplies.group_fleetone_supplies_auditor"/>
+                                    <field name="note" optional="hide"/>
+                                    <button name="action_open_part" type="object" icon="fa-cube" title="Open Part"/>
+                                    <button name="action_open_source_inventory" type="object" icon="fa-archive" title="Open Source Inventory" invisible="not source_inventory_master_id"/>
+                                    <button name="action_open_stock_move" type="object" icon="fa-exchange" title="Open Odoo Stock Move" invisible="not stock_move_id" groups="fleetone_supplies.group_fleetone_supplies_user"/>
+                                    <field name="source_inventory_master_id" invisible="1"/>
+                                    <field name="stock_move_id" invisible="1"/>
+                                </list>
+                                <form string="Supply Line">
+                                    <group>
+                                        <group string="Part &amp; Quantity">
+                                            <field name="part_id" options="{'no_create': True}"/>
+                                            <field name="quantity"/>
+                                            <field name="uom_id" readonly="1"/>
+                                            <field name="analytic_tag_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                            <field name="note"/>
+                                        </group>
+                                        <group string="Live Source Stock">
+                                            <field name="source_on_hand_now" readonly="1"/>
+                                            <field name="source_available_now" readonly="1"/>
+                                            <field name="source_average_cost_now" readonly="1" groups="fleetone_supplies.group_fleetone_supplies_manager,fleetone_supplies.group_fleetone_supplies_auditor"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Posting Evidence" name="posting_evidence" invisible="state not in ['waiting_stock', 'posted']">
+                            <field name="line_ids" readonly="1">
+                                <list create="0" edit="0" delete="0">
+                                    <field name="part_id"/>
+                                    <field name="quantity"/>
+                                    <field name="actual_quantity"/>
+                                    <field name="source_quantity_before"/>
+                                    <field name="source_quantity_after"/>
+                                    <field name="source_average_cost" groups="fleetone_supplies.group_fleetone_supplies_manager,fleetone_supplies.group_fleetone_supplies_auditor"/>
+                                    <field name="posted_issue_value" groups="fleetone_supplies.group_fleetone_supplies_manager,fleetone_supplies.group_fleetone_supplies_auditor"/>
+                                    <field name="stock_move_id" groups="fleetone_supplies.group_fleetone_supplies_user"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Operational notes or exception details..."/>
+                        </page>
+                    </notebook>
+
+                    <group string="Posting Audit" invisible="state != 'posted'">
+                        <field name="posted_at" readonly="1"/>
+                        <field name="posted_by_id" readonly="1"/>
+                        <field name="picking_id" readonly="1" groups="fleetone_supplies.group_fleetone_supplies_user"/>
+                    </group>
+
+                    <div class="mt16 d-flex gap-2" invisible="state != 'posted'">
+                        <button name="action_duplicate_as_draft" type="object" string="Create Similar Issue" class="btn-secondary" icon="fa-copy" groups="fleetone_supplies.group_fleetone_supplies_user"/>
+                        <button name="%(action_report_fleetone_supplies_issue)d" type="action" string="Print Issue Note" class="btn-secondary" icon="fa-print"/>
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fleetone_supplies_tx_line_list" model="ir.ui.view">
+        <field name="name">fleetone.supplies.tx.line.list</field>
+        <field name="model">fleetone.supplies.tx.line</field>
+        <field name="arch" type="xml">
+            <list string="Supplies Issue Lines" create="0" edit="0" delete="0">
+                <field name="transaction_id"/>
+                <field name="recipient_id"/>
+                <field name="vehicle_id" optional="show"/>
+                <field name="department_id" optional="show"/>
+                <field name="cost_code_id" optional="show"/>
+                <field name="part_id"/>
+                <field name="analytic_tag_ids" widget="many2many_tags" optional="show"/>
+                <field name="source_location_id"/>
+                <field name="quantity" sum="Requested Quantity"/>
+                <field name="actual_quantity" sum="Actual Quantity" optional="show"/>
+                <field name="source_average_cost" optional="hide" groups="fleetone_supplies.group_fleetone_supplies_manager,fleetone_supplies.group_fleetone_supplies_auditor"/>
+                <field name="posted_issue_value" sum="Posted Issue Value" optional="show" groups="fleetone_supplies.group_fleetone_supplies_manager,fleetone_supplies.group_fleetone_supplies_auditor"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_supplies_tx_line_search" model="ir.ui.view">
+        <field name="name">fleetone.supplies.tx.line.search</field>
+        <field name="model">fleetone.supplies.tx.line</field>
+        <field name="arch" type="xml">
+            <search string="Search Supplies Issue Lines">
+                <field name="transaction_id"/>
+                <field name="recipient_id"/>
+                <field name="vehicle_id"/>
+                <field name="department_id"/>
+                <field name="cost_code_id"/>
+                <field name="part_id"/>
+                <field name="analytic_tag_ids"/>
+                <field name="source_location_id"/>
+                <group>
+                    <filter name="group_issue" string="Supplies Issue" context="{'group_by':'transaction_id'}"/>
+                    <filter name="group_recipient" string="Employee / Driver" context="{'group_by':'recipient_id'}"/>
+                    <filter name="group_part" string="Part" context="{'group_by':'part_id'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by':'department_id'}"/>
+                    <filter name="group_cost_code" string="Cost Code" context="{'group_by':'cost_code_id'}"/>
+                    <filter name="group_location" string="Issue From" context="{'group_by':'source_location_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_supplies_tx_line_pivot" model="ir.ui.view">
+        <field name="name">fleetone.supplies.tx.line.pivot</field>
+        <field name="model">fleetone.supplies.tx.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Supplies Analysis">
+                <field name="recipient_id" type="row"/>
+                <field name="department_id" type="row"/>
+                <field name="part_id" type="row"/>
+                <field name="source_location_id" type="col"/>
+                <field name="actual_quantity" type="measure"/>
+                <field name="posted_issue_value" type="measure" groups="fleetone_supplies.group_fleetone_supplies_manager,fleetone_supplies.group_fleetone_supplies_auditor"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_fleetone_supplies_tx_line_graph" model="ir.ui.view">
+        <field name="name">fleetone.supplies.tx.line.graph</field>
+        <field name="model">fleetone.supplies.tx.line</field>
+        <field name="arch" type="xml">
+            <graph string="Supplies Analysis" type="bar">
+                <field name="part_id"/>
+                <field name="actual_quantity" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_fleetone_supplies_tx_kanban" model="ir.ui.view">
+        <field name="name">fleetone.supplies.tx.kanban</field>
+        <field name="model">fleetone.supplies.tx</field>
+        <field name="arch" type="xml">
+            <kanban string="Supplies Issues" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="transaction_date"/>
+                <field name="recipient_id"/>
+                <field name="vehicle_id"/>
+                <field name="source_location_id"/>
+                <field name="total_quantity"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <strong class="fs-5"><field name="name"/></strong>
+                            <field name="state" widget="badge"/>
+                        </div>
+                        <div><i class="fa fa-user me-1"/><field name="recipient_id"/></div>
+                        <div invisible="not vehicle_id"><i class="fa fa-truck me-1"/><field name="vehicle_id"/></div>
+                        <div><i class="fa fa-archive me-1"/><field name="source_location_id"/></div>
+                        <div class="mt-2 text-muted">
+                            <span><field name="transaction_date"/></span>
+                            <span class="float-end"><field name="total_quantity"/> qty</span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_fleetone_supplies_tx" model="ir.actions.act_window">
+        <field name="name">Supplies Issues</field>
+        <field name="res_model">fleetone.supplies.tx</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_fleetone_supplies_tx_search"/>
+    </record>
+
+    <record id="action_fleetone_supplies_tx_lines" model="ir.actions.act_window">
+        <field name="name">Supplies Analysis</field>
+        <field name="res_model">fleetone.supplies.tx.line</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="search_view_id" ref="view_fleetone_supplies_tx_line_search"/>
+        <field name="context">{'create': False}</field>
+    </record>
+</odoo>

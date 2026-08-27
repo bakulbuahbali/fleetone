@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- =========================================================
+             FleetOne: Hourly Jobs
+             - Odoo 19 CE safe: NO numbercall
+             - state=code will run Python code
+             - code dibuat aman: hanya menjalankan hook jika model/method ada
+        ========================================================== -->
+        <record id="ir_cron_fleetone_hourly_jobs" model="ir.cron">
+            <field name="name">FleetOne: Hourly Jobs</field>
+
+            <!-- model yang dipakai untuk eksekusi code -->
+            <field name="model_id" ref="base.model_ir_cron"/>
+
+            <field name="state">code</field>
+
+            <!-- Jalankan tiap 1 jam -->
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+
+            <!-- Prioritas dan status -->
+            <field name="priority">10</field>
+            <field name="active">1</field>
+
+            <!-- CODE: aman (tidak crash jika model/method belum ada) -->
+            <field name="code">
+# FleetOne hourly jobs (Odoo 19 CE safe)
+
+def _safe_call(model_name, method_name):
+    m = env['ir.model']._get(model_name)
+    if not m:
+        return
+    rs = env[m.model]
+    if hasattr(rs, method_name):
+        getattr(rs, method_name)()
+
+# Hooks (opsional): aktifkan hanya jika method memang kamu buat di model terkait
+_safe_call('fleetone.unit.status', '_cron_hourly')
+_safe_call('fleetone.cost.code', '_cron_hourly')
+_safe_call('fleetone.department', '_cron_hourly')
+_safe_call('fleetone.location', '_cron_hourly')
+_safe_call('fleetone.pm.group', '_cron_hourly')
+_safe_call('fleetone.tax.code', '_cron_hourly')
+_safe_call('fleetone.terms.code', '_cron_hourly')
+_safe_call('fleetone.highway.tax.code', '_cron_hourly')
+_safe_call('fleetone.price.level', '_cron_hourly')
+            </field>
+        </record>
+
+    </data>
+</odoo>

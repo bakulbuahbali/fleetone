@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stock_location_fleetone_inventory_list" model="ir.ui.view">
+        <field name="name">stock.location.fleetone.inventory.list</field>
+        <field name="model">stock.location</field>
+        <field name="arch" type="xml">
+            <list string="FleetOne Inventory Locations">
+                <field name="complete_name" string="Location"/>
+                <field name="usage"/>
+                <field name="warehouse_id" optional="show"/>
+                <field name="fleetone_inventory_enabled"/>
+                <field name="fleetone_inventory_code" optional="show"/>
+                <field name="fleetone_location_id" optional="show"/>
+                <field name="fleetone_inventory_profile_count" string="Parts" optional="show"/>
+                <field name="vehicle_yard" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_stock_location_fleetone_inventory_search" model="ir.ui.view">
+        <field name="name">stock.location.fleetone.inventory.search</field>
+        <field name="model">stock.location</field>
+        <field name="arch" type="xml">
+            <search string="Search FleetOne Inventory Locations">
+                <field name="name"/>
+                <field name="complete_name"/>
+                <field name="fleetone_inventory_code"/>
+                <field name="fleetone_location_id"/>
+                <field name="warehouse_id"/>
+                <filter name="filter_inventory" string="FleetOne Inventory" domain="[('fleetone_inventory_enabled','=',True)]"/>
+                <filter name="filter_yard" string="Vehicle Yard" domain="[('vehicle_yard','=',True)]"/>
+                <group>
+                    <filter name="group_warehouse" string="Warehouse" context="{'group_by':'warehouse_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_stock_location_fleetone_inventory_form" model="ir.ui.view">
+        <field name="name">stock.location.fleetone.inventory.form</field>
+        <field name="model">stock.location</field>
+        <field name="arch" type="xml">
+            <form string="FleetOne Inventory Location">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_fleetone_inventory_profiles" type="object" class="oe_stat_button" icon="fa-cubes"><field name="fleetone_inventory_profile_count" widget="statinfo" string="Parts"/></button>
+                    </div>
+                    <div class="oe_title"><h1><field name="complete_name" readonly="1"/></h1></div>
+                    <group>
+                        <group string="Odoo Location">
+                            <field name="name"/>
+                            <field name="location_id"/>
+                            <field name="usage" readonly="1"/>
+                            <field name="warehouse_id" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="FleetOne Inventory">
+                            <field name="fleetone_inventory_enabled"/>
+                            <field name="fleetone_inventory_code"/>
+                            <field name="fleetone_location_id"/>
+                        </group>
+                    </group>
+                    <group string="Future Vehicle Yard Foundation">
+                        <field name="vehicle_yard"/>
+                        <field name="vehicle_yard_code"/>
+                        <field name="vehicle_yard_manager_id"/>
+                        <div class="text-muted">Vehicle transfer execution remains owned by fleetone_transfer (#16).</div>
+                    </group>
+                    <notebook>
+                        <page string="Bins / Shelves">
+                            <field name="fleetone_inventory_bin_ids">
+                                <list editable="bottom">
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="aisle"/>
+                                    <field name="rack"/>
+                                    <field name="shelf"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_inventory_locations" model="ir.actions.act_window">
+        <field name="name">Inventory Locations</field>
+        <field name="res_model">stock.location</field>
+        <field name="view_mode">list,form</field>
+        <field name="views" eval="[(ref('fleetone_inventory.view_stock_location_fleetone_inventory_list'),'list'),(ref('fleetone_inventory.view_stock_location_fleetone_inventory_form'),'form')]"/>
+        <field name="search_view_id" ref="view_stock_location_fleetone_inventory_search"/>
+        <field name="domain">[('usage','=','internal')]</field>
+    </record>
+</odoo>

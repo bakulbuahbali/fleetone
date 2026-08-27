@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_driver_medical_list" model="ir.ui.view">
+        <field name="name">fleetone.driver.medical.list</field>
+        <field name="model">fleetone.driver.medical</field>
+        <field name="arch" type="xml">
+            <list string="Driver Medical / Screening"
+                  decoration-danger="result_state == 'unfit' or validity_state == 'expired'"
+                  decoration-warning="result_state in ('restricted', 'inconclusive', 'pending') or validity_state == 'expiring'"
+                  decoration-success="result_state == 'fit' and validity_state in ('valid', 'no_expiry')"
+                  decoration-muted="not active">
+                <field name="driver_id" optional="show"/>
+                <field name="medical_kind" widget="badge" optional="show"/>
+                <field name="title" optional="show"/>
+                <field name="reference" optional="show"/>
+                <field name="issuing_partner_id" optional="show"/>
+                <field name="issue_date" optional="hide"/>
+                <field name="expiry_date" optional="show"/>
+                <field name="expiry_days" optional="show"/>
+                <field name="validity_state" widget="badge" optional="show"/>
+                <field name="result_state" widget="badge" optional="show"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_driver_medical_search" model="ir.ui.view">
+        <field name="name">fleetone.driver.medical.search</field>
+        <field name="model">fleetone.driver.medical</field>
+        <field name="arch" type="xml">
+            <search string="Search Driver Medical / Screening">
+                <field name="driver_id"/>
+                <field name="employee_id"/>
+                <field name="medical_kind"/>
+                <field name="title"/>
+                <field name="reference"/>
+                <field name="issuing_partner_id"/>
+                <separator/>
+                <filter name="filter_fit" string="Fit" domain="[('result_state', '=', 'fit')]"/>
+                <filter name="filter_restricted" string="Restricted" domain="[('result_state', '=', 'restricted')]"/>
+                <filter name="filter_unfit" string="Unfit" domain="[('result_state', '=', 'unfit')]"/>
+                <filter name="filter_expiring" string="Expiring Soon" domain="[('validity_state', '=', 'expiring')]"/>
+                <filter name="filter_expired" string="Expired" domain="[('validity_state', '=', 'expired')]"/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_driver" string="Driver" context="{'group_by': 'driver_id'}"/>
+                    <filter name="group_kind" string="Medical Type" context="{'group_by': 'medical_kind'}"/>
+                    <filter name="group_result" string="Result" context="{'group_by': 'result_state'}"/>
+                    <filter name="group_validity" string="Validity" context="{'group_by': 'validity_state'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_driver_medical_form" model="ir.ui.view">
+        <field name="name">fleetone.driver.medical.form</field>
+        <field name="model">fleetone.driver.medical</field>
+        <field name="arch" type="xml">
+            <form string="Driver Medical / Screening">
+                <header>
+                    <button name="action_mark_fit" type="object" string="Mark Fit" class="btn-primary"
+                            invisible="result_state == 'fit'" groups="fleetone_license_cert.group_license_cert_officer"/>
+                    <button name="action_mark_restricted" type="object" string="Fit with Restriction"
+                            invisible="result_state == 'restricted'" groups="fleetone_license_cert.group_license_cert_officer"/>
+                    <button name="action_mark_unfit" type="object" string="Mark Unfit"
+                            invisible="result_state == 'unfit'" groups="fleetone_license_cert.group_license_cert_officer"/>
+                    <button name="action_mark_pending" type="object" string="Reset Pending"
+                            invisible="result_state == 'pending'" groups="fleetone_license_cert.group_license_cert_officer"/>
+                    <field name="result_state" widget="statusbar" statusbar_visible="pending,fit,restricted,unfit,inconclusive"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_driver" type="object" class="oe_stat_button" icon="fa-id-card"><div class="o_stat_info"><span class="o_stat_text">Driver</span></div></button>
+                        <button name="action_open_primary_attachment" type="object" class="oe_stat_button" icon="fa-paperclip" invisible="not attachment_id"><div class="o_stat_info"><span class="o_stat_text">Primary Evidence</span></div></button>
+                    </div>
+                    <div class="oe_title"><label for="title"/><h1><field name="title" placeholder="DOT Physical / Drug Screen / Fit for Duty"/></h1><div class="o_row"><field name="validity_state" widget="badge" readonly="1"/><field name="reference"/></div></div>
+                    <group>
+                        <group string="Driver &amp; Assessment">
+                            <field name="driver_id"/>
+                            <field name="employee_id" readonly="1"/>
+                            <field name="medical_kind"/>
+                            <field name="certification_type_id"/>
+                            <field name="issuing_partner_id"/>
+                        </group>
+                        <group string="Validity">
+                            <field name="issue_date"/>
+                            <field name="expiry_date"/>
+                            <field name="expiring_threshold_days"/>
+                            <field name="expiry_days" readonly="1"/>
+                            <field name="validity_state" widget="badge" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Evidence" name="evidence">
+                            <group><field name="attachment_id"/><field name="documents_document_id" readonly="1"/></group>
+                            <div class="text-muted">Documents Record ID is a forward-compatible contract for FleetOne Documents (#10); no reverse dependency exists here.</div>
+                        </page>
+                        <page string="Notes" name="notes"><field name="notes" nolabel="1"/></page>
+                    </notebook>
+                    <group><field name="active" groups="fleetone_license_cert.group_license_cert_manager"/></group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_driver_medical" model="ir.actions.act_window">
+        <field name="name">Medical / Screening</field>
+        <field name="res_model">fleetone.driver.medical</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_driver_medical_search"/>
+    </record>
+</odoo>

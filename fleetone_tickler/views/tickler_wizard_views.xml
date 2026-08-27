@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_tickler_close_wizard_form" model="ir.ui.view">
+        <field name="name">fleetone.tickler.close.wizard.form</field><field name="model">fleetone.tickler.close.wizard</field>
+        <field name="arch" type="xml"><form string="Resolve Tickler"><group><field name="resolution_note" placeholder="Describe what was corrected, inspected or accepted..."/></group><footer><button name="action_confirm" type="object" string="Resolve" class="btn-primary"/><button string="Cancel" special="cancel" class="btn-secondary"/></footer></form></field>
+    </record>
+    <record id="view_fleetone_tickler_pretrip_wizard_form" model="ir.ui.view">
+        <field name="name">fleetone.tickler.pretrip.wizard.form</field><field name="model">fleetone.tickler.pretrip.wizard</field>
+        <field name="arch" type="xml"><form string="Report Inspection Finding"><sheet><group><group><field name="company_id"/><field name="vehicle_id"/><field name="repair_code_id"/><field name="category_id"/></group><group><field name="due_date"/><field name="severity" widget="badge"/><field name="responsible_id"/><field name="open_immediately"/></group></group><group><field name="name" placeholder="What needs attention?"/><field name="description" placeholder="Describe the failed inspection item or non-essential issue..."/></group></sheet><footer><button name="action_create_tickler" type="object" string="Create Tickler" class="btn-primary"/><button string="Cancel" special="cancel" class="btn-secondary"/></footer></form></field>
+    </record>
+    <record id="action_fleetone_report_tickler_finding" model="ir.actions.act_window"><field name="name">Report Tickler Finding</field><field name="res_model">fleetone.tickler.pretrip.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>
+
+    <record id="view_fleetone_tickler_repair_package_form" model="ir.ui.view">
+        <field name="name">fleetone.tickler.repair.package.wizard.form</field><field name="model">fleetone.tickler.repair.package.wizard</field>
+        <field name="arch" type="xml"><form string="Repair Handoff Package"><sheet><group><field name="company_id"/><field name="selected_count" readonly="1"/></group><div class="mb-2"><button name="action_select_all" type="object" string="Select All" class="btn btn-secondary"/><button name="action_clear_all" type="object" string="Clear All" class="btn btn-secondary ms-1"/></div><field name="line_ids"><list create="0" delete="0"><field name="selected"/><field name="tickler_id"/><field name="vehicle_id"/><field name="repair_code_id"/><field name="name"/><field name="due_date"/><field name="severity" widget="badge"/><field name="status" widget="badge"/><button name="action_open_tickler" type="object" icon="fa-external-link" title="Open Tickler"/></list></field><div class="alert alert-info mt-3" role="alert">This package does not create a corrective transaction. It prepares and records the stable handoff set for the next owning addon without a forward dependency.</div></sheet><footer><button name="action_prepare_payload" type="object" string="Prepare Handoff" class="btn-primary"/><button string="Close" special="cancel" class="btn-secondary"/></footer></form></field>
+    </record>
+</odoo>
+

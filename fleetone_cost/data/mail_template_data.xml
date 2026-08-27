@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- =========================================================
+             Mail Templates: FleetOne Cost (Odoo 19 CE safe)
+             Rules:
+             - subject/email_from/reply_to/email_to: Odoo 19 inline expressions with {{ ... }}
+             - body_html: QWeb HTML, avoid getattr(), avoid t-call
+             - boolean use 1/0
+             - escape '&' as '&amp;'
+             ========================================================= -->
+
+        <!-- =========================================================
+             Template: Large Cost - Fleet Services (fleet.vehicle.log.services)
+             Trigger usage (optional): when is_large_cost = True
+             ========================================================= -->
+        <record id="mail_template_fleetone_cost_large_service" model="mail.template">
+            <field name="name">FleetOne Cost - Large Service Cost Alert</field>
+            <field name="model_id" ref="fleet.model_fleet_vehicle_log_services"/>
+            <field name="subject">[FleetOne] Large Service Cost Alert - {{ object.vehicle_id.display_name or object.display_name }}</field>
+            <field name="email_from">{{ user.email_formatted }}</field>
+            <field name="reply_to">{{ user.email_formatted }}</field>
+            <field name="email_to">{{ (object.create_uid.email if object.create_uid else False) or user.email }}</field>
+            <field name="auto_delete">1</field>
+            <field name="lang">{{ object.company_id.partner_id.lang or user.lang }}</field>
+
+            <field name="body_html" type="html">
+                <div>
+                    <p>Hello,</p>
+
+                    <p>
+                        FleetOne detected a <strong>large service cost</strong> entry that may require review or approval.
+                    </p>
+
+                    <ul>
+                        <li><strong>Vehicle:</strong> <t t-out="object.vehicle_id.display_name if object._fields.get('vehicle_id') and object.vehicle_id else ''"/></li>
+                        <li><strong>Date:</strong> <t t-out="object.date if object._fields.get('date') else ''"/></li>
+
+                        <t t-if="object._fields.get('cost_code_id') and object.cost_code_id">
+                            <li><strong>Cost Code:</strong> <t t-out="object.cost_code_id.display_name"/></li>
+                        </t>
+
+                        <t t-if="object._fields.get('department_id') and object.department_id">
+                            <li><strong>Department:</strong> <t t-out="object.department_id.display_name"/></li>
+                        </t>
+
+                        <t t-if="object._fields.get('location_id') and object.location_id">
+                            <li><strong>Location:</strong> <t t-out="object.location_id.display_name"/></li>
+                        </t>
+
+                        <t t-if="object._fields.get('vendor_id') and object.vendor_id">
+                            <li><strong>Vendor:</strong> <t t-out="object.vendor_id.display_name"/></li>
+                        </t>
+
+                        <t t-if="object._fields.get('amount')">
+                            <li><strong>Amount:</strong> <t t-out="object.amount"/></li>
+                        </t>
+
+                        <t t-if="object._fields.get('large_cost_threshold')">
+                            <li><strong>Threshold:</strong> <t t-out="object.large_cost_threshold"/></li>
+                        </t>
+                    </ul>
+
+                    <t t-if="object._fields.get('description') and object.description">
+                        <p><strong>Description:</strong> <t t-out="object.description"/></p>
+                    </t>
+
+                    <t t-if="object._fields.get('note_internal') and object.note_internal">
+                        <p><strong>Internal Note:</strong> <t t-out="object.note_internal"/></p>
+                    </t>
+
+                    <p style="margin-top: 16px;">
+                        Please open the record in FleetOne to verify the details and proceed with the approval workflow if needed.
+                    </p>
+
+                    <p style="margin-top: 16px;">
+                        Regards,<br/>
+                        FleetOne System
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             Template: Large Cost - Fleet Contract (fleet.vehicle.log.contract)
+             Trigger usage (optional): when is_large_cost = True
+             ========================================================= -->
+        <record id="mail_template_fleetone_cost_large_contract" model="mail.template">
+            <field name="name">FleetOne Cost - Large Contract Cost Alert</field>
+            <field name="model_id" ref="fleet.model_fleet_vehicle_log_contract"/>
+            <field name="subject">[FleetOne] Large Contract Cost Alert - {{ object.vehicle_id.display_name or object.display_name }}</field>
+            <field name="email_from">{{ user.email_formatted }}</field>
+            <field name="reply_to">{{ user.email_formatted }}</field>
+            <field name="email_to">{{ (object.create_uid.email if object.create_uid else False) or user.email }}</field>
+            <field name="auto_delete">1</field>
+            <field name="lang">{{ object.company_id.partner_id.lang or user.lang }}</field>
+
+            <field name="body_html" type="html">
+                <div>
+                    <p>Hello,</p>
+
+                    <p>
+                        FleetOne detected a <strong>large contract cost</strong> entry that may require review or approval.
+                    </p>
+
+                    <ul>
+                        <li><strong>Vehicle:</strong> <t t-out="object.vehicle_id.display_name if object._fields.get('vehicle_id') and object.vehicle_id else ''"/></li>
+
+                        <t t-if="object._fields.get('date')">
+                            <li><strong>Date:</strong> <t t-out="object.date"/></li>
+                        </t>
+
+                        <t t-if="object._fields.get('start_date')">
+                            <li><strong>Start Date:</strong> <t t-out="object.start_date"/></li>
+                        </t>
+
+                        <t t-if="object._fields.get('expiration_date')">
+                            <li><strong>End Date:</strong> <t t-out="object.expiration_date"/></li>
+                        </t>
+
+                        <t t-if="object._fields.get('cost_code_id') and object.cost_code_id">
+                            <li><strong>Cost Code:</strong> <t t-out="object.cost_code_id.display_name"/></li>
+                        </t>
+
+                        <t t-if="object._fields.get('department_id') and object.department_id">
+                            <li><strong>Department:</strong> <t t-out="object.department_id.display_name"/></li>
+                        </t>
+
+                        <t t-if="object._fields.get('location_id') and object.location_id">
+                            <li><strong>Location:</strong> <t t-out="object.location_id.display_name"/></li>
+                        </t>
+
+                        <t t-if="object._fields.get('cost_generated')">
+                            <li><strong>Cost Generated:</strong> <t t-out="object.cost_generated"/></li>
+                        </t>
+
+                        <t t-if="object._fields.get('amount')">
+                            <li><strong>Amount:</strong> <t t-out="object.amount"/></li>
+                        </t>
+
+                        <t t-if="object._fields.get('large_cost_threshold')">
+                            <li><strong>Threshold:</strong> <t t-out="object.large_cost_threshold"/></li>
+                        </t>
+                    </ul>
+
+                    <t t-if="object._fields.get('note_internal') and object.note_internal">
+                        <p><strong>Internal Note:</strong> <t t-out="object.note_internal"/></p>
+                    </t>
+
+                    <p style="margin-top: 16px;">
+                        Please open the record in FleetOne to verify the details and proceed with the approval workflow if needed.
+                    </p>
+
+                    <p style="margin-top: 16px;">
+                        Regards,<br/>
+                        FleetOne System
+                    </p>
+                </div>
+            </field>
+        </record>
+
+    </data>
+</odoo>

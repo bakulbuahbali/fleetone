@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fleetone_violation_root" name="Violations" parent="fleetone_base.menu_fleetone_root" sequence="72" groups="fleetone_violation.group_fleetone_violation_viewer"/>
+    <menuitem id="menu_fleetone_traffic_violations" name="Traffic Violations" parent="menu_fleetone_violation_root" action="action_driver_violation" sequence="10"/>
+    <menuitem id="menu_fleetone_violation_details" name="Violation Details" parent="menu_fleetone_violation_root" action="action_driver_violation_line" sequence="20"/>
+    <menuitem id="menu_fleetone_violation_appeals" name="Appeals" parent="menu_fleetone_violation_root" action="action_violation_appeal" sequence="30"/>
+    <menuitem id="menu_fleetone_violation_settlements" name="Settlements" parent="menu_fleetone_violation_root" action="action_violation_settlement" sequence="40"/>
+    <menuitem id="menu_fleetone_violation_points" name="Point Ledger" parent="menu_fleetone_violation_root" action="action_violation_point_ledger" sequence="50"/>
+    <menuitem id="menu_fleetone_violation_audit" name="Audit Events" parent="menu_fleetone_violation_root" action="action_violation_event" sequence="60" groups="fleetone_violation.group_fleetone_violation_auditor,fleetone_violation.group_fleetone_violation_manager"/>
+    <menuitem id="menu_fleetone_violation_bulk" name="Bulk Controlled Action" parent="menu_fleetone_violation_root" action="action_violation_bulk_action_wizard" sequence="70" groups="fleetone_violation.group_fleetone_violation_manager"/>
+    <menuitem id="menu_fleetone_violation_configuration" name="Configuration" parent="menu_fleetone_violation_root" sequence="90" groups="fleetone_violation.group_fleetone_violation_manager"/>
+    <menuitem id="menu_fleetone_violation_codes" name="Violation Codes" parent="menu_fleetone_violation_configuration" action="action_violation_code" sequence="10"/>
+    <menuitem id="menu_fleetone_violation_categories" name="Violation Categories" parent="menu_fleetone_violation_configuration" action="action_violation_category" sequence="20"/>
+    <menuitem id="menu_fleetone_violation_stages" name="Workflow Stages" parent="menu_fleetone_violation_configuration" action="action_violation_stage" sequence="30"/>
+    <menuitem id="menu_fleetone_violation_settings" name="FleetOne Settings" parent="menu_fleetone_violation_configuration" action="fleetone_base.action_fleetone_settings" sequence="40"/>
+</odoo>

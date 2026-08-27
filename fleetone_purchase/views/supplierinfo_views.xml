@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_supplierinfo_list" model="ir.ui.view">
+        <field name="name">product.supplierinfo.fleetone.list</field>
+        <field name="model">product.supplierinfo</field>
+        <field name="arch" type="xml">
+            <list string="FleetOne Vendor Prices" multi_edit="1">
+                <field name="sequence" widget="handle"/>
+                <field name="fleetone_vendor_id"/>
+                <field name="partner_id" optional="hide"/>
+                <field name="fleetone_part_id"/>
+                <field name="product_tmpl_id" optional="hide"/>
+                <field name="product_id" optional="show"/>
+                <field name="min_qty"/>
+                <field name="product_uom_id"/>
+                <field name="price"/>
+                <field name="discount" optional="hide"/>
+                <field name="currency_id"/>
+                <field name="delay" optional="show"/>
+                <field name="fleetone_warranty_days" optional="hide"/>
+                <field name="fleetone_return_days" optional="hide"/>
+                <field name="date_start" optional="hide"/>
+                <field name="date_end" optional="hide"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_supplierinfo_search" model="ir.ui.view">
+        <field name="name">product.supplierinfo.fleetone.search</field>
+        <field name="model">product.supplierinfo</field>
+        <field name="arch" type="xml">
+            <search string="Search FleetOne Vendor Prices">
+                <field name="fleetone_vendor_id"/>
+                <field name="partner_id"/>
+                <field name="fleetone_part_id"/>
+                <field name="product_tmpl_id"/>
+                <field name="product_id"/>
+                <filter name="fleetone_linked" string="FleetOne Linked" domain="['|',('fleetone_vendor_id','!=',False),('fleetone_part_id','!=',False)]"/>
+                <group>
+                    <filter name="group_vendor" string="FleetOne Vendor" context="{'group_by':'fleetone_vendor_id'}"/>
+                    <filter name="group_part" string="FleetOne Part" context="{'group_by':'fleetone_part_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_supplierinfo_form" model="ir.ui.view">
+        <field name="name">product.supplierinfo.fleetone.form</field>
+        <field name="model">product.supplierinfo</field>
+        <field name="arch" type="xml">
+            <form string="FleetOne Vendor Price">
+                <sheet>
+                    <div class="oe_title"><h1><field name="fleetone_part_id" options="{'no_create': True}"/></h1></div>
+                    <group>
+                        <group string="Supplier">
+                            <field name="fleetone_vendor_id" options="{'no_create': True}"/>
+                            <field name="partner_id" options="{'no_create': True}"/>
+                            <field name="company_id" options="{'no_create': True}"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group string="Product">
+                            <field name="product_tmpl_id" options="{'no_create': True}"/>
+                            <field name="product_id" options="{'no_create': True}"/>
+                            <field name="product_uom_id" options="{'no_create': True}"/>
+                            <field name="product_code"/>
+                            <field name="product_name"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Price &amp; Lead Time">
+                            <field name="min_qty"/>
+                            <field name="price"/>
+                            <field name="discount"/>
+                            <field name="currency_id"/>
+                            <field name="delay"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                        <group string="FleetOne Supplier Policy">
+                            <field name="fleetone_warranty_days"/>
+                            <field name="fleetone_return_days"/>
+                            <field name="fleetone_supplier_note" placeholder="Supplier-specific Part purchasing note..."/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_supplierinfo" model="ir.actions.act_window">
+        <field name="name">Vendor Prices</field>
+        <field name="res_model">product.supplierinfo</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_supplierinfo_search"/>
+    </record>
+    <record id="action_fleetone_supplierinfo_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_fleetone_supplierinfo_list"/>
+        <field name="act_window_id" ref="action_fleetone_supplierinfo"/>
+    </record>
+    <record id="action_fleetone_supplierinfo_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_fleetone_supplierinfo_form"/>
+        <field name="act_window_id" ref="action_fleetone_supplierinfo"/>
+    </record>
+</odoo>

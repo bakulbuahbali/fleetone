@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_tracker_history_form_inherit_reporting" model="ir.ui.view">
+    <field name="name">fleetone.tracker.history.form.inherit.reporting</field>
+    <field name="model">fleetone.tracker.history</field>
+    <field name="inherit_id" ref="fleetone_tracker.view_fleetone_tracker_history_form"/>
+    <field name="priority" eval="360"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header/button[@name='action_apply_tracker_rate']" position="after">
+        <button name="action_push_to_reporting_bridge" type="object" string="Refresh Reporting Bridge" groups="fleetone_reporting.group_fleetone_reporting_analyst" invisible="not reporting_ready"/>
+      </xpath>
+      <xpath expr="//notebook" position="inside">
+        <page string="Reporting" groups="fleetone_reporting.group_fleetone_reporting_viewer">
+          <group><group string="Bridge"><field name="reporting_bridge_enabled" groups="fleetone_reporting.group_fleetone_reporting_manager"/><field name="reporting_bucket_date" readonly="1"/><field name="reporting_ready" readonly="1"/></group><group string="Commercial Comparison"><field name="actual_revenue_amount" readonly="1"/><field name="revenue_variance_amount" readonly="1"/></group></group>
+          <button name="action_push_to_reporting_bridge" type="object" string="Refresh Rate/Revenue Bucket" class="btn btn-secondary" groups="fleetone_reporting.group_fleetone_reporting_analyst" invisible="not reporting_ready"/>
+        </page>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="fleet_vehicle_form_inherit_reporting" model="ir.ui.view">
+    <field name="name">fleet.vehicle.form.inherit.fleetone.reporting</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="inherit_id" ref="fleetone_vehicle.fleet_vehicle_view_form_inherit_fleetone_vehicle"/>
+    <field name="priority" eval="360"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_fleetone_reporting_runs" type="object" class="oe_stat_button" icon="fa-bar-chart" groups="fleetone_reporting.group_fleetone_reporting_viewer" invisible="fleetone_reporting_run_count == 0">
+          <field name="fleetone_reporting_run_count" widget="statinfo" string="Reports"/>
+        </button>
+      </xpath>
+    </field>
+  </record>
+</odoo>

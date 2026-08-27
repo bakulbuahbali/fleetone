@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_recall_create_actions_wizard_form" model="ir.ui.view">
+    <field name="name">fleetone.recall.create.actions.wizard.form</field>
+    <field name="model">fleetone.recall.create.actions.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Generate Recall Actions">
+        <group>
+          <group>
+            <field name="campaign_id"/>
+            <field name="action_type"/>
+            <field name="responsible_user_id"/>
+            <field name="planned_date"/>
+            <field name="open_after_generation"/>
+          </group>
+          <group string="Repair Order Options" invisible="action_type != 'repair_order'">
+            <field name="repair_type" widget="radio"/>
+            <field name="vendor_id" invisible="repair_type != 'outside'"
+                   required="action_type == 'repair_order' and repair_type == 'outside'"/>
+          </group>
+        </group>
+        <group string="Recall Units">
+          <field name="line_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
+        </group>
+        <footer>
+          <button name="action_generate" type="object" string="Generate Actions" class="btn-primary"/>
+          <button string="Cancel" special="cancel" class="btn-secondary"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_fleetone_security" model="res.groups.privilege">
+        <field name="name">FleetOne Security</field>
+        <field name="sequence">40</field>
+        <field name="category_id" ref="fleetone_base.module_category_fleetone"/>
+    </record>
+
+    <record id="group_fleetone_security_auditor" model="res.groups">
+        <field name="name">Security Auditor</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="fleetone_security.res_groups_privilege_fleetone_security"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_base.group_fleetone_viewer'))]"/>
+        <field name="comment">Read-only review of FleetOne security roles, access reviews, and immutable audit logs.</field>
+    </record>
+
+    <record id="group_fleetone_security_manager" model="res.groups">
+        <field name="name">Security Manager</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="fleetone_security.res_groups_privilege_fleetone_security"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_security.group_fleetone_security_auditor')), (4, ref('fleetone_base.group_fleetone_user'))]"/>
+        <field name="comment">Manage FleetOne roles, role assignments, access reviews, and security metadata without automatically receiving Odoo Settings administration.</field>
+    </record>
+
+    <record id="group_fleetone_security_admin" model="res.groups">
+        <field name="name">Security Administrator</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="fleetone_security.res_groups_privilege_fleetone_security"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_security.group_fleetone_security_manager'))]"/>
+        <field name="comment">Full FleetOne Security configuration. Odoo Settings administration remains a separate base.group_system privilege.</field>
+    </record>
+</odoo>

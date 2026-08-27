@@ -1,0 +1,240 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="view_alert_event_search" model="ir.ui.view">
+    <field name="name">fleetone.alert.event.search</field>
+    <field name="model">fleetone.alert.event</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name" />
+        <field name="title" />
+        <field name="rule_id" />
+        <field name="source_type" />
+        <field name="source_reference" />
+        <field name="vehicle_id" />
+        <field name="driver_id" />
+        <field name="responsible_user_id" />
+        <filter name="open" string="Open" domain="[('state','=','open')]" />
+        <filter name="ack" string="Acknowledged" domain="[('state','=','acknowledged')]" />
+        <filter name="critical" string="Critical" domain="[('severity','=','critical')]" />
+        <filter name="overdue" string="Overdue" domain="[('due_date','&lt;',context_today()),('state','in',('open','acknowledged'))]" />
+        <group>
+          <filter name="group_state" string="Status" context="{'group_by':'state'}" />
+          <filter name="group_severity" string="Severity" context="{'group_by':'severity'}" />
+          <filter name="group_rule" string="Rule" context="{'group_by':'rule_id'}" />
+          <filter name="group_source" string="Source Type" context="{'group_by':'source_type'}" />
+          <filter name="group_owner" string="Owner" context="{'group_by':'owner_user_id'}" />
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="view_alert_event_list" model="ir.ui.view">
+    <field name="name">fleetone.alert.event.list</field>
+    <field name="model">fleetone.alert.event</field>
+    <field name="arch" type="xml">
+      <list create="false" delete="false" decoration-danger="severity == 'critical' and state in ('open','acknowledged')" decoration-warning="severity == 'warning' and state in ('open','acknowledged')" decoration-muted="state in ('resolved','dismissed')">
+        <field name="name" />
+        <field name="severity" widget="badge" />
+        <field name="state" widget="badge" />
+        <field name="title" />
+        <field name="source_type" />
+        <field name="source_reference" optional="show" />
+        <field name="vehicle_id" optional="show" />
+        <field name="driver_id" optional="hide" />
+        <field name="responsible_user_id" optional="show" />
+        <field name="due_date" optional="show" />
+        <field name="last_detected_at" />
+        <field name="occurrence_count" optional="show" />
+        <field name="notification_count" optional="show" />
+        <button name="action_open_source" type="object" string="Source" icon="fa-external-link" />
+      </list>
+    </field>
+  </record>
+  <record id="view_alert_event_kanban" model="ir.ui.view">
+    <field name="name">fleetone.alert.event.kanban</field>
+    <field name="model">fleetone.alert.event</field>
+    <field name="arch" type="xml">
+      <kanban default_group_by="state" class="o_kanban_small_column">
+        <field name="name" />
+        <field name="title" />
+        <field name="severity" />
+        <field name="state" />
+        <field name="responsible_user_id" />
+        <field name="due_date" />
+        <templates>
+          <t t-name="card">
+            <div class="p-2">
+              <strong>
+                <field name="title" />
+              </strong>
+              <div>
+                <field name="severity" widget="badge" />
+                <field name="state" widget="badge" />
+              </div>
+              <div class="text-muted">
+                <field name="name" /> · <field name="due_date" />
+              </div>
+              <div>
+                <field name="responsible_user_id" />
+              </div>
+            </div>
+          </t>
+        </templates>
+      </kanban>
+    </field>
+  </record>
+  <record id="view_alert_event_calendar" model="ir.ui.view">
+    <field name="name">fleetone.alert.event.calendar</field>
+    <field name="model">fleetone.alert.event</field>
+    <field name="arch" type="xml">
+      <calendar string="Alert Due Calendar" date_start="due_date" color="severity">
+        <field name="title" />
+        <field name="severity" />
+        <field name="state" />
+        <field name="responsible_user_id" />
+      </calendar>
+    </field>
+  </record>
+  <record id="view_alert_event_pivot" model="ir.ui.view">
+    <field name="name">fleetone.alert.event.pivot</field>
+    <field name="model">fleetone.alert.event</field>
+    <field name="arch" type="xml">
+      <pivot string="Alert Analysis">
+        <field name="source_type" type="row" />
+        <field name="severity" type="col" />
+      </pivot>
+    </field>
+  </record>
+  <record id="view_alert_event_graph" model="ir.ui.view">
+    <field name="name">fleetone.alert.event.graph</field>
+    <field name="model">fleetone.alert.event</field>
+    <field name="arch" type="xml">
+      <graph string="Alert Trend" type="bar">
+        <field name="detected_at" interval="month" />
+        <field name="severity" />
+      </graph>
+    </field>
+  </record>
+  <record id="view_alert_event_form" model="ir.ui.view">
+    <field name="name">fleetone.alert.event.form</field>
+    <field name="model">fleetone.alert.event</field>
+    <field name="arch" type="xml">
+      <form string="Alert Event" create="false" delete="false">
+        <header>
+          <button name="action_open_acknowledge_wizard" type="object" string="Acknowledge" class="btn-primary" invisible="state != 'open'" groups="fleetone_alerts.group_fleetone_alerts_operator" />
+          <button name="action_open_resolve_wizard" type="object" string="Resolve" class="btn-primary" invisible="state not in ('open','acknowledged')" groups="fleetone_alerts.group_fleetone_alerts_operator" />
+          <button name="action_open_dismiss_wizard" type="object" string="Dismiss" invisible="state not in ('open','acknowledged')" groups="fleetone_alerts.group_fleetone_alerts_manager" />
+          <button name="action_reopen" type="object" string="Reopen" invisible="state not in ('resolved','dismissed')" groups="fleetone_alerts.group_fleetone_alerts_manager" />
+          <button name="action_notify_now" type="object" string="Notify Now" invisible="state not in ('open','acknowledged')" groups="fleetone_alerts.group_fleetone_alerts_operator" />
+          <field name="state" widget="statusbar" statusbar_visible="open,acknowledged,resolved,dismissed" />
+        </header>
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_open_source" type="object" class="oe_stat_button" icon="fa-external-link">
+              <div class="o_stat_info">
+                <span class="o_stat_text">Source</span>
+              </div>
+            </button>
+            <button name="action_open_rule" type="object" class="oe_stat_button" icon="fa-cogs">
+              <div class="o_stat_info">
+                <span class="o_stat_text">Rule</span>
+              </div>
+            </button>
+            <button name="action_view_deliveries" type="object" class="oe_stat_button" icon="fa-paper-plane">
+              <field name="notification_count" widget="statinfo" string="Deliveries" />
+            </button>
+          </div>
+          <div class="oe_title">
+            <label for="name" />
+            <h1>
+              <field name="name" />
+            </h1>
+            <h2>
+              <field name="title" />
+            </h2>
+          </div>
+          <group>
+            <group string="Attention">
+              <field name="severity" widget="badge" />
+              <field name="due_date" />
+              <field name="responsible_user_id" />
+              <field name="owner_user_id" />
+              <field name="age_hours" />
+              <field name="is_overdue" />
+            </group>
+            <group string="Source">
+              <field name="rule_id" />
+              <field name="source_type" />
+              <field name="source_model" />
+              <field name="source_res_id" />
+              <field name="source_reference" />
+              <field name="company_id" />
+            </group>
+          </group>
+          <group>
+            <field name="vehicle_id" />
+            <field name="driver_id" />
+            <field name="tracker_unit_id" />
+            <field name="partner_id" />
+            <field name="location_id" />
+          </group>
+          <notebook>
+            <page string="Alert Message">
+              <field name="message" readonly="1" />
+              <field name="details" readonly="1" />
+            </page>
+            <page string="Lifecycle Evidence">
+              <group>
+                <group>
+                  <field name="detected_at" />
+                  <field name="first_detected_at" />
+                  <field name="last_detected_at" />
+                  <field name="occurrence_count" />
+                </group>
+                <group>
+                  <field name="last_notified_at" />
+                  <field name="next_notify_at" />
+                  <field name="acknowledged_by_id" />
+                  <field name="acknowledged_at" />
+                </group>
+              </group>
+              <field name="acknowledgement_note" />
+              <group>
+                <field name="resolved_by_id" />
+                <field name="resolved_at" />
+                <field name="dismissed_by_id" />
+                <field name="dismissed_at" />
+              </group>
+              <field name="resolution_note" />
+              <field name="dismissal_note" />
+            </page>
+            <page string="Delivery Evidence">
+              <field name="delivery_ids">
+                <list create="false" edit="false" delete="false">
+                  <field name="sent_at" />
+                  <field name="channel_id" />
+                  <field name="channel_type" />
+                  <field name="user_id" />
+                  <field name="recipient" />
+                  <field name="state" widget="badge" />
+                  <field name="message" optional="hide" />
+                  <button name="action_open_event" type="object" string="Open Alert" icon="fa-bell" />
+                </list>
+              </field>
+            </page>
+          </notebook>
+          <div class="mt16">
+            <button name="action_print_alert" type="object" string="Print Alert Brief" class="btn-secondary" icon="fa-print" />
+          </div>
+        </sheet>
+        <chatter />
+      </form>
+    </field>
+  </record>
+  <record id="action_alert_event" model="ir.actions.act_window">
+    <field name="name">Alert Center</field>
+    <field name="res_model">fleetone.alert.event</field>
+    <field name="view_mode">list,kanban,form,calendar,pivot,graph</field>
+    <field name="search_view_id" ref="view_alert_event_search" />
+    <field name="context">{'search_default_open': 1}</field>
+  </record>
+</odoo>

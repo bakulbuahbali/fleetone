@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_document_tag_list" model="ir.ui.view">
+        <field name="name">fleetone.document.tag.list</field>
+        <field name="model">fleetone.document.tag</field>
+        <field name="arch" type="xml">
+            <list string="Document Tags" decoration-muted="not active">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="tag_scope"/>
+                <field name="is_confidential"/>
+                <field name="is_expiry_related"/>
+                <field name="document_count" string="Documents"/>
+                <field name="active"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_document_tag_search" model="ir.ui.view">
+        <field name="name">fleetone.document.tag.search</field>
+        <field name="model">fleetone.document.tag</field>
+        <field name="arch" type="xml">
+            <search string="Search Document Tags">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="tag_scope"/>
+                <filter name="filter_active" string="Active" domain="[('active','=',True)]"/>
+                <filter name="filter_inactive" string="Archived" domain="[('active','=',False)]"/>
+                <filter name="filter_confidential" string="Confidential" domain="[('is_confidential','=',True)]"/>
+                <filter name="filter_expiry" string="Expiry Related" domain="[('is_expiry_related','=',True)]"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by':'category'}"/>
+                    <filter name="group_scope" string="Scope" context="{'group_by':'tag_scope'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}"
+                            groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_document_tag_form" model="ir.ui.view">
+        <field name="name">fleetone.document.tag.form</field>
+        <field name="model">fleetone.document.tag</field>
+        <field name="arch" type="xml">
+            <form string="Document Tag">
+                <header>
+                    <button name="action_activate_tag" type="object" string="Activate"
+                            class="btn-primary" invisible="active"
+                            groups="fleetone_documents.group_document_manager"/>
+                    <button name="action_archive_tag" type="object" string="Archive"
+                            invisible="not active"
+                            groups="fleetone_documents.group_document_manager"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-tag">
+                            <field name="document_count" widget="statinfo" string="Documents"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-secondary"
+                            invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Document tag..."/></h1>
+                        <div><field name="code" class="oe_inline"/></div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="sequence"/>
+                            <field name="category"/>
+                            <field name="tag_scope"/>
+                            <field name="color" widget="color_picker"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="is_system"/>
+                            <field name="is_confidential"/>
+                            <field name="is_expiry_related"/>
+                            <field name="active_document_count" readonly="1"/>
+                            <field name="expired_document_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"/>
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_document_tags" model="ir.actions.act_window">
+        <field name="name">Document Tags</field>
+        <field name="res_model">fleetone.document.tag</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="fleetone_documents.view_fleetone_document_tag_search"/>
+    </record>
+</odoo>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_fleetone_inventory_low_stock" model="ir.actions.report">
+        <field name="name">FleetOne Low Stock Report</field>
+        <field name="model">fleetone.inventory.master</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fleetone_inventory.report_inventory_low_stock</field>
+        <field name="report_file">fleetone_inventory.report_inventory_low_stock</field>
+        <field name="binding_model_id" ref="model_fleetone_inventory_master"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('fleetone_inventory.group_fleetone_inventory_viewer'))]"/>
+    </record>
+
+    <template id="report_inventory_low_stock">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>FleetOne Inventory — Low Stock</h2>
+                        <p><strong>Part:</strong> <span t-field="doc.part_id"/></p>
+                        <p><strong>Location:</strong> <span t-field="doc.location_id"/></p>
+                        <table class="table table-sm">
+                            <tbody>
+                                <tr><th>On Hand</th><td><span t-field="doc.quantity_on_hand"/></td></tr>
+                                <tr><th>Forecast</th><td><span t-field="doc.forecast_quantity"/></td></tr>
+                                <tr><th>Low Level</th><td><span t-field="doc.low_level"/></td></tr>
+                                <tr><th>High Level</th><td><span t-field="doc.high_level"/></td></tr>
+                                <tr><th>Suggested Reorder</th><td><span t-field="doc.suggested_order_qty"/></td></tr>
+                                <tr><th>Primary Supplier</th><td><span t-field="doc.preferred_vendor_id"/></td></tr>
+                                <tr><th>Alternate Supplier</th><td><span t-field="doc.alternate_vendor_id"/></td></tr>
+                            </tbody>
+                        </table>
+                        <p class="text-muted">Purchase-order generation is intentionally owned by fleetone_purchase (#18).</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_fleetone_inventory_valuation" model="ir.actions.report">
+        <field name="name">FleetOne Inventory Value Snapshot</field>
+        <field name="model">fleetone.inventory.master</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fleetone_inventory.report_inventory_value_snapshot</field>
+        <field name="report_file">fleetone_inventory.report_inventory_value_snapshot</field>
+        <field name="binding_model_id" ref="model_fleetone_inventory_master"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('fleetone_inventory.group_fleetone_inventory_manager'))]"/>
+    </record>
+
+    <template id="report_inventory_value_snapshot">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>FleetOne Inventory Value Snapshot</h2>
+                        <p><strong>Part:</strong> <span t-field="doc.part_id"/></p>
+                        <p><strong>Location:</strong> <span t-field="doc.location_id"/></p>
+                        <p><strong>On Hand:</strong> <span t-field="doc.quantity_on_hand"/></p>
+                        <p><strong>FleetWise Location Average Cost:</strong> <span t-field="doc.average_cost"/></p>
+                        <p><strong>Cost Quantity Basis:</strong> <span t-field="doc.cost_quantity_basis"/></p>
+                        <p><strong>Indicative Stock Value:</strong> <span t-field="doc.stock_value"/></p>
+                        <p class="text-muted">This is an operational snapshot. Odoo Stock/Accounting valuation remains the authoritative financial valuation engine.</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_fleetone_inventory_transaction" model="ir.actions.report">
+        <field name="name">FleetOne Inventory Transaction Evidence</field>
+        <field name="model">fleetone.inventory.transaction</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fleetone_inventory.report_inventory_transaction</field>
+        <field name="report_file">fleetone_inventory.report_inventory_transaction</field>
+        <field name="binding_model_id" ref="model_fleetone_inventory_transaction"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('fleetone_inventory.group_fleetone_inventory_viewer'))]"/>
+    </record>
+
+    <template id="report_inventory_transaction">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>FleetOne Inventory Transaction</h2>
+                        <table class="table table-sm">
+                            <tbody>
+                                <tr><th>Reference</th><td><span t-field="doc.name"/></td></tr>
+                                <tr><th>Date</th><td><span t-field="doc.transaction_date"/></td></tr>
+                                <tr><th>Type</th><td><span t-field="doc.transaction_type"/></td></tr>
+                                <tr><th>Part</th><td><span t-field="doc.part_id"/></td></tr>
+                                <tr><th>From</th><td><span t-field="doc.location_from_id"/></td></tr>
+                                <tr><th>To</th><td><span t-field="doc.location_to_id"/></td></tr>
+                                <tr><th>Quantity Before</th><td><span t-field="doc.quantity_before"/></td></tr>
+                                <tr><th>Transaction Quantity</th><td><span t-field="doc.quantity"/></td></tr>
+                                <tr><th>Quantity After</th><td><span t-field="doc.quantity_after"/></td></tr>
+                                <tr><th>Cost Before</th><td><span t-field="doc.cost_before"/></td></tr>
+                                <tr><th>Transaction Unit Cost</th><td><span t-field="doc.unit_cost"/></td></tr>
+                                <tr><th>Cost After</th><td><span t-field="doc.cost_after"/></td></tr>
+                                <tr><th>Source</th><td><span t-field="doc.source_reference"/></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

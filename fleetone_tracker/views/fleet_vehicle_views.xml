@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fleet_vehicle_view_form_inherit_tracker" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.inherit.fleetone.tracker</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleetone_documents.fleet_vehicle_view_form_inherit_documents"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_tracker_unit" type="object" class="oe_stat_button"
+                        icon="fa-map-marker" groups="fleetone_tracker.group_fleetone_tracker_user"
+                        invisible="not tracker_unit_id">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field name="tracker_status"/></span>
+                        <span class="o_stat_text">Tracker</span>
+                    </div>
+                </button>
+                <button name="action_open_tracker_history" type="object" class="oe_stat_button"
+                        icon="fa-history" groups="fleetone_tracker.group_fleetone_tracker_user">
+                    <field name="tracker_history_count" widget="statinfo" string="Location History"/>
+                </button>
+                <button name="action_open_tracker_device_assignments" type="object" class="oe_stat_button"
+                        icon="fa-link" groups="fleetone_tracker.group_fleetone_tracker_user">
+                    <field name="fleetone_tracker_device_assignment_count" widget="statinfo" string="Device History"/>
+                </button>
+                <button name="action_open_current_tracker_device" type="object" class="oe_stat_button"
+                        icon="fa-crosshairs" groups="fleetone_tracker.group_fleetone_tracker_user"
+                        invisible="not fleetone_tracker_device_id">
+                    <div class="o_stat_info"><span class="o_stat_text">GPS Device</span></div>
+                </button>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page name="fleetone_tracker" string="Tracker"
+                      groups="fleetone_tracker.group_fleetone_tracker_user">
+                    <group>
+                        <group string="Location Tracker">
+                            <field name="tracker_enabled"/>
+                            <field name="tracker_unit_id" readonly="1"/>
+                            <field name="current_tracker_location_id" readonly="1"/>
+                            <field name="current_tracker_location_code" readonly="1"/>
+                            <field name="current_tracker_location_name" readonly="1"/>
+                            <field name="tracker_status" readonly="1"/>
+                        </group>
+                        <group string="Current Stay">
+                            <field name="tracker_last_start_datetime" readonly="1"/>
+                            <field name="tracker_last_end_datetime" readonly="1"/>
+                            <field name="tracker_should_have_earned" readonly="1"/>
+                            <button name="action_open_tracker_transfer_wizard" type="object"
+                                    string="Transfer Unit" class="btn-primary"
+                                    invisible="not tracker_enabled"
+                                    groups="fleetone_tracker.group_fleetone_tracker_user"/>
+                        </group>
+                    </group>
+
+                    <group string="GPS / Telematics Device">
+                        <group>
+                            <field name="fleetone_tracker_device_id"
+                                   groups="fleetone_tracker.group_fleetone_tracker_manager"/>
+                            <field name="fleetone_tracker_last_ping_datetime" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="fleetone_tracker_last_location_text" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <field name="fleetone_tracker_assignment_ids" readonly="1">
+                        <list create="false" edit="false" delete="false" default_order="date_start desc">
+                            <field name="device_id"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="reason"/>
+                            <field name="is_active_assignment"/>
+                            <button name="action_open_device" type="object" string="Device" icon="fa-external-link"/>
+                            <button name="action_remove" type="object" string="Remove"
+                                    invisible="not is_active_assignment"
+                                    groups="fleetone_tracker.group_fleetone_tracker_manager"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

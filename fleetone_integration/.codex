@@ -1,0 +1,18 @@
+# FleetOne Integration Codex Boundary
+
+PROJECT=FleetOne standalone
+ADDON=fleetone_integration #38
+TARGET=Odoo 19 Community
+ROLE=bounded implementation worker only
+
+Codex is not the architect, not a simplifier, and not an autonomous retry engine.
+Architecture, model ownership, dependency direction, owner-service boundaries, security,
+UI/UX, preserved public contracts and acceptance gates are fixed by the Enterprise
+Development Guardrail before Codex may act.
+
+If later runtime evidence proves an Integration-owned defect, Codex may receive at most
+TWO correction cycles for that proven root-cause family. Each cycle must consume the
+exact earliest traceback/log evidence, preserve all valid functionality, modify only the
+bounded Integration candidate, rerun deterministic gates and stop after the second failed
+cycle with explicit blockers. Nested Codex, architecture redesign, feature deletion,
+security weakening, later-addon dependencies and endless retry loops are forbidden.

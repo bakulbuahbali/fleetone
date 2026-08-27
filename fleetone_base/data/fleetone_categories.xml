@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!--
+        fleetone_categories.xml (Odoo 19 CE)
+        Tujuan: Menyediakan kategori modul (ir.module.category) untuk pengelompokan fitur FleetOne.
+        Catatan:
+        - Boolean aman pakai 1/0
+        - Ini BUKAN res.groups.category_id (karena Odoo 19: res.groups tidak punya category_id)
+    -->
+    <data noupdate="1">
+
+        <!-- =========================================================
+             ROOT CATEGORY: FleetOne
+             ========================================================= -->
+        <record id="module_category_fleetone_root" model="ir.module.category">
+            <field name="name">FleetOne</field>
+            <field name="description">FleetOne - Enterprise Fleet Management System</field>
+            <field name="sequence">10</field>
+            <field name="visible">1</field>
+        </record>
+
+        <!-- =========================================================
+             SUB CATEGORIES
+             ========================================================= -->
+
+        <record id="module_category_fleetone_master_data" model="ir.module.category">
+            <field name="name">FleetOne / Master Data</field>
+            <field name="description">Master data &amp; reference tables for FleetOne</field>
+            <field name="parent_id" ref="fleetone_base.module_category_fleetone_root"/>
+            <field name="sequence">20</field>
+            <field name="visible">1</field>
+        </record>
+
+        <record id="module_category_fleetone_operations" model="ir.module.category">
+            <field name="name">FleetOne / Operations</field>
+            <field name="description">Daily operational processes for fleet activities</field>
+            <field name="parent_id" ref="fleetone_base.module_category_fleetone_root"/>
+            <field name="sequence">30</field>
+            <field name="visible">1</field>
+        </record>
+
+        <record id="module_category_fleetone_maintenance" model="ir.module.category">
+            <field name="name">FleetOne / Maintenance</field>
+            <field name="description">Preventive and corrective maintenance management</field>
+            <field name="parent_id" ref="fleetone_base.module_category_fleetone_root"/>
+            <field name="sequence">40</field>
+            <field name="visible">1</field>
+        </record>
+
+        <record id="module_category_fleetone_finance" model="ir.module.category">
+            <field name="name">FleetOne / Finance</field>
+            <field name="description">Financial controls, costing, and accounting bridge</field>
+            <field name="parent_id" ref="fleetone_base.module_category_fleetone_root"/>
+            <field name="sequence">50</field>
+            <field name="visible">1</field>
+        </record>
+
+        <record id="module_category_fleetone_security" model="ir.module.category">
+            <field name="name">FleetOne / Security</field>
+            <field name="description">Access rights, security groups, and record rules</field>
+            <field name="parent_id" ref="fleetone_base.module_category_fleetone_root"/>
+            <field name="sequence">60</field>
+            <field name="visible">1</field>
+        </record>
+
+        <record id="module_category_fleetone_reporting" model="ir.module.category">
+            <field name="name">FleetOne / Reporting</field>
+            <field name="description">Dashboards, KPI, and reports</field>
+            <field name="parent_id" ref="fleetone_base.module_category_fleetone_root"/>
+            <field name="sequence">70</field>
+            <field name="visible">1</field>
+        </record>
+
+        <record id="module_category_fleetone_integrations" model="ir.module.category">
+            <field name="name">FleetOne / Integrations</field>
+            <field name="description">API, external connectors, and integrations</field>
+            <field name="parent_id" ref="fleetone_base.module_category_fleetone_root"/>
+            <field name="sequence">80</field>
+            <field name="visible">1</field>
+        </record>
+
+        <record id="module_category_fleetone_tools" model="ir.module.category">
+            <field name="name">FleetOne / Tools</field>
+            <field name="description">Utilities, background jobs, data helpers, and system tools</field>
+            <field name="parent_id" ref="fleetone_base.module_category_fleetone_root"/>
+            <field name="sequence">90</field>
+            <field name="visible">1</field>
+        </record>
+
+    </data>
+</odoo>

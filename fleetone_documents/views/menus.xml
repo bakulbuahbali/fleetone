@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fleetone_documents_root"
+              name="Documents"
+              parent="fleetone_base.menu_fleetone_root"
+              sequence="40"
+              groups="fleetone_documents.group_document_user"/>
+
+    <menuitem id="menu_fleetone_documents_register"
+              name="Document Register"
+              parent="menu_fleetone_documents_root"
+              action="action_fleetone_documents"
+              sequence="10"/>
+
+    <menuitem id="menu_fleetone_documents_issues"
+              name="Document Issues"
+              parent="menu_fleetone_documents_root"
+              action="action_fleetone_document_issues"
+              sequence="20"/>
+
+    <menuitem id="menu_fleetone_document_versions"
+              name="Document Versions"
+              parent="menu_fleetone_documents_root"
+              action="action_fleetone_document_lines"
+              sequence="30"/>
+
+    <menuitem id="menu_fleetone_documents_configuration"
+              name="Configuration"
+              parent="menu_fleetone_documents_root"
+              sequence="80"
+              groups="fleetone_documents.group_document_manager"/>
+
+    <menuitem id="menu_fleetone_document_types"
+              name="Document Types"
+              parent="menu_fleetone_documents_configuration"
+              action="action_fleetone_document_types"
+              sequence="10"/>
+
+    <menuitem id="menu_fleetone_document_tags"
+              name="Document Tags"
+              parent="menu_fleetone_documents_configuration"
+              action="action_fleetone_document_tags"
+              sequence="20"/>
+
+    <menuitem id="menu_fleetone_documents_compatibility"
+              name="Compatibility Registers"
+              parent="menu_fleetone_documents_configuration"
+              sequence="90"
+              groups="fleetone_documents.group_document_auditor,fleetone_documents.group_document_manager"/>
+
+    <menuitem id="menu_fleetone_driver_document_compat"
+              name="Driver Documents"
+              parent="menu_fleetone_documents_compatibility"
+              action="action_fleetone_driver_document_compat"
+              sequence="10"/>
+
+    <menuitem id="menu_fleetone_driver_document_type_compat"
+              name="Driver Document Types"
+              parent="menu_fleetone_documents_compatibility"
+              action="action_fleetone_driver_document_type_compat"
+              sequence="20"/>
+</odoo>

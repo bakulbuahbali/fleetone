@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_violation_category_search" model="ir.ui.view">
+        <field name="name">fleetone.violation.category.search</field><field name="model">fleetone.violation.category</field>
+        <field name="arch" type="xml"><search><field name="name"/><field name="code"/><field name="company_id"/><filter name="active" string="Active" domain="[('active','=',True)]"/><filter name="archived" string="Archived" domain="[('active','=',False)]"/><group><filter name="group_company" string="Company" context="{'group_by':'company_id'}"/></group></search></field>
+    </record>
+    <record id="view_violation_category_list" model="ir.ui.view">
+        <field name="name">fleetone.violation.category.list</field><field name="model">fleetone.violation.category</field>
+        <field name="arch" type="xml"><list><field name="sequence" widget="handle"/><field name="code"/><field name="name"/><field name="company_id" optional="hide"/><field name="code_count"/><field name="active" widget="boolean_toggle"/></list></field>
+    </record>
+    <record id="view_violation_category_form" model="ir.ui.view">
+        <field name="name">fleetone.violation.category.form</field><field name="model">fleetone.violation.category</field>
+        <field name="arch" type="xml"><form string="Violation Category"><sheet><div class="oe_button_box" name="button_box"><button name="action_view_codes" type="object" class="oe_stat_button" icon="fa-list"><field name="code_count" widget="statinfo" string="Codes"/></button></div><widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/><group><group><field name="code"/><field name="name"/><field name="sequence"/></group><group><field name="company_id"/><field name="active"/></group></group><group><field name="description" placeholder="What business family does this category represent?"/></group></sheet></form></field>
+    </record>
+    <record id="action_violation_category" model="ir.actions.act_window"><field name="name">Violation Categories</field><field name="res_model">fleetone.violation.category</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_violation_category_search"/></record>
+</odoo>

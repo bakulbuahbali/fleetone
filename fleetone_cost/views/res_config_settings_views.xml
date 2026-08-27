@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+ <record id="view_res_config_settings_fleetone_cost" model="ir.ui.view">
+  <field name="name">res.config.settings.form.fleetone.cost</field><field name="model">res.config.settings</field><field name="inherit_id" ref="base.res_config_settings_view_form"/>
+  <field name="arch" type="xml"><xpath expr="//form" position="inside"><app string="FleetOne Cost" name="fleetone_cost" groups="fleetone_cost.group_fleetone_cost_admin"><block title="Cost Control"><setting string="Large Cost Threshold"><field name="fleetone_cost_large_cost_threshold"/></setting><setting string="Default Cost Code"><field name="fleetone_cost_default_cost_code_id" options="{'no_create': True}"/></setting><setting string="Enable Large Cost Email Action"><field name="fleetone_cost_enable_large_cost_alert"/></setting></block><block title="Analytics"><setting string="Scheduled Recompute Window"><field name="fleetone_cost_analytics_months_back"/></setting></block></app></xpath></field>
+ </record>
+ <record id="action_fleetone_cost_settings" model="ir.actions.act_window"><field name="name">FleetOne Cost Settings</field><field name="res_model">res.config.settings</field><field name="view_mode">form</field><field name="target">current</field><field name="context">{'module': 'fleetone_cost'}</field></record>
+</odoo>

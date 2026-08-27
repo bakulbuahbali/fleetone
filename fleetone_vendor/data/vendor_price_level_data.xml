@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- =========================================================
+             Vendor Price Levels (Seed Data)
+             Model: fleetone.vendor.price.level
+             ========================================================= -->
+
+        <record id="fleetone_vendor_price_level_standard" model="fleetone.vendor.price.level">
+            <field name="name">Standard</field>
+            <field name="code">STD</field>
+            <field name="labor_rate">250000</field>
+            <field name="parts_markup_pct">10</field>
+            <field name="active">1</field>
+        </record>
+
+        <record id="fleetone_vendor_price_level_preferred" model="fleetone.vendor.price.level">
+            <field name="name">Preferred</field>
+            <field name="code">PRF</field>
+            <field name="labor_rate">300000</field>
+            <field name="parts_markup_pct">12.5</field>
+            <field name="active">1</field>
+        </record>
+
+        <record id="fleetone_vendor_price_level_premium" model="fleetone.vendor.price.level">
+            <field name="name">Premium</field>
+            <field name="code">PRM</field>
+            <field name="labor_rate">350000</field>
+            <field name="parts_markup_pct">15</field>
+            <field name="active">1</field>
+        </record>
+
+        <record id="fleetone_vendor_price_level_emergency" model="fleetone.vendor.price.level">
+            <field name="name">Emergency</field>
+            <field name="code">EMG</field>
+            <field name="labor_rate">450000</field>
+            <field name="parts_markup_pct">20</field>
+            <field name="active">1</field>
+        </record>
+
+        <record id="fleetone_vendor_price_level_warranty" model="fleetone.vendor.price.level">
+            <field name="name">Warranty</field>
+            <field name="code">WRN</field>
+            <field name="labor_rate">0</field>
+            <field name="parts_markup_pct">0</field>
+            <field name="active">1</field>
+        </record>
+
+    </data>
+</odoo>

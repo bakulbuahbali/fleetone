@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+ <menuitem id="menu_fleetone_repair_root" name="Repair" parent="fleetone_base.menu_fleetone_root" sequence="220" groups="fleetone_repair.group_fleetone_repair_viewer"/>
+ <menuitem id="menu_fleetone_repair_orders" name="Repair Orders" parent="menu_fleetone_repair_root" action="action_fleetone_repair_orders" sequence="10"/>
+ <menuitem id="menu_fleetone_repair_due_pm" name="Create RO from Due PM" parent="menu_fleetone_repair_root" action="action_repair_due_pm_wizard" sequence="20" groups="fleetone_repair.group_fleetone_repair_user"/>
+ <menuitem id="menu_fleetone_repair_due_tickler" name="Create RO from Due Ticklers" parent="menu_fleetone_repair_root" action="action_repair_due_tickler_wizard" sequence="30" groups="fleetone_repair.group_fleetone_repair_user"/>
+ <menuitem id="menu_fleetone_repair_analysis" name="Repair Analysis" parent="menu_fleetone_repair_root" action="action_fleetone_repair_job_analysis" sequence="40"/>
+ <menuitem id="menu_fleetone_repair_audit" name="Audit &amp; Transactions" parent="menu_fleetone_repair_root" sequence="80" groups="fleetone_repair.group_fleetone_repair_auditor,fleetone_repair.group_fleetone_repair_manager"/>
+ <menuitem id="menu_fleetone_repair_part_tx" name="RO Part Transactions" parent="menu_fleetone_repair_audit" action="action_repair_part_transactions" sequence="10"/>
+ <menuitem id="menu_fleetone_repair_update_log" name="RO Update Logging" parent="menu_fleetone_repair_audit" action="action_repair_update_logs" sequence="20"/>
+
+  <menuitem id="menu_fleetone_repair_labor" name="Labor / Vendor Costs" parent="menu_fleetone_repair_root" action="action_repair_labor" sequence="45" groups="fleetone_repair.group_fleetone_repair_viewer"/>
+  <menuitem id="menu_fleetone_repair_parts" name="Repair Part Usage" parent="menu_fleetone_repair_root" action="action_repair_parts" sequence="46" groups="fleetone_repair.group_fleetone_repair_viewer"/>
+</odoo>

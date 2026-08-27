@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="report_insurance_policy_document">
+    <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout"><div class="page">
+      <h2>FleetOne Insurance Policy Schedule</h2>
+      <table class="table table-sm"><tbody>
+        <tr><th>FleetOne Policy</th><td><span t-field="o.policy_number"/></td><th>Status</th><td><span t-field="o.state"/></td></tr>
+        <tr><th>Insurer</th><td><span t-field="o.insurer_id"/></td><th>Broker</th><td><span t-field="o.broker_id"/></td></tr>
+        <tr><th>Period</th><td><span t-field="o.date_start"/> – <span t-field="o.date_end"/></td><th>Insured Value</th><td><span t-field="o.insured_value" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td></tr>
+        <tr><th>Insurer Policy No.</th><td><span t-field="o.external_policy_number"/></td><th>Contract</th><td><span t-field="o.contract_id"/></td></tr>
+      </tbody></table>
+      <h4>Coverage Terms</h4><table class="table table-sm"><thead><tr><th>Coverage</th><th class="text-end">Limit</th><th class="text-end">Deductible</th><th>Period</th></tr></thead><tbody><tr t-foreach="o.coverage_ids" t-as="l"><td><span t-field="l.coverage_id"/></td><td class="text-end"><span t-field="l.coverage_limit" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td><td class="text-end"><span t-field="l.deductible" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td><td><span t-field="l.effective_date"/> – <span t-field="l.expiry_date"/></td></tr></tbody></table>
+      <h4>Covered Units</h4><table class="table table-sm"><thead><tr><th>Unit</th><th>Primary</th><th class="text-end">Insured Value</th><th>Coverage Period</th></tr></thead><tbody><tr t-foreach="o.vehicle_ids" t-as="v"><td><span t-field="v.vehicle_id"/></td><td><span t-field="v.is_primary"/></td><td class="text-end"><span t-field="v.insured_value" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td><td><span t-field="v.date_start"/> – <span t-field="v.date_end"/></td></tr></tbody></table>
+      <h4>Premium Schedule</h4><table class="table table-sm"><thead><tr><th>Description</th><th>Due</th><th class="text-end">Amount</th><th>Paid</th></tr></thead><tbody><tr t-foreach="o.premium_ids" t-as="p"><td><span t-field="p.description"/></td><td><span t-field="p.due_date"/></td><td class="text-end"><span t-field="p.amount" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td><td><span t-field="p.paid"/></td></tr></tbody></table>
+      <p t-if="o.terms_notes"><strong>Policy Terms / Notes</strong><br/><span t-field="o.terms_notes"/></p>
+    </div></t></t></t>
+  </template>
+
+  <template id="report_insurance_claim_document">
+    <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout"><div class="page">
+      <h2>FleetOne Insurance Claim File</h2>
+      <table class="table table-sm"><tbody>
+        <tr><th>Claim</th><td><span t-field="o.claim_number"/></td><th>Status</th><td><span t-field="o.state"/></td></tr>
+        <tr><th>Policy</th><td><span t-field="o.policy_id"/></td><th>Unit</th><td><span t-field="o.vehicle_id"/></td></tr>
+        <tr><th>Incident</th><td><span t-field="o.incident_datetime"/></td><th>Type / Severity</th><td><span t-field="o.claim_type"/> / <span t-field="o.severity"/></td></tr>
+        <tr><th>Driver</th><td><span t-field="o.driver_id"/></td><th>Repair Order</th><td><span t-field="o.repair_order_id"/></td></tr>
+        <tr><th>Claimed</th><td><span t-field="o.claimed_amount" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td><th>Approved / Paid</th><td><span t-field="o.approved_amount" t-options="{'widget':'monetary','display_currency':o.currency_id}"/> / <span t-field="o.paid_amount" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td></tr>
+      </tbody></table>
+      <h4>Incident Narrative</h4><p><span t-field="o.description"/></p>
+      <h4>Claim Cost Evidence</h4><table class="table table-sm"><thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Vendor</th><th class="text-end">Claimed</th><th class="text-end">Approved</th><th class="text-end">Paid</th></tr></thead><tbody><tr t-foreach="o.cost_ids" t-as="c"><td><span t-field="c.cost_date"/></td><td><span t-field="c.cost_type"/></td><td><span t-field="c.description"/></td><td><span t-field="c.vendor_id"/></td><td class="text-end"><span t-field="c.claimed_amount" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td><td class="text-end"><span t-field="c.approved_amount" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td><td class="text-end"><span t-field="c.paid_amount" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></td></tr></tbody></table>
+      <p t-if="o.settlement_reference"><strong>Settlement Reference:</strong> <span t-field="o.settlement_reference"/></p>
+      <p t-if="o.settlement_note"><strong>Settlement Note:</strong><br/><span t-field="o.settlement_note"/></p>
+    </div></t></t></t>
+  </template>
+</odoo>

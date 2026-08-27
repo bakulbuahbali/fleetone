@@ -1,0 +1,37 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_class_code_viewer,class_code viewer,model_fleetone_class_code,fleetone_base.group_fleetone_viewer,1,0,0,0
+fleetone_class_code_user,fleetone.class.code user,model_fleetone_class_code,fleetone_base.group_fleetone_user,1,0,0,0
+access_class_code_manager,class_code manager,model_fleetone_class_code,fleetone_base.group_fleetone_manager,1,1,1,0
+access_unit_status_viewer,unit_status viewer,model_fleetone_unit_status,fleetone_base.group_fleetone_viewer,1,0,0,0
+fleetone_unit_status_user,fleetone.unit.status user,model_fleetone_unit_status,fleetone_base.group_fleetone_user,1,0,0,0
+access_unit_status_manager,unit_status manager,model_fleetone_unit_status,fleetone_base.group_fleetone_manager,1,1,1,0
+access_department_viewer,department viewer,model_fleetone_department,fleetone_base.group_fleetone_viewer,1,0,0,0
+fleetone_department_user,fleetone.department user,model_fleetone_department,fleetone_base.group_fleetone_user,1,0,0,0
+access_department_manager,department manager,model_fleetone_department,fleetone_base.group_fleetone_manager,1,1,1,0
+access_location_viewer,location viewer,model_fleetone_location,fleetone_base.group_fleetone_viewer,1,0,0,0
+fleetone_location_user,fleetone.location user,model_fleetone_location,fleetone_base.group_fleetone_user,1,0,0,0
+access_location_manager,location manager,model_fleetone_location,fleetone_base.group_fleetone_manager,1,1,1,0
+access_pm_group_viewer,pm_group viewer,model_fleetone_pm_group,fleetone_base.group_fleetone_viewer,1,0,0,0
+fleetone_pm_group_user,fleetone.pm.group user,model_fleetone_pm_group,fleetone_base.group_fleetone_user,1,0,0,0
+access_pm_group_manager,pm_group manager,model_fleetone_pm_group,fleetone_base.group_fleetone_manager,1,1,1,0
+access_cost_code_viewer,cost_code viewer,model_fleetone_cost_code,fleetone_base.group_fleetone_viewer,1,0,0,0
+fleetone_cost_code_user,fleetone.cost.code user,model_fleetone_cost_code,fleetone_base.group_fleetone_user,1,0,0,0
+access_cost_code_manager,cost_code manager,model_fleetone_cost_code,fleetone_base.group_fleetone_manager,1,1,1,0
+access_tax_code_viewer,tax_code viewer,model_fleetone_tax_code,fleetone_base.group_fleetone_viewer,1,0,0,0
+fleetone_tax_code_user,fleetone.tax.code user,model_fleetone_tax_code,fleetone_base.group_fleetone_user,1,0,0,0
+access_tax_code_manager,tax_code manager,model_fleetone_tax_code,fleetone_base.group_fleetone_manager,1,1,1,0
+access_terms_code_viewer,terms_code viewer,model_fleetone_terms_code,fleetone_base.group_fleetone_viewer,1,0,0,0
+fleetone_terms_code_user,fleetone.terms.code user,model_fleetone_terms_code,fleetone_base.group_fleetone_user,1,0,0,0
+access_terms_code_manager,terms_code manager,model_fleetone_terms_code,fleetone_base.group_fleetone_manager,1,1,1,0
+access_price_level_viewer,price_level viewer,model_fleetone_price_level,fleetone_base.group_fleetone_viewer,1,0,0,0
+fleetone_price_level_user,fleetone.price.level user,model_fleetone_price_level,fleetone_base.group_fleetone_user,1,0,0,0
+access_price_level_manager,price_level manager,model_fleetone_price_level,fleetone_base.group_fleetone_manager,1,1,1,0
+access_highway_tax_code_viewer,highway_tax_code viewer,model_fleetone_highway_tax_code,fleetone_base.group_fleetone_viewer,1,0,0,0
+fleetone_highway_tax_code_user,fleetone.highway.tax.code user,model_fleetone_highway_tax_code,fleetone_base.group_fleetone_user,1,0,0,0
+access_highway_tax_code_manager,highway_tax_code manager,model_fleetone_highway_tax_code,fleetone_base.group_fleetone_manager,1,1,1,0
+access_highway_tax_monthly_rate_viewer,highway tax monthly rate viewer,model_fleetone_highway_tax_monthly_rate,fleetone_base.group_fleetone_viewer,1,0,0,0
+fleetone_highway_tax_monthly_rate_user,fleetone.highway.tax.monthly.rate user,model_fleetone_highway_tax_monthly_rate,fleetone_base.group_fleetone_user,1,0,0,0
+access_highway_tax_monthly_rate_manager,highway tax monthly rate manager,model_fleetone_highway_tax_monthly_rate,fleetone_base.group_fleetone_manager,1,1,1,1
+access_audit_log_audit_manager,audit log manager,model_fleetone_audit_log,fleetone_base.group_fleetone_audit_manager,1,0,0,0
+access_global_wizard_manager,global wizard manager,model_fleetone_global_wizard,fleetone_base.group_fleetone_manager,1,1,1,1
+access_master_merge_wizard_manager,master merge wizard manager,model_fleetone_master_merge_wizard,fleetone_base.group_fleetone_manager,1,1,1,1

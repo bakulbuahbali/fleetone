@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><record id="action_report_dashboard_workspace" model="ir.actions.report"><field name="name">Dashboard Summary</field><field name="model">fleetone.dashboard.workspace</field><field name="report_type">qweb-pdf</field><field name="report_name">fleetone_dashboard.report_dashboard_workspace_document</field><field name="report_file">fleetone_dashboard.report_dashboard_workspace_document</field><field name="binding_model_id" ref="model_fleetone_dashboard_workspace"/><field name="binding_type">report</field></record></odoo>

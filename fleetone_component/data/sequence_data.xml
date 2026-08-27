@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- =========================================================
+             Component Registry Sequence (Unit Komponen)
+             Format: COM-00001
+             ========================================================= -->
+        <record id="seq_fleetone_component_registry" model="ir.sequence">
+            <field name="name">Component Registry</field>
+            <field name="code">fleetone.component.registry</field>
+            <field name="prefix">COM-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- =========================================================
+             Component Event Sequence (Install/Replace/Failure Log)
+             Format: CME-00001
+             ========================================================= -->
+        <record id="seq_fleetone_component_event" model="ir.sequence">
+            <field name="name">Component Event</field>
+            <field name="code">fleetone.component.event</field>
+            <field name="prefix">CME-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- =========================================================
+             Component Install Transaction
+             Format: CIN-00001
+             ========================================================= -->
+        <record id="seq_fleetone_component_install" model="ir.sequence">
+            <field name="name">Component Install</field>
+            <field name="code">fleetone.component.install</field>
+            <field name="prefix">CIN-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- =========================================================
+             Component Replacement Ticket
+             Format: REPL-00001
+             ========================================================= -->
+        <record id="seq_fleetone_component_replace" model="ir.sequence">
+            <field name="name">Component Replacement</field>
+            <field name="code">fleetone.component.replace</field>
+            <field name="prefix">REPL-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- =========================================================
+             Component Warranty Record
+             Format: WAR-00001
+             ========================================================= -->
+        <record id="seq_fleetone_component_warranty" model="ir.sequence">
+            <field name="name">Component Warranty</field>
+            <field name="code">fleetone.component.warranty</field>
+            <field name="prefix">WAR-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- =========================================================
+             Component Attachment Document
+             Format: ATT-00001
+             ========================================================= -->
+        <record id="seq_fleetone_component_attachment" model="ir.sequence">
+            <field name="name">Component Attachment</field>
+            <field name="code">fleetone.component.attachment</field>
+            <field name="prefix">ATT-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- =========================================================
+             Component Meter Record
+             Format: MTR-00001
+             ========================================================= -->
+        <record id="seq_fleetone_component_meter" model="ir.sequence">
+            <field name="name">Component Meter</field>
+            <field name="code">fleetone.component.meter</field>
+            <field name="prefix">MTR-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+    </data>
+</odoo>

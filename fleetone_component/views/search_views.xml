@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+
+        <!-- =========================================================
+             EVENT ANALYTICS - Search
+             ========================================================= -->
+        <record id="fleetone_component_event_analysis_search" model="ir.ui.view">
+            <field name="name">fleetone.component.event.analysis.search</field>
+            <field name="model">fleetone.component.event</field>
+            <field name="arch" type="xml">
+                <search string="Component Event Analysis">
+                    <field name="event_type"/>
+                    <field name="event_date"/>
+                    <field name="template_id"/>
+                    <field name="registry_id"/>
+                    <field name="vehicle_id"/>
+                    <field name="company_id"/>
+                    <separator/>
+                    <filter name="filter_failure" string="Failures" domain="[('event_type', '=', 'failure')]"/>
+                    <filter name="filter_install" string="Installed" domain="[('event_type', '=', 'install')]"/>
+                    <filter name="filter_replace" string="Replaced" domain="[('event_type', '=', 'replace')]"/>
+                    <filter name="filter_repair" string="Repair" domain="[('event_type', '=', 'repair')]"/>
+                    <filter name="filter_overhaul" string="Overhaul" domain="[('event_type', '=', 'overhaul')]"/>
+                    <filter name="filter_with_cost" string="With Cost" domain="[('total_cost', '>', 0)]"/>
+                    <group>
+                        <filter name="group_by_event_type" string="Event Type" context="{'group_by': 'event_type'}"/>
+                        <filter name="group_by_event_date" string="Event Date" context="{'group_by': 'event_date'}"/>
+                        <filter name="group_by_template" string="Template" context="{'group_by': 'template_id'}"/>
+                        <filter name="group_by_registry" string="Registry" context="{'group_by': 'registry_id'}"/>
+                        <filter name="group_by_vehicle" string="Vehicle" context="{'group_by': 'vehicle_id'}"/>
+                        <filter name="group_by_company" string="Company" context="{'group_by': 'company_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             EVENT ANALYTICS - Pivot
+             ========================================================= -->
+        <record id="fleetone_component_event_analysis_pivot" model="ir.ui.view">
+            <field name="name">fleetone.component.event.analysis.pivot</field>
+            <field name="model">fleetone.component.event</field>
+            <field name="arch" type="xml">
+                <pivot string="Component Event Analysis">
+                    <field name="event_type" type="row"/>
+                    <field name="template_id" type="row"/>
+                    <field name="vehicle_id" type="col"/>
+                    <field name="total_cost" type="measure"/>
+                    <field name="parts_cost" type="measure"/>
+                    <field name="labor_cost" type="measure"/>
+                    <field name="other_cost" type="measure"/>
+                    <field name="odometer_km" type="measure"/>
+                    <field name="hour_meter" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             EVENT ANALYTICS - Graph
+             ========================================================= -->
+        <record id="fleetone_component_event_analysis_graph" model="ir.ui.view">
+            <field name="name">fleetone.component.event.analysis.graph</field>
+            <field name="model">fleetone.component.event</field>
+            <field name="arch" type="xml">
+                <graph string="Component Event Analysis" type="bar">
+                    <field name="event_type"/>
+                    <field name="total_cost" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             EVENT ANALYTICS - Action
+             ========================================================= -->
+        <record id="fleetone_component_event_analysis_action" model="ir.actions.act_window">
+            <field name="name">Component Event Analysis</field>
+            <field name="res_model">fleetone.component.event</field>
+            <field name="view_mode">pivot,graph,list,form</field>
+            <field name="search_view_id" ref="fleetone_component_event_analysis_search"/>
+            <field name="context">{'search_default_filter_failure': 1}</field>
+            <field name="help" type="html">
+                <p>Analyze component events, failures, and lifecycle cost trends.</p>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             REGISTRY ANALYTICS - Search
+             ========================================================= -->
+        <record id="fleetone_component_registry_analysis_search" model="ir.ui.view">
+            <field name="name">fleetone.component.registry.analysis.search</field>
+            <field name="model">fleetone.component.registry</field>
+            <field name="arch" type="xml">
+                <search string="Component Registry Analysis">
+                    <field name="template_id"/>
+                    <field name="category_id"/>
+                    <field name="brand_id"/>
+                    <field name="vehicle_id"/>
+                    <field name="state"/>
+                    <field name="warranty_status"/>
+                    <separator/>
+                    <filter name="filter_installed" string="Installed" domain="[('state', '=', 'installed')]"/>
+                    <filter name="filter_removed" string="Removed" domain="[('state', '=', 'removed')]"/>
+                    <filter name="filter_scrapped" string="Scrapped" domain="[('state', '=', 'scrapped')]"/>
+                    <filter name="filter_in_warranty" string="In Warranty" domain="[('warranty_status', '=', 'in_warranty')]"/>
+                    <filter name="filter_expired" string="Expired Warranty" domain="[('warranty_status', '=', 'expired')]"/>
+                    <filter name="filter_has_vehicle" string="Has Vehicle" domain="[('vehicle_id', '!=', False)]"/>
+                    <group>
+                        <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+                        <filter name="group_by_template" string="Template" context="{'group_by': 'template_id'}"/>
+                        <filter name="group_by_category" string="Category" context="{'group_by': 'category_id'}"/>
+                        <filter name="group_by_brand" string="Brand" context="{'group_by': 'brand_id'}"/>
+                        <filter name="group_by_vehicle" string="Vehicle" context="{'group_by': 'vehicle_id'}"/>
+                        <filter name="group_by_warranty_status" string="Warranty Status" context="{'group_by': 'warranty_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             REGISTRY ANALYTICS - Pivot
+             ========================================================= -->
+        <record id="fleetone_component_registry_analysis_pivot" model="ir.ui.view">
+            <field name="name">fleetone.component.registry.analysis.pivot</field>
+            <field name="model">fleetone.component.registry</field>
+            <field name="arch" type="xml">
+                <pivot string="Component Registry Analysis">
+                    <field name="state" type="row"/>
+                    <field name="template_id" type="row"/>
+                    <field name="vehicle_id" type="col"/>
+                    <field name="usage_km" type="measure"/>
+                    <field name="usage_hours" type="measure"/>
+                    <field name="install_odometer_km" type="measure"/>
+                    <field name="remove_odometer_km" type="measure"/>
+                    <field name="install_hours" type="measure"/>
+                    <field name="remove_hours" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             REGISTRY ANALYTICS - Graph
+             ========================================================= -->
+        <record id="fleetone_component_registry_analysis_graph" model="ir.ui.view">
+            <field name="name">fleetone.component.registry.analysis.graph</field>
+            <field name="model">fleetone.component.registry</field>
+            <field name="arch" type="xml">
+                <graph string="Component Registry Analysis" type="bar">
+                    <field name="state"/>
+                    <field name="usage_km" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             REGISTRY ANALYTICS - Action
+             ========================================================= -->
+        <record id="fleetone_component_registry_analysis_action" model="ir.actions.act_window">
+            <field name="name">Component Registry Analysis</field>
+            <field name="res_model">fleetone.component.registry</field>
+            <field name="view_mode">pivot,graph,list,form</field>
+            <field name="search_view_id" ref="fleetone_component_registry_analysis_search"/>
+            <field name="help" type="html">
+                <p>Analyze component lifecycle, usage, and warranty status.</p>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             METER ANALYTICS - Search
+             ========================================================= -->
+        <record id="fleetone_component_meter_analysis_search" model="ir.ui.view">
+            <field name="name">fleetone.component.meter.analysis.search</field>
+            <field name="model">fleetone.component.meter</field>
+            <field name="arch" type="xml">
+                <search string="Component Meter Analysis">
+                    <field name="meter_type"/>
+                    <field name="reading_date"/>
+                    <field name="registry_id"/>
+                    <field name="template_id"/>
+                    <field name="vehicle_id"/>
+                    <field name="source"/>
+                    <separator/>
+                    <filter name="filter_reset" string="Meter Reset" domain="[('is_reset', '=', True)]"/>
+                    <filter name="filter_km" string="Kilometers" domain="[('meter_type', '=', 'km')]"/>
+                    <filter name="filter_hours" string="Hours" domain="[('meter_type', '=', 'hours')]"/>
+                    <filter name="filter_cycles" string="Cycles" domain="[('meter_type', '=', 'cycles')]"/>
+                    <filter name="filter_manual" string="Manual Input" domain="[('source', '=', 'manual')]"/>
+                    <filter name="filter_telematics" string="Telematics" domain="[('source', '=', 'telematics')]"/>
+                    <group>
+                        <filter name="group_by_meter_type" string="Meter Type" context="{'group_by': 'meter_type'}"/>
+                        <filter name="group_by_reading_date" string="Reading Date" context="{'group_by': 'reading_date'}"/>
+                        <filter name="group_by_template" string="Template" context="{'group_by': 'template_id'}"/>
+                        <filter name="group_by_registry" string="Registry" context="{'group_by': 'registry_id'}"/>
+                        <filter name="group_by_vehicle" string="Vehicle" context="{'group_by': 'vehicle_id'}"/>
+                        <filter name="group_by_source" string="Source" context="{'group_by': 'source'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             METER ANALYTICS - Pivot
+             ========================================================= -->
+        <record id="fleetone_component_meter_analysis_pivot" model="ir.ui.view">
+            <field name="name">fleetone.component.meter.analysis.pivot</field>
+            <field name="model">fleetone.component.meter</field>
+            <field name="arch" type="xml">
+                <pivot string="Component Meter Analysis">
+                    <field name="meter_type" type="row"/>
+                    <field name="template_id" type="row"/>
+                    <field name="vehicle_id" type="col"/>
+                    <field name="value" type="measure"/>
+                    <field name="previous_value" type="measure"/>
+                    <field name="delta_value" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             METER ANALYTICS - Graph
+             ========================================================= -->
+        <record id="fleetone_component_meter_analysis_graph" model="ir.ui.view">
+            <field name="name">fleetone.component.meter.analysis.graph</field>
+            <field name="model">fleetone.component.meter</field>
+            <field name="arch" type="xml">
+                <graph string="Component Meter Analysis" type="line">
+                    <field name="reading_date"/>
+                    <field name="value" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             METER ANALYTICS - Action
+             ========================================================= -->
+        <record id="fleetone_component_meter_analysis_action" model="ir.actions.act_window">
+            <field name="name">Component Meter Analysis</field>
+            <field name="res_model">fleetone.component.meter</field>
+            <field name="view_mode">pivot,graph,list,form</field>
+            <field name="search_view_id" ref="fleetone_component_meter_analysis_search"/>
+            <field name="help" type="html">
+                <p>Analyze component meter readings, deltas, and source trends.</p>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             ATTACHMENT ANALYTICS - Search
+             ========================================================= -->
+        <record id="fleetone_component_attachment_analysis_search" model="ir.ui.view">
+            <field name="name">fleetone.component.attachment.analysis.search</field>
+            <field name="model">fleetone.component.attachment</field>
+            <field name="arch" type="xml">
+                <search string="Component Attachment Analysis">
+                    <field name="document_type"/>
+                    <field name="document_date"/>
+                    <field name="registry_id"/>
+                    <field name="template_id"/>
+                    <field name="vehicle_id"/>
+                    <field name="partner_id"/>
+                    <separator/>
+                    <filter name="filter_photo" string="Photo" domain="[('document_type', '=', 'photo')]"/>
+                    <filter name="filter_invoice" string="Invoice" domain="[('document_type', '=', 'invoice')]"/>
+                    <filter name="filter_warranty" string="Warranty" domain="[('document_type', '=', 'warranty')]"/>
+                    <filter name="filter_manual" string="Manual" domain="[('document_type', '=', 'manual')]"/>
+                    <filter name="filter_inspection" string="Inspection" domain="[('document_type', '=', 'inspection')]"/>
+                    <filter name="filter_public" string="Public" domain="[('is_public', '=', True)]"/>
+                    <group>
+                        <filter name="group_by_document_type" string="Document Type" context="{'group_by': 'document_type'}"/>
+                        <filter name="group_by_document_date" string="Document Date" context="{'group_by': 'document_date'}"/>
+                        <filter name="group_by_registry" string="Registry" context="{'group_by': 'registry_id'}"/>
+                        <filter name="group_by_template" string="Template" context="{'group_by': 'template_id'}"/>
+                        <filter name="group_by_vehicle" string="Vehicle" context="{'group_by': 'vehicle_id'}"/>
+                        <filter name="group_by_partner" string="Partner" context="{'group_by': 'partner_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             ATTACHMENT ANALYTICS - Pivot
+             ========================================================= -->
+        <record id="fleetone_component_attachment_analysis_pivot" model="ir.ui.view">
+            <field name="name">fleetone.component.attachment.analysis.pivot</field>
+            <field name="model">fleetone.component.attachment</field>
+            <field name="arch" type="xml">
+                <pivot string="Component Attachment Analysis">
+                    <field name="document_type" type="row"/>
+                    <field name="template_id" type="row"/>
+                    <field name="vehicle_id" type="col"/>
+                    <field name="file_size" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             ATTACHMENT ANALYTICS - Graph
+             ========================================================= -->
+        <record id="fleetone_component_attachment_analysis_graph" model="ir.ui.view">
+            <field name="name">fleetone.component.attachment.analysis.graph</field>
+            <field name="model">fleetone.component.attachment</field>
+            <field name="arch" type="xml">
+                <graph string="Component Attachment Analysis" type="bar">
+                    <field name="document_type"/>
+                    <field name="file_size" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             ATTACHMENT ANALYTICS - Action
+             ========================================================= -->
+        <record id="fleetone_component_attachment_analysis_action" model="ir.actions.act_window">
+            <field name="name">Component Attachment Analysis</field>
+            <field name="res_model">fleetone.component.attachment</field>
+            <field name="view_mode">pivot,graph,list,form</field>
+            <field name="search_view_id" ref="fleetone_component_attachment_analysis_search"/>
+            <field name="help" type="html">
+                <p>Analyze component document volume, type, and storage footprint.</p>
+            </field>
+        </record>
+
+    </data>
+
+</odoo>

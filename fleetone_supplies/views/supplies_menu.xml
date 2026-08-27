@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fleetone_supplies_tx" name="Supplies Issues" parent="fleetone_inventory.menu_fleetone_inventory_operations" action="action_fleetone_supplies_tx" sequence="30" groups="fleetone_supplies.group_fleetone_supplies_user"/>
+    <menuitem id="menu_fleetone_supplies_tx_lines" name="Supplies Analysis" parent="fleetone_inventory.menu_fleetone_inventory_analysis" action="action_fleetone_supplies_tx_lines" sequence="30" groups="fleetone_supplies.group_fleetone_supplies_viewer"/>
+</odoo>

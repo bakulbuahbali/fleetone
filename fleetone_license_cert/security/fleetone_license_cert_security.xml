@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_fleetone_license_cert" model="res.groups.privilege">
+        <field name="name">FleetOne License &amp; Certification</field>
+        <field name="sequence">48</field>
+        <field name="category_id" ref="fleetone_base.module_category_fleetone"/>
+    </record>
+
+    <record id="group_license_cert_user" model="res.groups">
+        <field name="name">License/Certification User</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="fleetone_license_cert.res_groups_privilege_fleetone_license_cert"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_driver.group_driver_user'))]"/>
+        <field name="comment">Read own Driver licensing, certification, medical and training evidence.</field>
+    </record>
+
+    <record id="group_license_cert_officer" model="res.groups">
+        <field name="name">License/Certification Officer</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="fleetone_license_cert.res_groups_privilege_fleetone_license_cert"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_license_cert.group_license_cert_user')), (4, ref('fleetone_driver.group_compliance_officer'))]"/>
+        <field name="comment">Maintain driver licensing/certification evidence and perform controlled operational workflow actions.</field>
+    </record>
+
+    <record id="group_license_cert_auditor" model="res.groups">
+        <field name="name">License/Certification Auditor</field>
+        <field name="sequence">25</field>
+        <field name="privilege_id" ref="fleetone_license_cert.res_groups_privilege_fleetone_license_cert"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_license_cert.group_license_cert_user')), (4, ref('fleetone_driver.group_driver_auditor'))]"/>
+        <field name="comment">Read compliance records across allowed companies without workflow mutation rights.</field>
+    </record>
+
+    <record id="group_license_cert_manager" model="res.groups">
+        <field name="name">License/Certification Manager</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="fleetone_license_cert.res_groups_privilege_fleetone_license_cert"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_license_cert.group_license_cert_officer')), (4, ref('fleetone_license_cert.group_license_cert_auditor')), (4, ref('fleetone_driver.group_driver_manager'))]"/>
+        <field name="comment">Govern license/certification masters, cancellations, archive policy and compliance administration.</field>
+    </record>
+</odoo>

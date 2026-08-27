@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fleetone_vehicle_license_root"
+              name="Vehicle Licenses &amp; Permits"
+              parent="fleetone_base.menu_fleetone_root"
+              sequence="52"
+              groups="fleetone_license.group_vehicle_license_user"/>
+
+    <menuitem id="menu_fleetone_vehicle_licenses"
+              name="Vehicle Licenses"
+              parent="menu_fleetone_vehicle_license_root"
+              action="action_fleetone_vehicle_license"
+              sequence="10"
+              groups="fleetone_license.group_vehicle_license_user"/>
+
+    <menuitem id="menu_fleetone_vehicle_permits"
+              name="Vehicle Permits"
+              parent="menu_fleetone_vehicle_license_root"
+              action="action_fleetone_permit"
+              sequence="20"
+              groups="fleetone_license.group_vehicle_license_user"/>
+
+    <menuitem id="menu_fleetone_unit_license_register"
+              name="Combined Unit Register"
+              parent="menu_fleetone_vehicle_license_root"
+              action="action_fleetone_unit_license_register"
+              sequence="30"
+              groups="fleetone_license.group_vehicle_license_user"/>
+
+    <menuitem id="menu_fleetone_employee_license_compat"
+              name="Employee Evidence (Read-Only)"
+              parent="menu_fleetone_vehicle_license_root"
+              action="action_fleetone_employee_license_compat"
+              sequence="40"
+              groups="fleetone_license.group_vehicle_license_auditor,fleetone_license.group_vehicle_license_manager"/>
+
+    <menuitem id="menu_fleetone_vehicle_license_configuration"
+              name="Configuration"
+              parent="menu_fleetone_vehicle_license_root"
+              sequence="90"
+              groups="fleetone_license.group_vehicle_license_manager"/>
+
+    <menuitem id="menu_fleetone_vehicle_license_types"
+              name="Vehicle License Types"
+              parent="menu_fleetone_vehicle_license_configuration"
+              action="action_fleetone_vehicle_license_type"
+              sequence="10"
+              groups="fleetone_license.group_vehicle_license_manager"/>
+
+    <menuitem id="menu_fleetone_permit_types"
+              name="Permit Types"
+              parent="menu_fleetone_vehicle_license_configuration"
+              action="action_fleetone_permit_type"
+              sequence="20"
+              groups="fleetone_license.group_vehicle_license_manager"/>
+</odoo>

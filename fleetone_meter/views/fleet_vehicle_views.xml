@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fleet_vehicle_view_form_inherit_meter" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.inherit.fleetone.meter</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleetone_tracker.fleet_vehicle_view_form_inherit_tracker"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_fleetone_meters" type="object" class="oe_stat_button" icon="fa-tachometer"
+                        groups="fleetone_meter.group_fleetone_meter_user">
+                    <field name="fleetone_meter_count" widget="statinfo" string="Meters"/>
+                </button>
+                <button name="action_view_fleetone_meter_readings" type="object" class="oe_stat_button" icon="fa-list-ol"
+                        groups="fleetone_meter.group_fleetone_meter_user">
+                    <field name="fleetone_meter_reading_count" widget="statinfo" string="Readings"/>
+                </button>
+                <button name="action_view_fleetone_meter_replacements" type="object" class="oe_stat_button" icon="fa-exchange"
+                        groups="fleetone_meter.group_fleetone_meter_manager">
+                    <field name="fleetone_meter_replacement_count" widget="statinfo" string="Meter Changes"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="fleetone_meter" string="Meters" groups="fleetone_meter.group_fleetone_meter_user">
+                    <group>
+                        <group string="Primary Meter">
+                            <field name="fleetone_primary_meter_id" readonly="1"/>
+                            <field name="fleetone_primary_meter_type_live" readonly="1"/>
+                            <field name="fleetone_primary_meter_value" readonly="1"/>
+                            <field name="fleetone_primary_lifetime_value" readonly="1"/>
+                            <field name="fleetone_primary_meter_date" readonly="1"/>
+                        </group>
+                        <group string="Actions">
+                            <button name="action_record_primary_meter_reading" type="object" string="Record Primary Reading"
+                                    class="btn-primary" invisible="not fleetone_primary_meter_id"
+                                    groups="fleetone_meter.group_fleetone_meter_user"/>
+                            <button name="action_replace_primary_meter" type="object" string="Create New Meter"
+                                    invisible="not fleetone_primary_meter_id"
+                                    groups="fleetone_meter.group_fleetone_meter_manager"/>
+                            <button name="action_create_primary_meter" type="object" string="Create Primary Meter"
+                                    invisible="fleetone_primary_meter_id"
+                                    groups="fleetone_meter.group_fleetone_meter_manager"/>
+                        </group>
+                    </group>
+                    <field name="fleetone_meter_ids" readonly="1">
+                        <list create="false" delete="false" default_order="sequence, id"
+                              decoration-success="state == 'active' and is_primary"
+                              decoration-muted="state in ('replaced','retired')">
+                            <field name="sequence" widget="handle" optional="hide"/>
+                            <field name="name"/>
+                            <field name="meter_type" widget="badge"/>
+                            <field name="uom"/>
+                            <field name="current_value"/>
+                            <field name="current_effective_value" optional="show"/>
+                            <field name="is_primary"/>
+                            <field name="state" widget="badge"/>
+                            <button name="action_record_reading" type="object" string="Read" icon="fa-plus-circle"
+                                    invisible="state != 'active'" groups="fleetone_meter.group_fleetone_meter_user"/>
+                            <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_view_tree_inherit_meter" model="ir.ui.view">
+        <field name="name">fleet.vehicle.list.inherit.fleetone.meter</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleetone_vehicle.fleet_vehicle_view_tree_inherit_fleetone_vehicle"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='fleetone_vehicle_lifecycle_state']" position="after">
+                <field name="fleetone_primary_meter_value" string="Primary Meter" optional="show"
+                       groups="fleetone_meter.group_fleetone_meter_user"/>
+                <field name="fleetone_primary_meter_type_live" string="Meter Type" optional="hide"
+                       groups="fleetone_meter.group_fleetone_meter_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

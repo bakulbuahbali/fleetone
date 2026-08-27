@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data noupdate="1">
+  <record id="seq_dashboard_refresh_run" model="ir.sequence">
+    <field name="name">FleetOne Dashboard Refresh Run</field>
+    <field name="code">fleetone.dashboard.refresh.run</field>
+    <field name="prefix">DBRUN/%(year)s/</field>
+    <field name="padding">6</field>
+  </record>
+</data></odoo>

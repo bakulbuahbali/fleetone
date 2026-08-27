@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_employee_view_form_inherit_fleetone_driver" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.fleetone.driver</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_fleetone_driver" type="object"
+                        class="oe_stat_button" icon="fa-truck"
+                        invisible="not fleetone_driver_id"
+                        groups="fleetone_driver.group_driver_user">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Driver Profile</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="FleetOne Driver" name="fleetone_driver_hr"
+                      groups="fleetone_driver.group_driver_user">
+                    <group>
+                        <group string="Operational Role">
+                            <field name="fleetone_is_driver"/>
+                            <field name="fleetone_is_mechanic"/>
+                            <field name="fleetone_ro_billing_rate" invisible="not fleetone_is_mechanic"/>
+                            <field name="fleetone_driver_id" readonly="1"/>
+                        </group>
+                        <group string="Employee Status">
+                            <field name="fleetone_employee_no"/>
+                            <field name="fleetone_date_hired"/>
+                            <field name="fleetone_date_terminated"/>
+                        </group>
+                    </group>
+                    <group string="Emergency Contact">
+                        <group>
+                            <field name="fleetone_emergency_contact_name"/>
+                            <field name="fleetone_emergency_contact_phone"/>
+                        </group>
+                        <group>
+                            <field name="fleetone_emergency_contact_relation"/>
+                        </group>
+                    </group>
+                    <group string="FleetOne Notes">
+                        <field name="fleetone_notes" nolabel="1"/>
+                    </group>
+                    <div class="d-flex gap-2" groups="fleetone_driver.group_driver_manager">
+                        <button name="action_create_fleetone_driver" type="object"
+                                string="Create Driver Profile" class="btn-primary"
+                                icon="fa-plus" invisible="not fleetone_is_driver or fleetone_driver_id"/>
+                        <button name="action_sync_fleetone_driver" type="object"
+                                string="Synchronize Driver Profile" class="btn-secondary"
+                                icon="fa-refresh" invisible="not fleetone_is_driver"/>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_employee_view_search_inherit_fleetone_driver" model="ir.ui.view">
+        <field name="name">hr.employee.search.inherit.fleetone.driver</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="fleetone_driver_id" groups="fleetone_driver.group_driver_user"/>
+                <filter name="fleetone_is_driver_filter" string="FleetOne Drivers"
+                        domain="[('fleetone_is_driver','=',True)]"
+                        groups="fleetone_driver.group_driver_user"/>
+                <filter name="fleetone_is_mechanic_filter" string="FleetOne Mechanics"
+                        domain="[('fleetone_is_mechanic','=',True)]"
+                        groups="fleetone_driver.group_driver_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

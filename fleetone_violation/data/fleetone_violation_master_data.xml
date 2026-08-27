@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="violation_stage_draft" model="fleetone.violation.stage"><field name="name">Draft</field><field name="code">DRAFT</field><field name="state_key">draft</field><field name="sequence">10</field></record>
+        <record id="violation_stage_review" model="fleetone.violation.stage"><field name="name">Under Review</field><field name="code">REVIEW</field><field name="state_key">review</field><field name="sequence">20</field></record>
+        <record id="violation_stage_confirmed" model="fleetone.violation.stage"><field name="name">Confirmed</field><field name="code">CONFIRMED</field><field name="state_key">confirmed</field><field name="sequence">30</field></record>
+        <record id="violation_stage_appealed" model="fleetone.violation.stage"><field name="name">Appealed</field><field name="code">APPEALED</field><field name="state_key">appealed</field><field name="sequence">40</field></record>
+        <record id="violation_stage_settled" model="fleetone.violation.stage"><field name="name">Settled</field><field name="code">SETTLED</field><field name="state_key">settled</field><field name="sequence">50</field></record>
+        <record id="violation_stage_paid" model="fleetone.violation.stage"><field name="name">Paid</field><field name="code">PAID</field><field name="state_key">paid</field><field name="sequence">60</field></record>
+        <record id="violation_stage_closed" model="fleetone.violation.stage"><field name="name">Closed</field><field name="code">CLOSED</field><field name="state_key">closed</field><field name="sequence">70</field><field name="fold">True</field></record>
+        <record id="violation_stage_cancelled" model="fleetone.violation.stage"><field name="name">Cancelled</field><field name="code">CANCELLED</field><field name="state_key">cancelled</field><field name="sequence">80</field><field name="fold">True</field></record>
+
+        <record id="violation_category_moving" model="fleetone.violation.category"><field name="name">Moving Violation</field><field name="code">MOVING</field><field name="sequence">10</field></record>
+        <record id="violation_category_safety" model="fleetone.violation.category"><field name="name">Safety / Reckless Operation</field><field name="code">SAFETY</field><field name="sequence">20</field></record>
+        <record id="violation_category_admin" model="fleetone.violation.category"><field name="name">Administrative / Regulatory</field><field name="code">ADMIN</field><field name="sequence">30</field></record>
+
+        <!-- FleetWise V6 explicitly uses SPEEDING and RECKLESS DRIVING as examples. -->
+        <record id="violation_code_speeding" model="fleetone.violation.code"><field name="name">Speeding</field><field name="code">SPEEDING</field><field name="category_id" ref="violation_category_moving"/><field name="severity">moderate</field><field name="default_points">2</field><field name="default_fine">0</field><field name="appeal_allowed">True</field></record>
+        <record id="violation_code_reckless" model="fleetone.violation.code"><field name="name">Reckless Driving</field><field name="code">RECKLESS-DRIVING</field><field name="category_id" ref="violation_category_safety"/><field name="severity">critical</field><field name="default_points">5</field><field name="default_fine">0</field><field name="requires_manager_review">True</field><field name="appeal_allowed">True</field></record>
+        <record id="violation_code_parking" model="fleetone.violation.code"><field name="name">Parking / Stopping Violation</field><field name="code">PARKING</field><field name="category_id" ref="violation_category_admin"/><field name="severity">minor</field><field name="default_points">0</field><field name="default_fine">0</field><field name="appeal_allowed">True</field></record>
+    </data>
+</odoo>

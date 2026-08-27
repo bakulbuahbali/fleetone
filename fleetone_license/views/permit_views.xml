@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_permit_list" model="ir.ui.view">
+        <field name="name">fleetone.permit.list</field>
+        <field name="model">fleetone.permit</field>
+        <field name="arch" type="xml">
+            <list string="Vehicle Permits"
+                  decoration-danger="compliance_status == 'non_compliant'"
+                  decoration-warning="compliance_status == 'warning'"
+                  decoration-muted="not active">
+                <field name="code"/>
+                <field name="vehicle_id"/>
+                <field name="permit_type_id"/>
+                <field name="permit_number"/>
+                <field name="permit_category" widget="badge" optional="show"/>
+                <field name="permit_scope" widget="badge" optional="show"/>
+                <field name="expiry_date"/>
+                <field name="days_to_expiry" optional="show"/>
+                <field name="state" widget="badge"/>
+                <field name="compliance_status" widget="badge"/>
+                <field name="renewable" optional="show"/>
+                <field name="vendor_id" optional="hide"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <button name="action_open_vehicle" type="object" string="Unit" icon="fa-truck"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_permit_search" model="ir.ui.view">
+        <field name="name">fleetone.permit.search</field>
+        <field name="model">fleetone.permit</field>
+        <field name="arch" type="xml">
+            <search string="Search Vehicle Permits">
+                <field name="code"/>
+                <field name="vehicle_id"/>
+                <field name="permit_type_id"/>
+                <field name="permit_number"/>
+                <field name="permit_category"/>
+                <field name="permit_scope"/>
+                <field name="origin_location"/>
+                <field name="destination_location"/>
+                <field name="zone"/>
+                <field name="ownership_partner_id"/>
+                <field name="vendor_id"/>
+                <separator/>
+                <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="filter_route" string="Route Permits" domain="[('permit_scope', '=', 'route')]"/>
+                <filter name="filter_compliant" string="Compliant" domain="[('compliance_status', '=', 'compliant')]"/>
+                <filter name="filter_warning" string="Warning" domain="[('compliance_status', '=', 'warning')]"/>
+                <filter name="filter_non_compliant" string="Non-Compliant" domain="[('compliance_status', '=', 'non_compliant')]"/>
+                <filter name="filter_expiring" string="Expiring Soon" domain="[('expiry_status', '=', 'expiring')]"/>
+                <filter name="filter_expired" string="Expired" domain="[('expiry_status', '=', 'expired')]"/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_vehicle" string="Unit" context="{'group_by': 'vehicle_id'}"/>
+                    <filter name="group_type" string="Permit Type" context="{'group_by': 'permit_type_id'}"/>
+                    <filter name="group_category" string="Category" context="{'group_by': 'permit_category'}"/>
+                    <filter name="group_compliance" string="Compliance" context="{'group_by': 'compliance_status'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_permit_form" model="ir.ui.view">
+        <field name="name">fleetone.permit.form</field>
+        <field name="model">fleetone.permit</field>
+        <field name="arch" type="xml">
+            <form string="Vehicle / Unit Permit">
+                <header>
+                    <button name="action_activate_record" type="object" string="Activate" class="btn-primary" invisible="state != 'draft'" groups="fleetone_license.group_vehicle_license_officer"/>
+                    <button name="action_suspend_record" type="object" string="Suspend" invisible="state != 'active'" groups="fleetone_license.group_vehicle_license_officer"/>
+                    <button name="action_set_to_draft" type="object" string="Return to Draft" invisible="state not in ('suspended', 'expired')" groups="fleetone_license.group_vehicle_license_officer"/>
+                    <button name="action_open_renewal_wizard" type="object" string="Renew" class="btn-primary" invisible="state == 'cancel' or not renewable" groups="fleetone_license.group_vehicle_license_officer"/>
+                    <button name="action_cancel_record" type="object" string="Cancel" invisible="state == 'cancel'" groups="fleetone_license.group_vehicle_license_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,suspended,expired,cancel"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck">
+                            <span class="o_stat_text">Unit</span>
+                        </button>
+                        <button name="action_view_attachments" type="object" class="oe_stat_button" icon="fa-paperclip">
+                            <field name="attachment_count" widget="statinfo" string="Files"/>
+                        </button>
+                        <button name="action_open_master_record" type="object" class="oe_stat_button" icon="fa-database">
+                            <span class="o_stat_text">Master Record</span>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Route / operating permit"/></h1>
+                        <div class="o_row"><field name="code"/><field name="compliance_status" widget="badge"/></div>
+                    </div>
+                    <group>
+                        <group string="Permit Identity">
+                            <field name="vehicle_id" readonly="code"/>
+                            <field name="permit_type_id" readonly="code" domain="[('can_apply_to_unit', '=', True)]"/>
+                            <field name="permit_number"/>
+                            <field name="license_number"/>
+                            <field name="permit_category"/>
+                            <field name="permit_scope"/>
+                            <field name="renewable"/>
+                        </group>
+                        <group string="Validity">
+                            <field name="issue_date"/>
+                            <field name="effective_date"/>
+                            <field name="expiry_date"/>
+                            <field name="expiry_status" widget="badge"/>
+                            <field name="days_to_expiry"/>
+                            <field name="reminder_days"/>
+                            <field name="is_overdue_for_renewal"/>
+                        </group>
+                    </group>
+                    <group string="Operational Actions">
+                        <button name="action_receive_document" type="object" string="Mark Original Received" class="btn-secondary" invisible="document_received" groups="fleetone_license.group_vehicle_license_officer"/>
+                        <button name="action_set_last_notification_today" type="object" string="Log Notification Today" class="btn-secondary" groups="fleetone_license.group_vehicle_license_officer"/>
+                    </group>
+                    <notebook>
+                        <page string="Route / Zone Scope" name="route_scope">
+                            <group>
+                                <group>
+                                    <field name="origin_location"/>
+                                    <field name="destination_location"/>
+                                    <field name="zone"/>
+                                </group>
+                                <group>
+                                    <field name="requires_driver_presence"/>
+                                    <field name="requires_vehicle_presence"/>
+                                </group>
+                            </group>
+                            <field name="route_description"/>
+                            <field name="permitted_goods"/>
+                        </page>
+                        <page string="Authority &amp; Ownership" name="authority">
+                            <group>
+                                <group>
+                                    <field name="issuer_partner_id"/>
+                                    <field name="authority_partner_id"/>
+                                    <field name="issued_by"/>
+                                    <field name="issuing_location"/>
+                                    <field name="region_id"/>
+                                </group>
+                                <group>
+                                    <field name="ownership_partner_id"/>
+                                    <field name="vendor_id"/>
+                                    <field name="driver_id"/>
+                                    <field name="approval_user_id"/>
+                                    <field name="responsible_user_id"/>
+                                    <field name="company_id" readonly="1" groups="base.group_multi_company"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Fees &amp; Renewal" name="fees">
+                            <group>
+                                <group>
+                                    <field name="permit_fee"/>
+                                    <field name="security_deposit"/>
+                                    <field name="penalty_amount"/>
+                                    <field name="amount"/>
+                                    <field name="currency_id" readonly="1"/>
+                                    <field name="cost_date"/>
+                                </group>
+                                <group>
+                                    <field name="document_received"/>
+                                    <field name="document_received_date"/>
+                                    <field name="last_notification_date"/>
+                                    <field name="last_reminder_date"/>
+                                    <field name="next_reminder_date"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notes &amp; Evidence" name="notes">
+                            <field name="notes" placeholder="Permit conditions, authority instructions and renewal evidence..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_permit" model="ir.actions.act_window">
+        <field name="name">Vehicle Permits</field>
+        <field name="res_model">fleetone.permit</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_permit_search"/>
+        <field name="context">{'search_default_filter_active': 1}</field>
+    </record>
+</odoo>

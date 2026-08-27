@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_meter" model="ir.ui.view">
+        <field name="name">res.config.settings.form.fleetone.meter</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="fleetone_tracker.res_config_settings_view_form_tracker"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='fleetone']" position="inside">
+                <block title="Meter Management">
+                    <setting id="fleetone_meter_auto_create" string="Automatic Primary Meter">
+                        <field name="fleetone_meter_auto_create_primary"/>
+                        <div class="text-muted">Provision a primary Meter Master for newly created FleetOne Units.</div>
+                    </setting>
+                    <setting id="fleetone_meter_tracker_bridge" string="Tracker Transfer Bridge">
+                        <field name="fleetone_meter_tracker_transfer_mode"/>
+                        <div class="text-muted">Choose whether Tracker transfer snapshots stay as evidence only, create a draft reading, or create and post an authoritative reading.</div>
+                    </setting>
+                    <setting id="fleetone_meter_backdate" string="Default Backdate Window">
+                        <field name="fleetone_meter_default_max_backdate_days"/>
+                    </setting>
+                    <setting id="fleetone_meter_tracker_variance" string="Tracker Variance Warning">
+                        <field name="fleetone_meter_tracker_variance_warning"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

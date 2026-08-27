@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_contract_mass_assign_wizard_form" model="ir.ui.view"><field name="name">fleetone.contract.mass.assign.wizard.form</field><field name="model">fleetone.contract.mass.assign.wizard</field><field name="arch" type="xml"><form string="Assign Units to Contract"><group><field name="contract_id"/><field name="company_id" invisible="1"/><field name="vehicle_ids" widget="many2many_tags"/><field name="allocation_role"/><field name="date_start"/><field name="date_end"/><field name="make_primary"/><field name="note"/></group><footer><button name="action_confirm" type="object" string="Assign Units" class="btn-primary"/><button string="Cancel" special="cancel" class="btn-secondary"/></footer></form></field></record>
+</odoo>

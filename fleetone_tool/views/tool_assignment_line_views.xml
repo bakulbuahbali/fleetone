@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tool_assignment_line_search" model="ir.ui.view">
+        <field name="name">fleetone.tool.assignment.line.search</field>
+        <field name="model">fleetone.tool.assignment.line</field>
+        <field name="arch" type="xml">
+            <search string="Tool Custody Lines">
+                <field name="assignment_id"/>
+                <field name="tool_inventory_id"/>
+                <field name="tool_code_snapshot"/>
+                <field name="serial_number_snapshot"/>
+                <filter name="issued" string="Issued" domain="[('state','=','issued')]"/>
+                <filter name="returned" string="Returned" domain="[('state','=','returned')]"/>
+                <filter name="missing" string="Missing" domain="[('state','=','missing')]"/>
+                <filter name="overdue" string="Overdue" domain="[('is_overdue','=',True)]"/>
+                <group>
+                    <filter name="group_assignment" string="Assignment" context="{'group_by':'assignment_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by':'state'}"/>
+                    <filter name="group_tool" string="Tool" context="{'group_by':'tool_inventory_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_tool_assignment_line_list" model="ir.ui.view">
+        <field name="name">fleetone.tool.assignment.line.list</field>
+        <field name="model">fleetone.tool.assignment.line</field>
+        <field name="arch" type="xml">
+            <list create="false" delete="false" decoration-danger="state == 'missing' or is_overdue" decoration-success="state == 'returned'" decoration-warning="state == 'issued'">
+                <field name="assignment_id"/>
+                <field name="tool_inventory_id"/>
+                <field name="tool_code_snapshot" optional="hide"/>
+                <field name="serial_number_snapshot" optional="show"/>
+                <field name="tool_kit_line_id" optional="hide"/>
+                <field name="issue_datetime"/>
+                <field name="expected_return_datetime" optional="show"/>
+                <field name="return_datetime" optional="show"/>
+                <field name="custody_hours" optional="hide"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <button name="action_open_tool" type="object" string="Open" icon="fa-external-link"/>
+                <button name="action_return_tool" type="object" string="Return" icon="fa-undo" invisible="state != 'issued'" groups="fleetone_tool.group_fleetone_tool_user"/>
+                <button name="action_mark_missing" type="object" string="Missing" icon="fa-exclamation-triangle" invisible="state != 'issued'" groups="fleetone_tool.group_fleetone_tool_manager"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tool_assignment_line_form" model="ir.ui.view">
+        <field name="name">fleetone.tool.assignment.line.form</field>
+        <field name="model">fleetone.tool.assignment.line</field>
+        <field name="arch" type="xml">
+            <form string="Tool Custody Line" create="false" delete="false">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_tool" type="object" class="oe_stat_button" icon="fa-wrench"><div class="o_stat_info"><span class="o_stat_text">Tool</span></div></button>
+                    </div>
+                    <div class="oe_title"><h1><field name="tool_inventory_id" readonly="1"/></h1><field name="state" widget="badge"/></div>
+                    <group>
+                        <group string="Custody">
+                            <field name="assignment_id" readonly="1"/>
+                            <field name="tool_kit_line_id" readonly="1"/>
+                            <field name="issue_datetime" readonly="1"/>
+                            <field name="expected_return_datetime" readonly="state != 'planned'"/>
+                            <field name="return_datetime" readonly="1"/>
+                            <field name="custody_hours" readonly="1"/>
+                        </group>
+                        <group string="Serialized Evidence">
+                            <field name="tool_code_snapshot" readonly="1"/>
+                            <field name="tool_name_snapshot" readonly="1"/>
+                            <field name="serial_number_snapshot" readonly="1"/>
+                            <field name="asset_tag_snapshot" readonly="1"/>
+                            <field name="issue_condition" readonly="1"/>
+                            <field name="return_condition" readonly="1"/>
+                        </group>
+                    </group>
+                    <div class="mb-3">
+                        <button name="action_return_tool" type="object" string="Return This Tool" class="btn btn-secondary" invisible="state != 'issued'" groups="fleetone_tool.group_fleetone_tool_user"/>
+                        <button name="action_mark_missing" type="object" string="Mark Missing" class="btn btn-secondary" invisible="state != 'issued'" groups="fleetone_tool.group_fleetone_tool_manager"/>
+                    </div>
+                    <notebook>
+                        <page string="Issue"><field name="issue_note" readonly="state != 'planned'"/></page>
+                        <page string="Return / Exception"><field name="return_note" readonly="1"/><field name="missing_reason" readonly="1"/></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tool_assignment_line_pivot" model="ir.ui.view">
+        <field name="name">fleetone.tool.assignment.line.pivot</field>
+        <field name="model">fleetone.tool.assignment.line</field>
+        <field name="arch" type="xml"><pivot string="Tool Custody Analysis"><field name="state" type="row"/><field name="tool_inventory_id" type="row"/><field name="company_id" type="col"/></pivot></field>
+    </record>
+    <record id="view_tool_assignment_line_graph" model="ir.ui.view">
+        <field name="name">fleetone.tool.assignment.line.graph</field>
+        <field name="model">fleetone.tool.assignment.line</field>
+        <field name="arch" type="xml"><graph string="Tool Custody Hours"><field name="state"/></graph></field>
+    </record>
+
+    <record id="action_tool_assignment_line" model="ir.actions.act_window">
+        <field name="name">Tool Custody Lines</field>
+        <field name="res_model">fleetone.tool.assignment.line</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_tool_assignment_line_search"/>
+    </record>
+</odoo>

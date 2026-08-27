@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_transfer_unit_wizard_form_inherit_meter" model="ir.ui.view">
+        <field name="name">fleetone.transfer.unit.wizard.form.inherit.meter</field>
+        <field name="model">fleetone.transfer.unit.wizard</field>
+        <field name="inherit_id" ref="fleetone_tracker.view_fleetone_transfer_unit_wizard_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='meter_value']" position="after">
+                <field name="meter_bridge_mode" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

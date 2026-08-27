@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Compatibility XML IDs from the original source. They imply the canonical groups. -->
+        <record id="fleetone_component_group_user" model="res.groups">
+            <field name="name">Component User (Compatibility)</field>
+            <field name="implied_ids" eval="[(4, ref('fleetone_component.group_fleetone_component_user'))]"/>
+        </record>
+        <record id="fleetone_component_group_installer" model="res.groups">
+            <field name="name">Component Installer (Compatibility)</field>
+            <field name="implied_ids" eval="[(4, ref('fleetone_component.group_fleetone_component_installer'))]"/>
+        </record>
+        <record id="fleetone_component_group_auditor" model="res.groups">
+            <field name="name">Component Auditor (Compatibility)</field>
+            <field name="implied_ids" eval="[(4, ref('fleetone_component.group_fleetone_component_auditor'))]"/>
+        </record>
+        <record id="fleetone_component_group_manager" model="res.groups">
+            <field name="name">Component Manager (Compatibility)</field>
+            <field name="implied_ids" eval="[(4, ref('fleetone_component.group_fleetone_component_manager'))]"/>
+        </record>
+    </data>
+</odoo>

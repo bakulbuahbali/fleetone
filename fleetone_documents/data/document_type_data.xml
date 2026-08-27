@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- These are evidence classifications, not duplicate license/permit masters. -->
+        <record id="document_type_general" model="fleetone.document.type">
+            <field name="company_id" ref="base.main_company"/>
+            <field name="name">General Document</field>
+            <field name="code">GENERAL</field>
+            <field name="category">general</field>
+            <field name="applies_to">global</field>
+            <field name="requires_attachment">1</field>
+            <field name="is_system">1</field>
+        </record>
+
+        <record id="document_type_vehicle_registration_evidence" model="fleetone.document.type">
+            <field name="company_id" ref="base.main_company"/>
+            <field name="name">Vehicle Registration Evidence</field>
+            <field name="code">VEHREG</field>
+            <field name="category">license</field>
+            <field name="applies_to">license</field>
+            <field name="requires_attachment">1</field>
+            <field name="requires_expiry">1</field>
+            <field name="requires_reference">1</field>
+            <field name="is_system">1</field>
+        </record>
+
+        <record id="document_type_permit_evidence" model="fleetone.document.type">
+            <field name="company_id" ref="base.main_company"/>
+            <field name="name">Permit Evidence</field>
+            <field name="code">PERMIT</field>
+            <field name="category">compliance</field>
+            <field name="applies_to">license</field>
+            <field name="requires_attachment">1</field>
+            <field name="requires_expiry">1</field>
+            <field name="requires_reference">1</field>
+            <field name="is_system">1</field>
+        </record>
+
+        <record id="document_type_driver_document" model="fleetone.document.type">
+            <field name="company_id" ref="base.main_company"/>
+            <field name="name">Driver Document</field>
+            <field name="code">DRIVERDOC</field>
+            <field name="category">driver</field>
+            <field name="applies_to">driver</field>
+            <field name="requires_attachment">1</field>
+            <field name="is_system">1</field>
+        </record>
+
+        <record id="document_type_driver_license_evidence" model="fleetone.document.type">
+            <field name="company_id" ref="base.main_company"/>
+            <field name="name">Driver License Evidence</field>
+            <field name="code">DRVLIC</field>
+            <field name="category">license</field>
+            <field name="applies_to">license</field>
+            <field name="requires_attachment">1</field>
+            <field name="requires_expiry">1</field>
+            <field name="requires_reference">1</field>
+            <field name="is_system">1</field>
+        </record>
+
+        <record id="document_type_medical_evidence" model="fleetone.document.type">
+            <field name="company_id" ref="base.main_company"/>
+            <field name="name">Medical / Screening Evidence</field>
+            <field name="code">MEDICAL</field>
+            <field name="category">certificate</field>
+            <field name="applies_to">license</field>
+            <field name="requires_attachment">1</field>
+            <field name="requires_expiry">1</field>
+            <field name="is_confidential">1</field>
+            <field name="is_system">1</field>
+        </record>
+
+        <record id="document_type_component_evidence" model="fleetone.document.type">
+            <field name="company_id" ref="base.main_company"/>
+            <field name="name">Component Evidence</field>
+            <field name="code">COMPONENT</field>
+            <field name="category">asset</field>
+            <field name="applies_to">component</field>
+            <field name="requires_attachment">1</field>
+            <field name="is_system">1</field>
+        </record>
+
+        <record id="document_type_vendor_document" model="fleetone.document.type">
+            <field name="company_id" ref="base.main_company"/>
+            <field name="name">Vendor Document</field>
+            <field name="code">VENDOR</field>
+            <field name="category">legal</field>
+            <field name="applies_to">vendor</field>
+            <field name="requires_attachment">1</field>
+            <field name="requires_partner">1</field>
+            <field name="is_system">1</field>
+        </record>
+
+        <record id="document_type_inventory_evidence" model="fleetone.document.type">
+            <field name="company_id" ref="base.main_company"/>
+            <field name="name">Inventory / Delivery Evidence</field>
+            <field name="code">INVENTORY</field>
+            <field name="category">asset</field>
+            <field name="applies_to">inventory</field>
+            <field name="requires_attachment">1</field>
+            <field name="is_system">1</field>
+        </record>
+    </data>
+</odoo>

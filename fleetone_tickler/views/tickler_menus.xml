@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fleetone_tickler_root" name="Ticklers" parent="fleetone_base.menu_fleetone_root" sequence="60" groups="fleetone_tickler.group_fleetone_tickler_viewer"/>
+    <menuitem id="menu_fleetone_tickler_due" name="Due Ticklers" parent="menu_fleetone_tickler_root" action="action_fleetone_due_ticklers" sequence="10" groups="fleetone_tickler.group_fleetone_tickler_viewer"/>
+    <menuitem id="menu_fleetone_tickler_attention" name="Attention Window" parent="menu_fleetone_tickler_root" action="action_fleetone_tickler_attention" sequence="20" groups="fleetone_tickler.group_fleetone_tickler_viewer"/>
+    <menuitem id="menu_fleetone_tickler_all" name="All Ticklers" parent="menu_fleetone_tickler_root" action="action_fleetone_ticklers" sequence="30" groups="fleetone_tickler.group_fleetone_tickler_viewer"/>
+    <menuitem id="menu_fleetone_tickler_report" name="Report Finding" parent="menu_fleetone_tickler_root" action="action_fleetone_report_tickler_finding" sequence="40" groups="fleetone_tickler.group_fleetone_tickler_user"/>
+    <menuitem id="menu_fleetone_tickler_history" name="Tickler History" parent="menu_fleetone_tickler_root" action="action_fleetone_tickler_events" sequence="50" groups="fleetone_tickler.group_fleetone_tickler_auditor,fleetone_tickler.group_fleetone_tickler_manager"/>
+    <menuitem id="menu_fleetone_tickler_configuration" name="Configuration" parent="menu_fleetone_tickler_root" sequence="80" groups="fleetone_tickler.group_fleetone_tickler_manager"/>
+    <menuitem id="menu_fleetone_tickler_categories" name="Categories" parent="menu_fleetone_tickler_configuration" action="action_fleetone_tickler_category" sequence="10"/>
+    <menuitem id="menu_fleetone_tickler_templates" name="Templates" parent="menu_fleetone_tickler_configuration" action="action_fleetone_tickler_template" sequence="20"/>
+    <menuitem id="menu_fleetone_tickler_repair_codes" name="Repair Codes" parent="menu_fleetone_tickler_configuration" action="fleetone_pm.action_fleetone_pm_repair_code" sequence="30"/>
+    <menuitem id="menu_fleetone_tickler_settings" name="Settings" parent="menu_fleetone_tickler_configuration" action="fleetone_base.action_fleetone_settings" sequence="90"/>
+</odoo>
+

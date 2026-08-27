@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="res_config_settings_view_form_inherit_workshop" model="ir.ui.view">
+    <field name="name">res.config.settings.form.inherit.fleetone.workshop</field><field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="base.res_config_settings_view_form"/><field name="priority" eval="230"/>
+    <field name="arch" type="xml"><xpath expr="//form" position="inside"><app string="FleetOne Workshop" name="fleetone_workshop"><block title="Internal Workshop Planning"><setting string="Default Workshop Site" help="Default site used when an Inside Repair Order is handed to Workshop execution."><field name="fleetone_default_workshop_site_id"/></setting><setting string="Default Workshop Shift"><field name="fleetone_workshop_default_shift_id" domain="[('site_id','=',fleetone_default_workshop_site_id)]"/></setting><setting string="Overdue Activities" help="Create coordinator activities when promised-ready time is exceeded."><field name="fleetone_workshop_overdue_activity"/></setting></block></app></xpath></field>
+  </record>
+</odoo>

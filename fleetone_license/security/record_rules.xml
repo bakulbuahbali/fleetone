@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_unit_license_company" model="ir.rule">
+        <field name="name">Unit License: allowed companies</field>
+        <field name="model_id" ref="model_fleetone_unit_license"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_license.group_vehicle_license_user'))]"/>
+    </record>
+
+    <record id="rule_vehicle_license_company" model="ir.rule">
+        <field name="name">Vehicle License: allowed companies</field>
+        <field name="model_id" ref="model_fleetone_vehicle_license"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_license.group_vehicle_license_user'))]"/>
+    </record>
+
+    <record id="rule_permit_company" model="ir.rule">
+        <field name="name">Permit: allowed companies</field>
+        <field name="model_id" ref="model_fleetone_permit"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_license.group_vehicle_license_user'))]"/>
+    </record>
+
+    <record id="rule_permit_type_company" model="ir.rule">
+        <field name="name">Permit Type: global or allowed companies</field>
+        <field name="model_id" ref="model_fleetone_permit_type"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_license.group_vehicle_license_user'))]"/>
+    </record>
+
+    <record id="rule_employee_license_compat_company" model="ir.rule">
+        <field name="name">Employee License Compatibility: allowed companies</field>
+        <field name="model_id" ref="model_fleetone_employee_license"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_license.group_vehicle_license_user'))]"/>
+    </record>
+</odoo>

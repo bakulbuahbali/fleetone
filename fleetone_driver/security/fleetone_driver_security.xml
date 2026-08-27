@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_fleetone_driver" model="res.groups.privilege">
+        <field name="name">FleetOne Drivers</field>
+        <field name="sequence">47</field>
+        <field name="category_id" ref="fleetone_base.module_category_fleetone"/>
+    </record>
+
+    <record id="group_driver_user" model="res.groups">
+        <field name="name">Driver User</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="fleetone_driver.res_groups_privilege_fleetone_driver"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_base.group_fleetone_user'))]"/>
+        <field name="comment">Read FleetOne Employee / Driver Master and linked operational evidence.</field>
+    </record>
+
+    <record id="group_compliance_officer" model="res.groups">
+        <field name="name">Driver Compliance Officer</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="fleetone_driver.res_groups_privilege_fleetone_driver"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_driver.group_driver_user')), (4, ref('fleetone_base.group_fleetone_compliance'))]"/>
+        <field name="comment">Maintain non-lifecycle Driver profile and compliance notes inside allowed companies.</field>
+    </record>
+
+    <record id="group_driver_auditor" model="res.groups">
+        <field name="name">Driver Auditor</field>
+        <field name="sequence">25</field>
+        <field name="privilege_id" ref="fleetone_driver.res_groups_privilege_fleetone_driver"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_driver.group_driver_user')), (4, ref('fleetone_base.group_fleetone_audit_manager'))]"/>
+        <field name="comment">Read Driver lifecycle and audit evidence.</field>
+    </record>
+
+    <record id="group_driver_manager" model="res.groups">
+        <field name="name">Driver Manager</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="fleetone_driver.res_groups_privilege_fleetone_driver"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_driver.group_compliance_officer')), (4, ref('fleetone_driver.group_driver_auditor')), (4, ref('fleetone_base.group_fleetone_manager'))]"/>
+        <field name="comment">Administer Driver identity, lifecycle, archive, and controlled integrations.</field>
+    </record>
+
+    <!-- Company scope is authoritative for Driver-owned persistent models. -->
+    <record id="rule_fleetone_driver_company" model="ir.rule">
+        <field name="name">FleetOne Driver - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_driver"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_driver.group_driver_user'))]"/>
+    </record>
+
+    <record id="rule_fleetone_driver_note_company" model="ir.rule">
+        <field name="name">FleetOne Driver Note - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_driver_note"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_driver.group_driver_user'))]"/>
+    </record>
+
+    <record id="rule_fleetone_driver_status_history_company" model="ir.rule">
+        <field name="name">FleetOne Driver History - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_driver_status_history"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_driver.group_driver_user'))]"/>
+    </record>
+</odoo>

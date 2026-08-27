@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="view_fleetone_tire_definition_list" model="ir.ui.view">
+    <field name="name">fleetone.tire.definition.list</field>
+    <field name="model">fleetone.tire.definition</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="code"/>
+        <field name="name"/>
+        <field name="size"/>
+        <field name="application"/>
+        <field name="new_tread_depth" optional="show"/>
+        <field name="minimum_tread_depth" optional="show"/>
+        <field name="anticipated_distance" optional="show"/>
+        <field name="distance_uom" optional="show"/>
+        <field name="active" optional="hide"/>
+        <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_fleetone_tire_definition_form" model="ir.ui.view">
+    <field name="name">fleetone.tire.definition.form</field>
+    <field name="model">fleetone.tire.definition</field>
+    <field name="arch" type="xml">
+      <form string="Tire Definition">
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_view_tires" type="object" class="oe_stat_button" icon="fa-circle-o">
+              <field name="tire_count" widget="statinfo" string="Tires"/>
+            </button>
+          </div>
+          <widget name="web_ribbon" title="Archived" bg_color="text-bg-secondary" invisible="active"/>
+          <div class="oe_title">
+            <label for="code"/>
+            <h1>
+              <field name="code"/>
+            </h1>
+            <h2>
+              <field name="name"/>
+            </h2>
+          </div>
+          <group>
+            <group string="Definition">
+              <field name="company_id" groups="base.group_multi_company"/>
+              <field name="size"/>
+              <field name="application"/>
+              <field name="ply_rating"/>
+              <field name="load_index"/>
+              <field name="speed_rating"/>
+            </group>
+            <group string="Life Standard">
+              <field name="tread_uom"/>
+              <field name="new_tread_depth"/>
+              <field name="minimum_tread_depth"/>
+              <field name="anticipated_distance"/>
+              <field name="distance_uom"/>
+              <field name="active"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Notes">
+              <field name="note"/>
+            </page>
+          </notebook>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="view_fleetone_tire_definition_search" model="ir.ui.view">
+    <field name="name">fleetone.tire.definition.search</field>
+    <field name="model">fleetone.tire.definition</field>
+    <field name="arch" type="xml">
+      <search string="Tire Definitions">
+        <field name="code"/>
+        <field name="name"/>
+        <field name="size"/>
+        <field name="application"/>
+        <filter name="active" string="Active" domain="[('active','=',True)]"/>
+        <filter name="archived" string="Archived" domain="[('active','=',False)]"/>
+        <group>
+          <filter name="group_application" string="Application" context="{'group_by':'application'}"/>
+          <filter name="group_size" string="Size" context="{'group_by':'size'}"/>
+          <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="action_fleetone_tire_definition" model="ir.actions.act_window">
+    <field name="name">Tire Definitions</field>
+    <field name="res_model">fleetone.tire.definition</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_fleetone_tire_definition_search"/>
+  </record>
+</odoo>

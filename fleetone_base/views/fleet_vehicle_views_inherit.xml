@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fleet_vehicle_view_form_inherit_fleetone_base" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.inherit.fleetone.base</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="FleetOne Unit" name="fleetone_unit_master">
+                    <group>
+                        <group string="Identity &amp; Responsibility">
+                            <field name="fleetone_unit_id"/>
+                            <field name="fleetone_class_id"/>
+                            <field name="fleetone_status_id"/>
+                            <field name="fleetone_department_id"/>
+                            <field name="fleetone_location_id"/>
+                            <field name="fleetone_customer_id"/>
+                            <field name="fleetone_purchase_vendor_id"/>
+                        </group>
+                        <group string="Maintenance &amp; Commercial Defaults">
+                            <field name="fleetone_pm_group_id"/>
+                            <field name="fleetone_cost_code_id"/>
+                            <field name="fleetone_tax_code_id"/>
+                            <field name="fleetone_terms_code_id"/>
+                            <field name="fleetone_price_level_id"/>
+                            <field name="fleetone_has_active_pm" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="FleetOne Specifications" name="fleetone_specifications">
+                    <group>
+                        <group string="Dimensions &amp; Weight">
+                            <field name="fleetone_gvw"/><field name="fleetone_empty_weight"/>
+                            <field name="fleetone_length"/><field name="fleetone_width"/>
+                            <field name="fleetone_height"/><field name="fleetone_axle_count"/>
+                        </group>
+                        <group string="Meters &amp; Fuel">
+                            <field name="fleetone_primary_meter_type"/><field name="fleetone_hour_meter"/>
+                            <field name="fleetone_other_meter"/><field name="fleetone_tank_capacity"/>
+                            <field name="fleetone_expected_mpg_min"/><field name="fleetone_expected_mpg_max"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="FleetOne Tax &amp; Lifecycle" name="fleetone_tax_lifecycle">
+                    <group>
+                        <group string="Highway Tax">
+                            <field name="fleetone_highway_tax_code_id"/><field name="fleetone_highway_tax_logging"/>
+                        </group>
+                        <group string="Acquisition">
+                            <field name="fleetone_purchase_date"/><field name="fleetone_purchase_price" widget="monetary"/>
+                            <field name="fleetone_purchase_odometer"/>
+                        </group>
+                        <group string="Disposal">
+                            <field name="fleetone_disposal_date"/><field name="fleetone_disposal_price" widget="monetary"/>
+                            <field name="fleetone_disposal_odometer"/><field name="fleetone_disposal_reason"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="FleetOne Warranty &amp; Insurance" name="fleetone_warranty_insurance">
+                    <group>
+                        <group string="Insurance"><field name="fleetone_insured_value" widget="monetary"/><field name="fleetone_insurance_expiry"/></group>
+                        <group string="Warranty"><field name="fleetone_warranty_start"/><field name="fleetone_warranty_end"/><field name="fleetone_warranty_notes"/></group>
+                    </group>
+                </page>
+                <page string="FleetOne User Fields" name="fleetone_user_fields">
+                    <group><group><field name="fleetone_udf_unit_1"/><field name="fleetone_udf_unit_2"/><field name="fleetone_udf_unit_3"/></group><group><field name="fleetone_udf_unit_4"/><field name="fleetone_udf_unit_5"/><field name="fleetone_udf_unit_6"/></group></group>
+                    <field name="fleetone_internal_notes" placeholder="FleetOne internal notes..."/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_view_tree_inherit_fleetone_base" model="ir.ui.view">
+        <field name="name">fleet.vehicle.list.inherit.fleetone.base</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='license_plate']" position="before">
+                <field name="fleetone_unit_id" optional="show"/>
+            </xpath>
+            <xpath expr="//list/field[@name='category_id']" position="after">
+                <field name="fleetone_class_id" optional="show"/>
+                <field name="fleetone_status_id" optional="show"/>
+                <field name="fleetone_department_id" optional="hide"/>
+                <field name="fleetone_location_id" optional="hide"/>
+                <field name="fleetone_pm_group_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_view_search_inherit_fleetone_base" model="ir.ui.view">
+        <field name="name">fleet.vehicle.search.inherit.fleetone.base</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/field[@name='license_plate']" position="after">
+                <field name="fleetone_unit_id" string="Unit ID"/>
+                <field name="fleetone_class_id"/><field name="fleetone_status_id"/>
+                <field name="fleetone_department_id"/><field name="fleetone_location_id"/>
+                <field name="fleetone_pm_group_id"/>
+            </xpath>
+            <xpath expr="//search/group" position="inside">
+                <filter name="group_fleetone_class" string="FleetOne Class" context="{'group_by':'fleetone_class_id'}"/>
+                <filter name="group_fleetone_status" string="FleetOne Status" context="{'group_by':'fleetone_status_id'}"/>
+                <filter name="group_fleetone_department" string="Department" context="{'group_by':'fleetone_department_id'}"/>
+                <filter name="group_fleetone_location" string="Location" context="{'group_by':'fleetone_location_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

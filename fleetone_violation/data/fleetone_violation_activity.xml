@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="mail_activity_type_violation_followup" model="mail.activity.type">
+            <field name="name">Violation Follow-up</field>
+            <field name="summary">Review fine, appeal, or settlement follow-up</field>
+            <field name="category">default</field>
+            <field name="delay_count">0</field>
+            <field name="icon">fa-gavel</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+</odoo>

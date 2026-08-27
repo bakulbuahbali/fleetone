@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fleetone_vendor_root"
+              name="Vendors"
+              parent="fleetone_base.menu_fleetone_root"
+              sequence="35"
+              groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+
+    <menuitem id="menu_fleetone_vendor_vendors"
+              name="Vendor Directory"
+              parent="menu_fleetone_vendor_root"
+              action="action_fleetone_vendor"
+              sequence="10"/>
+
+    <menuitem id="menu_fleetone_vendor_contracts"
+              name="Vendor Contracts"
+              parent="menu_fleetone_vendor_root"
+              action="action_fleetone_vendor_contract"
+              sequence="20"/>
+
+    <menuitem id="menu_fleetone_vendor_service_ratings"
+              name="Service Ratings"
+              parent="menu_fleetone_vendor_root"
+              action="action_fleetone_vendor_service_rating"
+              sequence="30"/>
+
+    <menuitem id="menu_fleetone_vendor_zip_coverage"
+              name="ZIP Coverage"
+              parent="menu_fleetone_vendor_root"
+              action="action_fleetone_vendor_zip_coverage"
+              sequence="40"/>
+
+    <menuitem id="menu_fleetone_vendor_history"
+              name="Vendor History"
+              parent="menu_fleetone_vendor_root"
+              action="action_fleetone_vendor_history"
+              sequence="50"/>
+
+    <menuitem id="menu_fleetone_vendor_locator"
+              name="Locate Vendor by ZIP"
+              parent="menu_fleetone_vendor_root"
+              action="action_fleetone_vendor_lookup_wizard"
+              sequence="60"
+              groups="fleetone_base.group_fleetone_user"/>
+
+    <menuitem id="menu_fleetone_vendor_master_data"
+              name="Master Data"
+              parent="menu_fleetone_vendor_root"
+              sequence="80"/>
+
+    <menuitem id="menu_fleetone_vendor_price_levels"
+              name="Price Levels"
+              parent="menu_fleetone_vendor_master_data"
+              action="action_fleetone_vendor_price_level"
+              sequence="10"/>
+
+    <menuitem id="menu_fleetone_vendor_terms"
+              name="Terms"
+              parent="menu_fleetone_vendor_master_data"
+              action="action_fleetone_vendor_terms"
+              sequence="20"/>
+
+    <menuitem id="menu_fleetone_vendor_tax_codes"
+              name="Tax Codes"
+              parent="menu_fleetone_vendor_master_data"
+              action="action_fleetone_vendor_tax_code"
+              sequence="30"/>
+</odoo>

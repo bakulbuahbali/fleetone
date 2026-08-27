@@ -1,0 +1,21 @@
+{
+  "project": "FleetOne",
+  "addon": "fleetone_tire",
+  "addon_order": 19,
+  "backup_rule": "exclude every file whose basename begins with 0",
+  "ignored_backups": ["00__manifest__.py", "models/00__init__.py"],
+  "original_active_files": 12,
+  "original_executable_tire_models": 0,
+  "decisions": [
+    {"contract": "active compatibility filenames", "decision": "KEEP_AS_COMPATIBILITY"},
+    {"contract": "legacy ACL XML ID access_fleetone_tire_fleetone_tire", "decision": "KEEP_AND_HARDEN"},
+    {"contract": "commented tutorial model/controller/templates", "decision": "REJECT_WITH_REASON"},
+    {"contract": "Tire Definition/Manufacturer/Location/Tire lifecycle", "decision": "IMPLEMENT_AND_HARDEN"},
+    {"contract": "mount/dismount/rotate/transfer/scrap/history", "decision": "IMPLEMENT_AND_HARDEN"},
+    {"contract": "inspection/flat/retread/KPI/label", "decision": "IMPLEMENT_AND_HARDEN"},
+    {"contract": "physical stock quantity", "decision": "KEEP_ODOO_STOCK_AUTHORITY"},
+    {"contract": "Repair integration", "decision": "DEFER_WITH_CONTRACT_TO_FLEETONE_REPAIR_22"},
+    {"contract": "legacy _sql_constraints", "decision": "REWRITE_TO_MODELS_CONSTRAINT"}
+  ],
+  "original_active_feature_loss": "NONE"
+}

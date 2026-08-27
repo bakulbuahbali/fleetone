@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_pm_schedule_card_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>FleetOne Preventive Maintenance Schedule</h2>
+                        <table class="table table-sm table-borderless">
+                            <tr><td><strong>Unit</strong></td><td><span t-field="o.vehicle_id"/></td><td><strong>PM Group</strong></td><td><span t-field="o.pm_group_id"/></td></tr>
+                            <tr><td><strong>Repair Code</strong></td><td><span t-field="o.repair_code"/></td><td><strong>Service Level</strong></td><td><span t-field="o.service_level"/></td></tr>
+                            <tr><td><strong>Frequency</strong></td><td><span t-field="o.frequency"/></td><td><strong>Schedule Type</strong></td><td><span t-field="o.schedule_type"/></td></tr>
+                            <tr><td><strong>Due Status</strong></td><td><span t-field="o.due_status"/></td><td><strong>PM Owner</strong></td><td><span t-field="o.responsible_user_id"/></td></tr>
+                        </table>
+                        <h4>Service Intervals</h4>
+                        <table class="table table-sm table-bordered">
+                            <thead><tr><th>Days</th><th>Miles / Km</th><th>Hours</th><th>Fuel</th><th>Other</th></tr></thead>
+                            <tbody><tr><td><span t-field="o.interval_days"/></td><td><span t-field="o.interval_miles"/></td><td><span t-field="o.interval_hours"/></td><td><span t-field="o.interval_fuel"/></td><td><span t-field="o.interval_other"/></td></tr></tbody>
+                        </table>
+                        <h4>Next Due</h4>
+                        <table class="table table-sm table-bordered">
+                            <thead><tr><th>Date</th><th>Miles / Km</th><th>Hours</th><th>Fuel</th><th>Other</th></tr></thead>
+                            <tbody><tr><td><span t-field="o.next_due_date"/></td><td><span t-field="o.next_due_miles"/></td><td><span t-field="o.next_due_hours"/></td><td><span t-field="o.next_due_fuel"/></td><td><span t-field="o.next_due_other"/></td></tr></tbody>
+                        </table>
+                        <h4>Current Evidence</h4>
+                        <table class="table table-sm table-bordered">
+                            <thead><tr><th>Date</th><th>Miles / Km</th><th>Hours</th><th>Fuel</th><th>Other</th></tr></thead>
+                            <tbody><tr><td><span t-field="o.current_date"/></td><td><span t-field="o.current_miles"/></td><td><span t-field="o.current_hours"/></td><td><span t-field="o.current_fuel"/></td><td><span t-field="o.current_other"/></td></tr></tbody>
+                        </table>
+                        <p t-if="o.data_quality_note"><strong>Data Quality:</strong> <span t-field="o.data_quality_note"/></p>
+                        <p t-if="o.notes"><strong>Notes:</strong> <span t-field="o.notes"/></p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_pm_due_list_document">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2>FleetOne Due Preventive Maintenance</h2>
+                    <table class="table table-sm table-bordered">
+                        <thead><tr><th>Unit</th><th>Repair Code</th><th>Level</th><th>Status</th><th>Due Date</th><th>Due Miles/Km</th><th>Due Hours</th></tr></thead>
+                        <tbody>
+                            <t t-foreach="docs" t-as="o">
+                                <tr>
+                                    <td><span t-field="o.vehicle_id"/></td><td><span t-field="o.repair_code"/></td><td><span t-field="o.service_level"/></td>
+                                    <td><span t-field="o.due_status"/></td><td><span t-field="o.next_due_date"/></td><td><span t-field="o.next_due_miles"/></td><td><span t-field="o.next_due_hours"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

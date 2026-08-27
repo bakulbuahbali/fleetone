@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_trip_tag_search" model="ir.ui.view"><field name="name">fleetone.trip.tag.search</field><field name="model">fleetone.trip.tag</field><field name="arch" type="xml"><search><field name="name"/><field name="company_id"/><filter name="active" string="Active" domain="[('active','=',True)]"/><filter name="archived" string="Archived" domain="[('active','=',False)]"/><group><filter name="group_company" string="Company" context="{'group_by':'company_id'}"/></group></search></field></record>
+  <record id="view_trip_tag_list" model="ir.ui.view"><field name="name">fleetone.trip.tag.list</field><field name="model">fleetone.trip.tag</field><field name="arch" type="xml"><list><field name="name"/><field name="company_id" optional="hide"/><field name="color" widget="color_picker" optional="hide"/><field name="active" optional="hide"/></list></field></record>
+  <record id="view_trip_tag_form" model="ir.ui.view"><field name="name">fleetone.trip.tag.form</field><field name="model">fleetone.trip.tag</field><field name="arch" type="xml"><form><sheet><group><field name="name"/><field name="company_id" groups="base.group_multi_company"/><field name="color" widget="color_picker"/><field name="active"/></group></sheet></form></field></record>
+  <record id="action_trip_tag" model="ir.actions.act_window"><field name="name">Trip Tags</field><field name="res_model">fleetone.trip.tag</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_trip_tag_search"/></record>
+</odoo>

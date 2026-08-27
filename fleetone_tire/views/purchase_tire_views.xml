@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="view_purchase_order_form_inherit_tire" model="ir.ui.view">
+    <field name="name">purchase.order.form.inherit.fleetone.tire</field>
+    <field name="model">purchase.order</field>
+    <field name="inherit_id" ref="fleetone_purchase.view_fleetone_purchase_order_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_view_fleetone_tires" type="object" class="oe_stat_button" icon="fa-circle-o" groups="fleetone_tire.group_fleetone_tire_viewer" invisible="fleetone_tire_count == 0">
+          <field name="fleetone_tire_count" widget="statinfo" string="Tires"/>
+        </button>
+      </xpath>
+      <xpath expr="//page[@name='fleetone_parts']//field[@name='order_line']/list/field[@name='fleetone_remaining_qty']" position="after">
+        <field name="fleetone_tire_part" column_invisible="True"/>
+        <field name="fleetone_tire_count" readonly="1" optional="hide"/>
+        <field name="fleetone_tire_available_create_qty" readonly="1" optional="hide"/>
+        <button name="action_create_fleetone_tires" type="object" icon="fa-plus-circle" title="Create Serialized Tires" groups="fleetone_tire.group_fleetone_tire_user" invisible="not fleetone_tire_part or fleetone_tire_available_create_qty &lt; 1"/>
+        <button name="action_view_fleetone_tires" type="object" icon="fa-circle-o" title="Open Serialized Tires" groups="fleetone_tire.group_fleetone_tire_viewer" invisible="fleetone_tire_count == 0"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

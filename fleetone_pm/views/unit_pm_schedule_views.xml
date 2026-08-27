@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_vehicle_pm_schedule_search" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.pm.schedule.search</field>
+        <field name="model">fleetone.vehicle.pm.schedule</field>
+        <field name="arch" type="xml">
+            <search string="Search Unit PM Schedules">
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="repair_code"/>
+                <field name="repair_code_id"/>
+                <field name="pm_group_id"/>
+                <field name="due_status"/>
+                <field name="frequency"/>
+                <field name="schedule_type"/>
+                <field name="service_level"/>
+                <field name="responsible_user_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <separator/>
+                <filter name="active_schedule" string="Active" domain="[('state', '=', 'active'), ('active', '=', True)]"/>
+                <filter name="due_soon" string="Due Soon" domain="[('due_status', '=', 'due_soon')]"/>
+                <filter name="due" string="Due" domain="[('due_status', '=', 'due')]"/>
+                <filter name="overdue" string="Overdue" domain="[('due_status', '=', 'overdue')]"/>
+                <filter name="attention" string="Needs Attention" domain="[('data_quality_state', '=', 'attention')]"/>
+                <filter name="my_pm" string="My PM" domain="[('responsible_user_id', '=', uid)]"/>
+                <filter name="one_time" string="One-Time (AT)" domain="[('frequency', '=', 'at')]"/>
+                <filter name="recurring" string="Recurring (EACH)" domain="[('frequency', '=', 'each')]"/>
+                <group>
+                    <filter name="group_unit" string="Unit" context="{'group_by': 'vehicle_id'}"/>
+                    <filter name="group_pm_group" string="PM Group" context="{'group_by': 'pm_group_id'}"/>
+                    <filter name="group_repair_code" string="Repair Code" context="{'group_by': 'repair_code_id'}"/>
+                    <filter name="group_service_level" string="Service Level" context="{'group_by': 'service_level'}"/>
+                    <filter name="group_responsible" string="PM Owner" context="{'group_by': 'responsible_user_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_vehicle_pm_schedule_list" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.pm.schedule.list</field>
+        <field name="model">fleetone.vehicle.pm.schedule</field>
+        <field name="arch" type="xml">
+            <list string="Unit PM Schedules" default_order="vehicle_id, service_level, repair_code" decoration-danger="due_status == 'overdue'" decoration-warning="due_status == 'due'" decoration-info="due_status == 'due_soon'">
+                <field name="vehicle_id"/>
+                <field name="repair_code"/>
+                <field name="repair_code_id" optional="hide"/>
+                <field name="pm_group_id" optional="show"/>
+                <field name="service_level"/>
+                <field name="frequency" widget="badge" optional="show"/>
+                <field name="schedule_type" widget="badge" optional="show"/>
+                <field name="due_status" widget="badge"/>
+                <field name="next_due_date" optional="show"/>
+                <field name="next_due_miles" optional="show"/>
+                <field name="next_due_hours" optional="show"/>
+                <field name="next_due_fuel" optional="hide"/>
+                <field name="next_due_other" optional="hide"/>
+                <field name="current_miles" optional="hide"/>
+                <field name="current_hours" optional="hide"/>
+                <field name="history_confirmed" optional="show"/>
+                <field name="data_quality_state" widget="badge" optional="show"/>
+                <field name="responsible_user_id" optional="hide"/>
+                <field name="state" widget="badge" optional="show"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <button name="action_open_complete_wizard" type="object" string="Complete" icon="fa-check" invisible="state != 'active'" groups="fleetone_pm.group_fleetone_pm_user"/>
+                <button name="action_open_service_package" type="object" string="Package" icon="fa-tasks" invisible="state != 'active'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_vehicle_pm_schedule_kanban" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.pm.schedule.kanban</field>
+        <field name="model">fleetone.vehicle.pm.schedule</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="pm_group_id" class="o_kanban_small_column">
+                <field name="vehicle_id"/>
+                <field name="repair_code"/>
+                <field name="pm_group_id"/>
+                <field name="service_level"/>
+                <field name="due_status"/>
+                <field name="next_due_date"/>
+                <field name="next_due_miles"/>
+                <field name="next_due_hours"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="fw-bold"><field name="vehicle_id"/> — <field name="repair_code"/></div>
+                        <div class="text-muted"><field name="pm_group_id"/> · Level <field name="service_level"/></div>
+                        <div class="mt-2"><field name="due_status" widget="badge"/></div>
+                        <div class="mt-2 small" invisible="not next_due_date">Date: <field name="next_due_date"/></div>
+                        <div class="small" invisible="not next_due_miles">Miles/Km: <field name="next_due_miles"/></div>
+                        <div class="small" invisible="not next_due_hours">Hours: <field name="next_due_hours"/></div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_fleetone_vehicle_pm_schedule_form" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.pm.schedule.form</field>
+        <field name="model">fleetone.vehicle.pm.schedule</field>
+        <field name="arch" type="xml">
+            <form string="Unit PM Schedule">
+                <header>
+                    <button name="action_refresh_due" type="object" string="Refresh Due" class="btn-secondary" groups="fleetone_pm.group_fleetone_pm_viewer"/>
+                    <button name="action_open_history_baseline_wizard" type="object" string="Set Last Service Baseline" class="btn-secondary" invisible="state != 'active' or history_confirmed" groups="fleetone_pm.group_fleetone_pm_user"/>
+                    <button name="action_open_complete_wizard" type="object" string="Complete PM" class="btn-primary" invisible="state != 'active'" groups="fleetone_pm.group_fleetone_pm_user"/>
+                    <button name="action_suspend" type="object" string="Suspend" invisible="state != 'active'" groups="fleetone_pm.group_fleetone_pm_manager"/>
+                    <button name="action_resume" type="object" string="Resume" class="btn-primary" invisible="state != 'suspended'" groups="fleetone_pm.group_fleetone_pm_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('active', 'suspended')" groups="fleetone_pm.group_fleetone_pm_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="active,suspended,completed,cancelled"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck"><div class="o_stat_info"><span class="o_stat_text">Unit</span></div></button>
+                        <button name="action_open_pm_group" type="object" class="oe_stat_button" icon="fa-object-group" invisible="not pm_group_id"><div class="o_stat_info"><span class="o_stat_text">PM Group</span></div></button>
+                        <button name="action_open_repair_code" type="object" class="oe_stat_button" icon="fa-wrench" invisible="not repair_code_id"><div class="o_stat_info"><span class="o_stat_text">Repair Code</span></div></button>
+                        <button name="action_open_completions" type="object" class="oe_stat_button" icon="fa-history"><field name="completion_count" widget="statinfo" string="Completions"/></button>
+                        <button name="action_open_meters" type="object" class="oe_stat_button" icon="fa-tachometer"><div class="o_stat_info"><span class="o_stat_text">Meters</span></div></button>
+                        <button name="action_open_fuel_history" type="object" class="oe_stat_button" icon="fa-tint" groups="fleetone_fuel.group_fleetone_fuel_viewer"><div class="o_stat_info"><span class="o_stat_text">Fuel Evidence</span></div></button>
+                    </div>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group string="PM Identity">
+                            <field name="vehicle_id" readonly="id"/>
+                            <field name="pm_group_id"/>
+                            <field name="group_line_id" readonly="1"/>
+                            <field name="repair_code_id" readonly="id"/>
+                            <field name="repair_code" readonly="id"/>
+                            <field name="responsible_user_id"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+                        </group>
+                        <group string="Current Due Control">
+                            <field name="due_status" widget="badge" readonly="1"/>
+                            <field name="data_quality_state" widget="badge" readonly="1"/>
+                            <field name="current_date" readonly="1"/>
+                            <field name="current_miles" readonly="1"/>
+                            <field name="current_hours" readonly="1"/>
+                            <field name="current_fuel" readonly="1" invisible="interval_fuel == 0"/>
+                            <field name="current_other" readonly="1" invisible="interval_other == 0"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Schedule Rule" name="schedule_rule">
+                            <group>
+                                <group string="FleetWise Pattern">
+                                    <field name="frequency"/>
+                                    <field name="schedule_type"/>
+                                    <field name="service_level"/>
+                                    <field name="include_in_service_package"/>
+                                </group>
+                                <group string="Service Intervals">
+                                    <field name="interval_days"/>
+                                    <field name="interval_miles"/>
+                                    <field name="interval_hours"/>
+                                    <field name="interval_fuel"/>
+                                    <field name="fuel_uom_id" invisible="interval_fuel == 0"/>
+                                    <field name="interval_other"/>
+                                    <field name="other_meter_name" invisible="interval_other == 0"/>
+                                    <field name="other_meter_id" invisible="interval_other == 0"/>
+                                    <field name="uom_other" invisible="interval_other == 0" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Baseline &amp; Next Due" name="baseline_due">
+                            <group>
+                                <group string="Schedule Start">
+                                    <field name="schedule_start_date"/>
+                                    <field name="schedule_start_miles" readonly="1"/>
+                                    <field name="schedule_start_hours" readonly="1"/>
+                                    <field name="schedule_start_fuel" readonly="1"/>
+                                    <field name="schedule_start_other" readonly="1"/>
+                                    <button name="action_reset_schedule_start" type="object" string="Recapture Start Baseline" class="btn-link" groups="fleetone_pm.group_fleetone_pm_manager" invisible="completion_count != 0"/>
+                                </group>
+                                <group string="Last Actual Service">
+                                    <field name="history_confirmed" readonly="1"/>
+                                    <field name="last_service_date" readonly="1"/>
+                                    <field name="last_service_miles" readonly="1"/>
+                                    <field name="last_service_hours" readonly="1"/>
+                                    <field name="last_service_fuel" readonly="1"/>
+                                    <field name="last_service_other" readonly="1"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Last Scheduled Threshold">
+                                    <field name="last_due_date"/>
+                                    <field name="last_due_miles"/>
+                                    <field name="last_due_hours"/>
+                                    <field name="last_due_fuel"/>
+                                    <field name="last_due_other"/>
+                                </group>
+                                <group string="Next Due">
+                                    <field name="next_due_date" readonly="1"/>
+                                    <field name="next_due_miles" readonly="1"/>
+                                    <field name="next_due_hours" readonly="1"/>
+                                    <field name="next_due_fuel" readonly="1"/>
+                                    <field name="next_due_other" readonly="1"/>
+                                </group>
+                            </group>
+                            <group string="Data Quality"><field name="data_quality_note" nolabel="1" readonly="1"/></group>
+                        </page>
+                        <page string="PM History" name="pm_history">
+                            <field name="completion_ids" readonly="1">
+                                <list create="false" edit="false" delete="false" default_order="completion_date desc">
+                                    <field name="name"/>
+                                    <field name="evidence_type" widget="badge"/>
+                                    <field name="completion_date"/>
+                                    <field name="actual_miles" optional="show"/>
+                                    <field name="actual_hours" optional="show"/>
+                                    <field name="actual_fuel" optional="hide"/>
+                                    <field name="actual_other" optional="hide"/>
+                                    <field name="completed_by_id"/>
+                                    <field name="source_reference" optional="show"/>
+                                    <button name="action_open_schedule" type="object" icon="fa-external-link" title="Open Schedule"/>
+                                    <button name="action_open_source" type="object" icon="fa-link" title="Open Source"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes"><field name="notes" placeholder="Schedule-specific notes and maintenance guidance..."/></page>
+                    </notebook>
+                    <div class="mt-3 d-flex gap-2" groups="fleetone_pm.group_fleetone_pm_viewer">
+                        <button name="action_open_history_baseline_wizard" type="object" string="Establish Last Service" class="btn-secondary" invisible="state != 'active' or history_confirmed" groups="fleetone_pm.group_fleetone_pm_user"/>
+                        <button name="action_open_service_package" type="object" string="Preview Service Package" class="btn-secondary" invisible="state != 'active'"/>
+                        <button name="action_print_schedule" type="object" string="Print PM Schedule Card" class="btn-secondary"/>
+                        <button name="action_refresh_due" type="object" string="Recalculate Now" class="btn-link"/>
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fleetone_vehicle_pm_schedule_pivot" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.pm.schedule.pivot</field>
+        <field name="model">fleetone.vehicle.pm.schedule</field>
+        <field name="arch" type="xml">
+            <pivot string="PM Schedule Analysis">
+                <field name="vehicle_id" type="row"/>
+                <field name="pm_group_id" type="row"/>
+                <field name="service_level" type="col"/>
+                <field name="interval_days" type="measure"/>
+                <field name="interval_miles" type="measure"/>
+                <field name="interval_hours" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_fleetone_vehicle_pm_schedule_graph" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.pm.schedule.graph</field>
+        <field name="model">fleetone.vehicle.pm.schedule</field>
+        <field name="arch" type="xml">
+            <graph string="PM Schedule Analysis" type="bar">
+                <field name="pm_group_id"/>
+                <field name="service_level" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_fleetone_vehicle_pm_schedule" model="ir.actions.act_window">
+        <field name="name">Unit PM Schedules</field>
+        <field name="res_model">fleetone.vehicle.pm.schedule</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_fleetone_vehicle_pm_schedule_search"/>
+    </record>
+
+    <record id="action_fleetone_due_pm" model="ir.actions.act_window">
+        <field name="name">Due PM</field>
+        <field name="res_model">fleetone.vehicle.pm.schedule</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_fleetone_vehicle_pm_schedule_search"/>
+        <field name="domain">[('state', '=', 'active'), ('active', '=', True), ('due_status', 'in', ['due_soon', 'due', 'overdue'])]</field>
+        <field name="context">{'search_default_active_schedule': 1}</field>
+    </record>
+</odoo>

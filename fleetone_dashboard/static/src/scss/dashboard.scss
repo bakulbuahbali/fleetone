@@ -1,0 +1,23 @@
+.o_fleetone_dashboard {
+    background: var(--o-view-background-color, #f7f7f9);
+}
+.o_fleetone_dashboard_header { z-index: 2; }
+.o_fleetone_kpi_card {
+    width: 100%; min-height: 180px; border: 1px solid var(--border-color, #dee2e6);
+    border-radius: .75rem; background: var(--o-view-background-color, #fff); padding: 1rem;
+    text-align: left; transition: transform .12s ease, box-shadow .12s ease; color: inherit;
+}
+.o_fleetone_kpi_card:hover { transform: translateY(-2px); box-shadow: 0 .35rem 1rem rgba(0,0,0,.08); }
+.o_fleetone_kpi_title { font-weight: 700; font-size: .95rem; }
+.o_fleetone_kpi_source { color: var(--o-main-text-color, #6c757d); opacity: .72; font-size: .78rem; margin-top: .15rem; }
+.o_fleetone_kpi_value { font-weight: 800; font-size: 2rem; margin: 1rem 0 .55rem; letter-spacing: -.03em; }
+.o_fleetone_kpi_good { border-inline-start: .35rem solid #198754; }
+.o_fleetone_kpi_warning { border-inline-start: .35rem solid #ffc107; }
+.o_fleetone_kpi_critical { border-inline-start: .35rem solid #dc3545; }
+.o_fleetone_kpi_neutral { border-inline-start: .35rem solid #6c757d; }
+.o_fleetone_badge_good { background: #d1e7dd; color: #0f5132; }
+.o_fleetone_badge_warning { background: #fff3cd; color: #664d03; }
+.o_fleetone_badge_critical { background: #f8d7da; color: #842029; }
+.o_fleetone_badge_neutral { background: #e2e3e5; color: #41464b; }
+.o_fleetone_sparkline { height: 34px; display: flex; align-items: end; gap: 2px; margin-top: .5rem; opacity: .5; }
+.o_fleetone_sparkbar { flex: 1 1 0; max-width: 10px; min-width: 3px; background: currentColor; border-radius: 2px 2px 0 0; }

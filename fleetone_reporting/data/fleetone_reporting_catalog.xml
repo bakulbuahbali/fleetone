@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+    <record id="report_catalog_cost_analytics" model="fleetone.reporting.report">
+      <field name="name">Cost Analytics</field>
+      <field name="code">cost_analytics</field>
+      <field name="sequence">10</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Monthly and cross-dimensional FleetOne cost evidence, ratios, and drill-down.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_unit_overview" model="fleetone.reporting.report">
+      <field name="name">Unit Overview</field>
+      <field name="code">unit_overview</field>
+      <field name="sequence">20</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Managed unit status, maintenance cost, compliance, repair, and alert context.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_component" model="fleetone.reporting.report">
+      <field name="name">Component Lifecycle</field>
+      <field name="code">component</field>
+      <field name="sequence">30</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Installed component usage, lifecycle state, and warranty attention.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_driver_overview" model="fleetone.reporting.report">
+      <field name="name">Driver Overview</field>
+      <field name="code">driver_overview</field>
+      <field name="sequence">40</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Driver operational eligibility, compliance, violations, and availability context.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_vehicle_license" model="fleetone.reporting.report">
+      <field name="name">Vehicle License &amp; Permit</field>
+      <field name="code">vehicle_license</field>
+      <field name="sequence">50</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Vehicle registration, permit, renewal, expiry, and compliance evidence.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_driver_credential" model="fleetone.reporting.report">
+      <field name="name">Driver License &amp; Certification</field>
+      <field name="code">driver_credential</field>
+      <field name="sequence">60</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Driver license and certification validity, renewal, and compliance evidence.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_documents" model="fleetone.reporting.report">
+      <field name="name">Document Governance</field>
+      <field name="code">documents</field>
+      <field name="sequence">70</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Fleet document coverage, review dates, confidentiality, attachment, and compliance status.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_tracker_revenue" model="fleetone.reporting.report">
+      <field name="name">Tracker Revenue &amp; Utilization</field>
+      <field name="code">tracker_revenue</field>
+      <field name="sequence">80</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Tracker utilization, billable units, expected revenue, actual revenue, and variance.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_meter_history" model="fleetone.reporting.report">
+      <field name="name">Meter History</field>
+      <field name="code">meter_history</field>
+      <field name="sequence">90</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Immutable odometer/hour-meter readings, deltas, source, and validation evidence.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_inventory" model="fleetone.reporting.report">
+      <field name="name">Inventory Valuation &amp; Low Stock</field>
+      <field name="code">inventory</field>
+      <field name="sequence">100</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">On-hand, available stock, valuation, average cost, and replenishment exceptions.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_fluid" model="fleetone.reporting.report">
+      <field name="name">Fluid Consumption</field>
+      <field name="code">fluid</field>
+      <field name="sequence">110</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Fluid usage, meter-normalized consumption, validation, and cost evidence.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_fuel" model="fleetone.reporting.report">
+      <field name="name">Fuel Efficiency &amp; Cost</field>
+      <field name="code">fuel</field>
+      <field name="sequence">120</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Fuel volume, MPG/GPH, anomaly, meter delta, and cost evidence.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_transfer" model="fleetone.reporting.report">
+      <field name="name">Inventory Transfer</field>
+      <field name="code">transfer</field>
+      <field name="sequence">130</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Inventory movement volume and transfer value between controlled locations.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_supplies" model="fleetone.reporting.report">
+      <field name="name">Supplies Issue</field>
+      <field name="code">supplies</field>
+      <field name="sequence">140</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Non-repair inventory issues to employees, units, and departments.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_purchase" model="fleetone.reporting.report">
+      <field name="name">Purchasing</field>
+      <field name="code">purchase</field>
+      <field name="sequence">150</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">FleetOne-managed purchase order quantities, receipts, freight, and value.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_tire" model="fleetone.reporting.report">
+      <field name="name">Tire Lifecycle</field>
+      <field name="code">tire</field>
+      <field name="sequence">160</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Tire life, condition, distance, retread/flat cost, and cost-per-distance evidence.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_pm_due" model="fleetone.reporting.report">
+      <field name="name">Preventive Maintenance Due</field>
+      <field name="code">pm_due</field>
+      <field name="sequence">170</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">PM due/overdue status, meter baselines, and data-quality exceptions.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_tickler" model="fleetone.reporting.report">
+      <field name="name">Tickler Due</field>
+      <field name="code">tickler</field>
+      <field name="sequence">180</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Open inspection findings and future work reminders by due date and severity.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_repair" model="fleetone.reporting.report">
+      <field name="name">Repair Order Analysis</field>
+      <field name="code">repair</field>
+      <field name="sequence">190</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Repair workflow, jobs, parts, labor, vendor, and total cost.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_workshop" model="fleetone.reporting.report">
+      <field name="name">Workshop Performance</field>
+      <field name="code">workshop</field>
+      <field name="sequence">200</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Workshop capacity, planned/actual work, progress, QA, and overdue evidence.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_maintenance" model="fleetone.reporting.report">
+      <field name="name">Maintenance History</field>
+      <field name="code">maintenance</field>
+      <field name="sequence">210</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Historical repair/maintenance cost, downtime, jobs, parts, and labor.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_recall" model="fleetone.reporting.report">
+      <field name="name">Recall Campaign</field>
+      <field name="code">recall</field>
+      <field name="sequence">220</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Recall target coverage, action generation, completion, and overdue units.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_assignment" model="fleetone.reporting.report">
+      <field name="name">Assignment Performance</field>
+      <field name="code">assignment</field>
+      <field name="sequence">230</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Fleet assignment completion, cost estimate, trip linkage, and exception state.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_trip" model="fleetone.reporting.report">
+      <field name="name">Trip Performance</field>
+      <field name="code">trip</field>
+      <field name="sequence">240</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Distance, duration, delay, on-time result, and approved expense.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_payroll_productivity" model="fleetone.reporting.report">
+      <field name="name">Payroll Productivity</field>
+      <field name="code">payroll_productivity</field>
+      <field name="sequence">250</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Accounted/unaccounted hours, productivity, coverage, and payroll cost.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_violation" model="fleetone.reporting.report">
+      <field name="name">Driver Violation</field>
+      <field name="code">violation</field>
+      <field name="sequence">260</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Driver violations, points, cost, severity, fine due dates, and open status.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_tool" model="fleetone.reporting.report">
+      <field name="name">Tool Inventory &amp; Assignment</field>
+      <field name="code">tool</field>
+      <field name="sequence">270</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Tool custody, calibration/maintenance due, condition, and missing/overdue assignments.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_vendor" model="fleetone.reporting.report">
+      <field name="name">Vendor Performance</field>
+      <field name="code">vendor</field>
+      <field name="sequence">280</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Vendor compliance, purchase activity, rating, labor rate, and parts markup.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_contract" model="fleetone.reporting.report">
+      <field name="name">Contract &amp; SLA</field>
+      <field name="code">contract</field>
+      <field name="sequence">290</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Contract value, term, SLA, expiring state, penalties, and covered units.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_insurance_policy" model="fleetone.reporting.report">
+      <field name="name">Insurance Policy</field>
+      <field name="code">insurance_policy</field>
+      <field name="sequence">300</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Policy term, premium, insured value, unpaid premium, and claim exposure.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_insurance_claim" model="fleetone.reporting.report">
+      <field name="name">Insurance Claim</field>
+      <field name="code">insurance_claim</field>
+      <field name="sequence">310</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Claim lifecycle, severity, claimed/paid/outstanding amount, and linked fleet context.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_compliance" model="fleetone.reporting.report">
+      <field name="name">Compliance</field>
+      <field name="code">compliance</field>
+      <field name="sequence">320</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Compliance tasks, violations, incidents, due status, score, and corrective evidence.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+    <record id="report_catalog_alerts" model="fleetone.reporting.report">
+      <field name="name">Alerts &amp; Exceptions</field>
+      <field name="code">alerts</field>
+      <field name="sequence">330</field>
+      <field name="state">active</field>
+      <field name="company_id" eval="False"/>
+      <field name="description">Enterprise alerts by source, severity, age, due date, occurrence, and delivery count.</field>
+      <field name="business_purpose">Read-only governed aggregation over predecessor-owned FleetOne evidence. Source ownership is never duplicated.</field>
+    </record>
+  </data>
+</odoo>

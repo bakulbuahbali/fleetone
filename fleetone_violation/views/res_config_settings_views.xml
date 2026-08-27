@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_violation" model="ir.ui.view">
+        <field name="name">res.config.settings.form.inherit.fleetone.violation</field><field name="model">res.config.settings</field><field name="inherit_id" ref="fleetone_base.res_config_settings_view_form_fleetone"/>
+        <field name="arch" type="xml"><xpath expr="//app[@name='fleetone']" position="inside"><block title="Traffic Violations" groups="fleetone_violation.group_fleetone_violation_manager"><setting string="Fine Due Default"><field name="fleetone_violation_default_fine_due_days"/></setting><setting string="Appeal Window Default"><field name="fleetone_violation_default_appeal_days"/></setting><setting string="Follow-up Activities"><field name="fleetone_violation_followup_enabled"/></setting></block></xpath></field>
+    </record>
+</odoo>

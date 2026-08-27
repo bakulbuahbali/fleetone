@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fleetone_component_fleet_vehicle_view_form_inherit" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.inherit.fleetone.component</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleetone_vehicle.fleet_vehicle_view_form_inherit_fleetone_vehicle"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_installed_components" type="object" class="oe_stat_button" icon="fa-cube"
+                        groups="fleetone_component.group_fleetone_component_user">
+                    <field name="component_installed_count" widget="statinfo" string="Installed Components"/>
+                </button>
+                <button name="action_view_all_related_components" type="object" class="oe_stat_button" icon="fa-cubes"
+                        groups="fleetone_component.group_fleetone_component_user">
+                    <field name="component_total_count" widget="statinfo" string="All Components"/>
+                </button>
+                <button name="action_view_component_events" type="object" class="oe_stat_button" icon="fa-history"
+                        groups="fleetone_component.group_fleetone_component_user">
+                    <field name="component_event_count" widget="statinfo" string="Component Events"/>
+                </button>
+                <button name="action_view_component_meters" type="object" class="oe_stat_button" icon="fa-tachometer"
+                        groups="fleetone_component.group_fleetone_component_user">
+                    <field name="component_meter_count" widget="statinfo" string="Readings"/>
+                </button>
+                <button name="action_view_component_attachments" type="object" class="oe_stat_button" icon="fa-paperclip"
+                        groups="fleetone_component.group_fleetone_component_user">
+                    <field name="component_attachment_count" widget="statinfo" string="Component Files"/>
+                </button>
+            </xpath>
+
+            <xpath expr="//page[@name='fleetone_vehicle_control']" position="after">
+                <page name="components" string="Components" groups="fleetone_component.group_fleetone_component_user">
+                    <group>
+                        <group string="Primary Components (Derived)">
+                            <field name="engine_component_id" options="{'no_create': True}"/>
+                            <field name="transmission_component_id" options="{'no_create': True}"/>
+                            <field name="battery_component_id" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Component Summary">
+                            <field name="component_installed_count"/>
+                            <field name="component_total_count"/>
+                            <field name="component_event_count"/>
+                            <field name="component_meter_count"/>
+                            <field name="component_attachment_count"/>
+                        </group>
+                    </group>
+                    <separator string="Currently Installed"/>
+                    <field name="component_registry_ids" readonly="1">
+                        <list create="0" edit="0" delete="0">
+                            <field name="name"/>
+                            <field name="template_id"/>
+                            <field name="serial_no"/>
+                            <field name="category_id"/>
+                            <field name="state" widget="badge"/>
+                            <field name="warranty_status" widget="badge" optional="show"/>
+                            <button name="action_open_registry" type="object" string="Open" icon="fa-external-link"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="fleetone_component_fleet_vehicle_view_list_inherit" model="ir.ui.view">
+        <field name="name">fleet.vehicle.list.inherit.fleetone.component</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleetone_vehicle.fleet_vehicle_view_tree_inherit_fleetone_vehicle"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="component_installed_count" optional="show" groups="fleetone_component.group_fleetone_component_user"/>
+                <field name="component_total_count" optional="hide" groups="fleetone_component.group_fleetone_component_user"/>
+                <field name="engine_component_id" optional="hide" groups="fleetone_component.group_fleetone_component_user"/>
+                <field name="transmission_component_id" optional="hide" groups="fleetone_component.group_fleetone_component_user"/>
+                <field name="battery_component_id" optional="hide" groups="fleetone_component.group_fleetone_component_user"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="fleetone_component_fleet_vehicle_view_search_inherit" model="ir.ui.view">
+        <field name="name">fleet.vehicle.search.inherit.fleetone.component</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleetone_vehicle.fleet_vehicle_view_search_inherit_fleetone_vehicle"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="engine_component_id" groups="fleetone_component.group_fleetone_component_user"/>
+                <field name="transmission_component_id" groups="fleetone_component.group_fleetone_component_user"/>
+                <field name="battery_component_id" groups="fleetone_component.group_fleetone_component_user"/>
+                <filter name="filter_has_engine_component" string="Has Engine" domain="[('engine_component_id', '!=', False)]"
+                        groups="fleetone_component.group_fleetone_component_user"/>
+                <filter name="filter_has_transmission_component" string="Has Transmission" domain="[('transmission_component_id', '!=', False)]"
+                        groups="fleetone_component.group_fleetone_component_user"/>
+                <filter name="filter_has_battery_component" string="Has Battery" domain="[('battery_component_id', '!=', False)]"
+                        groups="fleetone_component.group_fleetone_component_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

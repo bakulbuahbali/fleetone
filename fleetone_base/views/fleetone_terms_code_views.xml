@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_terms_code_list" model="ir.ui.view">
+        <field name="name">fleetone.terms.code.list</field>
+        <field name="model">fleetone.terms.code</field>
+        <field name="arch" type="xml">
+            <list string="Terms Codes" multi_edit="1" default_order="sequence, code, name">
+                <field name="sequence" widget="handle"/>
+                    <field name="code" optional="show"/>
+                    <field name="name" optional="show"/>
+                    <field name="terms_type" optional="show"/>
+                    <field name="days_due" optional="show"/>
+                    <field name="discount_percent" optional="show"/>
+                    <field name="account_payment_term_id" optional="hide"/>
+                    <field name="is_default_customer" optional="hide"/>
+                    <field name="is_default_vendor" optional="hide"/>
+                    <field name="company_id" optional="hide"/>
+                    <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_terms_code_form" model="ir.ui.view">
+        <field name="name">fleetone.terms.code.form</field>
+        <field name="model">fleetone.terms.code</field>
+        <field name="arch" type="xml">
+            <form string="Terms Code">
+                <header>
+                    <button name="action_merge_master_code_wizard" type="object" string="Replace &amp; Delete" class="btn-secondary" groups="fleetone_base.group_fleetone_manager"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Terms Code name"/></h1>
+                        <div class="o_row"><field name="code" placeholder="Code" class="oe_inline"/></div>
+                    </div>
+                    <group>
+                        <group string="Control">
+                            <field name="active"/>
+                            <field name="sequence"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Business Definition">
+                                    <field name="terms_type"/>
+                                    <field name="days_due"/>
+                                    <field name="days_discount"/>
+                                    <field name="discount_percent"/>
+                                    <field name="grace_days"/>
+                                    <field name="account_payment_term_id"/>
+                                    <field name="is_default_customer"/>
+                                    <field name="is_default_vendor"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Business purpose, policy, and internal notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fleetone_terms_code_search" model="ir.ui.view">
+        <field name="name">fleetone.terms.code.search</field>
+        <field name="model">fleetone.terms.code</field>
+        <field name="arch" type="xml">
+            <search string="Search Terms Codes">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="terms_type"/>
+                    <field name="account_payment_term_id"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <separator/>
+                    <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+                    <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                    <filter name="filter_is_default_customer" string="Is Default Customer" domain="[('is_default_customer', '=', True)]"/>
+                    <filter name="filter_is_default_vendor" string="Is Default Vendor" domain="[('is_default_vendor', '=', True)]"/>
+                    <group>
+                        <filter name="group_terms_type" string="Terms Type" context="{'group_by': 'terms_type'}"/>
+                        <filter name="group_company_id" string="Company Id" context="{'group_by': 'company_id'}"/>
+                    </group>
+            </search>
+        </field>
+    </record>
+</odoo>

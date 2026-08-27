@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_driver_assignment_search" model="ir.ui.view">
+        <field name="name">fleetone.driver.assignment.search</field>
+        <field name="model">fleetone.driver.assignment</field>
+        <field name="arch" type="xml">
+            <search string="Unit / Driver Periods">
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="driver_id"/>
+                <field name="employee_id"/>
+                <field name="assignment_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter name="current" string="Current" domain="[('is_current', '=', True)]"/>
+                <filter name="closed" string="Closed" domain="[('state', '=', 'closed')]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <separator/>
+                <filter name="controlled" string="Controlled Assignment" domain="[('assignment_id', '!=', False)]"/>
+                <filter name="driver_bridge" string="Driver Bridge" domain="[('source', '=', 'driver_bridge')]"/>
+                <group>
+                    <filter name="group_driver" string="Driver" context="{'group_by': 'driver_id'}"/>
+                    <filter name="group_vehicle" string="Unit" context="{'group_by': 'vehicle_id'}"/>
+                    <filter name="group_source" string="Source" context="{'group_by': 'source'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_driver_assignment_list" model="ir.ui.view">
+        <field name="name">fleetone.driver.assignment.list</field>
+        <field name="model">fleetone.driver.assignment</field>
+        <field name="arch" type="xml">
+            <list string="Unit / Driver Periods" create="0" edit="0" delete="0"
+                  decoration-success="state == 'active'"
+                  decoration-muted="state == 'closed'">
+                <field name="name"/>
+                <field name="start_datetime"/>
+                <field name="stop_datetime"/>
+                <field name="vehicle_id"/>
+                <field name="driver_id"/>
+                <field name="employee_id" optional="hide"/>
+                <field name="is_current" optional="hide"/>
+                <field name="assignment_id" optional="show"/>
+                <field name="source" widget="badge"/>
+                <field name="state" widget="badge"/>
+                <field name="start_odometer" optional="hide"/>
+                <field name="stop_odometer" optional="hide"/>
+                <field name="start_hour_meter" optional="hide"/>
+                <field name="stop_hour_meter" optional="hide"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <button name="action_open_assignment" type="object" string="Assignment" icon="fa-external-link" invisible="not assignment_id"/>
+                <button name="action_open_vehicle" type="object" string="Unit" icon="fa-truck"/>
+                <button name="action_open_driver" type="object" string="Driver" icon="fa-user"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_driver_assignment_form" model="ir.ui.view">
+        <field name="name">fleetone.driver.assignment.form</field>
+        <field name="model">fleetone.driver.assignment</field>
+        <field name="arch" type="xml">
+            <form string="Unit / Driver Period" create="0" delete="0">
+                <header>
+                    <button name="action_close" type="object" string="Close Period" class="btn-primary"
+                            groups="fleetone_assignment.group_fleetone_assignment_manager,fleetone_driver.group_driver_manager"
+                            invisible="state != 'active'"/>
+                    <button name="action_reopen" type="object" string="Reopen"
+                            groups="fleetone_assignment.group_fleetone_assignment_manager,fleetone_driver.group_driver_manager"
+                            invisible="state != 'closed' or assignment_id"/>
+                    <button name="action_open_assignment" type="object" string="Open Assignment" invisible="not assignment_id"/>
+                    <button name="action_open_vehicle" type="object" string="Open Unit"/>
+                    <button name="action_open_driver" type="object" string="Open Driver"/>
+                    <field name="state" widget="statusbar" statusbar_visible="active,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_assignment" type="object" class="oe_stat_button" icon="fa-exchange"
+                                invisible="not assignment_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Assignment</span></div>
+                        </button>
+                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck">
+                            <div class="o_stat_info"><span class="o_stat_text">Unit</span></div>
+                        </button>
+                        <button name="action_open_driver" type="object" class="oe_stat_button" icon="fa-user">
+                            <div class="o_stat_info"><span class="o_stat_text">Driver</span></div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Current" bg_color="text-bg-success" invisible="not is_current"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identity">
+                            <field name="vehicle_id" readonly="1"/>
+                            <field name="driver_id" readonly="1"/>
+                            <field name="employee_id" readonly="1"/>
+                            <field name="company_id" readonly="1" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Period">
+                            <field name="start_datetime" readonly="1"/>
+                            <field name="stop_datetime" readonly="1"/>
+                            <field name="start_location_id" readonly="1"/>
+                            <field name="stop_location_id" readonly="1"/>
+                            <field name="source" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Meter Handover" name="meter_handover">
+                            <group>
+                                <group string="Start Snapshot">
+                                    <field name="start_odometer" readonly="1"/>
+                                    <field name="start_hour_meter" readonly="1"/>
+                                </group>
+                                <group string="Stop Snapshot">
+                                    <field name="stop_odometer" readonly="1"/>
+                                    <field name="stop_hour_meter" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Provenance" name="provenance">
+                            <group>
+                                <field name="assignment_id" readonly="1"/>
+                                <field name="assignment_line_id" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Notes &amp; Closure" name="notes">
+                            <group>
+                                <field name="notes" placeholder="Operational notes for this Unit–Driver period..."/>
+                                <field name="close_reason" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_driver_assignment" model="ir.actions.act_window">
+        <field name="name">Unit / Driver Periods</field>
+        <field name="res_model">fleetone.driver.assignment</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_driver_assignment_search"/>
+    </record>
+</odoo>
+

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <menuitem id="menu_fleetone_fuel_root" name="Fuel" parent="fleetone_base.menu_fleetone_root" sequence="38" groups="fleetone_fuel.group_fleetone_fuel_viewer"/>
+  <menuitem id="menu_fleetone_fuel_operations" name="Operations" parent="menu_fleetone_fuel_root" sequence="10" groups="fleetone_fuel.group_fleetone_fuel_user"/>
+  <menuitem id="menu_fleetone_fuel_tickets" name="Fuel Tickets" parent="menu_fleetone_fuel_operations" action="action_fleetone_fuel_ticket" sequence="10"/>
+  <menuitem id="menu_fleetone_fuel_post_tagged" name="Post Tagged Tickets" parent="menu_fleetone_fuel_operations" action="action_fleetone_fuel_post_wizard" sequence="20"/>
+  <menuitem id="menu_fleetone_fuel_pump_import" name="Fuel Pump Interface" parent="menu_fleetone_fuel_operations" action="action_fleetone_fuel_import_pump_wizard" sequence="30" groups="fleetone_fuel.group_fleetone_fuel_integration"/>
+  <menuitem id="menu_fleetone_fuel_infrastructure" name="Fuel Infrastructure" parent="menu_fleetone_fuel_root" sequence="20" groups="fleetone_fuel.group_fleetone_fuel_viewer"/>
+  <menuitem id="menu_fleetone_fuel_tanks" name="Fuel Tanks" parent="menu_fleetone_fuel_infrastructure" action="action_fleetone_fuel_tank" sequence="10"/>
+  <menuitem id="menu_fleetone_fuel_pumps" name="Fuel Pumps" parent="menu_fleetone_fuel_infrastructure" action="action_fleetone_fuel_pump" sequence="20"/>
+  <menuitem id="menu_fleetone_fuel_update_tank" name="Update Tank" parent="menu_fleetone_fuel_infrastructure" action="action_fleetone_fuel_update_tank_wizard" sequence="30" groups="fleetone_fuel.group_fleetone_fuel_manager"/>
+  <menuitem id="menu_fleetone_fuel_history" name="History &amp; Recovery" parent="menu_fleetone_fuel_root" sequence="30"/>
+  <menuitem id="menu_fleetone_fuel_posted" name="Posted Fuel Tickets" parent="menu_fleetone_fuel_history" action="action_fleetone_fuel_posted" sequence="10"/>
+  <menuitem id="menu_fleetone_fuel_receipts" name="Tank Receipts" parent="menu_fleetone_fuel_history" action="action_fleetone_fuel_tank_receipt" sequence="20"/>
+  <menuitem id="menu_fleetone_fuel_import_batches" name="Pump Import Batches" parent="menu_fleetone_fuel_history" action="action_fleetone_fuel_import_batch" sequence="30"/>
+  <menuitem id="menu_fleetone_fuel_recalculate" name="Recalculate Tickets" parent="menu_fleetone_fuel_history" action="action_fleetone_fuel_recalculate_wizard" sequence="40" groups="fleetone_fuel.group_fleetone_fuel_manager"/>
+  <menuitem id="menu_fleetone_fuel_recover" name="Recover Fuel Tickets" parent="menu_fleetone_fuel_history" action="action_fleetone_fuel_recover_wizard" sequence="50" groups="fleetone_fuel.group_fleetone_fuel_manager"/>
+  <menuitem id="menu_fleetone_fuel_recovery_runs" name="Recovery Runs" parent="menu_fleetone_fuel_history" action="action_fleetone_fuel_recovery_run" sequence="60"/>
+  <menuitem id="menu_fleetone_fuel_analysis" name="Fuel Efficiency Analysis" parent="menu_fleetone_fuel_root" action="action_fleetone_fuel_analysis" sequence="40"/>
+  <menuitem id="menu_fleetone_fuel_configuration" name="Configuration" parent="menu_fleetone_fuel_root" sequence="90" groups="fleetone_fuel.group_fleetone_fuel_manager"/>
+  <menuitem id="menu_fleetone_fuel_types" name="Fuel Types" parent="menu_fleetone_fuel_configuration" action="action_fleetone_fuel_type" sequence="10"/>
+  <menuitem id="menu_fleetone_fuel_settings" name="Settings" parent="menu_fleetone_fuel_configuration" action="fleetone_base.action_fleetone_settings" sequence="90"/>
+</odoo>

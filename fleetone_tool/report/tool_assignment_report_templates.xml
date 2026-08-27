@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_tool_assignment_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Tool Custody / Handover</h2>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Reference:</strong> <span t-field="doc.name"/><br/>
+                                <strong>Status:</strong> <span t-field="doc.state"/><br/>
+                                <strong>Company:</strong> <span t-field="doc.company_id"/><br/>
+                                <strong>Responsible:</strong> <span t-field="doc.responsible_user_id"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Employee:</strong> <span t-field="doc.employee_id"/><br/>
+                                <strong>Unit:</strong> <span t-field="doc.vehicle_id"/><br/>
+                                <strong>Driver:</strong> <span t-field="doc.driver_id"/><br/>
+                                <strong>Tool Kit:</strong> <span t-field="doc.tool_kit_id"/>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Planned Issue:</strong> <span t-field="doc.planned_issue_datetime"/><br/>
+                                <strong>Issued:</strong> <span t-field="doc.issue_datetime"/><br/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Expected Return:</strong> <span t-field="doc.expected_return_datetime"/><br/>
+                                <strong>Closed / Returned:</strong> <span t-field="doc.return_datetime"/>
+                            </div>
+                        </div>
+
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Tool</th><th>Serial / Asset</th><th>Issue</th><th>Return</th><th>Condition</th><th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="doc.line_ids" t-as="line">
+                                    <td><span t-field="line.tool_inventory_id"/></td>
+                                    <td><span t-field="line.serial_number_snapshot"/></td>
+                                    <td><span t-field="line.issue_datetime"/></td>
+                                    <td><span t-field="line.return_datetime"/></td>
+                                    <td><span t-field="line.return_condition"/></td>
+                                    <td><span t-field="line.state"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="mt-3" t-if="doc.notes">
+                            <strong>Instructions / Custody Notes</strong>
+                            <div t-field="doc.notes"/>
+                        </div>
+                        <div class="mt-3" t-if="doc.handover_note">
+                            <strong>Handover / Return Notes</strong>
+                            <div t-field="doc.handover_note"/>
+                        </div>
+
+                        <div class="row mt-5">
+                            <div class="col-6 text-center">
+                                <div style="height:55px;"/>
+                                <div>______________________________</div>
+                                <div>Custodian / Receiver</div>
+                            </div>
+                            <div class="col-6 text-center">
+                                <div style="height:55px;"/>
+                                <div>______________________________</div>
+                                <div>Issuer / FleetOne Representative</div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

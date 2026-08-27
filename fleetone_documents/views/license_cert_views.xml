@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_driver_license_form_inherit_documents" model="ir.ui.view">
+        <field name="name">fleetone.driver.license.form.inherit.documents</field>
+        <field name="model">fleetone.driver.license</field>
+        <field name="inherit_id" ref="fleetone_license_cert.view_fleetone_driver_license_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_fleetone_documents" type="object" class="oe_stat_button"
+                        icon="fa-files-o" groups="fleetone_documents.group_document_user">
+                    <field name="fleetone_document_count" widget="statinfo" string="Documents"/>
+                </button>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <div class="d-flex gap-2 mt-2" groups="fleetone_documents.group_document_user">
+                    <button name="action_create_fleetone_document" type="object"
+                            string="Add Digital Evidence" class="btn-secondary"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_driver_certification_form_inherit_documents" model="ir.ui.view">
+        <field name="name">fleetone.driver.certification.form.inherit.documents</field>
+        <field name="model">fleetone.driver.certification</field>
+        <field name="inherit_id" ref="fleetone_license_cert.view_fleetone_driver_certification_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_fleetone_documents" type="object" class="oe_stat_button"
+                        icon="fa-files-o" groups="fleetone_documents.group_document_user">
+                    <field name="fleetone_document_count" widget="statinfo" string="Documents"/>
+                </button>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <div class="d-flex gap-2 mt-2" groups="fleetone_documents.group_document_user">
+                    <button name="action_create_fleetone_document" type="object"
+                            string="Add Digital Evidence" class="btn-secondary"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_driver_medical_form_inherit_documents" model="ir.ui.view">
+        <field name="name">fleetone.driver.medical.form.inherit.documents</field>
+        <field name="model">fleetone.driver.medical</field>
+        <field name="inherit_id" ref="fleetone_license_cert.view_fleetone_driver_medical_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_fleetone_documents" type="object" class="oe_stat_button"
+                        icon="fa-files-o" groups="fleetone_documents.group_document_user">
+                    <field name="fleetone_document_count" widget="statinfo" string="Documents"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="fleetone_medical_documents" string="Digital Documents"
+                      groups="fleetone_documents.group_document_user">
+                    <group>
+                        <field name="documents_document_ref_id"/>
+                        <button name="action_create_fleetone_document" type="object"
+                                string="Add Digital Evidence" class="btn-primary"/>
+                    </group>
+                    <field name="fleetone_document_ids" readonly="1">
+                        <list create="0" edit="0" delete="0">
+                            <field name="doc_no"/>
+                            <field name="name"/>
+                            <field name="valid_to"/>
+                            <field name="compliance_state" widget="badge"/>
+                            <button name="action_open_latest_attachment" type="object"
+                                    string="Open File" icon="fa-paperclip"
+                                    invisible="not latest_attachment_id"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_driver_training_form_inherit_documents" model="ir.ui.view">
+        <field name="name">fleetone.driver.training.form.inherit.documents</field>
+        <field name="model">fleetone.driver.training</field>
+        <field name="inherit_id" ref="fleetone_license_cert.view_fleetone_driver_training_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_fleetone_documents" type="object" class="oe_stat_button"
+                        icon="fa-files-o" groups="fleetone_documents.group_document_user">
+                    <field name="fleetone_document_count" widget="statinfo" string="Documents"/>
+                </button>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <div class="d-flex gap-2 mt-2" groups="fleetone_documents.group_document_user">
+                    <button name="action_create_fleetone_document" type="object"
+                            string="Add Digital Evidence" class="btn-secondary"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

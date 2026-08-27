@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_vehicle_picture_list" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.picture.list</field><field name="model">fleetone.vehicle.picture</field>
+        <field name="arch" type="xml">
+            <list string="Unit Pictures" default_order="date_taken desc">
+                <field name="picture_code"/><field name="vehicle_id"/><field name="name"/><field name="picture_type"/><field name="date_taken"/><field name="taken_by_id" optional="hide"/><field name="company_id" optional="hide"/><field name="active" optional="show"/>
+                <button name="action_open_picture" type="object" string="Open" icon="fa-external-link"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_fleetone_vehicle_picture_form" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.picture.form</field><field name="model">fleetone.vehicle.picture</field>
+        <field name="arch" type="xml">
+            <form string="Unit Picture">
+                <header><button name="action_open_picture" type="object" string="Open Record" class="btn-secondary"/></header>
+                <sheet>
+                    <group><group><field name="picture_code" readonly="1"/><field name="vehicle_id"/><field name="name"/><field name="picture_type"/><field name="date_taken"/></group><group><field name="image_1920" widget="image" class="oe_avatar"/><field name="taken_by_id"/><field name="company_id" readonly="1"/><field name="active"/></group></group>
+                    <group string="Description"><field name="description" placeholder="Accident damage, inspection evidence, handover condition, or other context..."/></group>
+                </sheet><chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_fleetone_vehicle_picture_search" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.picture.search</field><field name="model">fleetone.vehicle.picture</field>
+        <field name="arch" type="xml">
+            <search string="Search Unit Pictures">
+                <field name="picture_code"/><field name="vehicle_id"/><field name="name"/><field name="picture_type"/><field name="date_taken"/><field name="company_id"/>
+                <filter name="damage" string="Damage / Accident" domain="[('picture_type','=','damage')]"/>
+                <filter name="inspection" string="Inspection" domain="[('picture_type','=','inspection')]"/>
+                <separator/><filter name="group_vehicle" string="Unit" context="{'group_by':'vehicle_id'}"/><filter name="group_type" string="Type" context="{'group_by':'picture_type'}"/><filter name="group_company" string="Company" context="{'group_by':'company_id'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_fleetone_vehicle_picture" model="ir.actions.act_window">
+        <field name="name">Unit Pictures</field><field name="res_model">fleetone.vehicle.picture</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_fleetone_vehicle_picture_search"/>
+    </record>
+</odoo>

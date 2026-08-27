@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ============================================================= -->
+        <!--  FleetOne Sequences (Global / Company-agnostic)               -->
+        <!--  Target: Odoo 19 CE                                           -->
+        <!-- ============================================================= -->
+
+        <!-- Vehicle Code -->
+        <record id="seq_fleetone_vehicle_code" model="ir.sequence">
+            <field name="name">FleetOne Vehicle Code</field>
+            <field name="code">fleetone.vehicle.code</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">VEH/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Driver Code -->
+        <record id="seq_fleetone_driver_code" model="ir.sequence">
+            <field name="name">FleetOne Driver Code</field>
+            <field name="code">fleetone.driver.code</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">DRV/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Repair Order -->
+        <record id="seq_fleetone_ro_code" model="ir.sequence">
+            <field name="name">FleetOne Repair Order</field>
+            <field name="code">fleetone.ro.code</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">RO/%(year)s/</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- PM Schedule -->
+        <record id="seq_fleetone_pm_code" model="ir.sequence">
+            <field name="name">FleetOne PM Schedule</field>
+            <field name="code">fleetone.pm.code</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">PM/%(year)s/</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Fluid / Fuel Ticket -->
+        <record id="seq_fleetone_ticket_code" model="ir.sequence">
+            <field name="name">FleetOne Fluid/Fuel Ticket</field>
+            <field name="code">fleetone.ticket.code</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">TKT/%(year)s/</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Component -->
+        <record id="seq_fleetone_component_code" model="ir.sequence">
+            <field name="name">FleetOne Component</field>
+            <field name="code">fleetone.component.code</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">CMP/%(year)s/</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Tire -->
+        <record id="seq_fleetone_tire_code" model="ir.sequence">
+            <field name="name">FleetOne Tire ID</field>
+            <field name="code">fleetone.tire.code</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">TIRE/%(year)s/</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Tool -->
+        <record id="seq_fleetone_tool_code" model="ir.sequence">
+            <field name="name">FleetOne Tool ID</field>
+            <field name="code">fleetone.tool.code</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">TOOL/%(year)s/</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="active">True</field>
+        </record>
+
+    </data>
+</odoo>

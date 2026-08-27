@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_driver_note_list" model="ir.ui.view">
+        <field name="name">fleetone.driver.note.list</field>
+        <field name="model">fleetone.driver.note</field>
+        <field name="arch" type="xml">
+            <list string="Driver Notes">
+                <field name="note_date"/>
+                <field name="driver_id"/>
+                <field name="note_type" widget="badge"/>
+                <field name="subject"/>
+                <field name="author_id"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <button name="action_open_driver" type="object" string="Driver" icon="fa-user"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_driver_note_search" model="ir.ui.view">
+        <field name="name">fleetone.driver.note.search</field>
+        <field name="model">fleetone.driver.note</field>
+        <field name="arch" type="xml">
+            <search string="Search Driver Notes">
+                <field name="driver_id"/>
+                <field name="subject"/>
+                <field name="note"/>
+                <field name="author_id"/>
+                <field name="note_type"/>
+                <filter name="filter_safety" string="Safety" domain="[('note_type','=','safety')]"/>
+                <filter name="filter_compliance" string="Compliance" domain="[('note_type','=','compliance')]"/>
+                <group>
+                    <filter name="group_driver" string="Driver" context="{'group_by':'driver_id'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by':'note_type'}"/>
+                    <filter name="group_author" string="Author" context="{'group_by':'author_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_driver_note_form" model="ir.ui.view">
+        <field name="name">fleetone.driver.note.form</field>
+        <field name="model">fleetone.driver.note</field>
+        <field name="arch" type="xml">
+            <form string="Driver Note">
+                <header>
+                    <button name="action_open_driver" type="object" string="Open Driver"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="driver_id"/>
+                            <field name="note_date"/>
+                            <field name="note_type"/>
+                        </group>
+                        <group>
+                            <field name="author_id" readonly="1"/>
+                            <field name="company_id" readonly="1" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="subject"/>
+                        <field name="note" nolabel="1"/>
+                        <field name="attachment_ids" widget="many2many_binary"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_driver_notes" model="ir.actions.act_window">
+        <field name="name">Driver Notes</field>
+        <field name="res_model">fleetone.driver.note</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_driver_note_search"/>
+    </record>
+</odoo>

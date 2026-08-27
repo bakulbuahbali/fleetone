@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_report_recall_brief" model="ir.actions.report">
+    <field name="name">Recall Brief</field>
+    <field name="model">fleetone.recall.campaign</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">fleetone_recall.report_recall_brief</field>
+    <field name="report_file">fleetone_recall.report_recall_brief</field>
+    <field name="binding_model_id" ref="model_fleetone_recall_campaign"/>
+    <field name="binding_type">report</field>
+  </record>
+
+  <record id="action_report_recall_progress" model="ir.actions.report">
+    <field name="name">Recall Progress</field>
+    <field name="model">fleetone.recall.campaign</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">fleetone_recall.report_recall_progress</field>
+    <field name="report_file">fleetone_recall.report_recall_progress</field>
+    <field name="binding_model_id" ref="model_fleetone_recall_campaign"/>
+    <field name="binding_type">report</field>
+  </record>
+</odoo>

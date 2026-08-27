@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fleetone_payroll_time_root" name="Payroll Time" parent="fleetone_base.menu_fleetone_root" sequence="280" groups="fleetone_payroll_time.group_fleetone_payroll_time_viewer"/>
+    <menuitem id="menu_payroll_period" name="Payroll Periods" parent="menu_fleetone_payroll_time_root" action="action_payroll_period" sequence="10"/>
+    <menuitem id="menu_payroll_entries" name="Payroll Time Entries" parent="menu_fleetone_payroll_time_root" action="action_payroll_time_line" sequence="20"/>
+    <menuitem id="menu_driver_time" name="Time Tracker" parent="menu_fleetone_payroll_time_root" action="action_driver_time" sequence="30"/>
+    <menuitem id="menu_productivity" name="Mechanic Productivity" parent="menu_fleetone_payroll_time_root" action="action_payroll_productivity" sequence="40"/>
+    <menuitem id="menu_payroll_audit" name="Audit Events" parent="menu_fleetone_payroll_time_root" action="action_payroll_event" sequence="80" groups="fleetone_payroll_time.group_fleetone_payroll_time_auditor"/>
+    <menuitem id="menu_payroll_config" name="Configuration" parent="menu_fleetone_payroll_time_root" sequence="90" groups="fleetone_payroll_time.group_fleetone_payroll_time_manager"/>
+    <menuitem id="menu_payroll_reasons" name="Time Reasons" parent="menu_payroll_config" action="action_payroll_reason" sequence="10"/>
+</odoo>

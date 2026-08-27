@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_class_code_list" model="ir.ui.view">
+        <field name="name">fleetone.class.code.list</field>
+        <field name="model">fleetone.class.code</field>
+        <field name="arch" type="xml">
+            <list string="Class Codes" multi_edit="1" default_order="sequence, code, name">
+                <field name="sequence" widget="handle"/>
+                    <field name="code" optional="show"/>
+                    <field name="name" optional="show"/>
+                    <field name="class_type" optional="show"/>
+                    <field name="default_pm_group_id" optional="show"/>
+                    <field name="default_gvw" optional="show"/>
+                    <field name="default_axle_count" optional="hide"/>
+                    <field name="is_default" optional="hide"/>
+                    <field name="company_id" optional="hide"/>
+                    <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_class_code_form" model="ir.ui.view">
+        <field name="name">fleetone.class.code.form</field>
+        <field name="model">fleetone.class.code</field>
+        <field name="arch" type="xml">
+            <form string="Class Code">
+                <header>
+                    <button name="action_merge_master_code_wizard" type="object" string="Replace &amp; Delete" class="btn-secondary" groups="fleetone_base.group_fleetone_manager"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Class Code name"/></h1>
+                        <div class="o_row"><field name="code" placeholder="Code" class="oe_inline"/></div>
+                    </div>
+                    <group>
+                        <group string="Control">
+                            <field name="active"/>
+                            <field name="sequence"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Business Definition">
+                                    <field name="class_type"/>
+                                    <field name="default_pm_group_id"/>
+                                    <field name="default_gvw"/>
+                                    <field name="default_axle_count"/>
+                                    <field name="is_default"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Business purpose, policy, and internal notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fleetone_class_code_search" model="ir.ui.view">
+        <field name="name">fleetone.class.code.search</field>
+        <field name="model">fleetone.class.code</field>
+        <field name="arch" type="xml">
+            <search string="Search Class Codes">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="class_type"/>
+                    <field name="default_pm_group_id"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <separator/>
+                    <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+                    <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                    <filter name="filter_is_default" string="Is Default" domain="[('is_default', '=', True)]"/>
+                    <group>
+                        <filter name="group_class_type" string="Class Type" context="{'group_by': 'class_type'}"/>
+                        <filter name="group_default_pm_group_id" string="Default Pm Group Id" context="{'group_by': 'default_pm_group_id'}"/>
+                        <filter name="group_company_id" string="Company Id" context="{'group_by': 'company_id'}"/>
+                    </group>
+            </search>
+        </field>
+    </record>
+</odoo>

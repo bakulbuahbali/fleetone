@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_fleetone_fluid" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.fleetone.fluid</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="fleetone_base.res_config_settings_view_form_fleetone"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='fleetone']" position="inside">
+                <block title="Fluid Management" groups="fleetone_fluid.group_fleetone_fluid_manager">
+                    <setting id="fleetone_fluid_stock_locations" string="Fluid Stock Issue Locations" help="Choose the default managed Inventory source and the non-internal Odoo destination that represents consumed fluid.">
+                        <field name="fleetone_fluid_default_source_location_id"/>
+                        <field name="fleetone_fluid_consumption_location_id"/>
+                    </setting>
+                    <setting id="fleetone_fluid_cost_default" string="Default Fluid Cost Code">
+                        <field name="fleetone_fluid_default_cost_code_id"/>
+                    </setting>
+                    <setting id="fleetone_fluid_meter_policy" string="Meter Evidence">
+                        <field name="fleetone_fluid_require_meter"/>
+                        <field name="fleetone_fluid_post_meter_reading"/>
+                    </setting>
+                    <setting id="fleetone_fluid_stock_policy" string="Stock &amp; Outlier Controls">
+                        <field name="fleetone_fluid_prevent_negative_stock"/>
+                        <field name="fleetone_fluid_block_quantity_outlier"/>
+                        <field name="fleetone_fluid_block_consumption_outlier"/>
+                    </setting>
+                    <setting id="fleetone_fluid_review_policy" string="Pending Review">
+                        <field name="fleetone_fluid_stale_review_days"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

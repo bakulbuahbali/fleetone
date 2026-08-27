@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_tracker_history_form_inherit_meter" model="ir.ui.view">
+        <field name="name">fleetone.tracker.history.form.inherit.meter</field>
+        <field name="model">fleetone.tracker.history</field>
+        <field name="inherit_id" ref="fleetone_tracker.view_fleetone_tracker_history_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_validate_meter_bridge" type="object" string="Validate Meter"
+                        invisible="not meter_bridge_enabled" groups="fleetone_meter.group_fleetone_meter_user"/>
+                <button name="action_create_meter_reading_from_tracker" type="object" string="Create Meter Reading"
+                        class="btn-secondary" invisible="state != 'closed' or meter_reading_id"
+                        groups="fleetone_meter.group_fleetone_meter_user"/>
+            </xpath>
+            <xpath expr="//div[contains(@class, 'oe_title')]" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_open_meter_reading" type="object" class="oe_stat_button" icon="fa-tachometer"
+                            invisible="not meter_reading_id" groups="fleetone_meter.group_fleetone_meter_user">
+                        <div class="o_stat_info"><span class="o_stat_text">Meter Reading</span></div>
+                    </button>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="fleetone_tracker_meter_bridge" string="Meter Bridge" groups="fleetone_meter.group_fleetone_meter_user">
+                    <group>
+                        <group string="Authoritative Meter Link">
+                            <field name="meter_bridge_enabled"/>
+                            <field name="meter_reading_id" readonly="1"/>
+                            <field name="meter_log_reference" readonly="1"/>
+                        </group>
+                        <group string="Validation">
+                            <field name="meter_validation_state" widget="badge" readonly="1"/>
+                            <field name="meter_delta_variance" readonly="1"/>
+                            <field name="meter_validation_note" readonly="1"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        Tracker meter values remain transfer evidence. Posted authoritative history is owned by FleetOne Meter.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

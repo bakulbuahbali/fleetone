@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Original action XML IDs preserved. -->
+        <record id="action_component_category" model="ir.actions.act_window">
+            <field name="name">Component Categories</field>
+            <field name="res_model">fleetone.component.category</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_fleetone_component_category_search"/>
+        </record>
+        <record id="action_component_brand" model="ir.actions.act_window">
+            <field name="name">Component Brands</field>
+            <field name="res_model">fleetone.component.brand</field>
+            <field name="view_mode">list,form,kanban</field>
+            <field name="search_view_id" ref="view_fleetone_component_brand_search"/>
+        </record>
+        <record id="action_fleetone_component_registry" model="ir.actions.act_window">
+            <field name="name">Component Registry</field>
+            <field name="res_model">fleetone.component.registry</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_fleetone_component_registry_search"/>
+            <field name="context">{'search_default_active': 1}</field>
+        </record>
+
+        <menuitem id="menu_fleetone_component_root" name="Components"
+                  parent="fleetone_base.menu_fleetone_root" sequence="100"
+                  groups="fleetone_component.group_fleetone_component_user"/>
+
+        <menuitem id="menu_fleetone_component_operations" name="Operations"
+                  parent="menu_fleetone_component_root" sequence="10"/>
+        <menuitem id="component_registry_menu_act" name="Component Registry"
+                  parent="menu_fleetone_component_operations" action="action_fleetone_component_registry" sequence="10"/>
+        <menuitem id="component_event_menu_act" name="Lifecycle &amp; Service Events"
+                  parent="menu_fleetone_component_operations" action="fleetone_component_event_action" sequence="20"/>
+        <menuitem id="component_meter_menu_act" name="Component Readings"
+                  parent="menu_fleetone_component_operations" action="fleetone_component_meter_action" sequence="30"/>
+        <menuitem id="component_attachment_menu_act" name="Component Documents"
+                  parent="menu_fleetone_component_operations" action="fleetone_component_attachment_action" sequence="40"/>
+
+        <menuitem id="menu_fleetone_component_configuration" name="Configuration"
+                  parent="menu_fleetone_component_root" sequence="20"
+                  groups="fleetone_component.group_fleetone_component_manager"/>
+        <menuitem id="component_category_menu_act" name="Component Categories"
+                  parent="menu_fleetone_component_configuration" action="action_component_category" sequence="10"/>
+        <menuitem id="component_brand_menu_act" name="Component Brands"
+                  parent="menu_fleetone_component_configuration" action="action_component_brand" sequence="20"/>
+        <menuitem id="component_model_menu_act" name="Component Models"
+                  parent="menu_fleetone_component_configuration" action="action_fleetone_component_model" sequence="30"/>
+        <menuitem id="component_template_menu_act" name="Component Codes / Templates"
+                  parent="menu_fleetone_component_configuration" action="action_fleetone_component_template" sequence="40"/>
+        <menuitem id="component_warranty_menu_act" name="Warranty Policies"
+                  parent="menu_fleetone_component_configuration" action="fleetone_component_warranty_action" sequence="50"/>
+
+        <!-- Original analysis menu XML IDs retained, grouped under a dedicated node. -->
+        <menuitem id="menu_fleetone_component_analysis" name="Operational Analysis"
+                  parent="menu_fleetone_component_root" sequence="30"/>
+        <menuitem id="component_event_analysis_menu_act" name="Event Analysis"
+                  parent="menu_fleetone_component_analysis" action="fleetone_component_event_analysis_action" sequence="10"/>
+        <menuitem id="component_registry_analysis_menu_act" name="Registry Analysis"
+                  parent="menu_fleetone_component_analysis" action="fleetone_component_registry_analysis_action" sequence="20"/>
+        <menuitem id="component_meter_analysis_menu_act" name="Reading Analysis"
+                  parent="menu_fleetone_component_analysis" action="fleetone_component_meter_analysis_action" sequence="30"/>
+        <menuitem id="component_attachment_analysis_menu_act" name="Document Analysis"
+                  parent="menu_fleetone_component_analysis" action="fleetone_component_attachment_analysis_action" sequence="40"/>
+    </data>
+</odoo>

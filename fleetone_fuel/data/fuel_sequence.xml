@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_fleetone_fuel_ticket" model="ir.sequence"><field name="name">FleetOne Fuel Ticket</field><field name="code">fleetone.fuel.ticket</field><field name="prefix">FUEL/%(year)s/</field><field name="padding">6</field><field name="company_id" eval="False"/></record>
+    <record id="seq_fleetone_fuel_tank_receipt" model="ir.sequence"><field name="name">FleetOne Fuel Tank Receipt</field><field name="code">fleetone.fuel.tank.receipt</field><field name="prefix">FTR/%(year)s/</field><field name="padding">6</field><field name="company_id" eval="False"/></record>
+    <record id="seq_fleetone_fuel_import_batch" model="ir.sequence"><field name="name">FleetOne Fuel Pump Import</field><field name="code">fleetone.fuel.import.batch</field><field name="prefix">FIMP/%(year)s/</field><field name="padding">5</field><field name="company_id" eval="False"/></record>
+    <record id="seq_fleetone_fuel_recovery" model="ir.sequence"><field name="name">FleetOne Fuel Recovery</field><field name="code">fleetone.fuel.recovery</field><field name="prefix">FREC/%(year)s/</field><field name="padding">5</field><field name="company_id" eval="False"/></record>
+</odoo>

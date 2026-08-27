@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_fleetone_trip" model="ir.sequence">
+            <field name="name">FleetOne Trip</field>
+            <field name="code">fleetone.trip</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">TRIP/%(year)s/</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="active">True</field>
+        </record>
+        <record id="seq_fleetone_trip_inspection" model="ir.sequence">
+            <field name="name">FleetOne Trip Inspection</field>
+            <field name="code">fleetone.trip.inspection</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">TINS/%(year)s/</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_reporting_kpi_refresh_wizard_form" model="ir.ui.view"><field name="name">fleetone.reporting.kpi.refresh.wizard.form</field><field name="model">fleetone.reporting.kpi.refresh.wizard</field><field name="arch" type="xml"><form string="Refresh KPI Snapshots"><group><field name="company_id"/><field name="snapshot_date"/><field name="kpi_ids" widget="many2many_tags" placeholder="Leave empty to refresh all applicable KPIs"/></group><footer><button name="action_refresh" type="object" string="Refresh Snapshots" class="btn-primary"/><button string="Cancel" special="cancel" class="btn-secondary"/></footer></form></field></record>
+  <record id="action_reporting_kpi_refresh_wizard" model="ir.actions.act_window"><field name="name">Refresh KPI Snapshots</field><field name="res_model">fleetone.reporting.kpi.refresh.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>
+</odoo>

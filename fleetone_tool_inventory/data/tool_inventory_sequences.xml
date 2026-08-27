@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data noupdate="1">
+    <record id="seq_tool_inventory" model="ir.sequence"><field name="name">FleetOne Tool Inventory</field><field name="code">fleetone.tool.inventory</field><field name="prefix">TOOL/%(year)s/</field><field name="padding">6</field></record>
+    <record id="seq_tool_movement" model="ir.sequence"><field name="name">FleetOne Tool Movement</field><field name="code">fleetone.tool.movement</field><field name="prefix">TMV/%(year)s/</field><field name="padding">6</field></record>
+    <record id="seq_tool_inspection" model="ir.sequence"><field name="name">FleetOne Tool Inspection</field><field name="code">fleetone.tool.inspection</field><field name="prefix">TIN/%(year)s/</field><field name="padding">6</field></record>
+    <record id="seq_tool_calibration" model="ir.sequence"><field name="name">FleetOne Tool Calibration</field><field name="code">fleetone.tool.calibration</field><field name="prefix">TCL/%(year)s/</field><field name="padding">6</field></record>
+    <record id="seq_tool_count" model="ir.sequence"><field name="name">FleetOne Tool Physical Count</field><field name="code">fleetone.tool.count</field><field name="prefix">TPC/%(year)s/</field><field name="padding">6</field></record>
+</data></odoo>

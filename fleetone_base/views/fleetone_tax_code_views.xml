@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_tax_code_list" model="ir.ui.view">
+        <field name="name">fleetone.tax.code.list</field>
+        <field name="model">fleetone.tax.code</field>
+        <field name="arch" type="xml">
+            <list string="Tax Codes" multi_edit="1" default_order="sequence, code, name">
+                <field name="sequence" widget="handle"/>
+                    <field name="code" optional="show"/>
+                    <field name="name" optional="show"/>
+                    <field name="tax_scope" optional="show"/>
+                    <field name="jurisdiction" optional="show"/>
+                    <field name="tax_rate" optional="show"/>
+                    <field name="price_includes_tax" optional="hide"/>
+                    <field name="account_id" optional="hide"/>
+                    <field name="company_id" optional="hide"/>
+                    <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_tax_code_form" model="ir.ui.view">
+        <field name="name">fleetone.tax.code.form</field>
+        <field name="model">fleetone.tax.code</field>
+        <field name="arch" type="xml">
+            <form string="Tax Code">
+                <header>
+                    <button name="action_merge_master_code_wizard" type="object" string="Replace &amp; Delete" class="btn-secondary" groups="fleetone_base.group_fleetone_manager"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Tax Code name"/></h1>
+                        <div class="o_row"><field name="code" placeholder="Code" class="oe_inline"/></div>
+                    </div>
+                    <group>
+                        <group string="Control">
+                            <field name="active"/>
+                            <field name="sequence"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Business Definition">
+                                    <field name="tax_scope"/>
+                                    <field name="jurisdiction"/>
+                                    <field name="tax_rate"/>
+                                    <field name="price_includes_tax"/>
+                                    <field name="apply_to_labor"/>
+                                    <field name="apply_to_parts"/>
+                                    <field name="apply_to_tire"/>
+                                    <field name="apply_to_fluid"/>
+                                    <field name="apply_to_misc"/>
+                                    <field name="account_id"/>
+                                    <field name="show_on_dashboard"/>
+                                    <field name="color"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Business purpose, policy, and internal notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fleetone_tax_code_search" model="ir.ui.view">
+        <field name="name">fleetone.tax.code.search</field>
+        <field name="model">fleetone.tax.code</field>
+        <field name="arch" type="xml">
+            <search string="Search Tax Codes">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="tax_scope"/>
+                    <field name="jurisdiction"/>
+                    <field name="account_id"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <separator/>
+                    <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+                    <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                    <filter name="filter_price_includes_tax" string="Price Includes Tax" domain="[('price_includes_tax', '=', True)]"/>
+                    <filter name="filter_apply_to_labor" string="Apply To Labor" domain="[('apply_to_labor', '=', True)]"/>
+                    <filter name="filter_apply_to_parts" string="Apply To Parts" domain="[('apply_to_parts', '=', True)]"/>
+                    <filter name="filter_apply_to_tire" string="Apply To Tire" domain="[('apply_to_tire', '=', True)]"/>
+                    <filter name="filter_apply_to_fluid" string="Apply To Fluid" domain="[('apply_to_fluid', '=', True)]"/>
+                    <filter name="filter_apply_to_misc" string="Apply To Misc" domain="[('apply_to_misc', '=', True)]"/>
+                    <filter name="filter_show_on_dashboard" string="Show On Dashboard" domain="[('show_on_dashboard', '=', True)]"/>
+                    <group>
+                        <filter name="group_tax_scope" string="Tax Scope" context="{'group_by': 'tax_scope'}"/>
+                        <filter name="group_jurisdiction" string="Jurisdiction" context="{'group_by': 'jurisdiction'}"/>
+                        <filter name="group_company_id" string="Company Id" context="{'group_by': 'company_id'}"/>
+                    </group>
+            </search>
+        </field>
+    </record>
+</odoo>

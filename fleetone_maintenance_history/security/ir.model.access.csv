@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mh_history_viewer,maintenance.history.viewer,model_fleetone_maintenance_history,group_fleetone_mh_viewer,1,0,0,0
+access_mh_job_viewer,maintenance.history.job.viewer,model_fleetone_maintenance_history_job,group_fleetone_mh_viewer,1,0,0,0
+access_mh_labor_viewer,maintenance.history.labor.viewer,model_fleetone_maintenance_history_labor,group_fleetone_mh_viewer,1,0,0,0
+access_mh_part_viewer,maintenance.history.part.viewer,model_fleetone_maintenance_history_part,group_fleetone_mh_viewer,1,0,0,0
+access_mh_saved_filter_analyst,maintenance.history.saved.filter.analyst,model_fleetone_maintenance_history_saved_filter,group_fleetone_mh_analyst,1,1,1,1
+access_mh_filter_wizard_analyst,maintenance.history.filter.wizard.analyst,model_fleetone_maintenance_history_filter_wizard,group_fleetone_mh_analyst,1,1,1,1
+access_mh_bulk_print_wizard_analyst,maintenance.history.bulk.print.wizard.analyst,model_fleetone_maintenance_history_bulk_print_wizard,group_fleetone_mh_analyst,1,1,1,1

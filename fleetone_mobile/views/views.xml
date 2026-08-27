@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="fleetone_mobile.list">
+      <field name="name">fleetone_mobile list</field>
+      <field name="model">fleetone_mobile.fleetone_mobile</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </list>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="fleetone_mobile.action_window">
+      <field name="name">fleetone_mobile window</field>
+      <field name="res_model">fleetone_mobile.fleetone_mobile</field>
+      <field name="view_mode">list,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="fleetone_mobile.action_server">
+      <field name="name">fleetone_mobile server</field>
+      <field name="model_id" ref="model_fleetone_mobile_fleetone_mobile"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "list,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="fleetone_mobile" id="fleetone_mobile.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="fleetone_mobile.menu_1" parent="fleetone_mobile.menu_root"/>
+    <menuitem name="Menu 2" id="fleetone_mobile.menu_2" parent="fleetone_mobile.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="fleetone_mobile.menu_1_list" parent="fleetone_mobile.menu_1"
+              action="fleetone_mobile.action_window"/>
+    <menuitem name="Server to list" id="fleetone_mobile" parent="fleetone_mobile.menu_2"
+              action="fleetone_mobile.action_server"/>
+-->
+  </data>
+</odoo>

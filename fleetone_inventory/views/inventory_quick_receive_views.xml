@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_inventory_quick_receive_list" model="ir.ui.view">
+        <field name="name">fleetone.inventory.quick.receive.list</field>
+        <field name="model">fleetone.inventory.quick.receive</field>
+        <field name="arch" type="xml">
+            <list string="Quick Receipts" decoration-success="state == 'posted'" decoration-warning="state == 'waiting_stock'" decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="transaction_date"/>
+                <field name="vendor_id"/>
+                <field name="location_dest_id"/>
+                <field name="vendor_reference" optional="show"/>
+                <field name="untaxed_amount" optional="show" sum="Untaxed"/>
+                <field name="tax_amount" optional="hide" sum="Tax"/>
+                <field name="freight_amount" optional="hide" sum="Freight"/>
+                <field name="total_amount" optional="show" sum="Total"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_inventory_quick_receive_search" model="ir.ui.view">
+        <field name="name">fleetone.inventory.quick.receive.search</field>
+        <field name="model">fleetone.inventory.quick.receive</field>
+        <field name="arch" type="xml">
+            <search string="Search Quick Receipts">
+                <field name="name"/>
+                <field name="vendor_id"/>
+                <field name="location_dest_id"/>
+                <field name="vendor_reference"/>
+                <field name="responsible_user_id"/>
+                <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
+                <filter name="waiting_stock" string="Waiting for Stock" domain="[('state','=','waiting_stock')]"/>
+                <filter name="posted" string="Posted" domain="[('state','=','posted')]"/>
+                <filter name="cancelled" string="Cancelled" domain="[('state','=','cancelled')]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by':'state'}"/>
+                    <filter name="group_vendor" string="Supplier" context="{'group_by':'vendor_id'}"/>
+                    <filter name="group_location" string="Destination" context="{'group_by':'location_dest_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by':'transaction_date:month'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_inventory_quick_receive_form" model="ir.ui.view">
+        <field name="name">fleetone.inventory.quick.receive.form</field>
+        <field name="model">fleetone.inventory.quick.receive</field>
+        <field name="arch" type="xml">
+            <form string="Quick Receive Inventory">
+                <header>
+                    <button name="action_mark_ready" type="object" string="Mark Ready" class="oe_highlight" invisible="state != 'draft'" groups="fleetone_inventory.group_fleetone_inventory_user"/>
+                    <button name="action_post" type="object" string="Post Receipt" class="oe_highlight" invisible="state not in ('ready','waiting_stock')" groups="fleetone_inventory.group_fleetone_inventory_user"/>
+                    <button name="action_sync_stock_result" type="object" string="Sync Stock Result" invisible="state != 'waiting_stock'" groups="fleetone_inventory.group_fleetone_inventory_user"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('posted','cancelled')" groups="fleetone_inventory.group_fleetone_inventory_manager"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" invisible="state not in ('ready','cancelled')" groups="fleetone_inventory.group_fleetone_inventory_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,ready,waiting_stock,posted,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_picking" type="object" class="oe_stat_button" icon="fa-truck" invisible="not picking_id"><div class="o_stat_info"><span class="o_stat_text">Odoo Receipt</span></div></button>
+                        <button name="action_view_transactions" type="object" class="oe_stat_button" icon="fa-history"><field name="transaction_count" widget="statinfo" string="History"/></button>
+                    </div>
+                    <div class="oe_title"><label for="name"/><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Supplier &amp; Destination">
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="vendor_id" readonly="state != 'draft'"/>
+                            <field name="vendor_reference" readonly="state != 'draft'"/>
+                            <field name="location_dest_id" readonly="state != 'draft'"/>
+                            <field name="transaction_date" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Commercial Snapshot">
+                            <field name="currency_id" readonly="1"/>
+                            <field name="tax_rate" readonly="state != 'draft'"/>
+                            <field name="freight_amount" readonly="state != 'draft'"/>
+                            <field name="untaxed_amount" readonly="1"/>
+                            <field name="tax_amount" readonly="1"/>
+                            <field name="total_amount" readonly="1"/>
+                            <field name="responsible_user_id" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Parts Received">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom" string="Parts Received">
+                                    <field name="part_id"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id" readonly="1"/>
+                                    <field name="unit_cost" groups="fleetone_inventory.group_fleetone_inventory_user"/>
+                                    <field name="subtotal" readonly="1" groups="fleetone_inventory.group_fleetone_inventory_user"/>
+                                    <field name="inventory_master_id" readonly="1" optional="hide"/>
+                                    <field name="quantity_before" readonly="1" optional="hide"/>
+                                    <field name="average_cost_before" readonly="1" optional="hide" groups="fleetone_inventory.group_fleetone_inventory_manager,fleetone_inventory.group_fleetone_inventory_auditor"/>
+                                    <field name="note" optional="hide"/>
+                                    <button name="action_open_part" type="object" icon="fa-cube" title="Open Part"/>
+                                    <button name="action_open_inventory_master" type="object" icon="fa-database" title="Open Inventory Master" invisible="not inventory_master_id"/>
+                                </list>
+                            </field>
+                            <div class="text-muted mt-2">Quick Receive is the FleetWise-style one-step receipt. Purchase Order and PO receipt remain owned by fleetone_purchase (#18).</div>
+                        </page>
+                        <page string="Odoo Stock Evidence">
+                            <group><field name="picking_id" readonly="1"/><field name="posted_at" readonly="1"/><field name="posted_by_id" readonly="1"/></group>
+                        </page>
+                        <page string="Notes"><field name="note" nolabel="1"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_inventory_quick_receive" model="ir.actions.act_window">
+        <field name="name">Quick Receive</field>
+        <field name="res_model">fleetone.inventory.quick.receive</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_inventory_quick_receive_search"/>
+    </record>
+</odoo>

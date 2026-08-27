@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_contract_search" model="ir.ui.view">
+        <field name="name">fleetone.contract.search</field>
+        <field name="model">fleetone.contract</field>
+        <field name="arch" type="xml">
+            <search string="Contracts">
+                <field name="contract_code"/><field name="name"/><field name="external_reference"/><field name="partner_id"/><field name="vendor_id"/><field name="contract_type_id"/><field name="responsible_user_id"/><field name="date_start"/><field name="date_end"/>
+                <filter name="active_state" string="Active" domain="[('state','=','active')]"/>
+                <filter name="on_hold" string="On Hold" domain="[('state','=','on_hold')]"/>
+                <filter name="expiring" string="Expiring" domain="[('is_expiring','=',True)]"/>
+                <filter name="expired" string="Expired" domain="[('state','=','expired')]"/>
+                <filter name="terminal" string="Closed / Cancelled" domain="[('state','in',('closed','cancelled'))]"/>
+                <separator/>
+                <filter name="auto_renew" string="Auto Renew" domain="[('auto_renew','=',True)]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by':'state'}"/>
+                    <filter name="group_type" string="Contract Type" context="{'group_by':'contract_type_id'}"/>
+                    <filter name="group_partner" string="Counterparty" context="{'group_by':'partner_id'}"/>
+                    <filter name="group_owner" string="Owner" context="{'group_by':'responsible_user_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}"/>
+                    <filter name="group_end_month" string="End Month" context="{'group_by':'date_end:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_contract_list" model="ir.ui.view">
+        <field name="name">fleetone.contract.list</field><field name="model">fleetone.contract</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'active'" decoration-warning="state == 'on_hold' or is_expiring" decoration-muted="state in ('expired','closed','cancelled')">
+                <field name="contract_code"/><field name="name"/><field name="contract_type_id"/><field name="partner_id"/><field name="state" widget="badge"/><field name="date_start"/><field name="date_end"/><field name="days_remaining" optional="show"/><field name="contract_value" sum="Contract Value"/><field name="vehicle_count"/><field name="responsible_user_id" optional="show"/><field name="company_id" optional="show"/><field name="is_expiring" column_invisible="True"/>
+                <button name="action_print_contract" type="object" icon="fa-print" title="Print Contract"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_contract_kanban" model="ir.ui.view">
+        <field name="name">fleetone.contract.kanban</field><field name="model">fleetone.contract</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="contract_code"/><field name="name"/><field name="partner_id"/><field name="contract_type_id"/><field name="date_end"/><field name="contract_value"/><field name="currency_id"/><field name="state"/><field name="vehicle_count"/><field name="is_expiring"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <div class="d-flex justify-content-between align-items-start"><strong><field name="contract_code"/></strong><span class="badge text-bg-light"><field name="state"/></span></div>
+                            <div class="mt-1"><field name="name"/></div>
+                            <div class="text-muted"><field name="partner_id"/></div>
+                            <div class="mt-2 d-flex justify-content-between"><span><field name="contract_type_id"/></span><span><field name="contract_value"/></span></div>
+                            <div class="mt-1"><span>Units: <field name="vehicle_count"/></span><span class="float-end"><field name="date_end"/></span></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_contract_calendar" model="ir.ui.view">
+        <field name="name">fleetone.contract.calendar</field><field name="model">fleetone.contract</field>
+        <field name="arch" type="xml"><calendar string="Contract Calendar" date_start="date_start" date_stop="date_end" color="contract_type_id"><field name="contract_code"/><field name="name"/><field name="partner_id"/><field name="state"/></calendar></field>
+    </record>
+    <record id="view_contract_pivot" model="ir.ui.view">
+        <field name="name">fleetone.contract.pivot</field><field name="model">fleetone.contract</field>
+        <field name="arch" type="xml"><pivot string="Contract Analysis"><field name="contract_type_id" type="row"/><field name="state" type="col"/><field name="contract_value" type="measure"/></pivot></field>
+    </record>
+    <record id="view_contract_graph" model="ir.ui.view">
+        <field name="name">fleetone.contract.graph</field><field name="model">fleetone.contract</field>
+        <field name="arch" type="xml"><graph string="Contract Portfolio Value" type="bar"><field name="contract_type_id"/><field name="contract_value" type="measure"/></graph></field>
+    </record>
+
+    <record id="view_contract_form" model="ir.ui.view">
+        <field name="name">fleetone.contract.form</field><field name="model">fleetone.contract</field>
+        <field name="arch" type="xml">
+            <form string="FleetOne Contract">
+                <header>
+                    <button name="action_activate" type="object" string="Activate" class="btn-primary" invisible="state != 'draft'" groups="fleetone_contract.group_fleetone_contract_manager"/>
+                    <button name="action_hold" type="object" string="Put On Hold" invisible="state != 'active'" groups="fleetone_contract.group_fleetone_contract_manager"/>
+                    <button name="action_resume" type="object" string="Resume" class="btn-primary" invisible="state != 'on_hold'" groups="fleetone_contract.group_fleetone_contract_manager"/>
+                    <button name="action_mark_expired" type="object" string="Mark Expired" invisible="state not in ('active','on_hold')" groups="fleetone_contract.group_fleetone_contract_manager"/>
+                    <button name="action_open_renew_wizard" type="object" string="Renew" invisible="state not in ('active','on_hold','expired','closed')" groups="fleetone_contract.group_fleetone_contract_manager"/>
+                    <button name="action_open_close_wizard" type="object" string="Close / Cancel" invisible="state in ('closed','cancelled')" groups="fleetone_contract.group_fleetone_contract_manager"/>
+                    <button name="action_print_contract" type="object" string="Print"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,on_hold,expired,closed,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_lines" type="object" class="oe_stat_button" icon="fa-list"><field name="line_count" widget="statinfo" string="Scope Lines"/></button>
+                        <button name="action_view_units" type="object" class="oe_stat_button" icon="fa-truck"><field name="vehicle_count" widget="statinfo" string="Units"/></button>
+                        <button name="action_view_vehicle_coverage" type="object" class="oe_stat_button" icon="fa-calendar-check-o"><field name="active_vehicle_count" widget="statinfo" string="Active Coverage"/></button>
+                        <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-history"><field name="event_count" widget="statinfo" string="Audit"/></button>
+                        <button name="action_view_renewals" type="object" class="oe_stat_button" icon="fa-repeat"><field name="renewal_count" widget="statinfo" string="Renewals"/></button>
+                        <button name="action_view_assignments" type="object" class="oe_stat_button" icon="fa-users"><field name="assignment_count" widget="statinfo" string="Assignments"/></button>
+                        <button name="action_view_trips" type="object" class="oe_stat_button" icon="fa-road"><field name="trip_count" widget="statinfo" string="Trips"/></button>
+                        <button name="action_view_repairs" type="object" class="oe_stat_button" icon="fa-wrench"><field name="repair_count" widget="statinfo" string="Repairs"/></button>
+                        <button name="action_view_tool_assignments" type="object" class="oe_stat_button" icon="fa-suitcase"><field name="tool_assignment_count" widget="statinfo" string="Tool Custody"/></button>
+                        <button name="action_view_purchase_orders" type="object" class="oe_stat_button" icon="fa-shopping-cart"><field name="purchase_order_count" widget="statinfo" string="Purchase Orders"/></button>
+                        <button name="action_view_tracker_history" type="object" class="oe_stat_button" icon="fa-map-marker"><field name="tracker_history_count" widget="statinfo" string="Tracker Evidence"/></button>
+                    </div>
+                    <field name="is_expiring" invisible="1"/><widget name="web_ribbon" title="Expiring" bg_color="text-bg-warning" invisible="not is_expiring"/>
+                    <div class="oe_title"><label for="contract_code"/><h1><field name="contract_code" readonly="1"/></h1><h2><field name="name" placeholder="Contract name / purpose..."/></h2></div>
+
+                    <group>
+                        <group string="Contract Identity">
+                            <field name="contract_type_id"/>
+                            <field name="partner_id"/>
+                            <field name="vendor_id"/>
+                            <field name="vendor_contract_id"/>
+                            <field name="external_reference"/>
+                        </group>
+                        <group string="Ownership">
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="responsible_user_id"/>
+                            <field name="department_id"/>
+                            <field name="location_id"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+
+                    <div class="d-flex gap-2 my-2">
+                        <button name="action_open_mass_assign_wizard" type="object" string="Assign Units" class="btn btn-secondary" invisible="state not in ('draft','active','on_hold')" groups="fleetone_contract.group_fleetone_contract_manager"/>
+                        <button name="action_open_counterparty" type="object" string="Open Counterparty" class="btn btn-secondary"/>
+                        <button name="action_print_contract" type="object" string="Print Contract" class="btn btn-secondary"/>
+                    </div>
+
+                    <notebook>
+                        <page string="Term &amp; Renewal">
+                            <group><group><field name="date_start"/><field name="date_end"/><field name="notice_days"/><field name="notice_date" readonly="1"/><field name="days_remaining" readonly="1"/></group><group><field name="auto_renew"/><field name="renewal_date"/><field name="renewal_of_id"/><field name="activated_by_id" readonly="1"/><field name="activated_at" readonly="1"/><field name="closed_by_id" readonly="1"/><field name="closed_at" readonly="1"/></group></group>
+                        </page>
+                        <page string="Commercial">
+                            <group><group><field name="contract_value"/><field name="commercial_basis"/><field name="base_rate"/><field name="billing_cycle"/><field name="discount_pct"/></group><group><field name="minimum_charge"/><field name="maximum_charge"/><field name="included_quantity"/><field name="overage_rate"/></group></group>
+                        </page>
+                        <page string="SLA / KPI">
+                            <group><group><field name="sla_enabled"/><field name="sla_response_hours" invisible="not sla_enabled"/><field name="sla_resolution_hours" invisible="not sla_enabled"/><field name="sla_availability_pct" invisible="not sla_enabled"/></group><group><field name="penalty_enabled"/><field name="penalty_rate" invisible="not penalty_enabled"/></group></group>
+                        </page>
+                        <page string="Scope / Commercial Lines">
+                            <field name="line_ids" context="{'default_contract_id': id}">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/><field name="line_type" widget="badge"/><field name="code" optional="show"/><field name="name"/><field name="quantity"/><field name="unit_rate"/><field name="subtotal" readonly="1"/><field name="tracker_rate_id" optional="show"/><field name="tool_kit_id" optional="show"/><button name="action_open_tracker_rate" type="object" icon="fa-map-marker" title="Open Tracker Rate" invisible="not tracker_rate_id"/><button name="action_open_tool_kit" type="object" icon="fa-wrench" title="Open Tool Kit" invisible="not tool_kit_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Unit Coverage">
+                            <field name="vehicle_ids" context="{'default_contract_id': id}">
+                                <list editable="bottom"><field name="vehicle_id"/><field name="allocation_role" widget="badge"/><field name="date_start"/><field name="date_end"/><field name="is_primary"/><field name="active"/><button name="action_open_vehicle" type="object" icon="fa-truck" title="Open Unit"/><button name="action_make_primary" type="object" icon="fa-star" title="Make Primary" invisible="is_primary or not active" groups="fleetone_contract.group_fleetone_contract_manager"/><button name="action_close_coverage" type="object" icon="fa-stop-circle" title="Close Coverage" invisible="not active" groups="fleetone_contract.group_fleetone_contract_manager"/></list>
+                            </field>
+                        </page>
+                        <page string="Terms / Clauses"><field name="terms"/></page>
+                        <page string="Audit Evidence">
+                            <field name="event_ids" readonly="1"><list create="0" edit="0" delete="0"><field name="event_datetime"/><field name="event_type" widget="badge"/><field name="vehicle_id" optional="show"/><field name="user_id"/><field name="message"/></list></field>
+                        </page>
+                        <page string="Closure" invisible="state not in ('expired','closed','cancelled')"><group><field name="close_reason" readonly="1"/><field name="cancel_reason" readonly="1"/></group></page>
+                        <page string="Internal Notes"><field name="notes"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_contract" model="ir.actions.act_window">
+        <field name="name">Contracts</field><field name="res_model">fleetone.contract</field><field name="view_mode">list,form,kanban,calendar,pivot,graph</field><field name="search_view_id" ref="view_contract_search"/>
+        <field name="context">{'search_default_active_state': 1}</field>
+    </record>
+</odoo>

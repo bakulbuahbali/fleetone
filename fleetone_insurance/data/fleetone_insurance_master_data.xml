@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="coverage_comprehensive" model="fleetone.insurance.coverage">
+            <field name="name">Comprehensive / All Risk</field>
+            <field name="code">COMP</field>
+            <field name="coverage_type">comprehensive</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="coverage_total_loss" model="fleetone.insurance.coverage">
+            <field name="name">Total Loss Only</field>
+            <field name="code">TLO</field>
+            <field name="coverage_type">total_loss</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="coverage_third_party" model="fleetone.insurance.coverage">
+            <field name="name">Third Party Liability</field>
+            <field name="code">TPL</field>
+            <field name="coverage_type">third_party</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="coverage_personal_accident" model="fleetone.insurance.coverage">
+            <field name="name">Personal Accident</field>
+            <field name="code">PA</field>
+            <field name="coverage_type">personal_accident</field>
+            <field name="sequence">40</field>
+            <field name="requires_driver">True</field>
+        </record>
+        <record id="coverage_natural_disaster" model="fleetone.insurance.coverage">
+            <field name="name">Natural Disaster</field>
+            <field name="code">NAT</field>
+            <field name="coverage_type">natural_disaster</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="coverage_riot" model="fleetone.insurance.coverage">
+            <field name="name">Riot / Civil Commotion</field>
+            <field name="code">RCC</field>
+            <field name="coverage_type">riot_civil_commotion</field>
+            <field name="sequence">60</field>
+        </record>
+    </data>
+</odoo>

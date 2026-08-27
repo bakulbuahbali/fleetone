@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_violation_notice" model="ir.actions.report">
+        <field name="name">Violation Notice</field><field name="model">fleetone.driver.violation</field><field name="report_type">qweb-pdf</field><field name="report_name">fleetone_violation.report_violation_notice</field><field name="report_file">fleetone_violation.report_violation_notice</field><field name="binding_model_id" ref="model_fleetone_driver_violation"/><field name="binding_type">report</field>
+    </record>
+    <record id="action_report_violation_case_file" model="ir.actions.report">
+        <field name="name">Violation Case File</field><field name="model">fleetone.driver.violation</field><field name="report_type">qweb-pdf</field><field name="report_name">fleetone_violation.report_violation_case_file</field><field name="report_file">fleetone_violation.report_violation_case_file</field><field name="binding_model_id" ref="model_fleetone_driver_violation"/><field name="binding_type">report</field>
+    </record>
+</odoo>

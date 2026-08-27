@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data noupdate="1">
+<record id="rule_fleetone_cost_code_user_company" model="ir.rule">
+<field name="name">Rule Fleetone Cost Code User Company</field>
+<field name="model_id" ref="fleetone_base.model_fleetone_cost_code"/>
+<field name="domain_force">[('company_id','in',company_ids + [False])]</field>
+<field name="groups" eval="[Command.link(ref('fleetone_cost.group_fleetone_cost_user'))]"/>
+</record>
+<record id="rule_fleetone_cost_code_manager_company" model="ir.rule">
+<field name="name">Rule Fleetone Cost Code Manager Company</field>
+<field name="model_id" ref="fleetone_base.model_fleetone_cost_code"/>
+<field name="domain_force">[('company_id','in',company_ids + [False])]</field>
+<field name="groups" eval="[Command.link(ref('fleetone_cost.group_fleetone_cost_manager'))]"/>
+</record>
+<record id="rule_fleetone_cost_code_admin_company" model="ir.rule">
+<field name="name">Rule Fleetone Cost Code Admin Company</field>
+<field name="model_id" ref="fleetone_base.model_fleetone_cost_code"/>
+<field name="domain_force">[('company_id','in',company_ids + [False])]</field>
+<field name="groups" eval="[Command.link(ref('fleetone_cost.group_fleetone_cost_admin'))]"/>
+</record>
+<record id="rule_fleetone_cost_dimension_user_company" model="ir.rule">
+<field name="name">Rule Fleetone Cost Dimension User Company</field>
+<field name="model_id" ref="model_fleetone_cost_dimension"/>
+<field name="domain_force">[('company_id','in',company_ids + [False])]</field>
+<field name="groups" eval="[Command.link(ref('fleetone_cost.group_fleetone_cost_user'))]"/>
+</record>
+<record id="rule_fleetone_cost_dimension_manager_company" model="ir.rule">
+<field name="name">Rule Fleetone Cost Dimension Manager Company</field>
+<field name="model_id" ref="model_fleetone_cost_dimension"/>
+<field name="domain_force">[('company_id','in',company_ids + [False])]</field>
+<field name="groups" eval="[Command.link(ref('fleetone_cost.group_fleetone_cost_manager'))]"/>
+</record>
+<record id="rule_fleetone_cost_dimension_admin_company" model="ir.rule">
+<field name="name">Rule Fleetone Cost Dimension Admin Company</field>
+<field name="model_id" ref="model_fleetone_cost_dimension"/>
+<field name="domain_force">[('company_id','in',company_ids + [False])]</field>
+<field name="groups" eval="[Command.link(ref('fleetone_cost.group_fleetone_cost_admin'))]"/>
+</record>
+<record id="rule_fleetone_cost_analytics_user_company" model="ir.rule">
+<field name="name">Rule Fleetone Cost Analytics User Company</field>
+<field name="model_id" ref="model_fleetone_cost_analytics"/>
+<field name="domain_force">[('company_id','in',company_ids)]</field>
+<field name="groups" eval="[Command.link(ref('fleetone_cost.group_fleetone_cost_user'))]"/>
+</record>
+<record id="rule_fleetone_cost_analytics_manager_company" model="ir.rule">
+<field name="name">Rule Fleetone Cost Analytics Manager Company</field>
+<field name="model_id" ref="model_fleetone_cost_analytics"/>
+<field name="domain_force">[('company_id','in',company_ids)]</field>
+<field name="groups" eval="[Command.link(ref('fleetone_cost.group_fleetone_cost_manager'))]"/>
+</record>
+<record id="rule_fleetone_cost_analytics_admin_company" model="ir.rule">
+<field name="name">Rule Fleetone Cost Analytics Admin Company</field>
+<field name="model_id" ref="model_fleetone_cost_analytics"/>
+<field name="domain_force">[('company_id','in',company_ids)]</field>
+<field name="groups" eval="[Command.link(ref('fleetone_cost.group_fleetone_cost_admin'))]"/>
+</record>
+<record id="rule_fleet_services_cost_user_company" model="ir.rule">
+<field name="name">Rule Fleet Services Cost User Company</field>
+<field name="model_id" ref="fleet.model_fleet_vehicle_log_services"/>
+<field name="domain_force">[('company_id','in',company_ids)]</field>
+<field name="groups" eval="[Command.link(ref('fleetone_cost.group_fleetone_cost_user'))]"/>
+</record>
+<record id="rule_fleet_services_cost_manager_company" model="ir.rule">
+<field name="name">Rule Fleet Services Cost Manager Company</field>
+<field name="model_id" ref="fleet.model_fleet_vehicle_log_services"/>
+<field name="domain_force">[('company_id','in',company_ids)]</field>
+<field name="groups" eval="[Command.link(ref('fleetone_cost.group_fleetone_cost_manager'))]"/>
+</record>
+<record id="rule_fleet_services_cost_admin_company" model="ir.rule">
+<field name="name">Rule Fleet Services Cost Admin Company</field>
+<field name="model_id" ref="fleet.model_fleet_vehicle_log_services"/>
+<field name="domain_force">[('company_id','in',company_ids)]</field>
+<field name="groups" eval="[Command.link(ref('fleetone_cost.group_fleetone_cost_admin'))]"/>
+</record>
+<record id="rule_fleet_contract_cost_user_company" model="ir.rule">
+<field name="name">Rule Fleet Contract Cost User Company</field>
+<field name="model_id" ref="fleet.model_fleet_vehicle_log_contract"/>
+<field name="domain_force">[('company_id','in',company_ids)]</field>
+<field name="groups" eval="[Command.link(ref('fleetone_cost.group_fleetone_cost_user'))]"/>
+</record>
+<record id="rule_fleet_contract_cost_manager_company" model="ir.rule">
+<field name="name">Rule Fleet Contract Cost Manager Company</field>
+<field name="model_id" ref="fleet.model_fleet_vehicle_log_contract"/>
+<field name="domain_force">[('company_id','in',company_ids)]</field>
+<field name="groups" eval="[Command.link(ref('fleetone_cost.group_fleetone_cost_manager'))]"/>
+</record>
+<record id="rule_fleet_contract_cost_admin_company" model="ir.rule">
+<field name="name">Rule Fleet Contract Cost Admin Company</field>
+<field name="model_id" ref="fleet.model_fleet_vehicle_log_contract"/>
+<field name="domain_force">[('company_id','in',company_ids)]</field>
+<field name="groups" eval="[Command.link(ref('fleetone_cost.group_fleetone_cost_admin'))]"/>
+</record>
+</data></odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_reporting_run_wizard_form" model="ir.ui.view">
+    <field name="name">fleetone.reporting.run.wizard.form</field><field name="model">fleetone.reporting.run.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Run Enterprise Report">
+        <group><group><field name="report_id"/><field name="company_id"/><field name="date_from"/><field name="date_to"/></group><group><field name="only_exceptions"/><field name="include_inactive"/><field name="compare_previous"/><field name="save_filter"/><field name="saved_filter_name" invisible="not save_filter"/></group></group>
+        <group string="Optional Scope"><field name="vehicle_ids" widget="many2many_tags"/><field name="driver_ids" widget="many2many_tags"/></group>
+        <field name="notes" placeholder="Optional execution note..."/>
+        <footer><button name="action_run" type="object" string="Run Report" class="btn-primary"/><button string="Cancel" special="cancel" class="btn-secondary"/></footer>
+      </form>
+    </field>
+  </record>
+  <record id="action_reporting_run_wizard" model="ir.actions.act_window"><field name="name">Run Report</field><field name="res_model">fleetone.reporting.run.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>
+</odoo>

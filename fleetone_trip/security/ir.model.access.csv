@@ -1,0 +1,32 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fleetone_trip_fleetone_trip,FleetOne Trip legacy-compatible User ACL,model_fleetone_trip,group_fleetone_trip_user,1,1,1,0
+access_trip_viewer,FleetOne Trip Viewer,model_fleetone_trip,group_fleetone_trip_viewer,1,0,0,0
+access_trip_manager,FleetOne Trip Manager,model_fleetone_trip,group_fleetone_trip_manager,1,1,1,1
+access_trip_route_viewer,FleetOne Trip Route Viewer,model_fleetone_trip_route,group_fleetone_trip_viewer,1,0,0,0
+access_trip_route_manager,FleetOne Trip Route Manager,model_fleetone_trip_route,group_fleetone_trip_manager,1,1,1,1
+access_trip_route_stop_viewer,FleetOne Trip Route Stop Viewer,model_fleetone_trip_route_stop,group_fleetone_trip_viewer,1,0,0,0
+access_trip_route_stop_manager,FleetOne Trip Route Stop Manager,model_fleetone_trip_route_stop,group_fleetone_trip_manager,1,1,1,1
+access_trip_stop_viewer,FleetOne Trip Stop Viewer,model_fleetone_trip_stop,group_fleetone_trip_viewer,1,0,0,0
+access_trip_stop_user,FleetOne Trip Stop User,model_fleetone_trip_stop,group_fleetone_trip_user,1,1,1,1
+access_trip_line_viewer,FleetOne Trip Line Viewer,model_fleetone_trip_line,group_fleetone_trip_viewer,1,0,0,0
+access_trip_line_user,FleetOne Trip Line User,model_fleetone_trip_line,group_fleetone_trip_user,1,1,1,1
+access_trip_expense_viewer,FleetOne Trip Expense Viewer,model_fleetone_trip_expense,group_fleetone_trip_viewer,1,0,0,0
+access_trip_expense_user,FleetOne Trip Expense User,model_fleetone_trip_expense,group_fleetone_trip_user,1,1,1,1
+access_trip_expense_manager,FleetOne Trip Expense Manager,model_fleetone_trip_expense,group_fleetone_trip_manager,1,1,1,1
+access_trip_inspection_template_viewer,FleetOne Trip Inspection Template Viewer,model_fleetone_trip_inspection_template,group_fleetone_trip_viewer,1,0,0,0
+access_trip_inspection_template_manager,FleetOne Trip Inspection Template Manager,model_fleetone_trip_inspection_template,group_fleetone_trip_manager,1,1,1,1
+access_trip_inspection_template_line_viewer,FleetOne Trip Inspection Template Line Viewer,model_fleetone_trip_inspection_template_line,group_fleetone_trip_viewer,1,0,0,0
+access_trip_inspection_template_line_manager,FleetOne Trip Inspection Template Line Manager,model_fleetone_trip_inspection_template_line,group_fleetone_trip_manager,1,1,1,1
+access_trip_inspection_viewer,FleetOne Trip Inspection Viewer,model_fleetone_trip_inspection,group_fleetone_trip_viewer,1,0,0,0
+access_trip_inspection_user,FleetOne Trip Inspection User,model_fleetone_trip_inspection,group_fleetone_trip_user,1,1,1,1
+access_trip_inspection_line_viewer,FleetOne Trip Inspection Line Viewer,model_fleetone_trip_inspection_line,group_fleetone_trip_viewer,1,0,0,0
+access_trip_inspection_line_user,FleetOne Trip Inspection Line User,model_fleetone_trip_inspection_line,group_fleetone_trip_user,1,1,1,1
+access_trip_event_viewer,FleetOne Trip Event Viewer,model_fleetone_trip_event,group_fleetone_trip_viewer,1,0,0,0
+access_trip_tag_viewer,FleetOne Trip Tag Viewer,model_fleetone_trip_tag,group_fleetone_trip_viewer,1,0,0,0
+access_trip_tag_manager,FleetOne Trip Tag Manager,model_fleetone_trip_tag,group_fleetone_trip_manager,1,1,1,1
+access_trip_plan_wizard,FleetOne Trip Plan Wizard,model_fleetone_trip_plan_wizard,group_fleetone_trip_user,1,1,1,1
+access_trip_start_wizard,FleetOne Trip Start Wizard,model_fleetone_trip_start_wizard,group_fleetone_trip_user,1,1,1,1
+access_trip_end_wizard,FleetOne Trip End Wizard,model_fleetone_trip_end_wizard,group_fleetone_trip_user,1,1,1,1
+access_trip_cancel_wizard,FleetOne Trip Cancel Wizard,model_fleetone_trip_cancel_wizard,group_fleetone_trip_manager,1,1,1,1
+access_trip_skip_stop_wizard,FleetOne Trip Skip Stop Wizard,model_fleetone_trip_skip_stop_wizard,group_fleetone_trip_user,1,1,1,1
+access_trip_reject_expense_wizard,FleetOne Trip Reject Expense Wizard,model_fleetone_trip_reject_expense_wizard,group_fleetone_trip_manager,1,1,1,1

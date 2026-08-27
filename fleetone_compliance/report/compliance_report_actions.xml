@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="action_report_compliance_audit" model="ir.actions.report">
+    <field name="name">Compliance Audit Report</field>
+    <field name="model">fleetone.compliance.audit</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">fleetone_compliance.report_compliance_audit_document</field>
+    <field name="report_file">fleetone_compliance.report_compliance_audit_document</field>
+    <field name="binding_model_id" ref="model_fleetone_compliance_audit"/>
+    <field name="binding_type">report</field>
+    <field name="print_report_name">'Compliance Audit - %s' % (object.name)</field>
+  </record>
+  <record id="action_report_compliance_certificate" model="ir.actions.report">
+    <field name="name">Compliance Certificate</field>
+    <field name="model">fleetone.compliance.certification</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">fleetone_compliance.report_compliance_certificate_document</field>
+    <field name="report_file">fleetone_compliance.report_compliance_certificate_document</field>
+    <field name="binding_model_id" ref="model_fleetone_compliance_certification"/>
+    <field name="binding_type">report</field>
+    <field name="print_report_name">'Compliance Certificate - %s' % (object.certificate_number)</field>
+  </record>
+</odoo>

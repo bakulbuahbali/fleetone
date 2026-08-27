@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_fleetone_pm_completion" model="ir.sequence">
+        <field name="name">FleetOne PM Completion</field>
+        <field name="code">fleetone.pm.completion</field>
+        <field name="prefix">PMC/%(year)s/</field>
+        <field name="padding">6</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

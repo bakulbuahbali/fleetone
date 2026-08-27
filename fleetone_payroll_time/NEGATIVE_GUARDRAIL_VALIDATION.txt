@@ -1,0 +1,14 @@
+FLEETONE_PAYROLL_TIME_NEGATIVE_GUARDRAIL_VALIDATION
+VERSION: 19.0.2.0.0
+DIGIT_BACKUP: PASS — validator return=1; ERROR: Digit-prefixed backup basename present: 0_backup.py
+LEGACY_SQL_CONSTRAINT: PASS — validator return=1; ERROR: Legacy _sql_constraints remains: models/common.py
+UNSAFE_ORM_MULTIPLE_BASE: PASS — validator return=1; ERROR: Unsafe Python ORM multiple bases in models/payroll_reason.py:FleetOnePayrollReason
+ODOO19_SEARCH_GROUP: PASS — validator return=1; ERROR: Odoo19 search <group> invalid attrs ['expand', 'string']: views/payroll_period_views.xml model fleetone.payroll.period
+POSTGRES_IDENTIFIER: PASS — validator return=1; ERROR: PostgreSQL identifier >63 bytes (constraint_attr): xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+LATER_ADDON_DEPENDENCY: PASS — validator return=1; ERROR: Later addon dependency forbidden: fleetone_violation
+DRIVER_HANDOFF_FIELD_LOSS: PASS — validator return=1; ERROR: Driver Time handoff fields missing: ['notes']
+DRIVER_HANDOFF_METHOD_LOSS: PASS — validator return=1; ERROR: Driver Time handoff methods missing: ['action_reset_to_draft']
+TRACKER_BRIDGE_LOSS: PASS — validator return=1; ERROR: Tracker payroll bridge contract missing token: def _prepare_payroll_time_bridge_payload
+INLINE_RELATIONAL_CHILD_FIELD: PASS — validator return=1; ERROR: Inline relation child field invalid: fleetone.payroll.period.line_ids->fleetone.payroll.time.line.definitely_missing_child_field in views/payroll_period_views.xml
+NEGATIVE_FAILURE_CLASSES: 10
+NEGATIVE_GUARDRAIL_VALIDATION: PASS

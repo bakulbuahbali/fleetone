@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_security_role_list" model="ir.ui.view">
+        <field name="name">fleetone.security.role.list</field>
+        <field name="model">fleetone.security.role</field>
+        <field name="arch" type="xml">
+            <list string="Security Roles" default_order="sequence,name">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="level" widget="badge"/>
+                <field name="is_global"/>
+                <field name="company_id" optional="show"/>
+                <field name="allowed_company_ids" widget="many2many_tags" optional="hide"/>
+                <field name="user_count" string="Users"/>
+                <field name="active" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_security_role_form" model="ir.ui.view">
+        <field name="name">fleetone.security.role.form</field>
+        <field name="model">fleetone.security.role</field>
+        <field name="arch" type="xml">
+            <form string="Security Role">
+                <header>
+                    <button name="sync_groups_from_lines" type="object" string="Sync Groups from Matrix"
+                            class="btn-secondary" groups="fleetone_security.group_fleetone_security_manager"/>
+                    <button name="action_sync_assigned_users" type="object" string="Sync Assigned Users"
+                            class="btn-primary" groups="fleetone_security.group_fleetone_security_manager"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_assigned_users" type="object" class="oe_stat_button"
+                                icon="fa-users" groups="fleetone_security.group_fleetone_security_auditor">
+                            <field name="user_count" widget="statinfo" string="Assigned Users"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Workshop Security Manager"/></h1>
+                        <div class="o_row">
+                            <field name="code" placeholder="workshop_security_manager"/>
+                            <field name="level" widget="badge"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group string="Role Scope">
+                            <field name="is_global"/>
+                            <field name="company_id" invisible="is_global"/>
+                            <field name="allowed_company_ids" widget="many2many_tags" invisible="is_global"/>
+                            <field name="allowed_department_ids" widget="many2many_tags"/>
+                            <field name="allowed_location_ids" widget="many2many_tags"/>
+                        </group>
+                        <group string="Policy Metadata">
+                            <field name="sequence"/>
+                            <field name="active"/>
+                            <field name="enforce_2fa"/>
+                            <field name="force_password_reset"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Access Matrix" name="access_matrix">
+                            <div class="alert alert-info" role="alert">
+                                Access Level is documentation metadata. Odoo ACLs, record rules, and backend method checks remain the enforcement boundary.
+                            </div>
+                            <field name="line_ids" context="{'default_role_id': id}">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="module_name"/>
+                                    <field name="model_name"/>
+                                    <field name="group_id"/>
+                                    <field name="access_level" widget="badge"/>
+                                    <field name="is_mandatory"/>
+                                    <field name="applies_to_portal" optional="hide"/>
+                                    <field name="company_id" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Odoo Groups" name="odoo_groups">
+                            <group>
+                                <field name="group_ids" widget="many2many_tags"/>
+                                <field name="all_group_ids" widget="many2many_tags" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Assigned Users" name="assigned_users">
+                            <field name="user_ids" widget="many2many_avatar_user"/>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Purpose, business scope, and limitations of this role..."/>
+                        </page>
+                    </notebook>
+                    <chatter/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fleetone_security_role_search" model="ir.ui.view">
+        <field name="name">fleetone.security.role.search</field>
+        <field name="model">fleetone.security.role</field>
+        <field name="arch" type="xml">
+            <search string="Security Roles">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="level"/>
+                <field name="company_id"/>
+                <field name="allowed_company_ids"/>
+                <field name="allowed_department_ids"/>
+                <field name="allowed_location_ids"/>
+                <field name="user_ids"/>
+                <filter name="filter_active" string="Active" domain="[('active','=',True)]"/>
+                <filter name="filter_inactive" string="Archived" domain="[('active','=',False)]"/>
+                <separator/>
+                <filter name="filter_global" string="Global Roles" domain="[('is_global','=',True)]"/>
+                <filter name="filter_company" string="Company Scoped" domain="[('is_global','=',False)]"/>
+                <group>
+                    <filter name="groupby_level" string="Role Level" context="{'group_by':'level'}"/>
+                    <filter name="groupby_company" string="Primary Company" context="{'group_by':'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_security_role_line_list" model="ir.ui.view">
+        <field name="name">fleetone.security.role.line.list</field>
+        <field name="model">fleetone.security.role.line</field>
+        <field name="arch" type="xml">
+            <list string="Role Matrix Lines">
+                <field name="role_id"/>
+                <field name="sequence" widget="handle"/>
+                <field name="module_name"/>
+                <field name="model_name"/>
+                <field name="group_id"/>
+                <field name="group_xml_id" optional="hide"/>
+                <field name="access_level" widget="badge"/>
+                <field name="is_mandatory"/>
+                <field name="company_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_security_role_line_form" model="ir.ui.view">
+        <field name="name">fleetone.security.role.line.form</field>
+        <field name="model">fleetone.security.role.line</field>
+        <field name="arch" type="xml">
+            <form string="Role Matrix Line">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="role_id"/>
+                            <field name="sequence"/>
+                            <field name="name"/>
+                            <field name="access_level"/>
+                            <field name="is_mandatory"/>
+                            <field name="applies_to_portal"/>
+                        </group>
+                        <group>
+                            <field name="module_id"/>
+                            <field name="module_name"/>
+                            <field name="model_id"/>
+                            <field name="model_name"/>
+                            <field name="group_id"/>
+                            <field name="group_xml_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Scope">
+                        <field name="is_global"/>
+                        <field name="company_id" invisible="is_global"/>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fleetone_security_role_line_search" model="ir.ui.view">
+        <field name="name">fleetone.security.role.line.search</field>
+        <field name="model">fleetone.security.role.line</field>
+        <field name="arch" type="xml">
+            <search string="Role Matrix Lines">
+                <field name="role_id"/>
+                <field name="module_name"/>
+                <field name="model_name"/>
+                <field name="group_id"/>
+                <field name="access_level"/>
+                <filter name="mandatory" string="Mandatory" domain="[('is_mandatory','=',True)]"/>
+                <filter name="portal" string="Portal Relevant" domain="[('applies_to_portal','=',True)]"/>
+                <group>
+                    <filter name="groupby_role" string="Role" context="{'group_by':'role_id'}"/>
+                    <filter name="groupby_module" string="Module" context="{'group_by':'module_name'}"/>
+                    <filter name="groupby_access" string="Access Level" context="{'group_by':'access_level'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_fleetone_security_role_line" model="ir.actions.act_window">
+        <field name="name">Role Access Matrix</field>
+        <field name="res_model">fleetone.security.role.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_security_role_line_search"/>
+    </record>
+</odoo>

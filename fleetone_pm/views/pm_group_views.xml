@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_pm_group_form_inherit_pm" model="ir.ui.view">
+        <field name="name">fleetone.pm.group.form.inherit.pm</field>
+        <field name="model">fleetone.pm.group</field>
+        <field name="inherit_id" ref="fleetone_base.view_fleetone_pm_group_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_create_update_unit_schedules" type="object" string="Create / Update Unit Schedules" class="btn-primary" groups="fleetone_pm.group_fleetone_pm_manager"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <div class="oe_button_box" name="pm_button_box">
+                    <button name="action_open_template_lines" type="object" class="oe_stat_button" icon="fa-sitemap" groups="fleetone_pm.group_fleetone_pm_viewer">
+                        <field name="template_line_count" widget="statinfo" string="Template Items"/>
+                    </button>
+                    <button name="action_open_assigned_units" type="object" class="oe_stat_button" icon="fa-truck" groups="fleetone_pm.group_fleetone_pm_viewer">
+                        <field name="assigned_unit_count" widget="statinfo" string="Units"/>
+                    </button>
+                    <button name="action_open_unit_schedules" type="object" class="oe_stat_button" icon="fa-calendar" groups="fleetone_pm.group_fleetone_pm_viewer">
+                        <field name="unit_schedule_count" widget="statinfo" string="Schedules"/>
+                    </button>
+                    <button name="action_open_due_schedules" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" groups="fleetone_pm.group_fleetone_pm_viewer">
+                        <field name="due_schedule_count" widget="statinfo" string="Due PM"/>
+                    </button>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="PM Group Schedule" name="pm_group_schedule" groups="fleetone_pm.group_fleetone_pm_viewer">
+                    <field name="template_line_ids" readonly="not active" groups="fleetone_pm.group_fleetone_pm_manager">
+                        <list editable="bottom" default_order="service_level, sequence">
+                            <field name="sequence" widget="handle"/>
+                            <field name="repair_code_id"/>
+                            <field name="frequency"/>
+                            <field name="schedule_type"/>
+                            <field name="service_level"/>
+                            <field name="interval_days" optional="show"/>
+                            <field name="interval_miles" optional="show"/>
+                            <field name="interval_hours" optional="show"/>
+                            <field name="interval_fuel" optional="hide"/>
+                            <field name="fuel_uom_id" optional="hide"/>
+                            <field name="interval_other" optional="hide"/>
+                            <field name="active" optional="hide"/>
+                            <button name="action_open_repair_code" type="object" icon="fa-wrench" title="Open Repair Code"/>
+                            <button name="action_open_unit_schedules" type="object" icon="fa-calendar" title="Open Unit Schedules"/>
+                        </list>
+                    </field>
+                    <field name="template_line_ids" readonly="1" groups="fleetone_pm.group_fleetone_pm_viewer,!fleetone_pm.group_fleetone_pm_manager">
+                        <list create="false" edit="false" delete="false" default_order="service_level, sequence">
+                            <field name="repair_code_id"/>
+                            <field name="frequency"/>
+                            <field name="schedule_type"/>
+                            <field name="service_level"/>
+                            <field name="interval_days" optional="show"/>
+                            <field name="interval_miles" optional="show"/>
+                            <field name="interval_hours" optional="show"/>
+                            <field name="interval_fuel" optional="hide"/>
+                            <field name="interval_other" optional="hide"/>
+                            <button name="action_open_repair_code" type="object" icon="fa-wrench" title="Open Repair Code"/>
+                            <button name="action_open_unit_schedules" type="object" icon="fa-calendar" title="Open Unit Schedules"/>
+                        </list>
+                    </field>
+                    <div class="mt-3">
+                        <button name="action_create_update_unit_schedules" type="object" string="Synchronize Assigned Units" class="btn-primary" groups="fleetone_pm.group_fleetone_pm_manager"/>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_fleetone_pm_group_list_inherit_pm" model="ir.ui.view">
+        <field name="name">fleetone.pm.group.list.inherit.pm</field>
+        <field name="model">fleetone.pm.group</field>
+        <field name="inherit_id" ref="fleetone_base.view_fleetone_pm_group_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='auto_generate_on_unit_create']" position="after">
+                <field name="template_line_count" optional="show"/>
+                <field name="assigned_unit_count" optional="hide"/>
+                <field name="due_schedule_count" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_fleetone_pm_group_search_inherit_pm" model="ir.ui.view">
+        <field name="name">fleetone.pm.group.search.inherit.pm</field>
+        <field name="model">fleetone.pm.group</field>
+        <field name="inherit_id" ref="fleetone_base.view_fleetone_pm_group_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="pm_has_templates" string="Has Templates" domain="[('template_line_ids', '!=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

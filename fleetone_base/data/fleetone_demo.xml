@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!--
+        fleetone_base/demo/fleetone_demo.xml
+
+        Catatan safety Odoo 19 CE:
+        - Hindari karakter '&' mentah. Pakai 'and' atau '&amp;'.
+        - Boolean pakai 1/0.
+        - Isi field required/NOT NULL (contoh: fleetone.tax.code.tax_rate).
+        - File demo sebaiknya noupdate=1 agar tidak mengganggu data production.
+    -->
+    <data noupdate="1">
+
+        <!-- =========================================================
+             DEMO: FleetOne Department
+        ========================================================== -->
+        <record id="demo_fleetone_department_admin" model="fleetone.department">
+            <field name="code">ADM</field>
+            <field name="name">Administration</field>
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="demo_fleetone_department_ops" model="fleetone.department">
+            <field name="code">OPS</field>
+            <field name="name">Operations</field>
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="demo_fleetone_department_fin" model="fleetone.department">
+            <field name="code">FIN</field>
+            <field name="name">Finance</field>
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- =========================================================
+             DEMO: FleetOne Location
+        ========================================================== -->
+        <record id="demo_fleetone_location_hq" model="fleetone.location">
+            <field name="code">HQ</field>
+            <field name="name">Head Office</field>
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="demo_fleetone_location_warehouse" model="fleetone.location">
+            <field name="code">WH</field>
+            <field name="name">Warehouse</field>
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="demo_fleetone_location_workshop" model="fleetone.location">
+            <field name="code">WKS</field>
+            <field name="name">Workshop</field>
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- =========================================================
+             DEMO: FleetOne PM Group
+        ========================================================== -->
+        <record id="demo_fleetone_pm_group_a" model="fleetone.pm.group">
+            <field name="code">PMA</field>
+            <field name="name">PM Group A</field>
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="demo_fleetone_pm_group_b" model="fleetone.pm.group">
+            <field name="code">PMB</field>
+            <field name="name">PM Group B</field>
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- =========================================================
+             DEMO: FleetOne Unit Status
+        ========================================================== -->
+        <record id="demo_fleetone_unit_status_active" model="fleetone.unit.status">
+            <field name="code">ACTIVE</field>
+            <field name="name">Active</field>
+            <!-- kalau model punya field pm_active, biarkan hanya diisi bila memang sudah ada di Python.
+                 Jika belum ada, hapus field ini agar tidak ParseError. -->
+            <!-- <field name="pm_active">1</field> -->
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="demo_fleetone_unit_status_inactive" model="fleetone.unit.status">
+            <field name="code">INACTIVE</field>
+            <field name="name">Inactive</field>
+            <!-- <field name="pm_active">0</field> -->
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="demo_fleetone_unit_status_maintenance" model="fleetone.unit.status">
+            <field name="code">MAINT</field>
+            <field name="name">Under Maintenance</field>
+            <!-- <field name="pm_active">1</field> -->
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- =========================================================
+             DEMO: FleetOne Cost Code
+        ========================================================== -->
+        <record id="demo_fleetone_cost_code_fuel" model="fleetone.cost.code">
+            <field name="code">FUEL</field>
+            <field name="name">Fuel Cost</field>
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="demo_fleetone_cost_code_service" model="fleetone.cost.code">
+            <field name="code">SRV</field>
+            <field name="name">Service Cost</field>
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="demo_fleetone_cost_code_sparepart" model="fleetone.cost.code">
+            <field name="code">SP</field>
+            <field name="name">Sparepart Cost</field>
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- =========================================================
+             DEMO: FleetOne Price Level
+        ========================================================== -->
+        <record id="demo_fleetone_price_level_standard" model="fleetone.price.level">
+            <field name="code">STD</field>
+            <field name="name">Standard</field>
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="demo_fleetone_price_level_premium" model="fleetone.price.level">
+            <field name="code">PRM</field>
+            <field name="name">Premium</field>
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- =========================================================
+             DEMO: FleetOne Terms Code
+        ========================================================== -->
+        <record id="demo_fleetone_terms_code_cash" model="fleetone.terms.code">
+            <field name="code">CASH</field>
+            <field name="name">Cash</field>
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="demo_fleetone_terms_code_net30" model="fleetone.terms.code">
+            <field name="code">N30</field>
+            <field name="name">Net 30</field>
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- =========================================================
+             DEMO: FleetOne Highway Tax Code
+        ========================================================== -->
+        <record id="demo_fleetone_highway_tax_code_standard" model="fleetone.highway.tax.code">
+            <field name="code">HWT</field>
+            <field name="name">Highway Tax Standard</field>
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- =========================================================
+             DEMO: FleetOne Tax Code
+             WAJIB isi tax_rate (NOT NULL / required)
+        ========================================================== -->
+        <record id="demo_fleetone_tax_code_standard" model="fleetone.tax.code">
+            <field name="code">STD</field>
+            <field name="name">Standard Tax</field>
+            <field name="tax_rate">11.0</field>
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="demo_fleetone_tax_code_zero" model="fleetone.tax.code">
+            <field name="code">ZERO</field>
+            <field name="name">Zero Tax</field>
+            <field name="tax_rate">0.0</field>
+            <field name="active">1</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+    </data>
+</odoo>

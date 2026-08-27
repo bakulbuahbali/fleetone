@@ -1,0 +1,45 @@
+You are working from the parent directory that contains multiple FleetOne addon folders.
+
+Create or overwrite a file named `fleetone.md` in the current working directory.
+
+Required workflow:
+
+1. Treat every immediate child directory of the current working directory as a possible addon folder.
+2. Enter/search inside each addon folder and locate every directory named `models`.
+3. Recursively collect every regular text file located directly inside each `models` directory or in any subdirectory below it.
+4. Sort all collected files by their complete relative path so the output is deterministic.
+5. Exclude:
+   - `__pycache__` directories
+   - compiled Python files such as `.pyc` and `.pyo`
+   - symbolic links
+   - binary files
+   - the generated `fleetone.md` file itself
+6. Copy each file's contents exactly as-is into `fleetone.md`. Do not summarize, rewrite, format, or wrap the source code in Markdown code fences.
+7. Before every copied file, add this header using the complete relative file path from the current working directory:
+
+   === Begin File: <complete-relative-file-path> ===
+
+8. After every copied file, add this footer:
+
+   === End File ===
+
+9. Add one blank line between the footer of one file and the header of the next file.
+10. If `fleetone.md` already exists, overwrite it completely without asking for confirmation.
+11. Do not modify any source file or addon folder.
+12. When finished, report:
+    - the path of the generated `fleetone.md`
+    - the number of addon folders checked
+    - the number of `models` directories found
+    - the number of files copied
+
+Expected output structure:
+
+=== Begin File: fleet_core/models/fleet_vehicle.py ===
+<exact original file content>
+=== End File ===
+
+=== Begin File: fleet_tracking/models/subfolder/tracking_event.py ===
+<exact original file content>
+=== End File ===
+
+Execute the task now in the current working directory.

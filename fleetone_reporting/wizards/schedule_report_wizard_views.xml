@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_reporting_schedule_wizard_form" model="ir.ui.view"><field name="name">fleetone.reporting.schedule.wizard.form</field><field name="model">fleetone.reporting.schedule.wizard</field><field name="arch" type="xml"><form string="Schedule Report"><group><field name="report_id"/><field name="company_id"/><field name="name"/><field name="frequency"/><field name="range_days"/><field name="next_run_date"/><field name="only_exceptions"/><field name="compare_previous"/></group><footer><button name="action_create_schedule" type="object" string="Create Schedule" class="btn-primary"/><button string="Cancel" special="cancel" class="btn-secondary"/></footer></form></field></record>
+  <record id="action_reporting_schedule_wizard" model="ir.actions.act_window"><field name="name">Schedule Report</field><field name="res_model">fleetone.reporting.schedule.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>
+</odoo>

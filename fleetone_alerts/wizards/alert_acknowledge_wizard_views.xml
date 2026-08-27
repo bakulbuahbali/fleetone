@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="view_alert_acknowledge_wizard_form" model="ir.ui.view">
+    <field name="name">fleetone.alert.acknowledge.wizard.form</field>
+    <field name="model">fleetone.alert.acknowledge.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Acknowledge Alert">
+        <group>
+          <field name="event_id" />
+          <field name="note" placeholder="What did you review, and what is the next action?" />
+        </group>
+        <footer>
+          <button name="action_confirm" type="object" string="Acknowledge" class="btn-primary" />
+          <button string="Cancel" special="cancel" />
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

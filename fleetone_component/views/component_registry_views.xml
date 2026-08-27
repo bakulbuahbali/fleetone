@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_component_registry_form" model="ir.ui.view">
+        <field name="name">fleetone.component.registry.form</field>
+        <field name="model">fleetone.component.registry</field>
+        <field name="arch" type="xml">
+            <form string="Component Registry">
+                <header>
+                    <button name="action_set_in_stock" type="object" string="Receive" class="btn-primary"
+                            groups="fleetone_component.group_fleetone_component_installer"
+                            invisible="state not in ['draft', 'removed']"/>
+                    <button name="action_open_install_wizard" type="object" string="Install" class="btn-primary"
+                            groups="fleetone_component.group_fleetone_component_installer"
+                            invisible="state not in ['in_stock', 'removed']"/>
+                    <button name="action_open_remove_wizard" type="object" string="Remove"
+                            groups="fleetone_component.group_fleetone_component_installer"
+                            invisible="state != 'installed'"/>
+                    <button name="action_open_replace_wizard" type="object" string="Replace"
+                            groups="fleetone_component.group_fleetone_component_installer"
+                            invisible="state != 'installed'"/>
+                    <button name="action_mark_scrapped" type="object" string="Scrap / Retire" class="btn-secondary"
+                            groups="fleetone_component.group_fleetone_component_manager"
+                            confirm="This retires the physical component while preserving all history. Continue?"
+                            invisible="state in ['installed', 'scrapped']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_stock,installed,removed,scrapped"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object" name="action_view_events" class="oe_stat_button" icon="fa-history">
+                            <field name="event_count" widget="statinfo" string="Events"/>
+                        </button>
+                        <button type="object" name="action_view_meters" class="oe_stat_button" icon="fa-tachometer">
+                            <field name="meter_count" widget="statinfo" string="Readings"/>
+                        </button>
+                        <button type="object" name="action_view_attachments" class="oe_stat_button" icon="fa-paperclip">
+                            <field name="attachment_count" widget="statinfo" string="Documents"/>
+                        </button>
+                        <button type="object" name="action_view_vehicle" class="oe_stat_button" icon="fa-truck" invisible="not vehicle_id">
+                            <span class="o_stat_text">Installed Unit</span>
+                        </button>
+                    </div>
+
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name" string="Registry No."/>
+                        <h1><field name="name" placeholder="New"/></h1>
+                        <h2><field name="display_name_full" readonly="1" class="text-muted"/></h2>
+                    </div>
+
+                    <group>
+                        <group string="Physical Component">
+                            <field name="template_id" options="{'no_create': True}" readonly="state != 'draft'"/>
+                            <field name="category_id"/>
+                            <field name="brand_id"/>
+                            <field name="model_id"/>
+                            <field name="product_id"/>
+                            <field name="serial_no"/>
+                            <field name="barcode"/>
+                        </group>
+                        <group string="Control">
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="owner_partner_id"/>
+                            <field name="vehicle_id" readonly="1"/>
+                            <field name="last_lifecycle_event_id" readonly="1" options="{'no_create': True}"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+
+                    <group string="Quick Operations" groups="fleetone_component.group_fleetone_component_installer">
+                        <button name="action_new_meter_reading" type="object" string="Record Component Reading" class="btn-secondary" icon="fa-tachometer"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Identification">
+                            <group>
+                                <group>
+                                    <field name="manufacturer_part_no"/>
+                                    <field name="internal_part_no"/>
+                                </group>
+                                <group>
+                                    <field name="install_date" readonly="1"/>
+                                    <field name="remove_date" readonly="1"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="install_note" readonly="1"/>
+                                <field name="remove_note" readonly="1"/>
+                            </group>
+                        </page>
+
+                        <page string="Usage &amp; Readings">
+                            <group>
+                                <group string="Vehicle Snapshot">
+                                    <field name="install_odometer_km" readonly="1"/>
+                                    <field name="remove_odometer_km" readonly="1"/>
+                                    <field name="current_vehicle_odometer_km"/>
+                                    <field name="usage_km"/>
+                                </group>
+                                <group string="Component Hours">
+                                    <field name="install_hours" readonly="1"/>
+                                    <field name="remove_hours" readonly="1"/>
+                                    <field name="usage_hours"/>
+                                </group>
+                            </group>
+                            <field name="meter_ids" readonly="1">
+                                <list create="0" delete="0" edit="0">
+                                    <field name="reading_date"/>
+                                    <field name="meter_type"/>
+                                    <field name="value"/>
+                                    <field name="delta_value"/>
+                                    <field name="unit"/>
+                                    <field name="vehicle_id" optional="show"/>
+                                    <button name="action_open_reading" type="object" string="Open" icon="fa-external-link"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Warranty">
+                            <group>
+                                <group>
+                                    <field name="warranty_policy_id" options="{'no_create': True}"/>
+                                    <field name="warranty_start_date"/>
+                                    <field name="warranty_end_date"/>
+                                    <field name="warranty_status" widget="badge"/>
+                                </group>
+                                <group>
+                                    <field name="warranty_months"/>
+                                    <field name="warranty_limit_km"/>
+                                    <field name="warranty_limit_hours"/>
+                                    <field name="warranty_expiry_reason"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Lifecycle History">
+                            <field name="event_ids" readonly="1">
+                                <list create="0" delete="0" edit="0" default_order="event_date desc">
+                                    <field name="event_date"/>
+                                    <field name="event_type"/>
+                                    <field name="vehicle_id"/>
+                                    <field name="description"/>
+                                    <field name="odometer_km" optional="show"/>
+                                    <field name="hour_meter" optional="show"/>
+                                    <field name="total_cost" optional="show"/>
+                                    <button name="action_open_event" type="object" string="Open" icon="fa-external-link"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Documents">
+                            <field name="attachment_ids" context="{'default_registry_id': id, 'default_vehicle_id': vehicle_id}">
+                                <list editable="bottom" delete="0">
+                                    <field name="name"/>
+                                    <field name="document_type"/>
+                                    <field name="document_date"/>
+                                    <field name="reference" optional="show"/>
+                                    <field name="file_name" optional="show"/>
+                                    <button name="action_open_file" type="object" string="Open" icon="fa-download"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fleetone_component_registry_list" model="ir.ui.view">
+        <field name="name">fleetone.component.registry.list</field>
+        <field name="model">fleetone.component.registry</field>
+        <field name="arch" type="xml">
+            <list string="Component Registries" default_order="state, template_id, name" decoration-muted="not active" decoration-danger="state == 'scrapped'" decoration-success="state == 'installed'">
+                <field name="name"/>
+                <field name="template_id"/>
+                <field name="serial_no"/>
+                <field name="category_id" optional="show"/>
+                <field name="brand_id" optional="show"/>
+                <field name="state" widget="badge"/>
+                <field name="vehicle_id"/>
+                <field name="warranty_status" widget="badge" optional="show"/>
+                <field name="usage_km" optional="hide"/>
+                <field name="event_count" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_component_registry_search" model="ir.ui.view">
+        <field name="name">fleetone.component.registry.search</field>
+        <field name="model">fleetone.component.registry</field>
+        <field name="arch" type="xml">
+            <search string="Search Components">
+                <field name="name"/>
+                <field name="serial_no"/>
+                <field name="template_id"/>
+                <field name="category_id"/>
+                <field name="brand_id"/>
+                <field name="model_id"/>
+                <field name="vehicle_id"/>
+                <field name="owner_partner_id"/>
+                <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="filter_installed" string="Installed" domain="[('state', '=', 'installed')]"/>
+                <filter name="filter_available" string="Available" domain="[('state', 'in', ['in_stock', 'removed'])]"/>
+                <filter name="filter_warranty" string="In Warranty" domain="[('warranty_status', '=', 'in_warranty')]"/>
+                <filter name="filter_expired_warranty" string="Warranty Expired" domain="[('warranty_status', '=', 'expired')]"/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                <separator/>
+                <filter name="filter_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_in_stock" string="In Stock" domain="[('state', '=', 'in_stock')]"/>
+                <filter name="filter_removed" string="Removed" domain="[('state', '=', 'removed')]"/>
+                <filter name="filter_scrapped" string="Scrapped" domain="[('state', '=', 'scrapped')]"/>
+                <group>
+                    <filter name="group_state" string="Lifecycle" context="{'group_by': 'state'}"/>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                    <filter name="group_template" string="Component Code" context="{'group_by': 'template_id'}"/>
+                    <filter name="group_brand" string="Brand" context="{'group_by': 'brand_id'}"/>
+                    <filter name="group_vehicle" string="Unit" context="{'group_by': 'vehicle_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

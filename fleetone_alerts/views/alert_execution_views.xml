@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="view_alert_execution_search" model="ir.ui.view">
+    <field name="name">fleetone.alert.execution.search</field>
+    <field name="model">fleetone.alert.execution</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name" />
+        <field name="rule_id" />
+        <field name="state" />
+        <field name="company_id" />
+        <filter name="errors" string="Errors" domain="[('state','=','error')]" />
+        <group>
+          <filter name="group_rule" string="Rule" context="{'group_by':'rule_id'}" />
+          <filter name="group_state" string="Status" context="{'group_by':'state'}" />
+          <filter name="group_month" string="Month" context="{'group_by':'started_at:month'}" />
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="view_alert_execution_list" model="ir.ui.view">
+    <field name="name">fleetone.alert.execution.list</field>
+    <field name="model">fleetone.alert.execution</field>
+    <field name="arch" type="xml">
+      <list create="false" edit="false" delete="false" decoration-danger="state == 'error'">
+        <field name="name" />
+        <field name="rule_id" />
+        <field name="state" widget="badge" />
+        <field name="started_at" />
+        <field name="finished_at" />
+        <field name="candidate_count" />
+        <field name="created_count" />
+        <field name="updated_count" />
+        <field name="resolved_count" />
+        <field name="notification_count" />
+      </list>
+    </field>
+  </record>
+  <record id="view_alert_execution_form" model="ir.ui.view">
+    <field name="name">fleetone.alert.execution.form</field>
+    <field name="model">fleetone.alert.execution</field>
+    <field name="arch" type="xml">
+      <form string="Alert Rule Execution" create="false" edit="false" delete="false">
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_open_rule" type="object" class="oe_stat_button" icon="fa-cogs">
+              <div class="o_stat_info">
+                <span class="o_stat_text">Rule</span>
+              </div>
+            </button>
+          </div>
+          <div class="oe_title">
+            <h1>
+              <field name="name" />
+            </h1>
+          </div>
+          <group>
+            <group>
+              <field name="rule_id" />
+              <field name="company_id" />
+              <field name="state" />
+            </group>
+            <group>
+              <field name="started_at" />
+              <field name="finished_at" />
+            </group>
+          </group>
+          <group string="Result">
+            <field name="candidate_count" />
+            <field name="created_count" />
+            <field name="updated_count" />
+            <field name="resolved_count" />
+            <field name="notification_count" />
+          </group>
+          <field name="error_message" />
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_alert_execution_pivot" model="ir.ui.view">
+    <field name="name">fleetone.alert.execution.pivot</field>
+    <field name="model">fleetone.alert.execution</field>
+    <field name="arch" type="xml">
+      <pivot string="Rule Execution Analysis">
+        <field name="rule_id" type="row" />
+        <field name="state" type="col" />
+        <field name="candidate_count" type="measure" />
+        <field name="notification_count" type="measure" />
+      </pivot>
+    </field>
+  </record>
+  <record id="view_alert_execution_graph" model="ir.ui.view">
+    <field name="name">fleetone.alert.execution.graph</field>
+    <field name="model">fleetone.alert.execution</field>
+    <field name="arch" type="xml">
+      <graph string="Rule Executions" type="bar">
+        <field name="started_at" interval="month" />
+        <field name="state" />
+        <field name="candidate_count" type="measure" />
+      </graph>
+    </field>
+  </record>
+  <record id="action_alert_execution" model="ir.actions.act_window">
+    <field name="name">Rule Executions</field>
+    <field name="res_model">fleetone.alert.execution</field>
+    <field name="view_mode">list,form,pivot,graph</field>
+    <field name="search_view_id" ref="view_alert_execution_search" />
+  </record>
+</odoo>

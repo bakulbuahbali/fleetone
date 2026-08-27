@@ -1,0 +1,13 @@
+FLEETONE_TOOL_INVENTORY_NEGATIVE_GUARDRAIL_VALIDATION
+DIGIT_BACKUP: PASS — FAIL: Digit-prefixed backup artifact forbidden: 0_runtime_backup.py
+LEGACY_SQL_CONSTRAINT: PASS — FAIL: Legacy _sql_constraints forbidden: models/common.py
+UNSAFE_ORM_MULTIPLE_BASE: PASS — FAIL: Unsafe ORM Python multiple inheritance: models/common.py:42
+ODOO19_SEARCH_GROUP: PASS — FAIL: Odoo19 invalid search <group> attrs ['string']: views/tool_inventory_views.xml
+LATER_ADDON_DEPENDENCY: PASS — FAIL: Later FleetOne dependency forbidden for #30: fleetone_tool | FAIL: Reverse dependency to addon #31 fleetone_tool is forbidden
+TOOL_HANDOFF_METHOD_LOSS: PASS — FAIL: Tracker Tool Inventory methods missing: ['_prepare_tool_snapshot_vals']
+HR_HANDOFF_FIELD_LOSS: PASS — FAIL: Tracker HR Tool fields missing: ['tracker_enabled']
+FUTURE_RELATION_FAKE: PASS — FAIL: #31 relation fields illegally reclaimed by #30: ['current_assignment_id']
+INLINE_RELATIONAL_CHILD_FIELD: PASS — FAIL: View field nonexistent_child_field missing on fleetone.tool.movement: views/tool_inventory_views.xml
+LEGACY_TREE_VIEW: PASS — FAIL: Legacy <tree> forbidden: views/tool_category_views.xml
+NEGATIVE_FAILURE_CLASSES: 10
+NEGATIVE_GUARDRAIL_VALIDATION: PASS

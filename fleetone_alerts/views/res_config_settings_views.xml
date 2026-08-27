@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="res_config_settings_view_form_inherit_fleetone_alerts" model="ir.ui.view">
+    <field name="name">res.config.settings.form.inherit.fleetone.alerts</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="fleetone_compliance.res_config_settings_view_form_inherit_compliance" />
+    <field name="priority" eval="350" />
+    <field name="arch" type="xml">
+      <xpath expr="//app[@name='fleetone']" position="inside">
+        <block title="Enterprise Alerts &amp; Reminders">
+          <setting string="Automatic Alert Evaluation" help="Run enabled FleetOne Alert Rules on the scheduled evaluation cycle.">
+            <field name="fleetone_alerts_auto_evaluate" />
+          </setting>
+          <setting string="Evaluation Batch Size" help="Maximum source records examined per rule execution, capped by the alert engine.">
+            <field name="fleetone_alerts_batch_size" />
+          </setting>
+          <setting string="Default Cooldown Hours" help="Default repeat-notification cooldown copied into newly created Alert Rules.">
+            <field name="fleetone_alerts_default_cooldown_hours" />
+          </setting>
+          <setting string="Prepare Daily Digests" help="Prepare one warning-and-critical digest snapshot per responsible user each day.">
+            <field name="fleetone_alerts_auto_daily_digest" />
+          </setting>
+        </block>
+      </xpath>
+    </field>
+  </record>
+</odoo>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_fleetone_tickler" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.fleetone.tickler</field><field name="model">res.config.settings</field><field name="inherit_id" ref="fleetone_pm.res_config_settings_view_form_inherit_fleetone_pm"/>
+        <field name="arch" type="xml"><xpath expr="//app[@name='fleetone']" position="inside"><block title="Tickler Management" groups="fleetone_tickler.group_fleetone_tickler_manager">
+            <setting id="fleetone_tickler_default_days" string="Tickler Default Timing" help="Default warning and escalation timing applied by the quick inspection-finding workflow."><field name="fleetone_tickler_default_lead_days"/><field name="fleetone_tickler_default_escalation_days"/></setting>
+            <setting id="fleetone_tickler_auto_activity_setting" string="Due Reminder Activities" help="Daily scheduler creates To Do activities for due Ticklers assigned to a responsible user."><field name="fleetone_tickler_auto_activity"/></setting>
+            <setting id="fleetone_tickler_base_buffer_info" string="Shared Tickler Buffer"><div class="text-muted">The existing FleetOne Base Tickler warning buffer remains Base-owned and is reused as a fallback; this addon does not duplicate that foundation setting.</div></setting>
+        </block></xpath></field>
+    </record>
+</odoo>
+

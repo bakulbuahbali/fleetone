@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_inherit_fleetone" model="ir.ui.view">
+        <field name="name">res.company.form.inherit.fleetone</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="FleetOne System Control" name="fleetone_system_control">
+                    <group>
+                        <group string="FleetOne">
+                            <field name="fleetone_enabled"/>
+                            <field name="fleetone_ro_update_logging"/>
+                            <field name="fleetone_security_group_required"/>
+                        </group>
+                        <group string="Default Master Data">
+                            <field name="fleetone_default_class_id"/>
+                            <field name="fleetone_default_unit_status_id"/>
+                            <field name="fleetone_default_department_id"/>
+                            <field name="fleetone_default_location_id"/>
+                            <field name="fleetone_default_pm_group_id"/>
+                            <field name="fleetone_default_highway_tax_code_id"/>
+                            <field name="fleetone_default_cost_code_id"/>
+                            <field name="fleetone_default_tax_code_id"/>
+                            <field name="fleetone_default_terms_code_id"/>
+                            <field name="fleetone_default_price_level_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Unit User-Defined Field Labels">
+                            <field name="fleetone_udf_unit_label_1"/><field name="fleetone_udf_unit_label_2"/>
+                            <field name="fleetone_udf_unit_label_3"/><field name="fleetone_udf_unit_label_4"/>
+                            <field name="fleetone_udf_unit_label_5"/><field name="fleetone_udf_unit_label_6"/>
+                        </group>
+                        <group string="Inventory &amp; Fuel Foundation">
+                            <field name="fleetone_default_inventory_location_id"/>
+                            <field name="fleetone_link_fuel_with_inventory"/>
+                            <field name="fleetone_enable_fuel_pump_interface"/>
+                        </group>
+                    </group>
+                    <group string="Documents &amp; Reports">
+                        <field name="fleetone_default_ro_note"/>
+                        <field name="fleetone_report_header"/>
+                        <field name="fleetone_report_footer"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

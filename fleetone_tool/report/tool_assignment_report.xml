@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_tool_assignment" model="ir.actions.report">
+        <field name="name">Tool Custody / Handover</field>
+        <field name="model">fleetone.tool.assignment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fleetone_tool.report_tool_assignment_document</field>
+        <field name="report_file">fleetone_tool.report_tool_assignment_document</field>
+        <field name="print_report_name">'Tool Custody - %s' % (object.name or '')</field>
+        <field name="binding_model_id" ref="model_fleetone_tool_assignment"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

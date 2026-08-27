@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Company isolation is global. Group rules below only refine confidentiality. -->
+    <record id="rule_document_company" model="ir.rule">
+        <field name="name">FleetOne Documents - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_document"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+    <record id="rule_document_line_company" model="ir.rule">
+        <field name="name">FleetOne Document Lines - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_document_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+    <record id="rule_document_type_company" model="ir.rule">
+        <field name="name">FleetOne Document Types - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_document_type"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+    <record id="rule_document_tag_company" model="ir.rule">
+        <field name="name">FleetOne Document Tags - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_document_tag"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+
+    <record id="rule_driver_document_type_company" model="ir.rule">
+        <field name="name">Driver Document Type Compatibility - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_driver_document_type"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+    <record id="rule_driver_document_company" model="ir.rule">
+        <field name="name">Driver Document Compatibility - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_driver_document"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+    <!-- Ordinary users see non-confidential documents plus records assigned to them. -->
+    <record id="rule_document_user_confidentiality" model="ir.rule">
+        <field name="name">FleetOne Documents - User Confidentiality</field>
+        <field name="model_id" ref="model_fleetone_document"/>
+        <field name="groups" eval="[(4, ref('fleetone_documents.group_document_user'))]"/>
+        <field name="domain_force">['|', ('confidentiality', 'not in', ['restricted', 'confidential']), ('responsible_id', '=', user.id)]</field>
+    </record>
+
+    <record id="rule_document_line_user_confidentiality" model="ir.rule">
+        <field name="name">FleetOne Document Lines - User Confidentiality</field>
+        <field name="model_id" ref="model_fleetone_document_line"/>
+        <field name="groups" eval="[(4, ref('fleetone_documents.group_document_user'))]"/>
+        <field name="domain_force">['|', ('document_id.confidentiality', 'not in', ['restricted', 'confidential']), ('document_id.responsible_id', '=', user.id)]</field>
+    </record>
+
+    <record id="rule_driver_document_user_confidentiality" model="ir.rule">
+        <field name="name">Driver Document Compatibility - User Confidentiality</field>
+        <field name="model_id" ref="model_fleetone_driver_document"/>
+        <field name="groups" eval="[(4, ref('fleetone_documents.group_document_user'))]"/>
+        <field name="domain_force">['|', ('canonical_document_id.confidentiality', 'not in', ['restricted', 'confidential']), ('canonical_document_id.responsible_id', '=', user.id)]</field>
+    </record>
+
+    <!-- Higher roles receive an explicit all-record group rule inside the global company boundary. -->
+    <record id="rule_document_officer_all" model="ir.rule">
+        <field name="name">FleetOne Documents - Officer Company Scope</field>
+        <field name="model_id" ref="model_fleetone_document"/>
+        <field name="groups" eval="[(4, ref('fleetone_documents.group_document_officer')), (4, ref('fleetone_documents.group_document_manager')), (4, ref('fleetone_documents.group_document_auditor'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="rule_document_line_officer_all" model="ir.rule">
+        <field name="name">FleetOne Document Lines - Officer Company Scope</field>
+        <field name="model_id" ref="model_fleetone_document_line"/>
+        <field name="groups" eval="[(4, ref('fleetone_documents.group_document_officer')), (4, ref('fleetone_documents.group_document_manager')), (4, ref('fleetone_documents.group_document_auditor'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="rule_driver_document_officer_all" model="ir.rule">
+        <field name="name">Driver Document Compatibility - Officer Company Scope</field>
+        <field name="model_id" ref="model_fleetone_driver_document"/>
+        <field name="groups" eval="[(4, ref('fleetone_documents.group_document_officer')), (4, ref('fleetone_documents.group_document_manager')), (4, ref('fleetone_documents.group_document_auditor'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+</odoo>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_inventory_transfer_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>FleetOne Inventory Transfer</h2>
+                        <div class="row mb16">
+                            <div class="col-6">
+                                <strong>Transfer:</strong> <span t-field="o.name"/><br/>
+                                <strong>Date:</strong> <span t-field="o.transaction_date"/><br/>
+                                <strong>Responsible:</strong> <span t-field="o.responsible_user_id"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>From:</strong> <span t-field="o.source_location_id"/><br/>
+                                <strong>To:</strong> <span t-field="o.destination_location_id"/><br/>
+                                <strong>Status:</strong> <span t-field="o.state"/>
+                            </div>
+                        </div>
+                        <p t-if="o.external_reference"><strong>Reference:</strong> <span t-field="o.external_reference"/></p>
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th>Part</th>
+                                    <th class="text-end">Qty</th>
+                                    <th>UoM</th>
+                                    <th class="text-end">Source Before</th>
+                                    <th class="text-end">Source After</th>
+                                    <th class="text-end">Destination Before</th>
+                                    <th class="text-end">Destination After</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="line">
+                                    <td><span t-field="line.part_id"/></td>
+                                    <td class="text-end"><span t-field="line.actual_quantity"/></td>
+                                    <td><span t-field="line.uom_id"/></td>
+                                    <td class="text-end"><span t-field="line.source_quantity_before"/></td>
+                                    <td class="text-end"><span t-field="line.source_quantity_after"/></td>
+                                    <td class="text-end"><span t-field="line.destination_quantity_before"/></td>
+                                    <td class="text-end"><span t-field="line.destination_quantity_after"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="mt16" t-if="o.note">
+                            <strong>Notes</strong>
+                            <p t-field="o.note"/>
+                        </div>
+                        <div class="mt32">
+                            <p>This document is FleetOne business evidence. Odoo Stock Picking and Stock Moves remain the physical stock authority.</p>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

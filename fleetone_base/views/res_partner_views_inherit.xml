@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_fleetone_base" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.fleetone.base</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="FleetOne" name="fleetone_partner">
+                    <group>
+                        <group string="Fleet Roles">
+                            <field name="fleetone_is_fleet_partner"/>
+                            <field name="fleetone_is_fleet_customer"/>
+                            <field name="fleetone_customer_category" invisible="not fleetone_is_fleet_customer"/>
+                            <field name="fleetone_is_parts_vendor"/>
+                            <field name="fleetone_is_repair_vendor"/>
+                            <field name="fleetone_is_fuel_vendor"/>
+                            <field name="fleetone_is_tire_vendor"/>
+                            <field name="fleetone_is_service_vendor"/>
+                        </group>
+                        <group string="Commercial Defaults">
+                            <field name="fleetone_terms_code_id"/>
+                            <field name="fleetone_price_level_id"/>
+                            <field name="fleetone_tax_code_id"/>
+                            <field name="fleetone_labor_rate"/>
+                            <field name="fleetone_parts_markup_percent"/>
+                            <field name="fleetone_vendor_rating"/>
+                        </group>
+                        <group string="Operational Defaults">
+                            <field name="fleetone_home_location_id"/>
+                            <field name="fleetone_home_department_id"/>
+                            <field name="fleetone_can_receive_ro"/>
+                            <field name="fleetone_can_receive_inventory_po"/>
+                            <field name="fleetone_can_receive_fuel_tx"/>
+                        </group>
+                    </group>
+                    <field name="fleetone_notes" placeholder="FleetOne partner notes..."/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

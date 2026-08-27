@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_integration_retry_events_wizard_form" model="ir.ui.view"><field name="name">fleetone.integration.retry.events.wizard.form</field><field name="model">fleetone.integration.retry.events.wizard</field><field name="arch" type="xml"><form string="Retry Integration Events"><field name="event_ids" widget="many2many_tags"/><group><field name="process_now"/><field name="note" placeholder="Operational reason for manual retry..."/></group><footer><button name="action_confirm" type="object" string="Retry Selected Events" class="btn-primary"/><button string="Cancel" special="cancel"/></footer></form></field></record>
+  <record id="action_integration_retry_events_wizard" model="ir.actions.act_window"><field name="name">Retry Failed Events</field><field name="res_model">fleetone.integration.retry.events.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>
+</odoo>

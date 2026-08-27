@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_trip_company" model="ir.rule">
+        <field name="name">Trip - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_trip"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_trip_viewer'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_trip_stop_company" model="ir.rule">
+        <field name="name">Trip Stop - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_trip_stop"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_trip_viewer'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_trip_line_company" model="ir.rule">
+        <field name="name">Trip Manifest - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_trip_line"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_trip_viewer'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_trip_expense_company" model="ir.rule">
+        <field name="name">Trip Expense - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_trip_expense"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_trip_viewer'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_trip_inspection_company" model="ir.rule">
+        <field name="name">Trip Inspection - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_trip_inspection"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_trip_viewer'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_trip_inspection_line_company" model="ir.rule">
+        <field name="name">Trip Inspection Line - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_trip_inspection_line"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_trip_viewer'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_trip_event_company" model="ir.rule">
+        <field name="name">Trip Event - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_trip_event"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_trip_viewer'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_trip_route_company" model="ir.rule">
+        <field name="name">Trip Route - shared or allowed companies</field>
+        <field name="model_id" ref="model_fleetone_trip_route"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_trip_viewer'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_trip_route_stop_company" model="ir.rule">
+        <field name="name">Trip Route Stop - shared or allowed companies</field>
+        <field name="model_id" ref="model_fleetone_trip_route_stop"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_trip_viewer'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_trip_inspection_template_company" model="ir.rule">
+        <field name="name">Trip Inspection Template - shared or allowed companies</field>
+        <field name="model_id" ref="model_fleetone_trip_inspection_template"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_trip_viewer'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_trip_inspection_template_line_company" model="ir.rule">
+        <field name="name">Trip Inspection Template Line - shared or allowed companies</field>
+        <field name="model_id" ref="model_fleetone_trip_inspection_template_line"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_trip_viewer'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_trip_tag_company" model="ir.rule">
+        <field name="name">Trip Tag - shared or allowed companies</field>
+        <field name="model_id" ref="model_fleetone_trip_tag"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_trip_viewer'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+</odoo>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_license_cert_renewal_wizard_form" model="ir.ui.view">
+        <field name="name">fleetone.license.cert.renewal.wizard.form</field>
+        <field name="model">fleetone.license.cert.renewal.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Renew License / Certification">
+                <sheet>
+                    <group>
+                        <group string="Renewal Target">
+                            <field name="record_model"/>
+                            <field name="license_id" invisible="record_model != 'fleetone.driver.license'" readonly="1"/>
+                            <field name="certification_id" invisible="record_model != 'fleetone.driver.certification'" readonly="1"/>
+                            <field name="current_reference"/>
+                            <field name="new_reference"/>
+                        </group>
+                        <group string="Validity">
+                            <field name="issue_date"/>
+                            <field name="effective_date"/>
+                            <field name="expiry_date"/>
+                        </group>
+                    </group>
+                    <group string="Audit Reason">
+                        <field name="reason" nolabel="1" placeholder="Reason, renewal evidence, receipt/reference, or approval note..."/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm Renewal" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

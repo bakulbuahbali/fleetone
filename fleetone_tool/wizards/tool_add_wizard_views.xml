@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tool_add_wizard_form" model="ir.ui.view">
+        <field name="name">fleetone.tool.add.wizard.form</field>
+        <field name="model">fleetone.tool.add.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add Serialized Tools">
+                <group>
+                    <field name="assignment_id"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="tool_kit_line_id"/>
+                    <field name="expected_return_datetime"/>
+                </group>
+                <group string="Available Serialized Tools">
+                    <field name="tool_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Add Tools" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

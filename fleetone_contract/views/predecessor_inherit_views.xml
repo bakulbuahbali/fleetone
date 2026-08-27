@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Canonical Unit: FleetWise Contract Code + navigation. -->
+    <record id="view_vehicle_form_inherit_contract" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.inherit.contract</field><field name="model">fleet.vehicle</field><field name="inherit_id" ref="fleetone_vehicle.fleet_vehicle_view_form_inherit_fleetone_vehicle"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_fleetone_contracts" type="object" class="oe_stat_button" groups="fleetone_contract.group_fleetone_contract_viewer" icon="fa-file-text-o"><field name="fleetone_contract_count" widget="statinfo" string="Contracts"/></button>
+                <field name="fleetone_primary_contract_id" invisible="1" groups="fleetone_contract.group_fleetone_contract_viewer"/><button name="action_open_fleetone_primary_contract" type="object" class="oe_stat_button" groups="fleetone_contract.group_fleetone_contract_viewer" icon="fa-star" invisible="not fleetone_primary_contract_id"><div class="o_field_widget o_stat_info"><span class="o_stat_text">Primary Contract</span><span class="o_stat_value"><field name="fleetone_contract_code"/></span></div></button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_form_inherit_contract" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.contract</field><field name="model">res.partner</field><field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_fleetone_contracts" type="object" class="oe_stat_button" groups="fleetone_contract.group_fleetone_contract_viewer" icon="fa-file-text-o"><field name="fleetone_contract_count" widget="statinfo" string="Contracts"/></button></xpath></field>
+    </record>
+
+    <record id="view_vendor_contract_form_inherit_master_contract" model="ir.ui.view">
+        <field name="name">fleetone.vendor.contract.form.inherit.master.contract</field><field name="model">fleetone.vendor.contract</field><field name="inherit_id" ref="fleetone_vendor.view_fleetone_vendor_contract_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_master_contract" type="object" class="oe_stat_button" groups="fleetone_contract.group_fleetone_contract_viewer" icon="fa-link" invisible="not master_contract_id"><div class="o_stat_info"><span class="o_stat_text">Enterprise</span><span class="o_stat_value">Contract</span></div></button></xpath>
+            <xpath expr="//field[@name='contract_code']" position="after"><field name="master_contract_id" readonly="1"/><button name="action_create_master_contract" type="object" string="Create Enterprise Contract" invisible="master_contract_id" groups="fleetone_contract.group_fleetone_contract_manager"/></xpath>
+        </field>
+    </record>
+
+    <record id="view_tracker_unit_form_inherit_contract" model="ir.ui.view">
+        <field name="name">fleetone.tracker.unit.form.inherit.contract</field><field name="model">fleetone.tracker.unit</field><field name="inherit_id" ref="fleetone_tracker.view_fleetone_tracker_unit_form"/>
+        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_contracts" type="object" class="oe_stat_button" groups="fleetone_contract.group_fleetone_contract_viewer" icon="fa-file-text-o"><field name="contract_count" widget="statinfo" string="Contracts"/></button><field name="current_contract_id" invisible="1" groups="fleetone_contract.group_fleetone_contract_viewer"/><button name="action_open_current_contract" type="object" class="oe_stat_button" groups="fleetone_contract.group_fleetone_contract_viewer" icon="fa-star" invisible="not current_contract_id"><div class="o_stat_info"><span class="o_stat_text">Current</span><span class="o_stat_value">Contract</span></div></button></xpath></field>
+    </record>
+
+    <record id="view_tracker_history_form_inherit_contract" model="ir.ui.view">
+        <field name="name">fleetone.tracker.history.form.inherit.contract</field><field name="model">fleetone.tracker.history</field><field name="inherit_id" ref="fleetone_tracker.view_fleetone_tracker_history_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside"><page string="Contract Bridge" groups="fleetone_contract.group_fleetone_contract_viewer"><group><group><field name="contract_bridge_enabled"/><field name="contract_bridge_state" widget="badge"/><field name="contract_reference"/><field name="contract_id" groups="fleetone_contract.group_fleetone_contract_viewer"/><field name="contract_line_id"/></group><group><field name="actual_revenue_amount"/><field name="revenue_variance_amount" readonly="1"/><field name="contract_bridge_note" readonly="1"/></group></group><div class="d-flex gap-2"><button name="action_prepare_contract_bridge" type="object" string="Prepare Bridge" class="btn btn-secondary"/><button name="action_match_contract" type="object" string="Match Primary Contract" class="btn btn-primary"/><button name="action_open_contract" type="object" string="Open Contract" invisible="not contract_id"/></div></page></xpath>
+        </field>
+    </record>
+
+    <record id="view_assignment_form_inherit_contract" model="ir.ui.view">
+        <field name="name">fleetone.assignment.form.inherit.contract</field><field name="model">fleetone.assignment</field><field name="inherit_id" ref="fleetone_assignment.view_assignment_form"/>
+        <field name="arch" type="xml"><xpath expr="//field[@name='partner_id']" position="after"><field name="contract_id" groups="fleetone_contract.group_fleetone_contract_viewer"/></xpath><xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_contract" type="object" class="oe_stat_button" groups="fleetone_contract.group_fleetone_contract_viewer" icon="fa-file-text-o" invisible="not contract_id"><div class="o_stat_info"><span class="o_stat_text">Contract</span><span class="o_stat_value"><field name="contract_id" groups="fleetone_contract.group_fleetone_contract_viewer"/></span></div></button></xpath></field>
+    </record>
+
+    <record id="view_trip_form_inherit_contract" model="ir.ui.view">
+        <field name="name">fleetone.trip.form.inherit.contract</field><field name="model">fleetone.trip</field><field name="inherit_id" ref="fleetone_trip.view_trip_form"/>
+        <field name="arch" type="xml"><xpath expr="//field[@name='assignment_id']" position="after"><field name="contract_id" groups="fleetone_contract.group_fleetone_contract_viewer"/></xpath><xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_contract" type="object" class="oe_stat_button" groups="fleetone_contract.group_fleetone_contract_viewer" icon="fa-file-text-o" invisible="not contract_id"><div class="o_stat_info"><span class="o_stat_text">Contract</span></div></button></xpath></field>
+    </record>
+
+    <record id="view_repair_order_form_inherit_contract" model="ir.ui.view">
+        <field name="name">fleetone.repair.order.form.inherit.contract</field><field name="model">fleetone.repair.order</field><field name="inherit_id" ref="fleetone_repair.view_fleetone_repair_order_form"/>
+        <field name="arch" type="xml"><xpath expr="//field[@name='vehicle_id']" position="after"><field name="contract_id" groups="fleetone_contract.group_fleetone_contract_viewer"/></xpath><xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_contract" type="object" class="oe_stat_button" groups="fleetone_contract.group_fleetone_contract_viewer" icon="fa-file-text-o" invisible="not contract_id"><div class="o_stat_info"><span class="o_stat_text">Service Contract</span></div></button></xpath></field>
+    </record>
+
+    <record id="view_tool_kit_form_inherit_contract" model="ir.ui.view">
+        <field name="name">fleetone.tool.kit.form.inherit.contract</field><field name="model">fleetone.tool.kit</field><field name="inherit_id" ref="fleetone_tool.view_tool_kit_form"/>
+        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_contracts" type="object" class="oe_stat_button" groups="fleetone_contract.group_fleetone_contract_viewer" icon="fa-file-text-o"><field name="contract_count" widget="statinfo" string="Contracts"/></button></xpath></field>
+    </record>
+
+    <record id="view_tool_assignment_form_inherit_contract" model="ir.ui.view">
+        <field name="name">fleetone.tool.assignment.form.inherit.contract</field><field name="model">fleetone.tool.assignment</field><field name="inherit_id" ref="fleetone_tool.view_tool_assignment_form"/>
+        <field name="arch" type="xml"><xpath expr="//field[@name='trip_id']" position="after"><field name="contract_id" groups="fleetone_contract.group_fleetone_contract_viewer"/></xpath><xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_contract" type="object" class="oe_stat_button" groups="fleetone_contract.group_fleetone_contract_viewer" icon="fa-file-text-o" invisible="not contract_id"><div class="o_stat_info"><span class="o_stat_text">Contract</span></div></button></xpath></field>
+    </record>
+
+    <record id="purchase_order_form_inherit_fleetone_contract" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.fleetone.contract</field><field name="model">purchase.order</field><field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml"><xpath expr="//field[@name='partner_id']" position="after"><field name="fleetone_contract_id" options="{'no_create': True}" groups="fleetone_contract.group_fleetone_contract_viewer"/></xpath></field>
+    </record>
+</odoo>

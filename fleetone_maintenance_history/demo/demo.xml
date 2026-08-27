@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!--
+    Intentionally empty. Maintenance History is generated from canonical Repair Orders.
+    Cross-addon demo transactions belong in the final FleetOne demo dataset addon.
+  -->
+</odoo>

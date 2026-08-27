@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Demo data is loaded only when demo=True -->
+    <data noupdate="1">
+
+        <!-- =========================================================
+             DEMO: Partners (Contacts)
+             ========================================================= -->
+        <record id="partner_vendor_demo_alpha" model="res.partner">
+            <field name="name">Alpha Garage Demo</field>
+            <field name="company_type">company</field>
+            <field name="is_company">1</field>
+            <field name="street">Jl. Demo Raya No. 1</field>
+            <field name="city">Makassar</field>
+            <field name="zip">90111</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="phone">+62 411 111 111</field>
+            <field name="email">alpha.demo@example.com</field>
+        </record>
+
+        <record id="partner_vendor_demo_bravo" model="res.partner">
+            <field name="name">Bravo Parts Demo</field>
+            <field name="company_type">company</field>
+            <field name="is_company">1</field>
+            <field name="street">Jl. Demo Raya No. 2</field>
+            <field name="city">Makassar</field>
+            <field name="zip">90112</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="phone">+62 411 222 222</field>
+            <field name="email">bravo.demo@example.com</field>
+        </record>
+
+        <record id="partner_vendor_demo_charlie" model="res.partner">
+            <field name="name">Charlie Towing Demo</field>
+            <field name="company_type">company</field>
+            <field name="is_company">1</field>
+            <field name="street">Jl. Demo Raya No. 3</field>
+            <field name="city">Makassar</field>
+            <field name="zip">90113</field>
+            <field name="country_id" ref="base.id"/>
+            <field name="phone">+62 411 333 333</field>
+            <field name="email">charlie.demo@example.com</field>
+        </record>
+
+        <!-- =========================================================
+             DEMO: FleetOne Vendors
+             Notes:
+             - Only uses fields that are expected to exist in vendor model.
+             - If your vendor model enforces additional required fields,
+               add them here following the exact field names in Python.
+             ========================================================= -->
+
+        <record id="fleetone_vendor_demo_alpha" model="fleetone.vendor">
+            <field name="name">VND-DEMO-ALPHA</field>
+            <field name="partner_id" ref="partner_vendor_demo_alpha"/>
+            <field name="active">1</field>
+            <!-- company_id optional: keep empty for multi-company safe -->
+            <field name="notes">Demo vendor untuk layanan bengkel dan perawatan rutin.</field>
+        </record>
+
+        <record id="fleetone_vendor_demo_bravo" model="fleetone.vendor">
+            <field name="name">VND-DEMO-BRAVO</field>
+            <field name="partner_id" ref="partner_vendor_demo_bravo"/>
+            <field name="active">1</field>
+            <field name="notes">Demo vendor untuk pengadaan sparepart dan consumables.</field>
+        </record>
+
+        <record id="fleetone_vendor_demo_charlie" model="fleetone.vendor">
+            <field name="name">VND-DEMO-CHARLIE</field>
+            <field name="partner_id" ref="partner_vendor_demo_charlie"/>
+            <field name="active">1</field>
+            <field name="notes">Demo vendor untuk layanan towing dan roadside assistance.</field>
+        </record>
+
+    </data>
+</odoo>

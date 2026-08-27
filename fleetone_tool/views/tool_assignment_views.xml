@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tool_assignment_search" model="ir.ui.view">
+        <field name="name">fleetone.tool.assignment.search</field>
+        <field name="model">fleetone.tool.assignment</field>
+        <field name="arch" type="xml">
+            <search string="Tool Assignments">
+                <field name="name"/>
+                <field name="external_reference"/>
+                <field name="employee_id"/>
+                <field name="vehicle_id"/>
+                <field name="driver_id"/>
+                <field name="tool_kit_id"/>
+                <field name="operational_assignment_id"/>
+                <field name="trip_id"/>
+                <field name="workshop_order_id"/>
+                <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
+                <filter name="issued" string="Issued" domain="[('state','=','issued')]"/>
+                <filter name="returned" string="Returned" domain="[('state','=','returned')]"/>
+                <filter name="cancelled" string="Cancelled" domain="[('state','=','cancelled')]"/>
+                <filter name="overdue" string="Overdue" domain="[('is_overdue','=',True)]"/>
+                <separator/>
+                <filter name="has_missing" string="Has Missing Tools" domain="[('line_ids.state','=','missing')]"/>
+                <filter name="archived" string="Archived" domain="[('active','=',False)]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by':'state'}"/>
+                    <filter name="group_employee" string="Employee" context="{'group_by':'employee_id'}"/>
+                    <filter name="group_vehicle" string="Unit" context="{'group_by':'vehicle_id'}"/>
+                    <filter name="group_kit" string="Tool Kit" context="{'group_by':'tool_kit_id'}"/>
+                    <filter name="group_issue_month" string="Issue Month" context="{'group_by':'issue_datetime:month'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_tool_assignment_list" model="ir.ui.view">
+        <field name="name">fleetone.tool.assignment.list</field>
+        <field name="model">fleetone.tool.assignment</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="is_overdue or missing_line_count &gt; 0" decoration-success="state == 'returned'" decoration-warning="state == 'issued'" decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="employee_id" optional="show"/>
+                <field name="vehicle_id" optional="show"/>
+                <field name="tool_kit_id" optional="show"/>
+                <field name="issue_datetime" optional="show"/>
+                <field name="expected_return_datetime" optional="show"/>
+                <field name="line_count" optional="show"/>
+                <field name="issued_line_count" optional="show"/>
+                <field name="missing_line_count" optional="show"/>
+                <field name="completion_percent" optional="hide"/>
+                <field name="responsible_user_id" optional="hide"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <button name="action_print_custody" type="object" string="Print" icon="fa-print"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tool_assignment_kanban" model="ir.ui.view">
+        <field name="name">fleetone.tool.assignment.kanban</field>
+        <field name="model">fleetone.tool.assignment</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="name"/><field name="state"/><field name="priority"/><field name="holder_name"/>
+                <field name="tool_kit_id"/><field name="expected_return_datetime"/><field name="line_count"/>
+                <field name="completion_percent"/><field name="is_overdue"/><field name="missing_line_count"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <strong><field name="name"/></strong><field name="priority" widget="priority"/>
+                        </div>
+                        <div class="fw-bold mt-1"><field name="holder_name"/></div>
+                        <div class="text-muted mt-1" t-if="record.tool_kit_id.raw_value"><i class="fa fa-briefcase me-1"/> <field name="tool_kit_id"/></div>
+                        <div class="mt-2">
+                            <span class="badge text-bg-secondary"><field name="state"/></span>
+                            <span class="badge text-bg-danger ms-1" t-if="record.is_overdue.raw_value">Overdue</span>
+                            <span class="badge text-bg-danger ms-1" t-if="record.missing_line_count.raw_value">Missing</span>
+                        </div>
+                        <div class="mt-2"><small><field name="line_count"/> tool(s) · <field name="completion_percent"/>%</small></div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_tool_assignment_calendar" model="ir.ui.view">
+        <field name="name">fleetone.tool.assignment.calendar</field>
+        <field name="model">fleetone.tool.assignment</field>
+        <field name="arch" type="xml">
+            <calendar string="Tool Custody Calendar" date_start="planned_issue_datetime" date_stop="expected_return_datetime" color="employee_id">
+                <field name="name"/><field name="holder_name"/><field name="tool_kit_id"/><field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_tool_assignment_pivot" model="ir.ui.view">
+        <field name="name">fleetone.tool.assignment.pivot</field>
+        <field name="model">fleetone.tool.assignment</field>
+        <field name="arch" type="xml"><pivot string="Tool Assignment Analysis"><field name="state" type="row"/><field name="tool_kit_id" type="row"/><field name="company_id" type="col"/></pivot></field>
+    </record>
+    <record id="view_tool_assignment_graph" model="ir.ui.view">
+        <field name="name">fleetone.tool.assignment.graph</field>
+        <field name="model">fleetone.tool.assignment</field>
+        <field name="arch" type="xml"><graph string="Tool Assignment Volume"><field name="state"/></graph></field>
+    </record>
+
+    <record id="view_tool_assignment_form" model="ir.ui.view">
+        <field name="name">fleetone.tool.assignment.form</field>
+        <field name="model">fleetone.tool.assignment</field>
+        <field name="arch" type="xml">
+            <form string="Tool Assignment">
+                <header>
+                    <button name="action_load_tool_kit" type="object" string="Load Tool Kit" groups="fleetone_tool.group_fleetone_tool_user" invisible="state != 'draft' or not tool_kit_id"/>
+                    <button name="action_issue" type="object" string="Issue Tools" class="btn-primary" groups="fleetone_tool.group_fleetone_tool_user" invisible="state != 'draft'"/>
+                    <button name="action_open_return_wizard" type="object" string="Return Tools" class="btn-primary" groups="fleetone_tool.group_fleetone_tool_user" invisible="state != 'issued'"/>
+                    <button name="action_open_missing_wizard" type="object" string="Mark Missing" groups="fleetone_tool.group_fleetone_tool_manager" invisible="state != 'issued'"/>
+                    <button name="action_cancel" type="object" string="Cancel" groups="fleetone_tool.group_fleetone_tool_manager" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,issued,returned,cancelled"/>
+                </header>
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <field name="is_overdue" invisible="1"/>
+                    <widget name="web_ribbon" title="OVERDUE" bg_color="text-bg-danger" invisible="not is_overdue or state != 'issued'"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_inventory" type="object" class="oe_stat_button" icon="fa-wrench"><field name="line_count" widget="statinfo" string="Tools"/></button>
+                        <button name="action_open_events" type="object" class="oe_stat_button" icon="fa-history"><field name="event_count" widget="statinfo" string="Evidence"/></button>
+                        <button name="action_open_tool_kit" type="object" class="oe_stat_button" icon="fa-briefcase" invisible="not tool_kit_id"><div class="o_stat_info"><span class="o_stat_text">Tool Kit</span></div></button>
+                        <button name="action_open_employee" type="object" class="oe_stat_button" icon="fa-user" invisible="not employee_id"><div class="o_stat_info"><span class="o_stat_text">Employee</span></div></button>
+                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck" invisible="not vehicle_id"><div class="o_stat_info"><span class="o_stat_text">Unit</span></div></button>
+                        <button name="action_open_operational_assignment" type="object" class="oe_stat_button" icon="fa-tasks" invisible="not operational_assignment_id"><div class="o_stat_info"><span class="o_stat_text">Assignment</span></div></button>
+                        <button name="action_open_trip" type="object" class="oe_stat_button" icon="fa-road" invisible="not trip_id"><div class="o_stat_info"><span class="o_stat_text">Trip</span></div></button>
+                        <button name="action_open_workshop_order" type="object" class="oe_stat_button" icon="fa-industry" invisible="not workshop_order_id"><div class="o_stat_info"><span class="o_stat_text">Workshop</span></div></button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                        <h3><field name="holder_name" readonly="1"/></h3>
+                    </div>
+                    <group>
+                        <group string="Custody Holder">
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="employee_id" readonly="state != 'draft'"/>
+                            <field name="vehicle_id" readonly="state != 'draft'"/>
+                            <field name="driver_id" readonly="state != 'draft'"/>
+                            <field name="responsible_user_id" readonly="state in ['returned','cancelled']"/>
+                        </group>
+                        <group string="Schedule">
+                            <field name="planned_issue_datetime" readonly="state != 'draft'"/>
+                            <field name="issue_datetime" readonly="1"/>
+                            <field name="expected_return_datetime" readonly="state in ['returned','cancelled']"/>
+                            <field name="return_datetime" readonly="1"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="external_reference"/>
+                        </group>
+                    </group>
+                    <group string="Operational Provenance">
+                        <group><field name="operational_assignment_id" readonly="state != 'draft'"/><field name="trip_id" readonly="state != 'draft'"/></group>
+                        <group><field name="workshop_order_id" readonly="state != 'draft'"/><field name="tracker_unit_id" readonly="1"/></group>
+                    </group>
+                    <group string="Standard Kit">
+                        <field name="tool_kit_id" readonly="state != 'draft'"/>
+                        <field name="kit_completion_percent" widget="progressbar" readonly="1"/>
+                        <field name="kit_requirements_complete" readonly="1"/>
+                    </group>
+                    <div class="mb-3">
+                        <button name="action_open_add_tools_wizard" type="object" string="Add Serialized Tools" class="btn btn-secondary" icon="fa-plus" groups="fleetone_tool.group_fleetone_tool_user" invisible="state != 'draft'"/>
+                        <button name="action_load_tool_kit" type="object" string="Load Exact Kit Tools" class="btn btn-secondary" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_user" invisible="state != 'draft' or not tool_kit_id"/>
+                        <button name="action_print_custody" type="object" string="Print Custody / Handover" class="btn btn-secondary" icon="fa-print"/>
+                    </div>
+                    <notebook>
+                        <page string="Serialized Tools" name="tools">
+                            <field name="line_ids" readonly="state in ['returned','cancelled']">
+                                <list editable="bottom" decoration-danger="state == 'missing' or is_overdue" decoration-success="state == 'returned'" decoration-warning="state == 'issued'">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="tool_inventory_id" readonly="state != 'planned'"/>
+                                    <field name="tool_kit_line_id" domain="[('tool_kit_id','=',parent.tool_kit_id)]" optional="show" readonly="state != 'planned'"/>
+                                    <field name="serial_number_snapshot" optional="show" readonly="1"/>
+                                    <field name="expected_return_datetime" optional="show" readonly="state != 'planned'"/>
+                                    <field name="return_condition" optional="hide" readonly="1"/>
+                                    <field name="state" widget="badge" readonly="1"/>
+                                    <button name="action_open_tool" type="object" string="Open" icon="fa-external-link"/>
+                                    <button name="action_return_tool" type="object" string="Return" icon="fa-undo" invisible="state != 'issued'" groups="fleetone_tool.group_fleetone_tool_user"/>
+                                    <button name="action_mark_missing" type="object" string="Missing" icon="fa-exclamation-triangle" invisible="state != 'issued'" groups="fleetone_tool.group_fleetone_tool_manager"/>
+                                </list>
+                            </field>
+                            <group><field name="issued_line_count" readonly="1"/><field name="returned_line_count" readonly="1"/><field name="missing_line_count" readonly="1"/><field name="completion_percent" widget="progressbar" readonly="1"/></group>
+                        </page>
+                        <page string="Custody Evidence" name="evidence">
+                            <field name="event_ids" readonly="1">
+                                <list create="false" edit="false" delete="false">
+                                    <field name="event_datetime"/>
+                                    <field name="event_type" widget="badge"/>
+                                    <field name="tool_inventory_id" optional="show"/>
+                                    <field name="user_id"/>
+                                    <field name="message"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes &amp; Handover"><group><field name="notes"/><field name="handover_note" readonly="1"/><field name="cancel_reason" readonly="1"/></group></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tool_assignment" model="ir.actions.act_window">
+        <field name="name">Tool Assignments</field>
+        <field name="res_model">fleetone.tool.assignment</field>
+        <field name="view_mode">list,kanban,form,calendar,pivot,graph</field>
+        <field name="search_view_id" ref="view_tool_assignment_search"/>
+    </record>
+</odoo>

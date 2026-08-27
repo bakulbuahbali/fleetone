@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_assignment_line_search" model="ir.ui.view">
+        <field name="name">fleetone.assignment.line.search</field>
+        <field name="model">fleetone.assignment.line</field>
+        <field name="arch" type="xml">
+            <search string="Assignment Lines">
+                <field name="assignment_id"/>
+                <field name="vehicle_id"/>
+                <field name="driver_id"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="location_id"/>
+                <field name="state"/>
+                <filter name="planned" string="Planned" domain="[('state', '=', 'planned')]"/>
+                <filter name="active" string="Active" domain="[('state', '=', 'active')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+                <filter name="cancelled" string="Cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <group>
+                    <filter name="group_assignment" string="Assignment" context="{'group_by': 'assignment_id'}"/>
+                    <filter name="group_vehicle" string="Unit" context="{'group_by': 'vehicle_id'}"/>
+                    <filter name="group_driver" string="Driver" context="{'group_by': 'driver_id'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_location" string="Location" context="{'group_by': 'location_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_assignment_line_list" model="ir.ui.view">
+        <field name="name">fleetone.assignment.line.list</field>
+        <field name="model">fleetone.assignment.line</field>
+        <field name="arch" type="xml">
+            <list string="Assignment Lines"
+                  decoration-info="state == 'planned'"
+                  decoration-success="state == 'active'"
+                  decoration-muted="state in ('done','cancelled')">
+                <field name="assignment_id"/>
+                <field name="vehicle_id"/>
+                <field name="driver_id"/>
+                <field name="role" optional="show"/>
+                <field name="planned_start"/>
+                <field name="planned_end" optional="show"/>
+                <field name="effective_start" optional="hide"/>
+                <field name="effective_end" optional="hide"/>
+                <field name="state" widget="badge"/>
+                <field name="department_id" optional="hide"/>
+                <field name="location_id" optional="show"/>
+                <field name="operational_rate" optional="hide"/>
+                <field name="estimated_hours" optional="hide"/>
+                <field name="estimated_amount" optional="hide"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <button name="action_open_vehicle" type="object" string="Unit" icon="fa-truck"/>
+                <button name="action_open_driver" type="object" string="Driver" icon="fa-user"/>
+                <button name="action_reassign" type="object" string="Reassign" icon="fa-random" invisible="state != 'active'" groups="fleetone_assignment.group_fleetone_assignment_manager"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_assignment_line_form" model="ir.ui.view">
+        <field name="name">fleetone.assignment.line.form</field>
+        <field name="model">fleetone.assignment.line</field>
+        <field name="arch" type="xml">
+            <form string="Assignment Line">
+                <header>
+                    <button name="action_open_vehicle" type="object" string="Open Unit" class="btn-primary"/>
+                    <button name="action_open_driver" type="object" string="Open Driver"/>
+                    <button name="action_open_tracker" type="object" string="Open Tracker" invisible="not tracker_unit_id"/>
+                    <button name="action_open_driver_period" type="object" string="Driver Period" invisible="not driver_assignment_id"/>
+                    <button name="action_reassign" type="object" string="Reassign" invisible="state != 'active'" groups="fleetone_assignment.group_fleetone_assignment_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="planned,active,done,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="vehicle_id"/> — <field name="driver_id"/></h1>
+                    </div>
+                    <group>
+                        <group string="Resource">
+                            <field name="assignment_id"/>
+                            <field name="vehicle_id" readonly="state != 'planned'"/>
+                            <field name="driver_id" readonly="state != 'planned'"/>
+                            <field name="employee_id" readonly="1"/>
+                            <field name="role"/>
+                        </group>
+                        <group string="Schedule">
+                            <field name="planned_start"/>
+                            <field name="planned_end"/>
+                            <field name="effective_start"/>
+                            <field name="effective_end"/>
+                            <field name="completion_reason"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Organization">
+                            <field name="department_id"/>
+                            <field name="location_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Operational Analysis">
+                            <field name="operational_rate"/>
+                            <field name="estimated_hours" readonly="1"/>
+                            <field name="estimated_amount" readonly="1"/>
+                            <field name="tracker_unit_id" readonly="1"/>
+                            <field name="tracker_current_location" readonly="1"/>
+                            <field name="driver_assignment_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Notes"><field name="note" nolabel="1"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_assignment_line_pivot" model="ir.ui.view">
+        <field name="name">fleetone.assignment.line.pivot</field>
+        <field name="model">fleetone.assignment.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Assignment Analysis">
+                <field name="department_id" type="row"/>
+                <field name="location_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="estimated_hours" type="measure"/>
+                <field name="estimated_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_assignment_line_graph" model="ir.ui.view">
+        <field name="name">fleetone.assignment.line.graph</field>
+        <field name="model">fleetone.assignment.line</field>
+        <field name="arch" type="xml">
+            <graph string="Assignment Hours by Department" type="bar">
+                <field name="department_id"/>
+                <field name="estimated_hours" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_assignment_line" model="ir.actions.act_window">
+        <field name="name">Assignment Lines</field>
+        <field name="res_model">fleetone.assignment.line</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_assignment_line_search"/>
+    </record>
+</odoo>
+

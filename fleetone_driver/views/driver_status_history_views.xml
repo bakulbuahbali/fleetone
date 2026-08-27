@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_driver_status_history_list" model="ir.ui.view">
+        <field name="name">fleetone.driver.status.history.list</field>
+        <field name="model">fleetone.driver.status.history</field>
+        <field name="arch" type="xml">
+            <list string="Driver Lifecycle History" create="0" delete="0" edit="0"
+                  decoration-success="to_state == 'active'"
+                  decoration-warning="to_state in ('on_leave','suspended')"
+                  decoration-muted="to_state == 'terminated'">
+                <field name="change_datetime"/>
+                <field name="effective_date"/>
+                <field name="driver_id"/>
+                <field name="previous_state"/>
+                <field name="to_state" widget="badge"/>
+                <field name="changed_by_id"/>
+                <field name="reason"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <button name="action_open_driver" type="object" string="Driver" icon="fa-user"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_driver_status_history_search" model="ir.ui.view">
+        <field name="name">fleetone.driver.status.history.search</field>
+        <field name="model">fleetone.driver.status.history</field>
+        <field name="arch" type="xml">
+            <search string="Search Driver Lifecycle History">
+                <field name="driver_id"/>
+                <field name="previous_state"/>
+                <field name="to_state"/>
+                <field name="changed_by_id"/>
+                <field name="effective_date"/>
+                <filter name="filter_suspension" string="Suspensions"
+                        domain="[('to_state','=','suspended')]"/>
+                <filter name="filter_termination" string="Terminations"
+                        domain="[('to_state','=','terminated')]"/>
+                <group>
+                    <filter name="group_driver" string="Driver" context="{'group_by':'driver_id'}"/>
+                    <filter name="group_to_state" string="To Status" context="{'group_by':'to_state'}"/>
+                    <filter name="group_user" string="Changed By" context="{'group_by':'changed_by_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}"
+                            groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_driver_status_history_form" model="ir.ui.view">
+        <field name="name">fleetone.driver.status.history.form</field>
+        <field name="model">fleetone.driver.status.history</field>
+        <field name="arch" type="xml">
+            <form string="Driver Lifecycle Event" create="0" delete="0" edit="0">
+                <header>
+                    <button name="action_open_driver" type="object" string="Open Driver"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="driver_id" readonly="1"/>
+                            <field name="previous_state" readonly="1"/>
+                            <field name="to_state" readonly="1"/>
+                            <field name="effective_date" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="change_datetime" readonly="1"/>
+                            <field name="changed_by_id" readonly="1"/>
+                            <field name="company_id" readonly="1" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Reason">
+                        <field name="reason" readonly="1" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_driver_status_history" model="ir.actions.act_window">
+        <field name="name">Driver Lifecycle History</field>
+        <field name="res_model">fleetone.driver.status.history</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_driver_status_history_search"/>
+    </record>
+</odoo>

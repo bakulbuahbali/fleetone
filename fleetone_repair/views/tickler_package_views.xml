@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_tickler_repair_package_form_inherit_repair" model="ir.ui.view">
+    <field name="name">fleetone.tickler.repair.package.wizard.form.inherit.repair</field>
+    <field name="model">fleetone.tickler.repair.package.wizard</field>
+    <field name="inherit_id" ref="fleetone_tickler.view_fleetone_tickler_repair_package_form"/>
+    <field name="priority" eval="220"/>
+    <field name="arch" type="xml">
+      <xpath expr="//footer/button[@name='action_prepare_payload']" position="after">
+        <button name="action_create_repair_orders" type="object" string="Create Repair Order(s)" class="btn-primary" groups="fleetone_repair.group_fleetone_repair_user"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

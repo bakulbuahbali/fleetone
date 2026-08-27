@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="fleetone_cost_code_general_repair" model="fleetone.cost.code">
+            <field name="sequence">20</field>
+            <field name="code">GENERAL_REPAIR</field>
+            <field name="name">General Repair</field>
+            <field name="cost_category">repair</field>
+            <field name="cost_type">service</field>
+            <field name="severity">medium</field>
+            <field name="requires_approval">1</field>
+            <field name="approval_amount_threshold">2000000</field>
+            <field name="internal_account_code">5100-REPAIR</field>
+            <field name="note">Corrective repair for common vehicle issues.</field>
+            <field name="active">1</field>
+        </record>
+        <record id="fleetone_cost_code_engine_repair" model="fleetone.cost.code">
+            <field name="sequence">30</field>
+            <field name="code">ENGINE_REPAIR</field>
+            <field name="name">Engine Repair</field>
+            <field name="cost_category">repair</field>
+            <field name="cost_type">service</field>
+            <field name="severity">high</field>
+            <field name="requires_approval">1</field>
+            <field name="approval_amount_threshold">5000000</field>
+            <field name="internal_account_code">5100-ENGINE</field>
+            <field name="note">Major repair related to engine components.</field>
+            <field name="active">1</field>
+        </record>
+        <record id="fleetone_cost_code_transmission" model="fleetone.cost.code">
+            <field name="sequence">40</field>
+            <field name="code">TRANSMISSION</field>
+            <field name="name">Transmission Repair</field>
+            <field name="cost_category">repair</field>
+            <field name="cost_type">service</field>
+            <field name="severity">high</field>
+            <field name="requires_approval">1</field>
+            <field name="approval_amount_threshold">5000000</field>
+            <field name="internal_account_code">5100-TRANSMISSION</field>
+            <field name="note">Repair for transmission and drivetrain issues.</field>
+            <field name="active">1</field>
+        </record>
+        <record id="fleetone_cost_code_battery" model="fleetone.cost.code">
+            <field name="sequence">60</field>
+            <field name="code">BATTERY</field>
+            <field name="name">Battery</field>
+            <field name="cost_category">repair</field>
+            <field name="cost_type">service</field>
+            <field name="severity">medium</field>
+            <field name="requires_approval">0</field>
+            <field name="approval_amount_threshold">0</field>
+            <field name="internal_account_code">5100-BATTERY</field>
+            <field name="note">Battery replacement and electrical checks.</field>
+            <field name="active">1</field>
+        </record>
+        <record id="fleetone_cost_code_road_call" model="fleetone.cost.code">
+            <field name="sequence">70</field>
+            <field name="code">ROAD_CALL</field>
+            <field name="name">Road Call</field>
+            <field name="cost_category">repair</field>
+            <field name="cost_type">service</field>
+            <field name="severity">high</field>
+            <field name="requires_approval">0</field>
+            <field name="approval_amount_threshold">0</field>
+            <field name="internal_account_code">5100-ROADCALL</field>
+            <field name="note">Emergency roadside assistance and towing.</field>
+            <field name="active">1</field>
+        </record>
+        <record id="fleetone_cost_code_accident" model="fleetone.cost.code">
+            <field name="sequence">80</field>
+            <field name="code">ACCIDENT</field>
+            <field name="name">Accident Repair</field>
+            <field name="cost_category">accident</field>
+            <field name="cost_type">accident</field>
+            <field name="severity">critical</field>
+            <field name="requires_approval">1</field>
+            <field name="approval_amount_threshold">10000000</field>
+            <field name="internal_account_code">5100-ACCIDENT</field>
+            <field name="note">Repair and recovery cost due to accident.</field>
+            <field name="active">1</field>
+        </record>
+        <record id="fleetone_cost_code_leasing" model="fleetone.cost.code">
+            <field name="sequence">110</field>
+            <field name="code">LEASING</field>
+            <field name="name">Leasing</field>
+            <field name="cost_category">misc</field>
+            <field name="cost_type">contract</field>
+            <field name="severity">medium</field>
+            <field name="requires_approval">1</field>
+            <field name="approval_amount_threshold">3000000</field>
+            <field name="internal_account_code">5200-LEASING</field>
+            <field name="note">Recurring leasing cost for vehicle usage.</field>
+            <field name="active">1</field>
+        </record>
+        <record id="fleetone_cost_code_service_contract" model="fleetone.cost.code">
+            <field name="sequence">120</field>
+            <field name="code">SERVICE_CONTRACT</field>
+            <field name="name">Service Contract</field>
+            <field name="cost_category">misc</field>
+            <field name="cost_type">contract</field>
+            <field name="severity">medium</field>
+            <field name="requires_approval">1</field>
+            <field name="approval_amount_threshold">3000000</field>
+            <field name="internal_account_code">5200-SVC-CONTRACT</field>
+            <field name="note">Recurring service contract cost with vendor.</field>
+            <field name="active">1</field>
+        </record>
+        <record id="fleetone_cost_code_tax_registration" model="fleetone.cost.code">
+            <field name="sequence">140</field>
+            <field name="code">TAX_REG</field>
+            <field name="name">Tax and Registration</field>
+            <field name="cost_category">license_fee</field>
+            <field name="cost_type">tax</field>
+            <field name="severity">low</field>
+            <field name="requires_approval">0</field>
+            <field name="approval_amount_threshold">0</field>
+            <field name="internal_account_code">5400-TAX-REG</field>
+            <field name="note">Vehicle tax, registration, and government fees.</field>
+            <field name="active">1</field>
+        </record>
+        <record id="fleetone_cost_code_toll_parking" model="fleetone.cost.code">
+            <field name="sequence">220</field>
+            <field name="code">TOLL_PARK</field>
+            <field name="name">Toll and Parking</field>
+            <field name="cost_category">misc</field>
+            <field name="cost_type">toll</field>
+            <field name="severity">low</field>
+            <field name="requires_approval">0</field>
+            <field name="approval_amount_threshold">0</field>
+            <field name="internal_account_code">5610-TOLL-PARK</field>
+            <field name="note">Toll, parking, and road charges.</field>
+            <field name="active">1</field>
+        </record>
+        <record id="fleetone_cost_code_fine" model="fleetone.cost.code">
+            <field name="sequence">230</field>
+            <field name="code">FINE</field>
+            <field name="name">Fine and Penalty</field>
+            <field name="cost_category">misc</field>
+            <field name="cost_type">fine</field>
+            <field name="severity">medium</field>
+            <field name="requires_approval">1</field>
+            <field name="approval_amount_threshold">500000</field>
+            <field name="internal_account_code">5620-FINE</field>
+            <field name="note">Traffic ticket and penalties.</field>
+            <field name="active">1</field>
+        </record>
+        <record id="fleetone_cost_code_other" model="fleetone.cost.code">
+            <field name="sequence">999</field>
+            <field name="code">OTHER</field>
+            <field name="name">Other</field>
+            <field name="cost_category">misc</field>
+            <field name="cost_type">other</field>
+            <field name="severity">low</field>
+            <field name="requires_approval">0</field>
+            <field name="approval_amount_threshold">0</field>
+            <field name="internal_account_code">5999-OTHER</field>
+            <field name="note">Miscellaneous cost not covered by other codes.</field>
+            <field name="active">1</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_fleetone_tickler_detail_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>FleetOne Unit Tickler</h2>
+                        <table class="table table-sm table-borderless">
+                            <tr><td><strong>Tickler</strong></td><td><span t-field="o.code"/></td><td><strong>Status</strong></td><td><span t-field="o.status"/></td></tr>
+                            <tr><td><strong>Unit</strong></td><td><span t-field="o.vehicle_id"/></td><td><strong>Repair Code</strong></td><td><span t-field="o.repair_code_id"/></td></tr>
+                            <tr><td><strong>Due Date</strong></td><td><span t-field="o.due_date"/></td><td><strong>Responsible</strong></td><td><span t-field="o.responsible_id"/></td></tr>
+                            <tr><td><strong>Severity</strong></td><td><span t-field="o.severity"/></td><td><strong>Category</strong></td><td><span t-field="o.category_id"/></td></tr>
+                        </table>
+                        <h4 class="mt-3"><span t-field="o.name"/></h4>
+                        <p t-if="o.description"><span t-field="o.description"/></p>
+                        <div t-if="o.notes"><span t-field="o.notes"/></div>
+                        <h4 class="mt-4">Lifecycle Evidence</h4>
+                        <table class="table table-sm">
+                            <thead><tr><th>Date/Time</th><th>Event</th><th>Actor</th><th>Note</th></tr></thead>
+                            <tbody><tr t-foreach="o.event_ids" t-as="e"><td><span t-field="e.event_datetime"/></td><td><span t-field="e.event_type"/></td><td><span t-field="e.actor_id"/></td><td><span t-field="e.note"/></td></tr></tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_fleetone_due_tickler_document">
+        <t t-call="web.html_container"><t t-call="web.external_layout"><div class="page">
+            <h2>FleetOne Due Ticklers</h2>
+            <table class="table table-sm"><thead><tr><th>Tickler</th><th>Unit</th><th>Finding</th><th>Repair Code</th><th>Due</th><th>Status</th><th>Responsible</th></tr></thead><tbody>
+                <tr t-foreach="docs" t-as="o"><td><span t-field="o.code"/></td><td><span t-field="o.vehicle_id"/></td><td><span t-field="o.name"/></td><td><span t-field="o.repair_code_id"/></td><td><span t-field="o.due_date"/></td><td><span t-field="o.status"/></td><td><span t-field="o.responsible_id"/></td></tr>
+            </tbody></table>
+        </div></t></t>
+    </template>
+</odoo>
+

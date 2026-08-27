@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="stock_picking_view_form_inherit_fleetone_fuel" model="ir.ui.view">
+    <field name="name">stock.picking.form.inherit.fleetone.fuel</field><field name="model">stock.picking</field><field name="inherit_id" ref="fleetone_fluid.stock_picking_view_form_inherit_fleetone_fluid"/>
+    <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_fleetone_fuel_source" type="object" class="oe_stat_button" icon="fa-fire" invisible="not fleetone_fuel_ticket_id and not fleetone_fuel_tank_receipt_id" groups="fleetone_fuel.group_fleetone_fuel_viewer"><span class="o_stat_text">Fuel Source</span></button></xpath><xpath expr="//field[@name='origin']" position="after"><field name="fleetone_fuel_ticket_id" readonly="1" invisible="not fleetone_fuel_ticket_id" groups="fleetone_fuel.group_fleetone_fuel_viewer"/><field name="fleetone_fuel_tank_receipt_id" readonly="1" invisible="not fleetone_fuel_tank_receipt_id" groups="fleetone_fuel.group_fleetone_fuel_viewer"/><field name="fleetone_fuel_flow" readonly="1" invisible="not fleetone_fuel_flow" groups="fleetone_fuel.group_fleetone_fuel_viewer"/></xpath></field>
+  </record>
+</odoo>

@@ -1,0 +1,10 @@
+# FleetOne Insurance — bounded Codex worker policy
+PROJECT=FleetOne standalone
+ADDON=fleetone_insurance
+ORDER=33
+TARGET=Odoo 19 Community
+ARCHITECTURE_OWNER=ChatGPT/user-approved FleetOne guardrail
+CODEX_ROLE=bounded implementation worker only
+MAX_REPAIR_CYCLES=2
+FORBIDDEN=architecture redesign, feature deletion, ownership simplification, later-addon dependency, Core247 coupling, nested Codex, infinite retry, false runtime claims
+REQUIRED=consume exact failure evidence, repair root-cause family only, preserve Hard Gates 0-15, rerun deterministic source gates, stop after cycle 2 if still failing

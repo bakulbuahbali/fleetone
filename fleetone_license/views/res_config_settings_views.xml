@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_fleetone_license" model="ir.ui.view">
+        <field name="name">res.config.settings.form.fleetone.license</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="fleetone_license_cert.res_config_settings_view_form_license_cert"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='fleetone']" position="inside">
+                <block title="Vehicle License &amp; Permit">
+                    <setting id="fleetone_vehicle_license_expiry_setting" string="Vehicle Document Expiry Window">
+                        <field name="fleetone_license_expiring_soon_days"/>
+                        <div class="text-muted">Default warning window for Unit License and Permit expiry.</div>
+                    </setting>
+                    <setting id="fleetone_vehicle_license_activity_setting" string="Renewal Activities">
+                        <field name="fleetone_license_enable_auto_activity"/>
+                        <div class="content-group mt16" invisible="not fleetone_license_enable_auto_activity">
+                            <field name="fleetone_license_default_activity_type_id"/>
+                            <field name="fleetone_license_default_responsible_user_id"/>
+                            <field name="fleetone_license_auto_create_todo_activity"/>
+                            <field name="fleetone_license_cleanup_activity_duplicates"/>
+                        </div>
+                    </setting>
+                    <setting id="fleetone_vehicle_license_reminder_setting" string="Reminder Escalation">
+                        <div class="content-group">
+                            <field name="fleetone_license_notify_before_second_days"/>
+                            <field name="fleetone_license_notify_before_final_days"/>
+                            <field name="fleetone_license_post_expiry_grace_days"/>
+                        </div>
+                    </setting>
+                    <setting id="fleetone_vehicle_license_evidence_setting" string="Evidence &amp; Compliance">
+                        <field name="fleetone_license_require_attachment_by_default"/>
+                        <div class="content-group mt16">
+                            <field name="fleetone_license_allow_non_expiring_documents"/>
+                            <field name="fleetone_license_show_compliance_widgets"/>
+                            <field name="fleetone_license_default_document_priority"/>
+                        </div>
+                    </setting>
+                    <setting id="fleetone_vehicle_license_scope_setting" string="Document Scopes">
+                        <div class="content-group">
+                            <field name="fleetone_license_enable_unit_documents"/>
+                            <field name="fleetone_license_enable_employee_documents"/>
+                            <field name="fleetone_license_enable_vendor_documents"/>
+                        </div>
+                    </setting>
+                    <setting id="fleetone_vehicle_license_automation_setting" string="Automation Policy">
+                        <div class="content-group">
+                            <field name="fleetone_license_enable_auto_alert"/>
+                            <field name="fleetone_license_enable_email_notification"/>
+                            <field name="fleetone_license_use_company_specific_sequences"/>
+                            <field name="fleetone_license_allow_auto_archive_cancelled"/>
+                            <field name="fleetone_license_allow_auto_archive_expired"/>
+                        </div>
+                    </setting>
+                    <setting id="fleetone_vehicle_license_admin_actions" string="License Administration">
+                        <div class="d-flex flex-wrap gap-2">
+                            <button name="action_open_unit_documents" type="object" string="Unit Register" class="btn-secondary"/>
+                            <button name="action_open_employee_documents" type="object" string="Employee Evidence" class="btn-secondary"/>
+                            <button name="action_open_license_types" type="object" string="License Types" class="btn-secondary"/>
+                            <button name="action_open_permit_types" type="object" string="Permit Types" class="btn-secondary"/>
+                            <button name="action_run_unit_status_refresh" type="object" string="Refresh Unit Status" class="btn-secondary"/>
+                            <button name="action_run_unit_expiry_activity_scheduler" type="object" string="Schedule Unit Reviews" class="btn-secondary"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_license_type_list" model="ir.ui.view">
+        <field name="name">fleetone.license.type.list</field>
+        <field name="model">fleetone.license.type</field>
+        <field name="arch" type="xml">
+            <list string="License Types" decoration-muted="not active">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="scope" widget="badge"/>
+                <field name="category" widget="badge"/>
+                <field name="mandatory" optional="show"/>
+                <field name="compliance_level" widget="badge" optional="show"/>
+                <field name="renewal_rule" optional="hide"/>
+                <field name="requires_expiry" optional="show"/>
+                <field name="default_reminder_days" optional="show"/>
+                <field name="driver_license_count" optional="show"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <field name="active" optional="hide"/>
+                <button name="action_view_driver_licenses" type="object" string="Licenses" icon="fa-id-card"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_license_type_search" model="ir.ui.view">
+        <field name="name">fleetone.license.type.search</field>
+        <field name="model">fleetone.license.type</field>
+        <field name="arch" type="xml">
+            <search string="Search License Types">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="scope"/>
+                <field name="category"/>
+                <field name="country_id"/>
+                <separator/>
+                <filter name="filter_driver" string="Driver / Employee" domain="[('category', 'in', ('driver', 'employee', 'mixed'))]"/>
+                <filter name="filter_mandatory" string="Mandatory" domain="[('mandatory', '=', True)]"/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_scope" string="Scope" context="{'group_by': 'scope'}"/>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_license_type_form" model="ir.ui.view">
+        <field name="name">fleetone.license.type.form</field>
+        <field name="model">fleetone.license.type</field>
+        <field name="arch" type="xml">
+            <form string="License Type">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_driver_licenses" type="object" class="oe_stat_button" icon="fa-id-card">
+                            <field name="driver_license_count" widget="statinfo" string="Driver Licenses"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Driving License / SIM"/></h1>
+                        <div class="o_row"><field name="code"/><field name="active"/></div>
+                    </div>
+                    <group>
+                        <group string="Classification">
+                            <field name="scope"/>
+                            <field name="category"/>
+                            <field name="country_id"/>
+                            <field name="sequence"/>
+                            <field name="compliance_level"/>
+                        </group>
+                        <group string="Compliance Defaults">
+                            <field name="mandatory"/>
+                            <field name="requires_expiry"/>
+                            <field name="renewal_rule"/>
+                            <field name="validity_unit" invisible="renewal_rule not in ('fixed_days', 'fixed_months', 'fixed_years')"/>
+                            <field name="default_validity_value" invisible="renewal_rule not in ('fixed_days', 'fixed_months', 'fixed_years')"/>
+                            <field name="default_reminder_days" invisible="not requires_expiry"/>
+                            <field name="requires_attachment"/>
+                            <field name="requires_issuer"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Applicability">
+                            <group>
+                                <group string="Mandatory For">
+                                    <field name="mandatory_for_driver"/>
+                                    <field name="mandatory_for_employee"/>
+                                    <field name="mandatory_for_vehicle"/>
+                                    <field name="mandatory_for_vendor"/>
+                                </group>
+                                <group string="Requirements">
+                                    <field name="requires_issue_date"/>
+                                    <field name="requires_expiry_date"/>
+                                    <field name="requires_license_number"/>
+                                    <field name="department_ids" widget="many2many_tags"/>
+                                    <field name="tag_ids" widget="many2many_tags"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Instructions &amp; Notes">
+                            <group>
+                                <field name="description"/>
+                                <field name="renewal_instructions"/>
+                                <field name="default_name_pattern"/>
+                                <field name="notes"/>
+                            </group>
+                        </page>
+                    </notebook>
+                    <group string="Operational Overview">
+                        <field name="active_driver_license_count" readonly="1"/>
+                        <field name="expiring_driver_license_count" readonly="1"/>
+                        <field name="expired_driver_license_count" readonly="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_license_type" model="ir.actions.act_window">
+        <field name="name">License Types</field>
+        <field name="res_model">fleetone.license.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_license_type_search"/>
+        <field name="context">{'search_default_filter_driver': 1}</field>
+    </record>
+</odoo>

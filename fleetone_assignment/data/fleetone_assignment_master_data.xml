@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Shared workflow display stages. The protected state Selection remains authoritative. -->
+        <record id="assignment_stage_draft" model="fleetone.assignment.stage">
+            <field name="name">Draft</field>
+            <field name="code">DRAFT</field>
+            <field name="state_key">draft</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="assignment_stage_approved" model="fleetone.assignment.stage">
+            <field name="name">Approved</field>
+            <field name="code">APPROVED</field>
+            <field name="state_key">approved</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="assignment_stage_active" model="fleetone.assignment.stage">
+            <field name="name">Active</field>
+            <field name="code">ACTIVE</field>
+            <field name="state_key">active</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="assignment_stage_hold" model="fleetone.assignment.stage">
+            <field name="name">On Hold</field>
+            <field name="code">HOLD</field>
+            <field name="state_key">on_hold</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="assignment_stage_done" model="fleetone.assignment.stage">
+            <field name="name">Done</field>
+            <field name="code">DONE</field>
+            <field name="state_key">done</field>
+            <field name="sequence">50</field>
+            <field name="fold">True</field>
+        </record>
+        <record id="assignment_stage_cancelled" model="fleetone.assignment.stage">
+            <field name="name">Cancelled</field>
+            <field name="code">CANCELLED</field>
+            <field name="state_key">cancelled</field>
+            <field name="sequence">60</field>
+            <field name="fold">True</field>
+        </record>
+
+        <!-- Assignment Types -->
+        <record id="assignment_type_operational" model="fleetone.assignment.type">
+            <field name="name">Operational Duty</field>
+            <field name="code">OPS</field>
+            <field name="assignment_scope">operational</field>
+            <field name="default_sla_hours">24</field>
+            <field name="require_vehicle">True</field>
+            <field name="require_driver">True</field>
+            <field name="allow_multiple_units">True</field>
+        </record>
+        <record id="assignment_type_project" model="fleetone.assignment.type">
+            <field name="name">Project Assignment</field>
+            <field name="code">PROJECT</field>
+            <field name="assignment_scope">project</field>
+            <field name="default_sla_hours">168</field>
+            <field name="require_vehicle">True</field>
+            <field name="require_driver">True</field>
+            <field name="allow_multiple_units">True</field>
+        </record>
+        <record id="assignment_type_temporary" model="fleetone.assignment.type">
+            <field name="name">Temporary Assignment</field>
+            <field name="code">TEMP</field>
+            <field name="assignment_scope">temporary</field>
+            <field name="default_sla_hours">8</field>
+            <field name="require_vehicle">True</field>
+            <field name="require_driver">True</field>
+            <field name="allow_multiple_units">False</field>
+        </record>
+        <record id="assignment_type_shuttle" model="fleetone.assignment.type">
+            <field name="name">Shuttle / Transfer Duty</field>
+            <field name="code">SHUTTLE</field>
+            <field name="assignment_scope">shuttle</field>
+            <field name="default_sla_hours">12</field>
+            <field name="require_vehicle">True</field>
+            <field name="require_driver">True</field>
+            <field name="allow_multiple_units">True</field>
+        </record>
+
+        <!-- Standard fail-closed policy -->
+        <record id="assignment_policy_standard" model="fleetone.assignment.policy">
+            <field name="name">Standard Operational Policy</field>
+            <field name="code">STANDARD</field>
+            <field name="require_vehicle_in_service">True</field>
+            <field name="require_operational_driver">True</field>
+            <field name="require_license_compliance">True</field>
+            <field name="prevent_vehicle_overlap">True</field>
+            <field name="prevent_driver_overlap">True</field>
+            <field name="require_department">True</field>
+            <field name="require_location">True</field>
+            <field name="allow_future_start">True</field>
+            <field name="allow_unplanned_end">False</field>
+        </record>
+
+        <record id="assignment_policy_dispatch_flexible" model="fleetone.assignment.policy">
+            <field name="name">Dispatch Flexible Policy</field>
+            <field name="code">DISPATCH</field>
+            <field name="require_vehicle_in_service">True</field>
+            <field name="require_operational_driver">True</field>
+            <field name="require_license_compliance">True</field>
+            <field name="prevent_vehicle_overlap">True</field>
+            <field name="prevent_driver_overlap">True</field>
+            <field name="require_department">False</field>
+            <field name="require_location">False</field>
+            <field name="allow_future_start">True</field>
+            <field name="allow_unplanned_end">True</field>
+        </record>
+
+        <!-- Human-readable selection rule; no dynamic domain code. -->
+        <record id="assignment_rule_operational" model="fleetone.assignment.rule">
+            <field name="name">Operational Eligible Drivers</field>
+            <field name="code">OPS-ELIGIBLE</field>
+            <field name="sequence">10</field>
+            <field name="assignment_type_id" ref="assignment_type_operational"/>
+            <field name="policy_id" ref="assignment_policy_standard"/>
+            <field name="max_candidates">20</field>
+        </record>
+    </data>
+</odoo>
+

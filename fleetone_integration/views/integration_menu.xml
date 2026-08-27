@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <menuitem id="menu_fleetone_integration_root" name="Integrations &amp; APIs" parent="fleetone_base.menu_fleetone_root" sequence="88" groups="fleetone_integration.group_fleetone_integration_viewer"/>
+  <menuitem id="menu_fleetone_integration_event_center" name="Integration Event Center" parent="menu_fleetone_integration_root" action="action_integration_event" sequence="10"/>
+  <menuitem id="menu_fleetone_integration_manual_payload" name="Submit Manual Payload" parent="menu_fleetone_integration_root" action="action_integration_manual_payload_wizard" sequence="20" groups="fleetone_integration.group_fleetone_integration_operator"/>
+  <menuitem id="menu_fleetone_integration_retry" name="Retry Failed Events" parent="menu_fleetone_integration_root" action="action_integration_retry_events_wizard" sequence="30" groups="fleetone_integration.group_fleetone_integration_operator"/>
+  <menuitem id="menu_fleetone_integration_telemetry_root" name="Telemetry &amp; IoT" parent="menu_fleetone_integration_root" sequence="40"/>
+  <menuitem id="menu_fleetone_integration_devices" name="Telemetry Devices" parent="menu_fleetone_integration_telemetry_root" action="action_integration_device" sequence="10"/>
+  <menuitem id="menu_fleetone_integration_messages" name="Telemetry Messages" parent="menu_fleetone_integration_telemetry_root" action="action_integration_telemetry" sequence="20"/>
+  <menuitem id="menu_fleetone_integration_sync_root" name="Synchronization" parent="menu_fleetone_integration_root" sequence="50"/>
+  <menuitem id="menu_fleetone_integration_sync_profiles" name="Outbound Sync Profiles" parent="menu_fleetone_integration_sync_root" action="action_integration_sync_profile" sequence="10"/>
+  <menuitem id="menu_fleetone_integration_sync_runs" name="Sync Run Evidence" parent="menu_fleetone_integration_sync_root" action="action_integration_sync_run" sequence="20"/>
+  <menuitem id="menu_fleetone_integration_attempts" name="Transport Attempts" parent="menu_fleetone_integration_sync_root" action="action_integration_attempt" sequence="30"/>
+  <menuitem id="menu_fleetone_integration_config" name="Configuration" parent="menu_fleetone_integration_root" sequence="90" groups="fleetone_integration.group_fleetone_integration_manager"/>
+  <menuitem id="menu_fleetone_integration_providers" name="Providers" parent="menu_fleetone_integration_config" action="action_integration_provider" sequence="10"/>
+  <menuitem id="menu_fleetone_integration_channels" name="Channels" parent="menu_fleetone_integration_config" action="action_integration_channel" sequence="20"/>
+  <menuitem id="menu_fleetone_integration_mappings" name="Field Mappings" parent="menu_fleetone_integration_config" action="action_integration_mapping" sequence="30"/>
+  <menuitem id="menu_fleetone_integration_mapping_lines" name="Mapping Lines" parent="menu_fleetone_integration_config" action="action_integration_mapping_line" sequence="40"/>
+  <menuitem id="menu_fleetone_integration_settings" name="Settings" parent="menu_fleetone_integration_config" action="fleetone_base.action_fleetone_settings" sequence="90"/>
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_violation_notice">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout"><div class="page">
+            <h2>FleetOne Violation Notice</h2>
+            <table class="table table-sm table-borderless"><tbody>
+                <tr><th>Reference</th><td><span t-field="o.name"/></td><th>Status</th><td><span t-field="o.state"/></td></tr>
+                <tr><th>Date</th><td><span t-field="o.violation_date"/></td><th>Citation</th><td><span t-field="o.citation_number"/></td></tr>
+                <tr><th>Driver</th><td><span t-field="o.driver_id"/></td><th>Unit</th><td><span t-field="o.vehicle_id"/></td></tr>
+                <tr><th>Authority</th><td><span t-field="o.issuing_authority"/></td><th>Jurisdiction</th><td><span t-field="o.jurisdiction"/></td></tr>
+            </tbody></table>
+            <h4>Violation Details</h4>
+            <table class="table table-sm"><thead><tr><th>Code</th><th>Description</th><th>Severity</th><th class="text-end">Points</th><th class="text-end">Fine</th></tr></thead><tbody>
+                <tr t-foreach="o.line_ids" t-as="line"><td><span t-field="line.violation_code_id"/></td><td><span t-field="line.description"/></td><td><span t-field="line.severity"/></td><td class="text-end"><span t-field="line.points"/></td><td class="text-end"><span t-field="line.cost"/></td></tr>
+            </tbody></table>
+            <div class="row"><div class="col-6"><strong>Appeal Deadline:</strong> <span t-field="o.appeal_deadline"/></div><div class="col-6 text-end"><strong>Outstanding Fine:</strong> <span t-field="o.balance_amount"/></div></div>
+            <p class="mt-4 text-muted">This document records FleetOne operational evidence. Payroll references and settlements do not constitute accounting or salary posting.</p>
+        </div></t></t></t>
+    </template>
+
+    <template id="report_violation_case_file">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout"><div class="page">
+            <h2>FleetOne Violation Case File — <span t-field="o.name"/></h2>
+            <p><strong>Driver:</strong> <span t-field="o.driver_id"/> &#160; <strong>Unit:</strong> <span t-field="o.vehicle_id"/> &#160; <strong>Trip:</strong> <span t-field="o.trip_id"/></p>
+            <p><strong>Assignment:</strong> <span t-field="o.assignment_id"/> &#160; <strong>Tracker:</strong> <span t-field="o.tracker_unit_id"/> &#160; <strong>Location:</strong> <span t-field="o.location_text"/></p>
+            <h4>Financial / Point Summary</h4><p>Assessed Fine: <span t-field="o.total_cost"/> · Settled: <span t-field="o.total_paid"/> · Outstanding: <span t-field="o.balance_amount"/> · Assessed Points: <span t-field="o.total_points"/> · Effective Points: <span t-field="o.effective_points"/></p>
+            <h4>Appeals</h4><table class="table table-sm"><thead><tr><th>Reference</th><th>Date</th><th>Requested Outcome</th><th>Status</th><th>Decision</th></tr></thead><tbody><tr t-foreach="o.appeal_ids" t-as="a"><td><span t-field="a.name"/></td><td><span t-field="a.appeal_date"/></td><td><span t-field="a.requested_outcome"/></td><td><span t-field="a.state"/></td><td><span t-field="a.decision_note"/></td></tr></tbody></table>
+            <h4>Settlements</h4><table class="table table-sm"><thead><tr><th>Reference</th><th>Date</th><th>Method</th><th>External Ref</th><th class="text-end">Amount</th></tr></thead><tbody><tr t-foreach="o.settlement_ids.filtered(lambda s: s.state == 'posted')" t-as="s"><td><span t-field="s.name"/></td><td><span t-field="s.settlement_date"/></td><td><span t-field="s.method"/></td><td><span t-field="s.reference"/></td><td class="text-end"><span t-field="s.amount"/></td></tr></tbody></table>
+            <h4>Immutable Audit Events</h4><table class="table table-sm"><thead><tr><th>Datetime</th><th>Event</th><th>User</th><th>Message</th></tr></thead><tbody><tr t-foreach="o.event_ids" t-as="e"><td><span t-field="e.event_datetime"/></td><td><span t-field="e.event_type"/></td><td><span t-field="e.user_id"/></td><td><span t-field="e.message"/></td></tr></tbody></table>
+        </div></t></t></t>
+    </template>
+</odoo>

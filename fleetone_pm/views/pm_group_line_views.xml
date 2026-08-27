@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_pm_group_line_search" model="ir.ui.view">
+        <field name="name">fleetone.pm.group.line.search</field>
+        <field name="model">fleetone.pm.group.line</field>
+        <field name="arch" type="xml">
+            <search string="Search PM Group Schedule">
+                <field name="pm_group_id"/>
+                <field name="repair_code_id"/>
+                <field name="repair_code"/>
+                <field name="frequency"/>
+                <field name="schedule_type"/>
+                <field name="service_level"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <separator/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="each" string="Recurring (EACH)" domain="[('frequency', '=', 'each')]"/>
+                <filter name="at" string="One Time (AT)" domain="[('frequency', '=', 'at')]"/>
+                <filter name="floating" string="Floating" domain="[('schedule_type', '=', 'floating')]"/>
+                <filter name="regular" string="Regular" domain="[('schedule_type', '=', 'regular')]"/>
+                <group>
+                    <filter name="group_pm_group" string="PM Group" context="{'group_by': 'pm_group_id'}"/>
+                    <filter name="group_frequency" string="Frequency" context="{'group_by': 'frequency'}"/>
+                    <filter name="group_schedule_type" string="Schedule Type" context="{'group_by': 'schedule_type'}"/>
+                    <filter name="group_service_level" string="Service Level" context="{'group_by': 'service_level'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_pm_group_line_list" model="ir.ui.view">
+        <field name="name">fleetone.pm.group.line.list</field>
+        <field name="model">fleetone.pm.group.line</field>
+        <field name="arch" type="xml">
+            <list string="PM Group Schedule" default_order="pm_group_id, service_level, sequence" multi_edit="1">
+                <field name="sequence" widget="handle"/>
+                <field name="pm_group_id"/>
+                <field name="repair_code_id"/>
+                <field name="frequency" widget="badge"/>
+                <field name="schedule_type" widget="badge"/>
+                <field name="service_level"/>
+                <field name="interval_days" optional="show"/>
+                <field name="interval_miles" optional="show"/>
+                <field name="interval_hours" optional="show"/>
+                <field name="interval_fuel" optional="hide"/>
+                <field name="fuel_uom_id" optional="hide"/>
+                <field name="interval_other" optional="hide"/>
+                <field name="include_in_service_package" optional="hide"/>
+                <field name="active" optional="hide"/>
+                <button name="action_open_repair_code" type="object" icon="fa-wrench" title="Open Repair Code"/>
+                <button name="action_open_unit_schedules" type="object" icon="fa-calendar" title="Open Unit Schedules"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_pm_group_line_form" model="ir.ui.view">
+        <field name="name">fleetone.pm.group.line.form</field>
+        <field name="model">fleetone.pm.group.line</field>
+        <field name="arch" type="xml">
+            <form string="PM Group Schedule Line">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_repair_code" type="object" class="oe_stat_button" icon="fa-wrench"><div class="o_stat_info"><span class="o_stat_text">Repair Code</span></div></button>
+                        <button name="action_open_unit_schedules" type="object" class="oe_stat_button" icon="fa-calendar"><field name="unit_schedule_count" widget="statinfo" string="Unit Schedules"/></button>
+                    </div>
+                    <div class="oe_title"><h1><field name="repair_code_id"/></h1></div>
+                    <group>
+                        <group string="Template Identity">
+                            <field name="active"/>
+                            <field name="sequence"/>
+                            <field name="pm_group_id"/>
+                            <field name="repair_code_id"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                        </group>
+                        <group string="FleetWise Scheduling">
+                            <field name="frequency"/>
+                            <field name="schedule_type"/>
+                            <field name="service_level"/>
+                            <field name="include_in_service_package"/>
+                        </group>
+                    </group>
+                    <group string="Service Intervals" col="10">
+                        <field name="interval_days"/>
+                        <field name="interval_miles"/>
+                        <field name="interval_hours"/>
+                        <field name="interval_fuel"/>
+                        <field name="fuel_uom_id" invisible="interval_fuel == 0"/>
+                        <field name="interval_other"/>
+                        <field name="other_meter_type" invisible="interval_other == 0"/>
+                    </group>
+                    <group string="Template Notes"><field name="notes" nolabel="1"/></group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_pm_group_line" model="ir.actions.act_window">
+        <field name="name">PM Group Schedule</field>
+        <field name="res_model">fleetone.pm.group.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_pm_group_line_search"/>
+    </record>
+</odoo>

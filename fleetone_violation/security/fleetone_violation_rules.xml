@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_driver_violation_company" model="ir.rule">
+        <field name="name">Violation - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_driver_violation"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_violation_viewer'))]"/>
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    <record id="rule_driver_violation_line_company" model="ir.rule">
+        <field name="name">Violation Detail - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_driver_violation_line"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_violation_viewer'))]"/>
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    <record id="rule_violation_appeal_company" model="ir.rule">
+        <field name="name">Violation Appeal - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_violation_appeal"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_violation_viewer'))]"/>
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    <record id="rule_violation_settlement_company" model="ir.rule">
+        <field name="name">Violation Settlement - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_violation_settlement"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_violation_viewer'))]"/>
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    <record id="rule_violation_point_ledger_company" model="ir.rule">
+        <field name="name">Violation Point Ledger - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_violation_point_ledger"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_violation_viewer'))]"/>
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    <record id="rule_violation_event_company" model="ir.rule">
+        <field name="name">Violation Event - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_violation_event"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_violation_viewer'))]"/>
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    <record id="rule_violation_category_company" model="ir.rule">
+        <field name="name">Violation Category - shared or allowed companies</field>
+        <field name="model_id" ref="model_fleetone_violation_category"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_violation_viewer'))]"/>
+        <field name="domain_force">[('company_id','in',company_ids + [False])]</field>
+    </record>
+    <record id="rule_violation_code_company" model="ir.rule">
+        <field name="name">Violation Code - shared or allowed companies</field>
+        <field name="model_id" ref="model_fleetone_violation_code"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_violation_viewer'))]"/>
+        <field name="domain_force">[('company_id','in',company_ids + [False])]</field>
+    </record>
+    <record id="rule_violation_stage_company" model="ir.rule">
+        <field name="name">Violation Stage - shared or allowed companies</field>
+        <field name="model_id" ref="model_fleetone_violation_stage"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_violation_viewer'))]"/>
+        <field name="domain_force">[('company_id','in',company_ids + [False])]</field>
+    </record>
+</odoo>

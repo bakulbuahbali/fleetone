@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="view_compliance_certification_search" model="ir.ui.view">
+    <field name="name">fleetone.compliance.certification.search</field>
+    <field name="model">fleetone.compliance.certification</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="certificate_number"/>
+        <field name="name"/>
+        <field name="category_id"/>
+        <field name="audit_id"/>
+        <field name="vehicle_id"/>
+        <field name="driver_id"/>
+        <field name="employee_id"/>
+        <field name="contract_id"/>
+        <field name="date_start"/>
+        <field name="date_end"/>
+        <filter name="issued" string="Issued" domain="[('state','=','issued')]"/>
+        <filter name="suspended" string="Suspended" domain="[('state','=','suspended')]"/>
+        <filter name="expired" string="Expired" domain="[('date_end','&lt;',context_today())]"/>
+        <group>
+          <filter name="group_state" string="Status" context="{'group_by':'state'}"/>
+          <filter name="group_category" string="Category" context="{'group_by':'category_id'}"/>
+          <filter name="group_expiry" string="Expiry Month" context="{'group_by':'date_end:month'}"/>
+          <filter name="group_company" string="Company" context="{'group_by':'company_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="view_compliance_certification_list" model="ir.ui.view">
+    <field name="name">fleetone.compliance.certification.list</field>
+    <field name="model">fleetone.compliance.certification</field>
+    <field name="arch" type="xml">
+      <list string="Compliance Certificates" decoration-danger="is_expired or state == 'revoked'" decoration-warning="state == 'suspended' or days_to_expire &lt;= 30" decoration-success="state == 'issued' and not is_expired">
+        <field name="certificate_number"/>
+        <field name="name"/>
+        <field name="category_id"/>
+        <field name="vehicle_id" optional="show"/>
+        <field name="driver_id" optional="show"/>
+        <field name="employee_id" optional="show"/>
+        <field name="contract_id" optional="show"/>
+        <field name="issuer"/>
+        <field name="date_start"/>
+        <field name="date_end"/>
+        <field name="days_to_expire"/>
+        <field name="state" widget="badge"/>
+        <field name="company_id" optional="hide"/>
+        <field name="is_expired" column_invisible="True"/>
+        <button name="action_open_audit" type="object" icon="fa-search" title="Open Audit" invisible="not audit_id"/>
+        <button name="action_print_certificate" type="object" icon="fa-print" title="Print Certificate"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_compliance_certification_calendar" model="ir.ui.view">
+    <field name="name">fleetone.compliance.certification.calendar</field>
+    <field name="model">fleetone.compliance.certification</field>
+    <field name="arch" type="xml">
+      <calendar string="Compliance Certificate Calendar" date_start="date_start" date_stop="date_end" color="category_id">
+        <field name="certificate_number"/>
+        <field name="name"/>
+        <field name="state"/>
+      </calendar>
+    </field>
+  </record>
+  <record id="view_compliance_certification_form" model="ir.ui.view">
+    <field name="name">fleetone.compliance.certification.form</field>
+    <field name="model">fleetone.compliance.certification</field>
+    <field name="arch" type="xml">
+      <form string="Compliance Certificate">
+        <header>
+          <button name="action_issue" type="object" string="Issue" class="btn-primary" invisible="state != 'draft'" groups="fleetone_compliance.group_fleetone_compliance_manager"/>
+          <button name="action_open_suspend_wizard" type="object" string="Suspend" invisible="state != 'issued'" groups="fleetone_compliance.group_fleetone_compliance_manager"/>
+          <button name="action_resume" type="object" string="Resume" class="btn-primary" invisible="state != 'suspended'" groups="fleetone_compliance.group_fleetone_compliance_manager"/>
+          <button name="action_open_revoke_wizard" type="object" string="Revoke" invisible="state not in ('issued','suspended')" groups="fleetone_compliance.group_fleetone_compliance_manager"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,issued,suspended,revoked,expired"/>
+        </header>
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_open_audit" type="object" class="oe_stat_button" icon="fa-search" invisible="not audit_id">
+              <div class="o_stat_info">
+                <span class="o_stat_text">Audit</span>
+              </div>
+            </button>
+            <button name="action_print_certificate" type="object" class="oe_stat_button" icon="fa-print">
+              <div class="o_stat_info">
+                <span class="o_stat_text">Print</span>
+              </div>
+            </button>
+          </div>
+          <widget name="web_ribbon" title="EXPIRED" bg_color="text-bg-danger" invisible="not is_expired"/>
+          <div class="oe_title">
+            <label for="certificate_number"/>
+            <h1>
+              <field name="certificate_number" readonly="1"/>
+            </h1>
+            <h2>
+              <field name="name"/>
+            </h2>
+          </div>
+          <group>
+            <group string="Certificate">
+              <field name="company_id"/>
+              <field name="category_id"/>
+              <field name="issuer"/>
+              <field name="audit_id"/>
+              <field name="issue_date" readonly="1"/>
+              <field name="active"/>
+            </group>
+            <group string="Scope &amp; Validity">
+              <field name="vehicle_id"/>
+              <field name="driver_id"/>
+              <field name="employee_id"/>
+              <field name="contract_id"/>
+              <field name="date_start"/>
+              <field name="date_end"/>
+              <field name="days_to_expire" readonly="1"/>
+              <field name="is_expired" invisible="1"/>
+            </group>
+          </group>
+          <group string="Certified Scope">
+            <field name="certificate_scope" nolabel="1"/>
+          </group>
+          <notebook>
+            <page string="Evidence">
+              <field name="attachment_ids" widget="many2many_binary"/>
+              <field name="note"/>
+            </page>
+            <page string="Lifecycle Reasons">
+              <field name="suspension_reason" readonly="1"/>
+              <field name="revocation_reason" readonly="1"/>
+            </page>
+          </notebook>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="action_compliance_certification" model="ir.actions.act_window">
+    <field name="name">Compliance Certificates</field>
+    <field name="res_model">fleetone.compliance.certification</field>
+    <field name="view_mode">list,form,calendar</field>
+    <field name="search_view_id" ref="view_compliance_certification_search"/>
+  </record>
+</odoo>

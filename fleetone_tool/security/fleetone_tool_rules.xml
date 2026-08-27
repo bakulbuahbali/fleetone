@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_tool_kit_company" model="ir.rule">
+        <field name="name">Tool Kit allowed companies</field>
+        <field name="model_id" ref="model_fleetone_tool_kit"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_tool_viewer'))]"/>
+    </record>
+    <record id="rule_tool_kit_line_company" model="ir.rule">
+        <field name="name">Tool Kit Line allowed companies</field>
+        <field name="model_id" ref="model_fleetone_tool_kit_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_tool_viewer'))]"/>
+    </record>
+    <record id="rule_tool_assignment_company" model="ir.rule">
+        <field name="name">Tool Assignment allowed companies</field>
+        <field name="model_id" ref="model_fleetone_tool_assignment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_tool_viewer'))]"/>
+    </record>
+    <record id="rule_tool_assignment_line_company" model="ir.rule">
+        <field name="name">Tool Assignment Line allowed companies</field>
+        <field name="model_id" ref="model_fleetone_tool_assignment_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_tool_viewer'))]"/>
+    </record>
+    <record id="rule_tool_assignment_event_company" model="ir.rule">
+        <field name="name">Tool Assignment Event allowed companies</field>
+        <field name="model_id" ref="model_fleetone_tool_assignment_event"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_tool_viewer'))]"/>
+    </record>
+</odoo>

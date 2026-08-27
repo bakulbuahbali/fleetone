@@ -1,0 +1,197 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <data noupdate="1">
+    <record id="compliance_category_regulatory" model="fleetone.compliance.category">
+      <field name="name">Regulatory</field>
+      <field name="code">REG</field>
+      <field name="category_type">regulatory</field>
+      <field name="criticality">critical</field>
+    </record>
+    <record id="compliance_category_safety" model="fleetone.compliance.category">
+      <field name="name">Safety &amp; Operational Readiness</field>
+      <field name="code">SAFE</field>
+      <field name="category_type">safety</field>
+      <field name="criticality">critical</field>
+    </record>
+    <record id="compliance_category_maintenance" model="fleetone.compliance.category">
+      <field name="name">Maintenance Governance</field>
+      <field name="code">MAINT</field>
+      <field name="category_type">maintenance</field>
+      <field name="criticality">high</field>
+    </record>
+    <record id="compliance_category_contract" model="fleetone.compliance.category">
+      <field name="name">Contract &amp; Risk</field>
+      <field name="code">RISK</field>
+      <field name="category_type">contractual</field>
+      <field name="criticality">high</field>
+    </record>
+    <record id="requirement_vehicle_license" model="fleetone.compliance.requirement">
+      <field name="name">Valid Vehicle License / Permit</field>
+      <field name="code">VEH-LICENSE</field>
+      <field name="category_id" ref="compliance_category_regulatory"/>
+      <field name="target_scope">vehicle</field>
+      <field name="evidence_source">vehicle_license</field>
+      <field name="review_frequency_days">30</field>
+      <field name="lead_days">30</field>
+      <field name="critical">True</field>
+      <field name="blocking">True</field>
+      <field name="description">Unit must retain valid regulatory license and permit status.</field>
+    </record>
+    <record id="requirement_driver_qualification" model="fleetone.compliance.requirement">
+      <field name="name">Driver License / Certification Readiness</field>
+      <field name="code">DRV-QUAL</field>
+      <field name="category_id" ref="compliance_category_regulatory"/>
+      <field name="target_scope">driver</field>
+      <field name="evidence_source">driver_license_cert</field>
+      <field name="review_frequency_days">30</field>
+      <field name="lead_days">30</field>
+      <field name="critical">True</field>
+      <field name="blocking">True</field>
+    </record>
+    <record id="requirement_vehicle_documents" model="fleetone.compliance.requirement">
+      <field name="name">Required Vehicle Documents Current</field>
+      <field name="code">VEH-DOCS</field>
+      <field name="category_id" ref="compliance_category_regulatory"/>
+      <field name="target_scope">vehicle</field>
+      <field name="evidence_source">document</field>
+      <field name="review_frequency_days">30</field>
+      <field name="lead_days">21</field>
+      <field name="blocking">True</field>
+    </record>
+    <record id="requirement_vehicle_insurance" model="fleetone.compliance.requirement">
+      <field name="name">Active Vehicle Insurance Coverage</field>
+      <field name="code">VEH-INS</field>
+      <field name="category_id" ref="compliance_category_contract"/>
+      <field name="target_scope">vehicle</field>
+      <field name="evidence_source">insurance</field>
+      <field name="review_frequency_days">30</field>
+      <field name="lead_days">45</field>
+      <field name="critical">True</field>
+      <field name="blocking">True</field>
+    </record>
+    <record id="requirement_vehicle_pm" model="fleetone.compliance.requirement">
+      <field name="name">Preventive Maintenance Current</field>
+      <field name="code">VEH-PM</field>
+      <field name="category_id" ref="compliance_category_maintenance"/>
+      <field name="target_scope">vehicle</field>
+      <field name="evidence_source">pm</field>
+      <field name="review_frequency_days">7</field>
+      <field name="lead_days">7</field>
+      <field name="blocking">True</field>
+    </record>
+    <record id="requirement_vehicle_recall" model="fleetone.compliance.requirement">
+      <field name="name">No Outstanding Safety Recall</field>
+      <field name="code">VEH-RECALL</field>
+      <field name="category_id" ref="compliance_category_safety"/>
+      <field name="target_scope">vehicle</field>
+      <field name="evidence_source">recall</field>
+      <field name="review_frequency_days">7</field>
+      <field name="lead_days">7</field>
+      <field name="critical">True</field>
+      <field name="blocking">True</field>
+    </record>
+    <record id="requirement_contract_effective" model="fleetone.compliance.requirement">
+      <field name="name">Active Operational Contract / SLA</field>
+      <field name="code">CONTRACT-ACTIVE</field>
+      <field name="category_id" ref="compliance_category_contract"/>
+      <field name="target_scope">contract</field>
+      <field name="evidence_source">contract</field>
+      <field name="review_frequency_days">30</field>
+      <field name="lead_days">30</field>
+    </record>
+    <record id="check_vehicle_license_authority" model="fleetone.compliance.checklist">
+      <field name="requirement_id" ref="requirement_vehicle_license"/>
+      <field name="sequence">10</field>
+      <field name="name">Verify authoritative license / permit record is current.</field>
+      <field name="evidence_instruction">Verify authoritative license / permit record is current.</field>
+      <field name="mandatory">True</field>
+      <field name="requires_attachment">False</field>
+    </record>
+    <record id="check_vehicle_license_expiry" model="fleetone.compliance.checklist">
+      <field name="requirement_id" ref="requirement_vehicle_license"/>
+      <field name="sequence">20</field>
+      <field name="name">Review expiration date and compliance status before operation.</field>
+      <field name="evidence_instruction">Review expiration date and compliance status before operation.</field>
+      <field name="mandatory">True</field>
+      <field name="requires_attachment">False</field>
+    </record>
+    <record id="check_driver_qualification_current" model="fleetone.compliance.checklist">
+      <field name="requirement_id" ref="requirement_driver_qualification"/>
+      <field name="sequence">10</field>
+      <field name="name">Verify Driver license / certification aggregate status is operationally compliant.</field>
+      <field name="evidence_instruction">Verify Driver license / certification aggregate status is operationally compliant.</field>
+      <field name="mandatory">True</field>
+      <field name="requires_attachment">False</field>
+    </record>
+    <record id="check_vehicle_documents_current" model="fleetone.compliance.checklist">
+      <field name="requirement_id" ref="requirement_vehicle_documents"/>
+      <field name="sequence">10</field>
+      <field name="name">Verify required digital documents are present, current, and compliant.</field>
+      <field name="evidence_instruction">Verify required digital documents are present, current, and compliant.</field>
+      <field name="mandatory">True</field>
+      <field name="requires_attachment">False</field>
+    </record>
+    <record id="check_vehicle_insurance_effective" model="fleetone.compliance.checklist">
+      <field name="requirement_id" ref="requirement_vehicle_insurance"/>
+      <field name="sequence">10</field>
+      <field name="name">Verify primary insurance policy is active and effective for the Unit.</field>
+      <field name="evidence_instruction">Verify primary insurance policy is active and effective for the Unit.</field>
+      <field name="mandatory">True</field>
+      <field name="requires_attachment">False</field>
+    </record>
+    <record id="check_vehicle_pm_current" model="fleetone.compliance.checklist">
+      <field name="requirement_id" ref="requirement_vehicle_pm"/>
+      <field name="sequence">10</field>
+      <field name="name">Verify there is no overdue Preventive Maintenance requirement.</field>
+      <field name="evidence_instruction">Verify there is no overdue Preventive Maintenance requirement.</field>
+      <field name="mandatory">True</field>
+      <field name="requires_attachment">False</field>
+    </record>
+    <record id="check_vehicle_recall_clear" model="fleetone.compliance.checklist">
+      <field name="requirement_id" ref="requirement_vehicle_recall"/>
+      <field name="sequence">10</field>
+      <field name="name">Verify there is no open safety recall requiring action.</field>
+      <field name="evidence_instruction">Verify there is no open safety recall requiring action.</field>
+      <field name="mandatory">True</field>
+      <field name="requires_attachment">False</field>
+    </record>
+    <record id="check_contract_effective" model="fleetone.compliance.checklist">
+      <field name="requirement_id" ref="requirement_contract_effective"/>
+      <field name="sequence">10</field>
+      <field name="name">Verify the operational Contract / SLA is active and effective.</field>
+      <field name="evidence_instruction">Verify the operational Contract / SLA is active and effective.</field>
+      <field name="mandatory">True</field>
+      <field name="requires_attachment">False</field>
+    </record>
+    <record id="requirement_vehicle_repair_state" model="fleetone.compliance.requirement">
+      <field name="name">Open Repair Order Review</field>
+      <field name="code">VEH-REPAIR</field>
+      <field name="category_id" ref="compliance_category_maintenance"/>
+      <field name="target_scope">vehicle</field>
+      <field name="evidence_source">repair</field>
+      <field name="review_frequency_days">7</field>
+      <field name="lead_days">7</field>
+      <field name="description">Open Repair Orders are reviewed as an operational attention signal; the Repair addon remains authoritative.</field>
+    </record>
+    <record id="check_vehicle_repair_open" model="fleetone.compliance.checklist">
+      <field name="requirement_id" ref="requirement_vehicle_repair_state"/>
+      <field name="name">Review open Repair Orders and confirm they do not create an operational compliance blocker.</field>
+      <field name="evidence_instruction">Use FleetOne Repair evidence; do not duplicate Repair lifecycle in Compliance.</field>
+    </record>
+    <record id="requirement_vehicle_traffic_violation" model="fleetone.compliance.requirement">
+      <field name="name">Open Traffic Violation Review</field>
+      <field name="code">VEH-VIOL</field>
+      <field name="category_id" ref="compliance_category_safety"/>
+      <field name="target_scope">vehicle</field>
+      <field name="evidence_source">traffic_violation</field>
+      <field name="review_frequency_days">30</field>
+      <field name="lead_days">14</field>
+      <field name="description">Open Traffic Violations are reviewed as a governance attention signal; the Violation addon remains authoritative.</field>
+    </record>
+    <record id="check_vehicle_traffic_violation" model="fleetone.compliance.checklist">
+      <field name="requirement_id" ref="requirement_vehicle_traffic_violation"/>
+      <field name="name">Review open Traffic Violations and required corrective follow-up.</field>
+      <field name="evidence_instruction">Use FleetOne Violation evidence; Compliance records governance review only.</field>
+    </record>
+  </data>
+</odoo>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- =========================================================
+             FleetOne Component - Warranty Expiry
+             ========================================================= -->
+        <record id="mail_activity_type_component_warranty_expiry" model="mail.activity.type">
+            <field name="name">Component Warranty Expiry</field>
+            <field name="summary">Review component warranty before expiry</field>
+            <field name="category">default</field>
+            <field name="delay_count">0</field>
+            <field name="icon">fa-shield</field>
+            <field name="active">1</field>
+        </record>
+
+        <!-- =========================================================
+             FleetOne Component - Recall Check
+             ========================================================= -->
+        <record id="mail_activity_type_component_recall_check" model="mail.activity.type">
+            <field name="name">Component Recall Check</field>
+            <field name="summary">Check recall campaign applicability for component</field>
+            <field name="category">default</field>
+            <field name="delay_count">0</field>
+            <field name="icon">fa-bullhorn</field>
+            <field name="active">1</field>
+        </record>
+
+        <!-- =========================================================
+             FleetOne Component - PM Due
+             ========================================================= -->
+        <record id="mail_activity_type_component_pm_due" model="mail.activity.type">
+            <field name="name">Component PM Due</field>
+            <field name="summary">Preventive maintenance is due for component</field>
+            <field name="category">default</field>
+            <field name="delay_count">0</field>
+            <field name="icon">fa-wrench</field>
+            <field name="active">1</field>
+        </record>
+
+        <!-- =========================================================
+             FleetOne Component - PM Advance Reminder
+             ========================================================= -->
+        <record id="mail_activity_type_component_pm_advance" model="mail.activity.type">
+            <field name="name">Component PM Advance Reminder</field>
+            <field name="summary">Upcoming preventive maintenance reminder for component</field>
+            <field name="category">default</field>
+            <field name="delay_count">0</field>
+            <field name="icon">fa-calendar-check-o</field>
+            <field name="active">1</field>
+        </record>
+
+        <!-- =========================================================
+             FleetOne Component - Failure Follow Up
+             ========================================================= -->
+        <record id="mail_activity_type_component_failure_followup" model="mail.activity.type">
+            <field name="name">Component Failure Follow Up</field>
+            <field name="summary">Investigate and follow up component failure</field>
+            <field name="category">default</field>
+            <field name="delay_count">0</field>
+            <field name="icon">fa-exclamation-triangle</field>
+            <field name="active">1</field>
+        </record>
+
+        <!-- =========================================================
+             FleetOne Component - Inspection Required
+             ========================================================= -->
+        <record id="mail_activity_type_component_inspection" model="mail.activity.type">
+            <field name="name">Component Inspection Required</field>
+            <field name="summary">Inspection required for component condition</field>
+            <field name="category">default</field>
+            <field name="delay_count">0</field>
+            <field name="icon">fa-search</field>
+            <field name="active">1</field>
+        </record>
+
+        <!-- =========================================================
+             FleetOne Component - Replacement Approval
+             ========================================================= -->
+        <record id="mail_activity_type_component_replacement_approval" model="mail.activity.type">
+            <field name="name">Component Replacement Approval</field>
+            <field name="summary">Approve component replacement action</field>
+            <field name="category">default</field>
+            <field name="delay_count">0</field>
+            <field name="icon">fa-random</field>
+            <field name="active">1</field>
+        </record>
+
+        <!-- =========================================================
+             FleetOne Component - Attachment Review
+             ========================================================= -->
+        <record id="mail_activity_type_component_attachment_review" model="mail.activity.type">
+            <field name="name">Component Attachment Review</field>
+            <field name="summary">Review component document or attachment completeness</field>
+            <field name="category">default</field>
+            <field name="delay_count">0</field>
+            <field name="icon">fa-paperclip</field>
+            <field name="active">1</field>
+        </record>
+
+        <!-- =========================================================
+             FleetOne Component - Meter Validation
+             ========================================================= -->
+        <record id="mail_activity_type_component_meter_validation" model="mail.activity.type">
+            <field name="name">Component Meter Validation</field>
+            <field name="summary">Validate abnormal or inconsistent component meter reading</field>
+            <field name="category">default</field>
+            <field name="delay_count">0</field>
+            <field name="icon">fa-tachometer</field>
+            <field name="active">1</field>
+        </record>
+
+        <!-- =========================================================
+             FleetOne Component - Installation Follow Up
+             ========================================================= -->
+        <record id="mail_activity_type_component_installation_followup" model="mail.activity.type">
+            <field name="name">Component Installation Follow Up</field>
+            <field name="summary">Follow up after component installation</field>
+            <field name="category">default</field>
+            <field name="delay_count">0</field>
+            <field name="icon">fa-cogs</field>
+            <field name="active">1</field>
+        </record>
+
+    </data>
+</odoo>

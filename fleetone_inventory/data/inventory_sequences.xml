@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_inventory_adjustment" model="ir.sequence">
+        <field name="name">FleetOne Inventory Adjustment</field>
+        <field name="code">fleetone.inventory.adjustment</field>
+        <field name="prefix">INVADJ/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_inventory_quick_receive" model="ir.sequence">
+        <field name="name">FleetOne Quick Receive</field>
+        <field name="code">fleetone.inventory.quick_receive</field>
+        <field name="prefix">INVREC/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_inventory_return" model="ir.sequence">
+        <field name="name">FleetOne Vendor Return</field>
+        <field name="code">fleetone.inventory.return</field>
+        <field name="prefix">INVRET/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_inventory_transaction" model="ir.sequence">
+        <field name="name">FleetOne Inventory Transaction</field>
+        <field name="code">fleetone.inventory.transaction</field>
+        <field name="prefix">INVTXN/%(year)s/</field>
+        <field name="padding">7</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

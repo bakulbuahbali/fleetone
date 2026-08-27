@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_fleetone_assignment" model="res.groups.privilege">
+        <field name="name">FleetOne Assignment</field>
+        <field name="sequence">260</field>
+        <field name="category_id" ref="fleetone_base.module_category_fleetone"/>
+    </record>
+
+    <record id="group_fleetone_assignment_viewer" model="res.groups">
+        <field name="name">Assignment Viewer</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_fleetone_assignment"/>
+        <field name="implied_ids" eval="[
+            Command.link(ref('fleetone_base.group_fleetone_user')),
+            Command.link(ref('fleetone_driver.group_driver_user'))
+        ]"/>
+    </record>
+
+    <record id="group_fleetone_assignment_user" model="res.groups">
+        <field name="name">Assignment User</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_fleetone_assignment"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_fleetone_assignment_viewer'))]"/>
+    </record>
+
+    <record id="group_fleetone_assignment_auditor" model="res.groups">
+        <field name="name">Assignment Auditor</field>
+        <field name="sequence">25</field>
+        <field name="privilege_id" ref="res_groups_privilege_fleetone_assignment"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_fleetone_assignment_viewer'))]"/>
+    </record>
+
+    <record id="group_fleetone_assignment_manager" model="res.groups">
+        <field name="name">Assignment Manager</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="res_groups_privilege_fleetone_assignment"/>
+        <field name="implied_ids" eval="[
+            Command.link(ref('group_fleetone_assignment_user')),
+            Command.link(ref('group_fleetone_assignment_auditor')),
+            Command.link(ref('fleetone_base.group_fleetone_manager'))
+        ]"/>
+    </record>
+
+    <record id="group_fleetone_assignment_admin" model="res.groups">
+        <field name="name">Assignment Administrator</field>
+        <field name="sequence">40</field>
+        <field name="privilege_id" ref="res_groups_privilege_fleetone_assignment"/>
+        <field name="implied_ids" eval="[
+            Command.link(ref('group_fleetone_assignment_manager')),
+            Command.link(ref('fleetone_base.group_fleetone_admin'))
+        ]"/>
+    </record>
+</odoo>
+

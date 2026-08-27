@@ -1,0 +1,38 @@
+FleetOne Repair — Independent Predecessor Contract Audit
+SOURCE: latest user-supplied FleetOne aggregate export
+
+PUBLISHED_REPAIR_ORDER_22: PASS — Repair is addon #22
+NO_FORWARD_OWNER_IN_MANIFEST: PASS — #23+ not in manifest
+ORIGINAL_TRACKER_BRIDGE_FOUND: PASS — exact original payload found
+BASE_DEFAULT_RO_NOTE: PASS — fleetone_default_ro_note = fields.Text(
+BASE_DEFAULT_INVENTORY_LOCATION: PASS — fleetone_default_inventory_location_id = fields.Many2one(
+BASE_RO_INSIDE_CONFIG: PASS — fleetone_ro_default_inside = fields.Boolean(
+BASE_RO_LOCATION_CODE: PASS — fleetone_ro_default_location_code = fields.Char(
+DRIVER_MECHANIC_FLAG: PASS — is_mechanic = fields.Boolean(
+DRIVER_RO_BILLING_RATE: PASS — ro_billing_rate = fields.Float(
+METER_REPAIR_SOURCE: PASS — ("repair", "Repair")
+METER_PUBLIC_SERVICE: PASS — def create_reading_from_source(
+INVENTORY_MASTER_AVAILABLE: PASS — available_quantity = fields.Float(
+INVENTORY_MASTER_AVERAGE_COST: PASS — average_cost = fields.Float(
+INVENTORY_OWNER_APPEND: PASS — def create_from_owner(
+PM_SERVICE_PACKAGE: PASS — def get_service_package_payload(
+PM_OWNER_COMPLETION: PASS — def complete_from_owner(
+TICKLER_OWNER_RESOLVE: PASS — def resolve_from_owner(
+VENDOR_HISTORY_LOG: PASS — def log_event(
+VENDOR_OUTSIDE_FLAG: PASS — is_outside_repair_vendor = fields.Boolean(
+VENDOR_PARTS_FLAG: PASS — is_parts_supplier = fields.Boolean(
+XMLID_fleetone_pm.view_fleetone_pm_repair_code_form: PASS — view_fleetone_pm_repair_code_form
+XMLID_fleetone_vendor.view_fleetone_vendor_form: PASS — view_fleetone_vendor_form
+XMLID_fleetone_tickler.view_fleetone_tickler_repair_package_form: PASS — view_fleetone_tickler_repair_package_form
+XMLID_fleetone_inventory.view_fleetone_part_form: PASS — view_fleetone_part_form
+XMLID_fleetone_tickler.view_fleetone_tickler_form: PASS — view_fleetone_tickler_form
+XMLID_fleetone_pm.view_fleetone_vehicle_pm_schedule_form: PASS — view_fleetone_vehicle_pm_schedule_form
+XPATH_pm_repair_code_views.xml_//div[@name='button_box']: PASS — match_count=1; parent=fleetone_pm.view_fleetone_pm_repair_code_form
+XPATH_pm_repair_code_views.xml_//sheet: PASS — match_count=1; parent=fleetone_pm.view_fleetone_pm_repair_code_form
+XPATH_vendor_views.xml_//div[@name='button_box']: PASS — match_count=1; parent=fleetone_vendor.view_fleetone_vendor_form
+XPATH_tickler_package_views.xml_//footer/button[@name='action_prepare_payload']: PASS — match_count=1; parent=fleetone_tickler.view_fleetone_tickler_repair_package_form
+XPATH_part_views.xml_//div[@name='button_box']: PASS — match_count=1; parent=fleetone_inventory.view_fleetone_part_form
+XPATH_tickler_views.xml_//div[@name='button_box']: PASS — match_count=1; parent=fleetone_tickler.view_fleetone_tickler_form
+XPATH_pm_schedule_views.xml_//div[@name='button_box']: PASS — match_count=1; parent=fleetone_pm.view_fleetone_vehicle_pm_schedule_form
+
+OVERALL: PASS

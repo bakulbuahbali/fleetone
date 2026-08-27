@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_tracker_unit_company" model="ir.rule">
+        <field name="name">FleetOne Tracker Unit - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_tracker_unit"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_tracker.group_fleetone_tracker_viewer')), (4, ref('fleetone_tracker.group_fleetone_tracker_user'))]"/>
+    </record>
+    <record id="rule_tracker_location_company" model="ir.rule">
+        <field name="name">FleetOne Tracker Location - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_tracker_location"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_tracker.group_fleetone_tracker_viewer')), (4, ref('fleetone_tracker.group_fleetone_tracker_user'))]"/>
+    </record>
+    <record id="rule_tracker_rate_company" model="ir.rule">
+        <field name="name">FleetOne Tracker Rate - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_tracker_rate"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_tracker.group_fleetone_tracker_viewer')), (4, ref('fleetone_tracker.group_fleetone_tracker_user'))]"/>
+    </record>
+    <record id="rule_tracker_history_company" model="ir.rule">
+        <field name="name">FleetOne Tracker History - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_tracker_history"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_tracker.group_fleetone_tracker_viewer')), (4, ref('fleetone_tracker.group_fleetone_tracker_user'))]"/>
+    </record>
+    <record id="rule_tracker_device_company" model="ir.rule">
+        <field name="name">FleetOne Tracker Device - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_vehicle_tracker_device"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_tracker.group_fleetone_tracker_viewer')), (4, ref('fleetone_tracker.group_fleetone_tracker_user'))]"/>
+    </record>
+    <record id="rule_tracker_assignment_company" model="ir.rule">
+        <field name="name">FleetOne Tracker Assignment - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_vehicle_tracker_assignment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_tracker.group_fleetone_tracker_viewer')), (4, ref('fleetone_tracker.group_fleetone_tracker_user'))]"/>
+    </record>
+    <record id="rule_tracker_device_history_company" model="ir.rule">
+        <field name="name">FleetOne Tracker Device History - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_vehicle_tracker_history"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_tracker.group_fleetone_tracker_viewer')), (4, ref('fleetone_tracker.group_fleetone_tracker_user'))]"/>
+    </record>
+</odoo>

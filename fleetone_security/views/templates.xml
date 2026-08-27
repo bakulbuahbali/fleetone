@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        FleetOne Security is backend-only and intentionally defines no public
+        QWeb listing/object templates. The original generated template samples
+        were fully commented and had no runtime function.
+    -->
+</odoo>

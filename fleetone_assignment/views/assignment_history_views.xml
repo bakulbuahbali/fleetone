@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_assignment_history_search" model="ir.ui.view">
+        <field name="name">fleetone.assignment.history.search</field>
+        <field name="model">fleetone.assignment.history</field>
+        <field name="arch" type="xml">
+            <search string="Assignment History">
+                <field name="assignment_id"/>
+                <field name="line_id"/>
+                <field name="event_type"/>
+                <field name="user_id"/>
+                <field name="from_vehicle_id"/>
+                <field name="to_vehicle_id"/>
+                <field name="from_driver_id"/>
+                <field name="to_driver_id"/>
+                <filter name="lifecycle" string="Lifecycle" domain="[('event_type', 'in', ('approved','started','held','resumed','closed','cancelled'))]"/>
+                <filter name="reassignments" string="Reassignments" domain="[('event_type', '=', 'reassigned')]"/>
+                <filter name="line_events" string="Line Events" domain="[('event_type', 'in', ('line_added','line_started','line_completed','line_cancelled'))]"/>
+                <group>
+                    <filter name="group_event" string="Event" context="{'group_by': 'event_type'}"/>
+                    <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_assignment_history_list" model="ir.ui.view">
+        <field name="name">fleetone.assignment.history.list</field>
+        <field name="model">fleetone.assignment.history</field>
+        <field name="arch" type="xml">
+            <list string="Assignment History" create="0" edit="0" delete="0">
+                <field name="event_datetime"/>
+                <field name="assignment_id"/>
+                <field name="line_id" optional="hide"/>
+                <field name="event_type" widget="badge"/>
+                <field name="user_id"/>
+                <field name="from_vehicle_id" optional="hide"/>
+                <field name="to_vehicle_id" optional="show"/>
+                <field name="from_driver_id" optional="hide"/>
+                <field name="to_driver_id" optional="show"/>
+                <field name="message"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <button name="action_open_assignment" type="object" string="Assignment" icon="fa-external-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_assignment_history_form" model="ir.ui.view">
+        <field name="name">fleetone.assignment.history.form</field>
+        <field name="model">fleetone.assignment.history</field>
+        <field name="arch" type="xml">
+            <form string="Assignment History" create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_open_assignment" type="object" string="Open Assignment" class="btn-primary"/>
+                    <button name="action_open_line" type="object" string="Open Line" invisible="not line_id"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="event_type" widget="badge"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="assignment_id"/>
+                            <field name="line_id"/>
+                            <field name="event_datetime"/>
+                            <field name="user_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Resource Change">
+                            <field name="from_vehicle_id"/>
+                            <field name="to_vehicle_id"/>
+                            <field name="from_driver_id"/>
+                            <field name="to_driver_id"/>
+                        </group>
+                    </group>
+                    <group string="Message"><field name="message" nolabel="1"/></group>
+                    <group string="Reason"><field name="reason" nolabel="1"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_assignment_history" model="ir.actions.act_window">
+        <field name="name">Assignment History</field>
+        <field name="res_model">fleetone.assignment.history</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_assignment_history_search"/>
+    </record>
+</odoo>
+

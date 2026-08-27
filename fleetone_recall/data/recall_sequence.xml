@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+    <record id="seq_fleetone_recall_campaign" model="ir.sequence">
+      <field name="name">FleetOne Recall Campaign</field>
+      <field name="code">fleetone.recall.campaign</field>
+      <field name="implementation">standard</field>
+      <field name="prefix">RECALL/%(year)s/</field>
+      <field name="padding">5</field>
+      <field name="number_increment">1</field>
+      <field name="number_next">1</field>
+      <field name="active">True</field>
+    </record>
+  </data>
+</odoo>

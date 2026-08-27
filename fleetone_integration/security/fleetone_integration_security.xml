@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="res_groups_privilege_fleetone_integration" model="res.groups.privilege">
+    <field name="name">FleetOne Integration</field>
+    <field name="sequence">380</field>
+    <field name="category_id" ref="fleetone_base.module_category_fleetone"/>
+  </record>
+  <record id="group_fleetone_integration_viewer" model="res.groups">
+    <field name="name">Integration Viewer</field><field name="sequence">10</field><field name="privilege_id" ref="res_groups_privilege_fleetone_integration"/>
+    <field name="implied_ids" eval="[(4,ref('fleetone_base.group_fleetone_viewer'))]"/>
+  </record>
+  <record id="group_fleetone_integration_operator" model="res.groups">
+    <field name="name">Integration Operator</field><field name="sequence">20</field><field name="privilege_id" ref="res_groups_privilege_fleetone_integration"/>
+    <field name="implied_ids" eval="[(4,ref('group_fleetone_integration_viewer')),(4,ref('fleetone_base.group_fleetone_user'))]"/>
+  </record>
+  <record id="group_fleetone_integration_auditor" model="res.groups">
+    <field name="name">Integration Auditor</field><field name="sequence">30</field><field name="privilege_id" ref="res_groups_privilege_fleetone_integration"/>
+    <field name="implied_ids" eval="[(4,ref('group_fleetone_integration_viewer'))]"/>
+  </record>
+  <record id="group_fleetone_integration_manager" model="res.groups">
+    <field name="name">Integration Manager</field><field name="sequence">40</field><field name="privilege_id" ref="res_groups_privilege_fleetone_integration"/>
+    <field name="implied_ids" eval="[(4,ref('group_fleetone_integration_operator')),(4,ref('group_fleetone_integration_auditor')),(4,ref('fleetone_base.group_fleetone_manager'))]"/>
+  </record>
+  <record id="group_fleetone_integration_admin" model="res.groups">
+    <field name="name">Integration Administrator</field><field name="sequence">50</field><field name="privilege_id" ref="res_groups_privilege_fleetone_integration"/>
+    <field name="implied_ids" eval="[(4,ref('group_fleetone_integration_manager')),(4,ref('fleetone_base.group_fleetone_admin'))]"/>
+  </record>
+</odoo>

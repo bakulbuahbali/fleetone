@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_license_cert" model="ir.ui.view">
+        <field name="name">res.config.settings.form.fleetone.license.cert</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="fleetone_base.res_config_settings_view_form_fleetone"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='fleetone']" position="inside">
+                <block title="Driver License &amp; Certification">
+                    <setting id="fleetone_license_cert_reminder_setting" string="Default Expiry Reminder">
+                        <field name="fleetone_license_cert_default_reminder_days"/>
+                    </setting>
+                    <setting id="fleetone_license_cert_attachment_setting" string="Activation Evidence">
+                        <field name="fleetone_license_cert_require_attachment_before_activation"/>
+                        <div class="text-muted">When enabled, workflow activation requires at least one attachment.</div>
+                    </setting>
+                    <setting id="fleetone_license_cert_activity_setting" string="Expiry Activities">
+                        <field name="fleetone_license_cert_schedule_activities"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fleetone_tracker_root"
+              name="Tracker"
+              parent="fleetone_base.menu_fleetone_root"
+              sequence="110"
+              groups="fleetone_tracker.group_fleetone_tracker_viewer,fleetone_tracker.group_fleetone_tracker_user"/>
+
+    <menuitem id="menu_fleetone_tracker_master"
+              name="Tracker Master"
+              parent="menu_fleetone_tracker_root"
+              action="action_fleetone_tracker_unit"
+              sequence="10"
+              groups="fleetone_tracker.group_fleetone_tracker_viewer,fleetone_tracker.group_fleetone_tracker_user"/>
+
+    <menuitem id="menu_fleetone_tracker_history"
+              name="Location History"
+              parent="menu_fleetone_tracker_root"
+              action="action_fleetone_tracker_history"
+              sequence="20"
+              groups="fleetone_tracker.group_fleetone_tracker_viewer,fleetone_tracker.group_fleetone_tracker_user"/>
+
+    <menuitem id="menu_fleetone_tracker_devices"
+              name="Tracker Devices"
+              parent="menu_fleetone_tracker_root"
+              action="action_vehicle_tracker_device"
+              sequence="30"
+              groups="fleetone_tracker.group_fleetone_tracker_viewer,fleetone_tracker.group_fleetone_tracker_user"/>
+
+    <menuitem id="menu_fleetone_tracker_device_assignments"
+              name="Device Assignments"
+              parent="menu_fleetone_tracker_root"
+              action="action_vehicle_tracker_assignment"
+              sequence="40"
+              groups="fleetone_tracker.group_fleetone_tracker_viewer,fleetone_tracker.group_fleetone_tracker_user"/>
+
+    <menuitem id="menu_fleetone_tracker_device_history"
+              name="Device History"
+              parent="menu_fleetone_tracker_root"
+              action="action_vehicle_tracker_device_history"
+              sequence="50"
+              groups="fleetone_tracker.group_fleetone_tracker_auditor,fleetone_tracker.group_fleetone_tracker_manager"/>
+
+    <menuitem id="menu_fleetone_tracker_configuration"
+              name="Configuration"
+              parent="menu_fleetone_tracker_root"
+              sequence="90"
+              groups="fleetone_tracker.group_fleetone_tracker_manager"/>
+
+    <menuitem id="menu_fleetone_tracker_locations"
+              name="Locations"
+              parent="menu_fleetone_tracker_configuration"
+              action="action_fleetone_tracker_location"
+              sequence="10"
+              groups="fleetone_tracker.group_fleetone_tracker_manager"/>
+
+    <menuitem id="menu_fleetone_tracker_rates"
+              name="Rates"
+              parent="menu_fleetone_tracker_configuration"
+              action="action_fleetone_tracker_rate"
+              sequence="20"
+              groups="fleetone_tracker.group_fleetone_tracker_manager"/>
+</odoo>

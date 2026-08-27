@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="component_registry_view_form_inherit_fleetone_fluid" model="ir.ui.view">
+        <field name="name">fleetone.component.registry.form.inherit.fluid</field>
+        <field name="model">fleetone.component.registry</field>
+        <field name="inherit_id" ref="fleetone_component.view_fleetone_component_registry_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_fleetone_fluid_tickets" type="object" class="oe_stat_button" icon="fa-tint" groups="fleetone_fluid.group_fleetone_fluid_viewer">
+                    <field name="fleetone_fluid_ticket_count" widget="statinfo" string="Fluid Tickets"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Fluid History" name="fleetone_component_fluid_history" groups="fleetone_fluid.group_fleetone_fluid_viewer">
+                    <field name="fleetone_fluid_ticket_ids" readonly="1">
+                        <list create="0" edit="0" delete="0">
+                            <field name="transaction_date"/><field name="name"/><field name="vehicle_id"/><field name="fluid_type_id"/><field name="quantity"/><field name="uom_id"/><field name="meter_reading_value" optional="show"/><field name="state" widget="badge"/>
+                            <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <data noupdate="1">
+    <record id="rule_tracker_anomaly" model="fleetone.alert.rule">
+      <field name="name">Tracker Anomaly Review</field>
+      <field name="code">TRACKER</field>
+      <field name="sequence">10</field>
+      <field name="source_type">tracker_history</field>
+      <field name="default_severity">warning</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app'),ref('channel_activity')])]" />
+    </record>
+    <record id="rule_unit_license" model="fleetone.alert.rule">
+      <field name="name">Unit License / Permit Expiry</field>
+      <field name="code">UNIT-LICENSE</field>
+      <field name="sequence">20</field>
+      <field name="source_type">unit_license</field>
+      <field name="default_severity">warning</field>
+      <field name="lead_days">30</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app'),ref('channel_activity')])]" />
+    </record>
+    <record id="rule_driver_license" model="fleetone.alert.rule">
+      <field name="name">Driver License Expiry</field>
+      <field name="code">DRIVER-LICENSE</field>
+      <field name="sequence">30</field>
+      <field name="source_type">driver_license</field>
+      <field name="default_severity">warning</field>
+      <field name="lead_days">30</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app'),ref('channel_activity')])]" />
+    </record>
+    <record id="rule_driver_certification" model="fleetone.alert.rule">
+      <field name="name">Driver Certification Expiry</field>
+      <field name="code">DRIVER-CERT</field>
+      <field name="sequence">35</field>
+      <field name="source_type">driver_certification</field>
+      <field name="default_severity">warning</field>
+      <field name="lead_days">30</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app'),ref('channel_activity')])]" />
+    </record>
+    <record id="rule_document_attention" model="fleetone.alert.rule">
+      <field name="name">Document Compliance Attention</field>
+      <field name="code">DOCUMENT</field>
+      <field name="sequence">38</field>
+      <field name="source_type">document</field>
+      <field name="default_severity">warning</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app'),ref('channel_activity')])]" />
+    </record>
+    <record id="rule_pm_due" model="fleetone.alert.rule">
+      <field name="name">Preventive Maintenance Due</field>
+      <field name="code">PM-DUE</field>
+      <field name="sequence">40</field>
+      <field name="source_type">pm_schedule</field>
+      <field name="default_severity">warning</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app'),ref('channel_activity')])]" />
+    </record>
+    <record id="rule_tickler_due" model="fleetone.alert.rule">
+      <field name="name">Tickler Due / Escalated</field>
+      <field name="code">TICKLER</field>
+      <field name="sequence">50</field>
+      <field name="source_type">tickler</field>
+      <field name="default_severity">warning</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app'),ref('channel_activity')])]" />
+    </record>
+    <record id="rule_fuel_anomaly" model="fleetone.alert.rule">
+      <field name="name">Fuel Anomaly</field>
+      <field name="code">FUEL-ANOMALY</field>
+      <field name="sequence">60</field>
+      <field name="source_type">fuel_ticket</field>
+      <field name="default_severity">warning</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app')])]" />
+    </record>
+    <record id="rule_fluid_exception" model="fleetone.alert.rule">
+      <field name="name">Fluid Validation Exception</field>
+      <field name="code">FLUID</field>
+      <field name="sequence">62</field>
+      <field name="source_type">fluid_ticket</field>
+      <field name="default_severity">warning</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app')])]" />
+    </record>
+    <record id="rule_meter_exception" model="fleetone.alert.rule">
+      <field name="name">Meter Validation Exception</field>
+      <field name="code">METER</field>
+      <field name="sequence">64</field>
+      <field name="source_type">meter_reading</field>
+      <field name="default_severity">warning</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app')])]" />
+    </record>
+    <record id="rule_repair_stale" model="fleetone.alert.rule">
+      <field name="name">Repair Order Stale / Waiting</field>
+      <field name="code">REPAIR-STALE</field>
+      <field name="sequence">70</field>
+      <field name="source_type">repair_order</field>
+      <field name="default_severity">warning</field>
+      <field name="stale_hours">72</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app'),ref('channel_activity')])]" />
+    </record>
+    <record id="rule_recall_overdue" model="fleetone.alert.rule">
+      <field name="name">Recall Campaign Overdue</field>
+      <field name="code">RECALL</field>
+      <field name="sequence">80</field>
+      <field name="source_type">recall_campaign</field>
+      <field name="default_severity">critical</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app'),ref('channel_activity')])]" />
+    </record>
+    <record id="rule_tire_condition" model="fleetone.alert.rule">
+      <field name="name">Tire Condition Attention</field>
+      <field name="code">TIRE</field>
+      <field name="sequence">82</field>
+      <field name="source_type">tire</field>
+      <field name="default_severity">warning</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app'),ref('channel_activity')])]" />
+    </record>
+    <record id="rule_trip_overdue" model="fleetone.alert.rule">
+      <field name="name">Trip Overdue</field>
+      <field name="code">TRIP</field>
+      <field name="sequence">84</field>
+      <field name="source_type">trip</field>
+      <field name="default_severity">warning</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app'),ref('channel_activity')])]" />
+    </record>
+    <record id="rule_traffic_violation" model="fleetone.alert.rule">
+      <field name="name">Traffic Violation Attention</field>
+      <field name="code">VIOLATION</field>
+      <field name="sequence">86</field>
+      <field name="source_type">driver_violation</field>
+      <field name="default_severity">warning</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app'),ref('channel_activity')])]" />
+    </record>
+    <record id="rule_contract_expiry" model="fleetone.alert.rule">
+      <field name="name">Contract Expiry</field>
+      <field name="code">CONTRACT-EXPIRY</field>
+      <field name="sequence">90</field>
+      <field name="source_type">contract</field>
+      <field name="default_severity">warning</field>
+      <field name="lead_days">30</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app'),ref('channel_activity')])]" />
+    </record>
+    <record id="rule_insurance_expiry" model="fleetone.alert.rule">
+      <field name="name">Insurance Policy Attention</field>
+      <field name="code">INSURANCE</field>
+      <field name="sequence">100</field>
+      <field name="source_type">insurance_policy</field>
+      <field name="default_severity">warning</field>
+      <field name="lead_days">30</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app'),ref('channel_activity')])]" />
+    </record>
+    <record id="rule_insurance_claim" model="fleetone.alert.rule">
+      <field name="name">Insurance Claim Attention</field>
+      <field name="code">INS-CLAIM</field>
+      <field name="sequence">102</field>
+      <field name="source_type">insurance_claim</field>
+      <field name="default_severity">warning</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app'),ref('channel_activity')])]" />
+    </record>
+    <record id="rule_compliance_task" model="fleetone.alert.rule">
+      <field name="name">Compliance Task Attention</field>
+      <field name="code">COMPLIANCE-TASK</field>
+      <field name="sequence">110</field>
+      <field name="source_type">compliance_task</field>
+      <field name="default_severity">warning</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app'),ref('channel_activity')])]" />
+    </record>
+    <record id="rule_compliance_finding" model="fleetone.alert.rule">
+      <field name="name">Compliance Finding Attention</field>
+      <field name="code">COMP-FINDING</field>
+      <field name="sequence">112</field>
+      <field name="source_type">compliance_finding</field>
+      <field name="default_severity">warning</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app'),ref('channel_activity')])]" />
+    </record>
+    <record id="rule_compliance_incident" model="fleetone.alert.rule">
+      <field name="name">Compliance Incident Attention</field>
+      <field name="code">COMP-INCIDENT</field>
+      <field name="sequence">114</field>
+      <field name="source_type">compliance_incident</field>
+      <field name="default_severity">warning</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app'),ref('channel_activity')])]" />
+    </record>
+    <record id="rule_compliance_certification" model="fleetone.alert.rule">
+      <field name="name">Compliance Certificate Expiry</field>
+      <field name="code">COMP-CERT</field>
+      <field name="sequence">116</field>
+      <field name="source_type">compliance_certification</field>
+      <field name="default_severity">warning</field>
+      <field name="lead_days">30</field>
+      <field name="channel_ids" eval="[(6,0,[ref('channel_in_app'),ref('channel_activity')])]" />
+    </record>
+  </data>
+</odoo>

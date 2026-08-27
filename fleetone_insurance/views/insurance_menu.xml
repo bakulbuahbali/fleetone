@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <menuitem id="menu_fleetone_insurance_root" name="Insurance" parent="fleetone_base.menu_fleetone_root" sequence="330" groups="fleetone_insurance.group_fleetone_insurance_viewer"/>
+  <menuitem id="menu_fleetone_insurance_operations" name="Operations" parent="menu_fleetone_insurance_root" sequence="10"/>
+  <menuitem id="menu_fleetone_insurance_policies" name="Policies" parent="menu_fleetone_insurance_operations" action="action_insurance_policy" sequence="10"/>
+  <menuitem id="menu_fleetone_insurance_claims" name="Claims" parent="menu_fleetone_insurance_operations" action="action_insurance_claim" sequence="20"/>
+  <menuitem id="menu_fleetone_insurance_endorsements" name="Endorsements" parent="menu_fleetone_insurance_operations" action="action_insurance_endorsement" sequence="30"/>
+  <menuitem id="menu_fleetone_insurance_coverage_units" name="Covered Units" parent="menu_fleetone_insurance_operations" action="action_policy_vehicle" sequence="40"/>
+
+  <menuitem id="menu_fleetone_insurance_financial" name="Commercial Evidence" parent="menu_fleetone_insurance_root" sequence="20"/>
+  <menuitem id="menu_fleetone_insurance_premiums" name="Premium Schedule" parent="menu_fleetone_insurance_financial" action="action_insurance_premium" sequence="10"/>
+  <menuitem id="menu_fleetone_insurance_claim_costs" name="Claim Costs" parent="menu_fleetone_insurance_financial" action="action_insurance_claim_cost" sequence="20"/>
+
+  <menuitem id="menu_fleetone_insurance_evidence" name="Evidence" parent="menu_fleetone_insurance_root" sequence="30"/>
+  <menuitem id="menu_fleetone_insurance_events" name="Audit Events" parent="menu_fleetone_insurance_evidence" action="action_insurance_claim_event" sequence="10"/>
+
+  <menuitem id="menu_fleetone_insurance_configuration" name="Configuration" parent="menu_fleetone_insurance_root" sequence="90" groups="fleetone_insurance.group_fleetone_insurance_manager"/>
+  <menuitem id="menu_fleetone_insurance_coverages" name="Coverage Master" parent="menu_fleetone_insurance_configuration" action="action_insurance_coverage" sequence="10"/>
+  <menuitem id="menu_fleetone_insurance_policy_coverages" name="Policy Coverage Terms" parent="menu_fleetone_insurance_configuration" action="action_policy_coverage" sequence="20"/>
+</odoo>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fleet_vehicle_view_form_inherit_fleetone_driver" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.inherit.fleetone.driver</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleetone_vehicle.fleet_vehicle_view_form_inherit_fleetone_vehicle"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_fleetone_driver" type="object"
+                        class="oe_stat_button" icon="fa-id-card"
+                        invisible="not fleetone_driver_id"
+                        groups="fleetone_driver.group_driver_user">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Driver</span>
+                        <span class="o_stat_value"><field name="fleetone_driver_code"/></span>
+                    </div>
+                </button>
+                <button name="action_open_driver_assignments" type="object"
+                        class="oe_stat_button" icon="fa-exchange"
+                        invisible="fleetone_assignment_count == 0"
+                        groups="fleetone_driver.group_driver_user">
+                    <field name="fleetone_assignment_count" widget="statinfo" string="Assignments"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='fleetone_unit_master']" position="after">
+                <page string="Driver" name="fleetone_driver_unit" groups="fleetone_driver.group_driver_user">
+                    <group>
+                        <group string="Current Driver">
+                            <field name="fleetone_driver_id"
+                                   domain="[('company_id','=',company_id),('operational_eligible','=',True)]"
+                                   groups="fleetone_driver.group_driver_manager"/>
+                            <field name="fleetone_driver_id" readonly="1"
+                                   groups="fleetone_driver.group_driver_user,!fleetone_driver.group_driver_manager"/>
+                            <field name="fleetone_driver_code" readonly="1"/>
+                            <field name="fleetone_driver_active" readonly="1"/>
+                            <field name="fleetone_driver_partner_id" readonly="1"/>
+                        </group>
+                        <group string="Native Odoo Fleet Link">
+                            <field name="driver_id" readonly="1"/>
+                            <button name="action_open_fleetone_driver" type="object"
+                                    string="Open Driver Profile" class="btn-secondary"
+                                    icon="fa-external-link" invisible="not fleetone_driver_id"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_view_list_inherit_fleetone_driver" model="ir.ui.view">
+        <field name="name">fleet.vehicle.list.inherit.fleetone.driver</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleetone_vehicle.fleet_vehicle_view_tree_inherit_fleetone_vehicle"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='fleetone_vehicle_lifecycle_state']" position="after">
+                <field name="fleetone_driver_id" optional="show" groups="fleetone_driver.group_driver_user"/>
+                <field name="fleetone_driver_code" optional="hide" groups="fleetone_driver.group_driver_user"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_view_search_inherit_fleetone_driver" model="ir.ui.view">
+        <field name="name">fleet.vehicle.search.inherit.fleetone.driver</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleetone_vehicle.fleet_vehicle_view_search_inherit_fleetone_vehicle"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/field[@name='fleetone_unit_id']" position="after">
+                <field name="fleetone_driver_id" groups="fleetone_driver.group_driver_user"/>
+                <field name="fleetone_driver_code" groups="fleetone_driver.group_driver_user"/>
+            </xpath>
+            <xpath expr="//search/group" position="inside">
+                <filter name="group_fleetone_driver" string="FleetOne Driver"
+                        context="{'group_by':'fleetone_driver_id'}"
+                        groups="fleetone_driver.group_driver_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

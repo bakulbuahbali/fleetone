@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_view_form_inherit_fleetone_vehicle" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.fleetone.vehicle</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_fleetone_open_related_vehicles" type="object"
+                        class="oe_stat_button" icon="fa-truck"
+                        groups="fleetone_base.group_fleetone_user">
+                    <field name="fleetone_related_vehicle_count" widget="statinfo" string="FleetOne Units"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

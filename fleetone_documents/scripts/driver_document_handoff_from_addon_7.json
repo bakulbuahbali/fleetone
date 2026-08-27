@@ -1,0 +1,61 @@
+{
+  "decision": "DEFER_WITH_CONTRACT",
+  "models": {
+    "fleetone.driver.document": {
+      "fields": [
+        "active",
+        "attachment_ids",
+        "company_id",
+        "days_to_expire",
+        "display_name",
+        "document_number",
+        "driver_id",
+        "employee_id",
+        "expiry_date",
+        "is_expired",
+        "issue_date",
+        "issuing_authority",
+        "notes",
+        "reminder_date",
+        "reminder_days",
+        "state",
+        "type_id"
+      ],
+      "files": [
+        "models/driver_document.py"
+      ],
+      "methods": [
+        "_check_dates",
+        "_check_type_requirements",
+        "_compute_days_to_expire",
+        "_compute_display_name",
+        "_compute_is_expired",
+        "_compute_reminder_date",
+        "_onchange_type_id",
+        "_prepare_expiry_alert_payload",
+        "action_cancel",
+        "action_set_draft",
+        "action_set_expired",
+        "action_set_valid"
+      ]
+    },
+    "fleetone.driver.document.type": {
+      "fields": [
+        "active",
+        "code",
+        "default_reminder_days",
+        "name",
+        "note",
+        "require_expiry",
+        "require_number",
+        "sequence"
+      ],
+      "files": [
+        "models/driver_document.py"
+      ],
+      "methods": []
+    }
+  },
+  "owner_addon": "fleetone_documents",
+  "source_addon": "fleetone_driver"
+}

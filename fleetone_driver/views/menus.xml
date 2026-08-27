@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fleetone_driver_root"
+              name="Drivers &amp; Employees"
+              parent="fleetone_base.menu_fleetone_root"
+              sequence="35"
+              groups="fleetone_driver.group_driver_user"/>
+
+    <menuitem id="menu_fleetone_driver_master"
+              name="Driver Master"
+              parent="menu_fleetone_driver_root"
+              action="action_fleetone_driver"
+              sequence="10"
+              groups="fleetone_driver.group_driver_user"/>
+
+    <menuitem id="menu_fleetone_driver_notes"
+              name="Driver Notes"
+              parent="menu_fleetone_driver_root"
+              action="action_fleetone_driver_notes"
+              sequence="20"
+              groups="fleetone_driver.group_compliance_officer,fleetone_driver.group_driver_manager"/>
+
+    <menuitem id="menu_fleetone_driver_lifecycle_history"
+              name="Lifecycle History"
+              parent="menu_fleetone_driver_root"
+              action="action_fleetone_driver_status_history"
+              sequence="30"
+              groups="fleetone_driver.group_driver_auditor,fleetone_driver.group_driver_manager"/>
+</odoo>

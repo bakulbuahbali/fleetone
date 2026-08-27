@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_fluid_post_wizard_form" model="ir.ui.view">
+        <field name="name">fleetone.fluid.post.wizard.form</field>
+        <field name="model">fleetone.fluid.post.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Post Tagged Fluid Tickets">
+                <group><field name="company_id"/><field name="validate_drafts"/></group>
+                <field name="ticket_ids">
+                    <list create="0" edit="0" delete="0">
+                        <field name="tagged"/><field name="name"/><field name="transaction_date"/><field name="vehicle_id"/><field name="fluid_type_id"/><field name="quantity"/><field name="validation_state" widget="badge"/><field name="state" widget="badge"/>
+                    </list>
+                </field>
+                <footer><button name="action_post_tagged" type="object" string="Post Tickets" class="btn-primary"/><button string="Cancel" special="cancel" class="btn-secondary"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_fleetone_fluid_post_wizard" model="ir.actions.act_window">
+        <field name="name">Post Tagged Fluid Tickets</field><field name="res_model">fleetone.fluid.post.wizard</field><field name="view_mode">form</field><field name="target">new</field>
+    </record>
+</odoo>

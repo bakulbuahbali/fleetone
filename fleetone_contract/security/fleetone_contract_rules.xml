@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_contract_company" model="ir.rule">
+        <field name="name">FleetOne Contract allowed companies</field>
+        <field name="model_id" ref="model_fleetone_contract"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_contract_viewer'))]"/>
+    </record>
+    <record id="rule_contract_line_company" model="ir.rule">
+        <field name="name">FleetOne Contract Line allowed companies</field>
+        <field name="model_id" ref="model_fleetone_contract_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_contract_viewer'))]"/>
+    </record>
+    <record id="rule_contract_vehicle_company" model="ir.rule">
+        <field name="name">FleetOne Contract Unit Coverage allowed companies</field>
+        <field name="model_id" ref="model_fleetone_contract_vehicle"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_contract_viewer'))]"/>
+    </record>
+    <record id="rule_contract_event_company" model="ir.rule">
+        <field name="name">FleetOne Contract Event allowed companies</field>
+        <field name="model_id" ref="model_fleetone_contract_event"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_contract_viewer'))]"/>
+    </record>
+    <record id="rule_contract_type_company" model="ir.rule">
+        <field name="name">FleetOne Contract Type shared or allowed companies</field>
+        <field name="model_id" ref="model_fleetone_contract_type"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_contract_viewer'))]"/>
+    </record>
+    <record id="rule_contract_stage_company" model="ir.rule">
+        <field name="name">FleetOne Contract Stage shared or allowed companies</field>
+        <field name="model_id" ref="model_fleetone_contract_stage"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_contract_viewer'))]"/>
+    </record>
+</odoo>

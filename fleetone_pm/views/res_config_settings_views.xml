@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_fleetone_pm" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.fleetone.pm</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="fleetone_base.res_config_settings_view_form_fleetone"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='fleetone']" position="inside">
+                <block title="Preventive Maintenance Engine" groups="fleetone_pm.group_fleetone_pm_manager">
+                    <setting id="fleetone_pm_fuel_other_buffers" string="Fuel &amp; Other Meter Buffers" help="Due-Soon tolerance for PM schedules that use cumulative Fuel or an Other Meter.">
+                        <field name="fleetone_pm_buffer_fuel"/>
+                        <field name="fleetone_pm_buffer_other"/>
+                    </setting>
+                    <setting id="fleetone_pm_auto_sync_group_change" string="PM Group Synchronization" help="Automatically synchronize Unit PM Schedules when an authorized user changes the Unit PM Group.">
+                        <field name="fleetone_pm_auto_sync_group_change"/>
+                    </setting>
+                    <setting id="fleetone_pm_existing_buffers_info" string="Calendar / Miles / Hours Buffers">
+                        <div class="text-muted">Calendar, Miles/Km and Hours due-soon buffers remain the Base-owned FleetOne settings above; PM consumes those authorities instead of creating duplicates.</div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

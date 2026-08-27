@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_vehicle_document_renewal_wizard_form" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.document.renewal.wizard.form</field>
+        <field name="model">fleetone.vehicle.document.renewal.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Renew Vehicle License / Permit">
+                <group>
+                    <field name="unit_license_id"/>
+                    <field name="issue_date"/>
+                    <field name="effective_date"/>
+                    <field name="expiry_date"/>
+                    <field name="new_number"/>
+                    <field name="amount"/>
+                    <field name="currency_id"/>
+                    <field name="document_received"/>
+                    <field name="reason" placeholder="e.g. Annual renewal approved by authority"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply Renewal" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

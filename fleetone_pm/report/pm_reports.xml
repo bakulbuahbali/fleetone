@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_pm_schedule_card" model="ir.actions.report">
+        <field name="name">PM Schedule Card</field>
+        <field name="model">fleetone.vehicle.pm.schedule</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fleetone_pm.report_pm_schedule_card_document</field>
+        <field name="report_file">fleetone_pm.report_pm_schedule_card_document</field>
+        <field name="binding_model_id" ref="model_fleetone_vehicle_pm_schedule"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_pm_due_list" model="ir.actions.report">
+        <field name="name">Due PM List</field>
+        <field name="model">fleetone.vehicle.pm.schedule</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fleetone_pm.report_pm_due_list_document</field>
+        <field name="report_file">fleetone_pm.report_pm_due_list_document</field>
+        <field name="binding_model_id" ref="model_fleetone_vehicle_pm_schedule"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

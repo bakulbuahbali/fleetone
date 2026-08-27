@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_vehicle_form_inherit_insurance" model="ir.ui.view">
+    <field name="name">fleet.vehicle.form.inherit.fleetone.insurance</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="inherit_id" ref="fleetone_vehicle.fleet_vehicle_view_form_inherit_fleetone_vehicle"/>
+    <field name="priority" eval="330"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_fleetone_insurance_policies" type="object" class="oe_stat_button" icon="fa-shield" groups="fleetone_insurance.group_fleetone_insurance_viewer"><field name="fleetone_insurance_policy_count" widget="statinfo" string="Policies"/></button>
+        <button name="action_open_fleetone_primary_insurance_policy" type="object" class="oe_stat_button" icon="fa-check-circle" invisible="not fleetone_primary_insurance_policy_id" groups="fleetone_insurance.group_fleetone_insurance_viewer"><div class="o_stat_info"><span class="o_stat_text">Primary Policy</span></div></button>
+        <button name="action_open_fleetone_insurance_claims" type="object" class="oe_stat_button" icon="fa-clipboard" groups="fleetone_insurance.group_fleetone_insurance_viewer"><field name="fleetone_insurance_claim_count" widget="statinfo" string="Claims"/></button>
+        <button name="action_register_fleetone_insurance_claim" type="object" class="oe_stat_button" icon="fa-plus-circle" invisible="not fleetone_primary_insurance_policy_id" groups="fleetone_insurance.group_fleetone_insurance_user"><div class="o_stat_info"><span class="o_stat_text">Register Claim</span></div></button>
+      </xpath>
+      <xpath expr="//page[@name='fleetone_warranty_insurance']" position="inside">
+        <group string="Insurance Portfolio" groups="fleetone_insurance.group_fleetone_insurance_viewer">
+          <field name="fleetone_primary_insurance_policy_id" readonly="1"/>
+          <field name="fleetone_active_insurance_policy_count" readonly="1"/>
+          <field name="fleetone_open_insurance_claim_count" readonly="1"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_partner_form_inherit_insurance" model="ir.ui.view">
+    <field name="name">res.partner.form.inherit.fleetone.insurance</field>
+    <field name="model">res.partner</field>
+    <field name="inherit_id" ref="base.view_partner_form"/>
+    <field name="priority" eval="330"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_fleetone_insurance_policies" type="object" class="oe_stat_button" icon="fa-shield" invisible="not (fleetone_is_insurer or fleetone_is_insurance_broker)" groups="fleetone_insurance.group_fleetone_insurance_viewer"><field name="fleetone_insurance_policy_count" widget="statinfo" string="Policies"/></button>
+        <button name="action_open_fleetone_insurance_claims" type="object" class="oe_stat_button" icon="fa-clipboard" invisible="not fleetone_is_insurer" groups="fleetone_insurance.group_fleetone_insurance_viewer"><field name="fleetone_insurance_claim_count" widget="statinfo" string="Claims"/></button>
+      </xpath>
+      <xpath expr="//notebook" position="inside">
+        <page string="FleetOne Insurance" name="fleetone_insurance_partner" groups="fleetone_insurance.group_fleetone_insurance_manager">
+          <group><group><field name="fleetone_is_insurer"/><field name="fleetone_is_insurance_broker"/></group><group><field name="fleetone_insurance_rating"/><field name="fleetone_claim_sla_days"/></group></group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_tracker_unit_form_inherit_insurance" model="ir.ui.view">
+    <field name="name">fleetone.tracker.unit.form.inherit.insurance</field>
+    <field name="model">fleetone.tracker.unit</field>
+    <field name="inherit_id" ref="fleetone_tracker.view_fleetone_tracker_unit_form"/>
+    <field name="priority" eval="330"/>
+    <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside">
+      <button name="action_open_insurance_policies" type="object" class="oe_stat_button" icon="fa-shield" groups="fleetone_insurance.group_fleetone_insurance_viewer"><field name="insurance_policy_count" widget="statinfo" string="Policies"/></button>
+      <button name="action_open_insurance_claims" type="object" class="oe_stat_button" icon="fa-clipboard" groups="fleetone_insurance.group_fleetone_insurance_viewer"><field name="insurance_claim_count" widget="statinfo" string="Claims"/></button>
+    </xpath></field>
+  </record>
+
+  <record id="view_document_form_inherit_insurance" model="ir.ui.view">
+    <field name="name">fleetone.document.form.inherit.insurance</field>
+    <field name="model">fleetone.document</field>
+    <field name="inherit_id" ref="fleetone_documents.view_fleetone_document_form"/>
+    <field name="priority" eval="330"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_insurance_policy" type="object" class="oe_stat_button" icon="fa-shield" invisible="not insurance_policy_id" groups="fleetone_insurance.group_fleetone_insurance_viewer"><div class="o_stat_info"><span class="o_stat_text">Policy</span></div></button>
+        <button name="action_open_insurance_claim" type="object" class="oe_stat_button" icon="fa-clipboard" invisible="not insurance_claim_id" groups="fleetone_insurance.group_fleetone_insurance_viewer"><div class="o_stat_info"><span class="o_stat_text">Claim</span></div></button>
+      </xpath>
+      <xpath expr="//page[@name='business_target']" position="inside"><group string="Insurance Evidence" invisible="document_scope != 'insurance'"><field name="insurance_policy_id"/><field name="insurance_claim_id"/></group></xpath>
+    </field>
+  </record>
+
+  <record id="view_repair_order_form_inherit_insurance" model="ir.ui.view">
+    <field name="name">fleetone.repair.order.form.inherit.insurance</field>
+    <field name="model">fleetone.repair.order</field>
+    <field name="inherit_id" ref="fleetone_repair.view_fleetone_repair_order_form"/>
+    <field name="priority" eval="330"/>
+    <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside">
+      <button name="action_open_insurance_claims" type="object" class="oe_stat_button" icon="fa-clipboard" groups="fleetone_insurance.group_fleetone_insurance_viewer"><field name="insurance_claim_count" widget="statinfo" string="Claims"/></button>
+      <button name="action_register_insurance_claim" type="object" class="oe_stat_button" icon="fa-plus-circle" groups="fleetone_insurance.group_fleetone_insurance_user"><div class="o_stat_info"><span class="o_stat_text">Register Claim</span></div></button>
+    </xpath></field>
+  </record>
+
+  <record id="view_contract_form_inherit_insurance" model="ir.ui.view">
+    <field name="name">fleetone.contract.form.inherit.insurance</field>
+    <field name="model">fleetone.contract</field>
+    <field name="inherit_id" ref="fleetone_contract.view_contract_form"/>
+    <field name="priority" eval="330"/>
+    <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside">
+      <button name="action_open_insurance_policies" type="object" class="oe_stat_button" icon="fa-shield" groups="fleetone_insurance.group_fleetone_insurance_viewer"><field name="insurance_policy_count" widget="statinfo" string="Policies"/></button>
+      <button name="action_open_insurance_claims" type="object" class="oe_stat_button" icon="fa-clipboard" groups="fleetone_insurance.group_fleetone_insurance_viewer"><field name="insurance_claim_count" widget="statinfo" string="Claims"/></button>
+    </xpath></field>
+  </record>
+
+  <record id="view_purchase_order_form_inherit_insurance" model="ir.ui.view">
+    <field name="name">purchase.order.form.inherit.fleetone.insurance</field>
+    <field name="model">purchase.order</field>
+    <field name="inherit_id" ref="fleetone_purchase.view_fleetone_purchase_order_form"/>
+    <field name="priority" eval="330"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_insurance_policy" type="object" class="oe_stat_button" icon="fa-shield" invisible="not fleetone_insurance_policy_id" groups="fleetone_insurance.group_fleetone_insurance_viewer"><div class="o_stat_info"><span class="o_stat_text">Policy</span></div></button>
+        <button name="action_open_insurance_claim" type="object" class="oe_stat_button" icon="fa-clipboard" invisible="not fleetone_insurance_claim_id" groups="fleetone_insurance.group_fleetone_insurance_viewer"><div class="o_stat_info"><span class="o_stat_text">Claim</span></div></button>
+      </xpath>
+      <xpath expr="//page[@name='fleetone_parts']" position="after">
+        <page string="Insurance" name="fleetone_insurance_purchase" groups="fleetone_insurance.group_fleetone_insurance_user"><group><field name="fleetone_insurance_procurement_kind"/><field name="fleetone_insurance_policy_id"/><field name="fleetone_insurance_claim_id"/></group></page>
+      </xpath>
+    </field>
+  </record>
+</odoo>

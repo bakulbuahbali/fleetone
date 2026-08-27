@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_view_form_inherit_documents" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.fleetone.documents</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_fleetone_documents" type="object"
+                        class="oe_stat_button" icon="fa-files-o"
+                        groups="fleetone_documents.group_document_user"
+                        invisible="fleetone_document_count == 0 and not fleetone_is_fleet_partner">
+                    <field name="fleetone_document_count" widget="statinfo" string="Documents"/>
+                </button>
+                <button name="action_view_fleetone_document_issues" type="object"
+                        class="oe_stat_button" icon="fa-exclamation-triangle"
+                        groups="fleetone_documents.group_document_user"
+                        invisible="fleetone_document_issue_count == 0">
+                    <field name="fleetone_document_issue_count" widget="statinfo" string="Doc Issues"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

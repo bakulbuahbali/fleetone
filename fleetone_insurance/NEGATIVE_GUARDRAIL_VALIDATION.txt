@@ -1,0 +1,14 @@
+DIGIT_BACKUP: PASS — validator return=1; FAIL: Digit-prefixed backup artifact is forbidden: 0_backup.py
+LEGACY_SQL_CONSTRAINT: PASS — validator return=1; FAIL: Legacy _sql_constraints is forbidden: models/common.py
+UNSAFE_ORM_MULTIPLE_BASE: PASS — validator return=1; FAIL: Unsafe ORM multiple inheritance in models/common.py:57: bases=['models.Model', 'object']
+LEGACY_TREE_VIEW: PASS — validator return=1; FAIL: Legacy <tree> view is forbidden in Odoo 19: views/insurance_policy_views.xml
+ODOO19_SEARCH_GROUP: PASS — validator return=1; FAIL: Invalid Odoo 19 Search <group> attrs ['string']: views/insurance_policy_views.xml model=fleetone.insurance.policy
+LATER_ADDON_DEPENDENCY: PASS — validator return=1; FAIL: Later FleetOne dependency forbidden for addon #33: ['fleetone_compliance']
+CORE247_DEPENDENCY: PASS — validator return=1; FAIL: Core247 dependency is forbidden; FleetOne is standalone
+TRACKER_BRIDGE_METHOD_LOSS: PASS — validator return=1; FAIL: Active Tracker Insurance bridge method was lost
+TRACKER_PAYLOAD_KEY_LOSS: PASS — validator return=1; FAIL: Tracker Insurance bridge payload changed; expected exact six keys, got ['company_id', 'current_location_id', 'current_partner_REMOVED', 'status', 'tracker_unit_id', 'vehicle_id']
+HISTORICAL_ACL_LOSS: PASS — validator return=1; FAIL: Historical Insurance ACL XML ID was not preserved
+INLINE_CHILD_FIELD: PASS — validator return=1; FAIL: Inline relational child field 'nonexistent_child_field' missing on fleetone.insurance.claim.cost: views/insurance_claim_views.xml
+POSTGRES_M2M_IDENTIFIER: PASS — validator return=1; FAIL: PostgreSQL M2M relation identifier >63 bytes in models/common.py: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+NEGATIVE_FAILURE_CLASSES: 12
+NEGATIVE_GUARDRAIL_VALIDATION: PASS

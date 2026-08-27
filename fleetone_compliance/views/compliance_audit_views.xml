@@ -1,0 +1,217 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="view_compliance_audit_search" model="ir.ui.view">
+    <field name="name">fleetone.compliance.audit.search</field>
+    <field name="model">fleetone.compliance.audit</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <field name="title"/>
+        <field name="audit_type"/>
+        <field name="scope"/>
+        <field name="vehicle_id"/>
+        <field name="driver_id"/>
+        <field name="employee_id"/>
+        <field name="contract_id"/>
+        <field name="lead_auditor_id"/>
+        <field name="planned_date"/>
+        <filter name="planned" string="Planned" domain="[('state','=','planned')]"/>
+        <filter name="in_progress" string="In Progress" domain="[('state','=','in_progress')]"/>
+        <filter name="failed" string="Has Failures" domain="[('fail_count','&gt;',0)]"/>
+        <group>
+          <filter name="group_state" string="Status" context="{'group_by':'state'}"/>
+          <filter name="group_type" string="Audit Type" context="{'group_by':'audit_type'}"/>
+          <filter name="group_scope" string="Scope" context="{'group_by':'scope'}"/>
+          <filter name="group_auditor" string="Lead Auditor" context="{'group_by':'lead_auditor_id'}"/>
+          <filter name="group_month" string="Planned Month" context="{'group_by':'planned_date:month'}"/>
+          <filter name="group_company" string="Company" context="{'group_by':'company_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="view_compliance_audit_list" model="ir.ui.view">
+    <field name="name">fleetone.compliance.audit.list</field>
+    <field name="model">fleetone.compliance.audit</field>
+    <field name="arch" type="xml">
+      <list string="Compliance Audits" decoration-danger="fail_count &gt; 0 and state == 'completed'" decoration-success="state == 'completed' and fail_count == 0" decoration-warning="state == 'in_progress'">
+        <field name="name"/>
+        <field name="title"/>
+        <field name="audit_type" widget="badge"/>
+        <field name="scope"/>
+        <field name="planned_date"/>
+        <field name="lead_auditor_id"/>
+        <field name="pass_count"/>
+        <field name="fail_count"/>
+        <field name="pending_count" optional="show"/>
+        <field name="score"/>
+        <field name="state" widget="badge"/>
+        <field name="company_id" optional="hide"/>
+        <button name="action_open_violations" type="object" icon="fa-exclamation-triangle" title="Findings"/>
+        <button name="action_print_audit" type="object" icon="fa-print" title="Print Audit"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_compliance_audit_kanban" model="ir.ui.view">
+    <field name="name">fleetone.compliance.audit.kanban</field>
+    <field name="model">fleetone.compliance.audit</field>
+    <field name="arch" type="xml">
+      <kanban default_group_by="state" class="o_kanban_small_column">
+        <field name="name"/>
+        <field name="title"/>
+        <field name="planned_date"/>
+        <field name="lead_auditor_id"/>
+        <field name="score"/>
+        <field name="fail_count"/>
+        <field name="state"/>
+        <templates>
+          <t t-name="card">
+            <div class="d-flex justify-content-between">
+              <strong>
+                <field name="name"/>
+              </strong>
+              <field name="state" widget="badge"/>
+            </div>
+            <div>
+              <field name="title"/>
+            </div>
+            <div class="text-muted">
+              <field name="lead_auditor_id"/>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span>
+                <field name="planned_date"/>
+              </span>
+              <span>Score <field name="score"/>%</span>
+            </div>
+            <div>Findings: <field name="fail_count"/></div>
+          </t>
+        </templates>
+      </kanban>
+    </field>
+  </record>
+  <record id="view_compliance_audit_calendar" model="ir.ui.view">
+    <field name="name">fleetone.compliance.audit.calendar</field>
+    <field name="model">fleetone.compliance.audit</field>
+    <field name="arch" type="xml">
+      <calendar string="Compliance Audit Calendar" date_start="planned_date" color="lead_auditor_id">
+        <field name="name"/>
+        <field name="title"/>
+        <field name="audit_type"/>
+        <field name="state"/>
+      </calendar>
+    </field>
+  </record>
+  <record id="view_compliance_audit_form" model="ir.ui.view">
+    <field name="name">fleetone.compliance.audit.form</field>
+    <field name="model">fleetone.compliance.audit</field>
+    <field name="arch" type="xml">
+      <form string="Compliance Audit">
+        <header>
+          <button name="action_plan" type="object" string="Plan" class="btn-primary" invisible="state != 'draft'" groups="fleetone_compliance.group_fleetone_compliance_auditor"/>
+          <button name="action_prepare_lines" type="object" string="Prepare Checklist" invisible="state not in ('draft','planned') or line_ids" groups="fleetone_compliance.group_fleetone_compliance_auditor"/>
+          <button name="action_start" type="object" string="Start Audit" class="btn-primary" invisible="state != 'planned'" groups="fleetone_compliance.group_fleetone_compliance_auditor"/>
+          <button name="action_complete" type="object" string="Complete" class="btn-primary" invisible="state != 'in_progress'" groups="fleetone_compliance.group_fleetone_compliance_auditor"/>
+          <button name="action_issue_certificate" type="object" string="Issue Certificate" invisible="state != 'completed'" groups="fleetone_compliance.group_fleetone_compliance_manager"/>
+          <button name="action_cancel" type="object" string="Cancel" invisible="state in ('completed','cancelled')" groups="fleetone_compliance.group_fleetone_compliance_manager"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,planned,in_progress,completed,cancelled"/>
+        </header>
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_open_violations" type="object" class="oe_stat_button" icon="fa-exclamation-triangle">
+              <field name="violation_count" widget="statinfo" string="Findings"/>
+            </button>
+            <button name="action_open_certificates" type="object" class="oe_stat_button" icon="fa-certificate">
+              <field name="certification_count" widget="statinfo" string="Certificates"/>
+            </button>
+            <button name="action_open_target" type="object" class="oe_stat_button" icon="fa-crosshairs" invisible="scope in ('company','mixed')">
+              <div class="o_stat_info">
+                <span class="o_stat_text">Target</span>
+              </div>
+            </button>
+          </div>
+          <div class="oe_title">
+            <label for="name"/>
+            <h1>
+              <field name="name" readonly="1"/>
+            </h1>
+            <h2>
+              <field name="title"/>
+            </h2>
+          </div>
+          <group>
+            <group string="Scope">
+              <field name="company_id"/>
+              <field name="audit_type"/>
+              <field name="scope"/>
+              <field name="vehicle_id" invisible="scope != 'vehicle'"/>
+              <field name="driver_id" invisible="scope != 'driver'"/>
+              <field name="employee_id" invisible="scope != 'employee'"/>
+              <field name="contract_id" invisible="scope != 'contract'"/>
+              <field name="planned_date"/>
+            </group>
+            <group string="Audit Team &amp; Result">
+              <field name="lead_auditor_id"/>
+              <field name="auditor_ids" widget="many2many_tags"/>
+              <field name="actual_start" readonly="1"/>
+              <field name="actual_end" readonly="1"/>
+              <field name="score" readonly="1"/>
+              <field name="pass_count" readonly="1"/>
+              <field name="fail_count" readonly="1"/>
+              <field name="observation_count" readonly="1"/>
+              <field name="pending_count" readonly="1"/>
+            </group>
+          </group>
+          <div class="d-flex gap-2 my-2">
+            <button name="action_prepare_lines" type="object" string="Build Checklist from Open Tasks" class="btn btn-secondary" icon="fa-list" invisible="state not in ('draft','planned') or line_ids" groups="fleetone_compliance.group_fleetone_compliance_auditor"/>
+            <button name="action_print_audit" type="object" string="Print Audit" class="btn btn-secondary" icon="fa-print"/>
+          </div>
+          <notebook>
+            <page string="Audit Checklist">
+              <field name="line_ids" readonly="state in ('completed','cancelled')">
+                <list editable="bottom">
+                  <field name="audit_id" column_invisible="True"/>
+                  <field name="sequence" widget="handle"/>
+                  <field name="requirement_id"/>
+                  <field name="checklist_id" optional="show"/>
+                  <field name="task_id" optional="show"/>
+                  <field name="result" widget="badge" readonly="1"/>
+                  <field name="score" readonly="1"/>
+                  <field name="evidence_note" optional="show"/>
+                  <field name="violation_id" readonly="1" optional="show"/>
+                  <button name="action_pass" type="object" icon="fa-check" title="Pass" invisible="audit_id.state != 'in_progress'" groups="fleetone_compliance.group_fleetone_compliance_auditor"/>
+                  <button name="action_observation" type="object" icon="fa-eye" title="Observation" invisible="audit_id.state != 'in_progress'" groups="fleetone_compliance.group_fleetone_compliance_auditor"/>
+                  <button name="action_fail" type="object" icon="fa-times" title="Fail" invisible="audit_id.state != 'in_progress'" groups="fleetone_compliance.group_fleetone_compliance_auditor"/>
+                  <button name="action_open_task" type="object" icon="fa-external-link" title="Open Task" invisible="not task_id"/>
+                </list>
+              </field>
+            </page>
+            <page string="Objective &amp; Scope">
+              <field name="objective"/>
+              <field name="scope_note"/>
+              <field name="conclusion" readonly="1"/>
+            </page>
+            <page string="Findings">
+              <field name="violation_ids" readonly="1">
+                <list create="0" edit="0" delete="0">
+                  <field name="name"/>
+                  <field name="title"/>
+                  <field name="severity" widget="badge"/>
+                  <field name="state" widget="badge"/>
+                  <field name="due_date"/>
+                  <button name="action_open_audit" type="object" icon="fa-external-link" title="Open Audit"/>
+                </list>
+              </field>
+            </page>
+          </notebook>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="action_compliance_audit" model="ir.actions.act_window">
+    <field name="name">Compliance Audits</field>
+    <field name="res_model">fleetone.compliance.audit</field>
+    <field name="view_mode">list,kanban,form,calendar</field>
+    <field name="search_view_id" ref="view_compliance_audit_search"/>
+  </record>
+</odoo>

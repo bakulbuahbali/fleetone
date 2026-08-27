@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_fleetone_violation" model="res.groups.privilege">
+        <field name="name">FleetOne Violations</field>
+        <field name="sequence">290</field>
+        <field name="category_id" ref="fleetone_base.module_category_fleetone"/>
+    </record>
+
+    <record id="group_fleetone_violation_viewer" model="res.groups">
+        <field name="name">Violation Viewer</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_fleetone_violation"/>
+        <field name="implied_ids" eval="[
+            Command.link(ref('fleetone_base.group_fleetone_user')),
+            Command.link(ref('fleetone_driver.group_driver_user')),
+            Command.link(ref('fleetone_tracker.group_fleetone_tracker_viewer')),
+            Command.link(ref('fleetone_assignment.group_fleetone_assignment_viewer')),
+            Command.link(ref('fleetone_trip.group_fleetone_trip_viewer')),
+            Command.link(ref('fleetone_payroll_time.group_fleetone_payroll_time_viewer'))
+        ]"/>
+    </record>
+
+    <record id="group_fleetone_violation_user" model="res.groups">
+        <field name="name">Violation User</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_fleetone_violation"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_fleetone_violation_viewer'))]"/>
+    </record>
+
+    <record id="group_fleetone_violation_officer" model="res.groups">
+        <field name="name">Violation Officer</field>
+        <field name="sequence">25</field>
+        <field name="privilege_id" ref="res_groups_privilege_fleetone_violation"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_fleetone_violation_user'))]"/>
+    </record>
+
+    <record id="group_fleetone_violation_auditor" model="res.groups">
+        <field name="name">Violation Auditor</field>
+        <field name="sequence">27</field>
+        <field name="privilege_id" ref="res_groups_privilege_fleetone_violation"/>
+        <field name="implied_ids" eval="[
+            Command.link(ref('group_fleetone_violation_viewer')),
+            Command.link(ref('fleetone_base.group_fleetone_audit_manager'))
+        ]"/>
+    </record>
+
+    <record id="group_fleetone_violation_manager" model="res.groups">
+        <field name="name">Violation Manager</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="res_groups_privilege_fleetone_violation"/>
+        <field name="implied_ids" eval="[
+            Command.link(ref('group_fleetone_violation_officer')),
+            Command.link(ref('group_fleetone_violation_auditor')),
+            Command.link(ref('fleetone_base.group_fleetone_manager'))
+        ]"/>
+    </record>
+
+    <record id="group_fleetone_violation_admin" model="res.groups">
+        <field name="name">Violation Administrator</field>
+        <field name="sequence">40</field>
+        <field name="privilege_id" ref="res_groups_privilege_fleetone_violation"/>
+        <field name="implied_ids" eval="[
+            Command.link(ref('group_fleetone_violation_manager')),
+            Command.link(ref('fleetone_base.group_fleetone_admin'))
+        ]"/>
+    </record>
+</odoo>

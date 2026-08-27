@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- =========================================================
+             ROOT CATEGORY
+             ========================================================= -->
+        <record id="component_category_powertrain" model="fleetone.component.category">
+            <field name="name">Powertrain</field>
+            <field name="code">PWR</field>
+            <field name="sequence">1</field>
+        </record>
+
+        <record id="component_category_chassis" model="fleetone.component.category">
+            <field name="name">Chassis</field>
+            <field name="code">CHS</field>
+            <field name="sequence">2</field>
+        </record>
+
+        <record id="component_category_electrical" model="fleetone.component.category">
+            <field name="name">Electrical</field>
+            <field name="code">ELEC</field>
+            <field name="sequence">3</field>
+        </record>
+
+        <record id="component_category_body" model="fleetone.component.category">
+            <field name="name">Body</field>
+            <field name="code">BDY</field>
+            <field name="sequence">4</field>
+        </record>
+
+        <record id="component_category_fluid_system" model="fleetone.component.category">
+            <field name="name">Fluid System</field>
+            <field name="code">FLD</field>
+            <field name="sequence">5</field>
+        </record>
+
+        <record id="component_category_safety" model="fleetone.component.category">
+            <field name="name">Safety</field>
+            <field name="code">SAFE</field>
+            <field name="sequence">6</field>
+        </record>
+
+        <!-- =========================================================
+             POWERTRAIN CHILDREN
+             ========================================================= -->
+        <record id="component_category_engine" model="fleetone.component.category">
+            <field name="name">Engine</field>
+            <field name="code">ENG</field>
+            <field name="parent_id" ref="fleetone_component.component_category_powertrain"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="component_category_transmission" model="fleetone.component.category">
+            <field name="name">Transmission</field>
+            <field name="code">TRN</field>
+            <field name="parent_id" ref="fleetone_component.component_category_powertrain"/>
+            <field name="sequence">11</field>
+        </record>
+
+        <record id="component_category_differential" model="fleetone.component.category">
+            <field name="name">Differential</field>
+            <field name="code">DIF</field>
+            <field name="parent_id" ref="fleetone_component.component_category_powertrain"/>
+            <field name="sequence">12</field>
+        </record>
+
+        <record id="component_category_driveline" model="fleetone.component.category">
+            <field name="name">Driveline</field>
+            <field name="code">DRV</field>
+            <field name="parent_id" ref="fleetone_component.component_category_powertrain"/>
+            <field name="sequence">13</field>
+        </record>
+
+        <!-- =========================================================
+             CHASSIS CHILDREN
+             ========================================================= -->
+        <record id="component_category_axle" model="fleetone.component.category">
+            <field name="name">Axle</field>
+            <field name="code">AXL</field>
+            <field name="parent_id" ref="fleetone_component.component_category_chassis"/>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="component_category_suspension" model="fleetone.component.category">
+            <field name="name">Suspension</field>
+            <field name="code">SUS</field>
+            <field name="parent_id" ref="fleetone_component.component_category_chassis"/>
+            <field name="sequence">21</field>
+        </record>
+
+        <record id="component_category_brake" model="fleetone.component.category">
+            <field name="name">Brake System</field>
+            <field name="code">BRK</field>
+            <field name="parent_id" ref="fleetone_component.component_category_chassis"/>
+            <field name="sequence">22</field>
+        </record>
+
+        <record id="component_category_steering" model="fleetone.component.category">
+            <field name="name">Steering System</field>
+            <field name="code">STR</field>
+            <field name="parent_id" ref="fleetone_component.component_category_chassis"/>
+            <field name="sequence">23</field>
+        </record>
+
+        <!-- =========================================================
+             ELECTRICAL CHILDREN
+             ========================================================= -->
+        <record id="component_category_battery" model="fleetone.component.category">
+            <field name="name">Battery</field>
+            <field name="code">BAT</field>
+            <field name="parent_id" ref="fleetone_component.component_category_electrical"/>
+            <field name="sequence">30</field>
+        </record>
+
+        <record id="component_category_alternator" model="fleetone.component.category">
+            <field name="name">Alternator</field>
+            <field name="code">ALT</field>
+            <field name="parent_id" ref="fleetone_component.component_category_electrical"/>
+            <field name="sequence">31</field>
+        </record>
+
+        <record id="component_category_starter" model="fleetone.component.category">
+            <field name="name">Starter Motor</field>
+            <field name="code">STRM</field>
+            <field name="parent_id" ref="fleetone_component.component_category_electrical"/>
+            <field name="sequence">32</field>
+        </record>
+
+        <record id="component_category_sensor" model="fleetone.component.category">
+            <field name="name">Sensors</field>
+            <field name="code">SNS</field>
+            <field name="parent_id" ref="fleetone_component.component_category_electrical"/>
+            <field name="sequence">33</field>
+        </record>
+
+        <!-- =========================================================
+             FLUID SYSTEM CHILDREN
+             ========================================================= -->
+        <record id="component_category_fuel_system" model="fleetone.component.category">
+            <field name="name">Fuel System</field>
+            <field name="code">FUEL</field>
+            <field name="parent_id" ref="fleetone_component.component_category_fluid_system"/>
+            <field name="sequence">40</field>
+        </record>
+
+        <record id="component_category_cooling_system" model="fleetone.component.category">
+            <field name="name">Cooling System</field>
+            <field name="code">COOL</field>
+            <field name="parent_id" ref="fleetone_component.component_category_fluid_system"/>
+            <field name="sequence">41</field>
+        </record>
+
+        <record id="component_category_lubrication" model="fleetone.component.category">
+            <field name="name">Lubrication System</field>
+            <field name="code">LUBE</field>
+            <field name="parent_id" ref="fleetone_component.component_category_fluid_system"/>
+            <field name="sequence">42</field>
+        </record>
+
+        <!-- =========================================================
+             SAFETY CHILDREN
+             ========================================================= -->
+        <record id="component_category_fire_suppression" model="fleetone.component.category">
+            <field name="name">Fire Suppression</field>
+            <field name="code">FIRE</field>
+            <field name="parent_id" ref="fleetone_component.component_category_safety"/>
+            <field name="sequence">50</field>
+        </record>
+
+        <record id="component_category_telematics" model="fleetone.component.category">
+            <field name="name">Telematics Device</field>
+            <field name="code">TEL</field>
+            <field name="parent_id" ref="fleetone_component.component_category_safety"/>
+            <field name="sequence">51</field>
+        </record>
+
+        <record id="component_category_camera" model="fleetone.component.category">
+            <field name="name">Camera System</field>
+            <field name="code">CAM</field>
+            <field name="parent_id" ref="fleetone_component.component_category_safety"/>
+            <field name="sequence">52</field>
+        </record>
+
+
+        <!-- Compatibility/root category for migrated FleetWise Unit Component Codes. -->
+        <record id="component_category_major_component" model="fleetone.component.category">
+            <field name="name">Major Unit Component</field>
+            <field name="code">MAJOR</field>
+            <field name="sequence">5</field>
+        </record>
+    </data>
+</odoo>

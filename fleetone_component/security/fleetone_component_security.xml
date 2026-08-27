@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Component-specific privileges remain a thin domain layer over the
+        FleetOne foundation roles. Backend ACLs, record rules, and model
+        methods are authoritative; button visibility is never a security gate.
+    -->
+    <record id="res_groups_privilege_fleetone_component" model="res.groups.privilege">
+        <field name="name">FleetOne Components</field>
+        <field name="sequence">46</field>
+        <field name="category_id" ref="fleetone_base.module_category_fleetone"/>
+    </record>
+
+    <record id="group_fleetone_component_user" model="res.groups">
+        <field name="name">Component User</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="fleetone_component.res_groups_privilege_fleetone_component"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_base.group_fleetone_user'))]"/>
+        <field name="comment">Read FleetOne component master and lifecycle information.</field>
+    </record>
+
+    <record id="group_fleetone_component_installer" model="res.groups">
+        <field name="name">Component Installer</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="fleetone_component.res_groups_privilege_fleetone_component"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_component.group_fleetone_component_user')), (4, ref('fleetone_base.group_fleetone_workshop'))]"/>
+        <field name="comment">Execute controlled receive, install, remove, replace, readings, events, and attachments.</field>
+    </record>
+
+    <record id="group_fleetone_component_auditor" model="res.groups">
+        <field name="name">Component Auditor</field>
+        <field name="sequence">25</field>
+        <field name="privilege_id" ref="fleetone_component.res_groups_privilege_fleetone_component"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_component.group_fleetone_component_user')), (4, ref('fleetone_base.group_fleetone_audit_manager'))]"/>
+        <field name="comment">Read component configuration and immutable lifecycle evidence.</field>
+    </record>
+
+    <record id="group_fleetone_component_manager" model="res.groups">
+        <field name="name">Component Manager</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="fleetone_component.res_groups_privilege_fleetone_component"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_component.group_fleetone_component_installer')), (4, ref('fleetone_component.group_fleetone_component_auditor')), (4, ref('fleetone_base.group_fleetone_manager'))]"/>
+        <field name="comment">Manage component configuration and controlled lifecycle administration.</field>
+    </record>
+
+    <!-- One company-scope rule per model. All component roles imply Component User. -->
+    <record id="rule_fleetone_component_category_company" model="ir.rule">
+        <field name="name">FleetOne Component Category - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_component_category"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_component.group_fleetone_component_user'))]"/>
+    </record>
+    <record id="rule_fleetone_component_brand_company" model="ir.rule">
+        <field name="name">FleetOne Component Brand - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_component_brand"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_component.group_fleetone_component_user'))]"/>
+    </record>
+    <record id="rule_fleetone_component_model_company" model="ir.rule">
+        <field name="name">FleetOne Component Model - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_component_model"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_component.group_fleetone_component_user'))]"/>
+    </record>
+    <record id="rule_fleetone_component_warranty_company" model="ir.rule">
+        <field name="name">FleetOne Component Warranty - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_component_warranty"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_component.group_fleetone_component_user'))]"/>
+    </record>
+    <record id="rule_fleetone_component_template_company" model="ir.rule">
+        <field name="name">FleetOne Component Template - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_component_template"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_component.group_fleetone_component_user'))]"/>
+    </record>
+    <record id="rule_fleetone_component_registry_company" model="ir.rule">
+        <field name="name">FleetOne Component Registry - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_component_registry"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_component.group_fleetone_component_user'))]"/>
+    </record>
+    <record id="rule_fleetone_component_event_company" model="ir.rule">
+        <field name="name">FleetOne Component Event - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_component_event"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_component.group_fleetone_component_user'))]"/>
+    </record>
+    <record id="rule_fleetone_component_meter_company" model="ir.rule">
+        <field name="name">FleetOne Component Meter - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_component_meter"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_component.group_fleetone_component_user'))]"/>
+    </record>
+    <record id="rule_fleetone_component_attachment_company" model="ir.rule">
+        <field name="name">FleetOne Component Attachment - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_component_attachment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_component.group_fleetone_component_user'))]"/>
+    </record>
+    <record id="rule_fleetone_vehicle_component_type_company" model="ir.rule">
+        <field name="name">FleetOne Legacy Component Type - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_vehicle_component_type"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_component.group_fleetone_component_user'))]"/>
+    </record>
+    <record id="rule_fleetone_vehicle_component_company" model="ir.rule">
+        <field name="name">FleetOne Unit Component Compatibility - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_vehicle_component"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_component.group_fleetone_component_user'))]"/>
+    </record>
+</odoo>

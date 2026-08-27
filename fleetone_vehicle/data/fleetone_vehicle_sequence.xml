@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_fleetone_vehicle_picture" model="ir.sequence">
+            <field name="name">FleetOne Unit Picture</field>
+            <field name="code">fleetone.vehicle.picture</field>
+            <field name="prefix">FVPIC/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

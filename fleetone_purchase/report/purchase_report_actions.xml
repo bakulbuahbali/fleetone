@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_fleetone_purchase_order" model="ir.actions.report">
+        <field name="name">FleetOne Purchase Order</field>
+        <field name="model">purchase.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fleetone_purchase.report_fleetone_purchase_order</field>
+        <field name="report_file">fleetone_purchase.report_fleetone_purchase_order</field>
+        <field name="print_report_name">'FleetOne_PO_%s' % (object.name or '')</field>
+    </record>
+
+    <record id="action_report_fleetone_purchase_receipt" model="ir.actions.report">
+        <field name="name">FleetOne Purchase Receipt Evidence</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fleetone_purchase.report_fleetone_purchase_receipt</field>
+        <field name="report_file">fleetone_purchase.report_fleetone_purchase_receipt</field>
+        <field name="print_report_name">'FleetOne_Receipt_%s' % (object.name or '')</field>
+    </record>
+
+    <record id="action_report_fleetone_low_stock_review" model="ir.actions.report">
+        <field name="name">FleetOne Low Stock Review</field>
+        <field name="model">fleetone.purchase.low.stock.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fleetone_purchase.report_fleetone_low_stock_review</field>
+        <field name="report_file">fleetone_purchase.report_fleetone_low_stock_review</field>
+        <field name="print_report_name">'FleetOne_Low_Stock_Review'</field>
+    </record>
+</odoo>

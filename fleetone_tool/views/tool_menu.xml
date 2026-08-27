@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- #31 lives beneath #30 Tool Inventory so operators see one coherent Tool workspace. -->
+    <menuitem id="menu_tool_custody_root"
+              name="Tool Custody"
+              parent="fleetone_tool_inventory.menu_tool_inventory_root"
+              sequence="20"
+              groups="fleetone_tool.group_fleetone_tool_viewer"/>
+
+    <menuitem id="menu_tool_assignments"
+              name="Assignments"
+              parent="menu_tool_custody_root"
+              action="action_tool_assignment"
+              sequence="10"/>
+    <menuitem id="menu_tool_kits"
+              name="Tool Kits"
+              parent="menu_tool_custody_root"
+              action="action_tool_kit"
+              sequence="20"/>
+    <menuitem id="menu_tool_assignment_lines"
+              name="Custody Lines"
+              parent="menu_tool_custody_root"
+              action="action_tool_assignment_line"
+              sequence="30"/>
+    <menuitem id="menu_tool_assignment_events"
+              name="Custody Evidence"
+              parent="menu_tool_custody_root"
+              action="action_tool_assignment_event"
+              sequence="40"
+              groups="fleetone_tool.group_fleetone_tool_auditor,fleetone_tool.group_fleetone_tool_manager"/>
+</odoo>

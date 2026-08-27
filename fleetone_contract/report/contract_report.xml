@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_contract_summary" model="ir.actions.report">
+        <field name="name">Contract Summary</field>
+        <field name="model">fleetone.contract</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fleetone_contract.report_contract_summary_document</field>
+        <field name="report_file">fleetone_contract.report_contract_summary_document</field>
+        <field name="binding_model_id" ref="model_fleetone_contract"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Contract - %s' % (object.contract_code or object.name)</field>
+    </record>
+    <record id="action_report_contract_closure" model="ir.actions.report">
+        <field name="name">Contract Closure / Handover</field>
+        <field name="model">fleetone.contract</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fleetone_contract.report_contract_closure_document</field>
+        <field name="report_file">fleetone_contract.report_contract_closure_document</field>
+        <field name="binding_model_id" ref="model_fleetone_contract"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Contract Closure - %s' % (object.contract_code or object.name)</field>
+    </record>
+</odoo>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_fleetone_tickler" model="res.groups.privilege">
+        <field name="name">FleetOne Tickler</field>
+        <field name="sequence">210</field>
+        <field name="category_id" ref="fleetone_base.module_category_fleetone"/>
+    </record>
+
+    <record id="group_fleetone_tickler_viewer" model="res.groups">
+        <field name="name">Tickler Viewer</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_fleetone_tickler"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_base.group_fleetone_user')), (4, ref('fleetone_pm.group_fleetone_pm_viewer'))]"/>
+        <field name="comment">Read Unit Ticklers, Due Ticklers and immutable Tickler history.</field>
+    </record>
+
+    <record id="group_fleetone_tickler_user" model="res.groups">
+        <field name="name">Tickler User</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_fleetone_tickler"/>
+        <field name="implied_ids" eval="[(4, ref('group_fleetone_tickler_viewer'))]"/>
+        <field name="comment">Create, update, open, resolve and cancel Ticklers through controlled workflows.</field>
+    </record>
+
+    <record id="group_fleetone_tickler_auditor" model="res.groups">
+        <field name="name">Tickler Auditor</field>
+        <field name="sequence">25</field>
+        <field name="privilege_id" ref="res_groups_privilege_fleetone_tickler"/>
+        <field name="implied_ids" eval="[(4, ref('group_fleetone_tickler_viewer')), (4, ref('fleetone_base.group_fleetone_audit_manager'))]"/>
+        <field name="comment">Read-only Tickler governance and event-history review.</field>
+    </record>
+
+    <record id="group_fleetone_tickler_manager" model="res.groups">
+        <field name="name">Tickler Manager</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="res_groups_privilege_fleetone_tickler"/>
+        <field name="implied_ids" eval="[(4, ref('group_fleetone_tickler_user')), (4, ref('group_fleetone_tickler_auditor')), (4, ref('fleetone_base.group_fleetone_manager'))]"/>
+        <field name="comment">Manage Tickler configuration and controlled reopen/delete operations.</field>
+    </record>
+
+    <record id="group_fleetone_tickler_admin" model="res.groups">
+        <field name="name">Tickler Administrator</field>
+        <field name="sequence">40</field>
+        <field name="privilege_id" ref="res_groups_privilege_fleetone_tickler"/>
+        <field name="implied_ids" eval="[(4, ref('group_fleetone_tickler_manager')), (4, ref('fleetone_base.group_fleetone_admin'))]"/>
+        <field name="comment">Tickler administration plus FleetOne administration.</field>
+    </record>
+</odoo>
+

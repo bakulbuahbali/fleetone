@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- =========================================================
+             Sequences for fleetone_vendor (Odoo 19 CE)
+             Model: ir.sequence
+             ========================================================= -->
+
+        <!-- Vendor Number -->
+        <record id="seq_fleetone_vendor" model="ir.sequence">
+            <field name="name">FleetOne Vendor</field>
+            <field name="code">fleetone.vendor</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">VND/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="active">1</field>
+        </record>
+
+        <!-- Vendor Contract Number -->
+        <record id="seq_fleetone_vendor_contract" model="ir.sequence">
+            <field name="name">FleetOne Vendor Contract</field>
+            <field name="code">fleetone.vendor.contract</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">VCON/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="active">1</field>
+        </record>
+
+        <!-- Vendor Service Rating Number -->
+        <record id="seq_fleetone_vendor_service_rating" model="ir.sequence">
+            <field name="name">FleetOne Vendor Service Rating</field>
+            <field name="code">fleetone.vendor.service.rating</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">VRAT/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="active">1</field>
+        </record>
+
+        <!-- Vendor History Number -->
+        <record id="seq_fleetone_vendor_history" model="ir.sequence">
+            <field name="name">FleetOne Vendor History</field>
+            <field name="code">fleetone.vendor.history</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">VLOG/%(year)s/</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="active">1</field>
+        </record>
+
+    </data>
+</odoo>

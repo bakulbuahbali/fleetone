@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_fleetone_supplies_issue_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>FleetOne Supplies Issue Note</h2>
+                        <table class="table table-sm table-borderless">
+                            <tbody>
+                                <tr>
+                                    <td><strong>Document</strong></td><td><span t-field="o.name"/></td>
+                                    <td><strong>Status</strong></td><td><span t-field="o.state"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Transaction Date</strong></td><td><span t-field="o.transaction_date"/></td>
+                                    <td><strong>Issue From</strong></td><td><span t-field="o.source_location_id"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Employee / Driver</strong></td><td><span t-field="o.recipient_id"/></td>
+                                    <td><strong>Unit / Vehicle</strong></td><td><span t-field="o.vehicle_id"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Department</strong></td><td><span t-field="o.department_id"/></td>
+                                    <td><strong>Cost Code</strong></td><td><span t-field="o.cost_code_id"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Purpose</strong></td><td colspan="3"><span t-field="o.purpose"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th>Part</th>
+                                    <th class="text-end">Qty</th>
+                                    <th>UoM</th>
+                                    <th>Note</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="line">
+                                    <td><span t-field="line.part_id"/></td>
+                                    <td class="text-end"><span t-field="line.quantity"/></td>
+                                    <td><span t-field="line.uom_id"/></td>
+                                    <td><span t-field="line.note"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="row mt32">
+                            <div class="col-6">
+                                <p><strong>Issued By</strong></p>
+                                <p><span t-field="o.responsible_user_id"/></p>
+                                <p>Signature: ______________________________</p>
+                            </div>
+                            <div class="col-6">
+                                <p><strong>Received By</strong></p>
+                                <p><span t-field="o.recipient_id"/></p>
+                                <p>Signature: ______________________________</p>
+                            </div>
+                        </div>
+
+                        <p class="text-muted mt16">
+                            Posted supplies are immutable FleetOne business evidence. Odoo Stock is the physical quantity authority.
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_fleetone_supplies_issue">
+        <t t-call="fleetone_supplies.report_fleetone_supplies_issue_document"/>
+    </template>
+</odoo>

@@ -1,0 +1,31 @@
+FLEETONE_INTEGRATION_NEGATIVE_GUARDRAIL_VALIDATION
+DIGIT_BACKUP: PASS — validator return=1; FAIL: Digit-prefixed backup artifact is forbidden: 0_runtime_backup.py
+LEGACY_SQL_CONSTRAINT: PASS — validator return=1; FAIL: Legacy _sql_constraints is forbidden: models/integration_provider.py
+LATER_ADDON_DEPENDENCY: PASS — validator return=1; FAIL: Later FleetOne dependency forbidden for addon #38: ['fleetone_mobile']
+CORE247_DEPENDENCY: PASS — validator return=1; FAIL: Core247 dependency is forbidden
+TRACKER_UNIT_METHOD_LOSS: PASS — validator return=1; FAIL: Tracker Unit _prepare_external_integration_payload() is missing
+TRACKER_UNIT_KEY_LOSS: PASS — validator return=1; FAIL: Tracker Unit Integration payload key loss: ['current_location_name']
+TRACKER_RATE_FIELD_LOSS: PASS — validator return=1; FAIL: Tracker Rate Integration field loss: ['external_sync_enabled']
+TRACKER_RATE_METHOD_LOSS: PASS — validator return=1; FAIL: Tracker Rate _prepare_external_rate_payload() is missing
+TRACKER_RATE_PREDECESSOR_EXPORT_LOSS: PASS — validator return=1; FAIL: Tracker Rate external payload must extend the predecessor _prepare_rate_export_payload() contract
+TRACKER_RATE_KEY_LOSS: PASS — validator return=1; FAIL: Tracker Rate external payload key loss: external_reference
+HISTORICAL_ACL_LOSS: PASS — validator return=1; FAIL: Historical Integration ACL XML ID is missing
+ODOO19_TREE_TAG: PASS — validator return=1; FAIL: Odoo 19 <tree> tag is forbidden: views/integration_provider_views.xml
+ODOO19_SEARCH_GROUP_ATTR: PASS — validator return=1; FAIL: Odoo 19 search-view <group> must be plain: views/integration_provider_views.xml attrs={'string': 'Legacy'}
+UNSAFE_ORM_MULTIPLE_BASE: PASS — validator return=1; FAIL: Unsafe ORM multiple inheritance: models/integration_provider.py FleetOneIntegrationProvider bases=['models.Model', 'object']
+POSTGRES_M2M_IDENTIFIER: PASS — validator return=1; FAIL: Explicit Many2many identifier exceeds PostgreSQL 63-byte limit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+SEARCH_VIEW_LOSS: PASS — validator return=1; FAIL: Dedicated enterprise view coverage missing for fleetone.integration.provider: ['search']
+ARBITRARY_SAFE_EVAL: PASS — validator return=1; FAIL: Arbitrary dynamic execution token forbidden (safe_eval() in models/unsafe_dynamic.py
+DUPLICATE_XML_ID: PASS — validator return=1; FAIL: Duplicate XML ID(s): ['view_integration_provider_search']
+PREDECESSOR_OWNER_REDEFINITION: PASS — validator return=1; FAIL: Integration must extend, not redefine, predecessor owner models: ['fleetone.fuel.ticket']
+METER_OWNER_API_LOSS: PASS — validator return=1; FAIL: Owner-safe Integration processor contract missing: create_reading_from_source(vehicle,value,reading_date=reading_date,source="api"
+FUEL_PUMP_OWNER_DRAFT_LOSS: PASS — validator return=1; FAIL: Owner-safe Integration processor contract missing: "source_kind": "pump_import"
+FUEL_TANK_OWNER_LOSS: PASS — validator return=1; FAIL: Owner-safe Integration processor contract missing: "tank_id": tank.id
+INBOUND_AUTH_LOSS: PASS — validator return=1; FAIL: Inbound security hardening missing: def _authenticate_inbound(self, body, headers):
+PAYLOAD_REDACTION_LOSS: PASS — validator return=1; FAIL: Inbound security hardening missing: redact_payload(payload)
+CUSTOM_HEADER_REDACTION_LOSS: PASS — validator return=1; FAIL: Inbound security hardening missing: redact_headers(headers, self.api_key_header)
+OUTBOUND_ALLOWED_HOST_LOSS: PASS — validator return=1; FAIL: Outbound host/redirect hardening missing: parsed.hostname.lower() != expected_host.lower()
+OUTBOUND_REDIRECT_GUARD_LOSS: PASS — validator return=1; FAIL: Outbound host/redirect hardening missing: class _NoRedirectHandler(HTTPRedirectHandler):
+DASHBOARD_PREDECESSOR_DEPENDENCY_LOSS: PASS — validator return=1; FAIL: Dashboard #37 predecessor dependency is required
+NEGATIVE_FAILURE_CLASSES: 28
+NEGATIVE_GUARDRAIL_VALIDATION: PASS

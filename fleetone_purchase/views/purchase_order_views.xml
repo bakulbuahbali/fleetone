@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_purchase_order_list" model="ir.ui.view">
+        <field name="name">fleetone.purchase.order.list</field>
+        <field name="model">purchase.order</field>
+        <field name="arch" type="xml">
+            <list string="FleetOne Purchase Orders"
+                  decoration-info="fleetone_lifecycle_state == 'approval'"
+                  decoration-warning="fleetone_lifecycle_state in ('issued', 'partial')"
+                  decoration-success="fleetone_lifecycle_state == 'closed'"
+                  decoration-muted="fleetone_lifecycle_state == 'cancelled'">
+                <field name="name"/>
+                <field name="date_order"/>
+                <field name="fleetone_vendor_id"/>
+                <field name="fleetone_receipt_location_id"/>
+                <field name="fleetone_vehicle_id" optional="show"/>
+                <field name="partner_ref" optional="show"/>
+                <field name="fleetone_purchase_source" optional="hide"/>
+                <field name="fleetone_total_ordered_qty" sum="Ordered Qty"/>
+                <field name="fleetone_total_received_qty" sum="Received Qty"/>
+                <field name="fleetone_total_open_qty" sum="Open Qty"/>
+                <field name="amount_total" sum="Odoo Total" optional="hide"/>
+                <field name="fleetone_total_with_freight" sum="FleetOne Total"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="fleetone_lifecycle_state" widget="badge"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_purchase_order_search" model="ir.ui.view">
+        <field name="name">fleetone.purchase.order.search</field>
+        <field name="model">purchase.order</field>
+        <field name="arch" type="xml">
+            <search string="Search FleetOne Purchase Orders">
+                <field name="name"/>
+                <field name="partner_ref"/>
+                <field name="fleetone_vendor_id"/>
+                <field name="fleetone_receipt_location_id"/>
+                <field name="fleetone_vehicle_id"/>
+                <field name="user_id"/>
+                <filter name="draft" string="Draft" domain="[('fleetone_lifecycle_state','=','draft')]"/>
+                <filter name="approval" string="Awaiting Approval" domain="[('fleetone_lifecycle_state','=','approval')]"/>
+                <filter name="issued" string="Issued" domain="[('fleetone_lifecycle_state','=','issued')]"/>
+                <filter name="partial" string="Partial Receipt" domain="[('fleetone_lifecycle_state','=','partial')]"/>
+                <filter name="closed" string="Closed" domain="[('fleetone_lifecycle_state','=','closed')]"/>
+                <filter name="cancelled" string="Cancelled" domain="[('fleetone_lifecycle_state','=','cancelled')]"/>
+                <separator/>
+                <filter name="manual" string="Manual" domain="[('fleetone_purchase_source','=','manual')]"/>
+                <filter name="low_stock" string="Automated Low Stock" domain="[('fleetone_purchase_source','=','low_stock')]"/>
+                <filter name="open_balance" string="Open Balance" domain="[('fleetone_total_open_qty','>',0)]"/>
+                <filter name="my_orders" string="My Purchase Orders" domain="[('user_id','=',uid)]"/>
+                <group>
+                    <filter name="group_status" string="FleetOne Status" context="{'group_by':'fleetone_lifecycle_state'}"/>
+                    <filter name="group_vendor" string="Vendor" context="{'group_by':'fleetone_vendor_id'}"/>
+                    <filter name="group_location" string="Receipt Location" context="{'group_by':'fleetone_receipt_location_id'}"/>
+                    <filter name="group_vehicle" string="Unit / Vehicle" context="{'group_by':'fleetone_vehicle_id'}"/>
+                    <filter name="group_buyer" string="Buyer" context="{'group_by':'user_id'}"/>
+                    <filter name="group_month" string="Order Month" context="{'group_by':'date_order:month'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_purchase_order_kanban" model="ir.ui.view">
+        <field name="name">fleetone.purchase.order.kanban</field>
+        <field name="model">purchase.order</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="fleetone_lifecycle_state" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="fleetone_vendor_id"/>
+                <field name="fleetone_receipt_location_id"/>
+                <field name="fleetone_lifecycle_state"/>
+                <field name="fleetone_total_open_qty"/>
+                <field name="fleetone_total_with_freight"/>
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <strong><field name="name"/></strong>
+                                <field name="fleetone_lifecycle_state" widget="badge"/>
+                            </div>
+                            <div class="mt-2"><span class="text-muted">Vendor: </span><field name="fleetone_vendor_id"/></div>
+                            <div><span class="text-muted">Receive at: </span><field name="fleetone_receipt_location_id"/></div>
+                            <div class="mt-2 d-flex justify-content-between">
+                                <span>Open: <field name="fleetone_total_open_qty"/></span>
+                                <strong><field name="fleetone_total_with_freight" widget="monetary" options="{'currency_field': 'currency_id'}"/></strong>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- A dedicated FleetOne PO form keeps the FleetWise flow obvious while the
+         underlying record remains the standard Odoo purchase.order. -->
+    <record id="view_fleetone_purchase_order_form" model="ir.ui.view">
+        <field name="name">fleetone.purchase.order.form</field>
+        <field name="model">purchase.order</field>
+        <field name="priority" eval="5"/>
+        <field name="arch" type="xml">
+            <form string="FleetOne Purchase Order">
+                <header>
+                    <button name="action_fleetone_check" type="object" string="Check PO"
+                            class="btn-secondary" icon="fa-check-circle"
+                            groups="fleetone_purchase.group_fleetone_purchase_user"
+                            invisible="not fleetone_purchase_managed or state not in ('draft','sent','to approve')"/>
+                    <button name="action_fleetone_issue_po" type="object" string="Issue PO"
+                            class="btn-primary" icon="fa-paper-plane"
+                            groups="fleetone_purchase.group_fleetone_purchase_user"
+                            invisible="not fleetone_purchase_managed or state not in ('draft','sent')"/>
+                    <button name="action_fleetone_approve_issue" type="object" string="Approve &amp; Issue"
+                            class="btn-primary" icon="fa-check"
+                            groups="fleetone_purchase.group_fleetone_purchase_manager"
+                            invisible="not fleetone_purchase_managed or state != 'to approve'"/>
+                    <button name="action_open_close_remaining_wizard" type="object" string="Close Remaining"
+                            class="btn-secondary" icon="fa-times-circle"
+                            groups="fleetone_purchase.group_fleetone_purchase_manager"
+                            invisible="not fleetone_purchase_managed or state != 'purchase' or fleetone_total_open_qty &lt;= 0"/>
+                    <field name="fleetone_lifecycle_state" widget="statusbar"
+                           statusbar_visible="draft,approval,issued,partial,closed,cancelled"/>
+                </header>
+                <sheet>
+                    <field name="fleetone_purchase_managed" invisible="1"/>
+                    <field name="state" invisible="1"/>
+                    <field name="picking_type_id" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="invoice_count" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_fleetone_receipts" type="object" class="oe_stat_button" icon="fa-truck"
+                                groups="fleetone_purchase.group_fleetone_purchase_viewer" invisible="fleetone_receipt_count == 0">
+                            <field name="fleetone_receipt_count" widget="statinfo" string="Receipts"/>
+                        </button>
+                        <button name="action_view_fleetone_inventory_transactions" type="object" class="oe_stat_button" icon="fa-exchange"
+                                groups="fleetone_purchase.group_fleetone_purchase_viewer" invisible="fleetone_inventory_transaction_count == 0">
+                            <field name="fleetone_inventory_transaction_count" widget="statinfo" string="Inventory Tx"/>
+                        </button>
+                        <button name="action_view_fleetone_vendor_history" type="object" class="oe_stat_button" icon="fa-history"
+                                groups="fleetone_purchase.group_fleetone_purchase_viewer" invisible="fleetone_vendor_history_count == 0">
+                            <field name="fleetone_vendor_history_count" widget="statinfo" string="Vendor History"/>
+                        </button>
+                        <button name="action_open_fleetone_vendor" type="object" class="oe_stat_button" icon="fa-building"
+                                groups="fleetone_purchase.group_fleetone_purchase_viewer" invisible="not fleetone_vendor_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Vendor</span></div>
+                        </button>
+                        <button name="action_view_fleetone_source_inventory" type="object" class="oe_stat_button" icon="fa-cubes"
+                                groups="fleetone_purchase.group_fleetone_purchase_viewer" invisible="not fleetone_receipt_location_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Location Stock</span></div>
+                        </button>
+                        <button name="action_view_fleetone_vendor_returns" type="object" class="oe_stat_button" icon="fa-undo"
+                                groups="fleetone_purchase.group_fleetone_purchase_user" invisible="not fleetone_vendor_id or not fleetone_receipt_location_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Vendor Returns</span></div>
+                        </button>
+                        <button name="action_view_invoice" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                                groups="fleetone_purchase.group_fleetone_purchase_user" invisible="invoice_count == 0">
+                            <field name="invoice_count" widget="statinfo" string="Vendor Bills"/>
+                        </button>
+                    </div>
+
+                    <widget name="web_ribbon" title="Closed" bg_color="text-bg-success"
+                            invisible="fleetone_lifecycle_state != 'closed'"/>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-secondary"
+                            invisible="fleetone_lifecycle_state != 'cancelled'"/>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                        <h2><field name="fleetone_vendor_id" options="{'no_create': True}"
+                                   readonly="state not in ('draft','sent')"/></h2>
+                    </div>
+
+                    <group>
+                        <group string="Purchase Control">
+                            <field name="partner_id" string="Odoo Vendor" options="{'no_create': True}" readonly="1"/>
+                            <field name="fleetone_receipt_location_id" options="{'no_create': True}"
+                                   readonly="state not in ('draft','sent')"/>
+                            <field name="fleetone_vehicle_id" options="{'no_create': True}"
+                                   readonly="state not in ('draft','sent')"/>
+                            <field name="fleetone_purchase_source" readonly="1"/>
+                        </group>
+                        <group string="Commercial Control">
+                            <field name="date_order" readonly="state == 'purchase'"/>
+                            <field name="user_id" string="Buyer" readonly="state == 'purchase'"/>
+                            <field name="partner_ref" string="Vendor Reference" readonly="state == 'purchase'"/>
+                            <field name="payment_term_id" options="{'no_create': True}" readonly="state == 'purchase'"/>
+                            <field name="currency_id" invisible="0" readonly="state == 'purchase'"/>
+                            <field name="fleetone_freight_amount" readonly="state == 'purchase'"/>
+                            <field name="fleetone_tax_rate_snapshot" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Parts" name="fleetone_parts">
+                            <field name="order_line" readonly="state not in ('draft','sent')">
+                                <list editable="bottom" string="Purchase Parts">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="display_type" column_invisible="True"/>
+                                    <field name="company_id" column_invisible="True"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="fleetone_part_id" options="{'no_create': True}" required="not display_type"/>
+                                    <field name="product_id" readonly="1" optional="show"/>
+                                    <field name="name" optional="show"/>
+                                    <field name="product_qty"/>
+                                    <field name="product_uom_id" readonly="1"/>
+                                    <field name="date_planned" optional="show"/>
+                                    <field name="price_unit"/>
+                                    <field name="discount" optional="show"/>
+                                    <field name="tax_ids" widget="many2many_tags" optional="show"/>
+                                    <field name="price_subtotal" readonly="1" sum="Subtotal"/>
+                                    <field name="qty_received" readonly="1" optional="show"/>
+                                    <field name="fleetone_short_closed_qty" readonly="1" optional="hide"/>
+                                    <field name="fleetone_remaining_qty" readonly="1" optional="show"/>
+                                    <field name="fleetone_inventory_master_id" column_invisible="True"/>
+                                    <button name="action_open_fleetone_part" type="object" icon="fa-cube" title="Open Part" invisible="not fleetone_part_id"/>
+                                    <button name="action_open_fleetone_inventory_profile" type="object" icon="fa-cubes" title="Open Location Inventory" invisible="not fleetone_inventory_master_id"/>
+                                    <button name="action_open_fleetone_vendor_price" type="object" icon="fa-tags" title="Open Vendor Price" invisible="not fleetone_part_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Receipt Progress">
+                            <group>
+                                <group>
+                                    <field name="fleetone_total_ordered_qty" readonly="1"/>
+                                    <field name="fleetone_total_received_qty" readonly="1"/>
+                                    <field name="fleetone_total_open_qty" readonly="1"/>
+                                    <field name="receipt_status" readonly="1"/>
+                                </group>
+                                <group string="Issue Evidence">
+                                    <field name="fleetone_issued_at" readonly="1"/>
+                                    <field name="fleetone_issued_by_id" readonly="1"/>
+                                    <field name="fleetone_remaining_closed" readonly="1"/>
+                                    <field name="fleetone_remaining_closed_at" readonly="1" invisible="not fleetone_remaining_closed"/>
+                                    <field name="fleetone_remaining_closed_by_id" readonly="1" invisible="not fleetone_remaining_closed"/>
+                                </group>
+                            </group>
+                            <field name="fleetone_remaining_close_reason" readonly="1" invisible="not fleetone_remaining_closed"/>
+                        </page>
+                        <page string="Notes &amp; Terms">
+                            <group>
+                                <field name="fleetone_internal_note" placeholder="FleetOne purchasing instructions or internal note..." readonly="state == 'purchase'"/>
+                                <field name="note" placeholder="Vendor-facing purchase terms / notes..." readonly="state == 'purchase'"/>
+                            </group>
+                        </page>
+                    </notebook>
+
+                    <group class="oe_subtotal_footer oe_right">
+                        <field name="amount_untaxed" readonly="1"/>
+                        <field name="amount_tax" readonly="1"/>
+                        <field name="amount_total" readonly="1"/>
+                        <field name="fleetone_total_with_freight" readonly="1" class="oe_subtotal_footer_separator"/>
+                    </group>
+                    <div class="oe_clear"/>
+
+                    <div class="mt-3" invisible="not id">
+                        <button name="action_duplicate_as_fleetone_draft" type="object" string="Create Similar PO"
+                                class="btn-secondary" icon="fa-copy"
+                                groups="fleetone_purchase.group_fleetone_purchase_user"/>
+                        <button name="action_print_fleetone_purchase" type="object" string="Print FleetOne PO"
+                                class="btn-secondary" icon="fa-print"
+                                groups="fleetone_purchase.group_fleetone_purchase_viewer"/>
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_purchase_order" model="ir.actions.act_window">
+        <field name="name">Purchase Orders</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('fleetone_purchase_managed','=',True)]</field>
+        <field name="context">{'fleetone_purchase_entry': True, 'default_fleetone_purchase_managed': True}</field>
+        <field name="search_view_id" ref="view_fleetone_purchase_order_search"/>
+    </record>
+
+    <record id="action_fleetone_purchase_order_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_fleetone_purchase_order_list"/>
+        <field name="act_window_id" ref="action_fleetone_purchase_order"/>
+    </record>
+    <record id="action_fleetone_purchase_order_kanban" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_fleetone_purchase_order_kanban"/>
+        <field name="act_window_id" ref="action_fleetone_purchase_order"/>
+    </record>
+    <record id="action_fleetone_purchase_order_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_fleetone_purchase_order_form"/>
+        <field name="act_window_id" ref="action_fleetone_purchase_order"/>
+    </record>
+</odoo>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tool Inventory #30 remains the owner of the serialized Tool asset. -->
+    <record id="view_tool_inventory_form_inherit_tool_assignment" model="ir.ui.view">
+        <field name="name">fleetone.tool.inventory.form.inherit.tool.assignment</field>
+        <field name="model">fleetone.tool.inventory</field>
+        <field name="inherit_id" ref="fleetone_tool_inventory.view_tool_inventory_form"/>
+        <field name="priority" eval="310"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_assignment_history" type="object" class="oe_stat_button" icon="fa-exchange" groups="fleetone_tool.group_fleetone_tool_viewer">
+                    <field name="assignment_count" widget="statinfo" string="Custody"/>
+                </button>
+                <button name="action_open_current_assignment" type="object" class="oe_stat_button" icon="fa-user-circle" groups="fleetone_tool.group_fleetone_tool_viewer" invisible="not current_assignment_id">
+                    <div class="o_stat_info"><span class="o_stat_text">Current Custody</span></div>
+                </button>
+                <button name="action_quick_issue_tool" type="object" class="oe_stat_button" icon="fa-share-square-o" groups="fleetone_tool.group_fleetone_tool_user" invisible="state != 'available' or not can_be_assigned">
+                    <div class="o_stat_info"><span class="o_stat_text">Quick Issue</span></div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='current_assignment_start']" position="after">
+                <field name="current_assignment_id" readonly="1"/>
+                <field name="preferred_tool_kit_id" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_employee_form_inherit_tool_assignment" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.fleetone.tool.assignment</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="fleetone_tool_inventory.view_employee_form_inherit_tool_inventory"/>
+        <field name="priority" eval="310"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer">
+                    <field name="tool_assignment_count" widget="statinfo" string="Custody"/>
+                </button>
+                <button name="action_open_fleetone_tool_overdue" type="object" class="oe_stat_button" icon="fa-clock-o" groups="fleetone_tool.group_fleetone_tool_viewer" invisible="not fleetone_tool_overdue_count">
+                    <field name="fleetone_tool_overdue_count" widget="statinfo" string="Overdue"/>
+                </button>
+                <button name="action_open_fleetone_tool_quick_issue" type="object" class="oe_stat_button" icon="fa-share-square-o" groups="fleetone_tool.group_fleetone_tool_user">
+                    <div class="o_stat_info"><span class="o_stat_text">Quick Issue</span></div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_vehicle_form_inherit_tool_assignment" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.inherit.fleetone.tool.assignment</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleetone_tool_inventory.view_vehicle_form_inherit_tool_inventory"/>
+        <field name="priority" eval="310"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_fleetone_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer">
+                    <field name="fleetone_tool_assignment_count" widget="statinfo" string="Custody"/>
+                </button>
+                <button name="action_open_fleetone_tool_kits" type="object" class="oe_stat_button" icon="fa-suitcase" groups="fleetone_tool.group_fleetone_tool_viewer">
+                    <field name="fleetone_tool_kit_count" widget="statinfo" string="Tool Kits"/>
+                </button>
+                <button name="action_open_fleetone_tool_quick_issue" type="object" class="oe_stat_button" icon="fa-share-square-o" groups="fleetone_tool.group_fleetone_tool_user">
+                    <div class="o_stat_info"><span class="o_stat_text">Quick Issue</span></div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_tracker_unit_form_inherit_tool_assignment" model="ir.ui.view">
+        <field name="name">fleetone.tracker.unit.form.inherit.tool.assignment</field>
+        <field name="model">fleetone.tracker.unit</field>
+        <field name="inherit_id" ref="fleetone_tool_inventory.view_tracker_unit_form_inherit_tool_inventory"/>
+        <field name="priority" eval="310"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer">
+                    <field name="tool_assignment_count" widget="statinfo" string="Tool Custody"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_driver_form_inherit_tool_assignment" model="ir.ui.view">
+        <field name="name">fleetone.driver.form.inherit.tool.assignment</field>
+        <field name="model">fleetone.driver</field>
+        <field name="inherit_id" ref="fleetone_driver.view_fleetone_driver_form"/>
+        <field name="priority" eval="310"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_fleetone_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer">
+                    <field name="tool_assignment_count" widget="statinfo" string="Tool Custody"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_assignment_form_inherit_tool_assignment" model="ir.ui.view">
+        <field name="name">fleetone.assignment.form.inherit.tool.assignment</field>
+        <field name="model">fleetone.assignment</field>
+        <field name="inherit_id" ref="fleetone_assignment.view_assignment_form"/>
+        <field name="priority" eval="310"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_fleetone_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer">
+                    <field name="tool_assignment_count" widget="statinfo" string="Tool Custody"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_trip_form_inherit_tool_assignment" model="ir.ui.view">
+        <field name="name">fleetone.trip.form.inherit.tool.assignment</field>
+        <field name="model">fleetone.trip</field>
+        <field name="inherit_id" ref="fleetone_trip.view_trip_form"/>
+        <field name="priority" eval="310"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_fleetone_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer">
+                    <field name="tool_assignment_count" widget="statinfo" string="Tool Custody"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_workshop_order_form_inherit_tool_assignment" model="ir.ui.view">
+        <field name="name">fleetone.workshop.order.form.inherit.tool.assignment</field>
+        <field name="model">fleetone.workshop.order</field>
+        <field name="inherit_id" ref="fleetone_workshop.view_workshop_order_form"/>
+        <field name="priority" eval="310"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_fleetone_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer">
+                    <field name="tool_assignment_count" widget="statinfo" string="Tool Custody"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

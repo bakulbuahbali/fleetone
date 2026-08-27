@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Legacy scaffold placeholder retained for source compatibility.
+        Production views are split by model in the dedicated files loaded by
+        __manifest__.py. This file intentionally creates no records.
+    -->
+</odoo>

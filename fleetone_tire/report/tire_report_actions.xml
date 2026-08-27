@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="action_report_fleetone_tire_card" model="ir.actions.report">
+    <field name="name">FleetOne Tire Lifecycle Card</field>
+    <field name="model">fleetone.tire</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">fleetone_tire.report_fleetone_tire_card</field>
+    <field name="report_file">fleetone_tire.report_fleetone_tire_card</field>
+    <field name="binding_model_id" ref="model_fleetone_tire"/>
+    <field name="binding_type">report</field>
+    <field name="print_report_name">'Tire_%s' % (object.tire_id or '')</field>
+  </record>
+  <record id="action_report_fleetone_tire_label" model="ir.actions.report">
+    <field name="name">FleetOne Tire Barcode Label</field>
+    <field name="model">fleetone.tire</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">fleetone_tire.report_fleetone_tire_label</field>
+    <field name="report_file">fleetone_tire.report_fleetone_tire_label</field>
+    <field name="binding_model_id" ref="model_fleetone_tire"/>
+    <field name="binding_type">report</field>
+    <field name="print_report_name">'Tire_Label_%s' % (object.tire_id or '')</field>
+  </record>
+</odoo>

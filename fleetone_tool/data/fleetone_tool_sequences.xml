@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_fleetone_tool_kit" model="ir.sequence">
+            <field name="name">FleetOne Tool Kit</field>
+            <field name="code">fleetone.tool.kit</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">TK/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="active">True</field>
+        </record>
+        <record id="seq_fleetone_tool_assignment" model="ir.sequence">
+            <field name="name">FleetOne Tool Assignment</field>
+            <field name="code">fleetone.tool.assignment</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">TA/%(year)s/</field>
+            <field name="padding">6</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+</odoo>

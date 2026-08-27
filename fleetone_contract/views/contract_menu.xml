@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fleetone_contract_root" name="Contracts" parent="fleetone_base.menu_fleetone_root" sequence="320" groups="fleetone_contract.group_fleetone_contract_viewer"/>
+    <menuitem id="menu_fleetone_contract_operations" name="Operations" parent="menu_fleetone_contract_root" sequence="10"/>
+    <menuitem id="menu_fleetone_contracts" name="Contracts" parent="menu_fleetone_contract_operations" action="action_contract" sequence="10"/>
+    <menuitem id="menu_fleetone_contract_unit_coverage" name="Unit Coverage" parent="menu_fleetone_contract_operations" action="action_contract_vehicle" sequence="20"/>
+    <menuitem id="menu_fleetone_contract_lines" name="Scope / Commercial Lines" parent="menu_fleetone_contract_operations" action="action_contract_line" sequence="30"/>
+
+    <menuitem id="menu_fleetone_contract_evidence" name="Evidence" parent="menu_fleetone_contract_root" sequence="20"/>
+    <menuitem id="menu_fleetone_contract_events" name="Audit Events" parent="menu_fleetone_contract_evidence" action="action_contract_event" sequence="10"/>
+
+    <menuitem id="menu_fleetone_contract_configuration" name="Configuration" parent="menu_fleetone_contract_root" sequence="90" groups="fleetone_contract.group_fleetone_contract_manager"/>
+    <menuitem id="menu_fleetone_contract_types" name="Contract Types" parent="menu_fleetone_contract_configuration" action="action_contract_type" sequence="10"/>
+    <menuitem id="menu_fleetone_contract_stages" name="Contract Stages" parent="menu_fleetone_contract_configuration" action="action_contract_stage" sequence="20"/>
+</odoo>

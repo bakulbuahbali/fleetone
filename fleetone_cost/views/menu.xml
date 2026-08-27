@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+ <menuitem id="menu_fleetone_cost_root" name="Cost Management" parent="fleetone_base.menu_fleetone_root" sequence="30" groups="fleetone_cost.group_fleetone_cost_user"/>
+ <menuitem id="menu_fleetone_cost_operations_root" name="Operations" parent="menu_fleetone_cost_root" sequence="10"/>
+ <menuitem id="menu_fleetone_cost_service_costs" name="Service Costs" parent="menu_fleetone_cost_operations_root" action="action_fleet_vehicle_cost_fleetone" sequence="10"/>
+ <menuitem id="menu_fleetone_cost_contract_costs" name="Contract Costs" parent="menu_fleetone_cost_operations_root" action="action_fleet_vehicle_contract_cost_fleetone" sequence="20"/>
+ <menuitem id="menu_fleetone_cost_analytics" name="Cost Analytics" parent="menu_fleetone_cost_operations_root" action="action_fleetone_cost_analytics" sequence="30"/>
+ <menuitem id="menu_fleetone_cost_recompute" name="Recompute Analytics" parent="menu_fleetone_cost_operations_root" action="action_fleetone_cost_analytics_recompute_wizard" sequence="40" groups="fleetone_cost.group_fleetone_cost_manager"/>
+ <menuitem id="menu_fleetone_cost_masterdata_root" name="Master Data" parent="menu_fleetone_cost_root" sequence="20"/>
+ <menuitem id="menu_fleetone_cost_cost_code" name="Cost Codes" parent="menu_fleetone_cost_masterdata_root" action="action_fleetone_cost_code" sequence="10"/>
+ <menuitem id="menu_fleetone_cost_dimensions" name="Cost Dimensions" parent="menu_fleetone_cost_masterdata_root" action="action_fleetone_cost_dimension" sequence="20"/>
+ <menuitem id="menu_fleetone_cost_tags" name="Cost Tags" parent="menu_fleetone_cost_masterdata_root" action="action_fleetone_cost_tag" sequence="30" groups="fleetone_cost.group_fleetone_cost_manager"/>
+ <menuitem id="menu_fleetone_cost_settings" name="Settings" parent="menu_fleetone_cost_root" action="action_fleetone_cost_settings" sequence="90" groups="fleetone_cost.group_fleetone_cost_admin"/>
+</odoo>

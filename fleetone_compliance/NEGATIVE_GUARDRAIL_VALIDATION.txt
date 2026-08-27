@@ -1,0 +1,20 @@
+DIGIT_BACKUP: PASS — validator return=1; FAIL: Digit-prefixed backup artifact is forbidden: 0_backup.py
+LEGACY_SQL_CONSTRAINT: PASS — validator return=1; FAIL: Legacy _sql_constraints is forbidden: models/common.py
+UNSAFE_ORM_MULTIPLE_BASE: PASS — validator return=1; FAIL: Unsafe ORM multiple inheritance in models/common.py:46: bases=['models.Model', 'object']
+LEGACY_TREE_VIEW: PASS — validator return=1; FAIL: Legacy <tree> view is forbidden in Odoo 19: views/compliance_task_views.xml
+ODOO19_SEARCH_GROUP: PASS — validator return=1; FAIL: Invalid Odoo 19 Search <group> attrs ['string']: views/compliance_task_views.xml model=fleetone.compliance.task
+LATER_ADDON_DEPENDENCY: PASS — validator return=1; FAIL: Later FleetOne dependency forbidden for addon #34: ['fleetone_alerts']
+CORE247_DEPENDENCY: PASS — validator return=1; FAIL: Core247 dependency is forbidden; FleetOne is standalone
+TRACKER_BRIDGE_METHOD_LOSS: PASS — validator return=1; FAIL: Active Tracker Compliance bridge method must exist exactly once
+TRACKER_PAYLOAD_KEY_LOSS: PASS — validator return=1; FAIL: Tracker Compliance bridge payload changed; expected exact seven keys, got ['company_id', 'current_location_id', 'history_count_REMOVED', 'status', 'tracker_enabled', 'tracker_unit_id', 'vehicle_id']
+HISTORICAL_ACL_LOSS: PASS — validator return=1; FAIL: Historical Compliance ACL XML ID was not preserved: access_fleetone_compliance_fleetone_compliance
+INLINE_CHILD_FIELD: PASS — validator return=1; FAIL: View field 'nonexistent_child_field' missing on local model 'fleetone.compliance.audit.line': views/compliance_audit_views.xml
+INLINE_CHILD_BUTTON_METHOD: PASS — validator return=1; FAIL: Object button method 'action_pass_missing' missing on model 'fleetone.compliance.audit.line': views/compliance_audit_views.xml
+POSTGRES_M2M_IDENTIFIER: PASS — validator return=1; FAIL: PostgreSQL M2M relation identifier >63 bytes in models/common.py: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+MANDATORY_SEARCH_VIEW_LOSS: PASS — validator return=1; FAIL: Dedicated Search Views missing for persistent models: ['fleetone.compliance.event']
+HR_EMPLOYEE_INTEGRATION_LOSS: PASS — validator return=1; FAIL: Required predecessor integration extension missing: ['hr.employee']
+AUDIT_CHECKLIST_EXPANSION_LOSS: PASS — validator return=1; FAIL: Audit checklist expansion helper is missing
+CONFIGURATION_CONSUMER_LOSS: PASS — validator return=1; FAIL: Default Compliance Due Days setting is decorative; Assign Requirements must consume it
+DYNAMIC_EVAL_ENGINE: PASS — validator return=1; FAIL: Dynamic eval/exec engine is forbidden: models/common.py
+NEGATIVE_FAILURE_CLASSES: 18
+NEGATIVE_GUARDRAIL_VALIDATION: PASS

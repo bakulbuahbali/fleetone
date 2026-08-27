@@ -1,0 +1,63 @@
+{
+  "project": "FleetOne",
+  "addon": "fleetone_purchase",
+  "development_order": 18,
+  "target": "Odoo 19 Community",
+  "functional_blueprint": "FleetWise Documentation Version 6",
+  "backup_rule": "exclude every file whose basename starts with digit 0",
+  "original_file_blocks_total": 14,
+  "original_active_file_count": 12,
+  "ignored_digit_prefixed_backups": [
+    "00__manifest__.py",
+    "models/00__init__.py"
+  ],
+  "original_executable_purchase_model_identities": 0,
+  "original_active_acl_ids": [
+    "access_fleetone_purchase_fleetone_purchase"
+  ],
+  "decisions": [
+    {
+      "contract": "active tutorial manifest",
+      "decision": "REWRITE_WITHOUT_FUNCTION_LOSS",
+      "reason": "Replace scaffold-only load contract with verified Odoo 19 Purchase/Stock/FleetOne dependencies and real enterprise data load order."
+    },
+    {
+      "contract": "active commented tutorial model/controller/templates/demo",
+      "decision": "REJECT_WITH_REASON",
+      "reason": "Commented scaffold carries no business functionality and must not become public attack surface; active filenames are retained as harmless compatibility stubs where useful."
+    },
+    {
+      "contract": "historical ACL external ID access_fleetone_purchase_fleetone_purchase",
+      "decision": "KEEP_AND_HARDEN",
+      "reason": "Stable external ID preserved, repointed to canonical purchase.order and dedicated Purchase User with no unlink."
+    },
+    {
+      "contract": "Purchase Order / Receive PO / Automated PO ownership",
+      "decision": "REWRITE_TO_AUTHORITATIVE_OWNERS",
+      "reason": "FleetWise scope plus Inventory #13 named-owner handoff assigns #18; standard Odoo Purchase/Stock remain transaction authorities."
+    },
+    {
+      "contract": "supplier price matrix and warranty/return policy",
+      "decision": "MERGE_WITHOUT_LOSS",
+      "reason": "Odoo product.supplierinfo remains price/lead-time authority; FleetOne metadata adds Vendor/Part/warranty/return semantics."
+    },
+    {
+      "contract": "low-stock generation",
+      "decision": "MERGE_WITHOUT_LOSS",
+      "reason": "Inventory Master owns low-stock detection; Purchase #18 owns PO generation and predecessor Quick Receive selection."
+    },
+    {
+      "contract": "later Repair/PM/Tire/Tool/Fluid links",
+      "decision": "DEFER_WITH_CONTRACT",
+      "reason": "Addon #18 cannot depend on later owners; canonical Odoo PO/line extension points remain available."
+    },
+    {
+      "contract": "legacy _sql_constraints",
+      "decision": "REWRITE",
+      "reason": "Odoo 19 models.Constraint and explicit Python business validation are used."
+    }
+  ],
+  "original_active_feature_loss": "NONE",
+  "codex_executed": false,
+  "runtime_executed": false
+}

@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- =========================================================
+             FleetOne - MASTER DATA TEMPLATES (SAFE ODOO 19 CE)
+             - subject/email_from/email_to: inline template expressions with {{ ... }}
+             - body_html: type="html" (no CDATA), QWeb allowed
+             - auto_delete: use 1/0 (avoid eval="True")
+        ========================================================== -->
+
+        <!-- 1) Unit Status -->
+        <record id="mail_template_fleetone_unit_status_updated" model="mail.template">
+            <field name="name">FleetOne - Unit Status Updated</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_unit_status"/>
+            <field name="subject">[FleetOne] Unit Status updated: {{ object.code or object.display_name }}</field>
+            <field name="email_from">{{ (user.email_formatted or '').strip() or (user.company_id.email_formatted or '') }}</field>
+            <field name="email_to">{{ (object.create_uid.email or '') }}</field>
+            <field name="auto_delete">1</field>
+
+            <field name="body_html" type="html">
+                <div style="margin:0; padding:0; font-family:Verdana, Arial, sans-serif; color:#454748;">
+                    <p style="margin:0; padding:0; font-size:13px; line-height:1.6em;">
+                        Hi <t t-out="object.create_uid.name or user.name">User</t>,<br/><br/>
+
+                        Data <b>Unit Status</b> FleetOne telah diperbarui.<br/><br/>
+
+                        <b>Detail</b><br/>
+                        Code: <b t-out="object.code or ''">CODE</b><br/>
+                        Name: <b t-out="object.name or ''">NAME</b><br/>
+
+                        <t t-if="object._fields.get('pm_active')">
+                            PM Active: <b t-out="'Yes' if object.pm_active else 'No'">Yes</b><br/>
+                        </t>
+
+                        <t t-if="object._fields.get('active')">
+                            Active: <b t-out="'Yes' if object.active else 'No'">Yes</b><br/>
+                        </t>
+
+                        <br/>
+                        Terima kasih.<br/><br/>
+
+                        <span style="color:#999;">
+                            FleetOne System<br/>
+                            <t t-out="user.company_id.name or ''">Company</t>
+                        </span>
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <!-- 2) Class Code -->
+        <record id="mail_template_fleetone_class_code_updated" model="mail.template">
+            <field name="name">FleetOne - Class Code Updated</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_class_code"/>
+            <field name="subject">[FleetOne] Class Code updated: {{ object.code or object.display_name }}</field>
+            <field name="email_from">{{ (user.email_formatted or '').strip() or (user.company_id.email_formatted or '') }}</field>
+            <field name="email_to">{{ (object.create_uid.email or '') }}</field>
+            <field name="auto_delete">1</field>
+
+            <field name="body_html" type="html">
+                <div style="margin:0; padding:0; font-family:Verdana, Arial, sans-serif; color:#454748;">
+                    <p style="margin:0; padding:0; font-size:13px; line-height:1.6em;">
+                        Hi <t t-out="object.create_uid.name or user.name">User</t>,<br/><br/>
+
+                        Data <b>Class Code</b> FleetOne telah diperbarui.<br/><br/>
+
+                        <b>Detail</b><br/>
+                        Code: <b t-out="object.code or ''">CODE</b><br/>
+                        Name: <b t-out="object.name or ''">NAME</b><br/>
+
+                        <t t-if="object._fields.get('active')">
+                            Active: <b t-out="'Yes' if object.active else 'No'">Yes</b><br/>
+                        </t>
+
+                        <br/>
+                        Terima kasih.<br/><br/>
+
+                        <span style="color:#999;">
+                            FleetOne System<br/>
+                            <t t-out="user.company_id.name or ''">Company</t>
+                        </span>
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <!-- 3) Department -->
+        <record id="mail_template_fleetone_department_updated" model="mail.template">
+            <field name="name">FleetOne - Department Updated</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_department"/>
+            <field name="subject">[FleetOne] Department updated: {{ object.code or object.display_name }}</field>
+            <field name="email_from">{{ (user.email_formatted or '').strip() or (user.company_id.email_formatted or '') }}</field>
+            <field name="email_to">{{ (object.create_uid.email or '') }}</field>
+            <field name="auto_delete">1</field>
+
+            <field name="body_html" type="html">
+                <div style="margin:0; padding:0; font-family:Verdana, Arial, sans-serif; color:#454748;">
+                    <p style="margin:0; padding:0; font-size:13px; line-height:1.6em;">
+                        Hi <t t-out="object.create_uid.name or user.name">User</t>,<br/><br/>
+
+                        Data <b>Department</b> FleetOne telah diperbarui.<br/><br/>
+
+                        <b>Detail</b><br/>
+                        Code: <b t-out="object.code or ''">CODE</b><br/>
+                        Name: <b t-out="object.name or ''">NAME</b><br/>
+
+                        <t t-if="object._fields.get('active')">
+                            Active: <b t-out="'Yes' if object.active else 'No'">Yes</b><br/>
+                        </t>
+
+                        <br/>
+                        Terima kasih.<br/><br/>
+
+                        <span style="color:#999;">
+                            FleetOne System<br/>
+                            <t t-out="user.company_id.name or ''">Company</t>
+                        </span>
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <!-- 4) Location -->
+        <record id="mail_template_fleetone_location_updated" model="mail.template">
+            <field name="name">FleetOne - Location Updated</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_location"/>
+            <field name="subject">[FleetOne] Location updated: {{ object.code or object.display_name }}</field>
+            <field name="email_from">{{ (user.email_formatted or '').strip() or (user.company_id.email_formatted or '') }}</field>
+            <field name="email_to">{{ (object.create_uid.email or '') }}</field>
+            <field name="auto_delete">1</field>
+
+            <field name="body_html" type="html">
+                <div style="margin:0; padding:0; font-family:Verdana, Arial, sans-serif; color:#454748;">
+                    <p style="margin:0; padding:0; font-size:13px; line-height:1.6em;">
+                        Hi <t t-out="object.create_uid.name or user.name">User</t>,<br/><br/>
+
+                        Data <b>Location</b> FleetOne telah diperbarui.<br/><br/>
+
+                        <b>Detail</b><br/>
+                        Code: <b t-out="object.code or ''">CODE</b><br/>
+                        Name: <b t-out="object.name or ''">NAME</b><br/>
+
+                        <t t-if="object._fields.get('active')">
+                            Active: <b t-out="'Yes' if object.active else 'No'">Yes</b><br/>
+                        </t>
+
+                        <br/>
+                        Terima kasih.<br/><br/>
+
+                        <span style="color:#999;">
+                            FleetOne System<br/>
+                            <t t-out="user.company_id.name or ''">Company</t>
+                        </span>
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <!-- 5) PM Group -->
+        <record id="mail_template_fleetone_pm_group_updated" model="mail.template">
+            <field name="name">FleetOne - PM Group Updated</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_pm_group"/>
+            <field name="subject">[FleetOne] PM Group updated: {{ object.code or object.display_name }}</field>
+            <field name="email_from">{{ (user.email_formatted or '').strip() or (user.company_id.email_formatted or '') }}</field>
+            <field name="email_to">{{ (object.create_uid.email or '') }}</field>
+            <field name="auto_delete">1</field>
+
+            <field name="body_html" type="html">
+                <div style="margin:0; padding:0; font-family:Verdana, Arial, sans-serif; color:#454748;">
+                    <p style="margin:0; padding:0; font-size:13px; line-height:1.6em;">
+                        Hi <t t-out="object.create_uid.name or user.name">User</t>,<br/><br/>
+
+                        Data <b>PM Group</b> FleetOne telah diperbarui.<br/><br/>
+
+                        <b>Detail</b><br/>
+                        Code: <b t-out="object.code or ''">CODE</b><br/>
+                        Name: <b t-out="object.name or ''">NAME</b><br/>
+
+                        <t t-if="object._fields.get('active')">
+                            Active: <b t-out="'Yes' if object.active else 'No'">Yes</b><br/>
+                        </t>
+
+                        <br/>
+                        Terima kasih.<br/><br/>
+
+                        <span style="color:#999;">
+                            FleetOne System<br/>
+                            <t t-out="user.company_id.name or ''">Company</t>
+                        </span>
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <!-- 6) Price Level -->
+        <record id="mail_template_fleetone_price_level_updated" model="mail.template">
+            <field name="name">FleetOne - Price Level Updated</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_price_level"/>
+            <field name="subject">[FleetOne] Price Level updated: {{ object.code or object.display_name }}</field>
+            <field name="email_from">{{ (user.email_formatted or '').strip() or (user.company_id.email_formatted or '') }}</field>
+            <field name="email_to">{{ (object.create_uid.email or '') }}</field>
+            <field name="auto_delete">1</field>
+
+            <field name="body_html" type="html">
+                <div style="margin:0; padding:0; font-family:Verdana, Arial, sans-serif; color:#454748;">
+                    <p style="margin:0; padding:0; font-size:13px; line-height:1.6em;">
+                        Hi <t t-out="object.create_uid.name or user.name">User</t>,<br/><br/>
+
+                        Data <b>Price Level</b> FleetOne telah diperbarui.<br/><br/>
+
+                        <b>Detail</b><br/>
+                        Code: <b t-out="object.code or ''">CODE</b><br/>
+                        Name: <b t-out="object.name or ''">NAME</b><br/>
+
+                        <t t-if="object._fields.get('active')">
+                            Active: <b t-out="'Yes' if object.active else 'No'">Yes</b><br/>
+                        </t>
+
+                        <br/>
+                        Terima kasih.<br/><br/>
+
+                        <span style="color:#999;">
+                            FleetOne System<br/>
+                            <t t-out="user.company_id.name or ''">Company</t>
+                        </span>
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <!-- 7) Cost Code -->
+        <record id="mail_template_fleetone_cost_code_updated" model="mail.template">
+            <field name="name">FleetOne - Cost Code Updated</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_cost_code"/>
+            <field name="subject">[FleetOne] Cost Code updated: {{ object.code or object.display_name }}</field>
+            <field name="email_from">{{ (user.email_formatted or '').strip() or (user.company_id.email_formatted or '') }}</field>
+            <field name="email_to">{{ (object.create_uid.email or '') }}</field>
+            <field name="auto_delete">1</field>
+
+            <field name="body_html" type="html">
+                <div style="margin:0; padding:0; font-family:Verdana, Arial, sans-serif; color:#454748;">
+                    <p style="margin:0; padding:0; font-size:13px; line-height:1.6em;">
+                        Hi <t t-out="object.create_uid.name or user.name">User</t>,<br/><br/>
+
+                        Data <b>Cost Code</b> FleetOne telah diperbarui.<br/><br/>
+
+                        <b>Detail</b><br/>
+                        Code: <b t-out="object.code or ''">CODE</b><br/>
+                        Name: <b t-out="object.name or ''">NAME</b><br/>
+
+                        <t t-if="object._fields.get('active')">
+                            Active: <b t-out="'Yes' if object.active else 'No'">Yes</b><br/>
+                        </t>
+
+                        <br/>
+                        Terima kasih.<br/><br/>
+
+                        <span style="color:#999;">
+                            FleetOne System<br/>
+                            <t t-out="user.company_id.name or ''">Company</t>
+                        </span>
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <!-- 8) Terms Code -->
+        <record id="mail_template_fleetone_terms_code_updated" model="mail.template">
+            <field name="name">FleetOne - Terms Code Updated</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_terms_code"/>
+            <field name="subject">[FleetOne] Terms Code updated: {{ object.code or object.display_name }}</field>
+            <field name="email_from">{{ (user.email_formatted or '').strip() or (user.company_id.email_formatted or '') }}</field>
+            <field name="email_to">{{ (object.create_uid.email or '') }}</field>
+            <field name="auto_delete">1</field>
+
+            <field name="body_html" type="html">
+                <div style="margin:0; padding:0; font-family:Verdana, Arial, sans-serif; color:#454748;">
+                    <p style="margin:0; padding:0; font-size:13px; line-height:1.6em;">
+                        Hi <t t-out="object.create_uid.name or user.name">User</t>,<br/><br/>
+
+                        Data <b>Terms Code</b> FleetOne telah diperbarui.<br/><br/>
+
+                        <b>Detail</b><br/>
+                        Code: <b t-out="object.code or ''">CODE</b><br/>
+                        Name: <b t-out="object.name or ''">NAME</b><br/>
+
+                        <t t-if="object._fields.get('active')">
+                            Active: <b t-out="'Yes' if object.active else 'No'">Yes</b><br/>
+                        </t>
+
+                        <br/>
+                        Terima kasih.<br/><br/>
+
+                        <span style="color:#999;">
+                            FleetOne System<br/>
+                            <t t-out="user.company_id.name or ''">Company</t>
+                        </span>
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <!-- 9) Tax Code (custom model fleetone.tax.code) -->
+        <record id="mail_template_fleetone_tax_code_updated" model="mail.template">
+            <field name="name">FleetOne - Tax Code Updated</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_tax_code"/>
+            <field name="subject">[FleetOne] Tax Code updated: {{ object.code or object.display_name }}</field>
+            <field name="email_from">{{ (user.email_formatted or '').strip() or (user.company_id.email_formatted or '') }}</field>
+            <field name="email_to">{{ (object.create_uid.email or '') }}</field>
+            <field name="auto_delete">1</field>
+
+            <field name="body_html" type="html">
+                <div style="margin:0; padding:0; font-family:Verdana, Arial, sans-serif; color:#454748;">
+                    <p style="margin:0; padding:0; font-size:13px; line-height:1.6em;">
+                        Hi <t t-out="object.create_uid.name or user.name">User</t>,<br/><br/>
+
+                        Data <b>Tax Code</b> FleetOne telah diperbarui.<br/><br/>
+
+                        <b>Detail</b><br/>
+                        Code: <b t-out="object.code or ''">CODE</b><br/>
+                        Name: <b t-out="object.name or ''">NAME</b><br/>
+
+                        <t t-if="object._fields.get('tax_rate')">
+                            Tax Rate: <b t-out="object.tax_rate">0</b><br/>
+                        </t>
+
+                        <t t-if="object._fields.get('active')">
+                            Active: <b t-out="'Yes' if object.active else 'No'">Yes</b><br/>
+                        </t>
+
+                        <br/>
+                        Terima kasih.<br/><br/>
+
+                        <span style="color:#999;">
+                            FleetOne System<br/>
+                            <t t-out="user.company_id.name or ''">Company</t>
+                        </span>
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <!-- 10) Highway Tax Code -->
+        <record id="mail_template_fleetone_highway_tax_code_updated" model="mail.template">
+            <field name="name">FleetOne - Highway Tax Code Updated</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_highway_tax_code"/>
+            <field name="subject">[FleetOne] Highway Tax Code updated: {{ object.code or object.display_name }}</field>
+            <field name="email_from">{{ (user.email_formatted or '').strip() or (user.company_id.email_formatted or '') }}</field>
+            <field name="email_to">{{ (object.create_uid.email or '') }}</field>
+            <field name="auto_delete">1</field>
+
+            <field name="body_html" type="html">
+                <div style="margin:0; padding:0; font-family:Verdana, Arial, sans-serif; color:#454748;">
+                    <p style="margin:0; padding:0; font-size:13px; line-height:1.6em;">
+                        Hi <t t-out="object.create_uid.name or user.name">User</t>,<br/><br/>
+
+                        Data <b>Highway Tax Code</b> FleetOne telah diperbarui.<br/><br/>
+
+                        <b>Detail</b><br/>
+                        Code: <b t-out="object.code or ''">CODE</b><br/>
+                        Name: <b t-out="object.name or ''">NAME</b><br/>
+
+                        <t t-if="object._fields.get('active')">
+                            Active: <b t-out="'Yes' if object.active else 'No'">Yes</b><br/>
+                        </t>
+
+                        <br/>
+                        Terima kasih.<br/><br/>
+
+                        <span style="color:#999;">
+                            FleetOne System<br/>
+                            <t t-out="user.company_id.name or ''">Company</t>
+                        </span>
+                    </p>
+                </div>
+            </field>
+        </record>
+
+    </data>
+</odoo>

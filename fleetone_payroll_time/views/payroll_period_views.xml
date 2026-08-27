@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_payroll_period_search" model="ir.ui.view">
+        <field name="name">fleetone.payroll.period.search</field><field name="model">fleetone.payroll.period</field>
+        <field name="arch" type="xml"><search>
+            <field name="name"/><field name="responsible_user_id"/><field name="state"/><field name="date_start"/><field name="date_end"/>
+            <filter name="my_periods" string="My Periods" domain="[('responsible_user_id','=',uid)]"/>
+            <filter name="draft" string="Draft" domain="[('state','=','draft')]"/><filter name="validated" string="Validated" domain="[('state','=','validated')]"/><filter name="closed" string="Closed" domain="[('state','=','closed')]"/>
+            <group><filter name="group_state" string="Status" context="{'group_by':'state'}"/><filter name="group_owner" string="Owner" context="{'group_by':'responsible_user_id'}"/><filter name="group_company" string="Company" context="{'group_by':'company_id'}"/><filter name="group_start" string="Start Month" context="{'group_by':'date_start:month'}"/></group>
+        </search></field>
+    </record>
+
+    <record id="view_payroll_period_list" model="ir.ui.view">
+        <field name="name">fleetone.payroll.period.list</field><field name="model">fleetone.payroll.period</field>
+        <field name="arch" type="xml"><list decoration-success="state == 'closed'" decoration-warning="state == 'validated'">
+            <field name="name"/><field name="date_start"/><field name="date_end"/><field name="responsible_user_id"/><field name="driver_count"/><field name="regular_hours" sum="Regular"/><field name="overtime_hours" sum="OT"/><field name="payroll_hours" sum="Payroll Hours"/><field name="payroll_cost" sum="Estimated Cost" optional="show"/><field name="average_productivity_percent" optional="show"/><field name="unaccounted_hours" optional="show"/><field name="state" widget="badge"/>
+            <button name="action_refresh_productivity" type="object" string="Refresh" icon="fa-refresh" groups="fleetone_payroll_time.group_fleetone_payroll_time_user" invisible="state == 'closed'"/>
+            <button name="action_open_close_wizard" type="object" string="Close" icon="fa-lock" groups="fleetone_payroll_time.group_fleetone_payroll_time_manager" invisible="state != 'validated'"/>
+        </list></field>
+    </record>
+
+    <record id="view_payroll_period_kanban" model="ir.ui.view">
+        <field name="name">fleetone.payroll.period.kanban</field><field name="model">fleetone.payroll.period</field>
+        <field name="arch" type="xml"><kanban default_group_by="state" class="o_kanban_small_column"><field name="name"/><field name="date_start"/><field name="date_end"/><field name="responsible_user_id"/><field name="payroll_hours"/><field name="average_productivity_percent"/><field name="unaccounted_hours"/><field name="state"/><templates><t t-name="card"><div class="d-flex justify-content-between"><strong><field name="name"/></strong><field name="state" widget="badge"/></div><div class="text-muted mt-2"><field name="date_start"/> – <field name="date_end"/></div><div class="mt-2">Payroll: <field name="payroll_hours"/> h</div><div>Repair productivity: <field name="average_productivity_percent"/>%</div><div t-if="record.unaccounted_hours.raw_value" class="text-warning">Unaccounted: <field name="unaccounted_hours"/> h</div></t></templates></kanban></field>
+    </record>
+
+    <record id="view_payroll_period_calendar" model="ir.ui.view">
+        <field name="name">fleetone.payroll.period.calendar</field><field name="model">fleetone.payroll.period</field>
+        <field name="arch" type="xml"><calendar date_start="date_start" date_stop="date_end" color="responsible_user_id"><field name="name"/><field name="responsible_user_id"/><field name="state"/><field name="payroll_hours"/></calendar></field>
+    </record>
+
+    <record id="view_payroll_period_form" model="ir.ui.view">
+        <field name="name">fleetone.payroll.period.form</field><field name="model">fleetone.payroll.period</field>
+        <field name="arch" type="xml"><form string="FleetOne Payroll Time Period">
+            <header>
+                <button name="action_validate" type="object" string="Validate Period" class="btn-primary" groups="fleetone_payroll_time.group_fleetone_payroll_time_manager" invisible="state != 'draft'"/>
+                <button name="action_back_to_draft" type="object" string="Back to Draft" groups="fleetone_payroll_time.group_fleetone_payroll_time_manager" invisible="state != 'validated'"/>
+                <button name="action_open_close_wizard" type="object" string="Close Period" class="btn-primary" groups="fleetone_payroll_time.group_fleetone_payroll_time_manager" invisible="state != 'validated'"/>
+                <field name="state" widget="statusbar" statusbar_visible="draft,validated,closed"/>
+            </header>
+            <sheet>
+                <widget name="web_ribbon" title="CLOSED" bg_color="text-bg-success" invisible="state != 'closed'"/>
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_lines" type="object" class="oe_stat_button" icon="fa-clock-o"><field name="line_count" widget="statinfo" string="Payroll Lines"/></button>
+                    <button name="action_view_time_tracker" type="object" class="oe_stat_button" icon="fa-calendar-check-o"><field name="time_tracker_count" widget="statinfo" string="Time Tracker"/></button>
+                    <button name="action_view_productivity" type="object" class="oe_stat_button" icon="fa-line-chart"><field name="productivity_count" widget="statinfo" string="Productivity"/></button>
+                    <button name="action_view_repair_labor" type="object" class="oe_stat_button" icon="fa-wrench"><field name="repair_labor_count" widget="statinfo" string="Repair Labor"/></button>
+                    <button name="action_view_trips" type="object" class="oe_stat_button" icon="fa-road"><field name="trip_count" widget="statinfo" string="Trips"/></button>
+                    <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-history"><field name="event_count" widget="statinfo" string="Audit Events"/></button>
+                </div>
+                <div class="oe_title"><label for="name"/><h1><field name="name" readonly="1"/></h1></div>
+                <group><group string="Period"><field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/><field name="date_start" readonly="state != 'draft'"/><field name="date_end" readonly="state != 'draft'"/><field name="responsible_user_id" readonly="state != 'draft'"/></group><group string="Payroll Summary"><field name="driver_count"/><field name="regular_hours"/><field name="overtime_hours"/><field name="payroll_hours"/><field name="payroll_cost"/></group></group>
+                <div class="d-flex gap-2 my-3">
+                    <button name="action_open_import_wizard" type="object" string="Import Payroll Time" icon="fa-upload" groups="fleetone_payroll_time.group_fleetone_payroll_time_user" invisible="state != 'draft'"/>
+                    <button name="action_refresh_productivity" type="object" string="Refresh Productivity" icon="fa-refresh" groups="fleetone_payroll_time.group_fleetone_payroll_time_user" invisible="state == 'closed'"/>
+                    <button name="action_open_productivity_wizard" type="object" string="Productivity Review" icon="fa-line-chart"/>
+                    <button name="action_print_register" type="object" string="Print Payroll Register" icon="fa-print"/>
+                    <button name="action_print_productivity" type="object" string="Print Productivity" icon="fa-file-text-o"/>
+                </div>
+                <notebook>
+                    <page string="Payroll Entries">
+                        <field name="line_ids" readonly="state != 'draft'">
+                            <list editable="bottom" decoration-warning="overtime_hours &gt; 0">
+                                <field name="work_date"/><field name="driver_id"/><field name="is_mechanic" optional="show"/><field name="regular_hours" sum="Regular"/><field name="overtime_hours" sum="OT"/><field name="overtime_multiplier" optional="hide"/><field name="total_hours" sum="Total"/><field name="cost_rate" optional="show"/><field name="total_cost" sum="Cost" optional="show"/><field name="source" optional="show"/><field name="source_reference" optional="hide"/><field name="vehicle_id" optional="hide"/><field name="repair_order_id" optional="hide"/><field name="trip_id" optional="hide"/>
+                                <button name="action_open_driver" type="object" string="Driver" icon="fa-user"/>
+                                <button name="action_open_repair_order" type="object" string="RO" icon="fa-wrench" invisible="not repair_order_id"/>
+                                <button name="action_open_trip" type="object" string="Trip" icon="fa-road" invisible="not trip_id"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Productivity">
+                        <group><group><field name="average_productivity_percent"/><field name="unaccounted_hours"/></group><group><field name="productivity_count"/><field name="payroll_hours"/></group></group>
+                        <field name="productivity_ids" readonly="1"><list create="0" edit="0" delete="0" decoration-danger="unaccounted_hours &gt; 0.01" decoration-success="coverage_percent &gt;= 99.99"><field name="driver_id"/><field name="is_mechanic"/><field name="payroll_hours" sum="Payroll"/><field name="repair_hours" sum="Repair"/><field name="non_repair_hours" sum="Non-Repair"/><field name="unaccounted_hours" sum="Unaccounted"/><field name="productivity_percent"/><field name="coverage_percent"/><field name="trip_hours" optional="hide"/><field name="assignment_hours" optional="hide"/><button name="action_view_payroll_entries" type="object" string="Payroll"/><button name="action_view_repair_labor" type="object" string="RO Labor"/><button name="action_view_non_repair_time" type="object" string="Non-Repair"/><button name="action_view_trips" type="object" string="Trips"/></list></field>
+                    </page>
+                    <page string="Controls &amp; Sign-off"><group><group><field name="validated_by_id"/><field name="validated_at"/><field name="closed_by_id"/><field name="closed_at"/></group><group><field name="close_reason" invisible="state != 'closed'"/></group></group><field name="note" readonly="state != 'draft'" placeholder="Internal payroll-time control note. No payslip/accounting posting occurs in this addon."/></page>
+                    <page string="Audit Trail"><field name="event_ids" readonly="1"><list create="0" edit="0" delete="0"><field name="event_datetime"/><field name="event_type" widget="badge"/><field name="user_id"/><field name="message"/><field name="detail" optional="hide"/></list></field></page>
+                </notebook>
+            </sheet><chatter/>
+        </form></field>
+    </record>
+
+    <record id="action_payroll_period" model="ir.actions.act_window"><field name="name">Payroll Periods</field><field name="res_model">fleetone.payroll.period</field><field name="view_mode">list,kanban,form,calendar</field><field name="search_view_id" ref="view_payroll_period_search"/></record>
+</odoo>

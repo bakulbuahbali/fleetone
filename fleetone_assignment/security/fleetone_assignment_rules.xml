@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_assignment_company" model="ir.rule">
+        <field name="name">Assignment — allowed companies</field>
+        <field name="model_id" ref="model_fleetone_assignment"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_assignment_viewer'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_assignment_line_company" model="ir.rule">
+        <field name="name">Assignment Line — allowed companies</field>
+        <field name="model_id" ref="model_fleetone_assignment_line"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_assignment_viewer'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_assignment_history_company" model="ir.rule">
+        <field name="name">Assignment History — allowed companies</field>
+        <field name="model_id" ref="model_fleetone_assignment_history"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_assignment_viewer'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_driver_assignment_company" model="ir.rule">
+        <field name="name">Unit Driver Period — allowed companies</field>
+        <field name="model_id" ref="model_fleetone_driver_assignment"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_assignment_viewer'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- Driver #7 may create the compatibility period directly. Its Manager
+         receives the same allowed-company boundary even without Assignment roles. -->
+    <record id="rule_driver_assignment_driver_manager_company" model="ir.rule">
+        <field name="name">Unit Driver Period — Driver Manager allowed companies</field>
+        <field name="model_id" ref="model_fleetone_driver_assignment"/>
+        <field name="groups" eval="[Command.link(ref('fleetone_driver.group_driver_manager'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_assignment_stage_company" model="ir.rule">
+        <field name="name">Assignment Stage — shared or allowed companies</field>
+        <field name="model_id" ref="model_fleetone_assignment_stage"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_assignment_viewer'))]"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_assignment_type_company" model="ir.rule">
+        <field name="name">Assignment Type — shared or allowed companies</field>
+        <field name="model_id" ref="model_fleetone_assignment_type"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_assignment_viewer'))]"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_assignment_policy_company" model="ir.rule">
+        <field name="name">Assignment Policy — shared or allowed companies</field>
+        <field name="model_id" ref="model_fleetone_assignment_policy"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_assignment_viewer'))]"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_assignment_rule_company" model="ir.rule">
+        <field name="name">Assignment Selection Rule — shared or allowed companies</field>
+        <field name="model_id" ref="model_fleetone_assignment_rule"/>
+        <field name="groups" eval="[Command.link(ref('group_fleetone_assignment_viewer'))]"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
+

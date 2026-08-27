@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="ir_cron_fleetone_component_warranty_expiry_reminder" model="ir.cron">
+            <field name="name">FleetOne Component - Warranty Expiry Reminder</field>
+            <field name="model_id" ref="model_fleetone_component_registry"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_warranty_expiry_reminder()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="ir_cron_fleetone_component_pm_reminder" model="ir.cron">
+            <field name="name">FleetOne Component - Component Service Reminder</field>
+            <field name="model_id" ref="model_fleetone_component_registry"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_component_pm_reminder()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="ir_cron_fleetone_component_meter_validation" model="ir.cron">
+            <field name="name">FleetOne Component - Meter Validation Reminder</field>
+            <field name="model_id" ref="model_fleetone_component_meter"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_meter_validation_reminder()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,26 @@
+FLEETONE_ALERTS_NEGATIVE_GUARDRAIL_VALIDATION
+DIGIT_BACKUP: PASS — validator return=1; FAIL: Digit-prefixed backup artifact is forbidden: 0_runtime_backup.py
+LEGACY_SQL_CONSTRAINT: PASS — validator return=1; FAIL: Legacy _sql_constraints is forbidden: models/alert_channel.py
+LATER_ADDON_DEPENDENCY: PASS — validator return=1; FAIL: Later FleetOne dependency forbidden for addon #35: ['fleetone_reporting']
+CORE247_DEPENDENCY: PASS — validator return=1; FAIL: Core247 dependency is forbidden
+TRACKER_HISTORY_FIELD_LOSS: PASS — validator return=1; FAIL: Tracker History bridge fields missing: ['alerts_bridge_enabled']
+TRACKER_HISTORY_METHOD_LOSS: PASS — validator return=1; FAIL: Tracker History bridge methods missing: ['_prepare_alert_bridge_payload']
+TRACKER_HISTORY_KEY_LOSS: PASS — validator return=1; FAIL: Tracker History payload key loss: ['history_code']
+TRACKER_UNIT_METHOD_LOSS: PASS — validator return=1; FAIL: Tracker Unit bridge method missing
+TRACKER_UNIT_KEY_LOSS: PASS — validator return=1; FAIL: Tracker Unit payload key loss: ['billing_enabled']
+HISTORICAL_ACL_LOSS: PASS — validator return=1; FAIL: Historical Alerts ACL XML ID is missing
+ODOO19_TREE_TAG: PASS — validator return=1; FAIL: Odoo 19 <tree> tag is forbidden: views/alert_channel_views.xml
+ODOO19_SEARCH_GROUP: PASS — validator return=1; FAIL: Odoo 19 search-view <group> must be plain: views/alert_channel_views.xml attrs={'string': 'Legacy'}
+UNSAFE_ORM_MULTIPLE_BASE: PASS — validator return=1; FAIL: Unsafe ORM multiple inheritance: models/alert_channel.py FleetOneAlertChannel bases=['models.Model', 'object']
+POSTGRES_M2M_IDENTIFIER: PASS — validator return=1; FAIL: Potential PostgreSQL Many2many identifier >63 bytes: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+SEARCH_VIEW_LOSS: PASS — validator return=1; FAIL: Dedicated view coverage missing for fleetone.alert.digest: ['search']
+ARBITRARY_SAFE_EVAL: PASS — validator return=1; FAIL: Arbitrary/dynamic execution token forbidden (safe_eval() in models/unsafe_dynamic.py
+DUPLICATE_XML_ID: PASS — validator return=1; FAIL: Duplicate XML ID(s): ['view_alert_channel_search']
+PREDECESSOR_OWNER_REDEFINITION: PASS — validator return=1; FAIL: Alerts must not redefine predecessor model ownership: ['fleetone.compliance.task']
+COMPLIANCE_CERTIFICATION_ADAPTER_LOSS: PASS — validator return=1; FAIL: Source adapter selection mismatch: missing=['compliance_certification']
+COMPLIANCE_CERTIFICATION_IMPORT_LOSS: PASS — validator return=1; FAIL: Model files are not loaded by models/__init__.py: ['compliance_certification_inherit']
+RULE_COMPANY_SCOPE_GUARD_LOSS: PASS — validator return=1; FAIL: Alert Rule recipient/channel company-scope guard is missing
+EVENT_COMPANY_SCOPE_GUARD_LOSS: PASS — validator return=1; FAIL: Alert Event backend company-scope guard is missing
+TRACKER_BRIDGE_OPTOUT_GUARD_LOSS: PASS — validator return=1; FAIL: Tracker alert-bridge create/write opt-out backend guard is missing
+NEGATIVE_FAILURE_CLASSES: 23
+NEGATIVE_GUARDRAIL_VALIDATION: PASS

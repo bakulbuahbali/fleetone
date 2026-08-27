@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <menuitem id="menu_fleetone_reporting_root" name="Reporting" parent="fleetone_base.menu_fleetone_root" sequence="360" groups="fleetone_reporting.group_fleetone_reporting_viewer"/>
+  <menuitem id="menu_fleetone_reporting_workspace" name="Reporting Workspace" parent="menu_fleetone_reporting_root" sequence="10"/>
+  <menuitem id="menu_fleetone_reporting_run_new" name="Run Report" parent="menu_fleetone_reporting_workspace" action="action_reporting_run_wizard" sequence="10" groups="fleetone_reporting.group_fleetone_reporting_analyst"/>
+  <menuitem id="menu_fleetone_reporting_runs" name="Report Runs" parent="menu_fleetone_reporting_workspace" action="action_reporting_run" sequence="20"/>
+  <menuitem id="menu_fleetone_reporting_lines" name="Analytical Lines" parent="menu_fleetone_reporting_workspace" action="action_reporting_line" sequence="30"/>
+  <menuitem id="menu_fleetone_reporting_filters" name="Saved Filters" parent="menu_fleetone_reporting_workspace" action="action_reporting_saved_filter" sequence="40"/>
+
+  <menuitem id="menu_fleetone_reporting_kpi_root" name="KPI &amp; Trends" parent="menu_fleetone_reporting_root" sequence="20"/>
+  <menuitem id="menu_fleetone_reporting_kpis" name="KPI Definitions" parent="menu_fleetone_reporting_kpi_root" action="action_reporting_kpi" sequence="10"/>
+  <menuitem id="menu_fleetone_reporting_kpi_snapshots" name="KPI Snapshots" parent="menu_fleetone_reporting_kpi_root" action="action_reporting_kpi_snapshot" sequence="20"/>
+  <menuitem id="menu_fleetone_reporting_kpi_refresh" name="Refresh KPI" parent="menu_fleetone_reporting_kpi_root" action="action_reporting_kpi_refresh_wizard" sequence="30" groups="fleetone_reporting.group_fleetone_reporting_manager"/>
+
+  <menuitem id="menu_fleetone_reporting_revenue_root" name="Revenue &amp; Utilization" parent="menu_fleetone_reporting_root" sequence="30"/>
+  <menuitem id="menu_fleetone_reporting_tracker_bridge" name="Tracker Revenue Bridge" parent="menu_fleetone_reporting_revenue_root" action="action_tracker_rate_report_bridge" sequence="10"/>
+
+  <menuitem id="menu_fleetone_reporting_governance" name="Reporting Governance" parent="menu_fleetone_reporting_root" sequence="90" groups="fleetone_reporting.group_fleetone_reporting_manager"/>
+  <menuitem id="menu_fleetone_reporting_catalog" name="Report Catalog" parent="menu_fleetone_reporting_governance" action="action_reporting_report" sequence="10"/>
+  <menuitem id="menu_fleetone_reporting_schedules" name="Schedules" parent="menu_fleetone_reporting_governance" action="action_reporting_schedule" sequence="20"/>
+  <menuitem id="menu_fleetone_reporting_schedule_new" name="Create Schedule" parent="menu_fleetone_reporting_governance" action="action_reporting_schedule_wizard" sequence="30"/>
+</odoo>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_fleetone_meter_history" model="ir.actions.report">
+        <field name="name">Unit Meter History</field>
+        <field name="model">fleetone.vehicle.meter</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fleetone_meter.report_meter_history_document</field>
+        <field name="report_file">fleetone_meter.report_meter_history_document</field>
+        <field name="binding_model_id" ref="model_fleetone_vehicle_meter"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Meter History - %s' % (object.display_name or '')</field>
+    </record>
+
+    <template id="report_meter_history_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="meter">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Unit Meter History</h2>
+                        <table class="table table-sm table-borderless">
+                            <tr><th>Unit</th><td><span t-field="meter.vehicle_id"/></td></tr>
+                            <tr><th>Meter</th><td><span t-field="meter.name"/></td></tr>
+                            <tr><th>Type / UoM</th><td><span t-field="meter.meter_type"/> / <span t-field="meter.uom"/></td></tr>
+                            <tr><th>Device Serial</th><td><span t-field="meter.device_serial"/></td></tr>
+                            <tr><th>Installed</th><td><span t-field="meter.device_install_date"/></td></tr>
+                            <tr><th>Status</th><td><span t-field="meter.state"/></td></tr>
+                            <tr><th>Continuity Offset</th><td><span t-field="meter.reading_offset"/></td></tr>
+                            <tr><th>Current Physical Reading</th><td><span t-field="meter.current_value"/></td></tr>
+                            <tr><th>Current Lifetime Reading</th><td><span t-field="meter.current_effective_value"/></td></tr>
+                        </table>
+                        <h4>Reading History</h4>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Date</th><th>Physical</th><th>Lifetime</th><th>Delta</th>
+                                    <th>Source</th><th>Reference</th><th>Validation</th><th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="meter.line_ids" t-as="line">
+                                    <td><span t-field="line.date"/></td>
+                                    <td><span t-field="line.value"/></td>
+                                    <td><span t-field="line.effective_value"/></td>
+                                    <td><span t-field="line.delta"/></td>
+                                    <td><span t-field="line.source"/></td>
+                                    <td><span t-field="line.reference"/></td>
+                                    <td><span t-field="line.validation_state"/></td>
+                                    <td><span t-field="line.state"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

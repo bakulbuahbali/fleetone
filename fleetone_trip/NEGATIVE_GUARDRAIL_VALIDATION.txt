@@ -1,0 +1,13 @@
+FLEETONE_TRIP_NEGATIVE_GUARDRAIL_VALIDATION
+VERSION: 19.0.2.0.0
+DIGIT_BACKUP: PASS — FAIL: Digit-prefixed backup artifact is forbidden: 0_runtime_backup.py
+LEGACY_SQL_CONSTRAINT: PASS — FAIL: Legacy _sql_constraints is forbidden: models/common.py
+UNSAFE_ORM_MULTIPLE_BASE: PASS — FAIL: Unsafe ORM multiple inheritance in models/common.py:43: bases=['models.Model', 'object']
+ODOO19_SEARCH_GROUP: PASS — FAIL: Odoo 19 search-view <group> uses legacy/invalid attribute(s) ['expand', 'string']: views/trip_views.xml model=fleetone.trip. Use plain <group>.
+POSTGRES_M2M_IDENTIFIER: PASS — FAIL: Many2many relation exceeds 63 bytes: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+LATER_ADDON_DEPENDENCY: PASS — FAIL: Later FleetOne dependency forbidden for addon #27: ['fleetone_payroll_time']
+TRACKER_BRIDGE_LOSS: PASS — FAIL: Active Tracker Trip bridge method was not preserved
+INLINE_RELATIONAL_CHILD_FIELD: PASS — FAIL: Inline relational view field 'status' does not exist on owned child model 'fleetone.trip.stop': views/trip_views.xml
+HISTORICAL_ACL_LOSS: PASS — FAIL: Historical Trip ACL XML ID was not preserved
+NEGATIVE_FAILURE_CLASSES: 9
+NEGATIVE_GUARDRAIL_VALIDATION: PASS

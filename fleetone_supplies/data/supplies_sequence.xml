@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_fleetone_supplies_tx" model="ir.sequence">
+            <field name="name">FleetOne Supplies Issue</field>
+            <field name="code">fleetone.supplies.tx</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">SUP/%(year)s/</field>
+            <field name="padding">6</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

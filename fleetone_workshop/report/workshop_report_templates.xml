@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="report_workshop_order_document">
+    <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout"><div class="page">
+      <h2>Workshop Order <span t-field="o.name"/></h2>
+      <div class="row mb-3"><div class="col-6"><strong>Repair Order:</strong> <span t-field="o.repair_order_id"/><br/><strong>Unit:</strong> <span t-field="o.vehicle_id"/><br/><strong>Workshop:</strong> <span t-field="o.site_id"/></div><div class="col-6"><strong>Status:</strong> <span t-field="o.state"/><br/><strong>Bay:</strong> <span t-field="o.bay_id"/><br/><strong>Planned:</strong> <span t-field="o.planned_start"/> – <span t-field="o.planned_end"/></div></div>
+      <h4>Job Assignments</h4><table class="table table-sm"><thead><tr><th>Repair Job</th><th>Mechanic</th><th>Bay</th><th>Planned Hrs</th><th>Actual Hrs</th><th>Status</th></tr></thead><tbody><tr t-foreach="o.assignment_ids" t-as="a"><td><span t-field="a.repair_job_id"/></td><td><span t-field="a.mechanic_id"/></td><td><span t-field="a.bay_id"/></td><td><span t-field="a.planned_hours"/></td><td><span t-field="a.actual_hours"/></td><td><span t-field="a.state"/></td></tr></tbody></table>
+      <h4>QA</h4><table class="table table-sm"><thead><tr><th>Check</th><th>Result</th><th>Checked By</th><th>Note</th></tr></thead><tbody><tr t-foreach="o.qa_check_ids" t-as="q"><td><span t-field="q.item_id"/></td><td><span t-field="q.result"/></td><td><span t-field="q.checked_by_id"/></td><td><span t-field="q.note"/></td></tr></tbody></table>
+      <p><strong>Completion Note:</strong> <span t-field="o.completion_note"/></p>
+    </div></t></t></t>
+  </template>
+
+  <template id="report_workshop_job_card_document">
+    <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout"><div class="page"><h2>Technician Job Card — <span t-field="o.name"/></h2><p><strong>Unit:</strong> <span t-field="o.vehicle_id"/> &#160; <strong>Repair:</strong> <span t-field="o.repair_order_id"/></p><table class="table table-sm"><thead><tr><th>Job</th><th>Description</th><th>Mechanic</th><th>Schedule</th><th>Hours</th></tr></thead><tbody><tr t-foreach="o.assignment_ids.filtered(lambda a: a.state != 'cancelled')" t-as="a"><td><span t-field="a.repair_job_id.repair_code_id"/></td><td><span t-field="a.repair_job_id.description"/></td><td><span t-field="a.mechanic_id"/></td><td><span t-field="a.planned_start"/> – <span t-field="a.planned_end"/></td><td><span t-field="a.planned_hours"/></td></tr></tbody></table><div style="margin-top:40px"><div class="row"><div class="col-6">Mechanic Sign-off: ____________________</div><div class="col-6">Supervisor QA: ____________________</div></div></div></div></t></t></t>
+  </template>
+
+  <template id="report_workshop_estimate_document">
+    <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout"><div class="page"><h2>Workshop Estimate <span t-field="o.name"/> / Rev <span t-field="o.revision"/></h2><p><strong>Workshop:</strong> <span t-field="o.workshop_order_id"/> &#160; <strong>Repair:</strong> <span t-field="o.repair_order_id"/></p><table class="table table-sm"><tbody><tr><td>Planned Hours</td><td class="text-end"><span t-field="o.planned_hours"/></td></tr><tr><td>Labor</td><td class="text-end"><span t-field="o.labor_amount"/></td></tr><tr><td>Parts</td><td class="text-end"><span t-field="o.parts_amount"/></td></tr><tr><td>Miscellaneous</td><td class="text-end"><span t-field="o.miscellaneous_amount"/></td></tr><tr class="fw-bold"><td>Total</td><td class="text-end"><span t-field="o.total_amount"/></td></tr></tbody></table><p><span t-field="o.note"/></p><p><strong>Approval:</strong> <span t-field="o.state"/> <t t-if="o.approved_by_id">by <span t-field="o.approved_by_id"/> at <span t-field="o.approved_at"/></t></p></div></t></t></t>
+  </template>
+
+  <template id="report_workshop_part_request_document">
+    <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout"><div class="page"><h2>Workshop Part Request / Goods Issue Preparation — <span t-field="o.name"/></h2><p><strong>Workshop:</strong> <span t-field="o.workshop_order_id"/> &#160; <strong>Unit:</strong> <span t-field="o.vehicle_id"/></p><table class="table table-sm"><thead><tr><th>Repair Job</th><th>Part</th><th>Source</th><th>Qty</th><th>Repair Part</th></tr></thead><tbody><tr t-foreach="o.line_ids" t-as="l"><td><span t-field="l.repair_job_id"/></td><td><span t-field="l.part_id"/></td><td><span t-field="l.source_location_id"/></td><td><span t-field="l.quantity"/></td><td><span t-field="l.repair_part_id"/></td></tr></tbody></table><p class="text-muted">Physical issue/return authority remains Odoo Stock through FleetOne Repair. This document is workshop demand/preparation evidence.</p></div></t></t></t>
+  </template>
+</odoo>

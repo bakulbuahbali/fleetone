@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_fleetone_supplies_tx_company" model="ir.rule">
+        <field name="name">FleetOne Supplies Issue - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_supplies_tx"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_supplies.group_fleetone_supplies_viewer'))]"/>
+    </record>
+
+    <record id="rule_fleetone_supplies_tx_line_company" model="ir.rule">
+        <field name="name">FleetOne Supplies Issue Line - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_supplies_tx_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_supplies.group_fleetone_supplies_viewer'))]"/>
+    </record>
+
+    <!-- Supplies needs recipient names without granting Driver mutation rights. -->
+    <record id="rule_fleetone_driver_supplies_company" model="ir.rule">
+        <field name="name">FleetOne Driver - Supplies Read Scope</field>
+        <field name="model_id" ref="fleetone_driver.model_fleetone_driver"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_supplies.group_fleetone_supplies_viewer'))]"/>
+    </record>
+
+    <!-- Optional Unit context is read-only and limited to real FleetOne Units. -->
+    <record id="rule_fleet_vehicle_supplies_company" model="ir.rule">
+        <field name="name">FleetOne Unit - Supplies Read Scope</field>
+        <field name="model_id" ref="fleet.model_fleet_vehicle"/>
+        <field name="domain_force">[('company_id', 'in', company_ids), ('fleetone_unit_id', '!=', False)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_supplies.group_fleetone_supplies_viewer'))]"/>
+    </record>
+</odoo>

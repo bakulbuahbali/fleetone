@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_repair_order_form_inherit_workshop" model="ir.ui.view">
+    <field name="name">fleetone.repair.order.form.inherit.workshop</field><field name="model">fleetone.repair.order</field>
+    <field name="inherit_id" ref="fleetone_repair.view_fleetone_repair_order_form"/><field name="priority" eval="230"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_view_workshop_order" type="object" class="oe_stat_button" icon="fa-industry" groups="fleetone_workshop.group_fleetone_workshop_viewer" invisible="workshop_order_count == 0"><field name="workshop_order_count" widget="statinfo" string="Workshop"/></button>
+      </xpath>
+      <xpath expr="//notebook" position="before">
+        <div class="mb-3" groups="fleetone_workshop.group_fleetone_workshop_planner">
+          <button name="action_create_workshop_order" type="object" string="Send to Workshop" class="btn btn-secondary" invisible="repair_type != 'inside' or state in ['closed','cancelled'] or workshop_order_count != 0"/>
+          <button name="action_view_workshop_order" type="object" string="Open Workshop" class="btn btn-secondary" invisible="workshop_order_count == 0"/>
+          <field name="workshop_state" widget="badge" class="ms-2" invisible="workshop_order_count == 0"/>
+        </div>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_repair_job_form_inherit_workshop" model="ir.ui.view">
+    <field name="name">fleetone.repair.job.form.inherit.workshop</field><field name="model">fleetone.repair.job</field>
+    <field name="inherit_id" ref="fleetone_repair.view_repair_job_form"/><field name="priority" eval="230"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet/group[1]" position="before"><div class="oe_button_box" name="workshop_job_button_box"><button name="action_view_workshop_assignments" type="object" class="oe_stat_button" icon="fa-users" groups="fleetone_workshop.group_fleetone_workshop_viewer"><field name="workshop_assignment_count" widget="statinfo" string="Workshop"/></button></div></xpath>
+    </field>
+  </record>
+</odoo>

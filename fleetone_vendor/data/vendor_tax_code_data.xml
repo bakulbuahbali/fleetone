@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- =========================================================
+             Vendor Tax Codes (Seed Data)
+             Model: fleetone.vendor.tax.code
+
+             Field yang dipakai model:
+             - default_tax_rate
+             - labor_tax_rate
+             - part_tax_rate
+             ========================================================= -->
+
+        <!-- PPN / VAT -->
+
+        <record id="fleetone_vendor_tax_code_ppn_0" model="fleetone.vendor.tax.code">
+            <field name="name">PPN 0%</field>
+            <field name="code">PPN0</field>
+            <field name="default_tax_rate">0</field>
+            <field name="labor_tax_rate">0</field>
+            <field name="part_tax_rate">0</field>
+            <field name="active">1</field>
+            <field name="note">Tarif PPN 0%.</field>
+        </record>
+
+        <record id="fleetone_vendor_tax_code_ppn_11" model="fleetone.vendor.tax.code">
+            <field name="name">PPN 11%</field>
+            <field name="code">PPN11</field>
+            <field name="default_tax_rate">11</field>
+            <field name="labor_tax_rate">11</field>
+            <field name="part_tax_rate">11</field>
+            <field name="active">1</field>
+            <field name="note">Tarif PPN umum 11%.</field>
+        </record>
+
+        <!-- Template jika suatu saat butuh PPN berbeda -->
+        <record id="fleetone_vendor_tax_code_ppn_12" model="fleetone.vendor.tax.code">
+            <field name="name">PPN 12%</field>
+            <field name="code">PPN12</field>
+            <field name="default_tax_rate">12</field>
+            <field name="labor_tax_rate">12</field>
+            <field name="part_tax_rate">12</field>
+            <field name="active">0</field>
+            <field name="note">Disiapkan jika tarif berubah; nonaktifkan bila belum dipakai.</field>
+        </record>
+
+        <!-- Non Tax -->
+        <record id="fleetone_vendor_tax_code_non_tax" model="fleetone.vendor.tax.code">
+            <field name="name">Non Tax</field>
+            <field name="code">NTX</field>
+            <field name="default_tax_rate">0</field>
+            <field name="labor_tax_rate">0</field>
+            <field name="part_tax_rate">0</field>
+            <field name="active">1</field>
+            <field name="note">Tidak dikenakan pajak.</field>
+        </record>
+
+        <!-- Contoh: jika kamu butuh beda tarif antara labor vs parts -->
+        <record id="fleetone_vendor_tax_code_labor_11_parts_0" model="fleetone.vendor.tax.code">
+            <field name="name">Labor 11% - Parts 0%</field>
+            <field name="code">LB11-PR0</field>
+            <field name="default_tax_rate">11</field>
+            <field name="labor_tax_rate">11</field>
+            <field name="part_tax_rate">0</field>
+            <field name="active">0</field>
+            <field name="note">Template: labor kena pajak, parts tidak.</field>
+        </record>
+
+        <record id="fleetone_vendor_tax_code_labor_0_parts_11" model="fleetone.vendor.tax.code">
+            <field name="name">Labor 0% - Parts 11%</field>
+            <field name="code">LB0-PR11</field>
+            <field name="default_tax_rate">11</field>
+            <field name="labor_tax_rate">0</field>
+            <field name="part_tax_rate">11</field>
+            <field name="active">0</field>
+            <field name="note">Template: parts kena pajak, labor tidak.</field>
+        </record>
+
+    </data>
+</odoo>

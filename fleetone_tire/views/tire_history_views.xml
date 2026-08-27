@@ -1,0 +1,499 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <!-- Immutable placement history -->
+  <record id="view_fleetone_tire_move_list" model="ir.ui.view">
+    <field name="name">fleetone.tire.move.list</field>
+    <field name="model">fleetone.tire.move</field>
+    <field name="arch" type="xml">
+      <list string="Tire Movements" create="0" delete="0" decoration-info="operation == 'rotate'" decoration-muted="operation == 'scrap'">
+        <field name="move_date"/>
+        <field name="name"/>
+        <field name="tire_id"/>
+        <field name="operation" widget="badge"/>
+        <field name="from_vehicle_id" optional="show"/>
+        <field name="from_location_id" optional="show"/>
+        <field name="to_vehicle_id" optional="show"/>
+        <field name="to_location_id" optional="show"/>
+        <field name="distance_delta" optional="show" sum="Distance"/>
+        <field name="distance_uom" optional="show"/>
+        <field name="responsible_user_id" optional="hide"/>
+        <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+        <button name="action_open_tire" type="object" icon="fa-circle-o" title="Open Tire"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_fleetone_tire_move_form" model="ir.ui.view">
+    <field name="name">fleetone.tire.move.form</field>
+    <field name="model">fleetone.tire.move</field>
+    <field name="arch" type="xml">
+      <form string="Tire Movement" create="0" edit="0" delete="0">
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_open_tire" type="object" class="oe_stat_button" icon="fa-circle-o">
+              <div class="o_stat_info">
+                <span class="o_stat_text">Tire</span>
+              </div>
+            </button>
+            <button name="action_open_from_unit" type="object" class="oe_stat_button" icon="fa-truck" invisible="not from_vehicle_id">
+              <div class="o_stat_info">
+                <span class="o_stat_text">From Unit</span>
+              </div>
+            </button>
+            <button name="action_open_to_unit" type="object" class="oe_stat_button" icon="fa-truck" invisible="not to_vehicle_id">
+              <div class="o_stat_info">
+                <span class="o_stat_text">To Unit</span>
+              </div>
+            </button>
+          </div>
+          <div class="oe_title">
+            <label for="name"/>
+            <h1>
+              <field name="name"/>
+            </h1>
+          </div>
+          <group>
+            <group string="Movement">
+              <field name="move_date"/>
+              <field name="tire_id"/>
+              <field name="operation" widget="badge"/>
+              <field name="responsible_user_id"/>
+            </group>
+            <group string="Distance Evidence">
+              <field name="distance_delta"/>
+              <field name="distance_uom"/>
+              <field name="meter_id"/>
+              <field name="meter_lifetime_value"/>
+            </group>
+          </group>
+          <group>
+            <group string="From">
+              <field name="from_vehicle_id"/>
+              <field name="from_location_id"/>
+            </group>
+            <group string="To">
+              <field name="to_vehicle_id"/>
+              <field name="to_location_id"/>
+            </group>
+          </group>
+          <group>
+            <field name="company_id" groups="base.group_multi_company"/>
+            <field name="note"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_fleetone_tire_move_search" model="ir.ui.view">
+    <field name="name">fleetone.tire.move.search</field>
+    <field name="model">fleetone.tire.move</field>
+    <field name="arch" type="xml">
+      <search string="Tire Movements">
+        <field name="name"/>
+        <field name="tire_id"/>
+        <field name="from_vehicle_id"/>
+        <field name="to_vehicle_id"/>
+        <field name="from_location_id"/>
+        <field name="to_location_id"/>
+        <field name="responsible_user_id"/>
+        <filter name="mount" string="Mount" domain="[('operation','=','mount')]"/>
+        <filter name="dismount" string="Dismount" domain="[('operation','=','dismount')]"/>
+        <filter name="rotate" string="Rotate" domain="[('operation','=','rotate')]"/>
+        <filter name="transfer" string="Transfer" domain="[('operation','=','transfer')]"/>
+        <filter name="scrap" string="Scrap" domain="[('operation','=','scrap')]"/>
+        <group>
+          <filter name="group_operation" string="Operation" context="{'group_by':'operation'}"/>
+          <filter name="group_tire" string="Tire" context="{'group_by':'tire_id'}"/>
+          <filter name="group_from_unit" string="From Unit" context="{'group_by':'from_vehicle_id'}"/>
+          <filter name="group_to_unit" string="To Unit" context="{'group_by':'to_vehicle_id'}"/>
+          <filter name="group_month" string="Month" context="{'group_by':'move_date:month'}"/>
+          <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="action_fleetone_tire_move" model="ir.actions.act_window">
+    <field name="name">Tire Movements</field>
+    <field name="res_model">fleetone.tire.move</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_fleetone_tire_move_search"/>
+    <field name="context">{'create': False}</field>
+  </record>
+  <!-- Flat and Repair -->
+  <record id="view_fleetone_tire_flat_list" model="ir.ui.view">
+    <field name="name">fleetone.tire.flat.list</field>
+    <field name="model">fleetone.tire.flat</field>
+    <field name="arch" type="xml">
+      <list string="Tire Flats / Repairs" decoration-success="state == 'posted'" decoration-warning="state == 'draft'">
+        <field name="event_date"/>
+        <field name="name"/>
+        <field name="tire_id"/>
+        <field name="vehicle_id" optional="show"/>
+        <field name="location_id" optional="hide"/>
+        <field name="vendor_id"/>
+        <field name="cause"/>
+        <field name="repairable"/>
+        <field name="cost" sum="Flat / Repair Cost"/>
+        <field name="state" widget="badge"/>
+        <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+        <button name="action_open_tire" type="object" icon="fa-circle-o" title="Open Tire"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_fleetone_tire_flat_form" model="ir.ui.view">
+    <field name="name">fleetone.tire.flat.form</field>
+    <field name="model">fleetone.tire.flat</field>
+    <field name="arch" type="xml">
+      <form string="Tire Flat / Repair">
+        <header>
+          <button name="action_post" type="object" string="Post Flat / Repair" class="btn-primary" groups="fleetone_tire.group_fleetone_tire_user" invisible="state != 'draft'"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+        </header>
+        <sheet>
+          <field name="currency_id" invisible="1"/>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_open_tire" type="object" class="oe_stat_button" icon="fa-circle-o">
+              <div class="o_stat_info">
+                <span class="o_stat_text">Tire</span>
+              </div>
+            </button>
+            <button name="action_open_vendor" type="object" class="oe_stat_button" icon="fa-building" invisible="not vendor_id">
+              <div class="o_stat_info">
+                <span class="o_stat_text">Vendor</span>
+              </div>
+            </button>
+          </div>
+          <div class="oe_title">
+            <label for="name"/>
+            <h1>
+              <field name="name"/>
+            </h1>
+          </div>
+          <group>
+            <group string="Incident">
+              <field name="company_id" groups="base.group_multi_company"/>
+              <field name="tire_id" options="{'no_create': True}" readonly="state == 'posted'"/>
+              <field name="event_date" readonly="state == 'posted'"/>
+              <field name="vehicle_id"/>
+              <field name="location_id"/>
+            </group>
+            <group string="Repair">
+              <field name="vendor_id" options="{'no_create': True}" readonly="state == 'posted'"/>
+              <field name="cause" readonly="state == 'posted'"/>
+              <field name="repairable" readonly="state == 'posted'"/>
+              <field name="cost" readonly="state == 'posted'"/>
+            </group>
+          </group>
+          <group>
+            <field name="repair_description" readonly="state == 'posted'"/>
+            <field name="note"/>
+          </group>
+          <group string="Posting Evidence" invisible="state != 'posted'">
+            <field name="posted_by_id"/>
+            <field name="posted_at"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="view_fleetone_tire_flat_search" model="ir.ui.view">
+    <field name="name">fleetone.tire.flat.search</field>
+    <field name="model">fleetone.tire.flat</field>
+    <field name="arch" type="xml">
+      <search string="Tire Flats / Repairs">
+        <field name="name"/>
+        <field name="tire_id"/>
+        <field name="vehicle_id"/>
+        <field name="vendor_id"/>
+        <field name="cause"/>
+        <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
+        <filter name="posted" string="Posted" domain="[('state','=','posted')]"/>
+        <filter name="unrepairable" string="Not Repairable" domain="[('repairable','=',False)]"/>
+        <group>
+          <filter name="group_tire" string="Tire" context="{'group_by':'tire_id'}"/>
+          <filter name="group_vendor" string="Vendor" context="{'group_by':'vendor_id'}"/>
+          <filter name="group_cause" string="Cause" context="{'group_by':'cause'}"/>
+          <filter name="group_state" string="State" context="{'group_by':'state'}"/>
+          <filter name="group_month" string="Month" context="{'group_by':'event_date:month'}"/>
+          <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="view_fleetone_tire_flat_pivot" model="ir.ui.view">
+    <field name="name">fleetone.tire.flat.pivot</field>
+    <field name="model">fleetone.tire.flat</field>
+    <field name="arch" type="xml">
+      <pivot string="Tire Flat Cost Analysis">
+        <field name="vendor_id" type="row"/>
+        <field name="cause" type="row"/>
+        <field name="event_date" type="col" interval="month"/>
+        <field name="cost" type="measure"/>
+      </pivot>
+    </field>
+  </record>
+  <record id="view_fleetone_tire_flat_graph" model="ir.ui.view">
+    <field name="name">fleetone.tire.flat.graph</field>
+    <field name="model">fleetone.tire.flat</field>
+    <field name="arch" type="xml">
+      <graph string="Tire Flat / Repair Cost">
+        <field name="event_date" interval="month"/>
+        <field name="cost" type="measure"/>
+      </graph>
+    </field>
+  </record>
+  <record id="action_fleetone_tire_flat" model="ir.actions.act_window">
+    <field name="name">Tire Flats / Repairs</field>
+    <field name="res_model">fleetone.tire.flat</field>
+    <field name="view_mode">list,form,pivot,graph</field>
+    <field name="search_view_id" ref="view_fleetone_tire_flat_search"/>
+  </record>
+  <!-- Retread -->
+  <record id="view_fleetone_tire_retread_list" model="ir.ui.view">
+    <field name="name">fleetone.tire.retread.list</field>
+    <field name="model">fleetone.tire.retread</field>
+    <field name="arch" type="xml">
+      <list string="Tire Retreads" decoration-success="state == 'posted'" decoration-warning="state == 'draft'">
+        <field name="event_date"/>
+        <field name="name"/>
+        <field name="tire_id"/>
+        <field name="vendor_id"/>
+        <field name="retread_batch"/>
+        <field name="tread_depth_after"/>
+        <field name="anticipated_distance_after" optional="show"/>
+        <field name="cost" sum="Retread Cost"/>
+        <field name="state" widget="badge"/>
+        <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+        <button name="action_open_tire" type="object" icon="fa-circle-o" title="Open Tire"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_fleetone_tire_retread_form" model="ir.ui.view">
+    <field name="name">fleetone.tire.retread.form</field>
+    <field name="model">fleetone.tire.retread</field>
+    <field name="arch" type="xml">
+      <form string="Tire Retread">
+        <header>
+          <button name="action_post" type="object" string="Post Retread" class="btn-primary" groups="fleetone_tire.group_fleetone_tire_user" invisible="state != 'draft'"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+        </header>
+        <sheet>
+          <field name="currency_id" invisible="1"/>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_open_tire" type="object" class="oe_stat_button" icon="fa-circle-o">
+              <div class="o_stat_info">
+                <span class="o_stat_text">Tire</span>
+              </div>
+            </button>
+            <button name="action_open_vendor" type="object" class="oe_stat_button" icon="fa-building">
+              <div class="o_stat_info">
+                <span class="o_stat_text">Vendor</span>
+              </div>
+            </button>
+          </div>
+          <div class="oe_title">
+            <label for="name"/>
+            <h1>
+              <field name="name"/>
+            </h1>
+          </div>
+          <group>
+            <group string="Retread">
+              <field name="company_id" groups="base.group_multi_company"/>
+              <field name="tire_id" options="{'no_create': True}" readonly="state == 'posted'"/>
+              <field name="event_date" readonly="state == 'posted'"/>
+              <field name="vendor_id" options="{'no_create': True}" readonly="state == 'posted'"/>
+              <field name="retread_batch" readonly="state == 'posted'"/>
+            </group>
+            <group string="Renewed Life">
+              <field name="tread_depth_after" readonly="state == 'posted'"/>
+              <field name="anticipated_distance_after" readonly="state == 'posted'"/>
+              <field name="cost" readonly="state == 'posted'"/>
+            </group>
+          </group>
+          <field name="note"/>
+          <group string="Posting Evidence" invisible="state != 'posted'">
+            <field name="posted_by_id"/>
+            <field name="posted_at"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="view_fleetone_tire_retread_search" model="ir.ui.view">
+    <field name="name">fleetone.tire.retread.search</field>
+    <field name="model">fleetone.tire.retread</field>
+    <field name="arch" type="xml">
+      <search string="Tire Retreads">
+        <field name="name"/>
+        <field name="tire_id"/>
+        <field name="vendor_id"/>
+        <field name="retread_batch"/>
+        <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
+        <filter name="posted" string="Posted" domain="[('state','=','posted')]"/>
+        <group>
+          <filter name="group_tire" string="Tire" context="{'group_by':'tire_id'}"/>
+          <filter name="group_vendor" string="Vendor" context="{'group_by':'vendor_id'}"/>
+          <filter name="group_state" string="State" context="{'group_by':'state'}"/>
+          <filter name="group_month" string="Month" context="{'group_by':'event_date:month'}"/>
+          <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="view_fleetone_tire_retread_pivot" model="ir.ui.view">
+    <field name="name">fleetone.tire.retread.pivot</field>
+    <field name="model">fleetone.tire.retread</field>
+    <field name="arch" type="xml">
+      <pivot string="Tire Retread Analysis">
+        <field name="vendor_id" type="row"/>
+        <field name="event_date" type="col" interval="month"/>
+        <field name="cost" type="measure"/>
+        <field name="anticipated_distance_after" type="measure"/>
+      </pivot>
+    </field>
+  </record>
+  <record id="view_fleetone_tire_retread_graph" model="ir.ui.view">
+    <field name="name">fleetone.tire.retread.graph</field>
+    <field name="model">fleetone.tire.retread</field>
+    <field name="arch" type="xml">
+      <graph string="Tire Retread Cost">
+        <field name="event_date" interval="month"/>
+        <field name="cost" type="measure"/>
+      </graph>
+    </field>
+  </record>
+  <record id="action_fleetone_tire_retread" model="ir.actions.act_window">
+    <field name="name">Tire Retreads</field>
+    <field name="res_model">fleetone.tire.retread</field>
+    <field name="view_mode">list,form,pivot,graph</field>
+    <field name="search_view_id" ref="view_fleetone_tire_retread_search"/>
+  </record>
+  <!-- Inspection -->
+  <record id="view_fleetone_tire_inspection_list" model="ir.ui.view">
+    <field name="name">fleetone.tire.inspection.list</field>
+    <field name="model">fleetone.tire.inspection</field>
+    <field name="arch" type="xml">
+      <list string="Tire Inspections" decoration-success="state == 'posted' and condition == 'good'" decoration-warning="condition in ('watch','repair')" decoration-danger="condition == 'replace'">
+        <field name="inspection_date"/>
+        <field name="name"/>
+        <field name="tire_id"/>
+        <field name="vehicle_id" optional="show"/>
+        <field name="location_id" optional="hide"/>
+        <field name="tread_depth"/>
+        <field name="pressure" optional="show"/>
+        <field name="condition" widget="badge"/>
+        <field name="recommendation"/>
+        <field name="inspector_user_id"/>
+        <field name="state" widget="badge"/>
+        <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+        <button name="action_open_tire" type="object" icon="fa-circle-o" title="Open Tire"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_fleetone_tire_inspection_form" model="ir.ui.view">
+    <field name="name">fleetone.tire.inspection.form</field>
+    <field name="model">fleetone.tire.inspection</field>
+    <field name="arch" type="xml">
+      <form string="Tire Inspection">
+        <header>
+          <button name="action_post" type="object" string="Post Inspection" class="btn-primary" groups="fleetone_tire.group_fleetone_tire_user" invisible="state != 'draft'"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+        </header>
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_open_tire" type="object" class="oe_stat_button" icon="fa-circle-o">
+              <div class="o_stat_info">
+                <span class="o_stat_text">Tire</span>
+              </div>
+            </button>
+          </div>
+          <div class="oe_title">
+            <label for="name"/>
+            <h1>
+              <field name="name"/>
+            </h1>
+          </div>
+          <group>
+            <group string="Inspection">
+              <field name="company_id" groups="base.group_multi_company"/>
+              <field name="tire_id" options="{'no_create': True}" readonly="state == 'posted'"/>
+              <field name="inspection_date" readonly="state == 'posted'"/>
+              <field name="inspector_user_id" readonly="state == 'posted'"/>
+              <field name="vehicle_id"/>
+              <field name="location_id"/>
+            </group>
+            <group string="Condition">
+              <field name="tread_depth" readonly="state == 'posted'"/>
+              <field name="pressure" readonly="state == 'posted'"/>
+              <field name="condition" readonly="state == 'posted'"/>
+              <field name="recommendation" readonly="state == 'posted'"/>
+            </group>
+          </group>
+          <field name="note"/>
+          <group string="Posting Evidence" invisible="state != 'posted'">
+            <field name="posted_by_id"/>
+            <field name="posted_at"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="view_fleetone_tire_inspection_search" model="ir.ui.view">
+    <field name="name">fleetone.tire.inspection.search</field>
+    <field name="model">fleetone.tire.inspection</field>
+    <field name="arch" type="xml">
+      <search string="Tire Inspections">
+        <field name="name"/>
+        <field name="tire_id"/>
+        <field name="vehicle_id"/>
+        <field name="inspector_user_id"/>
+        <field name="condition"/>
+        <field name="recommendation"/>
+        <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
+        <filter name="posted" string="Posted" domain="[('state','=','posted')]"/>
+        <filter name="attention" string="Needs Attention" domain="[('condition','in',('watch','repair','replace'))]"/>
+        <filter name="replace" string="Replace" domain="[('condition','=','replace')]"/>
+        <group>
+          <filter name="group_tire" string="Tire" context="{'group_by':'tire_id'}"/>
+          <filter name="group_unit" string="Unit" context="{'group_by':'vehicle_id'}"/>
+          <filter name="group_condition" string="Condition" context="{'group_by':'condition'}"/>
+          <filter name="group_recommendation" string="Recommendation" context="{'group_by':'recommendation'}"/>
+          <filter name="group_month" string="Month" context="{'group_by':'inspection_date:month'}"/>
+          <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="view_fleetone_tire_inspection_pivot" model="ir.ui.view">
+    <field name="name">fleetone.tire.inspection.pivot</field>
+    <field name="model">fleetone.tire.inspection</field>
+    <field name="arch" type="xml">
+      <pivot string="Tire Inspection Analysis">
+        <field name="condition" type="row"/>
+        <field name="recommendation" type="row"/>
+        <field name="inspection_date" type="col" interval="month"/>
+        <field name="tread_depth" type="measure"/>
+        <field name="pressure" type="measure"/>
+      </pivot>
+    </field>
+  </record>
+  <record id="view_fleetone_tire_inspection_graph" model="ir.ui.view">
+    <field name="name">fleetone.tire.inspection.graph</field>
+    <field name="model">fleetone.tire.inspection</field>
+    <field name="arch" type="xml">
+      <graph string="Tire Tread Trend">
+        <field name="inspection_date" interval="month"/>
+        <field name="tread_depth" type="measure"/>
+      </graph>
+    </field>
+  </record>
+  <record id="action_fleetone_tire_inspection" model="ir.actions.act_window">
+    <field name="name">Tire Inspections</field>
+    <field name="res_model">fleetone.tire.inspection</field>
+    <field name="view_mode">list,form,pivot,graph</field>
+    <field name="search_view_id" ref="view_fleetone_tire_inspection_search"/>
+  </record>
+</odoo>

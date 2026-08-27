@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="view_alert_delivery_search" model="ir.ui.view">
+    <field name="name">fleetone.alert.delivery.search</field>
+    <field name="model">fleetone.alert.delivery</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="event_id" />
+        <field name="channel_id" />
+        <field name="channel_type" />
+        <field name="user_id" />
+        <field name="recipient" />
+        <field name="state" />
+        <group>
+          <filter name="group_channel" string="Channel" context="{'group_by':'channel_type'}" />
+          <filter name="group_state" string="Status" context="{'group_by':'state'}" />
+          <filter name="group_user" string="User" context="{'group_by':'user_id'}" />
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="view_alert_delivery_list" model="ir.ui.view">
+    <field name="name">fleetone.alert.delivery.list</field>
+    <field name="model">fleetone.alert.delivery</field>
+    <field name="arch" type="xml">
+      <list create="false" edit="false" delete="false">
+        <field name="sent_at" />
+        <field name="event_id" />
+        <field name="channel_id" />
+        <field name="channel_type" widget="badge" />
+        <field name="user_id" />
+        <field name="recipient" />
+        <field name="state" widget="badge" />
+        <field name="message" optional="hide" />
+      </list>
+    </field>
+  </record>
+  <record id="view_alert_delivery_form" model="ir.ui.view">
+    <field name="name">fleetone.alert.delivery.form</field>
+    <field name="model">fleetone.alert.delivery</field>
+    <field name="arch" type="xml">
+      <form string="Alert Delivery" create="false" edit="false" delete="false">
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_open_event" type="object" class="oe_stat_button" icon="fa-bell">
+              <div class="o_stat_info">
+                <span class="o_stat_text">Alert</span>
+              </div>
+            </button>
+          </div>
+          <group>
+            <group>
+              <field name="event_id" />
+              <field name="channel_id" />
+              <field name="channel_type" />
+              <field name="state" />
+            </group>
+            <group>
+              <field name="sent_at" />
+              <field name="user_id" />
+              <field name="recipient" />
+              <field name="company_id" />
+            </group>
+          </group>
+          <field name="message" />
+          <group>
+            <field name="mail_id" />
+            <field name="activity_id" />
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_alert_delivery" model="ir.actions.act_window">
+    <field name="name">Delivery Evidence</field>
+    <field name="res_model">fleetone.alert.delivery</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_alert_delivery_search" />
+  </record>
+</odoo>

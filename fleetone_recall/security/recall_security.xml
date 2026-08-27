@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="res_groups_privilege_fleetone_recall" model="res.groups.privilege">
+    <field name="name">FleetOne Recall</field>
+    <field name="sequence">250</field>
+    <field name="category_id" ref="fleetone_base.module_category_fleetone"/>
+  </record>
+
+  <record id="group_fleetone_recall_viewer" model="res.groups">
+    <field name="name">Recall Viewer</field>
+    <field name="sequence">10</field>
+    <field name="privilege_id" ref="res_groups_privilege_fleetone_recall"/>
+    <field name="implied_ids" eval="[
+      (4, ref('fleetone_repair.group_fleetone_repair_viewer')),
+      (4, ref('fleetone_tickler.group_fleetone_tickler_viewer')),
+      (4, ref('fleetone_maintenance_history.group_fleetone_mh_viewer'))
+    ]"/>
+  </record>
+
+  <record id="group_fleetone_recall_user" model="res.groups">
+    <field name="name">Recall User</field>
+    <field name="sequence">20</field>
+    <field name="privilege_id" ref="res_groups_privilege_fleetone_recall"/>
+    <field name="implied_ids" eval="[
+      (4, ref('group_fleetone_recall_viewer')),
+      (4, ref('fleetone_repair.group_fleetone_repair_user')),
+      (4, ref('fleetone_tickler.group_fleetone_tickler_user'))
+    ]"/>
+  </record>
+
+  <record id="group_fleetone_recall_auditor" model="res.groups">
+    <field name="name">Recall Auditor</field>
+    <field name="sequence">25</field>
+    <field name="privilege_id" ref="res_groups_privilege_fleetone_recall"/>
+    <field name="implied_ids" eval="[
+      (4, ref('group_fleetone_recall_viewer')),
+      (4, ref('fleetone_base.group_fleetone_audit_manager'))
+    ]"/>
+  </record>
+
+  <record id="group_fleetone_recall_manager" model="res.groups">
+    <field name="name">Recall Manager</field>
+    <field name="sequence">30</field>
+    <field name="privilege_id" ref="res_groups_privilege_fleetone_recall"/>
+    <field name="implied_ids" eval="[
+      (4, ref('group_fleetone_recall_user')),
+      (4, ref('group_fleetone_recall_auditor')),
+      (4, ref('fleetone_base.group_fleetone_manager'))
+    ]"/>
+  </record>
+
+  <record id="group_fleetone_recall_admin" model="res.groups">
+    <field name="name">Recall Administrator</field>
+    <field name="sequence">40</field>
+    <field name="privilege_id" ref="res_groups_privilege_fleetone_recall"/>
+    <field name="implied_ids" eval="[
+      (4, ref('group_fleetone_recall_manager')),
+      (4, ref('fleetone_base.group_fleetone_admin'))
+    ]"/>
+  </record>
+</odoo>

@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="rule_fleetone_class_code_company" model="ir.rule">
+            <field name="name">FleetOne Class Code: Multi Company</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_class_code"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="rule_fleetone_class_code_user_read" model="ir.rule">
+            <field name="name">FleetOne Class Code: User Read</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_class_code"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_user'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_class_code_manager_full" model="ir.rule">
+            <field name="name">FleetOne Class Code: Manager Maintenance</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_class_code"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_manager'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="True"/><field name="perm_create" eval="True"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_unit_status_company" model="ir.rule">
+            <field name="name">FleetOne Unit Status: Multi Company</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_unit_status"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="rule_fleetone_unit_status_user_read" model="ir.rule">
+            <field name="name">FleetOne Unit Status: User Read</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_unit_status"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_user'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_unit_status_manager_full" model="ir.rule">
+            <field name="name">FleetOne Unit Status: Manager Maintenance</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_unit_status"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_manager'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="True"/><field name="perm_create" eval="True"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_department_company" model="ir.rule">
+            <field name="name">FleetOne Department: Multi Company</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_department"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="rule_fleetone_department_user_read" model="ir.rule">
+            <field name="name">FleetOne Department: User Read</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_department"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_user'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_department_manager_full" model="ir.rule">
+            <field name="name">FleetOne Department: Manager Maintenance</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_department"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_manager'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="True"/><field name="perm_create" eval="True"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_location_company" model="ir.rule">
+            <field name="name">FleetOne Location: Multi Company</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_location"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="rule_fleetone_location_user_read" model="ir.rule">
+            <field name="name">FleetOne Location: User Read</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_location"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_user'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_location_manager_full" model="ir.rule">
+            <field name="name">FleetOne Location: Manager Maintenance</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_location"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_manager'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="True"/><field name="perm_create" eval="True"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_pm_group_company" model="ir.rule">
+            <field name="name">FleetOne Pm Group: Multi Company</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_pm_group"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="rule_fleetone_pm_group_user_read" model="ir.rule">
+            <field name="name">FleetOne Pm Group: User Read</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_pm_group"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_user'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_pm_group_manager_full" model="ir.rule">
+            <field name="name">FleetOne Pm Group: Manager Maintenance</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_pm_group"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_manager'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="True"/><field name="perm_create" eval="True"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_cost_code_company" model="ir.rule">
+            <field name="name">FleetOne Cost Code: Multi Company</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_cost_code"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="rule_fleetone_cost_code_user_read" model="ir.rule">
+            <field name="name">FleetOne Cost Code: User Read</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_cost_code"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_user'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_cost_code_manager_full" model="ir.rule">
+            <field name="name">FleetOne Cost Code: Manager Maintenance</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_cost_code"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_manager'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="True"/><field name="perm_create" eval="True"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_tax_code_company" model="ir.rule">
+            <field name="name">FleetOne Tax Code: Multi Company</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_tax_code"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="rule_fleetone_tax_code_user_read" model="ir.rule">
+            <field name="name">FleetOne Tax Code: User Read</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_tax_code"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_user'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_tax_code_manager_full" model="ir.rule">
+            <field name="name">FleetOne Tax Code: Manager Maintenance</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_tax_code"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_manager'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="True"/><field name="perm_create" eval="True"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_terms_code_company" model="ir.rule">
+            <field name="name">FleetOne Terms Code: Multi Company</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_terms_code"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="rule_fleetone_terms_code_user_read" model="ir.rule">
+            <field name="name">FleetOne Terms Code: User Read</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_terms_code"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_user'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_terms_code_manager_full" model="ir.rule">
+            <field name="name">FleetOne Terms Code: Manager Maintenance</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_terms_code"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_manager'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="True"/><field name="perm_create" eval="True"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_price_level_company" model="ir.rule">
+            <field name="name">FleetOne Price Level: Multi Company</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_price_level"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="rule_fleetone_price_level_user_read" model="ir.rule">
+            <field name="name">FleetOne Price Level: User Read</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_price_level"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_user'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_price_level_manager_full" model="ir.rule">
+            <field name="name">FleetOne Price Level: Manager Maintenance</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_price_level"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_manager'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="True"/><field name="perm_create" eval="True"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_highway_tax_code_company" model="ir.rule">
+            <field name="name">FleetOne Highway Tax Code: Multi Company</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_highway_tax_code"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="rule_fleetone_highway_tax_code_user_read" model="ir.rule">
+            <field name="name">FleetOne Highway Tax Code: User Read</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_highway_tax_code"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_user'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_highway_tax_code_manager_full" model="ir.rule">
+            <field name="name">FleetOne Highway Tax Code: Manager Maintenance</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_highway_tax_code"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_base.group_fleetone_manager'))]"/>
+            <field name="perm_read" eval="True"/><field name="perm_write" eval="True"/><field name="perm_create" eval="True"/><field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_highway_tax_monthly_rate_company" model="ir.rule">
+            <field name="name">FleetOne Highway Tax Monthly Rate: Multi Company</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_highway_tax_monthly_rate"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="rule_fleetone_audit_log_company" model="ir.rule">
+            <field name="name">FleetOne Audit Log: Multi Company</field>
+            <field name="model_id" ref="fleetone_base.model_fleetone_audit_log"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="global" eval="True"/>
+        </record>
+    </data>
+</odoo>

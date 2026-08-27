@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <menuitem id="menu_fleetone_dashboard_root" name="Dashboard" parent="fleetone_base.menu_fleetone_root" sequence="370" groups="fleetone_dashboard.group_fleetone_dashboard_viewer"/>
+  <menuitem id="menu_fleetone_dashboard_command_center" name="Fleet Command Center" parent="menu_fleetone_dashboard_root" action="action_fleetone_dashboard_client" sequence="10"/>
+  <menuitem id="menu_fleetone_dashboard_period" name="Open by Period" parent="menu_fleetone_dashboard_root" action="action_dashboard_period_wizard" sequence="20"/>
+  <menuitem id="menu_fleetone_dashboard_saved_views" name="My Saved Views" parent="menu_fleetone_dashboard_root" action="action_dashboard_saved_view" sequence="30"/>
+  <menuitem id="menu_fleetone_dashboard_analytics" name="Dashboard Analytics" parent="menu_fleetone_dashboard_root" sequence="40"/>
+  <menuitem id="menu_fleetone_dashboard_snapshots" name="Metric Snapshots" parent="menu_fleetone_dashboard_analytics" action="action_dashboard_metric_snapshot" sequence="10"/>
+  <menuitem id="menu_fleetone_dashboard_refresh_runs" name="Refresh Runs" parent="menu_fleetone_dashboard_analytics" action="action_dashboard_refresh_run" sequence="20"/>
+  <menuitem id="menu_fleetone_dashboard_tracker_revenue" name="Tracker Revenue Dashboard" parent="menu_fleetone_dashboard_analytics" action="action_tracker_rate_dashboard_bridge" sequence="30"/>
+  <menuitem id="menu_fleetone_dashboard_tools" name="Dashboard Tools" parent="menu_fleetone_dashboard_root" sequence="50" groups="fleetone_dashboard.group_fleetone_dashboard_analyst"/>
+  <menuitem id="menu_fleetone_dashboard_refresh" name="Refresh Dashboard" parent="menu_fleetone_dashboard_tools" action="action_dashboard_refresh_wizard" sequence="10"/>
+  <menuitem id="menu_fleetone_dashboard_export" name="Export Dashboard" parent="menu_fleetone_dashboard_tools" action="action_dashboard_export_wizard" sequence="20"/>
+  <menuitem id="menu_fleetone_dashboard_governance" name="Dashboard Governance" parent="menu_fleetone_dashboard_root" sequence="90" groups="fleetone_dashboard.group_fleetone_dashboard_manager"/>
+  <menuitem id="menu_fleetone_dashboard_workspaces" name="Workspaces" parent="menu_fleetone_dashboard_governance" action="action_dashboard_workspace" sequence="10"/>
+  <menuitem id="menu_fleetone_dashboard_tiles" name="KPI Tiles" parent="menu_fleetone_dashboard_governance" action="action_dashboard_tile" sequence="20"/>
+</odoo>

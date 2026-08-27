@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="res_groups_privilege_fleetone_reporting" model="res.groups.privilege">
+    <field name="name">FleetOne Reporting</field>
+    <field name="sequence">360</field>
+    <field name="category_id" ref="fleetone_base.module_category_fleetone"/>
+  </record>
+
+  <record id="group_fleetone_reporting_viewer" model="res.groups">
+    <field name="name">Reporting Viewer</field>
+    <field name="sequence">10</field>
+    <field name="privilege_id" ref="res_groups_privilege_fleetone_reporting"/>
+    <field name="implied_ids" eval="[(4, ref('fleetone_base.group_fleetone_viewer'))]"/>
+  </record>
+  <record id="group_fleetone_reporting_analyst" model="res.groups">
+    <field name="name">Reporting Analyst</field>
+    <field name="sequence">20</field>
+    <field name="privilege_id" ref="res_groups_privilege_fleetone_reporting"/>
+    <field name="implied_ids" eval="[(4, ref('group_fleetone_reporting_viewer')), (4, ref('fleetone_base.group_fleetone_user'))]"/>
+  </record>
+  <record id="group_fleetone_reporting_auditor" model="res.groups">
+    <field name="name">Reporting Auditor</field>
+    <field name="sequence">30</field>
+    <field name="privilege_id" ref="res_groups_privilege_fleetone_reporting"/>
+    <field name="implied_ids" eval="[(4, ref('group_fleetone_reporting_viewer'))]"/>
+  </record>
+  <record id="group_fleetone_reporting_manager" model="res.groups">
+    <field name="name">Reporting Manager</field>
+    <field name="sequence">40</field>
+    <field name="privilege_id" ref="res_groups_privilege_fleetone_reporting"/>
+    <field name="implied_ids" eval="[(4, ref('group_fleetone_reporting_analyst')), (4, ref('group_fleetone_reporting_auditor')), (4, ref('fleetone_base.group_fleetone_manager'))]"/>
+  </record>
+  <record id="group_fleetone_reporting_admin" model="res.groups">
+    <field name="name">Reporting Administrator</field>
+    <field name="sequence">50</field>
+    <field name="privilege_id" ref="res_groups_privilege_fleetone_reporting"/>
+    <field name="implied_ids" eval="[(4, ref('group_fleetone_reporting_manager')), (4, ref('fleetone_base.group_fleetone_admin'))]"/>
+  </record>
+</odoo>

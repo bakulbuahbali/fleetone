@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fleetone_driver_form_inherit_violation" model="ir.ui.view">
+        <field name="name">fleetone.driver.form.inherit.violation</field><field name="model">fleetone.driver</field><field name="inherit_id" ref="fleetone_driver.view_fleetone_driver_form"/>
+        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_view_fleetone_violations" type="object" class="oe_stat_button" icon="fa-gavel"><field name="violation_count" widget="statinfo" string="Violations"/></button><button name="action_view_fleetone_violation_points" type="object" class="oe_stat_button" icon="fa-tachometer"><field name="violation_point_balance" widget="statinfo" string="Violation Points"/></button></xpath></field>
+    </record>
+    <record id="hr_employee_form_inherit_violation" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.violation</field><field name="model">hr.employee</field><field name="inherit_id" ref="fleetone_driver.hr_employee_view_form_inherit_fleetone_driver"/>
+        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_view_fleetone_violations" type="object" class="oe_stat_button" icon="fa-gavel" invisible="not fleetone_driver_id"><field name="fleetone_violation_count" widget="statinfo" string="Violations"/></button></xpath></field>
+    </record>
+    <record id="fleet_vehicle_form_inherit_violation" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.inherit.violation</field><field name="model">fleet.vehicle</field><field name="inherit_id" ref="fleetone_driver.fleet_vehicle_view_form_inherit_fleetone_driver"/>
+        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_view_fleetone_violations" type="object" class="oe_stat_button" icon="fa-gavel"><field name="fleetone_violation_count" widget="statinfo" string="Violations"/></button></xpath></field>
+    </record>
+    <record id="assignment_form_inherit_violation" model="ir.ui.view">
+        <field name="name">fleetone.assignment.form.inherit.violation</field><field name="model">fleetone.assignment</field><field name="inherit_id" ref="fleetone_assignment.view_assignment_form"/>
+        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_view_violations" type="object" class="oe_stat_button" icon="fa-gavel"><field name="violation_count" widget="statinfo" string="Violations"/></button></xpath></field>
+    </record>
+    <record id="trip_form_inherit_violation" model="ir.ui.view">
+        <field name="name">fleetone.trip.form.inherit.violation</field><field name="model">fleetone.trip</field><field name="inherit_id" ref="fleetone_trip.view_trip_form"/>
+        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_view_violations" type="object" class="oe_stat_button" icon="fa-gavel"><field name="violation_count" widget="statinfo" string="Violations"/></button></xpath></field>
+    </record>
+    <record id="payroll_period_form_inherit_violation" model="ir.ui.view">
+        <field name="name">fleetone.payroll.period.form.inherit.violation</field><field name="model">fleetone.payroll.period</field><field name="inherit_id" ref="fleetone_payroll_time.view_payroll_period_form"/>
+        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_view_violation_settlement_references" type="object" class="oe_stat_button" icon="fa-gavel"><field name="violation_settlement_count" widget="statinfo" string="Violation Refs"/></button></xpath></field>
+    </record>
+    <record id="tracker_unit_form_inherit_violation" model="ir.ui.view">
+        <field name="name">fleetone.tracker.unit.form.inherit.violation</field><field name="model">fleetone.tracker.unit</field><field name="inherit_id" ref="fleetone_tracker.view_fleetone_tracker_unit_form"/>
+        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_view_fleetone_violations" type="object" class="oe_stat_button" icon="fa-gavel"><field name="violation_count" widget="statinfo" string="Violations"/></button></xpath></field>
+    </record>
+</odoo>

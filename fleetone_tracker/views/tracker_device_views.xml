@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vehicle_tracker_device_search" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.tracker.device.search</field>
+        <field name="model">fleetone.vehicle.tracker.device</field>
+        <field name="arch" type="xml">
+            <search string="Tracker Devices">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="serial_number"/>
+                <field name="imei"/>
+                <field name="sim_number"/>
+                <field name="provider_id"/>
+                <field name="current_vehicle_id"/>
+                <field name="state"/>
+                <field name="status"/>
+                <field name="company_id"/>
+                <filter name="installed" string="Installed" domain="[('state', '=', 'installed')]"/>
+                <filter name="available" string="Available" domain="[('state', '=', 'available')]"/>
+                <filter name="retired" string="Retired" domain="[('state', '=', 'retired')]"/>
+                <filter name="no_recent_ping" string="No Ping Date" domain="[('last_ping_datetime', '=', False)]"/>
+                <separator/>
+                <group>
+                    <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                    <filter name="group_provider" string="Provider" context="{'group_by': 'provider_id'}"/>
+                    <filter name="group_vehicle" string="Current Vehicle" context="{'group_by': 'current_vehicle_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_vehicle_tracker_device_list" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.tracker.device.list</field>
+        <field name="model">fleetone.vehicle.tracker.device</field>
+        <field name="arch" type="xml">
+            <list string="Tracker Devices" default_order="code, name"
+                  decoration-success="state == 'installed'"
+                  decoration-muted="state == 'retired'">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="serial_number" optional="show"/>
+                <field name="imei" optional="show"/>
+                <field name="sim_number" optional="hide"/>
+                <field name="provider_id" optional="show"/>
+                <field name="current_vehicle_id" optional="show"/>
+                <field name="last_ping_datetime" optional="show"/>
+                <field name="last_location_text" optional="show"/>
+                <field name="state"/>
+                <field name="status" optional="hide"/>
+                <field name="company_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_vehicle_tracker_device_form" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.tracker.device.form</field>
+        <field name="model">fleetone.vehicle.tracker.device</field>
+        <field name="arch" type="xml">
+            <form string="Tracker Device">
+                <header>
+                    <button name="action_set_active" type="object" string="Activate" class="btn-primary"
+                            invisible="status == 'active' and state != 'draft'"
+                            groups="fleetone_tracker.group_fleetone_tracker_manager"/>
+                    <button name="action_set_inactive" type="object" string="Set Inactive"
+                            invisible="status != 'active' or is_active_installation"
+                            groups="fleetone_tracker.group_fleetone_tracker_manager"/>
+                    <button name="action_retire" type="object" string="Retire"
+                            invisible="state == 'retired' or is_active_installation"
+                            groups="fleetone_tracker.group_fleetone_tracker_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,available,installed,maintenance,retired"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_current_vehicle" type="object" class="oe_stat_button"
+                                icon="fa-truck" invisible="not current_vehicle_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Current Vehicle</span></div>
+                        </button>
+                        <button name="action_open_assignments" type="object" class="oe_stat_button" icon="fa-link">
+                            <div class="o_stat_info"><span class="o_stat_text">Assignments</span></div>
+                        </button>
+                        <button name="action_open_device_history" type="object" class="oe_stat_button" icon="fa-history">
+                            <div class="o_stat_info"><span class="o_stat_text">Device History</span></div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="code"/>
+                        <h1><field name="code" placeholder="TRACKER CODE"/></h1>
+                        <h2><field name="name" placeholder="Device name"/></h2>
+                    </div>
+                    <group>
+                        <group string="Identity">
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="serial_number"/>
+                            <field name="imei"/>
+                            <field name="sim_number"/>
+                            <field name="model_name"/>
+                            <field name="status" readonly="1"/>
+                        </group>
+                        <group string="Commercial">
+                            <field name="provider_id"/>
+                            <field name="vendor_id"/>
+                            <field name="purchase_date"/>
+                            <field name="warranty_end_date"/>
+                            <field name="responsible_id"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Current Installation">
+                            <group>
+                                <group>
+                                    <field name="current_assignment_id" readonly="1"/>
+                                    <field name="current_vehicle_id" readonly="1"/>
+                                    <field name="current_vehicle_display" readonly="1"/>
+                                </group>
+                                <group>
+                                    <field name="install_date" readonly="1"/>
+                                    <field name="remove_date" readonly="1"/>
+                                    <field name="is_active_installation" readonly="1"/>
+                                </group>
+                            </group>
+                            <field name="assignment_ids" readonly="1">
+                                <list create="false" edit="false" delete="false" default_order="date_start desc">
+                                    <field name="vehicle_id"/>
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                    <field name="reason"/>
+                                    <field name="is_active_assignment"/>
+                                    <button name="action_open_vehicle" type="object" string="Vehicle" icon="fa-truck"/>
+                                    <button name="action_remove" type="object" string="Remove"
+                                            invisible="not is_active_assignment"
+                                            groups="fleetone_tracker.group_fleetone_tracker_manager"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Telemetry Snapshot">
+                            <group>
+                                <group>
+                                    <field name="last_ping_datetime"/>
+                                    <field name="last_location_text"/>
+                                    <field name="last_latitude"/>
+                                    <field name="last_longitude"/>
+                                </group>
+                                <group>
+                                    <field name="last_heading"/>
+                                    <field name="last_speed_kph"/>
+                                    <field name="last_odometer"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notes">
+                            <group>
+                                <field name="description"/>
+                                <field name="notes"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_vehicle_tracker_device" model="ir.actions.act_window">
+        <field name="name">Tracker Devices</field>
+        <field name="res_model">fleetone.vehicle.tracker.device</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_vehicle_tracker_device_search"/>
+    </record>
+</odoo>

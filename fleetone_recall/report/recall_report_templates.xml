@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="report_recall_brief_document">
+    <t t-call="web.external_layout">
+      <div class="page">
+        <h2>FleetOne Recall Brief — <span t-field="o.name"/></h2>
+        <h3><span t-field="o.subject"/></h3>
+        <table class="table table-sm">
+          <tbody>
+            <tr>
+              <th>Manufacturer</th><td><span t-field="o.manufacturer_id"/></td>
+              <th>Vehicle Model</th><td><span t-field="o.model_id"/></td>
+            </tr>
+            <tr>
+              <th>Repair Code</th><td><span t-field="o.repair_code_id"/></td>
+              <th>Action</th><td><span t-field="o.action_type"/></td>
+            </tr>
+            <tr>
+              <th>Launch</th><td><span t-field="o.launch_date"/></td>
+              <th>Target</th><td><span t-field="o.target_date"/></td>
+            </tr>
+            <tr>
+              <th>Manufacturer Ref.</th><td><span t-field="o.manufacturer_reference"/></td>
+              <th>Regulatory Ref.</th><td><span t-field="o.regulatory_reference"/></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4>Detailed Instructions</h4>
+        <p style="white-space: pre-wrap;"><span t-field="o.instructions"/></p>
+
+        <h4>Selected Units</h4>
+        <table class="table table-sm">
+          <thead>
+            <tr>
+              <th>Unit ID</th><th>License Plate</th><th>Employee / Driver</th>
+              <th>Department</th><th>Location</th><th>Planned</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr t-foreach="o.unit_line_ids" t-as="line">
+              <td><span t-field="line.unit_id_snapshot"/></td>
+              <td><span t-field="line.license_plate_snapshot"/></td>
+              <td><span t-field="line.driver_id"/></td>
+              <td><span t-field="line.department_id"/></td>
+              <td><span t-field="line.location_id"/></td>
+              <td><span t-field="line.planned_date"/></td>
+              <td><span t-field="line.state"/></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </t>
+  </template>
+
+  <template id="report_recall_brief">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-call="fleetone_recall.report_recall_brief_document"/>
+      </t>
+    </t>
+  </template>
+
+  <template id="report_recall_progress_document">
+    <t t-call="web.external_layout">
+      <div class="page">
+        <h2>FleetOne Recall Progress — <span t-field="o.name"/></h2>
+        <h3><span t-field="o.subject"/></h3>
+        <table class="table table-sm">
+          <tbody>
+            <tr>
+              <th>Status</th><td><span t-field="o.state"/></td>
+              <th>Campaign Owner</th><td><span t-field="o.responsible_user_id"/></td>
+            </tr>
+            <tr>
+              <th>Total Units</th><td><span t-field="o.unit_count"/></td>
+              <th>Completion</th><td><span t-esc="'%.1f%%' % o.completion_percent"/></td>
+            </tr>
+            <tr>
+              <th>Completed</th><td><span t-field="o.completed_count"/></td>
+              <th>Skipped</th><td><span t-field="o.skipped_count"/></td>
+            </tr>
+            <tr>
+              <th>Cancelled Units</th><td><span t-field="o.cancelled_count"/></td>
+              <th>Target Date</th><td><span t-field="o.target_date"/></td>
+            </tr>
+            <tr>
+              <th>Pending</th><td><span t-field="o.pending_count"/></td>
+              <th>Action Created</th><td><span t-field="o.action_created_count"/></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="table table-sm mt-3">
+          <thead>
+            <tr>
+              <th>Unit ID</th><th>Model</th><th>Planned</th><th>Generated Action</th>
+              <th>Generated At</th><th>Completed</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr t-foreach="o.unit_line_ids" t-as="line">
+              <td><span t-field="line.unit_id_snapshot"/></td>
+              <td><span t-field="line.model_snapshot"/></td>
+              <td><span t-field="line.planned_date"/></td>
+              <td><span t-field="line.generated_reference"/></td>
+              <td><span t-field="line.generated_at"/></td>
+              <td><span t-field="line.completed_date"/></td>
+              <td><span t-field="line.state"/></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </t>
+  </template>
+
+  <template id="report_recall_progress">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-call="fleetone_recall.report_recall_progress_document"/>
+      </t>
+    </t>
+  </template>
+</odoo>

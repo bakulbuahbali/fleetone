@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_fleetone_cost_user" model="res.groups">
+        <field name="name">Cost User</field>
+        <field name="sequence">40</field>
+        <field name="privilege_id" ref="fleetone_base.res_groups_privilege_fleetone"/>
+        <field name="implied_ids" eval="[Command.link(ref('fleetone_base.group_fleetone_finance'))]"/>
+    </record>
+    <record id="group_fleetone_cost_manager" model="res.groups">
+        <field name="name">Cost Manager</field>
+        <field name="sequence">41</field>
+        <field name="privilege_id" ref="fleetone_base.res_groups_privilege_fleetone"/>
+        <field name="implied_ids" eval="[Command.link(ref('fleetone_cost.group_fleetone_cost_user'))]"/>
+    </record>
+    <record id="group_fleetone_cost_admin" model="res.groups">
+        <field name="name">Cost Administrator</field>
+        <field name="sequence">42</field>
+        <field name="privilege_id" ref="fleetone_base.res_groups_privilege_fleetone"/>
+        <field name="implied_ids" eval="[
+            Command.link(ref('fleetone_cost.group_fleetone_cost_manager')),
+            Command.link(ref('fleetone_base.group_fleetone_admin'))
+        ]"/>
+    </record>
+</odoo>

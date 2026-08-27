@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_fleetone_tickler_detail" model="ir.actions.report">
+        <field name="name">Tickler Detail</field><field name="model">fleetone.vehicle.tickler</field><field name="report_type">qweb-pdf</field><field name="report_name">fleetone_tickler.report_fleetone_tickler_detail_document</field><field name="report_file">fleetone_tickler.report_fleetone_tickler_detail_document</field><field name="binding_model_id" ref="model_fleetone_vehicle_tickler"/><field name="binding_type">report</field>
+    </record>
+    <record id="action_report_fleetone_due_ticklers" model="ir.actions.report">
+        <field name="name">Due Ticklers</field><field name="model">fleetone.vehicle.tickler</field><field name="report_type">qweb-pdf</field><field name="report_name">fleetone_tickler.report_fleetone_due_tickler_document</field><field name="report_file">fleetone_tickler.report_fleetone_due_tickler_document</field><field name="binding_model_id" ref="model_fleetone_vehicle_tickler"/><field name="binding_type">report</field>
+    </record>
+</odoo>
+

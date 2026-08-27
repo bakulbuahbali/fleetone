@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <menuitem id="menu_fleetone_tire_root" name="Tire Management" parent="fleetone_inventory.menu_fleetone_inventory_root" sequence="70" groups="fleetone_tire.group_fleetone_tire_viewer"/>
+  <menuitem id="menu_fleetone_tire_registry" name="Tire Registry" parent="menu_fleetone_tire_root" action="action_fleetone_tire" sequence="10" groups="fleetone_tire.group_fleetone_tire_viewer"/>
+  <menuitem id="menu_fleetone_tire_operations" name="Operations" parent="menu_fleetone_tire_root" sequence="20" groups="fleetone_tire.group_fleetone_tire_viewer"/>
+  <menuitem id="menu_fleetone_tire_inspections" name="Inspections" parent="menu_fleetone_tire_operations" action="action_fleetone_tire_inspection" sequence="10"/>
+  <menuitem id="menu_fleetone_tire_flats" name="Flats / Repairs" parent="menu_fleetone_tire_operations" action="action_fleetone_tire_flat" sequence="20"/>
+  <menuitem id="menu_fleetone_tire_retreads" name="Retreads" parent="menu_fleetone_tire_operations" action="action_fleetone_tire_retread" sequence="30"/>
+  <menuitem id="menu_fleetone_tire_moves" name="Movement History" parent="menu_fleetone_tire_operations" action="action_fleetone_tire_move" sequence="40"/>
+  <menuitem id="menu_fleetone_tire_analysis" name="Analysis" parent="menu_fleetone_tire_root" sequence="25" groups="fleetone_tire.group_fleetone_tire_viewer"/>
+  <menuitem id="menu_fleetone_tire_lifecycle_analysis" name="Lifecycle Analysis" parent="menu_fleetone_tire_analysis" action="action_fleetone_tire_analysis" sequence="10"/>
+  <menuitem id="menu_fleetone_tire_configuration" name="Configuration" parent="menu_fleetone_tire_root" sequence="30" groups="fleetone_tire.group_fleetone_tire_viewer"/>
+  <menuitem id="menu_fleetone_tire_definitions" name="Tire Definitions" parent="menu_fleetone_tire_configuration" action="action_fleetone_tire_definition" sequence="10"/>
+  <menuitem id="menu_fleetone_tire_manufacturers" name="Tire Manufacturers" parent="menu_fleetone_tire_configuration" action="action_fleetone_tire_manufacturer" sequence="20"/>
+  <menuitem id="menu_fleetone_tire_locations" name="Tire Locations" parent="menu_fleetone_tire_configuration" action="action_fleetone_tire_location" sequence="30"/>
+</odoo>

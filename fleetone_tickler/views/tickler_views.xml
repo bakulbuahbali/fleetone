@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_tickler_search" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.tickler.search</field><field name="model">fleetone.vehicle.tickler</field>
+        <field name="arch" type="xml"><search>
+            <field name="code"/><field name="name"/><field name="vehicle_id"/><field name="repair_code_id"/><field name="category_id"/><field name="responsible_id"/><field name="company_id"/>
+            <filter name="open_state" string="Open" domain="[('state','=','open')]"/>
+            <separator/>
+            <filter name="warning" string="Warning" domain="[('status','=','warning')]"/>
+            <filter name="due" string="Due Today" domain="[('status','=','due')]"/>
+            <filter name="overdue" string="Overdue" domain="[('status','=','overdue')]"/>
+            <filter name="escalated" string="Escalated" domain="[('status','=','escalated')]"/>
+            <separator/>
+            <filter name="resolved" string="Resolved" domain="[('state','=','done')]"/><filter name="cancelled" string="Cancelled" domain="[('state','=','cancelled')]"/><filter name="archived" string="Archived" domain="[('active','=',False)]"/>
+            <group><filter name="unit" string="Unit" context="{'group_by':'vehicle_id'}"/><filter name="category" string="Category" context="{'group_by':'category_id'}"/><filter name="repair_code" string="Repair Code" context="{'group_by':'repair_code_id'}"/><filter name="responsible" string="Responsible" context="{'group_by':'responsible_id'}"/><filter name="state" string="Lifecycle" context="{'group_by':'state'}"/><filter name="due_month" string="Due Month" context="{'group_by':'due_date:month'}"/><filter name="company" string="Company" context="{'group_by':'company_id'}"/></group>
+        </search></field>
+    </record>
+
+    <record id="view_fleetone_tickler_list" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.tickler.list</field><field name="model">fleetone.vehicle.tickler</field>
+        <field name="arch" type="xml"><list string="Unit Ticklers" default_order="due_date asc,priority desc" decoration-danger="status in ['overdue','escalated']" decoration-warning="status == 'due'" decoration-info="status == 'warning'">
+            <field name="state" column_invisible="True"/><field name="code"/><field name="vehicle_id"/><field name="name"/><field name="repair_code_id"/><field name="category_id" optional="show"/><field name="due_date"/><field name="days_to_due" optional="show"/><field name="severity" widget="badge"/><field name="priority" widget="priority"/><field name="status" widget="badge"/><field name="responsible_id" optional="show"/><field name="company_id" optional="hide"/>
+            <button name="action_done" type="object" string="Resolve" icon="fa-check" groups="fleetone_tickler.group_fleetone_tickler_user" invisible="state not in ['draft','open']"/>
+        </list></field>
+    </record>
+
+    <record id="view_fleetone_tickler_kanban" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.tickler.kanban</field><field name="model">fleetone.vehicle.tickler</field>
+        <field name="arch" type="xml"><kanban default_group_by="state" class="o_kanban_small_column">
+            <field name="code"/><field name="vehicle_id"/><field name="repair_code_id"/><field name="due_date"/><field name="severity"/><field name="priority"/><field name="status"/><field name="state"/>
+            <templates><t t-name="card"><div class="d-flex justify-content-between"><strong><field name="code"/></strong><field name="priority" widget="priority"/></div><div class="mt-1"><field name="name"/></div><div class="text-muted"><field name="vehicle_id"/> · <field name="repair_code_id"/></div><div class="mt-2"><field name="due_date"/><span class="float-end"><field name="status" widget="badge"/></span></div></t></templates>
+        </kanban></field>
+    </record>
+
+    <record id="view_fleetone_tickler_calendar" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.tickler.calendar</field><field name="model">fleetone.vehicle.tickler</field>
+        <field name="arch" type="xml"><calendar string="Tickler Due Calendar" date_start="due_date" color="vehicle_id"><field name="name"/><field name="vehicle_id"/><field name="repair_code_id"/><field name="severity"/></calendar></field>
+    </record>
+
+    <record id="view_fleetone_tickler_pivot" model="ir.ui.view"><field name="name">fleetone.vehicle.tickler.pivot</field><field name="model">fleetone.vehicle.tickler</field><field name="arch" type="xml"><pivot string="Tickler Analysis"><field name="vehicle_id" type="row"/><field name="state" type="col"/><field name="id" type="measure"/></pivot></field></record>
+    <record id="view_fleetone_tickler_graph" model="ir.ui.view"><field name="name">fleetone.vehicle.tickler.graph</field><field name="model">fleetone.vehicle.tickler</field><field name="arch" type="xml"><graph string="Tickler Analysis" type="bar"><field name="category_id"/><field name="state"/><field name="id" type="measure"/></graph></field></record>
+
+    <record id="view_fleetone_tickler_form" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.tickler.form</field><field name="model">fleetone.vehicle.tickler</field>
+        <field name="arch" type="xml"><form string="Unit Tickler">
+            <header>
+                <button name="action_open" type="object" string="Open" class="btn-primary" groups="fleetone_tickler.group_fleetone_tickler_user" invisible="state != 'draft'"/>
+                <button name="action_done" type="object" string="Resolve" class="btn-primary" groups="fleetone_tickler.group_fleetone_tickler_user" invisible="state not in ['draft','open']"/>
+                <button name="action_cancel" type="object" string="Cancel" groups="fleetone_tickler.group_fleetone_tickler_user" invisible="state not in ['draft','open']"/>
+                <button name="action_set_to_draft" type="object" string="Reopen to Draft" groups="fleetone_tickler.group_fleetone_tickler_manager" invisible="state not in ['done','cancelled']"/>
+                <field name="state" widget="statusbar" statusbar_visible="draft,open,done,cancelled"/>
+            </header>
+            <sheet>
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_vehicle" type="object" class="oe_stat_button" icon="fa-truck"><div class="o_stat_info"><span class="o_stat_text">Unit</span></div></button>
+                    <button name="action_view_repair_code" type="object" class="oe_stat_button" icon="fa-wrench"><div class="o_stat_info"><span class="o_stat_text">Repair Code</span></div></button>
+                    <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-history"><field name="event_count" widget="statinfo" string="History"/></button>
+                    <button name="action_open_source" type="object" class="oe_stat_button" icon="fa-external-link" invisible="not ref_model"><div class="o_stat_info"><span class="o_stat_text">Source</span></div></button>
+                </div>
+                <widget name="web_ribbon" text="OVERDUE" bg_color="text-bg-danger" invisible="status not in ['overdue','escalated']"/>
+                <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="What needs attention?"/></h1><div><field name="code" class="oe_inline" readonly="1"/> <field name="status" class="oe_inline" widget="badge"/></div></div>
+                <group>
+                    <group string="Unit &amp; Work Identity"><field name="company_id" readonly="code != 'New'"/><field name="vehicle_id" readonly="code != 'New'"/><field name="repair_code_id" readonly="code != 'New'"/><field name="category_id"/><field name="template_id"/></group>
+                    <group string="Control"><field name="tickler_type"/><field name="severity" widget="badge"/><field name="priority" widget="priority"/><field name="owner_id"/><field name="responsible_id"/><field name="active"/></group>
+                </group>
+                <group string="Due Control"><group><field name="due_date"/><field name="days_to_due" readonly="1"/></group><group><field name="lead_days"/><field name="start_warn_date" readonly="1"/><field name="escalation_days"/><field name="escalation_date" readonly="1"/></group></group>
+                <div class="oe_button_box mb-3" name="body_action_box">
+                    <button name="action_prepare_repair_package" type="object" string="Prepare Repair Handoff" class="btn btn-secondary" groups="fleetone_tickler.group_fleetone_tickler_user" invisible="state != 'open'"/>
+                    <button name="action_print_tickler" type="object" string="Print Tickler" class="btn btn-secondary"/>
+                </div>
+                <notebook>
+                    <page string="Finding"><group><field name="description" placeholder="Describe the non-essential maintenance issue, condition, location and observable symptoms..."/></group><field name="notes" placeholder="Additional notes, photographs can be attached through chatter..."/></page>
+                    <page string="Source / Traceability"><group><field name="ref_model"/><field name="ref_res_id"/><field name="done" readonly="1"/><field name="done_date" readonly="1"/></group></page>
+                    <page string="History"><field name="event_ids" readonly="1"><list create="0" delete="0" edit="0"><field name="event_datetime"/><field name="event_type" widget="badge"/><field name="actor_id"/><field name="note"/><field name="source_model" column_invisible="True"/><field name="source_reference" optional="show"/><button name="action_open_source" type="object" icon="fa-external-link" title="Open Source" invisible="not source_model"/></list></field></page>
+                </notebook>
+            </sheet><chatter/>
+        </form></field>
+    </record>
+
+    <record id="action_fleetone_ticklers" model="ir.actions.act_window"><field name="name">All Ticklers</field><field name="res_model">fleetone.vehicle.tickler</field><field name="view_mode">list,kanban,calendar,form,pivot,graph</field><field name="search_view_id" ref="view_fleetone_tickler_search"/></record>
+    <record id="action_fleetone_due_ticklers" model="ir.actions.act_window"><field name="name">Due Ticklers</field><field name="res_model">fleetone.vehicle.tickler</field><field name="view_mode">list,kanban,calendar,form</field><field name="domain">[('state','=','open'),('status','in',['due','overdue','escalated'])]</field><field name="search_view_id" ref="view_fleetone_tickler_search"/></record>
+    <record id="action_fleetone_tickler_attention" model="ir.actions.act_window"><field name="name">Attention Window</field><field name="res_model">fleetone.vehicle.tickler</field><field name="view_mode">list,kanban,calendar,form</field><field name="domain">[('state','=','open'),('status','in',['warning','due','overdue','escalated'])]</field><field name="search_view_id" ref="view_fleetone_tickler_search"/></record>
+    <record id="action_server_prepare_tickler_repair_package" model="ir.actions.server"><field name="name">Prepare Repair Handoff</field><field name="model_id" ref="model_fleetone_vehicle_tickler"/><field name="binding_model_id" ref="model_fleetone_vehicle_tickler"/><field name="binding_view_types">list</field><field name="state">code</field><field name="code">action = records.action_prepare_repair_package()</field></record>
+</odoo>
+

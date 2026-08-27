@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_document_form_inherit_fluid" model="ir.ui.view">
+        <field name="name">fleetone.document.form.inherit.fluid</field>
+        <field name="model">fleetone.document</field>
+        <field name="inherit_id" ref="fleetone_documents.view_fleetone_document_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='business_target']" position="inside">
+                <group string="Fluid Evidence" invisible="document_scope != 'fluid' and not fluid_ticket_id">
+                    <field name="fluid_ticket_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

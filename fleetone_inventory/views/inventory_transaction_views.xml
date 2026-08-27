@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_inventory_transaction_list" model="ir.ui.view">
+        <field name="name">fleetone.inventory.transaction.list</field>
+        <field name="model">fleetone.inventory.transaction</field>
+        <field name="arch" type="xml">
+            <list string="Inventory Transaction History" create="0" edit="0" delete="0">
+                <field name="transaction_date"/>
+                <field name="name"/>
+                <field name="transaction_type" widget="badge"/>
+                <field name="part_id"/>
+                <field name="location_from_id" optional="hide"/>
+                <field name="location_to_id" optional="hide"/>
+                <field name="quantity" sum="Net Quantity"/>
+                <field name="quantity_before" optional="hide"/>
+                <field name="quantity_after" optional="hide"/>
+                <field name="cost_before" optional="hide" groups="fleetone_inventory.group_fleetone_inventory_manager,fleetone_inventory.group_fleetone_inventory_auditor"/>
+                <field name="cost_after" optional="show" groups="fleetone_inventory.group_fleetone_inventory_manager,fleetone_inventory.group_fleetone_inventory_auditor"/>
+                <field name="unit_cost" optional="show" groups="fleetone_inventory.group_fleetone_inventory_manager,fleetone_inventory.group_fleetone_inventory_auditor"/>
+                <field name="transaction_value" optional="show" sum="Transaction Value" groups="fleetone_inventory.group_fleetone_inventory_manager,fleetone_inventory.group_fleetone_inventory_auditor"/>
+                <field name="vendor_id" optional="hide"/>
+                <field name="source_reference" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_inventory_transaction_search" model="ir.ui.view">
+        <field name="name">fleetone.inventory.transaction.search</field>
+        <field name="model">fleetone.inventory.transaction</field>
+        <field name="arch" type="xml">
+            <search string="Search Inventory Transactions">
+                <field name="name"/>
+                <field name="part_id"/>
+                <field name="location_from_id"/>
+                <field name="location_to_id"/>
+                <field name="vendor_id"/>
+                <field name="vehicle_id"/>
+                <field name="source_reference"/>
+                <filter name="adjustment" string="Adjustments" domain="[('transaction_type','=','adjustment')]"/>
+                <filter name="quick_receive" string="Quick Receipts" domain="[('transaction_type','=','quick_receive')]"/>
+                <filter name="returns" string="Vendor Returns" domain="[('transaction_type','=','return')]"/>
+                <group>
+                    <filter name="group_type" string="Type" context="{'group_by':'transaction_type'}"/>
+                    <filter name="group_part" string="Part" context="{'group_by':'part_id'}"/>
+                    <filter name="group_from" string="From Location" context="{'group_by':'location_from_id'}"/>
+                    <filter name="group_to" string="To Location" context="{'group_by':'location_to_id'}"/>
+                    <filter name="group_vendor" string="Supplier" context="{'group_by':'vendor_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by':'transaction_date:month'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_inventory_transaction_form" model="ir.ui.view">
+        <field name="name">fleetone.inventory.transaction.form</field>
+        <field name="model">fleetone.inventory.transaction</field>
+        <field name="arch" type="xml">
+            <form string="Inventory Transaction" create="0" edit="0" delete="0">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_part" type="object" class="oe_stat_button" icon="fa-cube"><div class="o_stat_info"><span class="o_stat_text">Part</span></div></button>
+                        <button name="action_open_picking" type="object" class="oe_stat_button" icon="fa-truck" invisible="not picking_id"><div class="o_stat_info"><span class="o_stat_text">Picking</span></div></button>
+                        <button name="action_open_stock_move" type="object" class="oe_stat_button" icon="fa-exchange" invisible="not stock_move_id"><div class="o_stat_info"><span class="o_stat_text">Stock Move</span></div></button>
+                    </div>
+                    <div class="oe_title"><label for="name"/><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Business Evidence">
+                            <field name="transaction_date"/>
+                            <field name="transaction_type" widget="badge"/>
+                            <field name="part_id"/>
+                            <field name="quantity"/>
+                            <field name="quantity_before"/>
+                            <field name="quantity_after"/>
+                        </group>
+                        <group string="Cost Evidence" groups="fleetone_inventory.group_fleetone_inventory_manager,fleetone_inventory.group_fleetone_inventory_auditor">
+                            <field name="cost_before"/>
+                            <field name="unit_cost"/>
+                            <field name="cost_after"/>
+                            <field name="transaction_value"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Movement Context"><field name="location_from_id"/><field name="location_to_id"/><field name="vendor_id"/><field name="vehicle_id"/><field name="company_id" groups="base.group_multi_company"/></group>
+                        <group string="Source Contract"><field name="source_model"/><field name="source_res_id"/><field name="source_reference"/><field name="picking_id"/><field name="stock_move_id"/></group>
+                    </group>
+                    <group string="Note"><field name="note" nolabel="1"/></group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_inventory_transaction" model="ir.actions.act_window">
+        <field name="name">Transaction History</field>
+        <field name="res_model">fleetone.inventory.transaction</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_inventory_transaction_search"/>
+        <field name="context">{'create': False}</field>
+    </record>
+</odoo>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_department_list" model="ir.ui.view">
+        <field name="name">fleetone.department.list</field>
+        <field name="model">fleetone.department</field>
+        <field name="arch" type="xml">
+            <list string="Departments" multi_edit="1" default_order="sequence, code, name">
+                <field name="sequence" widget="handle"/>
+                    <field name="code" optional="show"/>
+                    <field name="name" optional="show"/>
+                    <field name="department_type" optional="show"/>
+                    <field name="manager_id" optional="show"/>
+                    <field name="cost_center_code" optional="show"/>
+                    <field name="is_default" optional="hide"/>
+                    <field name="company_id" optional="hide"/>
+                    <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_department_form" model="ir.ui.view">
+        <field name="name">fleetone.department.form</field>
+        <field name="model">fleetone.department</field>
+        <field name="arch" type="xml">
+            <form string="Department">
+                <header>
+                    <button name="action_merge_master_code_wizard" type="object" string="Replace &amp; Delete" class="btn-secondary" groups="fleetone_base.group_fleetone_manager"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Department name"/></h1>
+                        <div class="o_row"><field name="code" placeholder="Code" class="oe_inline"/></div>
+                    </div>
+                    <group>
+                        <group string="Control">
+                            <field name="active"/>
+                            <field name="sequence"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Business Definition">
+                                    <field name="department_type"/>
+                                    <field name="manager_id"/>
+                                    <field name="cost_center_code"/>
+                                    <field name="is_default"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Business purpose, policy, and internal notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fleetone_department_search" model="ir.ui.view">
+        <field name="name">fleetone.department.search</field>
+        <field name="model">fleetone.department</field>
+        <field name="arch" type="xml">
+            <search string="Search Departments">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="department_type"/>
+                    <field name="manager_id"/>
+                    <field name="cost_center_code"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <separator/>
+                    <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+                    <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                    <filter name="filter_is_default" string="Is Default" domain="[('is_default', '=', True)]"/>
+                    <group>
+                        <filter name="group_department_type" string="Department Type" context="{'group_by': 'department_type'}"/>
+                        <filter name="group_manager_id" string="Manager Id" context="{'group_by': 'manager_id'}"/>
+                        <filter name="group_company_id" string="Company Id" context="{'group_by': 'company_id'}"/>
+                    </group>
+            </search>
+        </field>
+    </record>
+</odoo>

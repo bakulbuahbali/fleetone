@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Role scope: global roles or roles belonging to a company the user may access. -->
+        <record id="rule_fleetone_security_role_admin" model="ir.rule">
+            <field name="name">FleetOne Security Role - Security Admin Scope</field>
+            <field name="model_id" ref="model_fleetone_security_role"/>
+            <field name="domain_force">['|','|',('is_global','=',True),('company_id','in',company_ids),('allowed_company_ids','in',company_ids)]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_security.group_fleetone_security_admin'))]"/>
+        </record>
+        <record id="rule_fleetone_security_role_manager" model="ir.rule">
+            <field name="name">FleetOne Security Role - Manager Scope</field>
+            <field name="model_id" ref="model_fleetone_security_role"/>
+            <field name="domain_force">['|','|',('is_global','=',True),('company_id','in',company_ids),('allowed_company_ids','in',company_ids)]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_security.group_fleetone_security_manager'))]"/>
+        </record>
+        <record id="rule_fleetone_security_role_auditor" model="ir.rule">
+            <field name="name">FleetOne Security Role - Auditor Scope</field>
+            <field name="model_id" ref="model_fleetone_security_role"/>
+            <field name="domain_force">['|','|',('is_global','=',True),('company_id','in',company_ids),('allowed_company_ids','in',company_ids)]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_security.group_fleetone_security_auditor'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_fleetone_security_role_line_admin" model="ir.rule">
+            <field name="name">FleetOne Security Role Line - Security Admin Scope</field>
+            <field name="model_id" ref="model_fleetone_security_role_line"/>
+            <field name="domain_force">['|','|',('role_id.is_global','=',True),('role_id.company_id','in',company_ids),('role_id.allowed_company_ids','in',company_ids)]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_security.group_fleetone_security_admin'))]"/>
+        </record>
+        <record id="rule_fleetone_security_role_line_manager" model="ir.rule">
+            <field name="name">FleetOne Security Role Line - Manager Scope</field>
+            <field name="model_id" ref="model_fleetone_security_role_line"/>
+            <field name="domain_force">['|','|',('role_id.is_global','=',True),('role_id.company_id','in',company_ids),('role_id.allowed_company_ids','in',company_ids)]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_security.group_fleetone_security_manager'))]"/>
+        </record>
+        <record id="rule_fleetone_security_role_line_auditor" model="ir.rule">
+            <field name="name">FleetOne Security Role Line - Auditor Scope</field>
+            <field name="model_id" ref="model_fleetone_security_role_line"/>
+            <field name="domain_force">['|','|',('role_id.is_global','=',True),('role_id.company_id','in',company_ids),('role_id.allowed_company_ids','in',company_ids)]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_security.group_fleetone_security_auditor'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_fleetone_security_access_review_admin" model="ir.rule">
+            <field name="name">FleetOne Access Review - Security Admin Company</field>
+            <field name="model_id" ref="model_fleetone_security_access_review"/>
+            <field name="domain_force">[('company_id','in',company_ids)]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_security.group_fleetone_security_admin'))]"/>
+        </record>
+        <record id="rule_fleetone_security_access_review_manager" model="ir.rule">
+            <field name="name">FleetOne Access Review - Manager Company</field>
+            <field name="model_id" ref="model_fleetone_security_access_review"/>
+            <field name="domain_force">[('company_id','in',company_ids)]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_security.group_fleetone_security_manager'))]"/>
+        </record>
+        <record id="rule_fleetone_security_access_review_auditor" model="ir.rule">
+            <field name="name">FleetOne Access Review - Auditor Company</field>
+            <field name="model_id" ref="model_fleetone_security_access_review"/>
+            <field name="domain_force">[('company_id','in',company_ids)]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_security.group_fleetone_security_auditor'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_fleetone_security_access_review_line_admin" model="ir.rule">
+            <field name="name">FleetOne Access Review Line - Security Admin Company</field>
+            <field name="model_id" ref="model_fleetone_security_access_review_line"/>
+            <field name="domain_force">[('company_id','in',company_ids)]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_security.group_fleetone_security_admin'))]"/>
+        </record>
+        <record id="rule_fleetone_security_access_review_line_manager" model="ir.rule">
+            <field name="name">FleetOne Access Review Line - Manager Company</field>
+            <field name="model_id" ref="model_fleetone_security_access_review_line"/>
+            <field name="domain_force">[('company_id','in',company_ids)]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_security.group_fleetone_security_manager'))]"/>
+        </record>
+        <record id="rule_fleetone_security_access_review_line_auditor" model="ir.rule">
+            <field name="name">FleetOne Access Review Line - Auditor Company</field>
+            <field name="model_id" ref="model_fleetone_security_access_review_line"/>
+            <field name="domain_force">[('company_id','in',company_ids)]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_security.group_fleetone_security_auditor'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_fleetone_security_audit_log_admin" model="ir.rule">
+            <field name="name">FleetOne Security Audit Log - Security Admin Company</field>
+            <field name="model_id" ref="model_fleetone_security_audit_log"/>
+            <field name="domain_force">['|',('company_id','=',False),('company_id','in',company_ids)]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_security.group_fleetone_security_admin'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_security_audit_log_manager" model="ir.rule">
+            <field name="name">FleetOne Security Audit Log - Manager Company</field>
+            <field name="model_id" ref="model_fleetone_security_audit_log"/>
+            <field name="domain_force">['|',('company_id','=',False),('company_id','in',company_ids)]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_security.group_fleetone_security_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_fleetone_security_audit_log_auditor" model="ir.rule">
+            <field name="name">FleetOne Security Audit Log - Auditor Company</field>
+            <field name="model_id" ref="model_fleetone_security_audit_log"/>
+            <field name="domain_force">['|',('company_id','=',False),('company_id','in',company_ids)]</field>
+            <field name="groups" eval="[Command.link(ref('fleetone_security.group_fleetone_security_auditor'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+    </data>
+</odoo>

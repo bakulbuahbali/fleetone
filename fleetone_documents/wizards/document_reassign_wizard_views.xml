@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_document_reassign_wizard_form" model="ir.ui.view">
+        <field name="name">fleetone.document.reassign.wizard.form</field>
+        <field name="model">fleetone.document.reassign.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reassign Document">
+                <group>
+                    <field name="document_id"/>
+                    <field name="target_kind"/>
+                    <field name="vehicle_id" invisible="target_kind != 'vehicle'" required="target_kind == 'vehicle'"/>
+                    <field name="driver_profile_id" invisible="target_kind != 'driver'" required="target_kind == 'driver'"/>
+                    <field name="component_id" invisible="target_kind != 'component'" required="target_kind == 'component'"/>
+                    <field name="driver_license_id" invisible="target_kind != 'driver_license'" required="target_kind == 'driver_license'"/>
+                    <field name="driver_certification_id" invisible="target_kind != 'driver_certification'" required="target_kind == 'driver_certification'"/>
+                    <field name="driver_medical_id" invisible="target_kind != 'driver_medical'" required="target_kind == 'driver_medical'"/>
+                    <field name="driver_training_id" invisible="target_kind != 'driver_training'" required="target_kind == 'driver_training'"/>
+                    <field name="unit_license_id" invisible="target_kind != 'unit_license'" required="target_kind == 'unit_license'"/>
+                    <field name="vehicle_license_id" invisible="target_kind != 'vehicle_license'" required="target_kind == 'vehicle_license'"/>
+                    <field name="permit_id" invisible="target_kind != 'permit'" required="target_kind == 'permit'"/>
+                    <field name="stock_picking_id" invisible="target_kind != 'stock_picking'" required="target_kind == 'stock_picking'"/>
+                    <field name="partner_id" invisible="target_kind != 'partner'" required="target_kind == 'partner'"/>
+                    <field name="reason" placeholder="Why is this document being reassigned?"/>
+                </group>
+                <footer>
+                    <button name="action_reassign" type="object" string="Reassign"
+                            class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_document_reassign_wizard" model="ir.actions.act_window">
+        <field name="name">Reassign Document</field>
+        <field name="res_model">fleetone.document.reassign.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

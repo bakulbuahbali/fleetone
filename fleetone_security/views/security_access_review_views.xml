@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_security_access_review_list" model="ir.ui.view">
+        <field name="name">fleetone.security.access.review.list</field>
+        <field name="model">fleetone.security.access.review</field>
+        <field name="arch" type="xml">
+            <list string="Access Reviews" decoration-success="state == 'done'" decoration-muted="state == 'cancelled'">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="review_type"/>
+                <field name="scope_type" optional="show"/>
+                <field name="reviewer_id" widget="many2one_avatar_user"/>
+                <field name="date_start"/>
+                <field name="date_end" optional="show"/>
+                <field name="count_required_changes" string="Changes"/>
+                <field name="progress_percent" widget="progressbar"/>
+                <field name="severity_overall" widget="badge" optional="show"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_security_access_review_form" model="ir.ui.view">
+        <field name="name">fleetone.security.access.review.form</field>
+        <field name="model">fleetone.security.access.review</field>
+        <field name="arch" type="xml">
+            <form string="Security Access Review">
+                <header>
+                    <button name="action_prepare_lines" type="object" string="Prepare / Refresh Lines"
+                            class="btn-secondary" invisible="state not in ['draft','in_progress']"
+                            groups="fleetone_security.group_fleetone_security_manager"/>
+                    <button name="action_start" type="object" string="Start Review"
+                            class="btn-primary" invisible="state != 'draft'"
+                            groups="fleetone_security.group_fleetone_security_manager"/>
+                    <button name="action_done" type="object" string="Complete"
+                            class="btn-primary" invisible="state != 'in_progress'"
+                            groups="fleetone_security.group_fleetone_security_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ['done','cancelled']"
+                            groups="fleetone_security.group_fleetone_security_manager"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state == 'draft'"
+                            groups="fleetone_security.group_fleetone_security_admin"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,done,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_lines" type="object" class="oe_stat_button"
+                                icon="fa-list" groups="fleetone_security.group_fleetone_security_auditor">
+                            <field name="total_lines" widget="statinfo" string="Review Lines"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                        <div class="o_row">
+                            <field name="code" readonly="1"/>
+                            <field name="review_type" widget="badge"/>
+                            <field name="severity_overall" widget="badge"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group string="Ownership">
+                            <field name="company_id"/>
+                            <field name="reviewer_id"/>
+                            <field name="requested_by_id"/>
+                        </group>
+                        <group string="Period">
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="scope_type"/>
+                        </group>
+                    </group>
+
+                    <group string="Scope" invisible="scope_type not in ['specific_users','roles','groups']">
+                        <field name="user_ids" widget="many2many_avatar_user" invisible="scope_type != 'specific_users'"/>
+                        <field name="role_ids" widget="many2many_tags" invisible="scope_type != 'roles'"/>
+                        <field name="group_ids" widget="many2many_tags" invisible="scope_type != 'groups'"/>
+                    </group>
+
+                    <group string="Progress">
+                        <field name="total_users" readonly="1"/>
+                        <field name="total_lines" readonly="1"/>
+                        <field name="count_required_changes" readonly="1"/>
+                        <field name="count_completed_changes" readonly="1"/>
+                        <field name="progress_percent" widget="progressbar" readonly="1"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Review Lines" name="review_lines">
+                            <field name="line_ids" context="{'default_review_id': id}">
+                                <list editable="bottom" create="0" delete="0"
+                                      decoration-warning="needs_change and status != 'applied'"
+                                      decoration-success="status in ['applied','no_change_required']">
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                    <field name="needs_change"/>
+                                    <field name="issue_type"/>
+                                    <field name="status" widget="badge"/>
+                                    <field name="recommended_role_ids" widget="many2many_tags" optional="show"/>
+                                    <field name="reviewer_comment" optional="hide"/>
+                                    <field name="last_action_date" optional="hide"/>
+                                    <button name="action_mark_no_change" type="object" icon="fa-check"
+                                            title="No Change Required"
+                                            invisible="parent.state not in ['draft','in_progress'] or status == 'applied'"
+                                            groups="fleetone_security.group_fleetone_security_manager"/>
+                                    <button name="action_mark_need_change" type="object" icon="fa-exclamation-triangle"
+                                            title="Needs Change"
+                                            invisible="parent.state not in ['draft','in_progress'] or status == 'applied'"
+                                            groups="fleetone_security.group_fleetone_security_manager"/>
+                                    <button name="action_apply_recommended_changes" type="object" icon="fa-shield"
+                                            title="Apply Recommended Roles"
+                                            invisible="parent.state != 'in_progress' or status != 'approved'"
+                                            groups="fleetone_security.group_fleetone_security_manager"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Result &amp; Notes" name="results">
+                            <group>
+                                <field name="notes"/>
+                                <field name="result_summary"/>
+                            </group>
+                        </page>
+                        <page string="Snapshot Metadata" name="snapshot">
+                            <field name="snapshot_metadata" readonly="1" nolabel="1"/>
+                        </page>
+                    </notebook>
+                    <chatter/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fleetone_security_access_review_search" model="ir.ui.view">
+        <field name="name">fleetone.security.access.review.search</field>
+        <field name="model">fleetone.security.access.review</field>
+        <field name="arch" type="xml">
+            <search string="Access Reviews">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="reviewer_id"/>
+                <field name="review_type"/>
+                <field name="scope_type"/>
+                <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
+                <filter name="in_progress" string="In Progress" domain="[('state','=','in_progress')]"/>
+                <filter name="done" string="Completed" domain="[('state','=','done')]"/>
+                <filter name="needs_changes" string="Has Required Changes" domain="[('line_ids.needs_change','=',True)]"/>
+                <separator/>
+                <filter name="my_reviews" string="My Reviews" domain="[('reviewer_id','=',uid)]"/>
+                <group>
+                    <filter name="groupby_company" string="Company" context="{'group_by':'company_id'}"/>
+                    <filter name="groupby_state" string="Status" context="{'group_by':'state'}"/>
+                    <filter name="groupby_type" string="Review Type" context="{'group_by':'review_type'}"/>
+                    <filter name="groupby_reviewer" string="Reviewer" context="{'group_by':'reviewer_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_security_access_review_line_list" model="ir.ui.view">
+        <field name="name">fleetone.security.access.review.line.list</field>
+        <field name="model">fleetone.security.access.review.line</field>
+        <field name="arch" type="xml">
+            <list string="Access Review Lines" create="0"
+                  decoration-warning="needs_change and status != 'applied'"
+                  decoration-success="status in ['applied','no_change_required']">
+                <field name="review_id"/>
+                <field name="company_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="needs_change"/>
+                <field name="issue_type"/>
+                <field name="recommended_role_ids" widget="many2many_tags"/>
+                <field name="status" widget="badge"/>
+                <field name="last_action_by" widget="many2one_avatar_user" optional="hide"/>
+                <field name="last_action_date" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_security_access_review_line_form" model="ir.ui.view">
+        <field name="name">fleetone.security.access.review.line.form</field>
+        <field name="model">fleetone.security.access.review.line</field>
+        <field name="arch" type="xml">
+            <form string="Access Review Line" create="0">
+                <header>
+                    <button name="action_mark_no_change" type="object" string="No Change Required"
+                            class="btn-secondary" invisible="review_id.state not in ['draft','in_progress'] or status == 'applied'"
+                            groups="fleetone_security.group_fleetone_security_manager"/>
+                    <button name="action_mark_need_change" type="object" string="Needs Change"
+                            class="btn-secondary" invisible="review_id.state not in ['draft','in_progress'] or status == 'applied'"
+                            groups="fleetone_security.group_fleetone_security_manager"/>
+                    <button name="action_apply_recommended_changes" type="object" string="Apply Recommended Roles"
+                            class="btn-primary" invisible="review_id.state != 'in_progress' or status != 'approved'"
+                            groups="fleetone_security.group_fleetone_security_manager"/>
+                    <field name="status" widget="statusbar" statusbar_visible="pending,approved,applied,no_change_required"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="review_id"/>
+                            <field name="company_id" readonly="1"/>
+                            <field name="user_id"/>
+                            <field name="needs_change"/>
+                            <field name="issue_type"/>
+                        </group>
+                        <group>
+                            <field name="last_action_by" readonly="1"/>
+                            <field name="last_action_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Recommendation">
+                            <field name="recommended_role_ids" widget="many2many_tags"/>
+                            <field name="recommended_group_ids" widget="many2many_tags"/>
+                            <field name="reviewer_comment"/>
+                        </page>
+                        <page string="Snapshot">
+                            <group>
+                                <field name="snapshot_role_ids" widget="many2many_tags" readonly="1"/>
+                                <field name="snapshot_group_ids" widget="many2many_tags" readonly="1"/>
+                            </group>
+                            <field name="snapshot_json" readonly="1" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fleetone_security_access_review_line_search" model="ir.ui.view">
+        <field name="name">fleetone.security.access.review.line.search</field>
+        <field name="model">fleetone.security.access.review.line</field>
+        <field name="arch" type="xml">
+            <search string="Access Review Lines">
+                <field name="review_id"/>
+                <field name="user_id"/>
+                <field name="company_id"/>
+                <field name="issue_type"/>
+                <field name="status"/>
+                <filter name="needs_change" string="Needs Change" domain="[('needs_change','=',True)]"/>
+                <filter name="pending" string="Pending" domain="[('status','=','pending')]"/>
+                <filter name="approved" string="Approved to Apply" domain="[('status','=','approved')]"/>
+                <group>
+                    <filter name="groupby_review" string="Review" context="{'group_by':'review_id'}"/>
+                    <filter name="groupby_company" string="Company" context="{'group_by':'company_id'}"/>
+                    <filter name="groupby_status" string="Status" context="{'group_by':'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_fleetone_security_access_review_line" model="ir.actions.act_window">
+        <field name="name">Access Review Lines</field>
+        <field name="res_model">fleetone.security.access.review.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_security_access_review_line_search"/>
+    </record>
+</odoo>

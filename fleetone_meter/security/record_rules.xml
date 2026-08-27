@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_meter_company" model="ir.rule">
+        <field name="name">FleetOne Meter - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_vehicle_meter"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_meter.group_fleetone_meter_viewer')), (4, ref('fleetone_meter.group_fleetone_meter_user'))]"/>
+    </record>
+    <record id="rule_meter_reading_company" model="ir.rule">
+        <field name="name">FleetOne Meter Reading - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_vehicle_meter_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_meter.group_fleetone_meter_viewer')), (4, ref('fleetone_meter.group_fleetone_meter_user'))]"/>
+    </record>
+    <record id="rule_meter_replacement_company" model="ir.rule">
+        <field name="name">FleetOne Meter Replacement - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_meter_replacement"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_meter.group_fleetone_meter_viewer')), (4, ref('fleetone_meter.group_fleetone_meter_user'))]"/>
+    </record>
+    <record id="rule_meter_rule_company" model="ir.rule">
+        <field name="name">FleetOne Meter Rule - allowed companies</field>
+        <field name="model_id" ref="model_fleetone_meter_rule"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_meter.group_fleetone_meter_viewer')), (4, ref('fleetone_meter.group_fleetone_meter_user'))]"/>
+    </record>
+</odoo>

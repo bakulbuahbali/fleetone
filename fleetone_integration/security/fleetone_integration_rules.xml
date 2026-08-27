@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="rule_integration_provider_company" model="ir.rule">
+    <field name="name">Integration Provider: Allowed Companies</field>
+    <field name="model_id" ref="model_fleetone_integration_provider"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+    <field name="groups" eval="[(4,ref('fleetone_integration.group_fleetone_integration_viewer'))]"/>
+  </record>
+  <record id="rule_integration_channel_company" model="ir.rule">
+    <field name="name">Integration Channel: Allowed Companies</field>
+    <field name="model_id" ref="model_fleetone_integration_channel"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+    <field name="groups" eval="[(4,ref('fleetone_integration.group_fleetone_integration_viewer'))]"/>
+  </record>
+  <record id="rule_integration_mapping_company" model="ir.rule">
+    <field name="name">Integration Mapping: Allowed Companies</field>
+    <field name="model_id" ref="model_fleetone_integration_mapping"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+    <field name="groups" eval="[(4,ref('fleetone_integration.group_fleetone_integration_viewer'))]"/>
+  </record>
+  <record id="rule_integration_mapping_line_company" model="ir.rule">
+    <field name="name">Integration Mapping Line: Allowed Companies</field>
+    <field name="model_id" ref="model_fleetone_integration_mapping_line"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+    <field name="groups" eval="[(4,ref('fleetone_integration.group_fleetone_integration_viewer'))]"/>
+  </record>
+  <record id="rule_integration_event_company" model="ir.rule">
+    <field name="name">Integration Event: Allowed Companies</field>
+    <field name="model_id" ref="model_fleetone_integration_event"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+    <field name="groups" eval="[(4,ref('fleetone_integration.group_fleetone_integration_viewer'))]"/>
+  </record>
+  <record id="rule_integration_attempt_company" model="ir.rule">
+    <field name="name">Integration Attempt: Allowed Companies</field>
+    <field name="model_id" ref="model_fleetone_integration_attempt"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+    <field name="groups" eval="[(4,ref('fleetone_integration.group_fleetone_integration_viewer'))]"/>
+  </record>
+  <record id="rule_integration_telemetry_device_company" model="ir.rule">
+    <field name="name">Integration Telemetry Device: Allowed Companies</field>
+    <field name="model_id" ref="model_fleetone_integration_telemetry_device"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+    <field name="groups" eval="[(4,ref('fleetone_integration.group_fleetone_integration_viewer'))]"/>
+  </record>
+  <record id="rule_integration_telemetry_message_company" model="ir.rule">
+    <field name="name">Integration Telemetry Message: Allowed Companies</field>
+    <field name="model_id" ref="model_fleetone_integration_telemetry_message"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+    <field name="groups" eval="[(4,ref('fleetone_integration.group_fleetone_integration_viewer'))]"/>
+  </record>
+  <record id="rule_integration_sync_profile_company" model="ir.rule">
+    <field name="name">Integration Sync Profile: Allowed Companies</field>
+    <field name="model_id" ref="model_fleetone_integration_sync_profile"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+    <field name="groups" eval="[(4,ref('fleetone_integration.group_fleetone_integration_viewer'))]"/>
+  </record>
+  <record id="rule_integration_sync_run_company" model="ir.rule">
+    <field name="name">Integration Sync Run: Allowed Companies</field>
+    <field name="model_id" ref="model_fleetone_integration_sync_run"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+    <field name="groups" eval="[(4,ref('fleetone_integration.group_fleetone_integration_viewer'))]"/>
+  </record>
+</odoo>

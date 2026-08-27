@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_meter_replacement_form_inherit_pm" model="ir.ui.view">
+        <field name="name">fleetone.meter.replacement.form.inherit.pm</field>
+        <field name="model">fleetone.meter.replacement</field>
+        <field name="inherit_id" ref="fleetone_meter.view_fleetone_meter_replacement_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_pm_schedules" type="object" class="oe_stat_button" icon="fa-calendar" groups="fleetone_pm.group_fleetone_pm_viewer">
+                    <field name="pm_schedule_count" widget="statinfo" string="PM Schedules"/>
+                </button>
+            </xpath>
+            <xpath expr="//group[field[@name='carry_pm_schedules_requested']]" position="after">
+                <group string="PM Continuity" groups="fleetone_pm.group_fleetone_pm_viewer">
+                    <field name="pm_continuity_note" readonly="1"/>
+                    <button name="action_sync_pm_schedules" type="object" string="Check PM Continuity" class="btn-secondary" groups="fleetone_pm.group_fleetone_pm_manager" invisible="not carry_pm_schedules_requested"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

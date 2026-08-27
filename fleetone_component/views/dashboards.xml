@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+
+        <!-- =========================================================
+             Reporting Actions
+             Depends on views/search_views.xml
+             ========================================================= -->
+
+        <record id="fleetone_component_action_failure_analysis" model="ir.actions.act_window">
+            <field name="name">Failure Analysis</field>
+            <field name="res_model">fleetone.component.event</field>
+            <field name="view_mode">pivot,graph,list,form</field>
+            <field name="search_view_id" ref="fleetone_component.fleetone_component_event_analysis_search"/>
+            <field name="domain">[('event_type', '=', 'failure')]</field>
+            <field name="context">{'search_default_filter_failure': 1}</field>
+            <field name="help" type="html">
+                <p>Analyze failure events by template, registry, vehicle, and company.</p>
+            </field>
+        </record>
+
+        <record id="fleetone_component_action_component_cost_analysis" model="ir.actions.act_window">
+            <field name="name">Component Cost Analysis</field>
+            <field name="res_model">fleetone.component.event</field>
+            <field name="view_mode">pivot,graph,list,form</field>
+            <field name="search_view_id" ref="fleetone_component.fleetone_component_event_analysis_search"/>
+            <field name="domain">[('total_cost', '&gt;', 0)]</field>
+            <field name="context">{'search_default_filter_with_cost': 1}</field>
+            <field name="help" type="html">
+                <p>Analyze parts, labor, other cost, and total cost by component event.</p>
+            </field>
+        </record>
+
+        <record id="fleetone_component_action_registry_lifecycle_analysis" model="ir.actions.act_window">
+            <field name="name">Registry Lifecycle Analysis</field>
+            <field name="res_model">fleetone.component.registry</field>
+            <field name="view_mode">pivot,graph,list,form</field>
+            <field name="search_view_id" ref="fleetone_component.fleetone_component_registry_analysis_search"/>
+            <field name="help" type="html">
+                <p>Analyze installed, removed, scrapped, usage, and warranty lifecycle by registry.</p>
+            </field>
+        </record>
+
+        <record id="fleetone_component_action_warranty_analysis" model="ir.actions.act_window">
+            <field name="name">Warranty Analysis</field>
+            <field name="res_model">fleetone.component.registry</field>
+            <field name="view_mode">pivot,graph,list,form</field>
+            <field name="search_view_id" ref="fleetone_component.fleetone_component_registry_analysis_search"/>
+            <field name="domain">[('warranty_status', 'in', ['in_warranty', 'expired'])]</field>
+            <field name="context">{'search_default_filter_in_warranty': 1}</field>
+            <field name="help" type="html">
+                <p>Analyze in-warranty and expired component registries.</p>
+            </field>
+        </record>
+
+        <record id="fleetone_component_action_meter_analysis" model="ir.actions.act_window">
+            <field name="name">Meter Analysis</field>
+            <field name="res_model">fleetone.component.meter</field>
+            <field name="view_mode">pivot,graph,list,form</field>
+            <field name="search_view_id" ref="fleetone_component.fleetone_component_meter_analysis_search"/>
+            <field name="help" type="html">
+                <p>Analyze component meter readings, source, delta, and usage trends.</p>
+            </field>
+        </record>
+
+        <record id="fleetone_component_action_attachment_analysis" model="ir.actions.act_window">
+            <field name="name">Attachment Analysis</field>
+            <field name="res_model">fleetone.component.attachment</field>
+            <field name="view_mode">pivot,graph,list,form</field>
+            <field name="search_view_id" ref="fleetone_component.fleetone_component_attachment_analysis_search"/>
+            <field name="help" type="html">
+                <p>Analyze component documents by type, date, registry, template, vehicle, and file size.</p>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             Reporting Menu
+             ========================================================= -->
+
+        <menuitem id="menu_fleetone_component_reporting"
+                  name="Reporting"
+                  parent="fleetone_base.menu_fleetone_root"
+                  sequence="110"/>
+
+        <menuitem id="menu_fleetone_component_failure_analysis"
+                  name="Failure Analysis"
+                  parent="menu_fleetone_component_reporting"
+                  action="fleetone_component_action_failure_analysis"
+                  sequence="10"/>
+
+        <menuitem id="menu_fleetone_component_cost_analysis"
+                  name="Cost Analysis"
+                  parent="menu_fleetone_component_reporting"
+                  action="fleetone_component_action_component_cost_analysis"
+                  sequence="20"/>
+
+        <menuitem id="menu_fleetone_component_registry_analysis"
+                  name="Registry Lifecycle Analysis"
+                  parent="menu_fleetone_component_reporting"
+                  action="fleetone_component_action_registry_lifecycle_analysis"
+                  sequence="30"/>
+
+        <menuitem id="menu_fleetone_component_warranty_analysis"
+                  name="Warranty Analysis"
+                  parent="menu_fleetone_component_reporting"
+                  action="fleetone_component_action_warranty_analysis"
+                  sequence="40"/>
+
+        <menuitem id="menu_fleetone_component_meter_analysis"
+                  name="Meter Analysis"
+                  parent="menu_fleetone_component_reporting"
+                  action="fleetone_component_action_meter_analysis"
+                  sequence="50"/>
+
+        <menuitem id="menu_fleetone_component_attachment_analysis"
+                  name="Attachment Analysis"
+                  parent="menu_fleetone_component_reporting"
+                  action="fleetone_component_action_attachment_analysis"
+                  sequence="60"/>
+
+    </data>
+
+</odoo>

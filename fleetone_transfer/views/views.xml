@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Legacy scaffold filename retained for traceability. Canonical views are
+         defined in transfer_views.xml and stock_picking_views.xml. -->
+</odoo>

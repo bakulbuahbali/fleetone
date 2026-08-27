@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_recall_select_units_wizard_form" model="ir.ui.view">
+    <field name="name">fleetone.recall.select.units.wizard.form</field>
+    <field name="model">fleetone.recall.select.units.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Select Recall Units">
+        <group>
+          <group string="Campaign">
+            <field name="campaign_id"/>
+            <field name="company_id" groups="base.group_multi_company"/>
+            <field name="manufacturer_id"/>
+            <field name="model_id"/>
+          </group>
+          <group string="Optional Filters">
+            <field name="class_id"/>
+            <field name="department_id"/>
+            <field name="location_id"/>
+            <field name="planned_date"/>
+            <field name="eligible_count" readonly="1"/>
+          </group>
+        </group>
+        <field name="eligible_vehicle_ids" invisible="1"/>
+        <group string="Units">
+          <field name="vehicle_ids" widget="many2many_tags"
+                 options="{'no_create': True, 'no_create_edit': True}"
+                 placeholder="Select eligible FleetOne Units..."/>
+        </group>
+        <footer>
+          <button name="action_select_all_eligible" type="object" string="Select All Eligible" class="btn-secondary"/>
+          <button name="action_add_units" type="object" string="Add Selected Units" class="btn-primary"/>
+          <button string="Cancel" special="cancel" class="btn-secondary"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

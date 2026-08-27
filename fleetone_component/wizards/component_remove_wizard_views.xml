@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_component_remove_wizard_form" model="ir.ui.view">
+        <field name="name">fleetone.component.remove.wizard.form</field>
+        <field name="model">fleetone.component.remove.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Remove Component">
+                <group>
+                    <group>
+                        <field name="registry_id"/>
+                        <field name="vehicle_id"/>
+                        <field name="remove_date"/>
+                    </group>
+                    <group string="Removal Snapshot">
+                        <field name="odometer_km"/>
+                        <field name="hour_meter"/>
+                        <field name="condition"/>
+                    </group>
+                </group>
+                <group><field name="reason"/><field name="note"/></group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Remove Component" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_component_remove_wizard" model="ir.actions.act_window">
+        <field name="name">Remove Component</field>
+        <field name="res_model">fleetone.component.remove.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

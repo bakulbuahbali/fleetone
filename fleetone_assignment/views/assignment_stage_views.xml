@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_assignment_stage_search" model="ir.ui.view">
+        <field name="name">fleetone.assignment.stage.search</field>
+        <field name="model">fleetone.assignment.stage</field>
+        <field name="arch" type="xml">
+            <search string="Assignment Stages">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="state_key"/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_state" string="Workflow State" context="{'group_by': 'state_key'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_assignment_stage_list" model="ir.ui.view">
+        <field name="name">fleetone.assignment.stage.list</field>
+        <field name="model">fleetone.assignment.stage</field>
+        <field name="arch" type="xml">
+            <list string="Assignment Stages" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="state_key" widget="badge"/>
+                <field name="fold"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_assignment_stage_form" model="ir.ui.view">
+        <field name="name">fleetone.assignment.stage.form</field>
+        <field name="model">fleetone.assignment.stage</field>
+        <field name="arch" type="xml">
+            <form string="Assignment Stage">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="state_key"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="fold"/>
+                            <field name="active"/>
+                            <field name="color"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_assignment_stage" model="ir.actions.act_window">
+        <field name="name">Assignment Stages</field>
+        <field name="res_model">fleetone.assignment.stage</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_assignment_stage_search"/>
+    </record>
+</odoo>
+

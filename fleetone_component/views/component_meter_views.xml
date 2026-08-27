@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+
+        <!-- =========================================================
+             Form View
+             ========================================================= -->
+        <record id="fleetone_component_meter_view_form" model="ir.ui.view">
+            <field name="name">fleetone.component.meter.view.form</field>
+            <field name="model">fleetone.component.meter</field>
+            <field name="arch" type="xml">
+                <form string="Component Meter Reading">
+                    <sheet>
+
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_registry"
+                                    type="object"
+                                    class="oe_stat_button"
+                                    icon="fa-cube"
+                                    string="Registry"/>
+                            <button name="action_view_vehicle"
+                                    type="object"
+                                    class="oe_stat_button"
+                                    icon="fa-truck"
+                                    string="Vehicle"/>
+                        </div>
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group>
+                                <field name="active"/>
+                                <field name="name"/>
+                                <field name="company_id"/>
+                                <field name="registry_id"/>
+                                <field name="template_id" readonly="1"/>
+                                <field name="vehicle_id" readonly="1"/>
+                                <field name="state" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="meter_type"/>
+                                <field name="meter_label"/>
+                                <field name="unit" readonly="1"/>
+                                <field name="reading_date"/>
+                                <field name="value"/>
+                                <field name="is_reset"/>
+                                <field name="source"/>
+                                <field name="user_id"/>
+                            </group>
+                        </group>
+
+                        <group>
+                            <group string="Computed Values">
+                                <field name="previous_value" readonly="1"/>
+                                <field name="delta_value" readonly="1"/>
+                            </group>
+                            <group string="Links">
+                                <field name="linked_document_ref"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page name="notes" string="Notes">
+                                <field name="note"/>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             List View
+             ========================================================= -->
+        <record id="fleetone_component_meter_view_list" model="ir.ui.view">
+            <field name="name">fleetone.component.meter.view.list</field>
+            <field name="model">fleetone.component.meter</field>
+            <field name="arch" type="xml">
+                <list string="Component Meter Readings" default_order="reading_date desc, id desc">
+                    <field name="name"/>
+                    <field name="reading_date"/>
+                    <field name="registry_id"/>
+                    <field name="template_id"/>
+                    <field name="vehicle_id"/>
+                    <field name="meter_type"/>
+                    <field name="unit"/>
+                    <field name="value"/>
+                    <field name="previous_value" optional="hide"/>
+                    <field name="delta_value"/>
+                    <field name="source"/>
+                    <field name="state"/>
+                    <field name="user_id" optional="hide"/>
+                    <field name="active" optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             Search View
+             ========================================================= -->
+        <record id="fleetone_component_meter_view_search" model="ir.ui.view">
+            <field name="name">fleetone.component.meter.view.search</field>
+            <field name="model">fleetone.component.meter</field>
+            <field name="arch" type="xml">
+                <search string="Search Component Meter Readings">
+                    <field name="name"/>
+                    <field name="registry_id"/>
+                    <field name="template_id"/>
+                    <field name="vehicle_id"/>
+                    <field name="meter_type"/>
+                    <field name="source"/>
+                    <separator/>
+                    <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+                    <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                    <filter name="filter_reset" string="Meter Reset" domain="[('is_reset', '=', True)]"/>
+                    <filter name="filter_km" string="Kilometers" domain="[('meter_type', '=', 'km')]"/>
+                    <filter name="filter_hours" string="Hours" domain="[('meter_type', '=', 'hours')]"/>
+                    <filter name="filter_cycles" string="Cycles" domain="[('meter_type', '=', 'cycles')]"/>
+                    <filter name="filter_manual" string="Manual Input" domain="[('source', '=', 'manual')]"/>
+                    <filter name="filter_telematics" string="Telematics" domain="[('source', '=', 'telematics')]"/>
+                    <group>
+                        <filter name="group_by_registry" string="Registry" context="{'group_by': 'registry_id'}"/>
+                        <filter name="group_by_template" string="Template" context="{'group_by': 'template_id'}"/>
+                        <filter name="group_by_vehicle" string="Vehicle" context="{'group_by': 'vehicle_id'}"/>
+                        <filter name="group_by_meter_type" string="Meter Type" context="{'group_by': 'meter_type'}"/>
+                        <filter name="group_by_source" string="Source" context="{'group_by': 'source'}"/>
+                        <filter name="group_by_state" string="State" context="{'group_by': 'state'}"/>
+                        <filter name="group_by_user" string="Recorded By" context="{'group_by': 'user_id'}"/>
+                        <filter name="group_by_company" string="Company" context="{'group_by': 'company_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             Action
+             ========================================================= -->
+        <record id="fleetone_component_meter_action" model="ir.actions.act_window">
+            <field name="name">Component Meter Readings</field>
+            <field name="res_model">fleetone.component.meter</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="fleetone_component_meter_view_search"/>
+            <field name="help" type="html">
+                <p>Create and manage component meter readings.</p>
+            </field>
+        </record>
+
+    </data>
+
+</odoo>

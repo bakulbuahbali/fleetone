@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_fleetone_insurance_policy" model="ir.sequence">
+            <field name="name">FleetOne Insurance Policy</field>
+            <field name="code">fleetone.insurance.policy</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">INS/POL/%(year)s/</field>
+            <field name="padding">6</field>
+            <field name="active">True</field>
+        </record>
+        <record id="seq_fleetone_insurance_claim" model="ir.sequence">
+            <field name="name">FleetOne Insurance Claim</field>
+            <field name="code">fleetone.insurance.claim</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">INS/CLM/%(year)s/</field>
+            <field name="padding">6</field>
+            <field name="active">True</field>
+        </record>
+        <record id="seq_fleetone_insurance_endorsement" model="ir.sequence">
+            <field name="name">FleetOne Insurance Endorsement</field>
+            <field name="code">fleetone.insurance.endorsement</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">INS/END/%(year)s/</field>
+            <field name="padding">6</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+</odoo>

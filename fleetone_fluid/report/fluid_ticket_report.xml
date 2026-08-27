@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_fleetone_fluid_ticket" model="ir.actions.report">
+        <field name="name">FleetOne Fluid Ticket</field>
+        <field name="model">fleetone.fluid.ticket</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fleetone_fluid.report_fleetone_fluid_ticket_document</field>
+        <field name="report_file">fleetone_fluid.report_fleetone_fluid_ticket_document</field>
+        <field name="binding_model_id" ref="model_fleetone_fluid_ticket"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_fleetone_fluid_ticket_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>FleetOne Fluid Ticket <span t-field="o.name"/></h2>
+                        <div class="row mt16 mb16">
+                            <div class="col-6"><strong>Unit:</strong> <span t-field="o.vehicle_id"/><br/><strong>Fluid Type:</strong> <span t-field="o.fluid_type_id"/><br/><strong>Component:</strong> <span t-field="o.component_id"/></div>
+                            <div class="col-6"><strong>Date:</strong> <span t-field="o.transaction_date"/><br/><strong>Status:</strong> <span t-field="o.state"/><br/><strong>Validation:</strong> <span t-field="o.validation_state"/></div>
+                        </div>
+                        <table class="table table-sm">
+                            <thead><tr><th>Quantity</th><th>UoM</th><th>Meter</th><th>Meter Delta</th><th>Cost / Unit</th><th>Total Cost</th></tr></thead>
+                            <tbody><tr><td><span t-field="o.quantity"/></td><td><span t-field="o.uom_id"/></td><td><span t-field="o.meter_reading_value"/></td><td><span t-field="o.meter_delta"/></td><td><span t-field="o.unit_cost"/></td><td><span t-field="o.total_cost"/></td></tr></tbody>
+                        </table>
+                        <div class="mt16" t-if="o.validation_note"><strong>Validation Note</strong><p t-field="o.validation_note"/></div>
+                        <div class="mt16" t-if="o.service_note"><strong>Service Note</strong><p t-field="o.service_note"/></div>
+                        <div class="mt16" t-if="o.void_reason"><strong>Void Reason</strong><p t-field="o.void_reason"/></div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_tracker_rate_search" model="ir.ui.view">
+        <field name="name">fleetone.tracker.rate.search</field>
+        <field name="model">fleetone.tracker.rate</field>
+        <field name="arch" type="xml">
+            <search string="Tracker Rates">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="rate_scope"/>
+                <field name="location_id"/>
+                <field name="location_type"/>
+                <field name="company_id"/>
+                <filter name="default_rate" string="Default" domain="[('is_default', '=', True)]"/>
+                <filter name="billable" string="Billing Enabled" domain="[('billing_enabled', '=', True)]"/>
+                <filter name="automatic" string="Auto Apply" domain="[('auto_apply_on_transfer', '=', True)]"/>
+                <separator/>
+                <group>
+                    <filter name="group_scope" string="Scope" context="{'group_by': 'rate_scope'}"/>
+                    <filter name="group_uom" string="Billing Unit" context="{'group_by': 'billing_uom'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_tracker_rate_list" model="ir.ui.view">
+        <field name="name">fleetone.tracker.rate.list</field>
+        <field name="model">fleetone.tracker.rate</field>
+        <field name="arch" type="xml">
+            <list string="Tracker Rates" default_order="priority, sequence, code">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="rate_scope"/>
+                <field name="location_id" optional="show"/>
+                <field name="location_type" optional="hide"/>
+                <field name="billing_uom"/>
+                <field name="rate_amount" sum="Rate Amount"/>
+                <field name="is_default" optional="show"/>
+                <field name="auto_apply_on_transfer" optional="show"/>
+                <field name="active" optional="hide"/>
+                <field name="company_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_tracker_rate_form" model="ir.ui.view">
+        <field name="name">fleetone.tracker.rate.form</field>
+        <field name="model">fleetone.tracker.rate</field>
+        <field name="arch" type="xml">
+            <form string="Tracker Rate">
+                <header>
+                    <button name="action_set_as_default" type="object" string="Set as Default"
+                            class="btn-primary" invisible="is_default"
+                            groups="fleetone_tracker.group_fleetone_tracker_manager"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="code"/>
+                        <h1><field name="code" placeholder="RATE CODE"/></h1>
+                        <h2><field name="name" placeholder="Rate name"/></h2>
+                    </div>
+                    <group>
+                        <group string="Scope">
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                            <field name="is_default"/>
+                            <field name="priority"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                        <group string="Applicability">
+                            <field name="rate_scope"/>
+                            <field name="location_id" invisible="rate_scope != 'location'"/>
+                            <field name="location_type" invisible="rate_scope != 'location_type'"/>
+                            <field name="billable_only"/>
+                            <field name="auto_apply_on_transfer"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Billing Rule">
+                            <group>
+                                <group>
+                                    <field name="billing_enabled"/>
+                                    <field name="billing_uom"/>
+                                    <field name="rate_amount"/>
+                                    <field name="minimum_amount"/>
+                                    <field name="maximum_amount"/>
+                                </group>
+                                <group>
+                                    <field name="grace_period_minutes"/>
+                                    <field name="minimum_billable_units"/>
+                                    <field name="maximum_billable_units"/>
+                                    <field name="rounding_method"/>
+                                    <field name="rounding_interval"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Duration &amp; Override">
+                            <group>
+                                <field name="minimum_duration_hours"/>
+                                <field name="maximum_duration_hours"/>
+                                <field name="allow_manual_override"/>
+                            </group>
+                        </page>
+                        <page string="Notes"><field name="note"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_tracker_rate" model="ir.actions.act_window">
+        <field name="name">Tracker Rates</field>
+        <field name="res_model">fleetone.tracker.rate</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_tracker_rate_search"/>
+    </record>
+</odoo>

@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_maintenance_history_search" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.history.search</field>
+    <field name="model">fleetone.maintenance.history</field>
+    <field name="arch" type="xml">
+      <search string="Maintenance History">
+        <field name="name" string="Repair Order"/>
+        <field name="vehicle_id"/>
+        <field name="unit_id_snapshot"/>
+        <field name="vendor_id"/>
+        <field name="department_id"/>
+        <field name="location_id"/>
+        <field name="repair_code_ids"/>
+        <field name="assembly_ids"/>
+        <field name="cost_code_ids"/>
+        <field name="workshop_site_id"/>
+        <separator/>
+        <filter name="open_active" string="Open / Active" domain="[('repair_state','not in',['closed','cancelled'])]"/>
+        <filter name="closed" string="Closed" domain="[('repair_state','=','closed')]"/>
+        <filter name="cancelled" string="Cancelled" domain="[('repair_state','=','cancelled')]"/>
+        <filter name="inside" string="Inside Repair" domain="[('repair_type','=','inside')]"/>
+        <filter name="outside" string="Outside Vendor" domain="[('repair_type','=','outside')]"/>
+        <filter name="with_workshop" string="With Workshop" domain="[('workshop_order_id','!=',False)]"/>
+        <filter name="high_cost" string="Cost &gt; 1,000" domain="[('total_amount','&gt;',1000)]"/>
+        <filter name="scheduled_date" string="Scheduled / Opened" date="scheduled_datetime"/>
+        <filter name="completed_date" string="Completed" date="completed_datetime"/>
+        <separator/>
+        <group>
+          <filter name="group_unit" string="Unit" context="{'group_by':'vehicle_id'}"/>
+          <filter name="group_state" string="Repair Status" context="{'group_by':'repair_state'}"/>
+          <filter name="group_repair_type" string="Repair Type" context="{'group_by':'repair_type'}"/>
+          <filter name="group_vendor" string="Vendor" context="{'group_by':'vendor_id'}"/>
+          <filter name="group_department" string="Department" context="{'group_by':'department_id'}"/>
+          <filter name="group_location" string="Location" context="{'group_by':'location_id'}"/>
+          <filter name="group_workshop_site" string="Workshop Site" context="{'group_by':'workshop_site_id'}"/>
+          <filter name="group_by_month" string="Month" context="{'group_by':'scheduled_datetime:month'}"/>
+          <filter name="group_by_year" string="Year" context="{'group_by':'scheduled_datetime:year'}"/>
+          <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <record id="view_maintenance_history_list" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.history.list</field>
+    <field name="model">fleetone.maintenance.history</field>
+    <field name="arch" type="xml">
+      <list create="false" edit="false" delete="false"
+            decoration-success="repair_state == 'closed'"
+            decoration-danger="repair_state == 'cancelled'"
+            decoration-warning="repair_state in ['waiting_parts','waiting_vendor']"
+            default_order="scheduled_datetime desc">
+        <field name="name"/>
+        <field name="vehicle_id"/>
+        <field name="unit_id_snapshot" optional="hide"/>
+        <field name="repair_state" widget="badge"/>
+        <field name="repair_type" optional="show"/>
+        <field name="scheduled_datetime"/>
+        <field name="completed_datetime" optional="show"/>
+        <field name="vendor_id" optional="show"/>
+        <field name="workshop_state" widget="badge" optional="show"/>
+        <field name="odometer_snapshot" optional="show"/>
+        <field name="labor_total" sum="Labor" optional="hide"/>
+        <field name="part_total" sum="Parts" optional="hide"/>
+        <field name="total_amount" sum="Total Cost"/>
+        <field name="currency_id" column_invisible="True"/>
+        <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+        <button name="action_open_repair_order" type="object" string="RO" icon="fa-external-link"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_maintenance_history_kanban" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.history.kanban</field>
+    <field name="model">fleetone.maintenance.history</field>
+    <field name="arch" type="xml">
+      <kanban default_group_by="repair_state" class="o_kanban_small_column" create="false" quick_create="false">
+        <field name="name"/>
+        <field name="vehicle_id"/>
+        <field name="repair_state"/>
+        <field name="scheduled_datetime"/>
+        <field name="total_amount"/>
+        <field name="currency_id"/>
+        <field name="workshop_name"/>
+        <templates>
+          <t t-name="card">
+            <div>
+              <strong><field name="name"/></strong>
+              <div class="text-muted"><field name="vehicle_id"/></div>
+              <div><field name="scheduled_datetime"/></div>
+              <div class="mt-2"><field name="total_amount" widget="monetary"/></div>
+              <div t-if="record.workshop_name.raw_value" class="text-muted mt-1"><i class="fa fa-wrench me-1"/><field name="workshop_name"/></div>
+            </div>
+          </t>
+        </templates>
+      </kanban>
+    </field>
+  </record>
+
+  <record id="view_maintenance_history_pivot" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.history.pivot</field>
+    <field name="model">fleetone.maintenance.history</field>
+    <field name="arch" type="xml">
+      <pivot string="Maintenance Cost Analysis">
+        <field name="vehicle_id" type="row"/>
+        <field name="scheduled_datetime" type="col" interval="month"/>
+        <field name="total_amount" type="measure"/>
+        <field name="labor_total" type="measure"/>
+        <field name="part_total" type="measure"/>
+        <field name="downtime_hours" type="measure"/>
+      </pivot>
+    </field>
+  </record>
+
+  <record id="view_maintenance_history_graph" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.history.graph</field>
+    <field name="model">fleetone.maintenance.history</field>
+    <field name="arch" type="xml">
+      <graph string="Maintenance Cost by Unit" type="bar">
+        <field name="vehicle_id"/>
+        <field name="total_amount" type="measure"/>
+        <field name="labor_total" type="measure"/>
+        <field name="part_total" type="measure"/>
+      </graph>
+    </field>
+  </record>
+
+  <record id="view_maintenance_history_form" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.history.form</field>
+    <field name="model">fleetone.maintenance.history</field>
+    <field name="arch" type="xml">
+      <form string="Maintenance History" create="false" edit="false" delete="false">
+        <header>
+          <button name="action_open_repair_order" type="object" string="Open Repair Order" class="btn-primary"/>
+          <button name="action_open_workshop_order" type="object" string="Open Workshop" invisible="not workshop_order_id"/>
+          <button name="action_print_detail" type="object" string="Print Detail"/>
+          <button name="action_print_summary" type="object" string="Print Summary"/>
+          <button name="action_rebuild_snapshot" type="object" string="Rebuild Snapshot" groups="fleetone_maintenance_history.group_fleetone_mh_manager"/>
+          <field name="repair_state" widget="statusbar" statusbar_visible="draft,open,in_progress,waiting_parts,waiting_vendor,ready_to_close,closed,cancelled"/>
+        </header>
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck">
+              <div class="o_stat_info"><span class="o_stat_text">Unit</span></div>
+            </button>
+            <button name="action_view_jobs" type="object" class="oe_stat_button" icon="fa-tasks">
+              <field name="job_count" widget="statinfo" string="Repair Codes"/>
+            </button>
+            <button name="action_view_labor" type="object" class="oe_stat_button" icon="fa-users">
+              <field name="labor_count" widget="statinfo" string="Labor"/>
+            </button>
+            <button name="action_view_parts" type="object" class="oe_stat_button" icon="fa-cogs">
+              <field name="part_count" widget="statinfo" string="Parts"/>
+            </button>
+            <button name="action_view_part_transactions" type="object" class="oe_stat_button" icon="fa-exchange" invisible="part_transaction_count == 0">
+              <field name="part_transaction_count" widget="statinfo" string="Part Tx"/>
+            </button>
+            <button name="action_view_update_logs" type="object" class="oe_stat_button" icon="fa-history" invisible="update_log_count == 0">
+              <field name="update_log_count" widget="statinfo" string="Updates"/>
+            </button>
+            <button name="action_view_meter_readings" type="object" class="oe_stat_button" icon="fa-tachometer" invisible="meter_reading_count == 0">
+              <field name="meter_reading_count" widget="statinfo" string="Meter Readings"/>
+            </button>
+          </div>
+
+          <div class="oe_title">
+            <label for="name" string="Repair Order"/>
+            <h1><field name="name"/></h1>
+            <div class="text-muted">
+              <field name="unit_id_snapshot" class="oe_inline"/>
+              <span class="mx-2">•</span>
+              <field name="vehicle_model_snapshot" class="oe_inline"/>
+            </div>
+          </div>
+
+          <group string="Source &amp; Output" col="4">
+            <button name="action_open_repair_order" type="object" string="Open Repair Order" class="btn-secondary" icon="fa-external-link"/>
+            <button name="action_open_workshop_order" type="object" string="Open Workshop" class="btn-secondary" icon="fa-wrench" invisible="not workshop_order_id"/>
+            <button name="action_print_detail" type="object" string="Detailed History" class="btn-secondary" icon="fa-print"/>
+            <button name="action_rebuild_snapshot" type="object" string="Rebuild Snapshot" class="btn-secondary" icon="fa-refresh" groups="fleetone_maintenance_history.group_fleetone_mh_manager"/>
+          </group>
+
+          <notebook>
+            <page string="FleetWise Review" name="fleetwise_review">
+              <group>
+                <group string="Repair Order / Unit">
+                  <field name="vehicle_id"/>
+                  <field name="repair_type"/>
+                  <field name="scheduled_datetime"/>
+                  <field name="completed_datetime"/>
+                  <field name="department_id"/>
+                  <field name="location_id"/>
+                  <field name="vendor_id" invisible="repair_type != 'outside'"/>
+                  <field name="responsible_user_id"/>
+                </group>
+                <group string="Cost / Meter Evidence">
+                  <field name="odometer_snapshot"/>
+                  <field name="hour_snapshot"/>
+                  <field name="other_meter_snapshot"/>
+                  <field name="downtime_hours"/>
+                  <field name="labor_total"/>
+                  <field name="part_total"/>
+                  <field name="tax_amount"/>
+                  <field name="total_amount" class="oe_subtotal_footer_separator"/>
+                  <field name="currency_id" invisible="True"/>
+                </group>
+              </group>
+
+              <separator string="Repair Codes / Jobs"/>
+              <field name="job_line_ids" nolabel="1">
+                <list create="false" edit="false" delete="false" decoration-success="completed">
+                  <field name="sequence" optional="hide"/>
+                  <field name="repair_code_id"/>
+                  <field name="component_category_id"/>
+                  <field name="cost_code_id"/>
+                  <field name="standard_hours" optional="show"/>
+                  <field name="is_tire_procedure" optional="hide"/>
+                  <field name="completed"/>
+                  <field name="labor_total" sum="Labor" optional="hide"/>
+                  <field name="part_total" sum="Parts" optional="hide"/>
+                  <field name="total_amount" sum="Total"/>
+                  <field name="currency_id" column_invisible="True"/>
+                  <button name="action_open_review" type="object" string="Review" icon="fa-eye"/>
+                  <button name="action_open_source_job" type="object" string="Source" icon="fa-external-link"/>
+                </list>
+              </field>
+
+              <group col="2">
+                <group string="Labor / Vendor">
+                  <field name="labor_line_ids" nolabel="1">
+                    <list create="false" edit="false" delete="false">
+                      <field name="work_date"/>
+                      <field name="work_type" widget="badge"/>
+                      <field name="mechanic_id" optional="show"/>
+                      <field name="vendor_id" optional="show"/>
+                      <field name="hours" sum="Hours"/>
+                      <field name="amount" sum="Labor"/>
+                      <field name="currency_id" column_invisible="True"/>
+                      <button name="action_open_source_labor" type="object" string="Open" icon="fa-external-link"/>
+                    </list>
+                  </field>
+                </group>
+                <group string="Parts">
+                  <field name="part_line_ids" nolabel="1">
+                    <list create="false" edit="false" delete="false">
+                      <field name="part_id"/>
+                      <field name="quantity" sum="Qty"/>
+                      <field name="unit_cost" optional="hide"/>
+                      <field name="subtotal" sum="Parts"/>
+                      <field name="warranty_part" optional="show"/>
+                      <field name="part_state" widget="badge" optional="show"/>
+                      <field name="currency_id" column_invisible="True"/>
+                      <button name="action_open_source_part" type="object" string="Open" icon="fa-external-link"/>
+                    </list>
+                  </field>
+                </group>
+              </group>
+            </page>
+
+            <page string="Workshop &amp; Execution" name="workshop_execution">
+              <group>
+                <group string="Workshop">
+                  <field name="workshop_order_id"/>
+                  <field name="workshop_state" widget="badge"/>
+                  <field name="workshop_site_id"/>
+                  <field name="workshop_bay_id"/>
+                  <field name="workshop_team_id"/>
+                </group>
+                <group string="Schedule / Performance">
+                  <field name="workshop_planned_start"/>
+                  <field name="workshop_planned_end"/>
+                  <field name="workshop_actual_start"/>
+                  <field name="workshop_actual_end"/>
+                  <field name="workshop_planned_hours"/>
+                  <field name="workshop_approved_hours"/>
+                  <field name="workshop_progress_percent" widget="progressbar"/>
+                  <field name="workshop_qa_passed"/>
+                </group>
+              </group>
+              <group string="Source Linkage">
+                <field name="repair_code_ids" widget="many2many_tags"/>
+                <field name="assembly_ids" widget="many2many_tags"/>
+                <field name="cost_code_ids" widget="many2many_tags"/>
+                <field name="pm_schedule_ids" widget="many2many_tags"/>
+                <field name="tickler_ids" widget="many2many_tags"/>
+              </group>
+            </page>
+
+            <page string="Notes &amp; Audit" name="notes_audit">
+              <group>
+                <group string="Repair Notes">
+                  <field name="warranty_note"/>
+                  <field name="inspection_note"/>
+                  <field name="notes" widget="html"/>
+                </group>
+                <group string="Snapshot Control">
+                  <field name="sync_state" widget="badge"/>
+                  <field name="source_write_date"/>
+                  <field name="last_synced_at"/>
+                  <field name="company_id" groups="base.group_multi_company"/>
+                </group>
+              </group>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_maintenance_history" model="ir.actions.act_window">
+    <field name="name">Maintenance History</field>
+    <field name="res_model">fleetone.maintenance.history</field>
+    <field name="view_mode">list,kanban,pivot,graph,form</field>
+    <field name="search_view_id" ref="view_maintenance_history_search"/>
+    <field name="context">{}</field>
+  </record>
+</odoo>

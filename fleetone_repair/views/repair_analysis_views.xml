@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_repair_job_search" model="ir.ui.view"><field name="name">fleetone.repair.job.search</field><field name="model">fleetone.repair.job</field><field name="arch" type="xml"><search>
+    <field name="repair_order_id"/><field name="vehicle_id"/><field name="repair_code_id"/><field name="cost_code_id"/><field name="component_category_id"/>
+    <filter name="completed" string="Completed" domain="[('completed','=',True)]"/>
+    <group><filter name="group_code" string="Repair Code" context="{'group_by':'repair_code_id'}"/><filter name="group_unit" string="Unit" context="{'group_by':'vehicle_id'}"/><filter name="group_cost" string="Cost Code" context="{'group_by':'cost_code_id'}"/></group>
+  </search></field></record>
+  <record id="view_repair_job_list" model="ir.ui.view"><field name="name">fleetone.repair.job.list</field><field name="model">fleetone.repair.job</field><field name="arch" type="xml"><list>
+    <field name="repair_order_id"/><field name="vehicle_id"/><field name="repair_code_id"/><field name="component_category_id"/><field name="cost_code_id"/><field name="standard_hours"/><field name="labor_total" sum="Labor"/><field name="part_total" sum="Parts"/><field name="total_amount" sum="Total"/><field name="completed"/><button name="action_open_repair_order" type="object" string="Open RO" icon="fa-external-link"/>
+  </list></field></record>
+  <record id="view_repair_job_pivot" model="ir.ui.view"><field name="name">fleetone.repair.job.pivot</field><field name="model">fleetone.repair.job</field><field name="arch" type="xml"><pivot><field name="repair_code_id" type="row"/><field name="vehicle_id" type="row"/><field name="labor_total" type="measure"/><field name="part_total" type="measure"/><field name="total_amount" type="measure"/></pivot></field></record>
+  <record id="view_repair_job_graph" model="ir.ui.view"><field name="name">fleetone.repair.job.graph</field><field name="model">fleetone.repair.job</field><field name="arch" type="xml"><graph string="Repair Cost by Code" type="bar"><field name="repair_code_id"/><field name="total_amount" type="measure"/></graph></field></record>
+  <record id="action_fleetone_repair_job_analysis" model="ir.actions.act_window"><field name="name">Repair Analysis</field><field name="res_model">fleetone.repair.job</field><field name="view_mode">list,form,pivot,graph</field><field name="search_view_id" ref="view_repair_job_search"/></record>
+
+  <record id="view_repair_job_form" model="ir.ui.view">
+    <field name="name">fleetone.repair.job.form</field>
+    <field name="model">fleetone.repair.job</field>
+    <field name="arch" type="xml">
+      <form string="Repair Order Job">
+        <header>
+          <button name="action_mark_completed" type="object" string="Complete Job" class="btn-primary" groups="fleetone_repair.group_fleetone_repair_user" invisible="completed"/>
+          <button name="action_reopen_job" type="object" string="Reopen Job" groups="fleetone_repair.group_fleetone_repair_manager" invisible="not completed"/>
+        </header>
+        <sheet>
+          <group>
+            <group><field name="repair_order_id"/><field name="vehicle_id" readonly="1"/><field name="repair_code_id"/><field name="completed" readonly="1"/><field name="completed_at" readonly="1"/></group>
+            <group><field name="component_category_id"/><field name="cost_code_id"/><field name="standard_hours"/><field name="is_tire_procedure" readonly="1"/><field name="pm_schedule_id"/><field name="tickler_id"/></group>
+          </group>
+          <field name="description"/>
+          <group string="Cost Summary"><field name="labor_total" readonly="1"/><field name="part_total" readonly="1"/><field name="total_amount" readonly="1"/></group>
+          <notebook><page string="Labor / Vendor"><field name="labor_ids" readonly="1"/></page><page string="Parts"><field name="part_ids" readonly="1"/></page></notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+</odoo>

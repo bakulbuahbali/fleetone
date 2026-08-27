@@ -1,0 +1,57 @@
+{
+  "project": "FleetOne",
+  "addon": "fleetone_fluid",
+  "position": 14,
+  "canonical_unit_master": "fleet.vehicle",
+  "predecessor_contracts": {
+    "fleetone_meter": {
+      "model": "fleetone.vehicle.meter",
+      "public_service": "create_reading_from_source(vehicle, value, reading_date=None, source='api', reference=None, post=False)",
+      "reserved_source": "fluid",
+      "reading_model": "fleetone.vehicle.meter.line"
+    },
+    "fleetone_inventory": {
+      "physical_authority": "Odoo stock",
+      "profile_model": "fleetone.inventory.master",
+      "part_model": "fleetone.part",
+      "ledger_model": "fleetone.inventory.transaction",
+      "owner_services": [
+        "get_or_create_controlled_profile",
+        "apply_controlled_average_cost",
+        "create_from_owner"
+      ],
+      "stock_move_vehicle_field": "fleetone_vehicle_id",
+      "stock_move_part_field": "fleetone_part_id"
+    },
+    "fleetone_documents": {
+      "document_model": "fleetone.document",
+      "type_model": "fleetone.document.type",
+      "extension": "document_scope/applies_to fluid + fluid_ticket_id"
+    },
+    "fleetone_component": {
+      "model": "fleetone.component.registry",
+      "requirement": "optional component must be installed on selected Unit"
+    },
+    "fleetone_cost": {
+      "model": "fleetone.cost.code",
+      "field": "applies_to_fluid"
+    }
+  },
+  "later_named_owner_boundary": {
+    "fleetone_fuel_15": [
+      "tank",
+      "pump",
+      "pump interface",
+      "Update Tank fuel WAC",
+      "MPG",
+      "GPH",
+      "fuel anomaly"
+    ],
+    "fleetone_contract_32": [
+      "contract master"
+    ],
+    "fleetone_integration_38": [
+      "external generic API/webhook integration"
+    ]
+  }
+}

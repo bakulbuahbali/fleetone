@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_assignment_rule_search" model="ir.ui.view">
+        <field name="name">fleetone.assignment.rule.search</field>
+        <field name="model">fleetone.assignment.rule</field>
+        <field name="arch" type="xml">
+            <search string="Assignment Selection Rules">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="assignment_type_id"/>
+                <field name="policy_id"/>
+                <field name="department_id"/>
+                <field name="location_id"/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_type" string="Assignment Type" context="{'group_by': 'assignment_type_id'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_location" string="Location" context="{'group_by': 'location_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_assignment_rule_list" model="ir.ui.view">
+        <field name="name">fleetone.assignment.rule.list</field>
+        <field name="model">fleetone.assignment.rule</field>
+        <field name="arch" type="xml">
+            <list string="Assignment Selection Rules">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="assignment_type_id"/>
+                <field name="policy_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="location_id" optional="show"/>
+                <field name="driver_type" optional="show"/>
+                <field name="max_candidates" optional="show"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <field name="active" optional="hide"/>
+                <button name="action_preview_candidates" type="object" string="Candidates" icon="fa-users"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_assignment_rule_form" model="ir.ui.view">
+        <field name="name">fleetone.assignment.rule.form</field>
+        <field name="model">fleetone.assignment.rule</field>
+        <field name="arch" type="xml">
+            <form string="Assignment Selection Rule">
+                <header>
+                    <button name="action_preview_candidates" type="object" string="Preview Candidate Drivers" class="btn-primary" icon="fa-users"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Rule">
+                            <field name="code"/>
+                            <field name="sequence"/>
+                            <field name="assignment_type_id"/>
+                            <field name="policy_id"/>
+                            <field name="driver_type"/>
+                        </group>
+                        <group string="Scope">
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="department_id"/>
+                            <field name="location_id"/>
+                            <field name="max_candidates"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Candidate Matching">
+                        <field name="require_driver_home_department"/>
+                        <field name="require_driver_home_location"/>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_assignment_rule" model="ir.actions.act_window">
+        <field name="name">Assignment Selection Rules</field>
+        <field name="res_model">fleetone.assignment.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_assignment_rule_search"/>
+    </record>
+</odoo>
+

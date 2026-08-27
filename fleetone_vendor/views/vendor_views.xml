@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_fleetone_vendor" model="ir.actions.act_window">
+        <field name="name">Vendors</field>
+        <field name="res_model">fleetone.vendor</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a FleetOne vendor profile</p>
+            <p>Maintain vendor identity, capabilities, commercial references, contracts, coverage, ratings, and history.</p>
+        </field>
+    </record>
+
+    <record id="fleetone_vendor_view_search" model="ir.ui.view">
+        <field name="name">fleetone.vendor.search</field>
+        <field name="model">fleetone.vendor</field>
+        <field name="arch" type="xml">
+            <search string="Vendors">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="zip"/>
+                <field name="city"/>
+                <field name="price_level_id"/>
+                <field name="terms_id"/>
+                <field name="vendor_tax_code_id"/>
+                <separator/>
+                <filter name="filter_active" string="Active" domain="[('active','=',True)]"/>
+                <filter name="filter_archived" string="Archived" domain="[('active','=',False)]"/>
+                <filter name="filter_repair" string="Outside Repair" domain="[('is_outside_repair_vendor','=',True)]"/>
+                <filter name="filter_parts" string="Parts Supplier" domain="[('is_parts_supplier','=',True)]"/>
+                <filter name="filter_vehicle" string="Vehicle Supplier" domain="[('is_vehicle_supplier','=',True)]"/>
+                <filter name="filter_compliance_pending" string="Compliance Pending" domain="[('compliance_status','=','pending')]"/>
+                <filter name="filter_compliance_approved" string="Compliance Approved" domain="[('compliance_status','=','approved')]"/>
+                <filter name="filter_compliance_blocked" string="Blocked" domain="[('compliance_status','=','blocked')]"/>
+                <group>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}"/>
+                    <filter name="group_compliance" string="Compliance" context="{'group_by':'compliance_status'}"/>
+                    <filter name="group_country" string="Country" context="{'group_by':'country_id'}"/>
+                    <filter name="group_state" string="State" context="{'group_by':'state_id'}"/>
+                    <filter name="group_price" string="Price Level" context="{'group_by':'price_level_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_vendor_list" model="ir.ui.view">
+        <field name="name">fleetone.vendor.list</field>
+        <field name="model">fleetone.vendor</field>
+        <field name="arch" type="xml">
+            <list string="Vendors" default_order="code"
+                  decoration-danger="compliance_status == 'blocked'"
+                  decoration-success="compliance_status == 'approved'"
+                  decoration-muted="not active">
+                <field name="active" column_invisible="1"/>
+                <field name="code"/>
+                <field name="partner_id"/>
+                <field name="compliance_status"/>
+                <field name="is_outside_repair_vendor" optional="show"/>
+                <field name="is_parts_supplier" optional="show"/>
+                <field name="phone" optional="show"/>
+                <field name="email" optional="show"/>
+                <field name="city" optional="show"/>
+                <field name="zip" optional="show"/>
+                <field name="price_level_id" optional="show"/>
+                <field name="terms_id" optional="hide"/>
+                <field name="vendor_tax_code_id" optional="hide"/>
+                <field name="rating_avg" optional="show"/>
+                <field name="lead_time_days" optional="hide"/>
+                <field name="company_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_vendor_form" model="ir.ui.view">
+        <field name="name">fleetone.vendor.form</field>
+        <field name="model">fleetone.vendor</field>
+        <field name="arch" type="xml">
+            <form string="Vendor">
+                <header>
+                    <button name="action_submit_compliance" type="object" string="Submit for Review"
+                            class="btn-primary" groups="fleetone_base.group_fleetone_manager"
+                            invisible="compliance_status not in ('unknown','blocked')"/>
+                    <button name="action_approve_compliance" type="object" string="Approve"
+                            class="btn-primary" groups="fleetone_base.group_fleetone_manager"
+                            invisible="compliance_status not in ('unknown','pending')"/>
+                    <button name="action_block_compliance" type="object" string="Block"
+                            class="btn-secondary" groups="fleetone_base.group_fleetone_manager"
+                            invisible="compliance_status == 'blocked'"/>
+                    <button name="action_reset_compliance" type="object" string="Reset"
+                            groups="fleetone_base.group_fleetone_manager"
+                            invisible="compliance_status == 'unknown'"/>
+                    <field name="compliance_status" widget="statusbar"
+                           statusbar_visible="unknown,pending,approved,blocked"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_purchase_orders" type="object" class="oe_stat_button" icon="fa-shopping-cart">
+                            <field name="purchase_order_count" widget="statinfo" string="Purchase Orders"/>
+                        </button>
+                        <button name="action_view_receipts" type="object" class="oe_stat_button" icon="fa-truck">
+                            <field name="picking_count" widget="statinfo" string="Receipts"/>
+                        </button>
+                        <button name="action_view_contracts" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <field name="contract_count" widget="statinfo" string="Contracts"/>
+                        </button>
+                        <button name="action_view_coverage" type="object" class="oe_stat_button" icon="fa-map-marker">
+                            <field name="coverage_count" widget="statinfo" string="Coverage"/>
+                        </button>
+                        <button name="action_view_service_ratings" type="object" class="oe_stat_button" icon="fa-star">
+                            <field name="service_rating_count" widget="statinfo" string="Service Ratings"/>
+                        </button>
+                        <button name="action_view_history" type="object" class="oe_stat_button" icon="fa-history">
+                            <field name="history_count" widget="statinfo" string="History"/>
+                        </button>
+                        <button name="action_view_contacts" type="object" class="oe_stat_button" icon="fa-users">
+                            <field name="contact_count" widget="statinfo" string="Contacts"/>
+                        </button>
+                    </div>
+
+                    <widget name="web_ribbon" title="Blocked" bg_color="text-bg-danger"
+                            invisible="compliance_status != 'blocked'"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-secondary"
+                            invisible="active"/>
+
+                    <div class="oe_title">
+                        <label for="code"/>
+                        <h1><field name="code" placeholder="VND/2026/00001"/></h1>
+                        <h2><field name="partner_id" context="{'default_is_company': True}" placeholder="Vendor company"/></h2>
+                    </div>
+
+                    <group>
+                        <group string="Identity">
+                            <field name="active" invisible="1"/>
+                            <field name="company_id" options="{'no_create': True}"/>
+                            <field name="name" readonly="1"/>
+                            <field name="partner_ref"/>
+                            <field name="vat"/>
+                        </group>
+                        <group string="Capabilities">
+                            <field name="is_outside_repair_vendor"/>
+                            <field name="is_parts_supplier"/>
+                            <field name="is_vehicle_supplier"/>
+                            <field name="lead_time_days"/>
+                            <button name="action_open_zip_locator" type="object" string="Locate Vendors by ZIP"
+                                    class="btn-secondary" icon="fa-search-location"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Contact &amp; Address">
+                            <group>
+                                <group string="Communication">
+                                    <field name="phone"/>
+                                    <field name="mobile"/>
+                                    <field name="email"/>
+                                    <field name="website"/>
+                                </group>
+                                <group string="Address">
+                                    <field name="street"/>
+                                    <field name="street2"/>
+                                    <field name="city"/>
+                                    <field name="zip"/>
+                                    <field name="state_id"/>
+                                    <field name="country_id"/>
+                                </group>
+                            </group>
+                            <field name="contact_ids" context="{'default_parent_id': partner_id}">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="function"/>
+                                    <field name="phone"/>
+                                    <field name="email"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Commercial">
+                            <group>
+                                <group string="FleetWise References">
+                                    <field name="price_level_id"/>
+                                    <field name="terms_id"/>
+                                    <field name="tax_code_id"/>
+                                    <field name="vendor_tax_code_id"/>
+                                </group>
+                                <group string="Odoo Accounting Bridges">
+                                    <field name="account_payment_term_id" readonly="1"/>
+                                    <field name="purchase_tax_id" readonly="1"/>
+                                    <field name="currency_id" readonly="1"/>
+                                    <field name="payment_method"/>
+                                </group>
+                                <group string="Default Rates">
+                                    <field name="labor_rate"/>
+                                    <field name="parts_markup_pct"/>
+                                    <field name="tax_rate"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="purchase_notes"/>
+                                <field name="repair_notes"/>
+                            </group>
+                        </page>
+
+                        <page string="Coverage &amp; Compliance">
+                            <group>
+                                <group string="Legacy ZIP Range">
+                                    <field name="coverage_zip_min"/>
+                                    <field name="coverage_zip_max"/>
+                                </group>
+                                <group string="Compliance">
+                                    <field name="compliance_notes"/>
+                                    <field name="warranty_policy"/>
+                                </group>
+                            </group>
+                            <field name="zip_coverage_ids" context="{'default_vendor_id': id, 'default_company_id': company_id}">
+                                <list editable="bottom">
+                                    <field name="coverage_type"/>
+                                    <field name="zip"/>
+                                    <field name="zip_from"/>
+                                    <field name="zip_to"/>
+                                    <field name="city"/>
+                                    <field name="service_level"/>
+                                    <field name="priority"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Contracts">
+                            <field name="contract_ids" context="{'default_vendor_id': id, 'default_company_id': company_id}">
+                                <list>
+                                    <field name="contract_code"/>
+                                    <field name="name"/>
+                                    <field name="state"/>
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                    <field name="service_scope"/>
+                                    <field name="contract_value"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Ratings">
+                            <group>
+                                <field name="rating_avg" readonly="1"/>
+                                <field name="rating_count" readonly="1"/>
+                            </group>
+                            <field name="rating_ids">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="score"/>
+                                    <field name="reviewer_id"/>
+                                    <field name="notes"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Integration">
+                            <group>
+                                <group>
+                                    <field name="integration_backend"/>
+                                    <field name="external_system"/>
+                                    <field name="external_id"/>
+                                    <field name="external_ref"/>
+                                </group>
+                                <group>
+                                    <field name="sync_state" readonly="1"/>
+                                    <field name="last_sync_at" readonly="1"/>
+                                    <field name="last_sync_message" readonly="1"/>
+                                    <field name="payload_hash" readonly="1"/>
+                                </group>
+                            </group>
+                            <field name="last_payload_json" readonly="1"/>
+                        </page>
+
+                        <page string="Internal Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_vendor_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="10"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_fleetone_vendor_list"/>
+        <field name="act_window_id" ref="action_fleetone_vendor"/>
+    </record>
+    <record id="action_fleetone_vendor_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="20"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_fleetone_vendor_form"/>
+        <field name="act_window_id" ref="action_fleetone_vendor"/>
+    </record>
+</odoo>

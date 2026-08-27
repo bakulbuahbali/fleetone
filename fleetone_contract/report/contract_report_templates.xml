@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_contract_summary_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>FleetOne Contract Summary</h2>
+                        <table class="table table-sm table-borderless">
+                            <tr><th>Contract Code</th><td><span t-field="o.contract_code"/></td><th>Status</th><td><span t-field="o.state"/></td></tr>
+                            <tr><th>Contract Name</th><td><span t-field="o.name"/></td><th>Type</th><td><span t-field="o.contract_type_id"/></td></tr>
+                            <tr><th>Counterparty</th><td><span t-field="o.partner_id"/></td><th>Owner</th><td><span t-field="o.responsible_user_id"/></td></tr>
+                            <tr><th>Start</th><td><span t-field="o.date_start"/></td><th>End</th><td><span t-field="o.date_end"/></td></tr>
+                            <tr><th>Contract Value</th><td><span t-field="o.contract_value"/></td><th>Commercial Basis</th><td><span t-field="o.commercial_basis"/></td></tr>
+                        </table>
+                        <h4>Scope / Commercial Lines</h4>
+                        <table class="table table-sm">
+                            <thead><tr><th>Type</th><th>Description</th><th class="text-end">Qty</th><th class="text-end">Rate</th><th class="text-end">Subtotal</th></tr></thead>
+                            <tbody><tr t-foreach="o.line_ids" t-as="line"><td><span t-field="line.line_type"/></td><td><span t-field="line.name"/></td><td class="text-end"><span t-field="line.quantity"/></td><td class="text-end"><span t-field="line.unit_rate"/></td><td class="text-end"><span t-field="line.subtotal"/></td></tr></tbody>
+                        </table>
+                        <h4>Unit Coverage</h4>
+                        <table class="table table-sm"><thead><tr><th>Unit</th><th>Role</th><th>Start</th><th>End</th><th>Primary</th></tr></thead><tbody><tr t-foreach="o.vehicle_ids" t-as="row"><td><span t-field="row.vehicle_id"/></td><td><span t-field="row.allocation_role"/></td><td><span t-field="row.date_start"/></td><td><span t-field="row.date_end"/></td><td><span t-field="row.is_primary"/></td></tr></tbody></table>
+                        <div t-if="o.terms"><h4>Terms / Clauses</h4><div t-field="o.terms"/></div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_contract_closure_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>FleetOne Contract Closure / Handover</h2>
+                        <p><strong>Contract:</strong> <span t-field="o.contract_code"/> — <span t-field="o.name"/></p>
+                        <p><strong>Counterparty:</strong> <span t-field="o.partner_id"/></p>
+                        <p><strong>Status:</strong> <span t-field="o.state"/> &#160; <strong>Closed At:</strong> <span t-field="o.closed_at"/></p>
+                        <h4>Closure Reason</h4><p><span t-field="o.close_reason"/></p>
+                        <div t-if="o.cancel_reason"><h4>Cancellation Reason</h4><p><span t-field="o.cancel_reason"/></p></div>
+                        <h4>Final Unit Coverage</h4>
+                        <table class="table table-sm"><thead><tr><th>Unit</th><th>Role</th><th>Start</th><th>End</th></tr></thead><tbody><tr t-foreach="o.vehicle_ids" t-as="row"><td><span t-field="row.vehicle_id"/></td><td><span t-field="row.allocation_role"/></td><td><span t-field="row.date_start"/></td><td><span t-field="row.date_end"/></td></tr></tbody></table>
+                        <h4>Audit Trail</h4>
+                        <table class="table table-sm"><thead><tr><th>Date/Time</th><th>Event</th><th>User</th><th>Message</th></tr></thead><tbody><tr t-foreach="o.event_ids" t-as="event"><td><span t-field="event.event_datetime"/></td><td><span t-field="event.event_type"/></td><td><span t-field="event.user_id"/></td><td><span t-field="event.message"/></td></tr></tbody></table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

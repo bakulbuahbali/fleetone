@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Unit: Assignment navigation only. Unit Master remains fleet.vehicle. -->
+    <record id="fleet_vehicle_form_inherit_assignment" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.inherit.fleetone.assignment</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleetone_vehicle.fleet_vehicle_view_form_inherit_fleetone_vehicle"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_fleetone_operational_assignments" type="object"
+                        class="oe_stat_button" icon="fa-random"
+                        groups="fleetone_assignment.group_fleetone_assignment_viewer">
+                    <field name="fleetone_operational_assignment_count" widget="statinfo" string="Assignments"/>
+                </button>
+                <button name="action_open_fleetone_active_assignment" type="object"
+                        class="oe_stat_button" icon="fa-play-circle"
+                        invisible="not fleetone_active_assignment_id"
+                        groups="fleetone_assignment.group_fleetone_assignment_viewer">
+                    <field name="fleetone_active_assignment_count" widget="statinfo" string="Active"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Driver: detailed assignment history is the explicit #7 -> #26 handoff. -->
+    <record id="fleetone_driver_form_inherit_assignment" model="ir.ui.view">
+        <field name="name">fleetone.driver.form.inherit.fleetone.assignment</field>
+        <field name="model">fleetone.driver</field>
+        <field name="inherit_id" ref="fleetone_driver.view_fleetone_driver_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_operational_assignments" type="object"
+                        class="oe_stat_button" icon="fa-random"
+                        groups="fleetone_assignment.group_fleetone_assignment_viewer">
+                    <field name="operational_assignment_count" widget="statinfo" string="Assignments"/>
+                </button>
+                <button name="action_open_unit_driver_periods" type="object"
+                        class="oe_stat_button" icon="fa-history"
+                        groups="fleetone_assignment.group_fleetone_assignment_viewer">
+                    <field name="active_operational_assignment_count" widget="statinfo" string="Active"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_employee_form_inherit_assignment" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.fleetone.assignment</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="fleetone_driver.hr_employee_view_form_inherit_fleetone_driver"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_fleetone_assignments" type="object"
+                        class="oe_stat_button" icon="fa-random"
+                        invisible="not fleetone_assignment_count"
+                        groups="fleetone_assignment.group_fleetone_assignment_viewer">
+                    <field name="fleetone_assignment_count" widget="statinfo" string="Assignments"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_partner_form_inherit_assignment" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.fleetone.assignment</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="fleetone_driver.res_partner_view_form_inherit_fleetone_driver"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_fleetone_operational_assignments" type="object"
+                        class="oe_stat_button" icon="fa-random"
+                        invisible="not fleetone_operational_assignment_count"
+                        groups="fleetone_assignment.group_fleetone_assignment_viewer">
+                    <field name="fleetone_operational_assignment_count" widget="statinfo" string="Assignments"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="tracker_unit_form_inherit_assignment" model="ir.ui.view">
+        <field name="name">fleetone.tracker.unit.form.inherit.assignment</field>
+        <field name="model">fleetone.tracker.unit</field>
+        <field name="inherit_id" ref="fleetone_tracker.view_fleetone_tracker_unit_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_operational_assignments" type="object"
+                        class="oe_stat_button" icon="fa-random"
+                        groups="fleetone_assignment.group_fleetone_assignment_viewer">
+                    <field name="operational_assignment_count" widget="statinfo" string="Assignments"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_assignment_policy_search" model="ir.ui.view">
+        <field name="name">fleetone.assignment.policy.search</field>
+        <field name="model">fleetone.assignment.policy</field>
+        <field name="arch" type="xml">
+            <search string="Assignment Policies">
+                <field name="name"/>
+                <field name="code"/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="strict_compliance" string="License Compliance Required" domain="[('require_license_compliance', '=', True)]"/>
+                <filter name="prevent_overlap" string="Overlap Prevention" domain="['|', ('prevent_vehicle_overlap', '=', True), ('prevent_driver_overlap', '=', True)]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_assignment_policy_list" model="ir.ui.view">
+        <field name="name">fleetone.assignment.policy.list</field>
+        <field name="model">fleetone.assignment.policy</field>
+        <field name="arch" type="xml">
+            <list string="Assignment Policies">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="require_vehicle_in_service"/>
+                <field name="require_operational_driver"/>
+                <field name="require_license_compliance"/>
+                <field name="prevent_vehicle_overlap"/>
+                <field name="prevent_driver_overlap"/>
+                <field name="max_assignment_hours" optional="show"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_assignment_policy_form" model="ir.ui.view">
+        <field name="name">fleetone.assignment.policy.form</field>
+        <field name="model">fleetone.assignment.policy</field>
+        <field name="arch" type="xml">
+            <form string="Assignment Policy">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identity">
+                            <field name="code"/>
+                            <field name="sequence"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Schedule">
+                            <field name="max_assignment_hours"/>
+                            <field name="allow_future_start"/>
+                            <field name="allow_unplanned_end"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Eligibility" name="eligibility">
+                            <group>
+                                <group string="Unit / Driver">
+                                    <field name="require_vehicle_in_service"/>
+                                    <field name="require_operational_driver"/>
+                                    <field name="require_license_compliance"/>
+                                </group>
+                                <group string="Conflict Prevention">
+                                    <field name="prevent_vehicle_overlap"/>
+                                    <field name="prevent_driver_overlap"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Organization" name="organization">
+                            <group>
+                                <group>
+                                    <field name="require_department"/>
+                                    <field name="require_location"/>
+                                </group>
+                                <group>
+                                    <field name="require_driver_department_match"/>
+                                    <field name="require_driver_location_match"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_assignment_policy" model="ir.actions.act_window">
+        <field name="name">Assignment Policies</field>
+        <field name="res_model">fleetone.assignment.policy</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_assignment_policy_search"/>
+    </record>
+</odoo>
+

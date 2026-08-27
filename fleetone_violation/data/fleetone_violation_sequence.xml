@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_fleetone_driver_violation" model="ir.sequence">
+            <field name="name">FleetOne Violation</field>
+            <field name="code">fleetone.driver.violation</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">VIOL/%(year)s/</field>
+            <field name="padding">6</field>
+            <field name="active">True</field>
+        </record>
+        <record id="seq_fleetone_violation_appeal" model="ir.sequence">
+            <field name="name">FleetOne Violation Appeal</field>
+            <field name="code">fleetone.violation.appeal</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">VAPP/%(year)s/</field>
+            <field name="padding">6</field>
+            <field name="active">True</field>
+        </record>
+        <record id="seq_fleetone_violation_settlement" model="ir.sequence">
+            <field name="name">FleetOne Violation Settlement</field>
+            <field name="code">fleetone.violation.settlement</field>
+            <field name="implementation">standard</field>
+            <field name="prefix">VSET/%(year)s/</field>
+            <field name="padding">6</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+</odoo>

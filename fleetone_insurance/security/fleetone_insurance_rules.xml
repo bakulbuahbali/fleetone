@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_insurance_policy_company" model="ir.rule">
+        <field name="name">Insurance Policy: allowed companies</field>
+        <field name="model_id" ref="model_fleetone_insurance_policy"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_fleetone_insurance_viewer'))]"/>
+    </record>
+    <record id="rule_insurance_policy_vehicle_company" model="ir.rule">
+        <field name="name">Insurance Unit Coverage: allowed companies</field>
+        <field name="model_id" ref="model_fleetone_insurance_policy_vehicle"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_fleetone_insurance_viewer'))]"/>
+    </record>
+    <record id="rule_insurance_policy_coverage_company" model="ir.rule">
+        <field name="name">Insurance Policy Coverage: allowed companies</field>
+        <field name="model_id" ref="model_fleetone_insurance_policy_coverage"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_fleetone_insurance_viewer'))]"/>
+    </record>
+    <record id="rule_insurance_premium_company" model="ir.rule">
+        <field name="name">Insurance Premium: allowed companies</field>
+        <field name="model_id" ref="model_fleetone_insurance_premium"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_fleetone_insurance_viewer'))]"/>
+    </record>
+    <record id="rule_insurance_endorsement_company" model="ir.rule">
+        <field name="name">Insurance Endorsement: allowed companies</field>
+        <field name="model_id" ref="model_fleetone_insurance_endorsement"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_fleetone_insurance_viewer'))]"/>
+    </record>
+    <record id="rule_insurance_claim_company" model="ir.rule">
+        <field name="name">Insurance Claim: allowed companies</field>
+        <field name="model_id" ref="model_fleetone_insurance_claim"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_fleetone_insurance_viewer'))]"/>
+    </record>
+    <record id="rule_insurance_claim_cost_company" model="ir.rule">
+        <field name="name">Insurance Claim Cost: allowed companies</field>
+        <field name="model_id" ref="model_fleetone_insurance_claim_cost"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_fleetone_insurance_viewer'))]"/>
+    </record>
+    <record id="rule_insurance_event_company" model="ir.rule">
+        <field name="name">Insurance Audit Event: allowed companies</field>
+        <field name="model_id" ref="model_fleetone_insurance_claim_event"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_fleetone_insurance_viewer'))]"/>
+    </record>
+    <record id="rule_insurance_coverage_company" model="ir.rule">
+        <field name="name">Insurance Coverage: shared or allowed companies</field>
+        <field name="model_id" ref="model_fleetone_insurance_coverage"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_fleetone_insurance_viewer'))]"/>
+    </record>
+</odoo>

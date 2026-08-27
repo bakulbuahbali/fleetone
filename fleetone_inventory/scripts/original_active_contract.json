@@ -1,0 +1,58 @@
+{
+  "project": "FleetOne standalone",
+  "addon": "fleetone_inventory",
+  "development_order": 13,
+  "source_export": "fleetone(20260818-030230).md",
+  "backup_rule": "exclude every file whose basename begins with digit 0",
+  "discovered_sections": 14,
+  "ignored_backup_files": [
+    "00__manifest__.py",
+    "models/00__init__.py"
+  ],
+  "active_files": [
+    "README.md",
+    "__init__.py",
+    "__manifest__.py",
+    "controllers/__init__.py",
+    "controllers/controllers.py",
+    "demo/demo.xml",
+    "docs/folder_file_structure.md",
+    "models/__init__.py",
+    "models/models.py",
+    "security/ir.model.access.csv",
+    "views/templates.xml",
+    "views/views.xml"
+  ],
+  "active_business_intents": [
+    "Part Master linked to Odoo Product",
+    "multi-location Inventory Master",
+    "Bin/Shelf per inventory location",
+    "Quantity On Hand and Part Cost visibility",
+    "Low Level / High Level replenishment policy",
+    "Primary and alternate supplier",
+    "Inventory Adjustment",
+    "Quick Receive Inventory",
+    "Return Inventory",
+    "Supplies Inventory Transaction",
+    "Transfer Inventory Transaction",
+    "Low Stock / Automated PO",
+    "Inventory Transaction history",
+    "Purchase / Stock / Repair / Employee / Vendor integration intent"
+  ],
+  "ownership_reconciliation": {
+    "implemented_in_13": [
+      "Part Master",
+      "Inventory Master",
+      "Bin/Shelf",
+      "Inventory Adjustment",
+      "Quick Receive Inventory",
+      "Return Inventory",
+      "Inventory Transaction history",
+      "Low Stock detection and activity"
+    ],
+    "fleetone_transfer_16": ["Transfer Inventory Transaction"],
+    "fleetone_supplies_17": ["Supplies Inventory Transaction"],
+    "fleetone_purchase_18": ["Purchase Order", "Receive Purchase Order", "Automated PO generation"],
+    "fleetone_repair_22": ["Repair Order part issue/consumption"]
+  }
+}

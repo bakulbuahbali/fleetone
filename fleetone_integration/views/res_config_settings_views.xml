@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="res_config_settings_view_form_inherit_fleetone_integration" model="ir.ui.view">
+    <field name="name">res.config.settings.form.inherit.fleetone.integration</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="fleetone_dashboard.res_config_settings_view_form_inherit_fleetone_dashboard"/>
+    <field name="priority" eval="380"/>
+    <field name="arch" type="xml">
+      <xpath expr="//app[@name='fleetone']" position="inside">
+        <block title="Enterprise Integration &amp; API Governance" groups="fleetone_integration.group_fleetone_integration_manager">
+          <setting string="Event Queue Batch Size" help="Maximum Integration Events processed per scheduler cycle.">
+            <field name="fleetone_integration_queue_batch_size"/>
+          </setting>
+          <setting string="Maximum Inbound Payload" help="Authenticated inbound JSON larger than this KiB limit is rejected before evidence creation.">
+            <field name="fleetone_integration_max_payload_kb"/>
+          </setting>
+          <setting string="Allow HTTP Endpoints" help="Development-only override. Production Integration should remain HTTPS-only; exact-host and redirect guards still apply.">
+            <field name="fleetone_integration_allow_insecure_http"/>
+          </setting>
+        </block>
+      </xpath>
+    </field>
+  </record>
+</odoo>

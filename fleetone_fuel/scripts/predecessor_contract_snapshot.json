@@ -1,0 +1,14 @@
+{
+  "fleetone_fluid_named_handoff": [
+    "Tank Code / tank balances",
+    "Pump Code",
+    "Fuel Pump Interface/import",
+    "Update Tank weighted-average fuel purchase",
+    "MPG/GPH/tank-capacity fuel anomaly model"
+  ],
+  "meter_service": "fleetone.vehicle.meter.create_reading_from_source(... source='fuel')",
+  "inventory_master_service": "fleetone.inventory.master.get_or_create_controlled_profile / apply_controlled_average_cost",
+  "inventory_ledger_service": "fleetone.inventory.transaction.create_from_owner",
+  "canonical_unit": "fleet.vehicle",
+  "physical_stock_authority": "Odoo Stock"
+}

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_pm_schedule_sync_wizard_form" model="ir.ui.view">
+        <field name="name">fleetone.pm.schedule.sync.wizard.form</field>
+        <field name="model">fleetone.pm.schedule.sync.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create / Update PM Schedule">
+                <group>
+                    <field name="scope" widget="radio"/>
+                    <field name="pm_group_id" invisible="scope == 'all'" required="scope == 'group'"/>
+                    <field name="vehicle_ids" widget="many2many_tags" invisible="scope != 'selected'" required="scope == 'selected'"/>
+                    <field name="deactivate_removed"/>
+                </group>
+                <div class="alert alert-info" role="alert">
+                    Missing template tasks are created, matching tasks are updated, and removed template tasks may be suspended. PM history is never deleted.
+                </div>
+                <footer>
+                    <button name="action_sync" type="object" string="Create / Update" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fleetone_pm_complete_wizard_form" model="ir.ui.view">
+        <field name="name">fleetone.pm.complete.wizard.form</field>
+        <field name="model">fleetone.pm.complete.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Complete Preventive Maintenance">
+                <group>
+                    <group string="PM Completion">
+                        <field name="schedule_id" readonly="1"/>
+                        <field name="vehicle_id" readonly="1"/>
+                        <field name="completion_date"/>
+                        <field name="include_service_package"/>
+                    </group>
+                    <group string="Actual Unit Evidence">
+                        <field name="actual_miles"/>
+                        <field name="actual_hours"/>
+                        <field name="actual_fuel"/>
+                        <field name="actual_other"/>
+                    </group>
+                </group>
+                <group string="Service-Level Package" invisible="not include_service_package">
+                    <field name="line_ids" nolabel="1">
+                        <list editable="bottom" create="false" delete="false">
+                            <field name="include"/>
+                            <field name="repair_code"/>
+                            <field name="service_level"/>
+                            <field name="due_status" widget="badge"/>
+                            <field name="data_quality_state" widget="badge"/>
+                            <button name="action_open_schedule" type="object" icon="fa-external-link" title="Open PM Schedule"/>
+                        </list>
+                    </field>
+                </group>
+                <group string="Completion Note"><field name="note" nolabel="1"/></group>
+                <footer>
+                    <button name="action_complete" type="object" string="Complete Selected PM" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fleetone_pm_service_package_wizard_form" model="ir.ui.view">
+        <field name="name">fleetone.pm.service.package.wizard.form</field>
+        <field name="model">fleetone.pm.service.package.wizard</field>
+        <field name="arch" type="xml">
+            <form string="PM Service Package">
+                <group>
+                    <field name="schedule_id" readonly="1"/>
+                    <field name="vehicle_id" readonly="1"/>
+                    <field name="trigger_service_level" readonly="1"/>
+                </group>
+                <field name="bridge_note" nolabel="1" readonly="1"/>
+                <field name="line_ids" nolabel="1" readonly="1">
+                    <list create="false" edit="false" delete="false">
+                        <field name="repair_code"/>
+                        <field name="service_level"/>
+                        <field name="due_status" widget="badge"/>
+                        <field name="estimated_hours"/>
+                        <field name="cost_code_id"/>
+                        <button name="action_open_schedule" type="object" icon="fa-external-link" title="Open PM Schedule"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_open_completion" type="object" string="Complete PM Package" class="btn-primary" groups="fleetone_pm.group_fleetone_pm_user"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fleetone_pm_history_baseline_wizard_form" model="ir.ui.view">
+        <field name="name">fleetone.pm.history.baseline.wizard.form</field>
+        <field name="model">fleetone.pm.history.baseline.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Establish Last Service Baseline">
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        Use this once after Create/Update PM Schedule for an existing Unit.
+                        It records the most recent historical service without pretending that new work was completed today.
+                    </div>
+                    <group>
+                        <group string="PM Schedule">
+                            <field name="schedule_id" readonly="1"/>
+                            <field name="vehicle_id" readonly="1"/>
+                            <field name="last_service_date"/>
+                        </group>
+                        <group string="Readings at Last Service">
+                            <field name="last_service_miles"/>
+                            <field name="last_service_hours"/>
+                            <field name="last_service_fuel"/>
+                            <field name="last_service_other"/>
+                        </group>
+                    </group>
+                    <group string="Evidence Note"><field name="note" nolabel="1"/></group>
+                </sheet>
+                <footer>
+                    <button name="action_apply_baseline" type="object" string="Establish Baseline" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

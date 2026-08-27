@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_fleetone_repair_order_search" model="ir.ui.view">
+    <field name="name">fleetone.repair.order.search</field>
+    <field name="model">fleetone.repair.order</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/><field name="vehicle_id"/><field name="vendor_id"/><field name="department_id"/><field name="location_id"/>
+        <filter name="open_orders" string="Open" domain="[('state','not in',['closed','cancelled'])]"/>
+        <filter name="inside" string="Inside Repair" domain="[('repair_type','=','inside')]"/>
+        <filter name="outside" string="Outside Repair" domain="[('repair_type','=','outside')]"/>
+        <filter name="closed" string="Closed" domain="[('state','=','closed')]"/>
+        <filter name="open_date" string="Open Date" date="open_date"/>
+        <group>
+          <filter name="group_unit" string="Unit" context="{'group_by':'vehicle_id'}"/>
+          <filter name="group_state" string="Status" context="{'group_by':'state'}"/>
+          <filter name="group_vendor" string="Vendor" context="{'group_by':'vendor_id'}"/>
+          <filter name="group_department" string="Department" context="{'group_by':'department_id'}"/>
+          <filter name="group_company" string="Company" context="{'group_by':'company_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <record id="view_fleetone_repair_order_list" model="ir.ui.view">
+    <field name="name">fleetone.repair.order.list</field><field name="model">fleetone.repair.order</field>
+    <field name="arch" type="xml">
+      <list decoration-success="state == 'closed'" decoration-danger="state == 'cancelled'" decoration-warning="state in ['waiting_parts','waiting_vendor']">
+        <field name="name"/><field name="vehicle_id"/><field name="repair_type"/><field name="vendor_id" optional="show"/>
+        <field name="open_date"/><field name="responsible_user_id" optional="show"/><field name="state" widget="badge"/>
+        <field name="total_amount" sum="Total"/><field name="company_id" groups="base.group_multi_company" optional="hide"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_fleetone_repair_order_kanban" model="ir.ui.view">
+    <field name="name">fleetone.repair.order.kanban</field><field name="model">fleetone.repair.order</field>
+    <field name="arch" type="xml">
+      <kanban default_group_by="state" class="o_kanban_small_column">
+        <field name="name"/><field name="vehicle_id"/><field name="repair_type"/><field name="vendor_id"/><field name="state"/><field name="total_amount"/><field name="currency_id"/>
+        <templates><t t-name="card"><div><strong><field name="name"/></strong><div><field name="vehicle_id"/></div><div><field name="repair_type"/> <field name="vendor_id"/></div><div><field name="total_amount" widget="monetary"/></div></div></t></templates>
+      </kanban>
+    </field>
+  </record>
+
+  <record id="view_fleetone_repair_order_form" model="ir.ui.view">
+    <field name="name">fleetone.repair.order.form</field><field name="model">fleetone.repair.order</field>
+    <field name="arch" type="xml">
+      <form string="Repair Order">
+        <header>
+          <button name="action_open" type="object" string="Open RO" class="btn-primary" groups="fleetone_repair.group_fleetone_repair_user" invisible="state != 'draft'"/>
+          <button name="action_start_work" type="object" string="Start Work" class="btn-primary" groups="fleetone_repair.group_fleetone_repair_user" invisible="state not in ['open','waiting_parts','waiting_vendor']"/>
+          <button name="action_wait_parts" type="object" string="Wait Parts" groups="fleetone_repair.group_fleetone_repair_user" invisible="state not in ['open','in_progress']"/>
+          <button name="action_wait_vendor" type="object" string="Wait Vendor" groups="fleetone_repair.group_fleetone_repair_user" invisible="repair_type != 'outside' or state not in ['open','in_progress']"/>
+          <button name="action_ready_to_close" type="object" string="Ready to Close" groups="fleetone_repair.group_fleetone_repair_user" invisible="state not in ['open','in_progress','waiting_parts','waiting_vendor']"/>
+          <button name="action_open_close_wizard" type="object" string="Close RO" class="btn-primary" groups="fleetone_repair.group_fleetone_repair_user" invisible="state not in ['open','in_progress','waiting_parts','waiting_vendor','ready_to_close']"/>
+          <button name="action_open_reopen_wizard" type="object" string="Reopen" groups="fleetone_repair.group_fleetone_repair_manager" invisible="state != 'closed'"/>
+          <button name="action_cancel" type="object" string="Cancel" groups="fleetone_repair.group_fleetone_repair_manager" invisible="state in ['closed','cancelled']"/>
+          <button name="action_reset_to_draft" type="object" string="Reset to Draft" groups="fleetone_repair.group_fleetone_repair_manager" invisible="state != 'cancelled'"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,open,in_progress,waiting_parts,waiting_vendor,ready_to_close,closed"/>
+        </header>
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_view_jobs" type="object" class="oe_stat_button" icon="fa-tasks" groups="fleetone_repair.group_fleetone_repair_viewer"><field name="job_count" widget="statinfo" string="Jobs"/></button>
+            <button name="action_view_labor" type="object" class="oe_stat_button" icon="fa-users" groups="fleetone_repair.group_fleetone_repair_viewer"><field name="labor_count" widget="statinfo" string="Labor"/></button>
+            <button name="action_view_parts" type="object" class="oe_stat_button" icon="fa-cog" groups="fleetone_repair.group_fleetone_repair_viewer"><field name="part_count" widget="statinfo" string="Parts"/></button>
+            <button name="action_view_pm_schedules" type="object" class="oe_stat_button" icon="fa-calendar-check-o" groups="fleetone_repair.group_fleetone_repair_viewer" invisible="pm_schedule_count == 0"><field name="pm_schedule_count" widget="statinfo" string="PM"/></button>
+            <button name="action_view_ticklers" type="object" class="oe_stat_button" icon="fa-bell" groups="fleetone_repair.group_fleetone_repair_viewer" invisible="tickler_count == 0"><field name="tickler_count" widget="statinfo" string="Ticklers"/></button>
+            <button name="action_view_part_transactions" type="object" class="oe_stat_button" icon="fa-exchange" groups="fleetone_repair.group_fleetone_repair_viewer"><field name="part_transaction_count" widget="statinfo" string="Part Tx"/></button>
+            <button name="action_view_update_logs" type="object" class="oe_stat_button" icon="fa-history" groups="fleetone_repair.group_fleetone_repair_viewer"><field name="update_log_count" widget="statinfo" string="Updates"/></button>
+            <button name="action_view_stock_pickings" type="object" class="oe_stat_button" icon="fa-cubes" groups="fleetone_repair.group_fleetone_repair_viewer"><field name="stock_picking_count" widget="statinfo" string="Stock"/></button>
+            <button name="action_view_meter_readings" type="object" class="oe_stat_button" icon="fa-tachometer" groups="fleetone_repair.group_fleetone_repair_viewer" invisible="meter_reading_count == 0"><field name="meter_reading_count" widget="statinfo" string="Meter Readings"/></button>
+          </div>
+          <div class="oe_title"><label for="name"/><h1><field name="name"/></h1></div>
+          <group>
+            <group string="General Information">
+              <field name="vehicle_id" readonly="state not in ['draft','open']"/>
+              <field name="repair_type" readonly="state not in ['draft','open']"/>
+              <field name="vendor_id" invisible="repair_type != 'outside'" required="repair_type == 'outside'" readonly="state not in ['draft','open']"/>
+              <field name="responsible_user_id"/><field name="open_date" readonly="state != 'draft'"/>
+            </group>
+            <group string="Unit Defaults">
+              <field name="department_id"/><field name="location_id" required="repair_type == 'inside'"/><field name="tax_code_id"/>
+              <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+            </group>
+          </group>
+          <div class="mb-3">
+            <button name="action_load_due_pm" type="object" string="Load Due PM" class="btn btn-secondary" groups="fleetone_repair.group_fleetone_repair_user" invisible="state in ['closed','cancelled']"/>
+            <button name="action_load_due_ticklers" type="object" string="Load Due Ticklers" class="btn btn-secondary ms-1" groups="fleetone_repair.group_fleetone_repair_user" invisible="state in ['closed','cancelled']"/>
+            <button name="action_print_repair_order" type="object" string="Print Repair Order" class="btn btn-secondary ms-1" groups="fleetone_repair.group_fleetone_repair_viewer"/>
+          </div>
+          <notebook>
+            <page string="Repair Codes / Jobs" name="jobs">
+              <field name="job_ids" readonly="state in ['closed','cancelled']">
+                <list editable="bottom">
+                  <field name="sequence" widget="handle"/><field name="repair_code_id"/><field name="component_category_id" optional="show"/>
+                  <field name="cost_code_id" optional="show"/><field name="standard_hours" optional="show"/><field name="is_tire_procedure" optional="show"/><field name="completed"/>
+                  <field name="total_amount" sum="Job Total" readonly="True"/>
+                  <button name="action_mark_completed" type="object" string="Complete" icon="fa-check" groups="fleetone_repair.group_fleetone_repair_user" invisible="completed"/><button name="action_reopen_job" type="object" string="Reopen" icon="fa-undo" groups="fleetone_repair.group_fleetone_repair_manager" invisible="not completed"/>
+                  <button name="action_open_repair_order" type="object" string="RO" icon="fa-external-link"/>
+                </list>
+              </field>
+            </page>
+            <page string="Labor / Vendor" name="labor">
+              <field name="labor_ids" readonly="state in ['closed','cancelled']">
+                <list editable="bottom">
+                  <field name="job_id"/><field name="work_type"/><field name="mechanic_id" invisible="work_type != 'employee'"/>
+                  <field name="vendor_id" invisible="work_type != 'vendor'"/><field name="work_date"/><field name="hours" sum="Hours"/>
+                  <field name="rate"/><field name="amount" sum="Labor Total" readonly="True"/>
+                  <button name="action_open_job" type="object" string="Job" icon="fa-external-link"/>
+                </list>
+              </field>
+            </page>
+            <page string="Parts" name="parts">
+              <field name="part_ids" readonly="state in ['closed','cancelled']">
+                <list editable="bottom" decoration-success="state == 'issued'" decoration-muted="state in ['returned','cancelled']">
+                  <field name="job_id"/><field name="part_id"/><field name="source_location_id" required="not from_vendor" invisible="from_vendor"/><field name="quantity"/>
+                  <field name="available_quantity" optional="show" readonly="True"/>
+                  <field name="inventory_average_cost" optional="hide" readonly="True"/>
+                  <field name="unit_cost"/><field name="subtotal" sum="Parts Total" readonly="True"/><field name="from_vendor"/>
+                  <field name="vendor_id" optional="show"/><field name="warranty_part" optional="show"/><field name="state" widget="badge"/>
+                  <button name="action_issue" type="object" string="Issue" icon="fa-sign-out" groups="fleetone_repair.group_fleetone_repair_user" invisible="state != 'draft'"/>
+                  <button name="action_sync_issue" type="object" string="Sync Issue" icon="fa-refresh" groups="fleetone_repair.group_fleetone_repair_user" invisible="state != 'pending_issue'"/>
+                  <button name="action_return" type="object" string="Prepare Return" icon="fa-undo" groups="fleetone_repair.group_fleetone_repair_user" invisible="state != 'issued'"/>
+                  <button name="action_sync_return" type="object" string="Sync Return" icon="fa-refresh" groups="fleetone_repair.group_fleetone_repair_user" invisible="state != 'pending_return'"/>
+                  <button name="action_cancel_pending_stock" type="object" string="Cancel Pending" icon="fa-ban" groups="fleetone_repair.group_fleetone_repair_user" invisible="state not in ['pending_issue','pending_return']"/>
+                  <button name="action_open_picking" type="object" string="Stock" icon="fa-cubes" invisible="not picking_id"/>
+                </list>
+              </field>
+            </page>
+            <page string="PM &amp; Ticklers" name="pm_ticklers">
+              <group><group string="PM Schedules"><field name="pm_schedule_ids" widget="many2many_tags" readonly="state in ['closed','cancelled']"/></group>
+              <group string="Ticklers"><field name="tickler_ids" widget="many2many_tags" readonly="state in ['closed','cancelled']"/></group></group>
+            </page>
+            <page string="Warranty &amp; Meters" name="warranty_meters">
+              <group><group><field name="odometer_snapshot"/><field name="hour_snapshot"/><field name="other_meter_snapshot"/></group>
+              <group><field name="warranty_note"/><field name="inspection_note"/></group></group>
+            </page>
+            <page string="Notes" name="notes"><field name="notes" nolabel="1"/></page>
+            <page string="Closure Audit" name="closure">
+              <group><field name="close_date"/><field name="reopened_at"/><field name="reopened_by_id"/><field name="reopen_reason"/>
+              <field name="cancelled_at"/><field name="cancelled_by_id"/><field name="cancel_reason"/></group>
+            </page>
+          </notebook>
+          <group string="Financial Summary">
+            <group><field name="labor_total" readonly="True"/><field name="part_total" readonly="True"/></group>
+            <group><field name="subtotal" readonly="True"/><field name="taxable_amount" readonly="True"/><field name="tax_amount" readonly="True"/><field name="total_amount" readonly="True"/></group>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_fleetone_repair_orders" model="ir.actions.act_window">
+    <field name="name">Repair Orders</field><field name="res_model">fleetone.repair.order</field>
+    <field name="view_mode">list,kanban,form</field><field name="search_view_id" ref="view_fleetone_repair_order_search"/>
+    <field name="context">{'search_default_open_orders': 1}</field>
+  </record>
+</odoo>

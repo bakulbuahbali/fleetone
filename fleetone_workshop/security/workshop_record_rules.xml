@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="rule_workshop_site_company" model="ir.rule">
+    <field name="name">Workshop Site company</field><field name="model_id" ref="model_fleetone_workshop_site"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_workshop_viewer'))]"/>
+  </record>
+  <record id="rule_workshop_bay_company" model="ir.rule">
+    <field name="name">Workshop Bay company</field><field name="model_id" ref="model_fleetone_workshop_bay"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_workshop_viewer'))]"/>
+  </record>
+  <record id="rule_workshop_shift_company" model="ir.rule">
+    <field name="name">Workshop Shift company</field><field name="model_id" ref="model_fleetone_workshop_shift"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_workshop_viewer'))]"/>
+  </record>
+  <record id="rule_workshop_skill_company" model="ir.rule">
+    <field name="name">Workshop Skill company</field><field name="model_id" ref="model_fleetone_workshop_skill"/>
+    <field name="domain_force">['|',('company_id','=',False),('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_workshop_viewer'))]"/>
+  </record>
+  <record id="rule_workshop_team_company" model="ir.rule">
+    <field name="name">Workshop Team company</field><field name="model_id" ref="model_fleetone_workshop_team"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_workshop_viewer'))]"/>
+  </record>
+  <record id="rule_workshop_order_company" model="ir.rule">
+    <field name="name">Workshop Order company</field><field name="model_id" ref="model_fleetone_workshop_order"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_workshop_viewer'))]"/>
+  </record>
+  <record id="rule_workshop_assignment_company" model="ir.rule">
+    <field name="name">Workshop Assignment company</field><field name="model_id" ref="model_fleetone_workshop_assignment"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_workshop_viewer'))]"/>
+  </record>
+  <record id="rule_workshop_time_company" model="ir.rule">
+    <field name="name">Workshop Time company</field><field name="model_id" ref="model_fleetone_workshop_time_entry"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_workshop_viewer'))]"/>
+  </record>
+  <record id="rule_workshop_part_request_company" model="ir.rule">
+    <field name="name">Workshop Part Request company</field><field name="model_id" ref="model_fleetone_workshop_part_request"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_workshop_viewer'))]"/>
+  </record>
+  <record id="rule_workshop_part_line_company" model="ir.rule">
+    <field name="name">Workshop Part Line company</field><field name="model_id" ref="model_fleetone_workshop_part_request_line"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_workshop_viewer'))]"/>
+  </record>
+  <record id="rule_workshop_estimate_company" model="ir.rule">
+    <field name="name">Workshop Estimate company</field><field name="model_id" ref="model_fleetone_workshop_estimate"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_workshop_viewer'))]"/>
+  </record>
+  <record id="rule_workshop_qa_item_company" model="ir.rule">
+    <field name="name">Workshop QA Item company</field><field name="model_id" ref="model_fleetone_workshop_qa_item"/>
+    <field name="domain_force">['|',('company_id','=',False),('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_workshop_viewer'))]"/>
+  </record>
+  <record id="rule_workshop_qa_check_company" model="ir.rule">
+    <field name="name">Workshop QA Check company</field><field name="model_id" ref="model_fleetone_workshop_qa_check"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_workshop_viewer'))]"/>
+  </record>
+  <record id="rule_workshop_event_company" model="ir.rule">
+    <field name="name">Workshop Event company</field><field name="model_id" ref="model_fleetone_workshop_event"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_workshop_viewer'))]"/>
+  </record>
+</odoo>

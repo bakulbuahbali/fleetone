@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="res_config_settings_view_form_inherit_fleetone_reporting" model="ir.ui.view">
+    <field name="name">res.config.settings.form.inherit.fleetone.reporting</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="fleetone_alerts.res_config_settings_view_form_inherit_fleetone_alerts"/>
+    <field name="priority" eval="360"/>
+    <field name="arch" type="xml">
+      <xpath expr="//app[@name='fleetone']" position="inside">
+        <block title="Enterprise Reporting &amp; Analytics">
+          <setting string="Default Reporting Range" help="Default date window proposed by the Run Report wizard."><field name="fleetone_reporting_default_range_days"/></setting>
+          <setting string="Maximum Adapter Lines" help="Safety cap for source rows examined by one fixed report adapter."><field name="fleetone_reporting_run_line_limit"/></setting>
+          <setting string="Automatic KPI Snapshots" help="Enable governed scheduled KPI evidence capture."><field name="fleetone_reporting_auto_kpi_snapshot"/></setting>
+          <setting string="Automatic Scheduled Reports" help="Enable execution of Active Reporting Schedules by cron."><field name="fleetone_reporting_auto_schedule"/></setting>
+        </block>
+      </xpath>
+    </field>
+  </record>
+</odoo>

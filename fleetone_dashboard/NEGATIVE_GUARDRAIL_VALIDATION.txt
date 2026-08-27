@@ -1,0 +1,26 @@
+FLEETONE_DASHBOARD_NEGATIVE_GUARDRAIL_VALIDATION
+DIGIT_BACKUP: PASS — validator return=1; FAIL: Digit-prefixed backup artifact is forbidden: 0_runtime_backup.py
+LEGACY_SQL_CONSTRAINT: PASS — validator return=1; FAIL: Legacy _sql_constraints is forbidden: models/dashboard_tile.py
+LATER_ADDON_DEPENDENCY: PASS — validator return=1; FAIL: Later FleetOne dependency forbidden for addon #37: ['fleetone_integration']
+CORE247_DEPENDENCY: PASS — validator return=1; FAIL: Core247 dependency is forbidden
+TRACKER_METHOD_LOSS: PASS — validator return=1; FAIL: Tracker Dashboard payload key loss: ['company_id', 'current_duration_days', 'current_earned_amount', 'current_location_type', 'history_count', 'status', 'tracker_unit_id', 'vehicle_id']
+TRACKER_KEY_LOSS: PASS — validator return=1; FAIL: Tracker Dashboard payload key loss: ['current_earned_amount']
+BRIDGE_FIELD_LOSS: PASS — validator return=1; FAIL: Original Tracker Dashboard bridge field loss: ['prepared_for_variance_analysis']
+BRIDGE_METHOD_LOSS: PASS — validator return=1; FAIL: Original Tracker Dashboard bridge method loss: ['rebuild_snapshot']
+HISTORICAL_ACL_LOSS: PASS — validator return=1; FAIL: Historical Dashboard ACL XML ID is missing
+ODOO19_TREE_TAG: PASS — validator return=1; FAIL: Odoo 19 <tree> tag is forbidden: views/dashboard_tile_views.xml
+ODOO19_SEARCH_GROUP: PASS — validator return=1; FAIL: Odoo 19 Search <group> must be plain: views/dashboard_saved_view_views.xml attrs={'string': 'Legacy'}
+UNSAFE_ORM_MULTIPLE_BASE: PASS — validator return=1; FAIL: Unsafe ORM multiple inheritance: ('models/dashboard_saved_view.py', 'FleetoneDashboardSavedView', ['models.Model', 'object'])
+POSTGRES_M2M_IDENTIFIER: PASS — validator return=1; FAIL: Potential PostgreSQL Many2many identifier >63 bytes: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (models/dashboard_tile.py)
+SEARCH_VIEW_LOSS: PASS — validator return=1; FAIL: Dedicated view coverage missing for fleetone.dashboard.saved.view: ['search']
+INLINE_CHILD_FIELD: PASS — validator return=1; FAIL: Unknown inline child field missing_child_field for fleetone.dashboard.metric.snapshot in views/dashboard_refresh_run_views.xml
+DUPLICATE_XML_ID: PASS — validator return=1; FAIL: Duplicate XML ID(s): ['view_dashboard_tile_search']
+PREDECESSOR_OWNER_REDEFINITION: PASS — validator return=1; FAIL: Dashboard must not redefine predecessor model ownership: ['fleetone.reporting.kpi']
+CLIENT_ACTION_TAG_LOSS: PASS — validator return=1; FAIL: Dashboard OWL client-action tag contract missing
+ARBITRARY_SAFE_EVAL: PASS — validator return=1; FAIL: Arbitrary/dynamic execution token forbidden (safe_eval() in models/unsafe_dynamic.py
+ARBITRARY_SOURCE_MODEL: PASS — validator return=1; FAIL: Arbitrary source_model configuration is forbidden on Dashboard Tile
+SOURCE_ADAPTER_LOSS: PASS — validator return=1; FAIL: Dashboard fixed source selection mismatch: missing=['critical_alerts'] extra=['critical_alerts_removed']
+OWL_REGISTRATION_LOSS: PASS — validator return=1; FAIL: Dashboard OWL action registration missing
+NEGATIVE_FAILURE_CLASSES: 22
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+FINAL_NEGATIVE_GUARDRAIL_REPEAT_IDENTICAL: PASS

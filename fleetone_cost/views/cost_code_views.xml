@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+ <record id="view_fleetone_cost_code_list" model="ir.ui.view">
+  <field name="name">fleetone.cost.code.list.enterprise</field><field name="model">fleetone.cost.code</field>
+  <field name="arch" type="xml"><list default_order="sequence,code">
+   <field name="sequence" widget="handle"/><field name="code"/><field name="name"/>
+   <field name="cost_category" widget="badge"/><field name="cost_type" widget="badge" optional="show"/>
+   <field name="severity" widget="badge" optional="show"/><field name="requires_approval" optional="show"/>
+   <field name="internal_account_code" optional="show"/><field name="expense_account_id" optional="hide"/>
+   <field name="analytic_account_id" optional="hide"/><field name="company_id" optional="show" groups="base.group_multi_company"/>
+   <field name="active" optional="show"/>
+  </list></field>
+ </record>
+ <record id="view_fleetone_cost_code_form" model="ir.ui.view">
+  <field name="name">fleetone.cost.code.form.enterprise</field><field name="model">fleetone.cost.code</field>
+  <field name="arch" type="xml"><form string="Cost Code"><sheet>
+   <div class="oe_button_box" name="button_box">
+    <button name="action_open_service_costs" type="object" class="oe_stat_button" icon="fa-wrench"><field name="service_cost_count" widget="statinfo" string="Service Costs"/></button>
+    <button name="action_open_contract_costs" type="object" class="oe_stat_button" icon="fa-file-text-o"><field name="contract_cost_count" widget="statinfo" string="Contract Costs"/></button>
+    <button name="action_open_cost_analytics" type="object" class="oe_stat_button" icon="fa-bar-chart"><field name="analytics_count" widget="statinfo" string="Analytics"/></button>
+   </div>
+   <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+   <div class="oe_title"><label for="name"/><h1><field name="name"/></h1><div class="o_row"><field name="code"/><field name="cost_category" widget="badge"/><field name="severity" widget="badge"/></div></div>
+   <group><group string="Classification"><field name="cost_type"/><field name="category"/><field name="fleetone_tag_ids" widget="many2many_tags"/><field name="sequence"/><field name="active"/></group>
+   <group string="Accounting"><field name="company_id" groups="base.group_multi_company"/><field name="expense_account_id"/><field name="analytic_account_id"/><field name="internal_account_code"/></group></group>
+   <group string="Review Policy"><field name="requires_approval"/><field name="approval_amount_threshold" invisible="not requires_approval"/></group>
+   <notebook><page string="Usage Scope"><group><field name="applies_to_labor"/><field name="applies_to_parts"/><field name="applies_to_tire"/><field name="applies_to_fluid"/><field name="applies_to_misc"/><field name="is_warranty"/><field name="show_on_dashboard"/></group></page>
+   <page string="Description &amp; Notes"><field name="description"/><field name="note"/></page></notebook>
+  </sheet><chatter/></form></field>
+ </record>
+ <record id="view_fleetone_cost_code_search" model="ir.ui.view">
+  <field name="name">fleetone.cost.code.search.enterprise</field><field name="model">fleetone.cost.code</field>
+  <field name="arch" type="xml"><search><field name="code"/><field name="name"/><field name="internal_account_code"/><field name="cost_category"/><field name="cost_type"/><field name="company_id"/>
+   <filter name="active" string="Active" domain="[('active','=',True)]"/><filter name="archived" string="Archived" domain="[('active','=',False)]"/>
+   <filter name="approval" string="Requires Review" domain="[('requires_approval','=',True)]"/>
+   <group><filter name="g_category" string="Cost Category" context="{'group_by':'cost_category'}"/><filter name="g_type" string="Cost Type" context="{'group_by':'cost_type'}"/><filter name="g_severity" string="Severity" context="{'group_by':'severity'}"/><filter name="g_company" string="Company" context="{'group_by':'company_id'}"/></group>
+  </search></field>
+ </record>
+ <record id="action_fleetone_cost_code" model="ir.actions.act_window"><field name="name">Cost Codes</field><field name="res_model">fleetone.cost.code</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_fleetone_cost_code_search"/><field name="context">{'search_default_active': 1}</field></record>
+</odoo>

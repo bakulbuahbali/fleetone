@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- =========================================================
+             Scheduled Actions (ir.cron) for fleetone_vendor (Odoo 19 CE)
+             NOTE:
+             - Do NOT use numbercall (removed in Odoo 19)
+             - Booleans use 1/0
+             - Methods called below should exist in the target model
+             ========================================================= -->
+
+        <!-- 1) Sync vendor integration queue (example: pull updates from external system) -->
+        <record id="ir_cron_fleetone_vendor_sync_integration" model="ir.cron">
+            <field name="name">FleetOne Vendor: Sync Integration</field>
+            <field name="active">1</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="model_id" ref="fleetone_vendor.model_fleetone_vendor"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_sync_integration()</field>
+            <field name="interval_number">15</field>
+            <field name="interval_type">minutes</field>
+            <field name="priority">5</field>
+        </record>
+
+        <!-- 2) Vendor Contract: Update status (expire, renew reminder, etc.) -->
+        <record id="ir_cron_fleetone_vendor_contract_update_status" model="ir.cron">
+            <field name="name">FleetOne Vendor Contract: Update Status</field>
+            <field name="active">1</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="model_id" ref="fleetone_vendor.model_fleetone_vendor_contract"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_update_status()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="priority">10</field>
+        </record>
+
+        <!-- 3) Vendor Service Rating: Recompute vendor score aggregation -->
+        <record id="ir_cron_fleetone_vendor_service_rating_recompute" model="ir.cron">
+            <field name="name">FleetOne Vendor Rating: Recompute Scores</field>
+            <field name="active">1</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="model_id" ref="fleetone_vendor.model_fleetone_vendor_service_rating"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_recompute_scores()</field>
+            <field name="interval_number">6</field>
+            <field name="interval_type">hours</field>
+            <field name="priority">15</field>
+        </record>
+
+        <!-- 4) Vendor History: housekeeping (optional cleanup/archiving) -->
+        <record id="ir_cron_fleetone_vendor_history_housekeeping" model="ir.cron">
+            <field name="name">FleetOne Vendor History: Housekeeping</field>
+            <field name="active">0</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="model_id" ref="fleetone_vendor.model_fleetone_vendor_history"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_housekeeping()</field>
+            <field name="interval_number">7</field>
+            <field name="interval_type">days</field>
+            <field name="priority">20</field>
+        </record>
+
+    </data>
+</odoo>

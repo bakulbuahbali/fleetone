@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_pm_group_list" model="ir.ui.view">
+        <field name="name">fleetone.pm.group.list</field>
+        <field name="model">fleetone.pm.group</field>
+        <field name="arch" type="xml">
+            <list string="PM Groups" multi_edit="1" default_order="sequence, code, name">
+                <field name="sequence" widget="handle"/>
+                    <field name="code" optional="show"/>
+                    <field name="name" optional="show"/>
+                    <field name="pm_group_type" optional="show"/>
+                    <field name="meter_basis" optional="show"/>
+                    <field name="default_miles_interval" optional="show"/>
+                    <field name="default_hours_interval" optional="hide"/>
+                    <field name="default_days_interval" optional="hide"/>
+                    <field name="auto_generate_on_unit_create" optional="hide"/>
+                    <field name="company_id" optional="hide"/>
+                    <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_pm_group_form" model="ir.ui.view">
+        <field name="name">fleetone.pm.group.form</field>
+        <field name="model">fleetone.pm.group</field>
+        <field name="arch" type="xml">
+            <form string="PM Group">
+                <header>
+                    <button name="action_merge_master_code_wizard" type="object" string="Replace &amp; Delete" class="btn-secondary" groups="fleetone_base.group_fleetone_manager"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="PM Group name"/></h1>
+                        <div class="o_row"><field name="code" placeholder="Code" class="oe_inline"/></div>
+                    </div>
+                    <group>
+                        <group string="Control">
+                            <field name="active"/>
+                            <field name="sequence"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Business Definition">
+                                    <field name="pm_group_type"/>
+                                    <field name="meter_basis"/>
+                                    <field name="default_miles_interval"/>
+                                    <field name="default_hours_interval"/>
+                                    <field name="default_days_interval"/>
+                                    <field name="auto_generate_on_unit_create"/>
+                                    <field name="allow_overdue_pm"/>
+                                    <field name="notes_instruction"/>
+                                    <field name="show_on_pm_dashboard"/>
+                                    <field name="color"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Business purpose, policy, and internal notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fleetone_pm_group_search" model="ir.ui.view">
+        <field name="name">fleetone.pm.group.search</field>
+        <field name="model">fleetone.pm.group</field>
+        <field name="arch" type="xml">
+            <search string="Search PM Groups">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="pm_group_type"/>
+                    <field name="meter_basis"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <separator/>
+                    <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+                    <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                    <filter name="filter_auto_generate_on_unit_create" string="Auto Generate On Unit Create" domain="[('auto_generate_on_unit_create', '=', True)]"/>
+                    <filter name="filter_allow_overdue_pm" string="Allow Overdue Pm" domain="[('allow_overdue_pm', '=', True)]"/>
+                    <filter name="filter_show_on_pm_dashboard" string="Show On Pm Dashboard" domain="[('show_on_pm_dashboard', '=', True)]"/>
+                    <group>
+                        <filter name="group_pm_group_type" string="Pm Group Type" context="{'group_by': 'pm_group_type'}"/>
+                        <filter name="group_meter_basis" string="Meter Basis" context="{'group_by': 'meter_basis'}"/>
+                        <filter name="group_company_id" string="Company Id" context="{'group_by': 'company_id'}"/>
+                    </group>
+            </search>
+        </field>
+    </record>
+</odoo>

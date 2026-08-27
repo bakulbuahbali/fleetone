@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="res_config_settings_view_form_inherit_fleetone_dashboard" model="ir.ui.view">
+    <field name="name">res.config.settings.form.inherit.fleetone.dashboard</field><field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="fleetone_reporting.res_config_settings_view_form_inherit_fleetone_reporting"/><field name="priority" eval="370"/>
+    <field name="arch" type="xml"><xpath expr="//app[@name='fleetone']" position="inside"><block title="Enterprise Dashboard &amp; Visualization"><setting string="Automatic Dashboard Snapshots" help="Refresh active Dashboard Workspaces on the governed scheduler."><field name="fleetone_dashboard_auto_refresh"/></setting><setting string="Dashboard Snapshot Retention" help="Retention policy for analytical Dashboard snapshots."><field name="fleetone_dashboard_retention_days"/></setting><setting string="Default Dashboard Period" help="Default date period for newly opened Dashboard clients."><field name="fleetone_dashboard_default_period"/></setting></block></xpath></field>
+  </record>
+</odoo>

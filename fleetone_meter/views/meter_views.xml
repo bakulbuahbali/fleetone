@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_vehicle_meter_search" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.meter.search</field>
+        <field name="model">fleetone.vehicle.meter</field>
+        <field name="arch" type="xml">
+            <search string="Unit Meters">
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="device_serial"/>
+                <field name="meter_type"/>
+                <field name="uom"/>
+                <field name="company_id"/>
+                <filter name="filter_active" string="Active" domain="[('state','=','active'),('active','=',True)]"/>
+                <filter name="filter_primary" string="Primary" domain="[('is_primary','=',True),('state','=','active')]"/>
+                <filter name="filter_replaced" string="Replaced" domain="[('state','=','replaced')]"/>
+                <filter name="filter_retired" string="Retired" domain="[('state','=','retired')]"/>
+                <separator/>
+                <filter name="filter_odometer" string="Odometer" domain="[('meter_type','=','odometer')]"/>
+                <filter name="filter_hours" string="Hour Meter" domain="[('meter_type','=','hours')]"/>
+                <filter name="filter_anomaly" string="Needs Review" domain="[('anomaly_count','&gt;',0)]"/>
+                <separator/>
+                <group>
+                    <filter name="group_vehicle" string="Unit" context="{'group_by':'vehicle_id'}"/>
+                    <filter name="group_meter_type" string="Meter Type" context="{'group_by':'meter_type'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by':'state'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_vehicle_meter_list" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.meter.list</field>
+        <field name="model">fleetone.vehicle.meter</field>
+        <field name="arch" type="xml">
+            <list string="Unit Meters" default_order="vehicle_id, sequence, id"
+                  decoration-success="state == 'active' and is_primary"
+                  decoration-warning="anomaly_count &gt; 0"
+                  decoration-muted="state in ('replaced','retired') or not active">
+                <field name="vehicle_id"/>
+                <field name="sequence" widget="handle" optional="hide"/>
+                <field name="name"/>
+                <field name="meter_type" widget="badge"/>
+                <field name="uom" optional="show"/>
+                <field name="device_serial" optional="show"/>
+                <field name="current_value"/>
+                <field name="current_effective_value" optional="show"/>
+                <field name="current_date" optional="show"/>
+                <field name="is_primary" optional="show"/>
+                <field name="anomaly_count" optional="show"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <button name="action_record_reading" type="object" string="Read" icon="fa-plus-circle"
+                        invisible="state != 'active'" groups="fleetone_meter.group_fleetone_meter_user"/>
+                <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_vehicle_meter_form" model="ir.ui.view">
+        <field name="name">fleetone.vehicle.meter.form</field>
+        <field name="model">fleetone.vehicle.meter</field>
+        <field name="arch" type="xml">
+            <form string="Unit Meter" delete="false">
+                <header>
+                    <button name="action_record_reading" type="object" string="Record Reading" class="btn-primary"
+                            invisible="state != 'active'" groups="fleetone_meter.group_fleetone_meter_user"/>
+                    <button name="action_replace_meter" type="object" string="Create New Meter"
+                            invisible="state != 'active'" groups="fleetone_meter.group_fleetone_meter_manager"/>
+                    <button name="action_set_primary" type="object" string="Set Primary"
+                            invisible="state != 'active' or is_primary" groups="fleetone_meter.group_fleetone_meter_manager"/>
+                    <button name="action_retire" type="object" string="Retire"
+                            invisible="state != 'active'" groups="fleetone_meter.group_fleetone_meter_manager"/>
+                    <button name="action_reactivate" type="object" string="Reactivate"
+                            invisible="state != 'retired'" groups="fleetone_meter.group_fleetone_meter_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="active,replaced,retired"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_unit" type="object" class="oe_stat_button" icon="fa-truck">
+                            <div class="o_stat_info"><span class="o_stat_text">Unit</span></div>
+                        </button>
+                        <button name="action_open_readings" type="object" class="oe_stat_button" icon="fa-list-ol">
+                            <field name="reading_count" widget="statinfo" string="Readings"/>
+                        </button>
+                        <button name="action_open_replacements" type="object" class="oe_stat_button" icon="fa-exchange">
+                            <field name="replacement_count" widget="statinfo" string="Replacements"/>
+                        </button>
+                        <button name="action_open_odometer_entries" type="object" class="oe_stat_button" icon="fa-road"
+                                invisible="meter_type != 'odometer'">
+                            <div class="o_stat_info"><span class="o_stat_text">Odoo Odometer</span></div>
+                        </button>
+                        <button name="action_open_documents" type="object" class="oe_stat_button" icon="fa-paperclip"
+                                groups="fleetone_documents.group_document_user">
+                            <field name="document_count" widget="statinfo" string="Documents"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="state != 'active'"/></h1>
+                    </div>
+                    <group>
+                        <group string="Meter Identity">
+                            <field name="vehicle_id" readonly="reading_count or replacement_count" options="{'no_create': True}"/>
+                            <field name="meter_type" readonly="reading_count or replacement_count"/>
+                            <field name="uom" readonly="reading_count or replacement_count"/>
+                            <field name="is_primary" readonly="1"/>
+                            <field name="active" readonly="1"/>
+                            <field name="company_id" readonly="1" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Installed Device">
+                            <field name="device_serial" readonly="state != 'active'"/>
+                            <field name="device_install_date" readonly="state != 'active'"/>
+                            <field name="device_remove_date" readonly="1"/>
+                            <field name="sync_to_fleet_odometer" readonly="state != 'active' or meter_type != 'odometer'"/>
+                            <field name="reading_offset" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Current Reading">
+                        <group>
+                            <field name="current_value" readonly="1"/>
+                            <field name="current_effective_value" readonly="1"/>
+                            <field name="current_date" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="last_line_id" readonly="1" options="{'no_open': False}"/>
+                            <field name="anomaly_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="meter_reading_history" string="Reading History">
+                            <field name="line_ids" readonly="1">
+                                <list create="false" delete="false" default_order="date desc, id desc"
+                                      decoration-warning="validation_state == 'warning'"
+                                      decoration-danger="validation_state == 'error'"
+                                      decoration-muted="state == 'void'">
+                                    <field name="date"/>
+                                    <field name="value"/>
+                                    <field name="effective_value"/>
+                                    <field name="delta"/>
+                                    <field name="source" widget="badge"/>
+                                    <field name="reference" optional="show"/>
+                                    <field name="validation_state" widget="badge"/>
+                                    <field name="state" widget="badge"/>
+                                    <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="meter_notes" string="Notes">
+                            <field name="note" placeholder="Meter-specific notes, calibration context, or device information..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_vehicle_meter" model="ir.actions.act_window">
+        <field name="name">Unit Meters</field>
+        <field name="res_model">fleetone.vehicle.meter</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_vehicle_meter_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create or provision a Unit Meter</p>
+            <p>Meter replacement is performed through Create New Meter so lifetime continuity and evidence are preserved.</p>
+        </field>
+    </record>
+</odoo>

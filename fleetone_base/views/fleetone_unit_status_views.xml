@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_unit_status_list" model="ir.ui.view">
+        <field name="name">fleetone.unit.status.list</field>
+        <field name="model">fleetone.unit.status</field>
+        <field name="arch" type="xml">
+            <list string="Unit Status" multi_edit="1" default_order="sequence, code, name">
+                <field name="sequence" widget="handle"/>
+                    <field name="code" optional="show"/>
+                    <field name="name" optional="show"/>
+                    <field name="status_category" optional="show"/>
+                    <field name="pm_active" optional="show"/>
+                    <field name="is_operational" optional="show"/>
+                    <field name="is_available" optional="hide"/>
+                    <field name="company_id" optional="hide"/>
+                    <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_unit_status_form" model="ir.ui.view">
+        <field name="name">fleetone.unit.status.form</field>
+        <field name="model">fleetone.unit.status</field>
+        <field name="arch" type="xml">
+            <form string="Unit Status">
+                <header>
+                    <button name="action_merge_master_code_wizard" type="object" string="Replace &amp; Delete" class="btn-secondary" groups="fleetone_base.group_fleetone_manager"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Unit Status name"/></h1>
+                        <div class="o_row"><field name="code" placeholder="Code" class="oe_inline"/></div>
+                    </div>
+                    <group>
+                        <group string="Control">
+                            <field name="active"/>
+                            <field name="sequence"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Business Definition">
+                                    <field name="status_category"/>
+                                    <field name="pm_active"/>
+                                    <field name="is_operational"/>
+                                    <field name="is_available"/>
+                                    <field name="color"/>
+                                    <field name="show_on_dashboard"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Business purpose, policy, and internal notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fleetone_unit_status_search" model="ir.ui.view">
+        <field name="name">fleetone.unit.status.search</field>
+        <field name="model">fleetone.unit.status</field>
+        <field name="arch" type="xml">
+            <search string="Search Unit Status">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="status_category"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <separator/>
+                    <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+                    <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                    <filter name="filter_pm_active" string="Pm Active" domain="[('pm_active', '=', True)]"/>
+                    <filter name="filter_is_operational" string="Is Operational" domain="[('is_operational', '=', True)]"/>
+                    <filter name="filter_is_available" string="Is Available" domain="[('is_available', '=', True)]"/>
+                    <filter name="filter_show_on_dashboard" string="Show On Dashboard" domain="[('show_on_dashboard', '=', True)]"/>
+                    <group>
+                        <filter name="group_status_category" string="Status Category" context="{'group_by': 'status_category'}"/>
+                        <filter name="group_company_id" string="Company Id" context="{'group_by': 'company_id'}"/>
+                    </group>
+            </search>
+        </field>
+    </record>
+</odoo>

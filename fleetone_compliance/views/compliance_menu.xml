@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <menuitem id="menu_compliance_root" name="Compliance" parent="fleetone_base.menu_fleetone_root" sequence="340" groups="fleetone_compliance.group_fleetone_compliance_viewer"/>
+  <menuitem id="menu_compliance_operations" name="Compliance Operations" parent="menu_compliance_root" sequence="10"/>
+  <menuitem id="menu_compliance_governance" name="Governance &amp; Evidence" parent="menu_compliance_root" sequence="20"/>
+  <menuitem id="menu_compliance_configuration" name="Configuration" parent="menu_compliance_root" sequence="90" groups="fleetone_compliance.group_fleetone_compliance_manager"/>
+  <menuitem id="menu_compliance_tasks" name="Compliance Tasks" parent="menu_compliance_operations" action="action_compliance_task" sequence="10"/>
+  <menuitem id="menu_compliance_audits" name="Audits" parent="menu_compliance_operations" action="action_compliance_audit" sequence="20"/>
+  <menuitem id="menu_compliance_findings" name="Findings / Non-Conformities" parent="menu_compliance_operations" action="action_compliance_violation" sequence="30"/>
+  <menuitem id="menu_compliance_incidents" name="Incidents" parent="menu_compliance_operations" action="action_compliance_incident" sequence="40"/>
+  <menuitem id="menu_compliance_certificates" name="Certificates" parent="menu_compliance_governance" action="action_compliance_certification" sequence="10"/>
+  <menuitem id="menu_compliance_policies" name="Policies &amp; SOPs" parent="menu_compliance_governance" action="action_compliance_policy" sequence="20"/>
+  <menuitem id="menu_compliance_events" name="Immutable Event Ledger" parent="menu_compliance_governance" action="action_compliance_event" sequence="30"/>
+  <menuitem id="menu_compliance_assign_requirements" name="Assign Requirements" parent="menu_compliance_operations" action="action_assign_compliance_requirements_wizard" sequence="50" groups="fleetone_compliance.group_fleetone_compliance_officer"/>
+  <menuitem id="menu_compliance_schedule_audit" name="Schedule Audit" parent="menu_compliance_operations" action="action_schedule_compliance_audit_wizard" sequence="60" groups="fleetone_compliance.group_fleetone_compliance_auditor"/>
+  <menuitem id="menu_compliance_categories" name="Categories" parent="menu_compliance_configuration" action="action_compliance_category" sequence="10"/>
+  <menuitem id="menu_compliance_requirements" name="Requirements" parent="menu_compliance_configuration" action="action_compliance_requirement" sequence="20"/>
+  <menuitem id="menu_compliance_checklists" name="Checklist Library" parent="menu_compliance_configuration" action="action_compliance_checklist" sequence="30"/>
+  <menuitem id="menu_compliance_import_template" name="Import Requirement Template" parent="menu_compliance_configuration" action="action_import_compliance_template_wizard" sequence="40"/>
+</odoo>

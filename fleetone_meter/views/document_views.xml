@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_document_search_inherit_meter" model="ir.ui.view">
+        <field name="name">fleetone.document.search.inherit.meter</field>
+        <field name="model">fleetone.document</field>
+        <field name="inherit_id" ref="fleetone_documents.view_fleetone_document_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='filter_component_scope']" position="after">
+                <filter name="filter_meter_scope" string="Meter" domain="[('document_scope','=','meter')]"/>
+            </xpath>
+            <xpath expr="//field[@name='component_id']" position="after">
+                <field name="meter_id"/>
+                <field name="meter_reading_id"/>
+                <field name="meter_replacement_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_fleetone_document_list_inherit_meter" model="ir.ui.view">
+        <field name="name">fleetone.document.list.inherit.meter</field>
+        <field name="model">fleetone.document</field>
+        <field name="inherit_id" ref="fleetone_documents.view_fleetone_document_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='document_scope']" position="after">
+                <field name="meter_id" optional="hide"/>
+                <field name="meter_reading_id" optional="hide"/>
+                <field name="meter_replacement_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_fleetone_document_form_inherit_meter" model="ir.ui.view">
+        <field name="name">fleetone.document.form.inherit.meter</field>
+        <field name="model">fleetone.document</field>
+        <field name="inherit_id" ref="fleetone_documents.view_fleetone_document_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="fleetone_document_meter" string="Meter Link" invisible="document_scope != 'meter'">
+                    <group>
+                        <group string="Meter Evidence">
+                            <field name="meter_id" options="{'no_create': True}"/>
+                            <field name="meter_reading_id" options="{'no_create': True}"/>
+                            <field name="meter_replacement_id" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Unit Context">
+                            <field name="vehicle_id" readonly="1"/>
+                            <field name="company_id" readonly="1" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

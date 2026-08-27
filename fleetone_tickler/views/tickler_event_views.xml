@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_tickler_event_search" model="ir.ui.view">
+        <field name="name">fleetone.tickler.event.search</field><field name="model">fleetone.tickler.event</field>
+        <field name="arch" type="xml"><search>
+            <field name="tickler_id"/><field name="vehicle_id"/><field name="event_type"/><field name="actor_id"/><field name="company_id"/>
+            <filter name="resolved" string="Resolved" domain="[('event_type','=','resolved')]"/><filter name="handoff" string="Repair Handoff" domain="[('event_type','=','repair_handoff')]"/>
+            <group><filter name="unit" string="Unit" context="{'group_by':'vehicle_id'}"/><filter name="event" string="Event" context="{'group_by':'event_type'}"/><filter name="actor" string="Actor" context="{'group_by':'actor_id'}"/><filter name="month" string="Month" context="{'group_by':'event_datetime:month'}"/></group>
+        </search></field>
+    </record>
+    <record id="view_fleetone_tickler_event_list" model="ir.ui.view">
+        <field name="name">fleetone.tickler.event.list</field><field name="model">fleetone.tickler.event</field>
+        <field name="arch" type="xml"><list string="Tickler History" create="0" delete="0" edit="0" default_order="event_datetime desc">
+            <field name="event_datetime"/><field name="tickler_id"/><field name="vehicle_id"/><field name="event_type" widget="badge"/><field name="actor_id"/><field name="note" optional="show"/><field name="source_model" column_invisible="True"/><field name="source_reference" optional="show"/><field name="company_id" optional="hide"/><button name="action_open_tickler" type="object" icon="fa-external-link" title="Open Tickler"/><button name="action_open_source" type="object" icon="fa-link" title="Open Source" invisible="not source_model"/>
+        </list></field>
+    </record>
+    <record id="view_fleetone_tickler_event_form" model="ir.ui.view">
+        <field name="name">fleetone.tickler.event.form</field><field name="model">fleetone.tickler.event</field>
+        <field name="arch" type="xml"><form string="Tickler Event" create="0" delete="0" edit="0">
+            <header><button name="action_open_tickler" type="object" string="Open Tickler" class="btn-primary"/><button name="action_open_source" type="object" string="Open Source" invisible="not source_model"/></header>
+            <sheet><div class="oe_title"><h1><field name="event_type" widget="badge"/></h1></div><group><group><field name="event_datetime"/><field name="tickler_id"/><field name="vehicle_id"/><field name="company_id"/></group><group><field name="actor_id"/><field name="source_model"/><field name="source_res_id"/><field name="source_reference"/></group></group><group string="Evidence"><field name="note"/></group></sheet>
+        </form></field>
+    </record>
+    <record id="action_fleetone_tickler_events" model="ir.actions.act_window"><field name="name">Tickler History</field><field name="res_model">fleetone.tickler.event</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_fleetone_tickler_event_search"/></record>
+</odoo>
+

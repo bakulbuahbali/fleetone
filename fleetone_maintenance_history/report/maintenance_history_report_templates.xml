@@ -1,0 +1,299 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <template id="report_maintenance_history_summary_document">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="doc">
+        <t t-call="web.external_layout">
+          <div class="page">
+            <h2>FleetOne Maintenance History Summary</h2>
+            <table class="table table-sm table-borderless">
+              <tbody>
+                <tr>
+                  <th>Unit</th>
+                  <td><span t-field="doc.vehicle_id"/> (<span t-field="doc.unit_id_snapshot"/>)</td>
+                  <th>Repair Order</th>
+                  <td>
+                    <span t-field="doc.name"/>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Status</th>
+                  <td>
+                    <span t-field="doc.repair_state"/>
+                  </td>
+                  <th>Repair Type</th>
+                  <td>
+                    <span t-field="doc.repair_type"/>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Scheduled / Opened</th>
+                  <td>
+                    <span t-field="doc.scheduled_datetime"/>
+                  </td>
+                  <th>Completed</th>
+                  <td>
+                    <span t-field="doc.completed_datetime"/>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Odometer</th>
+                  <td>
+                    <span t-field="doc.odometer_snapshot"/>
+                  </td>
+                  <th>Hour Meter</th>
+                  <td>
+                    <span t-field="doc.hour_snapshot"/>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Labor</th>
+                  <td>
+                    <span t-field="doc.labor_total"/>
+                  </td>
+                  <th>Parts</th>
+                  <td>
+                    <span t-field="doc.part_total"/>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Total Cost</th>
+                  <td>
+                    <strong>
+                      <span t-field="doc.total_amount"/>
+                    </strong>
+                  </td>
+                  <th>Downtime Hours</th>
+                  <td>
+                    <span t-field="doc.downtime_hours"/>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div t-if="doc.workshop_order_id" class="mt-3">
+              <h4>Workshop Execution</h4>
+              <p><strong>Workshop:</strong><span t-field="doc.workshop_order_id"/> · <strong>State:</strong> <span t-field="doc.workshop_state"/> · <strong>Site:</strong> <span t-field="doc.workshop_site_id"/></p>
+            </div>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+  <template id="report_maintenance_history_detail_document">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="doc">
+        <t t-call="web.external_layout">
+          <div class="page">
+            <h2>FleetOne Maintenance History Detail</h2>
+            <div class="row mb-3">
+              <div class="col-6">
+                <strong>Unit:</strong>
+                <span t-field="doc.vehicle_id"/>
+                (<span t-field="doc.unit_id_snapshot"/>)
+                <br/>
+                <strong>Repair Order:</strong>
+                <span t-field="doc.name"/>
+                <br/>
+                <strong>Status:</strong>
+                <span t-field="doc.repair_state"/>
+                <br/>
+                <strong>Repair Type:</strong>
+                <span t-field="doc.repair_type"/>
+              </div>
+              <div class="col-6">
+                <strong>Scheduled / Opened:</strong>
+                <span t-field="doc.scheduled_datetime"/>
+                <br/>
+                <strong>Completed:</strong>
+                <span t-field="doc.completed_datetime"/>
+                <br/>
+                <strong>Odometer:</strong>
+                <span t-field="doc.odometer_snapshot"/>
+                <br/>
+                <strong>Total Cost:</strong>
+                <span t-field="doc.total_amount"/>
+              </div>
+            </div>
+            <h4>Repair Codes</h4>
+            <table class="table table-sm table-striped">
+              <thead>
+                <tr>
+                  <th>Repair Code</th>
+                  <th>Assembly / Component</th>
+                  <th>Cost Code</th>
+                  <th class="text-end">Labor</th>
+                  <th class="text-end">Parts</th>
+                  <th class="text-end">Total</th>
+                  <th>Completed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr t-foreach="doc.job_line_ids" t-as="line">
+                  <td>
+                    <span t-field="line.repair_code_id"/>
+                  </td>
+                  <td>
+                    <span t-field="line.component_category_id"/>
+                  </td>
+                  <td>
+                    <span t-field="line.cost_code_id"/>
+                  </td>
+                  <td class="text-end">
+                    <span t-field="line.labor_total"/>
+                  </td>
+                  <td class="text-end">
+                    <span t-field="line.part_total"/>
+                  </td>
+                  <td class="text-end">
+                    <span t-field="line.total_amount"/>
+                  </td>
+                  <td>
+                    <span t-field="line.completed"/>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <h4>Labor / Vendor</h4>
+            <table class="table table-sm table-striped">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Mechanic / Vendor</th>
+                  <th class="text-end">Hours</th>
+                  <th class="text-end">Rate</th>
+                  <th class="text-end">Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr t-foreach="doc.labor_line_ids" t-as="line">
+                  <td>
+                    <span t-field="line.work_date"/>
+                  </td>
+                  <td>
+                    <span t-field="line.work_type"/>
+                  </td>
+                  <td>
+                    <t t-if="line.mechanic_id">
+                      <span t-field="line.mechanic_id"/>
+                    </t>
+                    <t t-elif="line.vendor_id">
+                      <span t-field="line.vendor_id"/>
+                    </t>
+                    <t t-else="">
+                      <span t-field="line.employee_id"/>
+                    </t>
+                  </td>
+                  <td class="text-end">
+                    <span t-field="line.hours"/>
+                  </td>
+                  <td class="text-end">
+                    <span t-field="line.rate"/>
+                  </td>
+                  <td class="text-end">
+                    <span t-field="line.amount"/>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <h4>Parts</h4>
+            <table class="table table-sm table-striped">
+              <thead>
+                <tr>
+                  <th>Part</th>
+                  <th class="text-end">Qty</th>
+                  <th class="text-end">Unit Cost</th>
+                  <th class="text-end">Subtotal</th>
+                  <th>Warranty</th>
+                  <th>State</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr t-foreach="doc.part_line_ids" t-as="line">
+                  <td>
+                    <span t-field="line.part_id"/>
+                  </td>
+                  <td class="text-end">
+                    <span t-field="line.quantity"/>
+                    <span t-field="line.uom_id"/>
+                  </td>
+                  <td class="text-end">
+                    <span t-field="line.unit_cost"/>
+                  </td>
+                  <td class="text-end">
+                    <span t-field="line.subtotal"/>
+                  </td>
+                  <td>
+                    <span t-field="line.warranty_part"/>
+                  </td>
+                  <td>
+                    <span t-field="line.part_state"/>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div t-if="doc.workshop_order_id" class="mt-3">
+              <h4>Workshop Execution</h4>
+              <table class="table table-sm table-borderless">
+                <tbody>
+                  <tr>
+                    <th>Workshop Order</th>
+                    <td>
+                      <span t-field="doc.workshop_order_id"/>
+                    </td>
+                    <th>Status</th>
+                    <td>
+                      <span t-field="doc.workshop_state"/>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Site</th>
+                    <td>
+                      <span t-field="doc.workshop_site_id"/>
+                    </td>
+                    <th>Bay</th>
+                    <td>
+                      <span t-field="doc.workshop_bay_id"/>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Planned Hours</th>
+                    <td>
+                      <span t-field="doc.workshop_planned_hours"/>
+                    </td>
+                    <th>Approved Hours</th>
+                    <td>
+                      <span t-field="doc.workshop_approved_hours"/>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Progress</th>
+                    <td><span t-field="doc.workshop_progress_percent"/>%</td>
+                    <th>QA Passed</th>
+                    <td>
+                      <span t-field="doc.workshop_qa_passed"/>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div t-if="doc.warranty_note or doc.inspection_note or doc.notes" class="mt-3">
+              <h4>Notes</h4>
+              <p t-if="doc.warranty_note">
+                <strong>Warranty:</strong>
+                <span t-field="doc.warranty_note"/>
+              </p>
+              <p t-if="doc.inspection_note">
+                <strong>Inspection:</strong>
+                <span t-field="doc.inspection_note"/>
+              </p>
+              <div t-if="doc.notes">
+                <span t-field="doc.notes"/>
+              </div>
+            </div>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>

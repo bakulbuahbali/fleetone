@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_tracker_location_search" model="ir.ui.view">
+        <field name="name">fleetone.tracker.location.search</field>
+        <field name="model">fleetone.tracker.location</field>
+        <field name="arch" type="xml">
+            <search string="Tracker Locations">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="location_type"/>
+                <field name="company_id"/>
+                <filter name="customer" string="Customer" domain="[('location_type', '=', 'customer')]"/>
+                <filter name="vendor" string="Vendor" domain="[('location_type', '=', 'vendor')]"/>
+                <filter name="shop" string="Shop" domain="[('location_type', '=', 'shop')]"/>
+                <filter name="billing" string="Billing" domain="[('is_billing_location', '=', True)]"/>
+                <filter name="default_location" string="Default" domain="[('is_default_tracker_location', '=', True)]"/>
+                <separator/>
+                <group>
+                    <filter name="group_type" string="Location Type" context="{'group_by': 'location_type'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_tracker_location_list" model="ir.ui.view">
+        <field name="name">fleetone.tracker.location.list</field>
+        <field name="model">fleetone.tracker.location</field>
+        <field name="arch" type="xml">
+            <list string="Tracker Locations" default_order="sequence, code">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="location_type"/>
+                <field name="partner_id" optional="show"/>
+                <field name="is_billing_location" optional="show"/>
+                <field name="is_default_tracker_location" optional="show"/>
+                <field name="tracker_unit_count" optional="show"/>
+                <field name="active" optional="hide"/>
+                <field name="company_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_tracker_location_form" model="ir.ui.view">
+        <field name="name">fleetone.tracker.location.form</field>
+        <field name="model">fleetone.tracker.location</field>
+        <field name="arch" type="xml">
+            <form string="Tracker Location">
+                <header>
+                    <button name="action_set_as_default" type="object" string="Set as Default"
+                            class="btn-primary" invisible="is_default_tracker_location"
+                            groups="fleetone_tracker.group_fleetone_tracker_manager"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_current_units" type="object" class="oe_stat_button" icon="fa-truck">
+                            <field name="tracker_unit_count" widget="statinfo" string="Current Units"/>
+                        </button>
+                        <button name="action_open_history" type="object" class="oe_stat_button" icon="fa-history">
+                            <field name="history_count" widget="statinfo" string="History"/>
+                        </button>
+                        <button name="action_open_partner" type="object" class="oe_stat_button" icon="fa-address-card"
+                                invisible="not partner_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Partner</span></div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="code"/>
+                        <h1><field name="code" placeholder="LOCATION CODE"/></h1>
+                        <h2><field name="name" placeholder="Location name"/></h2>
+                    </div>
+                    <group>
+                        <group string="Identity">
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="location_type"/>
+                            <field name="partner_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Operational Use">
+                            <field name="is_default_tracker_location"/>
+                            <field name="is_billing_location"/>
+                            <field name="is_inventory_location"/>
+                            <field name="is_repair_location"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Address &amp; Contact">
+                            <group>
+                                <group>
+                                    <field name="street"/>
+                                    <field name="street2"/>
+                                    <field name="city"/>
+                                    <field name="state_id"/>
+                                    <field name="zip"/>
+                                    <field name="country_id"/>
+                                </group>
+                                <group>
+                                    <field name="contact_person"/>
+                                    <field name="phone"/>
+                                    <field name="mobile"/>
+                                    <field name="email"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Billing Defaults">
+                            <group>
+                                <field name="default_billing_enabled"/>
+                                <field name="default_billing_cycle" invisible="not default_billing_enabled"/>
+                                <field name="default_billing_rate" invisible="not default_billing_enabled"/>
+                                <field name="default_minimum_amount" invisible="not default_billing_enabled"/>
+                            </group>
+                        </page>
+                        <page string="Notes"><field name="note"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_tracker_location" model="ir.actions.act_window">
+        <field name="name">Tracker Locations</field>
+        <field name="res_model">fleetone.tracker.location</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_tracker_location_search"/>
+    </record>
+</odoo>

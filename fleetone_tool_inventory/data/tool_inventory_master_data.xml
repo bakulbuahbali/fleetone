@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data noupdate="1">
+    <record id="tool_category_hand" model="fleetone.tool.category"><field name="name">Hand Tools</field><field name="code">HAND</field><field name="requires_serial">False</field><field name="requires_calibration">False</field></record>
+    <record id="tool_category_power" model="fleetone.tool.category"><field name="name">Power Tools</field><field name="code">POWER</field><field name="requires_serial">True</field></record>
+    <record id="tool_category_diagnostic" model="fleetone.tool.category"><field name="name">Diagnostic Equipment</field><field name="code">DIAG</field><field name="requires_serial">True</field><field name="requires_calibration">True</field><field name="default_criticality">high</field></record>
+    <record id="tool_category_measurement" model="fleetone.tool.category"><field name="name">Measurement &amp; Meters</field><field name="code">METER</field><field name="requires_serial">True</field><field name="requires_calibration">True</field></record>
+    <record id="tool_category_it" model="fleetone.tool.category"><field name="name">Computer &amp; IT Equipment</field><field name="code">IT</field><field name="requires_serial">True</field><field name="requires_inspection">False</field></record>
+</data></odoo>

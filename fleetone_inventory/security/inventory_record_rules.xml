@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_fleetone_part_company" model="ir.rule">
+        <field name="name">FleetOne Part - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_part"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_inventory.group_fleetone_inventory_viewer'))]"/>
+    </record>
+    <record id="rule_fleetone_inventory_bin_company" model="ir.rule">
+        <field name="name">FleetOne Inventory Bin - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_inventory_bin"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_inventory.group_fleetone_inventory_viewer'))]"/>
+    </record>
+    <record id="rule_fleetone_inventory_master_company" model="ir.rule">
+        <field name="name">FleetOne Inventory Master - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_inventory_master"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_inventory.group_fleetone_inventory_viewer'))]"/>
+    </record>
+    <record id="rule_fleetone_adjustment_company" model="ir.rule">
+        <field name="name">FleetOne Inventory Adjustment - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_inventory_adjustment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_inventory.group_fleetone_inventory_viewer'))]"/>
+    </record>
+    <record id="rule_fleetone_adjustment_line_company" model="ir.rule">
+        <field name="name">FleetOne Inventory Adjustment Line - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_inventory_adjustment_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_inventory.group_fleetone_inventory_viewer'))]"/>
+    </record>
+    <record id="rule_fleetone_receive_company" model="ir.rule">
+        <field name="name">FleetOne Quick Receive - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_inventory_quick_receive"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_inventory.group_fleetone_inventory_viewer'))]"/>
+    </record>
+    <record id="rule_fleetone_receive_line_company" model="ir.rule">
+        <field name="name">FleetOne Quick Receive Line - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_inventory_quick_receive_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_inventory.group_fleetone_inventory_viewer'))]"/>
+    </record>
+    <record id="rule_fleetone_return_company" model="ir.rule">
+        <field name="name">FleetOne Vendor Return - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_inventory_return"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_inventory.group_fleetone_inventory_viewer'))]"/>
+    </record>
+    <record id="rule_fleetone_return_line_company" model="ir.rule">
+        <field name="name">FleetOne Vendor Return Line - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_inventory_return_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_inventory.group_fleetone_inventory_viewer'))]"/>
+    </record>
+    <record id="rule_fleetone_transaction_company" model="ir.rule">
+        <field name="name">FleetOne Inventory Transaction - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_inventory_transaction"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_inventory.group_fleetone_inventory_viewer'))]"/>
+    </record>
+</odoo>

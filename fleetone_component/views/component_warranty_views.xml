@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+
+        <!-- =========================================================
+             Form View
+             ========================================================= -->
+        <record id="fleetone_component_warranty_view_form" model="ir.ui.view">
+            <field name="name">fleetone.component.warranty.view.form</field>
+            <field name="model">fleetone.component.warranty</field>
+            <field name="arch" type="xml">
+                <form string="Component Warranty Policy">
+                    <sheet>
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                            <div class="text-muted">
+                                <field name="display_name_full" readonly="1"/>
+                            </div>
+                        </div>
+
+                        <group>
+                            <group>
+                                <field name="active"/>
+                                <field name="sequence"/>
+                                <field name="name"/>
+                                <field name="code"/>
+                                <field name="company_id"/>
+                                <field name="partner_id"/>
+                            </group>
+                            <group>
+                                <field name="has_any_limit" readonly="1"/>
+                                <field name="start_rule"/>
+                                <field name="expiry_rule"/>
+                                <field name="require_install_date"/>
+                                <field name="linked_document_ref"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page name="coverage_rules" string="Coverage Rules">
+                                <group>
+                                    <group>
+                                        <field name="warranty_months"/>
+                                        <field name="warranty_km"/>
+                                        <field name="warranty_hours"/>
+                                    </group>
+                                    <group>
+                                        <field name="description"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page name="reminders" string="Reminders">
+                                <group>
+                                    <group>
+                                        <field name="reminder_enabled"/>
+                                        <field name="reminder_activity_type_id"/>
+                                        <field name="reminder_summary"/>
+                                    </group>
+                                    <group>
+                                        <field name="reminder_days_before"/>
+                                        <field name="reminder_km_before"/>
+                                        <field name="reminder_hours_before"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <field name="reminder_note"/>
+                                </group>
+                            </page>
+
+                            <page name="internal_notes" string="Internal Notes">
+                                <field name="note"/>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             List View
+             ========================================================= -->
+        <record id="fleetone_component_warranty_view_list" model="ir.ui.view">
+            <field name="name">fleetone.component.warranty.view.list</field>
+            <field name="model">fleetone.component.warranty</field>
+            <field name="arch" type="xml">
+                <list string="Component Warranty Policies" default_order="sequence, name, id">
+                    <field name="sequence" optional="hide"/>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="company_id"/>
+                    <field name="partner_id"/>
+                    <field name="warranty_months"/>
+                    <field name="warranty_km"/>
+                    <field name="warranty_hours"/>
+                    <field name="start_rule"/>
+                    <field name="expiry_rule"/>
+                    <field name="reminder_enabled" optional="hide"/>
+                    <field name="active" optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             Search View
+             ========================================================= -->
+        <record id="fleetone_component_warranty_view_search" model="ir.ui.view">
+            <field name="name">fleetone.component.warranty.view.search</field>
+            <field name="model">fleetone.component.warranty</field>
+            <field name="arch" type="xml">
+                <search string="Search Component Warranty Policies">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="company_id"/>
+                    <field name="partner_id"/>
+                    <field name="start_rule"/>
+                    <field name="expiry_rule"/>
+                    <separator/>
+                    <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+                    <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                    <filter name="filter_with_reminder" string="Reminder Enabled" domain="[('reminder_enabled', '=', True)]"/>
+                    <filter name="filter_install_start" string="Start from Install" domain="[('start_rule', '=', 'install')]"/>
+                    <filter name="filter_purchase_start" string="Start from Purchase" domain="[('start_rule', '=', 'purchase')]"/>
+                    <filter name="filter_delivery_start" string="Start from Delivery" domain="[('start_rule', '=', 'delivery')]"/>
+                    <filter name="filter_manual_start" string="Manual Start" domain="[('start_rule', '=', 'manual')]"/>
+                    <filter name="filter_expiry_any" string="Expiry ANY" domain="[('expiry_rule', '=', 'any')]"/>
+                    <filter name="filter_expiry_all" string="Expiry ALL" domain="[('expiry_rule', '=', 'all')]"/>
+                    <group>
+                        <filter name="group_by_company" string="Company" context="{'group_by': 'company_id'}"/>
+                        <filter name="group_by_provider" string="Warranty Provider" context="{'group_by': 'partner_id'}"/>
+                        <filter name="group_by_start_rule" string="Start Rule" context="{'group_by': 'start_rule'}"/>
+                        <filter name="group_by_expiry_rule" string="Expiry Rule" context="{'group_by': 'expiry_rule'}"/>
+                        <filter name="group_by_reminder_type" string="Reminder Activity Type" context="{'group_by': 'reminder_activity_type_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- =========================================================
+             Action
+             ========================================================= -->
+        <record id="fleetone_component_warranty_action" model="ir.actions.act_window">
+            <field name="name">Component Warranty Policies</field>
+            <field name="res_model">fleetone.component.warranty</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="fleetone_component_warranty_view_search"/>
+            <field name="help" type="html">
+                <p>Create and manage component warranty policies.</p>
+            </field>
+        </record>
+
+    </data>
+
+</odoo>

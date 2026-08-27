@@ -1,0 +1,99 @@
+{
+  "models": {
+    "fleetone.vehicle.tracker.assignment": {
+      "fields": [
+        "active",
+        "company_id",
+        "date_end",
+        "date_start",
+        "device_id",
+        "install_location",
+        "installed_by_id",
+        "is_active_assignment",
+        "notes",
+        "reason",
+        "removed_by_id",
+        "uninstall_location",
+        "vehicle_id"
+      ],
+      "legacy_sql_constraints": [],
+      "methods": [
+        "_check_date_range",
+        "_check_single_open_assignment_per_device",
+        "_check_single_open_tracker_per_vehicle",
+        "_compute_is_active_assignment",
+        "write"
+      ]
+    },
+    "fleetone.vehicle.tracker.device": {
+      "fields": [
+        "active",
+        "assignment_ids",
+        "code",
+        "company_id",
+        "current_assignment_id",
+        "current_vehicle_display",
+        "current_vehicle_id",
+        "description",
+        "history_ids",
+        "imei",
+        "install_date",
+        "is_active_installation",
+        "last_heading",
+        "last_latitude",
+        "last_location_text",
+        "last_longitude",
+        "last_odometer",
+        "last_ping_datetime",
+        "last_speed_kph",
+        "model_name",
+        "name",
+        "notes",
+        "provider_id",
+        "purchase_date",
+        "remove_date",
+        "responsible_id",
+        "serial_number",
+        "sim_number",
+        "state",
+        "status",
+        "uninstall_date",
+        "vehicle_id",
+        "vendor_id",
+        "warranty_end_date"
+      ],
+      "legacy_sql_constraints": [
+        "imei_uniq",
+        "serial_uniq"
+      ],
+      "methods": [
+        "_compute_current_assignment",
+        "_compute_current_vehicle_display",
+        "_compute_is_active_installation",
+        "_onchange_remove_date",
+        "action_retire",
+        "action_set_active",
+        "action_set_inactive"
+      ]
+    },
+    "fleetone.vehicle.tracker.history": {
+      "fields": [
+        "company_id",
+        "description",
+        "device_id",
+        "display_name",
+        "event_date",
+        "event_type",
+        "notes",
+        "responsible_id",
+        "vehicle_id"
+      ],
+      "legacy_sql_constraints": [],
+      "methods": [
+        "_compute_display_name"
+      ]
+    }
+  },
+  "source_owner": "fleetone_vehicle #5",
+  "target_owner": "fleetone_tracker #11"
+}

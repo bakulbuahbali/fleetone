@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="view_vehicle_form_inherit_compliance" model="ir.ui.view">
+    <field name="name">fleet.vehicle.form.inherit.compliance</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="inherit_id" ref="fleetone_vehicle.fleet_vehicle_view_form_inherit_fleetone_vehicle"/>
+    <field name="priority" eval="340"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_fleetone_compliance_tasks" type="object" class="oe_stat_button" icon="fa-check-square-o" groups="fleetone_compliance.group_fleetone_compliance_viewer">
+          <field name="fleetone_compliance_open_task_count" widget="statinfo" string="Compliance"/>
+        </button>
+        <button name="action_open_fleetone_compliance_findings" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" groups="fleetone_compliance.group_fleetone_compliance_viewer" invisible="fleetone_compliance_issue_count == 0">
+          <field name="fleetone_compliance_issue_count" widget="statinfo" string="Findings"/>
+        </button>
+      </xpath>
+      <xpath expr="//sheet" position="inside">
+        <group string="Compliance Summary" groups="fleetone_compliance.group_fleetone_compliance_viewer">
+          <field name="fleetone_compliance_state" widget="badge" readonly="1"/>
+          <field name="fleetone_compliance_score" readonly="1"/>
+          <button name="action_assign_fleetone_compliance_requirements" type="object" string="Assign Requirements" class="btn btn-secondary" groups="fleetone_compliance.group_fleetone_compliance_officer"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_driver_form_inherit_compliance" model="ir.ui.view">
+    <field name="name">fleetone.driver.form.inherit.compliance</field>
+    <field name="model">fleetone.driver</field>
+    <field name="inherit_id" ref="fleetone_driver.view_fleetone_driver_form"/>
+    <field name="priority" eval="340"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_fleetone_compliance_tasks" type="object" class="oe_stat_button" icon="fa-check-square-o" groups="fleetone_compliance.group_fleetone_compliance_viewer">
+          <field name="fleetone_compliance_open_task_count" widget="statinfo" string="Compliance"/>
+        </button>
+        <button name="action_open_fleetone_compliance_findings" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" groups="fleetone_compliance.group_fleetone_compliance_viewer" invisible="fleetone_compliance_issue_count == 0">
+          <field name="fleetone_compliance_issue_count" widget="statinfo" string="Findings"/>
+        </button>
+      </xpath>
+      <xpath expr="//sheet" position="inside">
+        <group string="Compliance Summary" groups="fleetone_compliance.group_fleetone_compliance_viewer">
+          <field name="fleetone_compliance_state" widget="badge" readonly="1"/>
+          <field name="fleetone_compliance_score" readonly="1"/>
+          <button name="action_assign_fleetone_compliance_requirements" type="object" string="Assign Requirements" class="btn btn-secondary" groups="fleetone_compliance.group_fleetone_compliance_officer"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_tracker_unit_form_inherit_compliance" model="ir.ui.view">
+    <field name="name">fleetone.tracker.unit.form.inherit.compliance</field>
+    <field name="model">fleetone.tracker.unit</field>
+    <field name="inherit_id" ref="fleetone_tracker.view_fleetone_tracker_unit_form"/>
+    <field name="priority" eval="340"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_fleetone_compliance_tasks" type="object" class="oe_stat_button" icon="fa-check-square-o" groups="fleetone_compliance.group_fleetone_compliance_viewer">
+          <field name="compliance_task_count" widget="statinfo" string="Compliance"/>
+        </button>
+      </xpath>
+      <xpath expr="//sheet" position="inside">
+        <group string="Compliance Bridge" groups="fleetone_compliance.group_fleetone_compliance_viewer">
+          <field name="compliance_score" readonly="1"/>
+          <field name="compliance_open_issue_count" readonly="1"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_contract_form_inherit_compliance" model="ir.ui.view">
+    <field name="name">fleetone.contract.form.inherit.compliance</field>
+    <field name="model">fleetone.contract</field>
+    <field name="inherit_id" ref="fleetone_contract.view_contract_form"/>
+    <field name="priority" eval="340"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_fleetone_compliance_tasks" type="object" class="oe_stat_button" icon="fa-check-square-o" groups="fleetone_compliance.group_fleetone_compliance_viewer">
+          <field name="compliance_task_count" widget="statinfo" string="Compliance"/>
+        </button>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_insurance_policy_form_inherit_compliance" model="ir.ui.view">
+    <field name="name">fleetone.insurance.policy.form.inherit.compliance</field>
+    <field name="model">fleetone.insurance.policy</field>
+    <field name="inherit_id" ref="fleetone_insurance.view_insurance_policy_form"/>
+    <field name="priority" eval="340"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_fleetone_compliance_tasks" type="object" class="oe_stat_button" icon="fa-check-square-o" groups="fleetone_compliance.group_fleetone_compliance_viewer">
+          <field name="compliance_task_count" widget="statinfo" string="Compliance"/>
+        </button>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_repair_order_form_inherit_compliance" model="ir.ui.view">
+    <field name="name">fleetone.repair.order.form.inherit.compliance</field>
+    <field name="model">fleetone.repair.order</field>
+    <field name="inherit_id" ref="fleetone_repair.view_fleetone_repair_order_form"/>
+    <field name="priority" eval="340"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_fleetone_compliance_incidents" type="object" class="oe_stat_button" icon="fa-exclamation-circle" groups="fleetone_compliance.group_fleetone_compliance_viewer">
+          <field name="compliance_incident_count" widget="statinfo" string="Incidents"/>
+        </button>
+      </xpath>
+      <xpath expr="//sheet" position="inside">
+        <div class="d-flex gap-2 my-2" groups="fleetone_compliance.group_fleetone_compliance_officer">
+          <button name="action_report_fleetone_compliance_incident" type="object" string="Report Compliance Incident" class="btn btn-secondary" icon="fa-exclamation-circle"/>
+        </div>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_hr_employee_form_inherit_compliance" model="ir.ui.view">
+    <field name="name">hr.employee.form.inherit.compliance</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="hr.view_employee_form"/>
+    <field name="priority" eval="340"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_fleetone_compliance_tasks" type="object" class="oe_stat_button" icon="fa-check-square-o" groups="fleetone_compliance.group_fleetone_compliance_viewer">
+          <field name="fleetone_compliance_open_task_count" widget="statinfo" string="Compliance"/>
+        </button>
+        <button name="action_open_fleetone_compliance_findings" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" groups="fleetone_compliance.group_fleetone_compliance_viewer" invisible="fleetone_compliance_issue_count == 0">
+          <field name="fleetone_compliance_issue_count" widget="statinfo" string="Findings"/>
+        </button>
+      </xpath>
+      <xpath expr="//sheet" position="inside">
+        <group string="Compliance Summary" groups="fleetone_compliance.group_fleetone_compliance_viewer">
+          <field name="fleetone_compliance_state" widget="badge" readonly="1"/>
+          <field name="fleetone_compliance_score" readonly="1"/>
+          <button name="action_assign_fleetone_compliance_requirements" type="object" string="Assign Requirements" class="btn btn-secondary" groups="fleetone_compliance.group_fleetone_compliance_officer"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+</odoo>

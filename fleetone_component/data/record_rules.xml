@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--
+            Original compatibility rule XML IDs are retained but deliberately inactive.
+            The canonical company rules live in security/fleetone_component_security.xml.
+            This prevents two overlapping security architectures from changing semantics.
+        -->
+        <record id="fleetone_component_rule_category_user_read" model="ir.rule">
+            <field name="name">Component Category: User Read (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_category"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_category_manager_full" model="ir.rule">
+            <field name="name">Component Category: Manager Full (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_category"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_category_installer_operational" model="ir.rule">
+            <field name="name">Component Category: Installer Operational (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_category"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_category_auditor_readonly" model="ir.rule">
+            <field name="name">Component Category: Auditor Read Only (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_category"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_brand_user_read" model="ir.rule">
+            <field name="name">Component Brand: User Read (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_brand"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_brand_manager_full" model="ir.rule">
+            <field name="name">Component Brand: Manager Full (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_brand"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_brand_installer_operational" model="ir.rule">
+            <field name="name">Component Brand: Installer Operational (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_brand"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_brand_auditor_readonly" model="ir.rule">
+            <field name="name">Component Brand: Auditor Read Only (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_brand"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_model_user_read" model="ir.rule">
+            <field name="name">Component Model: User Read (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_model"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_model_manager_full" model="ir.rule">
+            <field name="name">Component Model: Manager Full (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_model"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_model_installer_operational" model="ir.rule">
+            <field name="name">Component Model: Installer Operational (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_model"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_model_auditor_readonly" model="ir.rule">
+            <field name="name">Component Model: Auditor Read Only (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_model"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_template_user_read" model="ir.rule">
+            <field name="name">Component Template: User Read (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_template"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_template_manager_full" model="ir.rule">
+            <field name="name">Component Template: Manager Full (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_template"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_template_installer_operational" model="ir.rule">
+            <field name="name">Component Template: Installer Operational (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_template"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_template_auditor_readonly" model="ir.rule">
+            <field name="name">Component Template: Auditor Read Only (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_template"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_registry_user_read" model="ir.rule">
+            <field name="name">Component Registry: User Read (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_registry"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_registry_manager_full" model="ir.rule">
+            <field name="name">Component Registry: Manager Full (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_registry"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_registry_installer_operational" model="ir.rule">
+            <field name="name">Component Registry: Installer Operational (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_registry"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_registry_auditor_readonly" model="ir.rule">
+            <field name="name">Component Registry: Auditor Read Only (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_registry"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_event_user_read" model="ir.rule">
+            <field name="name">Component Event: User Read (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_event"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_event_manager_full" model="ir.rule">
+            <field name="name">Component Event: Manager Full (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_event"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_event_installer_operational" model="ir.rule">
+            <field name="name">Component Event: Installer Operational (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_event"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_event_auditor_readonly" model="ir.rule">
+            <field name="name">Component Event: Auditor Read Only (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_event"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_warranty_user_read" model="ir.rule">
+            <field name="name">Component Warranty: User Read (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_warranty"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_warranty_manager_full" model="ir.rule">
+            <field name="name">Component Warranty: Manager Full (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_warranty"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_warranty_installer_operational" model="ir.rule">
+            <field name="name">Component Warranty: Installer Operational (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_warranty"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_warranty_auditor_readonly" model="ir.rule">
+            <field name="name">Component Warranty: Auditor Read Only (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_warranty"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_meter_user_read" model="ir.rule">
+            <field name="name">Component Meter: User Read (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_meter"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_meter_manager_full" model="ir.rule">
+            <field name="name">Component Meter: Manager Full (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_meter"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_meter_installer_operational" model="ir.rule">
+            <field name="name">Component Meter: Installer Operational (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_meter"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_meter_auditor_readonly" model="ir.rule">
+            <field name="name">Component Meter: Auditor Read Only (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_meter"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_attachment_user_read" model="ir.rule">
+            <field name="name">Component Attachment: User Read (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_attachment"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_attachment_manager_full" model="ir.rule">
+            <field name="name">Component Attachment: Manager Full (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_attachment"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_attachment_installer_operational" model="ir.rule">
+            <field name="name">Component Attachment: Installer Operational (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_attachment"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+        <record id="fleetone_component_rule_attachment_auditor_readonly" model="ir.rule">
+            <field name="name">Component Attachment: Auditor Read Only (Compatibility - Inactive)</field>
+            <field name="model_id" ref="model_fleetone_component_attachment"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active">False</field>
+        </record>
+    </data>
+</odoo>

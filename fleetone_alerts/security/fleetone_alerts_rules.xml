@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="rule_alert_channel_company" model="ir.rule">
+    <field name="name">Alert Channel: allowed companies</field>
+    <field name="model_id" ref="model_fleetone_alert_channel" />
+    <field name="domain_force">['|',('company_id','=',False),('company_id','in',company_ids)]</field>
+    <field name="groups" eval="[(4, ref('group_fleetone_alerts_viewer'))]" />
+  </record>
+  <record id="rule_alert_rule_company" model="ir.rule">
+    <field name="name">Alert Rule: allowed companies</field>
+    <field name="model_id" ref="model_fleetone_alert_rule" />
+    <field name="domain_force">['|',('company_id','=',False),('company_id','in',company_ids)]</field>
+    <field name="groups" eval="[(4, ref('group_fleetone_alerts_viewer'))]" />
+  </record>
+  <record id="rule_alert_subscription_company" model="ir.rule">
+    <field name="name">Alert Subscription: allowed companies</field>
+    <field name="model_id" ref="model_fleetone_alert_subscription" />
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+    <field name="groups" eval="[(4, ref('group_fleetone_alerts_viewer'))]" />
+  </record>
+  <record id="rule_alert_event_company" model="ir.rule">
+    <field name="name">Alert Event: allowed companies</field>
+    <field name="model_id" ref="model_fleetone_alert_event" />
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+    <field name="groups" eval="[(4, ref('group_fleetone_alerts_viewer'))]" />
+  </record>
+  <record id="rule_alert_delivery_company" model="ir.rule">
+    <field name="name">Alert Delivery: allowed companies</field>
+    <field name="model_id" ref="model_fleetone_alert_delivery" />
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+    <field name="groups" eval="[(4, ref('group_fleetone_alerts_viewer'))]" />
+  </record>
+  <record id="rule_alert_execution_company" model="ir.rule">
+    <field name="name">Alert Execution: allowed companies</field>
+    <field name="model_id" ref="model_fleetone_alert_execution" />
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+    <field name="groups" eval="[(4, ref('group_fleetone_alerts_viewer'))]" />
+  </record>
+  <record id="rule_alert_digest_company" model="ir.rule">
+    <field name="name">Alert Digest: allowed companies</field>
+    <field name="model_id" ref="model_fleetone_alert_digest" />
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+    <field name="groups" eval="[(4, ref('group_fleetone_alerts_viewer'))]" />
+  </record>
+</odoo>

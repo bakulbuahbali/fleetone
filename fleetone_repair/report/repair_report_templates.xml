@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+ <template id="report_repair_order_document"><t t-call="web.external_layout"><div class="page"><h2>FleetOne Repair Order <span t-field="o.name"/></h2>
+ <table class="table table-sm"><tr><th>Unit</th><td><span t-field="o.vehicle_id"/></td><th>Status</th><td><span t-field="o.state"/></td></tr><tr><th>Repair Type</th><td><span t-field="o.repair_type"/></td><th>Vendor</th><td><span t-field="o.vendor_id"/></td></tr><tr><th>Open Date</th><td><span t-field="o.open_date"/></td><th>Close Date</th><td><span t-field="o.close_date"/></td></tr></table>
+ <h3>Repair Codes / Jobs</h3><table class="table table-sm"><thead><tr><th>Repair Code</th><th>Assembly</th><th>Cost Code</th><th class="text-end">Labor</th><th class="text-end">Parts</th><th class="text-end">Total</th></tr></thead><tbody><tr t-foreach="o.job_ids" t-as="line"><td><span t-field="line.repair_code_id"/></td><td><span t-field="line.component_category_id"/></td><td><span t-field="line.cost_code_id"/></td><td class="text-end"><span t-field="line.labor_total"/></td><td class="text-end"><span t-field="line.part_total"/></td><td class="text-end"><span t-field="line.total_amount"/></td></tr></tbody></table>
+ <h3>Labor / Vendor</h3>
+                <table class="table table-sm">
+                    <thead><tr><th>Repair Code</th><th>Type</th><th>Mechanic / Vendor</th><th class="text-end">Hours</th><th class="text-end">Rate</th><th class="text-end">Amount</th></tr></thead>
+                    <tbody><tr t-foreach="o.labor_ids" t-as="labor"><td><span t-field="labor.job_id.repair_code_id"/></td><td><span t-field="labor.work_type"/></td><td><span t-if="labor.mechanic_id" t-field="labor.mechanic_id"/><span t-if="labor.vendor_id" t-field="labor.vendor_id"/></td><td class="text-end"><span t-field="labor.hours"/></td><td class="text-end"><span t-field="labor.rate"/></td><td class="text-end"><span t-field="labor.amount"/></td></tr></tbody>
+                </table>
+                <h3>Parts</h3>
+                <table class="table table-sm">
+                    <thead><tr><th>Repair Code</th><th>Part</th><th>Source</th><th class="text-end">Qty</th><th class="text-end">Unit Cost</th><th class="text-end">Subtotal</th><th>Status</th></tr></thead>
+                    <tbody><tr t-foreach="o.part_ids" t-as="part"><td><span t-field="part.job_id.repair_code_id"/></td><td><span t-field="part.part_id"/></td><td><span t-field="part.source_location_id"/></td><td class="text-end"><span t-field="part.quantity"/></td><td class="text-end"><span t-field="part.unit_cost"/></td><td class="text-end"><span t-field="part.subtotal"/></td><td><span t-field="part.state"/></td></tr></tbody>
+                </table>
+                <h3>Totals</h3><table class="table table-sm"><tr><th>Labor</th><td class="text-end"><span t-field="o.labor_total"/></td></tr><tr><th>Parts</th><td class="text-end"><span t-field="o.part_total"/></td></tr><tr><th>Taxable</th><td class="text-end"><span t-field="o.taxable_amount"/></td></tr><tr><th>Tax</th><td class="text-end"><span t-field="o.tax_amount"/></td></tr><tr><th>Total</th><td class="text-end"><strong t-field="o.total_amount"/></td></tr></table><h3>Notes</h3><div t-field="o.notes"/></div></t></template>
+ <template id="report_repair_order"><t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="fleetone_repair.report_repair_order_document"/></t></t></template>
+</odoo>

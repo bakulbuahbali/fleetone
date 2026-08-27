@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_fleetone_fluid_type_company" model="ir.rule">
+        <field name="name">FleetOne Fluid Type - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_fluid_type"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_fluid.group_fleetone_fluid_viewer'))]"/>
+    </record>
+    <record id="rule_fleetone_fluid_ticket_company" model="ir.rule">
+        <field name="name">FleetOne Fluid Ticket - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_fluid_ticket"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_fluid.group_fleetone_fluid_viewer'))]"/>
+    </record>
+    <record id="rule_fleetone_fluid_recovery_company" model="ir.rule">
+        <field name="name">FleetOne Fluid Recovery - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_fluid_recovery_run"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_fluid.group_fleetone_fluid_viewer'))]"/>
+    </record>
+</odoo>

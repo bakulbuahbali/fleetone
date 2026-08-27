@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- =========================================================
+    LIST VIEW
+    ========================================================= -->
+    <record id="view_fleetone_component_brand_list" model="ir.ui.view">
+        <field name="name">fleetone.component.brand.list</field>
+        <field name="model">fleetone.component.brand</field>
+        <field name="arch" type="xml">
+            <list string="Component Brands">
+                <field name="sequence"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="company_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- =========================================================
+    FORM VIEW
+    ========================================================= -->
+    <record id="view_fleetone_component_brand_form" model="ir.ui.view">
+        <field name="name">fleetone.component.brand.form</field>
+        <field name="model">fleetone.component.brand</field>
+        <field name="arch" type="xml">
+            <form string="Component Brand">
+
+                <sheet>
+
+                    <!-- Smart Buttons -->
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_models"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-cogs">
+                            <field name="model_count" widget="statinfo" string="Models"/>
+                        </button>
+
+                        <button name="action_view_templates"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-layer-group">
+                            <field name="template_count" widget="statinfo" string="Templates"/>
+                        </button>
+
+                        <button name="action_view_registries"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-list">
+                            <field name="registry_count" widget="statinfo" string="Registries"/>
+                        </button>
+                    </div>
+
+                    <!-- Main Info -->
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+
+                    <!-- Branding -->
+                    <group string="Branding">
+                        <group>
+                            <field name="logo" widget="image"/>
+                        </group>
+                        <group>
+                            <field name="website"/>
+                            <field name="support_email"/>
+                            <field name="support_phone"/>
+                        </group>
+                    </group>
+
+                    <!-- Description -->
+                    <group>
+                        <field name="description"/>
+                        <field name="note"/>
+                    </group>
+
+                    <!-- Chatter -->
+                    <!-- <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div> -->
+
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- =========================================================
+    SEARCH VIEW
+    ========================================================= -->
+    <record id="view_fleetone_component_brand_search" model="ir.ui.view">
+        <field name="name">fleetone.component.brand.search</field>
+        <field name="model">fleetone.component.brand</field>
+        <field name="arch" type="xml">
+            <search>
+
+                <!-- Fields -->
+                <field name="name"/>
+                <field name="code"/>
+                <field name="company_id"/>
+
+                <separator/>
+
+                <!-- Filters -->
+                <filter name="filter_active"
+                        string="Active"
+                        domain="[('active','=',True)]"/>
+
+                <filter name="filter_inactive"
+                        string="Inactive"
+                        domain="[('active','=',False)]"/>
+
+                <separator/>
+
+                <!-- Group By -->
+                <group>
+                    <filter name="group_company"
+                            string="Company"
+                            domain="[]"
+                            context="{'group_by':'company_id'}"/>
+                </group>
+
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_component_brand_kanban" model="ir.ui.view">
+        <field name="name">fleetone.component.brand.kanban</field>
+        <field name="model">fleetone.component.brand</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="logo"/>
+                <field name="website"/>
+                <field name="support_email"/>
+                <field name="support_phone"/>
+                <field name="company_id"/>
+                <field name="active"/>
+                <field name="model_count"/>
+                <field name="template_count"/>
+                <field name="registry_count"/>
+
+                <templates>
+                    <t t-name="card">
+                        <main class="o_kanban_record_body">
+                            <div class="d-flex align-items-start gap-3 mb-3">
+                                <div class="flex-shrink-0">
+                                    <field name="logo" widget="image" options="{'size': [64, 64]}"/>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="fw-bold fs-5">
+                                        <field name="name"/>
+                                    </div>
+                                    <div invisible="not code">
+                                        <span class="text-muted">
+                                            Code:
+                                        </span>
+                                        <field name="code"/>
+                                    </div>
+                                    <div invisible="not company_id">
+                                        <span class="text-muted">
+                                            Company:
+                                        </span>
+                                        <field name="company_id"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3" invisible="not website and not support_email and not support_phone">
+                                <div invisible="not website">
+                                    <span class="text-muted">Website:</span>
+                                    <field name="website"/>
+                                </div>
+                                <div invisible="not support_email">
+                                    <span class="text-muted">Email:</span>
+                                    <field name="support_email"/>
+                                </div>
+                                <div invisible="not support_phone">
+                                    <span class="text-muted">Phone:</span>
+                                    <field name="support_phone"/>
+                                </div>
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <button name="action_view_models" type="object" class="btn btn-outline-primary btn-sm">
+                                    Models:
+                                    <field name="model_count"/>
+                                </button>
+                                <button name="action_view_templates" type="object" class="btn btn-outline-primary btn-sm">
+                                    Templates:
+                                    <field name="template_count"/>
+                                </button>
+                                <button name="action_view_registries" type="object" class="btn btn-outline-primary btn-sm">
+                                    Registries:
+                                    <field name="registry_count"/>
+                                </button>
+                            </div>
+
+                            <div class="text-muted" invisible="active">
+                                Inactive
+                            </div>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_driver_violation_search" model="ir.ui.view">
+        <field name="name">fleetone.driver.violation.search</field><field name="model">fleetone.driver.violation</field>
+        <field name="arch" type="xml"><search>
+            <field name="name"/><field name="citation_number"/><field name="driver_id"/><field name="employee_id"/><field name="vehicle_id"/><field name="trip_id"/><field name="assignment_id"/><field name="responsible_user_id"/><field name="violation_date"/><field name="state"/><field name="severity"/>
+            <filter name="open" string="Open Cases" domain="[('state','not in',('closed','cancelled'))]"/>
+            <filter name="review" string="Under Review" domain="[('state','=','review')]"/>
+            <filter name="appealed" string="Appealed" domain="[('state','=','appealed')]"/>
+            <filter name="fine_overdue" string="Fine Overdue" domain="[('fine_due_date','&lt;',context_today()),('balance_amount','&gt;',0),('state','not in',('paid','closed','cancelled'))]"/>
+            <filter name="critical" string="Critical" domain="[('severity','=','critical')]"/>
+            <filter name="my_cases" string="My Cases" domain="[('responsible_user_id','=',uid)]"/>
+            <group><filter name="group_state" string="Status" context="{'group_by':'state'}"/><filter name="group_driver" string="Driver" context="{'group_by':'driver_id'}"/><filter name="group_vehicle" string="Unit" context="{'group_by':'vehicle_id'}"/><filter name="group_severity" string="Severity" context="{'group_by':'severity'}"/><filter name="group_owner" string="Case Owner" context="{'group_by':'responsible_user_id'}"/><filter name="group_month" string="Violation Month" context="{'group_by':'violation_date:month'}"/></group>
+        </search></field>
+    </record>
+
+    <record id="view_driver_violation_list" model="ir.ui.view">
+        <field name="name">fleetone.driver.violation.list</field><field name="model">fleetone.driver.violation</field>
+        <field name="arch" type="xml"><list decoration-success="state in ('paid','closed')" decoration-muted="state == 'cancelled'" decoration-danger="severity == 'critical' or is_fine_overdue" decoration-warning="state in ('review','appealed')">
+            <field name="name"/><field name="violation_date"/><field name="citation_number" optional="show"/><field name="driver_id"/><field name="vehicle_id"/><field name="severity" widget="badge"/><field name="total_points"/><field name="effective_points" optional="hide"/><field name="total_cost" sum="Fine"/><field name="balance_amount" sum="Outstanding"/><field name="fine_due_date" optional="show"/><field name="responsible_user_id" optional="hide"/><field name="is_fine_overdue" column_invisible="True"/><field name="state" widget="badge"/>
+        </list></field>
+    </record>
+
+    <record id="view_driver_violation_kanban" model="ir.ui.view">
+        <field name="name">fleetone.driver.violation.kanban</field><field name="model">fleetone.driver.violation</field>
+        <field name="arch" type="xml"><kanban default_group_by="state" class="o_kanban_small_column"><field name="name"/><field name="violation_date"/><field name="driver_id"/><field name="vehicle_id"/><field name="severity"/><field name="balance_amount"/><field name="total_points"/><field name="state"/><field name="is_fine_overdue"/><templates><t t-name="card"><div class="d-flex justify-content-between"><strong><field name="name"/></strong><field name="severity" widget="badge"/></div><div class="mt-1"><field name="driver_id"/> · <field name="vehicle_id"/></div><div class="text-muted"><field name="violation_date"/></div><div class="mt-2">Fine: <field name="balance_amount"/> · Points: <field name="total_points"/></div><div class="text-danger mt-1" t-if="record.is_fine_overdue.raw_value">Fine follow-up required</div></t></templates></kanban></field>
+    </record>
+
+    <record id="view_driver_violation_calendar" model="ir.ui.view"><field name="name">fleetone.driver.violation.calendar</field><field name="model">fleetone.driver.violation</field><field name="arch" type="xml"><calendar date_start="violation_date" color="driver_id"><field name="name"/><field name="driver_id"/><field name="vehicle_id"/><field name="severity"/><field name="state"/></calendar></field></record>
+    <record id="view_driver_violation_pivot" model="ir.ui.view"><field name="name">fleetone.driver.violation.pivot</field><field name="model">fleetone.driver.violation</field><field name="arch" type="xml"><pivot string="Violation Analysis"><field name="driver_id" type="row"/><field name="state" type="col"/><field name="total_cost" type="measure"/><field name="balance_amount" type="measure"/><field name="total_points" type="measure"/></pivot></field></record>
+    <record id="view_driver_violation_graph" model="ir.ui.view"><field name="name">fleetone.driver.violation.graph</field><field name="model">fleetone.driver.violation</field><field name="arch" type="xml"><graph string="Violation Analysis" type="bar"><field name="violation_date" interval="month"/><field name="total_cost" type="measure"/><field name="total_points" type="measure"/></graph></field></record>
+
+    <record id="view_driver_violation_form" model="ir.ui.view">
+        <field name="name">fleetone.driver.violation.form</field><field name="model">fleetone.driver.violation</field>
+        <field name="arch" type="xml"><form string="FleetOne Traffic Violation">
+            <header>
+                <button name="action_submit_review" type="object" string="Submit for Review" class="btn-primary" invisible="state != 'draft'" groups="fleetone_violation.group_fleetone_violation_user"/>
+                <button name="action_confirm" type="object" string="Confirm" class="btn-primary" invisible="state not in ('draft','review')" groups="fleetone_violation.group_fleetone_violation_officer"/>
+                <button name="action_open_appeal_wizard" type="object" string="Submit Appeal" invisible="not is_appeal_window_open" groups="fleetone_violation.group_fleetone_violation_user"/>
+                <button name="action_open_settle_wizard" type="object" string="Record Settlement" class="btn-primary" invisible="state not in ('confirmed','appealed','settled') or balance_amount &lt;= 0" groups="fleetone_violation.group_fleetone_violation_officer"/>
+                <button name="action_mark_paid" type="object" string="Mark Paid" invisible="state not in ('confirmed','settled') or balance_amount &gt; 0" groups="fleetone_violation.group_fleetone_violation_officer"/>
+                <button name="action_close" type="object" string="Close Case" invisible="state not in ('confirmed','settled','paid')" groups="fleetone_violation.group_fleetone_violation_officer"/>
+                <button name="action_reset_to_draft" type="object" string="Reset to Draft" invisible="state not in ('review','confirmed','settled','paid')" groups="fleetone_violation.group_fleetone_violation_manager"/>
+                <button name="action_cancel" type="object" string="Cancel" invisible="state in ('closed','cancelled')" groups="fleetone_violation.group_fleetone_violation_manager"/>
+                <field name="state" widget="statusbar" statusbar_visible="draft,review,confirmed,appealed,settled,paid,closed,cancelled"/>
+            </header>
+            <sheet>
+                <field name="active" invisible="1"/><field name="is_fine_overdue" invisible="1"/><field name="is_appeal_window_open" invisible="1"/>
+                <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                <widget name="web_ribbon" title="FINE OVERDUE" bg_color="text-bg-warning" invisible="not is_fine_overdue"/>
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_details" type="object" class="oe_stat_button" icon="fa-list"><field name="detail_count" widget="statinfo" string="Details"/></button>
+                    <button name="action_view_appeals" type="object" class="oe_stat_button" icon="fa-balance-scale"><field name="appeal_count" widget="statinfo" string="Appeals"/></button>
+                    <button name="action_view_settlements" type="object" class="oe_stat_button" icon="fa-money"><field name="settlement_count" widget="statinfo" string="Settlements"/></button>
+                    <button name="action_view_points" type="object" class="oe_stat_button" icon="fa-tachometer"><field name="point_entry_count" widget="statinfo" string="Point Entries"/></button>
+                    <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-history"><field name="event_count" widget="statinfo" string="Audit Events"/></button>
+                    <button name="action_open_driver" type="object" class="oe_stat_button" icon="fa-user"><div class="o_stat_info"><span class="o_stat_text">Driver</span></div></button>
+                    <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-car" invisible="not vehicle_id"><div class="o_stat_info"><span class="o_stat_text">Unit</span></div></button>
+                    <button name="action_open_trip" type="object" class="oe_stat_button" icon="fa-road" invisible="not trip_id"><div class="o_stat_info"><span class="o_stat_text">Trip</span></div></button>
+                    <button name="action_open_assignment" type="object" class="oe_stat_button" icon="fa-link" invisible="not assignment_id"><div class="o_stat_info"><span class="o_stat_text">Assignment</span></div></button>
+                    <button name="action_open_tracker" type="object" class="oe_stat_button" icon="fa-map-marker" invisible="not tracker_unit_id"><div class="o_stat_info"><span class="o_stat_text">Tracker</span></div></button>
+                </div>
+                <div class="oe_title"><label for="name"/><h1><field name="name"/></h1><field name="citation_number" placeholder="Citation / ticket number"/></div>
+                <group>
+                    <group string="Event Identity"><field name="violation_date"/><field name="violation_datetime"/><field name="driver_id" readonly="state not in ('draft','review')"/><field name="employee_id"/><field name="vehicle_id" readonly="state not in ('draft','review')"/><field name="severity" readonly="1"/></group>
+                    <group string="Authority &amp; Ownership"><field name="issuing_authority"/><field name="jurisdiction"/><field name="court_case_reference"/><field name="officer_name"/><field name="responsible_user_id"/><field name="sanction_level"/></group>
+                </group>
+                <div class="d-flex gap-2 my-3">
+                    <button name="action_resolve_operational_context" type="object" string="Resolve Trip / Assignment Context" class="btn-secondary" invisible="state not in ('draft','review')" groups="fleetone_violation.group_fleetone_violation_user"/>
+                    <button name="action_open_reassign_wizard" type="object" string="Reassign Responsibility" class="btn-secondary" invisible="state in ('closed','cancelled')" groups="fleetone_violation.group_fleetone_violation_manager"/>
+                    <button name="action_print_notice" type="object" string="Print Violation Notice" class="btn-secondary"/>
+                    <button name="action_print_case_file" type="object" string="Print Case File" class="btn-secondary"/>
+                </div>
+                <notebook>
+                    <page string="Violation Details">
+                        <field name="line_ids" readonly="state not in ('draft','review')">
+                            <list editable="bottom" decoration-danger="severity == 'critical'" decoration-success="is_paid">
+                                <field name="sequence" widget="handle"/><field name="violation_code_id"/><field name="description" optional="show"/><field name="severity" widget="badge"/><field name="points"/><field name="cost"/><field name="fine_due_date" optional="hide"/><field name="is_payroll_deduct" optional="show"/><field name="is_paid" readonly="1"/><field name="outstanding_amount" readonly="1"/>
+                                <button name="action_open_code" type="object" icon="fa-external-link" title="Open Violation Code"/>
+                                <button name="action_open_settlement_wizard" type="object" icon="fa-money" title="Settle Detail" invisible="outstanding_amount &lt;= 0" groups="fleetone_violation.group_fleetone_violation_officer"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Operational Provenance"><group><group><field name="trip_id" readonly="state not in ('draft','review')"/><field name="assignment_id" readonly="state not in ('draft','review')"/><field name="assignment_line_id" readonly="state not in ('draft','review')"/><field name="driver_assignment_id" readonly="state not in ('draft','review')"/></group><group><field name="tracker_unit_id" readonly="state not in ('draft','review')"/><field name="tracker_location_id"/><field name="location_text"/></group></group></page>
+                    <page string="Fine, Points &amp; Deadlines"><group><group><field name="total_cost"/><field name="total_paid"/><field name="balance_amount"/><field name="fine_due_date"/></group><group><field name="total_points"/><field name="effective_points"/><field name="appeal_deadline"/></group></group></page>
+                    <page string="Lifecycle Evidence"><group><group><field name="stage_id"/><field name="review_user_id"/><field name="review_datetime"/><field name="confirmed_user_id"/><field name="confirmed_datetime"/></group><group><field name="closed_user_id"/><field name="closed_datetime"/><field name="cancel_reason"/></group></group></page>
+                    <page string="Notes"><field name="notes" placeholder="Internal notes, circumstances, or case context..."/></page>
+                </notebook>
+            </sheet><chatter/>
+        </form></field>
+    </record>
+
+    <record id="action_driver_violation" model="ir.actions.act_window"><field name="name">Traffic Violations</field><field name="res_model">fleetone.driver.violation</field><field name="view_mode">list,kanban,form,calendar,pivot,graph</field><field name="search_view_id" ref="view_driver_violation_search"/></record>
+</odoo>

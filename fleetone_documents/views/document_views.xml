@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_document_list" model="ir.ui.view">
+        <field name="name">fleetone.document.list</field>
+        <field name="model">fleetone.document</field>
+        <field name="arch" type="xml">
+            <list string="FleetOne Documents"
+                  decoration-danger="expiry_status == 'expired' or compliance_state == 'non_compliant'"
+                  decoration-warning="expiry_status == 'expiring' or compliance_state == 'warning'"
+                  decoration-muted="state in ('archived', 'cancel')">
+                <field name="doc_no"/>
+                <field name="name"/>
+                <field name="doc_type_id"/>
+                <field name="target_display_name"/>
+                <field name="document_scope" optional="show"/>
+                <field name="valid_to"/>
+                <field name="expiry_status" widget="badge"/>
+                <field name="compliance_state" widget="badge"/>
+                <field name="responsible_id" optional="show"/>
+                <field name="attachment_count" string="Files" optional="show"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_document_search" model="ir.ui.view">
+        <field name="name">fleetone.document.search</field>
+        <field name="model">fleetone.document</field>
+        <field name="arch" type="xml">
+            <search string="Search FleetOne Documents">
+                <field name="doc_no"/>
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="doc_type_id"/>
+                <field name="vehicle_id"/>
+                <field name="driver_profile_id"/>
+                <field name="driver_id"/>
+                <field name="component_id"/>
+                <field name="partner_id"/>
+                <field name="responsible_id"/>
+                <filter name="filter_active" string="Active" domain="[('state','=','active')]"/>
+                <filter name="filter_needs_attention" string="Needs Attention" domain="[('needs_attention','=',True)]"/>
+                <filter name="filter_expiring" string="Expiring Soon" domain="[('expiry_status','=','expiring')]"/>
+                <filter name="filter_expired" string="Expired" domain="[('expiry_status','=','expired')]"/>
+                <filter name="filter_non_compliant" string="Non-Compliant" domain="[('compliance_state','=','non_compliant')]"/>
+                <filter name="filter_mandatory" string="Mandatory" domain="[('is_mandatory','=',True)]"/>
+                <filter name="filter_confidential" string="Restricted / Confidential" domain="[('confidentiality','in',['restricted','confidential'])]"/>
+                <separator/>
+                <filter name="filter_vehicle_scope" string="Vehicle" domain="[('document_scope','=','vehicle')]"/>
+                <filter name="filter_driver_scope" string="Driver" domain="[('document_scope','=','driver')]"/>
+                <filter name="filter_license_scope" string="License / Permit" domain="[('document_scope','=','license')]"/>
+                <filter name="filter_component_scope" string="Component" domain="[('document_scope','=','component')]"/>
+                <group>
+                    <filter name="group_type" string="Document Type" context="{'group_by':'doc_type_id'}"/>
+                    <filter name="group_scope" string="Scope" context="{'group_by':'document_scope'}"/>
+                    <filter name="group_target_kind" string="Target Type" context="{'group_by':'target_kind'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by':'state'}"/>
+                    <filter name="group_expiry" string="Expiry Status" context="{'group_by':'expiry_status'}"/>
+                    <filter name="group_compliance" string="Compliance" context="{'group_by':'compliance_state'}"/>
+                    <filter name="group_responsible" string="Responsible" context="{'group_by':'responsible_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_document_form" model="ir.ui.view">
+        <field name="name">fleetone.document.form</field>
+        <field name="model">fleetone.document</field>
+        <field name="arch" type="xml">
+            <form string="FleetOne Document">
+                <header>
+                    <button name="action_confirm_document" type="object" string="Activate"
+                            class="btn-primary"
+                            invisible="state != 'draft'"
+                            groups="fleetone_documents.group_document_officer"/>
+                    <button name="action_mark_expired" type="object" string="Mark Expired"
+                            invisible="state not in ('active','draft')"
+                            groups="fleetone_documents.group_document_officer"/>
+                    <button name="action_reactivate_document" type="object" string="Return to Draft"
+                            invisible="state not in ('expired','archived','cancel')"
+                            groups="fleetone_documents.group_document_officer"/>
+                    <button name="action_archive_document" type="object" string="Archive"
+                            invisible="state in ('archived','cancel')"
+                            groups="fleetone_documents.group_document_officer"/>
+                    <button name="action_cancel_document" type="object" string="Cancel"
+                            invisible="state == 'cancel'"
+                            groups="fleetone_documents.group_document_officer"/>
+                    <button name="action_refresh_compliance" type="object" string="Refresh Compliance"
+                            groups="fleetone_documents.group_document_officer"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,active,expired,archived,cancel"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_document_lines" type="object" class="oe_stat_button" icon="fa-files-o">
+                            <field name="line_count" widget="statinfo" string="Versions"/>
+                        </button>
+                        <button name="action_open_latest_attachment" type="object" class="oe_stat_button" icon="fa-paperclip"
+                                invisible="not latest_attachment_id">
+                            <field name="attachment_count" widget="statinfo" string="Files"/>
+                        </button>
+                        <button name="action_view_vehicle" type="object" class="oe_stat_button" icon="fa-truck"
+                                invisible="not vehicle_id">
+                            <span class="o_stat_text">Unit</span>
+                        </button>
+                        <button name="action_view_driver" type="object" class="oe_stat_button" icon="fa-user"
+                                invisible="not driver_id">
+                            <span class="o_stat_text">Employee</span>
+                        </button>
+                        <button name="action_view_driver_profile" type="object" class="oe_stat_button" icon="fa-id-card"
+                                invisible="not driver_profile_id">
+                            <span class="o_stat_text">Driver</span>
+                        </button>
+                    </div>
+
+                    <widget name="web_ribbon" title="Needs Attention" bg_color="text-bg-warning"
+                            invisible="not needs_attention"/>
+                    <widget name="web_ribbon" title="Expired" bg_color="text-bg-danger"
+                            invisible="expiry_status != 'expired'"/>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Document title..."/></h1>
+                        <div>
+                            <field name="doc_no" readonly="1" class="oe_inline"/>
+                            <span> · </span>
+                            <field name="target_display_name" readonly="1" class="oe_inline"/>
+                        </div>
+                    </div>
+
+                    <group>
+                        <group string="Classification">
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="doc_type_id"/>
+                            <field name="document_scope"/>
+                            <field name="tag_ids" widget="many2many_tags"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="confidentiality"/>
+                            <field name="is_mandatory"/>
+                        </group>
+                        <group string="Control">
+                            <field name="responsible_id"/>
+                            <field name="owner_department_id"/>
+                            <field name="date_document"/>
+                            <field name="issue_date"/>
+                            <field name="received_date"/>
+                            <field name="review_date"/>
+                            <field name="valid_from"/>
+                            <field name="valid_to"/>
+                            <field name="reminder_days"/>
+                        </group>
+                    </group>
+
+                    <group string="Operational Status">
+                        <group>
+                            <field name="expiry_status" widget="badge" readonly="1"/>
+                            <field name="days_to_expire" readonly="1"/>
+                            <field name="compliance_state" widget="badge" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="is_compliant" readonly="1"/>
+                            <field name="needs_attention" readonly="1"/>
+                            <field name="is_latest_version"/>
+                            <field name="version"/>
+                        </group>
+                    </group>
+
+                    <div class="alert alert-info" role="alert">
+                        <strong>Quick document actions:</strong>
+                        <button name="action_open_upload_wizard" type="object" string="Upload Files"
+                                class="btn btn-link"/>
+                        <button name="action_open_link_existing_wizard" type="object" string="Link Existing"
+                                class="btn btn-link"/>
+                        <button name="action_schedule_expiry_activity" type="object" string="Schedule Review"
+                                class="btn btn-link"
+                                groups="fleetone_documents.group_document_officer"/>
+                        <button name="action_open_reassign_wizard" type="object" string="Reassign"
+                                class="btn btn-link"
+                                groups="fleetone_documents.group_document_manager"/>
+                    </div>
+
+                    <notebook>
+                        <page string="Business Target" name="business_target">
+                            <group>
+                                <group string="Unit / Driver / Component">
+                                    <field name="vehicle_id"/>
+                                    <field name="driver_profile_id"/>
+                                    <field name="driver_id"/>
+                                    <field name="component_id"/>
+                                    <field name="partner_id"/>
+                                    <field name="stock_picking_id"/>
+                                </group>
+                                <group string="License &amp; Compliance Evidence">
+                                    <field name="driver_license_id"/>
+                                    <field name="driver_certification_id"/>
+                                    <field name="driver_medical_id"/>
+                                    <field name="driver_training_id"/>
+                                    <field name="unit_license_id"/>
+                                    <field name="vehicle_license_id"/>
+                                    <field name="permit_id"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Files &amp; Versions" name="document_lines">
+                            <field name="line_ids" context="{'default_document_id': id}">
+                                <list editable="bottom"
+                                      decoration-success="is_current"
+                                      decoration-muted="not active">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="version_label"/>
+                                    <field name="name"/>
+                                    <field name="line_type"/>
+                                    <field name="attachment_id"/>
+                                    <field name="effective_date"/>
+                                    <field name="expiry_date"/>
+                                    <field name="source"/>
+                                    <field name="is_current"/>
+                                    <field name="file_size" optional="hide"/>
+                                    <button name="action_open_attachment" type="object" string="Open" icon="fa-external-link"
+                                            invisible="not attachment_id"/>
+                                    <button name="action_set_as_current" type="object" string="Set Current"
+                                            invisible="is_current"
+                                            groups="fleetone_documents.group_document_officer"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Reference &amp; Notes" name="reference_notes">
+                            <group>
+                                <group>
+                                    <field name="reference"/>
+                                    <field name="issuer"/>
+                                    <field name="latest_file_name" readonly="1"/>
+                                </group>
+                                <group>
+                                    <field name="latest_line_id" readonly="1"/>
+                                    <field name="latest_attachment_id" readonly="1"/>
+                                </group>
+                            </group>
+                            <field name="description" placeholder="Document description..."/>
+                            <field name="note" placeholder="Internal document notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_documents" model="ir.actions.act_window">
+        <field name="name">Documents</field>
+        <field name="res_model">fleetone.document</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="fleetone_documents.view_fleetone_document_search"/>
+        <field name="context">{'search_default_filter_active': 1}</field>
+    </record>
+
+    <record id="action_fleetone_document_issues" model="ir.actions.act_window">
+        <field name="name">Document Issues</field>
+        <field name="res_model">fleetone.document</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">['|', ('needs_attention','=',True), ('compliance_state','=','non_compliant')]</field>
+        <field name="search_view_id" ref="fleetone_documents.view_fleetone_document_search"/>
+    </record>
+</odoo>

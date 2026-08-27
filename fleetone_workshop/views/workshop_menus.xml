@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <menuitem id="menu_workshop_root" name="Workshop" parent="fleetone_base.menu_fleetone_root" sequence="230" groups="fleetone_workshop.group_fleetone_workshop_viewer"/>
+  <menuitem id="menu_workshop_operations" name="Operations" parent="menu_workshop_root" sequence="10"/>
+  <menuitem id="menu_workshop_orders" name="Workshop Orders" parent="menu_workshop_operations" action="action_workshop_orders" sequence="10"/>
+  <menuitem id="menu_workshop_assignments" name="Job Assignments" parent="menu_workshop_operations" action="action_workshop_assignments" sequence="20"/>
+  <menuitem id="menu_workshop_time" name="Time Entries" parent="menu_workshop_operations" action="action_workshop_time_entries" sequence="30"/>
+  <menuitem id="menu_workshop_parts" name="Part Requests" parent="menu_workshop_operations" action="action_workshop_part_requests" sequence="40"/>
+  <menuitem id="menu_workshop_estimates" name="Estimates" parent="menu_workshop_operations" action="action_workshop_estimates" sequence="50"/>
+  <menuitem id="menu_workshop_quality" name="Quality" parent="menu_workshop_root" sequence="20"/>
+  <menuitem id="menu_workshop_qa_checks" name="QA Checks" parent="menu_workshop_quality" action="action_workshop_qa_checks" sequence="10"/>
+  <menuitem id="menu_workshop_events" name="Audit Events" parent="menu_workshop_quality" action="action_workshop_events" sequence="20" groups="fleetone_workshop.group_fleetone_workshop_auditor"/>
+  <menuitem id="menu_workshop_configuration" name="Configuration" parent="menu_workshop_root" sequence="90" groups="fleetone_workshop.group_fleetone_workshop_manager"/>
+  <menuitem id="menu_workshop_sites" name="Workshop Sites" parent="menu_workshop_configuration" action="action_workshop_sites" sequence="10"/>
+  <menuitem id="menu_workshop_bays" name="Bays" parent="menu_workshop_configuration" action="action_workshop_bays" sequence="20"/>
+  <menuitem id="menu_workshop_shifts" name="Shifts" parent="menu_workshop_configuration" action="action_workshop_shifts" sequence="30"/>
+  <menuitem id="menu_workshop_teams" name="Teams" parent="menu_workshop_configuration" action="action_workshop_teams" sequence="40"/>
+  <menuitem id="menu_workshop_skills" name="Skills" parent="menu_workshop_configuration" action="action_workshop_skills" sequence="50"/>
+  <menuitem id="menu_workshop_qa_items" name="QA Checklist Items" parent="menu_workshop_configuration" action="action_workshop_qa_items" sequence="60"/>
+  <menuitem id="menu_workshop_settings" name="Settings" parent="menu_workshop_configuration" action="fleetone_base.action_fleetone_settings" sequence="90"/>
+</odoo>

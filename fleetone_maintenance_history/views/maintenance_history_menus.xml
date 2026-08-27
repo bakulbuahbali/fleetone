@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_maintenance_history_analysis" model="ir.actions.act_window">
+    <field name="name">Maintenance History Analysis</field>
+    <field name="res_model">fleetone.maintenance.history</field>
+    <field name="view_mode">pivot,graph,list,form</field>
+    <field name="search_view_id" ref="view_maintenance_history_search"/>
+    <field name="context">{'search_default_closed': 1, 'search_default_group_by_year': 1}</field>
+  </record>
+
+  <menuitem id="menu_mh_root" name="Maintenance History" parent="fleetone_repair.menu_fleetone_repair_root" sequence="50" groups="fleetone_maintenance_history.group_fleetone_mh_viewer"/>
+  <menuitem id="menu_mh_review" name="History Review" parent="menu_mh_root" action="action_maintenance_history" sequence="10"/>
+  <menuitem id="menu_mh_quick_review" name="Quick Review" parent="menu_mh_root" action="action_mh_filter_wizard" sequence="20" groups="fleetone_maintenance_history.group_fleetone_mh_analyst"/>
+  <menuitem id="menu_mh_analysis" name="Cost &amp; Downtime Analysis" parent="menu_mh_root" action="action_maintenance_history_analysis" sequence="30" groups="fleetone_maintenance_history.group_fleetone_mh_analyst"/>
+  <menuitem id="menu_mh_part_usage" name="Part Usage" parent="menu_mh_root" action="action_mh_parts" sequence="40"/>
+
+  <menuitem id="menu_mh_detail" name="History Detail" parent="menu_mh_root" sequence="50" groups="fleetone_maintenance_history.group_fleetone_mh_analyst"/>
+  <menuitem id="menu_mh_jobs" name="Repair Codes" parent="menu_mh_detail" action="action_mh_jobs" sequence="10"/>
+  <menuitem id="menu_mh_labor" name="Labor / Vendor" parent="menu_mh_detail" action="action_mh_labor" sequence="20"/>
+
+  <menuitem id="menu_mh_saved_filters" name="My Saved Filters" parent="menu_mh_root" action="action_mh_saved_filters" sequence="70" groups="fleetone_maintenance_history.group_fleetone_mh_analyst"/>
+  <menuitem id="menu_mh_print" name="Print History" parent="menu_mh_root" action="action_mh_bulk_print_wizard" sequence="80" groups="fleetone_maintenance_history.group_fleetone_mh_analyst"/>
+  <menuitem id="menu_mh_settings" name="Settings" parent="menu_mh_root" action="fleetone_base.action_fleetone_settings" sequence="90" groups="fleetone_maintenance_history.group_fleetone_mh_manager"/>
+</odoo>

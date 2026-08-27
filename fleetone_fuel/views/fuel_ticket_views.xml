@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_fleetone_fuel_ticket_list" model="ir.ui.view">
+    <field name="name">fleetone.fuel.ticket.list</field><field name="model">fleetone.fuel.ticket</field>
+    <field name="arch" type="xml"><list decoration-warning="validation_state == 'warning'" decoration-danger="validation_state == 'error' or state == 'voided'" decoration-success="state == 'posted'">
+      <field name="transaction_date"/><field name="name"/><field name="vehicle_id"/><field name="fuel_type_id"/><field name="tank_id" optional="show"/><field name="pump_id" optional="hide"/><field name="quantity"/><field name="uom_id"/><field name="meter_reading_value" optional="show"/><field name="mpg" optional="show"/><field name="gph" optional="show"/><field name="total_cost" optional="show"/><field name="source_kind" optional="hide"/><field name="tagged" optional="show"/><field name="validation_state" widget="badge"/><field name="state" widget="badge"/><field name="company_id" groups="base.group_multi_company" optional="hide"/>
+      <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+    </list></field>
+  </record>
+  <record id="view_fleetone_fuel_ticket_form" model="ir.ui.view">
+    <field name="name">fleetone.fuel.ticket.form</field><field name="model">fleetone.fuel.ticket</field>
+    <field name="arch" type="xml"><form string="Fuel Ticket">
+      <header>
+        <button name="action_validate" string="Validate" type="object" class="btn-primary" invisible="state != 'draft'" groups="fleetone_fuel.group_fleetone_fuel_user"/>
+        <button name="action_tag" string="Tag" type="object" invisible="tagged or state not in ['draft','validated']" groups="fleetone_fuel.group_fleetone_fuel_user"/>
+        <button name="action_untag" string="UnTag" type="object" invisible="not tagged or state not in ['draft','validated']" groups="fleetone_fuel.group_fleetone_fuel_user"/>
+        <button name="action_post" string="Post" type="object" class="btn-primary" invisible="state not in ['draft','validated']" groups="fleetone_fuel.group_fleetone_fuel_user"/>
+        <button name="action_sync_stock_result" string="Sync Stock Result" type="object" class="btn-secondary" invisible="state not in ['waiting_stock','waiting_void_stock']" groups="fleetone_fuel.group_fleetone_fuel_user"/>
+        <button name="action_reset_to_draft" string="Reset to Draft" type="object" invisible="state != 'validated'" groups="fleetone_fuel.group_fleetone_fuel_user"/>
+        <button name="action_open_void_wizard" string="Void / Reverse" type="object" class="btn-secondary" invisible="state != 'posted'" groups="fleetone_fuel.group_fleetone_fuel_manager"/>
+        <button name="action_cancel" string="Cancel" type="object" invisible="state not in ['draft','validated','waiting_stock']" groups="fleetone_fuel.group_fleetone_fuel_user"/>
+        <button name="action_print_ticket" string="Print" type="object" invisible="state not in ['posted','voided']"/>
+        <field name="state" widget="statusbar" statusbar_visible="draft,validated,waiting_stock,posted,waiting_void_stock,voided,cancelled"/>
+      </header>
+      <sheet>
+        <div class="oe_button_box" name="button_box">
+          <button name="action_open_unit" type="object" class="oe_stat_button" icon="fa-truck"><div class="o_stat_info"><span class="o_stat_text">Unit</span></div></button>
+          <button name="action_open_tank" type="object" class="oe_stat_button" icon="fa-database" invisible="not tank_id"><div class="o_stat_info"><span class="o_stat_text">Tank</span></div></button>
+          <button name="action_open_pump" type="object" class="oe_stat_button" icon="fa-tint" invisible="not pump_id"><div class="o_stat_info"><span class="o_stat_text">Pump</span></div></button>
+          <button name="action_open_meter_reading" type="object" class="oe_stat_button" icon="fa-tachometer" invisible="not meter_reading_id"><div class="o_stat_info"><span class="o_stat_text">Meter Evidence</span></div></button>
+          <button name="action_open_picking" type="object" class="oe_stat_button" icon="fa-exchange" invisible="not picking_id"><div class="o_stat_info"><span class="o_stat_text">Fuel Issue</span></div></button>
+          <button name="action_view_inventory_transactions" type="object" class="oe_stat_button" icon="fa-history"><div class="o_stat_info"><span class="o_stat_text">Inventory Evidence</span></div></button>
+          <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-paperclip"><div class="o_stat_info"><span class="o_stat_text">Documents</span></div></button>
+        </div>
+        <widget name="web_ribbon" title="ANOMALY" bg_color="text-bg-warning" invisible="not anomaly"/>
+        <div class="oe_title"><label for="name"/><h1><field name="name" readonly="1"/></h1></div>
+        <group><group><field name="company_id" groups="base.group_multi_company"/><field name="transaction_date"/><field name="source_kind"/><field name="external_reference"/><field name="responsible_user_id"/><field name="tagged"/></group><group><field name="vehicle_id"/><field name="driver_id"/><field name="fuel_type_id"/><field name="tank_id"/><field name="pump_id"/><field name="vendor_id"/></group></group>
+        <div class="d-flex gap-2 mb-3"><button name="action_use_current_meter" string="Use Current Meter" type="object" class="btn-secondary" invisible="state not in ['draft','validated']"/><button name="action_open_previous_ticket" string="Previous Comparable" type="object" class="btn-secondary"/></div>
+        <notebook>
+          <page string="Fuel &amp; Cost"><group><group><field name="quantity"/><field name="uom_id"/><field name="part_id" readonly="1"/><field name="cost_code_id"/><field name="external_unit_cost" invisible="source_kind != 'external_vendor'"/></group><group><field name="unit_cost" readonly="1"/><field name="total_cost" readonly="1"/><field name="quantity_before" readonly="1"/><field name="quantity_after" readonly="1"/><field name="average_cost_before" readonly="1"/><field name="inventory_master_id" readonly="1"/></group></group></page>
+          <page string="Meter &amp; Efficiency"><group><group><field name="meter_id"/><field name="meter_reading_value"/><field name="meter_reading_id" readonly="1"/><field name="meter_type_snapshot" readonly="1"/></group><group><field name="previous_ticket_id" readonly="1"/><field name="meter_delta" readonly="1"/><field name="efficiency_mode" readonly="1"/><field name="mpg" readonly="1"/><field name="gph" readonly="1"/><field name="cost_per_meter_unit" readonly="1"/></group></group></page>
+          <page string="Validation"><group><field name="validation_state" widget="badge" readonly="1"/><field name="anomaly" readonly="1"/><field name="validation_note" readonly="1"/><field name="validated_by_id" readonly="1"/><field name="validated_at" readonly="1"/></group></page>
+          <page string="Stock Evidence"><group><field name="source_location_id" readonly="1"/><field name="consumption_location_id" readonly="1"/><field name="picking_id" readonly="1"/><field name="stock_move_id" readonly="1"/><field name="void_picking_id" readonly="1"/><field name="void_stock_move_id" readonly="1"/></group></page>
+          <page string="Audit &amp; Notes"><group><field name="import_batch_id" readonly="1"/><field name="posted_by_id" readonly="1"/><field name="posted_at" readonly="1"/><field name="voided_by_id" readonly="1"/><field name="voided_at" readonly="1"/><field name="void_reason" readonly="1"/></group><field name="notes"/></page>
+        </notebook>
+      </sheet><chatter/>
+    </form></field>
+  </record>
+  <record id="view_fleetone_fuel_ticket_search" model="ir.ui.view"><field name="name">fleetone.fuel.ticket.search</field><field name="model">fleetone.fuel.ticket</field><field name="arch" type="xml"><search string="Fuel Tickets"><field name="name"/><field name="external_reference"/><field name="vehicle_id"/><field name="fuel_type_id"/><field name="tank_id"/><field name="pump_id"/><field name="vendor_id"/><filter name="open" string="Open" domain="[('state','in',['draft','validated','waiting_stock'])]"/><filter name="tagged" string="Tagged" domain="[('tagged','=',True)]"/><filter name="posted" string="Posted" domain="[('state','=','posted')]"/><filter name="anomaly" string="Anomalies" domain="[('anomaly','=',True)]"/><filter name="voided" string="Voided" domain="[('state','=','voided')]"/><filter name="pump_import" string="Pump Import" domain="[('source_kind','=','pump_import')]"/><group><filter name="group_vehicle" string="Unit" context="{'group_by':'vehicle_id'}"/><filter name="group_fuel" string="Fuel Type" context="{'group_by':'fuel_type_id'}"/><filter name="group_tank" string="Tank" context="{'group_by':'tank_id'}"/><filter name="group_state" string="State" context="{'group_by':'state'}"/><filter name="group_month" string="Month" context="{'group_by':'transaction_date:month'}"/><filter name="group_company" string="Company" context="{'group_by':'company_id'}"/></group></search></field></record>
+  <record id="view_fleetone_fuel_ticket_pivot" model="ir.ui.view"><field name="name">fleetone.fuel.ticket.pivot</field><field name="model">fleetone.fuel.ticket</field><field name="arch" type="xml"><pivot string="Fuel Analysis"><field name="vehicle_id" type="row"/><field name="fuel_type_id" type="row"/><field name="transaction_date" interval="month" type="col"/><field name="quantity" type="measure"/><field name="total_cost" type="measure"/><field name="mpg" type="measure"/><field name="gph" type="measure"/></pivot></field></record>
+  <record id="view_fleetone_fuel_ticket_graph" model="ir.ui.view"><field name="name">fleetone.fuel.ticket.graph</field><field name="model">fleetone.fuel.ticket</field><field name="arch" type="xml"><graph string="Fuel Consumption"><field name="transaction_date" interval="month"/><field name="quantity" type="measure"/><field name="total_cost" type="measure"/></graph></field></record>
+  <record id="action_fleetone_fuel_ticket" model="ir.actions.act_window"><field name="name">Fuel Tickets</field><field name="res_model">fleetone.fuel.ticket</field><field name="view_mode">list,form,pivot,graph</field><field name="search_view_id" ref="view_fleetone_fuel_ticket_search"/></record>
+  <record id="action_fleetone_fuel_posted" model="ir.actions.act_window"><field name="name">Posted Fuel Tickets</field><field name="res_model">fleetone.fuel.ticket</field><field name="view_mode">list,form,pivot,graph</field><field name="domain">[('state','in',['posted','voided'])]</field><field name="context">{'create': False}</field><field name="search_view_id" ref="view_fleetone_fuel_ticket_search"/></record>
+  <record id="action_fleetone_fuel_analysis" model="ir.actions.act_window"><field name="name">Fuel Efficiency Analysis</field><field name="res_model">fleetone.fuel.ticket</field><field name="view_mode">pivot,graph,list</field><field name="domain">[('state','=','posted')]</field><field name="search_view_id" ref="view_fleetone_fuel_ticket_search"/></record>
+</odoo>

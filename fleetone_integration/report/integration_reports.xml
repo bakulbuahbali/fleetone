@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_report_integration_event" model="ir.actions.report"><field name="name">Integration Event Evidence</field><field name="model">fleetone.integration.event</field><field name="report_type">qweb-pdf</field><field name="report_name">fleetone_integration.report_integration_event_document</field><field name="report_file">fleetone_integration.report_integration_event_document</field><field name="binding_model_id" ref="model_fleetone_integration_event"/><field name="binding_type">report</field></record>
+  <record id="action_report_integration_sync_run" model="ir.actions.report"><field name="name">Integration Sync Run</field><field name="model">fleetone.integration.sync.run</field><field name="report_type">qweb-pdf</field><field name="report_name">fleetone_integration.report_integration_sync_run_document</field><field name="report_file">fleetone_integration.report_integration_sync_run_document</field><field name="binding_model_id" ref="model_fleetone_integration_sync_run"/><field name="binding_type">report</field></record>
+</odoo>

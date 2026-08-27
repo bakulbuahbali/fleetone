@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fluid_type_viewer,Fluid Type Viewer,model_fleetone_fluid_type,fleetone_fluid.group_fleetone_fluid_viewer,1,0,0,0
+access_fluid_type_user,Fluid Type User,model_fleetone_fluid_type,fleetone_fluid.group_fleetone_fluid_user,1,0,0,0
+access_fluid_type_manager,Fluid Type Manager,model_fleetone_fluid_type,fleetone_fluid.group_fleetone_fluid_manager,1,1,1,1
+access_fluid_ticket_viewer,Fluid Ticket Viewer,model_fleetone_fluid_ticket,fleetone_fluid.group_fleetone_fluid_viewer,1,0,0,0
+access_fluid_ticket_user,Fluid Ticket User,model_fleetone_fluid_ticket,fleetone_fluid.group_fleetone_fluid_user,1,1,1,0
+access_fluid_ticket_auditor,Fluid Ticket Auditor,model_fleetone_fluid_ticket,fleetone_fluid.group_fleetone_fluid_auditor,1,0,0,0
+access_fluid_ticket_manager,Fluid Ticket Manager,model_fleetone_fluid_ticket,fleetone_fluid.group_fleetone_fluid_manager,1,1,1,1
+access_fluid_recovery_viewer,Fluid Recovery Viewer,model_fleetone_fluid_recovery_run,fleetone_fluid.group_fleetone_fluid_viewer,1,0,0,0
+access_fluid_recovery_auditor,Fluid Recovery Auditor,model_fleetone_fluid_recovery_run,fleetone_fluid.group_fleetone_fluid_auditor,1,0,0,0
+access_fluid_recovery_manager,Fluid Recovery Manager,model_fleetone_fluid_recovery_run,fleetone_fluid.group_fleetone_fluid_manager,1,0,1,0
+access_fluid_post_wizard,Fluid Post Wizard,model_fleetone_fluid_post_wizard,fleetone_fluid.group_fleetone_fluid_user,1,1,1,1
+access_fluid_recover_wizard,Fluid Recover Wizard,model_fleetone_fluid_recover_wizard,fleetone_fluid.group_fleetone_fluid_manager,1,1,1,1
+access_fluid_void_wizard,Fluid Void Wizard,model_fleetone_fluid_void_wizard,fleetone_fluid.group_fleetone_fluid_manager,1,1,1,1
+access_fleetone_fluid_fleetone_fluid,Legacy FleetOne Fluid ACL Alias,model_fleetone_fluid_ticket,fleetone_fluid.group_fleetone_fluid_user,1,1,1,0

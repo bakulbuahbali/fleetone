@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <menuitem id="menu_fleetone_recall_root"
+            name="Recall"
+            parent="fleetone_repair.menu_fleetone_repair_root"
+            sequence="60"
+            groups="fleetone_recall.group_fleetone_recall_viewer"/>
+
+  <menuitem id="menu_fleetone_recall_campaigns"
+            name="Active Campaigns"
+            parent="menu_fleetone_recall_root"
+            action="action_fleetone_recall_campaign"
+            sequence="10"
+            groups="fleetone_recall.group_fleetone_recall_viewer"/>
+
+  <menuitem id="menu_fleetone_recall_campaigns_all"
+            name="All Campaigns"
+            parent="menu_fleetone_recall_root"
+            action="action_fleetone_recall_campaign_all"
+            sequence="20"
+            groups="fleetone_recall.group_fleetone_recall_viewer"/>
+
+  <menuitem id="menu_fleetone_recall_units_pending"
+            name="Pending / Active Units"
+            parent="menu_fleetone_recall_root"
+            action="action_fleetone_recall_units_pending"
+            sequence="30"
+            groups="fleetone_recall.group_fleetone_recall_viewer"/>
+
+  <menuitem id="menu_fleetone_recall_units"
+            name="All Recall Units"
+            parent="menu_fleetone_recall_root"
+            action="action_fleetone_recall_units"
+            sequence="40"
+            groups="fleetone_recall.group_fleetone_recall_viewer"/>
+
+  <menuitem id="menu_fleetone_recall_events"
+            name="Audit Trail"
+            parent="menu_fleetone_recall_root"
+            action="action_fleetone_recall_events"
+            sequence="90"
+            groups="fleetone_recall.group_fleetone_recall_auditor"/>
+</odoo>

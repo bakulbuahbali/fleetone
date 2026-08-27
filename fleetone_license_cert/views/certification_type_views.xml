@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_certification_type_list" model="ir.ui.view">
+        <field name="name">fleetone.certification.type.list</field>
+        <field name="model">fleetone.certification.type</field>
+        <field name="arch" type="xml">
+            <list string="Certification Types" decoration-muted="not active">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category" widget="badge"/>
+                <field name="scope" widget="badge"/>
+                <field name="mandatory" optional="show"/>
+                <field name="renewable" optional="show"/>
+                <field name="requires_expiry" optional="show"/>
+                <field name="default_reminder_days" optional="show"/>
+                <field name="driver_certification_count" optional="show"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <button name="action_view_driver_certifications" type="object" string="Records" icon="fa-certificate"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_certification_type_search" model="ir.ui.view">
+        <field name="name">fleetone.certification.type.search</field>
+        <field name="model">fleetone.certification.type</field>
+        <field name="arch" type="xml">
+            <search string="Search Certification Types">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="scope"/>
+                <field name="country_id"/>
+                <separator/>
+                <filter name="filter_medical" string="Medical" domain="[('category', '=', 'medical')]"/>
+                <filter name="filter_training" string="Training" domain="[('category', '=', 'training')]"/>
+                <filter name="filter_mandatory" string="Mandatory" domain="[('mandatory', '=', True)]"/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+                    <filter name="group_scope" string="Scope" context="{'group_by': 'scope'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_certification_type_form" model="ir.ui.view">
+        <field name="name">fleetone.certification.type.form</field>
+        <field name="model">fleetone.certification.type</field>
+        <field name="arch" type="xml">
+            <form string="Certification Type">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_driver_certifications" type="object" class="oe_stat_button" icon="fa-certificate">
+                            <field name="driver_certification_count" widget="statinfo" string="Certifications"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. DOT Physical / Drug Screen"/></h1>
+                        <div class="o_row"><field name="code"/><field name="active"/></div>
+                    </div>
+                    <group>
+                        <group string="Classification">
+                            <field name="category"/>
+                            <field name="scope"/>
+                            <field name="country_id"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group string="Compliance Defaults">
+                            <field name="mandatory"/>
+                            <field name="requires_expiry"/>
+                            <field name="renewable"/>
+                            <field name="default_reminder_days" invisible="not requires_expiry"/>
+                            <field name="training_required"/>
+                            <field name="medical_followup_required"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Default Outcome"><field name="default_result_status"/><field name="default_medical_status"/></group>
+                        <group string="Default Parties"><field name="issuer_partner_id"/><field name="authority_partner_id"/><field name="provider_partner_id"/></group>
+                    </group>
+                    <group string="Notes"><field name="notes" nolabel="1"/></group>
+                    <group string="Operational Overview">
+                        <field name="active_driver_certification_count" readonly="1"/>
+                        <field name="expiring_driver_certification_count" readonly="1"/>
+                        <field name="expired_driver_certification_count" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_certification_type" model="ir.actions.act_window">
+        <field name="name">Certification Types</field>
+        <field name="res_model">fleetone.certification.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_certification_type_search"/>
+    </record>
+</odoo>

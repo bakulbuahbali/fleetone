@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_fleetone_purchase" model="ir.ui.view">
+        <field name="name">res.config.settings.form.inherit.fleetone.purchase</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="fleetone_base.res_config_settings_view_form_fleetone"/>
+        <field name="priority" eval="180"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='fleetone']" position="inside">
+                <block title="Purchase &amp; Receive PO" groups="fleetone_purchase.group_fleetone_purchase_manager">
+                    <setting string="Default PO Receipt Location"
+                             help="Default FleetOne-enabled internal inventory location used by new FleetOne Purchase Orders and Automated PO.">
+                        <field name="fleetone_purchase_default_location_id"/>
+                    </setting>
+                    <setting string="Require Receipt Approver"
+                             help="Require at least one FleetOne Purchase Manager to be recorded on the receipt before stock posting.">
+                        <field name="fleetone_purchase_require_receipt_approver"/>
+                    </setting>
+                    <setting string="Automated PO Reorder to High Level"
+                             help="When enabled, Automated PO uses Inventory Master suggested replenishment toward High Level; otherwise it replenishes toward Low Level/minimum order quantity.">
+                        <field name="fleetone_purchase_reorder_to_high"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

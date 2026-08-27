@@ -1,0 +1,22 @@
+FLEETONE COMPLIANCE — BOUNDED CODEX WORKER POLICY
+
+PROJECT=FleetOne standalone
+ADDON=fleetone_compliance
+ORDER=34
+TARGET=Odoo 19 Community
+ARCHITECT=ChatGPT/user-approved FleetOne architecture
+
+Codex is an implementation worker only. Codex MUST NOT:
+- redesign model ownership or dependency direction;
+- remove features merely to make a test pass;
+- replace FleetOne predecessor models with parallel simplified models;
+- add a dependency on fleetone_alerts (#35) or any later addon;
+- add Core247 dependencies;
+- weaken ACL, record-rule, backend workflow, immutable-evidence, or company gates;
+- reintroduce legacy _sql_constraints;
+- retry indefinitely or launch nested Codex sessions.
+
+For a proven runtime failure, Codex receives the exact traceback/evidence and may
+perform at most TWO bounded correction cycles for that failure family. Every
+cycle must preserve Hard Gates 0–15 and rerun the same deterministic validation.
+After two failed bounded cycles, STOP and report the blocker; do not simplify.

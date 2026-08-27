@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_tracker" model="ir.ui.view">
+        <field name="name">res.config.settings.form.fleetone.tracker</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="fleetone_documents.res_config_settings_view_form_documents"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='fleetone']" position="inside">
+                <block title="Tracker Management">
+                    <setting id="fleetone_tracker_default_location" string="Default Tracker Location">
+                        <field name="fleetone_tracker_default_location_id"/>
+                        <div class="text-muted">Default operational location used when a company chooses to initialize tracker positioning.</div>
+                    </setting>
+                    <setting id="fleetone_tracker_auto_rate" string="Automatic Should-Have-Earned Calculation">
+                        <field name="fleetone_tracker_auto_apply_rate"/>
+                    </setting>
+                    <setting id="fleetone_tracker_meter_policy" string="Transfer Meter Policy">
+                        <field name="fleetone_tracker_require_meter_on_transfer"/>
+                        <div class="text-muted">Captures a transfer meter snapshot only; authoritative meter history remains owned by fleetone_meter.</div>
+                    </setting>
+                    <setting id="fleetone_tracker_same_location" string="Same-Location Transfer">
+                        <field name="fleetone_tracker_allow_same_location_transfer"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_create_new_meter_wizard_form" model="ir.ui.view">
+        <field name="name">fleetone.wiz.create.new.meter.form</field>
+        <field name="model">fleetone.wiz.create.new.meter</field>
+        <field name="arch" type="xml">
+            <form string="Create New Meter">
+                <group>
+                    <group string="Current Meter Closeout">
+                        <field name="vehicle_id"/>
+                        <field name="meter_id"/>
+                        <field name="meter_type"/>
+                        <field name="uom"/>
+                        <field name="close_old_date"/>
+                        <field name="close_old_value"/>
+                    </group>
+                    <group string="New Meter Installation">
+                        <field name="new_meter_name"/>
+                        <field name="new_device_serial"/>
+                        <field name="start_new_date"/>
+                        <field name="start_new_value"/>
+                        <field name="new_lifetime_offset" readonly="1"/>
+                        <field name="new_is_primary"/>
+                        <field name="new_sync_to_fleet_odometer"/>
+                    </group>
+                </group>
+                <group string="Continuity / Downstream Contract">
+                    <field name="copy_recent_readings"/>
+                    <field name="carry_pm_schedules"/>
+                    <field name="note" placeholder="Reason, work order, device failure, calibration, or replacement evidence..."/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Create New Meter" class="btn-primary"
+                            groups="fleetone_meter.group_fleetone_meter_manager"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_create_new_meter_wizard" model="ir.actions.act_window">
+        <field name="name">Create New Meter</field>
+        <field name="res_model">fleetone.wiz.create.new.meter</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

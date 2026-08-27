@@ -1,0 +1,40 @@
+{
+  "project": "FleetOne",
+  "addon": "fleetone_transfer",
+  "original_active_file_count": 14,
+  "ignored_backup_rule": "basename starts with 0",
+  "ignored_backup_files": ["00__manifest__.py", "models/00__init__.py"],
+  "decisions": [
+    {
+      "item": "FleetWise Transfer Inventory Transaction ownership",
+      "decision": "REWRITE",
+      "reason": "Authoritative addon order + FleetWise Inventory pages 96-98 + fleetone_inventory named-owner handoff define addon #16 as inventory transfer."
+    },
+    {
+      "item": "tracker_history_inherit_transfer.py bridge fields/methods",
+      "decision": "KEEP_AND_HARDEN",
+      "reason": "Active compatibility API preserved; clarified that inventory transfers never auto-move Unit Tracker records."
+    },
+    {
+      "item": "tracker_unit_inherit.py _prepare_transfer_bridge_payload",
+      "decision": "KEEP_AND_HARDEN",
+      "reason": "Active compatibility payload preserved without stealing Unit Transfer ownership from fleetone_tracker."
+    },
+    {
+      "item": "legacy ACL external ID access_fleetone_transfer_fleetone_transfer",
+      "decision": "KEEP_AND_HARDEN",
+      "reason": "External ID preserved but unsafe base.group_user full CRUD replaced by FleetOne Inventory role security."
+    },
+    {
+      "item": "commented tutorial controller/templates/demo/model scaffold",
+      "decision": "REJECT_WITH_REASON",
+      "reason": "No active business capability; public routes would create unjustified attack surface. Filenames remain as traceability stubs."
+    },
+    {
+      "item": "legacy _sql_constraints",
+      "decision": "REWRITE",
+      "reason": "All SQL invariants use Odoo 19 models.Constraint."
+    }
+  ],
+  "original_active_feature_loss": "NONE"
+}

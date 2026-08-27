@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_fleetone_purchase" model="res.groups.privilege">
+        <field name="name">FleetOne Purchase</field>
+        <field name="sequence">58</field>
+        <field name="category_id" ref="fleetone_base.module_category_fleetone"/>
+    </record>
+
+    <record id="group_fleetone_purchase_viewer" model="res.groups">
+        <field name="name">Purchase Viewer</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="fleetone_purchase.res_groups_privilege_fleetone_purchase"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_inventory.group_fleetone_inventory_viewer'))]"/>
+        <field name="comment">Read FleetOne Purchase Orders, receipts, supplier prices and inventory evidence without posting rights.</field>
+    </record>
+
+    <record id="group_fleetone_purchase_user" model="res.groups">
+        <field name="name">Purchase User</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="fleetone_purchase.res_groups_privilege_fleetone_purchase"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_purchase.group_fleetone_purchase_viewer')), (4, ref('fleetone_inventory.group_fleetone_inventory_user')), (4, ref('purchase.group_purchase_user'))]"/>
+        <field name="comment">Prepare FleetOne RFQs, issue permitted Purchase Orders, and receive Parts through controlled Odoo Purchase/Stock workflows.</field>
+    </record>
+
+    <record id="group_fleetone_purchase_auditor" model="res.groups">
+        <field name="name">Purchase Auditor</field>
+        <field name="sequence">25</field>
+        <field name="privilege_id" ref="fleetone_purchase.res_groups_privilege_fleetone_purchase"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_purchase.group_fleetone_purchase_viewer')), (4, ref('fleetone_inventory.group_fleetone_inventory_auditor'))]"/>
+        <field name="comment">Read-only access to issued PO, receipt, cost snapshot and immutable Inventory transaction evidence.</field>
+    </record>
+
+    <record id="group_fleetone_purchase_manager" model="res.groups">
+        <field name="name">Purchase Manager</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="fleetone_purchase.res_groups_privilege_fleetone_purchase"/>
+        <field name="implied_ids" eval="[(4, ref('fleetone_purchase.group_fleetone_purchase_user')), (4, ref('fleetone_purchase.group_fleetone_purchase_auditor')), (4, ref('fleetone_inventory.group_fleetone_inventory_manager')), (4, ref('purchase.group_purchase_manager'))]"/>
+        <field name="comment">Approve FleetOne POs, close unreceived balances with audit reason, and manage supplier purchasing metadata.</field>
+    </record>
+
+    <record id="rule_fleetone_purchase_order_company" model="ir.rule">
+        <field name="name">FleetOne Purchase Order - Allowed Companies</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_purchase.group_fleetone_purchase_viewer'))]"/>
+    </record>
+
+    <record id="rule_fleetone_purchase_line_company" model="ir.rule">
+        <field name="name">FleetOne Purchase Line - Allowed Companies</field>
+        <field name="model_id" ref="purchase.model_purchase_order_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_purchase.group_fleetone_purchase_viewer'))]"/>
+    </record>
+
+    <record id="rule_fleetone_purchase_picking_company" model="ir.rule">
+        <field name="name">FleetOne PO Receipt - Allowed Companies</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_purchase.group_fleetone_purchase_viewer'))]"/>
+    </record>
+
+    <record id="rule_fleetone_purchase_move_company" model="ir.rule">
+        <field name="name">FleetOne PO Receipt Move - Allowed Companies</field>
+        <field name="model_id" ref="stock.model_stock_move"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_purchase.group_fleetone_purchase_viewer'))]"/>
+    </record>
+
+    <record id="rule_fleetone_purchase_supplierinfo_company" model="ir.rule">
+        <field name="name">FleetOne Vendor Price - Allowed Companies</field>
+        <field name="model_id" ref="product.model_product_supplierinfo"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_purchase.group_fleetone_purchase_viewer'))]"/>
+    </record>
+</odoo>

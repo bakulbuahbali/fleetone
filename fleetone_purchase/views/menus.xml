@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_fleetone_purchase_root"
+              name="Purchasing"
+              parent="fleetone_inventory.menu_fleetone_inventory_root"
+              sequence="25"
+              groups="fleetone_purchase.group_fleetone_purchase_viewer"/>
+
+    <menuitem id="menu_fleetone_purchase_orders"
+              name="Purchase Orders"
+              parent="menu_fleetone_purchase_root"
+              action="action_fleetone_purchase_order"
+              sequence="50"
+              groups="fleetone_purchase.group_fleetone_purchase_viewer"/>
+    <menuitem id="menu_fleetone_purchase_receipts"
+              name="PO Receipts"
+              parent="menu_fleetone_purchase_root"
+              action="action_fleetone_purchase_receipts"
+              sequence="60"
+              groups="fleetone_purchase.group_fleetone_purchase_viewer"/>
+    <menuitem id="menu_fleetone_purchase_automated"
+              name="Automated PO"
+              parent="menu_fleetone_purchase_root"
+              action="action_fleetone_purchase_low_stock_wizard"
+              sequence="70"
+              groups="fleetone_purchase.group_fleetone_purchase_user"/>
+
+    <menuitem id="menu_fleetone_purchase_vendor_prices"
+              name="Vendor Prices"
+              parent="fleetone_inventory.menu_fleetone_inventory_master_data"
+              action="action_fleetone_supplierinfo"
+              sequence="50"
+              groups="fleetone_purchase.group_fleetone_purchase_viewer"/>
+
+    <menuitem id="menu_fleetone_purchase_analysis"
+              name="Purchase Analysis"
+              parent="fleetone_inventory.menu_fleetone_inventory_analysis"
+              action="action_fleetone_purchase_line_analysis"
+              sequence="30"
+              groups="fleetone_purchase.group_fleetone_purchase_viewer"/>
+</odoo>

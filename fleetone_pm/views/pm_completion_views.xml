@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_pm_completion_search" model="ir.ui.view">
+        <field name="name">fleetone.pm.completion.search</field>
+        <field name="model">fleetone.pm.completion</field>
+        <field name="arch" type="xml">
+            <search string="Search PM History">
+                <field name="name"/>
+                <field name="evidence_type"/>
+                <field name="vehicle_id"/>
+                <field name="repair_code"/>
+                <field name="repair_code_id"/>
+                <field name="pm_group_id"/>
+                <field name="completion_date"/>
+                <field name="completed_by_id"/>
+                <field name="source_reference"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <separator/>
+                <filter name="this_month" string="This Month" date="completion_date" default_period="month"/>
+                <filter name="recurring" string="Recurring" domain="[('frequency', '=', 'each')]"/>
+                <filter name="one_time" string="One Time" domain="[('frequency', '=', 'at')]"/>
+                <group>
+                    <filter name="group_unit" string="Unit" context="{'group_by': 'vehicle_id'}"/>
+                    <filter name="group_pm_group" string="PM Group" context="{'group_by': 'pm_group_id'}"/>
+                    <filter name="group_repair" string="Repair Code" context="{'group_by': 'repair_code_id'}"/>
+                    <filter name="group_month" string="Completion Month" context="{'group_by': 'completion_date:month'}"/>
+                    <filter name="group_user" string="Recorded By" context="{'group_by': 'completed_by_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_pm_completion_list" model="ir.ui.view">
+        <field name="name">fleetone.pm.completion.list</field>
+        <field name="model">fleetone.pm.completion</field>
+        <field name="arch" type="xml">
+            <list string="PM Completion History" create="false" edit="false" delete="false" default_order="completion_date desc, id desc">
+                <field name="name"/>
+                <field name="evidence_type" widget="badge"/>
+                <field name="completion_date"/>
+                <field name="vehicle_id"/>
+                <field name="repair_code"/>
+                <field name="pm_group_id" optional="show"/>
+                <field name="service_level" optional="show"/>
+                <field name="schedule_type" widget="badge" optional="hide"/>
+                <field name="actual_miles" optional="show"/>
+                <field name="actual_hours" optional="show"/>
+                <field name="actual_fuel" optional="hide"/>
+                <field name="actual_other" optional="hide"/>
+                <field name="completed_by_id"/>
+                <field name="source_reference" optional="show"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <button name="action_open_schedule" type="object" icon="fa-calendar" title="Open PM Schedule"/>
+                <button name="action_open_vehicle" type="object" icon="fa-truck" title="Open Unit"/>
+                <button name="action_open_source" type="object" icon="fa-link" title="Open Source"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_pm_completion_form" model="ir.ui.view">
+        <field name="name">fleetone.pm.completion.form</field>
+        <field name="model">fleetone.pm.completion</field>
+        <field name="arch" type="xml">
+            <form string="PM Completion" create="false" edit="false" delete="false">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_schedule" type="object" class="oe_stat_button" icon="fa-calendar"><div class="o_stat_info"><span class="o_stat_text">PM Schedule</span></div></button>
+                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck"><div class="o_stat_info"><span class="o_stat_text">Unit</span></div></button>
+                        <button name="action_open_source" type="object" class="oe_stat_button" icon="fa-link"><div class="o_stat_info"><span class="o_stat_text">Source</span></div></button>
+                    </div>
+                    <div class="oe_title"><label for="name"/><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Completion">
+                            <field name="evidence_type" widget="badge"/>
+                            <field name="completion_date"/>
+                            <field name="vehicle_id"/>
+                            <field name="schedule_id"/>
+                            <field name="pm_group_id"/>
+                            <field name="repair_code_id"/>
+                            <field name="repair_code"/>
+                            <field name="service_level"/>
+                            <field name="completed_by_id"/>
+                        </group>
+                        <group string="Schedule Evidence">
+                            <field name="frequency"/>
+                            <field name="schedule_type"/>
+                            <field name="due_date_snapshot"/>
+                            <field name="due_miles_snapshot"/>
+                            <field name="due_hours_snapshot"/>
+                            <field name="due_fuel_snapshot"/>
+                            <field name="due_other_snapshot"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Actual Readings" col="8">
+                        <field name="actual_miles"/>
+                        <field name="actual_hours"/>
+                        <field name="actual_fuel"/>
+                        <field name="actual_other"/>
+                    </group>
+                    <group string="Source Evidence">
+                        <field name="source_model"/>
+                        <field name="source_res_id"/>
+                        <field name="source_reference"/>
+                    </group>
+                    <group string="Completion Note"><field name="note" nolabel="1"/></group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fleetone_pm_completion_pivot" model="ir.ui.view">
+        <field name="name">fleetone.pm.completion.pivot</field>
+        <field name="model">fleetone.pm.completion</field>
+        <field name="arch" type="xml">
+            <pivot string="PM History Analysis">
+                <field name="vehicle_id" type="row"/>
+                <field name="repair_code_id" type="row"/>
+                <field name="completion_date" interval="month" type="col"/>
+                <field name="actual_miles" type="measure"/>
+                <field name="actual_hours" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_fleetone_pm_completion_graph" model="ir.ui.view">
+        <field name="name">fleetone.pm.completion.graph</field>
+        <field name="model">fleetone.pm.completion</field>
+        <field name="arch" type="xml">
+            <graph string="PM Completions by Month" type="bar">
+                <field name="completion_date" interval="month"/>
+                <field name="vehicle_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_fleetone_pm_completion" model="ir.actions.act_window">
+        <field name="name">PM History</field>
+        <field name="res_model">fleetone.pm.completion</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_fleetone_pm_completion_search"/>
+    </record>
+</odoo>

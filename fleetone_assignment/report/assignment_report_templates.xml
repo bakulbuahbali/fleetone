@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_assignment_order">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>FleetOne Assignment Order</h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <strong>Assignment:</strong> <span t-field="o.name"/><br/>
+                                <strong>Title:</strong> <span t-field="o.title"/><br/>
+                                <strong>Type:</strong> <span t-field="o.assignment_type_id"/><br/>
+                                <strong>Status:</strong> <span t-field="o.state"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Planned Start:</strong> <span t-field="o.planned_start"/><br/>
+                                <strong>Planned End:</strong> <span t-field="o.planned_end"/><br/>
+                                <strong>Department:</strong> <span t-field="o.department_id"/><br/>
+                                <strong>Location:</strong> <span t-field="o.location_id"/>
+                            </div>
+                        </div>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th>Unit</th><th>Driver</th><th>Role</th><th>Start</th><th>End</th><th>Status</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="line">
+                                    <td><span t-field="line.vehicle_id"/></td>
+                                    <td><span t-field="line.driver_id"/></td>
+                                    <td><span t-field="line.role"/></td>
+                                    <td><span t-field="line.planned_start"/></td>
+                                    <td><span t-field="line.planned_end"/></td>
+                                    <td><span t-field="line.state"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div t-if="o.instructions" class="mt-3">
+                            <strong>Instructions / Dispatch Notes</strong>
+                            <div t-field="o.instructions"/>
+                        </div>
+                        <div class="mt-4 text-muted">Operational document only. This report does not create accounting or payroll transactions.</div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_assignment_handover">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>FleetOne Assignment Handover</h2>
+                        <p><strong>Assignment:</strong> <span t-field="o.name"/> — <span t-field="o.title"/></p>
+                        <p><strong>Status:</strong> <span t-field="o.state"/> | <strong>Actual Start:</strong> <span t-field="o.actual_start"/> | <strong>Actual End:</strong> <span t-field="o.actual_end"/></p>
+                        <table class="table table-sm o_main_table mt-3">
+                            <thead><tr><th>Unit</th><th>Driver</th><th>Effective Start</th><th>Effective End</th><th>Result</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="line">
+                                    <td><span t-field="line.vehicle_id"/></td>
+                                    <td><span t-field="line.driver_id"/></td>
+                                    <td><span t-field="line.effective_start"/></td>
+                                    <td><span t-field="line.effective_end"/></td>
+                                    <td><span t-field="line.state"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="mt-3"><strong>Completion / Handover Reason</strong><p t-esc="o.close_reason or o.cancel_reason or ''"/></div>
+                        <div class="row mt-5">
+                            <div class="col-6"><div style="border-top:1px solid #777; padding-top:4px;">Dispatcher / Manager</div></div>
+                            <div class="col-6"><div style="border-top:1px solid #777; padding-top:4px;">Driver / Recipient</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
+
