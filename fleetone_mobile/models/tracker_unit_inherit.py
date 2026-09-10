@@ -1,11 +1,21 @@
 # -*- coding: utf-8 -*-
-# Part of FleetOne (Odoo 19 CE). See LICENSE file for full copyright and licensing details.
+"""Exact active Mobile bridge contract plus Mobile evidence navigation."""
 
-from odoo import models
+from odoo import fields, models, _
 
 
 class FleetoneTrackerUnit(models.Model):
     _inherit = "fleetone.tracker.unit"
+
+    fleetone_mobile_device_count = fields.Integer(compute="_compute_fleetone_mobile_counts")
+    fleetone_mobile_gps_count = fields.Integer(compute="_compute_fleetone_mobile_counts")
+
+    def _compute_fleetone_mobile_counts(self):
+        Device = self.env["fleetone.mobile.device"]
+        GPS = self.env["fleetone.mobile.gps"]
+        for unit in self:
+            unit.fleetone_mobile_device_count = Device.search_count([("tracker_unit_id", "=", unit.id)])
+            unit.fleetone_mobile_gps_count = GPS.search_count([("tracker_unit_id", "=", unit.id)])
 
     def _prepare_mobile_bridge_payload(self):
         self.ensure_one()
@@ -20,9 +30,18 @@ class FleetoneTrackerUnit(models.Model):
             "current_duration_hours": self.current_duration_hours,
         }
 
-    # =========================================================
-    # FUTURE INTEGRATION HOOKS
-    # =========================================================
-    # Owning addon: fleetone_mobile
-    # Add mobile DTO helpers, compact action bridge,
-    # and mobile-specific summary fields here.
+    def action_open_fleetone_mobile_devices(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window", "name": _("Mobile Devices"),
+            "res_model": "fleetone.mobile.device", "view_mode": "list,form,kanban",
+            "domain": [("tracker_unit_id", "=", self.id)],
+        }
+
+    def action_open_fleetone_mobile_gps(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window", "name": _("Mobile GPS Evidence"),
+            "res_model": "fleetone.mobile.gps", "view_mode": "list,form,pivot,graph",
+            "domain": [("tracker_unit_id", "=", self.id)],
+        }

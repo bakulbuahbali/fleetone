@@ -54,3 +54,4 @@ class FleetOnePMRepairCode(models.Model):
             "context": {"default_repair_code_id": self.id},
         }
 
+

@@ -1,0 +1,30 @@
+<odoo>
+<record id="action_ai_predictions" model="ir.actions.act_window"><field name="name">Predictions</field><field name="res_model">fleetone.ai.prediction</field><field name="view_mode">list,kanban,form,pivot,graph</field></record>
+<record id="action_ai_features" model="ir.actions.act_window"><field name="name">Feature Snapshots</field><field name="res_model">fleetone.ai.feature.snapshot</field><field name="view_mode">list,form,pivot,graph</field></record>
+<record id="action_ai_datasets" model="ir.actions.act_window"><field name="name">Datasets</field><field name="res_model">fleetone.ai.dataset</field><field name="view_mode">list,form</field></record>
+<record id="action_ai_models" model="ir.actions.act_window"><field name="name">Model Registry</field><field name="res_model">fleetone.ai.model.profile</field><field name="view_mode">list,form</field></record>
+<record id="action_ai_training" model="ir.actions.act_window"><field name="name">Training / Calibration Runs</field><field name="res_model">fleetone.ai.training.run</field><field name="view_mode">list,form</field></record>
+<record id="action_ai_scoring" model="ir.actions.act_window"><field name="name">Scoring Runs</field><field name="res_model">fleetone.ai.scoring.run</field><field name="view_mode">list,form</field></record>
+<record id="action_ai_forecasts" model="ir.actions.act_window"><field name="name">Forecasts</field><field name="res_model">fleetone.ai.forecast</field><field name="view_mode">list,form,pivot,graph</field></record>
+<record id="action_ai_monitoring" model="ir.actions.act_window"><field name="name">Model Monitoring</field><field name="res_model">fleetone.ai.monitoring</field><field name="view_mode">list,form,pivot,graph</field></record>
+<record id="action_ai_explanations" model="ir.actions.act_window"><field name="name">Explanations</field><field name="res_model">fleetone.ai.explanation</field><field name="view_mode">list,form,pivot,graph</field></record>
+<record id="action_ai_build_features_wizard" model="ir.actions.act_window"><field name="name">Build Features</field><field name="res_model">fleetone.ai.build.features.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>
+<record id="action_ai_score_now_wizard" model="ir.actions.act_window"><field name="name">Score Fleet Now</field><field name="res_model">fleetone.ai.score.now.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>
+<record id="action_ai_forecast_wizard" model="ir.actions.act_window"><field name="name">Generate Forecast</field><field name="res_model">fleetone.ai.forecast.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>
+<menuitem id="menu_ai_root" name="AI Predictive" parent="fleetone_base.menu_fleetone_root" sequence="95" groups="fleetone_ai_predictive.group_ai_viewer"/>
+<menuitem id="menu_ai_predictions" name="Predictions" parent="menu_ai_root" action="action_ai_predictions" sequence="10"/>
+<menuitem id="menu_ai_operations" name="Operations" parent="menu_ai_root" sequence="20"/>
+<menuitem id="menu_ai_score_now" name="Score Fleet Now" parent="menu_ai_operations" action="action_ai_score_now_wizard" sequence="10" groups="fleetone_ai_predictive.group_ai_operator"/>
+<menuitem id="menu_ai_build_features" name="Build Features" parent="menu_ai_operations" action="action_ai_build_features_wizard" sequence="20" groups="fleetone_ai_predictive.group_ai_operator"/>
+<menuitem id="menu_ai_generate_forecast" name="Generate Forecast" parent="menu_ai_operations" action="action_ai_forecast_wizard" sequence="30" groups="fleetone_ai_predictive.group_ai_operator"/>
+<menuitem id="menu_ai_governance" name="Model Governance" parent="menu_ai_root" sequence="30"/>
+<menuitem id="menu_ai_models" name="Model Registry" parent="menu_ai_governance" action="action_ai_models" sequence="10"/>
+<menuitem id="menu_ai_datasets" name="Datasets" parent="menu_ai_governance" action="action_ai_datasets" sequence="20"/>
+<menuitem id="menu_ai_training" name="Training Runs" parent="menu_ai_governance" action="action_ai_training" sequence="30"/>
+<menuitem id="menu_ai_evidence" name="Evidence &amp; Monitoring" parent="menu_ai_root" sequence="40"/>
+<menuitem id="menu_ai_features" name="Feature Snapshots" parent="menu_ai_evidence" action="action_ai_features" sequence="10"/>
+<menuitem id="menu_ai_scoring" name="Scoring Runs" parent="menu_ai_evidence" action="action_ai_scoring" sequence="20"/>
+<menuitem id="menu_ai_forecasts" name="Forecasts" parent="menu_ai_evidence" action="action_ai_forecasts" sequence="30"/>
+<menuitem id="menu_ai_monitoring" name="Model Monitoring" parent="menu_ai_evidence" action="action_ai_monitoring" sequence="40"/>
+<menuitem id="menu_ai_explanations" name="Explanations" parent="menu_ai_evidence" action="action_ai_explanations" sequence="50"/>
+</odoo>

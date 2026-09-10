@@ -1,0 +1,25 @@
+FLEETONE_DEMO_RUNTIME_PRODUCT_UOM_CORRECTION_19.0.1.0.7
+RUNTIME_EVIDENCE_19_0_1_0_6_GENERATE_QUICK: FAIL
+EARLIEST_TRACEBACK: ValueError: Invalid field 'uom_po_id' in 'product.product'
+RUNTIME_STAGE_REACHED: Quick Master / standard Product creation
+RUNTIME_EVIDENCE_WAREHOUSE_BOOTSTRAP: PASSED FAR ENOUGH TO ENTER PRODUCT CREATION
+ROOT_CAUSE: Odoo 19 removed legacy product purchase-UoM field uom_po_id. Current Product contract uses uom_id.
+CORRECTION: Remove uom_po_id from Quick product.product.create() payload; retain name/default_code/is_storable/company_id/uom_id.
+SOURCE_COMPATIBILITY_HARDENING: product.product required fields name/default_code/is_storable/company_id/uom_id/product_tmpl_id are preflighted before DOMAIN_PAYLOAD.
+OWNER_API: standard product.product.create()
+NO_PRODUCT_ARCHITECTURE_REDESIGN: PASS
+NO_SUDO_BYPASS: PASS
+PHASE7_ATOMICITY_MUTATED: NO
+PHASE25E4_MUTATED: NO
+PHASE25E5_MUTATED: NO
+FOUNDATION_MUTATED: NO
+REGISTRY_RESET_REBUILD_MUTATED: NO
+PREDECESSOR_ADDONS_MUTATED: NO
+ODOO_RUNTIME_19_0_1_0_7: NOT_RUN
+
+
+
+
+
+
+

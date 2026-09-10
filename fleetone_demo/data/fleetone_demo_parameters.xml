@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+    <record id="param_demo_allow_generation" model="ir.config_parameter">
+      <field name="key">fleetone_demo.allow_generation</field>
+      <field name="value">False</field>
+    </record>
+    <record id="param_demo_allow_destructive" model="ir.config_parameter">
+      <field name="key">fleetone_demo.allow_destructive_actions</field>
+      <field name="value">False</field>
+    </record>
+  </data>
+</odoo>
+
+
+
+
+
+
+

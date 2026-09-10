@@ -1,0 +1,2 @@
+# FleetWise V6 Parity Matrix
+FleetWise V6 provides the operational foundation—Unit/Employee masters, meters, fuel/fluid, PM, repairs, inspections, reminders and histories—that AI requires as evidence. FleetOne #40 does not claim FleetWise itself supplied machine-learning algorithms. It uses those operational domains as governed features for failure-risk, anomaly-risk, maintenance recommendation and cost/fuel/downtime forecasting. This is an enterprise extension over the documented operational system, not a fabricated legacy feature.

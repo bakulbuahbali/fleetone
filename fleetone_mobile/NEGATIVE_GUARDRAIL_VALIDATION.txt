@@ -1,0 +1,38 @@
+FLEETONE_MOBILE_NEGATIVE_GUARDRAIL_VALIDATION
+DIGIT_BACKUP: PASS — validator return=1; FAIL: Digit-prefixed backup artifact is forbidden: 0_runtime_backup.py
+LEGACY_SQL_CONSTRAINT: PASS — validator return=1; FAIL: Legacy _sql_constraints is forbidden: models/mobile_device.py
+LATER_ADDON_DEPENDENCY: PASS — validator return=1; FAIL: Later FleetOne dependency forbidden for addon #39: ['fleetone_ai_predictive']
+CORE247_DEPENDENCY: PASS — validator return=1; FAIL: Core247 dependency is forbidden
+TRACKER_BRIDGE_METHOD_LOSS: PASS — validator return=1; FAIL: Tracker Unit _prepare_mobile_bridge_payload method is missing
+TRACKER_BRIDGE_KEY_LOSS: PASS — validator return=1; FAIL: Tracker Unit Mobile payload key mismatch: missing=['vehicle_license_plate'] extra=['vehicle_license_plate_removed']
+HISTORICAL_ACL_LOSS: PASS — validator return=1; FAIL: Historical Mobile ACL XML ID is missing
+ODOO19_TREE_TAG: PASS — validator return=1; FAIL: Odoo 19 <tree> tag is forbidden: views/mobile_device_views.xml
+ODOO19_SEARCH_GROUP: PASS — validator return=1; FAIL: Odoo 19 Search <group> must be plain: views/mobile_device_views.xml attrs={'string': 'Legacy'}
+UNSAFE_ORM_MULTIPLE_BASE: PASS — validator return=1; FAIL: Unsafe ORM multiple inheritance: ('models/mobile_device.py', 'FleetOneMobileDevice', ['models.Model', 'object'])
+SEARCH_VIEW_LOSS: PASS — validator return=1; FAIL: Dedicated view coverage missing for fleetone.mobile.gps: ['search']
+UNSEARCHABLE_SEARCH_DOMAIN: PASS — validator return=1; FAIL: Unsearchable computed field in Search View domain: views/mobile_device_views.xml model=fleetone.mobile.device node=paired field=active_session_count domain=[('active_session_count','>',0)]
+ARBITRARY_SAFE_EVAL: PASS — validator return=1; FAIL: Arbitrary/dynamic execution token forbidden (safe_eval() in models/mobile_sync.py
+DYNAMIC_GETATTR_DISPATCH: PASS — validator return=1; FAIL: Dynamic getattr dispatch is forbidden in Mobile Sync
+DUPLICATE_XML_ID: PASS — validator return=1; FAIL: Duplicate XML ID(s): view_mobile_device_search -> ['views/mobile_device_views.xml', 'views/mobile_device_views.xml']
+PREDECESSOR_OWNER_REDEFINITION: PASS — validator return=1; FAIL: Owned persistent model set mismatch: expected=['fleetone.mobile.device', 'fleetone.mobile.gps', 'fleetone.mobile.media', 'fleetone.mobile.push', 'fleetone.mobile.session', 'fleetone.mobile.sync'] actual=['fleetone.mobile.device', 'fleetone.mobile.gps', 'fleetone.mobile.media', 'fleetone.mobile.push', 'fleetone.mobile.session', 'fleetone.mobile.sync', 'fleetone.trip']
+RAW_ACCESS_TOKEN_PERSISTENCE: PASS — validator return=1; FAIL: Raw secret field persistence is forbidden: [('fleetone.mobile.device', 'access_token')]
+OPERATION_WHITELIST_LOSS: PASS — validator return=1; FAIL: Mobile operation whitelist mismatch: missing=['alert_resolve'] extra=['alert_resolve_removed']
+ARBITRARY_OPERATION_ADDITION: PASS — validator return=1; FAIL: Mobile operation whitelist mismatch: missing=[] extra=['arbitrary_rpc']
+PAIR_ROUTE_LOSS: PASS — validator return=1; FAIL: Required Mobile route(s) missing: ['/fleetone/mobile/pair']
+PWA_ROUTE_LOSS: PASS — validator return=1; FAIL: Required Mobile route(s) missing: ['/fleetone/mobile/app']
+LEGACY_GET_MODULE_RESOURCE: PASS — validator return=1; FAIL: Legacy Odoo resource API get_module_resource is forbidden on Odoo 19: controllers/pwa.py
+SENSITIVE_HASH_GROUP_LOSS: PASS — validator return=1; FAIL: Sensitive field must be Mobile Manager restricted: fleetone.mobile.session.access_token_hash
+PWA_SERVICE_WORKER_LOSS: PASS — validator return=1; FAIL: Required enterprise artifact missing: static/src/js/sw.js
+REPORT_ACTION_LOSS: PASS — validator return=1; FAIL: Manifest data file missing: report/mobile_reports.xml
+CONSTRAINT_GATE_LOSS: PASS — validator return=1; FAIL: Expected at least 3 Odoo 19 models.Constraint declarations; found 2
+TRIP_INSPECTION_OWNER_VALUE_DRIFT: PASS — validator return=1; FAIL: Trip Inspection Mobile contract must use owner values pretrip/posttrip
+TRIP_INSPECTION_COMMENT_FIELD_DRIFT: PASS — validator return=1; FAIL: Trip Inspection Mobile contract must write owner field comment
+FUEL_DRIVER_OWNER_MAPPING_LOSS: PASS — validator return=1; FAIL: Fuel Mobile bridge must resolve FleetOne Driver to Fuel hr.employee owner field
+FUEL_PUMP_IMPORT_OWNERSHIP_BYPASS: PASS — validator return=1; FAIL: Mobile Fuel Draft must reject pump_import ownership
+PAIRING_HEADER_GUARD_LOSS: PASS — validator return=1; FAIL: Mobile API security marker missing: X-FleetOne-Mobile
+PAIRING_ROLE_GUARD_LOSS: PASS — validator return=1; FAIL: Mobile API security marker missing: require_mobile_user(request.env)
+MEDIA_WRITE_ACCESS_GUARD_LOSS: PASS — validator return=1; FAIL: Mobile API security marker missing: source.check_access("write")
+REFRESH_ABSOLUTE_EXPIRY_GUARD_LOSS: PASS — validator return=1; FAIL: Refresh rotation must preserve absolute Session refresh expiry
+PWA_TOKEN_LOCALSTORAGE: PASS — validator return=1; FAIL: PWA access token must use browser-session storage
+NEGATIVE_FAILURE_CLASSES: 35
+NEGATIVE_GUARDRAIL_VALIDATION: PASS

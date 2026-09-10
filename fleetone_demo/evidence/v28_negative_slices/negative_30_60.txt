@@ -1,0 +1,34 @@
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 30:60 of 154
+E4_CONTRACT_VERSION_DRIFT: PASS — FAIL: Frozen/final contract missing: models/demo_quick_transaction_phase25e4.py :: PHASE25E4_CONTRACT_VERSION="2026.09.09.27E4"
+E4_BUCKET_LOSS: PASS — FAIL: E4 cardinality drift: trip_vals=1
+E4_FUEL_OWNER_VALIDATE_LOSS: PASS — FAIL: E4 Fuel #2 must use owner action_validate
+E4_RESET_OWNER_LOSS: PASS — FAIL: E4 Fuel/Fluid public Reset-to-Draft contract lost
+E4_TIRE_MOVE_GUARD_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_quick_transaction_reset_phase25e4.py :: fleetone.tire.move
+E5_CONTRACT_VERSION_DRIFT: PASS — FAIL: Frozen/final contract missing: models/demo_quick_composite_phase25e5.py :: PHASE25E5_CONTRACT_VERSION="2026.09.09.27E5"
+E5_FUEL_DRIVER_MODEL_DRIFT: PASS — FAIL: Quick Fuel Ticket must receive the HR Employee anchor, not fleetone.driver ID
+E5_QUICK_ACTOR_BRIDGE_GUARD_LOSS: PASS — FAIL: E5 Quick actor bridge guard missing
+SOURCE_COMPAT_FUEL_DRIVER_RELATION_LOSS: PASS — FAIL: Source Compatibility must preflight Fuel Ticket driver_id as hr.employee
+QUICK_FUEL_MANUAL_TANK_PATH_REINTRODUCED: PASS — FAIL: Quick Fuel must use the source-supported external-vendor path to remain tank-side-effect-free and fully resettable
+QUICK_FUEL_EXTERNAL_COST_LOSS: PASS — FAIL: Quick external-vendor Fuel payload must provide deterministic external unit cost
+QUICK_FUEL_METER_POLICY_DRIFT: PASS — FAIL: Quick Fuel Type must explicitly disable meter requirement for the reset-safe external-vendor smoke path
+QUICK_FUEL_COMPANY_METER_POLICY_DRIFT: PASS — FAIL: Reusable Quick Foundation must explicitly disable the Demo Company Fuel meter requirement
+SOURCE_COMPAT_FUEL_COMPANY_POLICY_FIELD_LOSS: PASS — FAIL: Source Compatibility must preflight the Demo Company Fuel meter-policy field
+SOURCE_COMPAT_FUEL_EXTERNAL_VENDOR_SELECTION_LOSS: PASS — FAIL: Source Compatibility must verify external_vendor remains a valid Fuel Ticket source_kind
+QUICK_FLUID_TYPE_METER_POLICY_DRIFT: PASS — FAIL: Quick Fluid Type must explicitly use the external/no-meter smoke contract
+QUICK_FLUID_COMPANY_METER_POLICY_DRIFT: PASS — FAIL: Reusable Quick Foundation must explicitly disable the Demo Company Fluid meter requirement
+QUICK_FLUID_MASTER_MODE_DRIFT: PASS — FAIL: Quick Fluid Type must explicitly use the external/no-meter smoke contract
+QUICK_FLUID_TICKET_MODE_DRIFT: PASS — FAIL: Quick Fluid must use the source-supported external/non-stock path
+SOURCE_COMPAT_FLUID_COMPANY_POLICY_FIELD_LOSS: PASS — FAIL: invalid syntax (demo_compatibility_service.py, line 14)
+SOURCE_COMPAT_FLUID_EXTERNAL_SELECTION_LOSS: PASS — FAIL: Source Compatibility must verify external remains a valid Fluid Ticket inventory_mode
+QUICK_SUPPLIES_INTERNAL_CONSUMPTION_REINTRODUCED: PASS — FAIL: Quick Supplies must use the resolved Inventory/Loss location
+QUICK_SUPPLIES_OWNER_FALLBACK_RESOLVER_LOSS: PASS — FAIL: Quick Supplies owner-equivalent Consumption Location resolver missing
+QUICK_SUPPLIES_COMPANY_CONFIG_PRECEDENCE_LOSS: PASS — FAIL: Quick Supplies resolver must honor company-configured Consumption Location first
+QUICK_SUPPLIES_OPTIONAL_XMLID_STRICT_REINTRODUCED: PASS — FAIL: Quick Supplies resolver must treat stock.stock_location_inventory as optional
+QUICK_SUPPLIES_FALLBACK_SEARCH_LOSS: PASS — FAIL: Quick Supplies resolver must provide active Inventory/Loss fallback search
+SOURCE_COMPAT_SUPPLIES_LOCATION_FIELD_LOSS: PASS — FAIL: Source Compatibility must preflight Stock Location semantic fields for Quick Supplies
+SOURCE_COMPAT_SUPPLIES_COMPANY_FIELD_LOSS: PASS — FAIL: Source Compatibility must preflight FleetOne Supplies company consumption-location field
+SOURCE_COMPAT_SUPPLIES_OPTIONAL_XMLID_HARD_GATE_REINTRODUCED: PASS — FAIL: Source Compatibility must not hard-require optional stock.stock_location_inventory
+QUICK_PURCHASE_LEGACY_UOM_FIELD_REINTRODUCED: PASS — FAIL: Quick Purchase line must use Odoo 19 purchase.order.line.product_uom_id
+NEGATIVE_FAILURE_CLASSES_SLICE: 30
+NEGATIVE_GUARDRAIL_VALIDATION: PASS

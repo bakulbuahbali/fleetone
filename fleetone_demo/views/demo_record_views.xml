@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_demo_record_search" model="ir.ui.view">
+    <field name="name">fleetone.demo.record.search</field>
+    <field name="model">fleetone.demo.record</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="logical_demo_key"/>
+        <field name="model_name"/>
+        <field name="ownership_type"/>
+        <field name="registry_state"/>
+        <field name="dataset_id"/>
+        <group>
+          <filter name="group_model" string="Model" context="{'group_by':'model_name'}"/>
+          <filter name="group_ownership" string="Ownership" context="{'group_by':'ownership_type'}"/>
+          <filter name="group_state" string="State" context="{'group_by':'registry_state'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="view_demo_record_list" model="ir.ui.view">
+    <field name="name">fleetone.demo.record.list</field>
+    <field name="model">fleetone.demo.record</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="dataset_id"/>
+        <field name="logical_demo_key"/>
+        <field name="model_name"/>
+        <field name="display_label"/>
+        <field name="ownership_type" widget="badge"/>
+        <field name="delete_strategy"/>
+        <field name="registry_state" widget="badge"/>
+        <field name="binding_revision"/>
+        <field name="delete_priority" optional="hide"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_demo_record_form" model="ir.ui.view">
+    <field name="name">fleetone.demo.record.form</field>
+    <field name="model">fleetone.demo.record</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0">
+        <sheet>
+          <group>
+            <group>
+              <field name="dataset_id"/>
+              <field name="logical_demo_key"/>
+              <field name="generation_step"/>
+              <field name="ownership_type"/>
+              <field name="delete_strategy"/>
+              <field name="registry_state"/>
+            </group>
+            <group>
+              <field name="model_key"/>
+              <field name="model_name"/>
+              <field name="record_id"/>
+              <field name="company_id"/>
+              <field name="binding_revision"/>
+              <field name="delete_priority"/>
+            </group>
+          </group>
+          <group string="Provenance / Reset">
+            <field name="parent_logical_key"/>
+            <field name="provenance_model_key"/>
+            <field name="provenance_record_id"/>
+            <field name="reset_result"/>
+            <field name="reset_note"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_demo_records" model="ir.actions.act_window">
+    <field name="name">Demo Ownership Registry</field>
+    <field name="res_model">fleetone.demo.record</field>
+    <field name="view_mode">list,form</field>
+  </record>
+</odoo>
+
+
+
+
+
+
+

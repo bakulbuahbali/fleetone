@@ -1,0 +1,25 @@
+FLEETONE_DEMO_RUNTIME_CORRECTION
+VERSION: 19.0.1.0.9
+DEFECT_FAMILY: E4 ODOO ORM RESERVED REGISTER NAME COLLISION
+RUNTIME_TRACEBACK: TypeError: 'bool' object is not callable
+EARLIEST_FAILURE: demo_quick_transaction_phase25e4.py at self._register(...)
+ROOT_CAUSE: _register is an Odoo ORM model-registration metadata flag; it is not a safe helper method name.
+BOUNDED_CORRECTION:
+- def _register(...) -> def _register_demo_record(...)
+- every self._register(...) call in E4 -> self._register_demo_record(...)
+BUSINESS_CONTRACT_CHANGE: NONE
+E4_BUCKET_CARDINALITY_CHANGE: NONE
+E4_LIFECYCLE_CHANGE: NONE
+REGISTRY_SERVICE_CHANGE: NONE
+PHASE7_CHANGE: NONE
+E5_CHANGE: NONE
+RESET_REBUILD_CHANGE: NONE
+PREDECESSOR_CHANGE: NONE
+ODOO_RUNTIME_AFTER_CORRECTION: NOT_RUN
+
+
+
+
+
+
+

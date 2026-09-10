@@ -1,0 +1,63 @@
+FLEETONE_DEMO_RUNTIME_SOURCE_COMPAT_DUAL_COMPANY_SCOPE_CLOSURE
+VERSION: 19.0.1.0.28
+AUTHORITATIVE_SOURCE: fleetone(20260909-052813).md
+AUTHORITATIVE_SOURCE_SHA256: f5e3af05fc6028dab734e09ac23e2c70676350f13b1840124bbd1731c7507108
+MASTER_PROMPT: FleetOne_MasterPrompt_DemoDataset_V2_REVISED(20260909-052327).md
+MASTER_PROMPT_SHA256: fa902d03ced33b53caae6371ac23cfadc825e181ceb8fc3dae42c96989c84a5b
+FLEETWISE_V6_SHA256: c6779b431bdea8a105902211bb41b0bd117d6be214708e1f9b3ea13f1fe06024
+
+PROVEN_V27_RUNTIME_FAILURE_FAMILY:
+- Source Compatibility returned SOURCE_INCOMPATIBLE with unlink_access for QUICK/TRIP/01 (NLD-Q-TRIP-01).
+- The same notification included QUICK/ASSIGNMENT/01 (NLD-Q-ASG-01).
+- The same family continued into QUICK/TOOL/ASSIGNMENT/01 and other company-bound resetability probes.
+- Odoo explicitly identified allowed-company record rules and PT Nusantara Logistics Demo.
+
+SOURCE_TRUTH:
+- fleetone.trip owner rule: [('company_id', 'in', company_ids)].
+- fleetone.assignment owner rule: [('company_id', 'in', company_ids)].
+- fleetone.tool.assignment owner rule: [('company_id', 'in', company_ids)].
+- Quick exact reset/access probes intentionally use current-user check_access('unlink'); they are not supposed to sudo-bypass owner security.
+- fleetone.demo.company.scope already provides explicit Demo + control allowed_company_ids and with_company(demo_company).
+
+FULL_PATH_AUDIT:
+- Validate Quick: ALREADY DATASET-SCOPED in v27.
+- Reset Preview: ALREADY DATASET-SCOPED in v27.
+- Reset / Verify Reset: ALREADY DATASET-SCOPED in v27.
+- Rebuild: ALREADY DATASET-SCOPED in v27.
+- Reset/Rebuild modal RPC context: ALREADY DATASET-SCOPED in v27.
+- Source Compatibility run_preflight: OUTLIER in v27; Dataset-bound unlink probes ran in incidental caller context.
+- Source Compatibility assert_compatible: same outlier family in v27.
+
+ROOT_CAUSE:
+Source Compatibility reused the correct exact Quick resetability/unlink-access probe but did not first rebind its environment to the Dataset Demo + control company scope. Therefore one shared company-context defect surfaced as many per-model unlink_access errors.
+
+V28 CORRECTION:
+- Added fleetone.demo.compatibility.service._dataset_runtime_scope(dataset).
+- Before Demo Company exists: source-only/fresh preflight remains valid without Dataset business-record scoping.
+- Once Demo Company exists: reuse fleetone.demo.company.scope.activate_for_dataset(dataset).
+- Rebind compatibility service and Dataset to the scoped environment before _issues() and all Quick current-record probes.
+- run_preflight and assert_compatible both consume the same boundary.
+- Fail closed if a Dataset-bound Quick probe is reached without Demo + control companies enabled.
+- If user authorization genuinely lacks a required company, report one company_scope issue instead of cascading unlink_access rows.
+
+SECURITY BOUNDARY:
+SUDO_OWNER_RECORD_BYPASS: NO
+PREDECESSOR_RECORD_RULE_MUTATION: 0
+PREDECESSOR_ACL_MUTATION: 0
+ROLE_ESCALATION: 0
+ACCEPTANCE_COMPANY_ENROLLMENT: 0
+PRIVATE_OWNER_TOKEN_IMPORT: 0
+
+FROZEN BUSINESS CONTRACT:
+PHASE25E4_CONTRACT: 2026.09.09.27E4 UNCHANGED
+PHASE25E5_CONTRACT: 2026.09.09.27E5 UNCHANGED
+QUICK_PREREQUISITE_BUCKETS: 15/15 UNCHANGED
+SEQUENCE_SENSITIVE_BUCKETS: 11/11 UNCHANGED
+SEQUENCE_SENSITIVE_DIRECT_RECORDS: 16 UNCHANGED
+MUTABLE_PRODUCTION_SEQUENCE_DEPENDENCY_FOR_QUICK_IDENTITIES: 0
+ACTIVE_OWNED_SLOTS: 55 = 48 created_owned + 7 side_effect_owned
+REFERENCE_BINDINGS: 19
+
+STATIC_SOURCE_STATUS: PASS after correction
+NEGATIVE_GUARDRAIL_CLASSES: 154/154 PASS in bounded slices
+ODOO_RUNTIME_19_0_1_0_28: NOT_RUN

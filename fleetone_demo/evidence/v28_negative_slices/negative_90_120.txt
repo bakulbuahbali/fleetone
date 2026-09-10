@@ -1,0 +1,34 @@
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 90:120 of 154
+ODOO19_IR_UI_MENU_LEGACY_GROUPS_ID: PASS — FAIL: Odoo 19 ir.ui.menu invalid groups_id field: views/demo_menu.xml#menu_fleetone_demo
+ODOO19_IR_UI_MENU_RUNTIME_TEST_FIELD_DRIFT: PASS — FAIL: Prepared Odoo menu runtime test must use ir.ui.menu.group_ids
+DEMO_MENU_SYSTEM_DISCOVERABILITY_LOSS: PASS — FAIL: FleetOne Demo root must be discoverable by System Administrator and Demo Viewer
+DEMO_MENU_ANCESTOR_INDEPENDENCE_LOSS: PASS — FAIL: FleetOne Demo root must explicitly clear parent_id so upgrades cannot retain FleetOne -> Configuration
+DEMO_MENU_ROOT_ACTION_LOSS: PASS — FAIL: FleetOne Demo root must open the Demo Datasets Control Center
+DEMO_APPLICATION_ENTRY_LOSS: PASS — FAIL: fleetone_demo must be an explicit dedicated Odoo application/control-plane entry
+QUICK_RESET_ACTION_LOSS: PASS — FAIL: Dataset Reset action method missing
+QUICK_WORKFLOW_LABEL_LOSS: PASS — FAIL: Quick workflow UI label missing: 5. Reset Quick
+DESTRUCTIVE_UI_AUTHORITY_BROADENED: PASS — FAIL: 4. Reset Preview must remain explicit Demo Manager-only UI authority
+FLEETONE_SETTINGS_CANONICAL_APP_ANCHOR_LOSS: PASS — FAIL: Demo Safety must be inserted inside canonical FleetOne Settings app
+DEMO_SETTINGS_SIBLING_APP_REINTRODUCED: PASS — FAIL: Sibling Demo Dataset Settings app is forbidden; use canonical FleetOne app
+DEMO_SAFETY_SYSTEM_ADMIN_SCOPE_LOSS: PASS — FAIL: Demo Safety Settings block must remain System Administrator-only
+GENERATION_LATCH_UI_FIELD_LOSS: PASS — FAIL: Demo Safety UI must expose both generation and destructive safety latches
+GENERATION_LATCH_EXPLICIT_WRITEBACK_LOSS: PASS — FAIL: Settings must explicitly persist the Demo Generation latch
+GENERATION_LATCH_READBACK_VERIFY_LOSS: PASS — FAIL: Settings must verify Demo Generation latch backend readback
+DEMO_SAFETY_BACKEND_READBACK_METHOD_LOSS: PASS — FAIL: Demo safety backend readback methods missing
+SOURCE_COMPAT_EMPTY_FAILED_RECOVERY_LOSS: PASS — FAIL: Source Compatibility must distinguish empty failed controller recovery from owned failed datasets
+PERMANENT_BANNER_CLARITY_LOSS: PASS — FAIL: Permanent safety banner must be explicitly distinguished from live failure status
+DEMO_CLOCK_IMPORT_LOSS: PASS — FAIL: Model modules not imported by models/__init__.py: ['demo_clock']
+DEMO_CLOCK_MODEL_CONTRACT_LOSS: PASS — FAIL: fleetone.demo.clock AbstractModel contract missing
+DEMO_CLOCK_METHOD_CONTRACT_LOSS: PASS — FAIL: fleetone.demo.clock.for_dataset contract missing
+DEMO_CLOCK_ENV_REBIND_LOSS: PASS — FAIL: FleetOneDemoClockValue.with_env contract missing
+DEMO_INTERNAL_PREFLIGHT_LOSS: PASS — FAIL: Source Compatibility internal deterministic/acceptance service closure missing
+DEMO_COMPANY_SCOPE_IMPORT_LOSS: PASS — FAIL: Model modules not imported by models/__init__.py: ['demo_company_scope']
+DEMO_COMPANY_SCOPE_METHOD_LOSS: PASS — FAIL: fleetone.demo.company.scope.activate_for_generation contract missing
+DEMO_COMPANY_SCOPE_USER_ENROLLMENT_LOSS: PASS — FAIL: Demo company scope must explicitly enroll the current generation user
+DEMO_COMPANY_SCOPE_WITH_COMPANY_LOSS: PASS — FAIL: Demo company scope must establish Odoo with_company context
+DEMO_COMPANY_SCOPE_SUDO_BYPASS: PASS — FAIL: Demo company scope must use a normal res.users record, not env.user sudo semantics
+QUICK_COMPANY_SCOPE_PROPAGATION_LOSS: PASS — FAIL: Quick profile must hand frozen E5 a Demo-company-scoped environment
+ENTERPRISE_COMPANY_SCOPE_PROPAGATION_LOSS: PASS — FAIL: Enterprise profile must continue company-bound generation in controlled Demo-company scope
+NEGATIVE_FAILURE_CLASSES_SLICE: 30
+NEGATIVE_GUARDRAIL_VALIDATION: PASS

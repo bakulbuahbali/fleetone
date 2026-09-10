@@ -1,0 +1,41 @@
+FLEETONE_DEMO_19_0_1_0_2_BOUNDED_PRESERVATION_PROOF
+BASELINE_VERSION: 19.0.1.0.1
+TARGET_VERSION: 19.0.1.0.2
+PROTECTED_AREAS: models/, wizards/, data/, security/
+BASELINE_PROTECTED_FILES: 37
+TARGET_PROTECTED_FILES: 37
+MISSING_PROTECTED_FILES: 0
+EXTRA_PROTECTED_FILES: 0
+CHANGED_PROTECTED_FILES: 0
+PROTECTED_AREAS_BYTE_IDENTICAL: PASS
+
+CRITICAL_PHASE24B_25_HASHES:
+models/demo_foundation.py: 6ac4b0d0d46233fb792678dfb88a916dfda18ef31be913c8b6f24166ca239e76
+models/demo_foundation_service.py: 3aaaac093341bfd2571639a58684a3a5df986359db21d9f9e3e3f8027449db4a
+models/demo_master_generator_phase24b.py: 4b51397213335b496eacbd07202a19eaac187b1845fe7b98f2785aa473498b49
+models/demo_quick_transaction_phase25e4.py: 780119a3e6cdffd3a3b2fc9cc5daa2923de5212172cfe03a786d6b2e4584b21d
+models/demo_quick_transaction_reset_phase25e4.py: f4463d022a4519cdd8a0edaad9f698cd7e3f07f74364e6f410d2cbc316ec5d5b
+models/demo_reset_adapter_quick_transaction_phase25e4.py: 1ae05bc18c960257e9e069fe3460bdb87117477f901902fda74373bcf4d667f5
+models/demo_quick_composite_phase25e5.py: c74643d23f102440261ce1a9288d8584499b06b97653fdcfd6a203f953af698a
+models/demo_registry_rebind_phase25.py: 879467485d0d5a55ccac38884b02c522dc356bb1036d049d04e0c5592511d989
+models/demo_reset_service_phase24b.py: 0281b3dafa960361761c36828925c3be4c3b82498c7614a3b31b6ce23532e061
+models/demo_rebuild_service_phase25.py: 45b1ddcae2922b5ec37e10430955cb6211e6d954659e133d7b154f3252fb1220
+models/demo_operation_runtime_phase25.py: 236c64a3da2919270cb238b8cde5d7a02b111c3e46def8af97abc5ac440bbe28
+models/demo_reset_adapter_phase24b.py: 7f9b452ada36caa6135dc38ad1984a7f48dd6e55190957bb80a97eb4dbb86a92
+
+GENERATOR_PRESERVED: PASS
+FOUNDATION_PRESERVED: PASS
+PHASE25E4_PRESERVED: PASS
+PHASE25E5_PRESERVED: PASS
+REGISTRY_PRESERVED: PASS
+RESET_REBUILD_PRESERVED: PASS
+PREDECESSOR_ADDONS_MUTATED: 0
+CORRECTION_SCOPE: manifest version + FleetOne Settings reachability + validators/tests/docs/evidence only
+ODOO_RUNTIME_19_0_1_0_2: NOT_RUN
+
+
+
+
+
+
+

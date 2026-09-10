@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_report_mobile_device_security" model="ir.actions.report">
+    <field name="name">Mobile Device Security Brief</field>
+    <field name="model">fleetone.mobile.device</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">fleetone_mobile.report_mobile_device_security_document</field>
+    <field name="report_file">fleetone_mobile.report_mobile_device_security_document</field>
+    <field name="binding_model_id" ref="model_fleetone_mobile_device"/>
+    <field name="binding_type">report</field>
+  </record>
+  <record id="action_report_mobile_sync_evidence" model="ir.actions.report">
+    <field name="name">Mobile Sync Evidence</field>
+    <field name="model">fleetone.mobile.sync</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">fleetone_mobile.report_mobile_sync_evidence_document</field>
+    <field name="report_file">fleetone_mobile.report_mobile_sync_evidence_document</field>
+    <field name="binding_model_id" ref="model_fleetone_mobile_sync"/>
+    <field name="binding_type">report</field>
+  </record>
+</odoo>

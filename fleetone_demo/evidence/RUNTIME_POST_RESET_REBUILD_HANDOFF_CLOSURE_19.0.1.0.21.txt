@@ -1,0 +1,53 @@
+FLEETONE_DEMO_RUNTIME_POST_RESET_REBUILD_HANDOFF_CLOSURE_19.0.1.0.21
+TECHNICAL_TRUTH: fleetone(20260907-093134).md
+TECHNICAL_TRUTH_SHA256: 2e60ae6ed40b9190d0bfd7aaec235cdb2988a8750c01cf1bbdceee27fe41c2ac
+MASTER_PROMPT: FleetOne_MasterPrompt_DemoDataset_V2_REVISED(20260907-093121).md
+MASTER_PROMPT_SHA256: fa902d03ced33b53caae6371ac23cfadc825e181ceb8fc3dae42c96989c84a5b
+PROVEN_USER_RUNTIME_BEFORE_V21:
+- SOURCE_COMPATIBILITY_QUICK: PASS
+- GENERATE_QUICK: PASS
+- VALIDATE_QUICK_V20: PASS
+- DATASET_STATE: Ready
+- READINESS_STATUS: Ready
+- VALIDATION_FAIL_COUNT: 0
+
+FULL_PATH_AUDIT_FINDING:
+- v20 standalone Reset correctly terminalizes the 55 Quick owned logical slots.
+- v20 Rebuild Preview and binding capture still required 55 ACTIVE owned slots.
+- Therefore the documented acceptance sequence Reset Quick -> Rebuild Quick could not consume its own correct clean Reset state.
+
+V21 CONTRACT CLOSURE:
+- Rebuild start modes are explicit: active_payload OR clean_reset.
+- clean_reset requires the same 55 logical slots and exact 48 created / 7 side-effect ownership distribution.
+- created-owned terminal state: reset_deleted.
+- side-effect-owned terminal state: cascade_deleted.
+- every old exact target must be absent by fixed adapter probe.
+- reference-only rows remain active.
+- Foundation binding remains valid.
+- retained/reset_blocked rows remain zero.
+- no other active Quick Dataset is allowed.
+- Rebuild Preview fingerprint includes registry_state and binding_revision.
+- clean_reset Rebuild runs verify_reset only; it does not perform a second destructive Reset or increment reset_revision again.
+- deterministic Generate reuses frozen E4/E5 and explicit sequence-independent business IDs.
+- post-Generate logical-key set must equal the terminal baseline and every binding_revision must be previous + 1.
+- final Validate must return Dataset Ready and validation_status pass.
+
+RESET_FAMILY_SOURCE_AUDIT:
+- Purchase Order root before child cascade verification: checked.
+- Inventory Master before Part/Product/Stock Location masters: checked.
+- Tire instances before Tire definition/location/manufacturer: checked.
+- PM schedule before PM repair-code master: checked.
+- Tickler/Tool/Assignment/Trip protected side-effect children: checked.
+- Fuel/Fluid state semantics: checked.
+- Workshop reference constraints: checked.
+- Foundation/reference-only preservation: checked.
+- Additional source-visible Reset-family blocker found: NO.
+
+PREDECESSOR_ADDONS_MUTATED: NO
+FROZEN_QUICK_E4_E5_PAYLOAD_MUTATED: NO
+SEQUENCE_INDEPENDENT_QUICK_IDENTITIES: 8/8 PRESERVED
+ODOO_RESET_PREVIEW_V21: NOT_RUN
+ODOO_RESET_V21: NOT_RUN
+ODOO_REBUILD_V21: NOT_RUN
+
+

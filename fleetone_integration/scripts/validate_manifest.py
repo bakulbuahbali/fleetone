@@ -15,7 +15,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "19.0.2.0.0"
+VERSION = "19.0.2.0.1"
 ORDER = [
     "fleetone_base", "fleetone_security", "fleetone_vendor", "fleetone_cost",
     "fleetone_vehicle", "fleetone_component", "fleetone_driver", "fleetone_license_cert",
@@ -232,13 +232,64 @@ def parse_python_models(pyfiles):
     return parsed, model_fields, model_methods, model_kind, constraints, m2m_relations
 
 
-def collect_view_contracts(xmlfiles):
+def collect_unsearchable_computed_fields(parsed):
+    """Return computed non-stored fields that have no explicit search method.
+
+    Odoo 19 validates Search View filter domains while loading the registry. A
+    computed field without ``store=True`` or ``search=`` is valid for display,
+    but it must not be used directly as a Search View domain leaf.
+    """
+    result = defaultdict(set)
+    for tree in parsed.values():
+        for cls in [node for node in tree.body if isinstance(node, ast.ClassDef)]:
+            assigns = class_assignments(cls)
+            model_name = literal(assigns.get("_name"))
+            inherited = literal(assigns.get("_inherit"))
+            model = model_name if isinstance(model_name, str) else inherited if isinstance(inherited, str) else None
+            if not model:
+                continue
+            for node in cls.body:
+                if not isinstance(node, (ast.Assign, ast.AnnAssign)):
+                    continue
+                value = node.value
+                if not isinstance(value, ast.Call) or not call_name(value.func).startswith("fields."):
+                    continue
+                keywords = {kw.arg: kw.value for kw in value.keywords if kw.arg}
+                if "compute" not in keywords:
+                    continue
+                if literal(keywords.get("store")) is True or "search" in keywords:
+                    continue
+                targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                for target in targets:
+                    if isinstance(target, ast.Name):
+                        result[model].add(target.id)
+    return result
+
+
+def domain_field_names(expression):
+    """Extract domain leaf field names without evaluating the expression."""
+    try:
+        tree = ast.parse(expression, mode="eval")
+    except SyntaxError as exc:
+        fail(f"Invalid Search View domain expression: {expression!r}: {exc}")
+    names = set()
+    for node in ast.walk(tree):
+        if not isinstance(node, (ast.Tuple, ast.List)) or not node.elts:
+            continue
+        first = node.elts[0]
+        if isinstance(first, ast.Constant) and isinstance(first.value, str) and len(node.elts) >= 3:
+            names.add(first.value)
+    return names
+
+
+def collect_view_contracts(xmlfiles, unsearchable_computed):
     view_coverage = defaultdict(set)
     xml_ids = []
     object_buttons = 0
     inline_relations = 0
     inline_fields = 0
     inline_buttons = 0
+    search_domain_expressions = 0
 
     for path in xmlfiles:
         try:
@@ -272,6 +323,27 @@ def collect_view_contracts(xmlfiles):
                                 fail(
                                     f"Odoo 19 search-view <group> must be plain: {path.relative_to(ROOT)} attrs={group.attrib}"
                                 )
+                        domain_nodes = [
+                            (node, node.get("domain"))
+                            for node in child.findall(".//filter")
+                            if node.get("domain")
+                        ]
+                        domain_nodes += [
+                            (node, node.get("filter_domain"))
+                            for node in child.findall(".//field")
+                            if node.get("filter_domain")
+                        ]
+                        for domain_node, expression in domain_nodes:
+                            search_domain_expressions += 1
+                            for field_name in domain_field_names(expression):
+                                base_field = field_name.split(".", 1)[0]
+                                if base_field in unsearchable_computed.get(model, set()):
+                                    fail(
+                                        "Unsearchable computed field in Search View domain: "
+                                        f"{path.relative_to(ROOT)} model={model} "
+                                        f"node={domain_node.get('name') or domain_node.tag} "
+                                        f"field={base_field} domain={expression}"
+                                    )
                     if child.tag == "form":
                         for field in child.findall(".//field"):
                             nested = [c for c in list(field) if c.tag in {"list", "form", "kanban"}]
@@ -286,7 +358,10 @@ def collect_view_contracts(xmlfiles):
     duplicates = sorted({identifier for identifier in xml_ids if xml_ids.count(identifier) > 1})
     if duplicates:
         fail(f"Duplicate XML ID(s): {duplicates[:10]}")
-    return view_coverage, xml_ids, object_buttons, inline_relations, inline_fields, inline_buttons
+    return (
+        view_coverage, xml_ids, object_buttons, inline_relations, inline_fields,
+        inline_buttons, search_domain_expressions,
+    )
 
 
 def main():
@@ -414,7 +489,11 @@ def main():
         if required not in channel_text:
             fail(f"Inbound security hardening missing: {required}")
 
-    view_coverage, xml_ids, object_buttons, inline_relations, inline_fields, inline_buttons = collect_view_contracts(xmlfiles)
+    unsearchable_computed = collect_unsearchable_computed_fields(parsed)
+    (
+        view_coverage, xml_ids, object_buttons, inline_relations, inline_fields,
+        inline_buttons, search_domain_expressions,
+    ) = collect_view_contracts(xmlfiles, unsearchable_computed)
     for model in OWNED:
         missing = {"search", "list", "form"} - view_coverage.get(model, set())
         if missing:
@@ -444,6 +523,8 @@ def main():
     print(f"OUTBOUND_ADAPTER_TYPES: {len(outbound)}")
     print(f"INBOUND_ADAPTER_TYPES: {len(inbound)}")
     print(f"SEARCH_VIEW_MODELS: {sum('search' in view_coverage[m] for m in OWNED)}/{len(OWNED)}")
+    print(f"SEARCH_DOMAIN_EXPRESSIONS_CHECKED: {search_domain_expressions}")
+    print("SEARCH_DOMAIN_SEARCHABILITY: PASS")
     print(f"LIST_VIEW_MODELS: {sum('list' in view_coverage[m] for m in OWNED)}/{len(OWNED)}")
     print(f"FORM_VIEW_MODELS: {sum('form' in view_coverage[m] for m in OWNED)}/{len(OWNED)}")
     print(f"ODOO19_CONSTRAINTS_CHECKED: {constraints}")

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_report_maintenance_recall_checkpoint" model="ir.actions.report">
+    <field name="name">Maintenance Recall Review</field>
+    <field name="model">fleetone.maintenance.recall.checkpoint</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">fleetone_maintenance_recall.report_maintenance_recall_checkpoint_document</field>
+    <field name="report_file">fleetone_maintenance_recall.report_maintenance_recall_checkpoint_document</field>
+    <field name="binding_model_id" ref="model_fleetone_maintenance_recall_checkpoint"/>
+    <field name="binding_type">report</field>
+  </record>
+</odoo>

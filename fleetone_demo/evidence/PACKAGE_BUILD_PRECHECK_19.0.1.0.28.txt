@@ -1,0 +1,49 @@
+FLEETONE_DEMO_PACKAGE_BUILD_PRECHECK
+VERSION: 19.0.1.0.28
+AUTHORITATIVE_SOURCE: fleetone(20260909-052813).md
+AUTHORITATIVE_SOURCE_SHA256: f5e3af05fc6028dab734e09ac23e2c70676350f13b1840124bbd1731c7507108
+MASTER_PROMPT_SHA256: fa902d03ced33b53caae6371ac23cfadc825e181ceb8fc3dae42c96989c84a5b
+FLEETWISE_V6_SHA256: c6779b431bdea8a105902211bb41b0bd117d6be214708e1f9b3ea13f1fe06024
+
+V27_BASELINE_FILES: 164
+V28_WORKSPACE_FILES_BEFORE_THIS_PRECHECK: 173
+V28_ADDED_FILES_BEFORE_THIS_PRECHECK: 9
+V28_REMOVED_FILES: 0
+V28_CHANGED_EXISTING_FILES: 13
+
+RUNTIME_IMPLEMENTATION_CHANGED:
+- __manifest__.py
+- models/demo_compatibility_service.py
+- scripts/validate_manifest.py
+- scripts/negative_guardrail.py
+- tests/test_demo_quick_contract.py
+
+DOCUMENTATION/EVIDENCE_CHANGED_OR_ADDED:
+- CHANGELOG.md
+- README.md
+- CODEX_REPORT.md
+- SECURITY.md
+- SOURCE_STATIC_VALIDATION.txt
+- NEGATIVE_GUARDRAIL_VALIDATION.txt
+- current evidence aliases
+- v28 source-compatibility closure evidence
+- v28 byte-preservation evidence
+- five bounded negative-suite slice outputs
+
+FROZEN_BYTE_IDENTICAL_TO_V27:
+- models/demo_quick_transaction_phase25e4.py
+- models/demo_quick_composite_phase25e5.py
+- models/demo_deterministic_identity.py
+- models/demo_quick_transaction_reset_phase25e4.py
+- models/demo_company_scope.py
+- models/demo_profile_generator.py
+- models/demo_enterprise_profile.py
+
+SOURCE_STATIC_VALIDATION: PASS
+FINAL_VALIDATOR_REPEAT_IDENTICAL: PASS
+NEGATIVE_GUARDRAIL_VALIDATION: 154/154 PASS
+PYTHON_COMPILEALL: PASS
+PYTHON_CACHE_CLEANUP: PASS
+DIGIT_PREFIXED_BACKUP_FILES: 0
+PREDECESSOR_ADDONS_MUTATED: 0
+ODOO_RUNTIME_19_0_1_0_28: NOT_RUN

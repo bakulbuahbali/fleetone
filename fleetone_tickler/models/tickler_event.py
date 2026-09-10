@@ -87,3 +87,4 @@ class FleetOneTicklerEvent(models.Model):
             "target": "current",
         }
 
+

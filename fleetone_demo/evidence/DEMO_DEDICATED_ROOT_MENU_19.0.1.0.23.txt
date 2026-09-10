@@ -1,0 +1,28 @@
+FLEETONE_DEMO_DEDICATED_ROOT_MENU_CLOSURE
+VERSION: 19.0.1.0.23
+AUTHORITATIVE_SOURCE: fleetone(20260908-003339).md
+AUTHORITATIVE_SOURCE_SHA256: 570b39f33a57edd5ac4d47d7eca11e801d2ca3091a42ce6407f920b0d63df471
+MASTER_PROMPT: FleetOne_MasterPrompt_DemoDataset_V2_REVISED(20260908-003047).md
+MASTER_PROMPT_SHA256: fa902d03ced33b53caae6371ac23cfadc825e181ceb8fc3dae42c96989c84a5b
+
+RUNTIME_EVIDENCE:
+- v22 upgraded successfully but user still could not discover the Demo menu.
+- No claim is made that v23 is runtime-visible until user upgrades it.
+
+SOURCE_CLOSURE:
+- menu_fleetone_demo is explicit ir.ui.menu record: PASS
+- parent_id explicitly False on upgrade: PASS
+- root name FleetOne Demo: PASS
+- root action action_demo_datasets: PASS
+- direct base.group_system visibility: PASS
+- direct fleetone_demo.group_demo_viewer visibility: PASS
+- no FleetOne Configuration parent dependency: PASS
+- manifest application=True: PASS
+- child Control Center menus preserved: PASS
+- Demo Safety Settings remains inside canonical FleetOne Settings: PASS
+- Quick generator/Validate/Reset/Rebuild business code unchanged by menu closure: PASS
+- deterministic explicit identities remain preserved: PASS
+
+ODOO_RUNTIME_19_0_1_0_23: NOT_RUN
+
+

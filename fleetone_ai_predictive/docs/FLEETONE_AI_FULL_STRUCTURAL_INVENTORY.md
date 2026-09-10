@@ -1,0 +1,2 @@
+# Full Structural Inventory
+Owned persistent models: Feature Snapshot, Dataset, Model Profile, Training Run, Scoring Run, Prediction, Forecast, Monitoring, Explanation. Transients: Build Features, Train/Calibrate, Score Now, Forecast. Extensions: Tracker Unit, Unit, Repair Order, Tire, Settings. Assets include security, sequences, parameters, default model, cron, Search/List/Form views, Prediction Kanban/Pivot/Graph, wizards, QWeb report, tests and deterministic validators.

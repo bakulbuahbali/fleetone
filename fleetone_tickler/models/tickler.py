@@ -312,9 +312,12 @@ class FleetOneVehicleTickler(models.Model):
 
     @api.constrains("responsible_id")
     def _check_responsible_role(self):
-        viewer_group = self.env.ref("fleetone_tickler.group_fleetone_tickler_viewer", raise_if_not_found=False)
+        # Odoo group hierarchy is authoritative: Manager/User roles imply Viewer.
+        # Checking direct ``group_ids`` only rejects valid implied memberships.
         for record in self:
-            if record.responsible_id and viewer_group and viewer_group not in record.responsible_id.group_ids:
+            if record.responsible_id and not record.responsible_id.has_group(
+                "fleetone_tickler.group_fleetone_tickler_viewer"
+            ):
                 raise ValidationError(_("Responsible user must have the Tickler Viewer role."))
 
     def _fleetone_tickler_is_overdue(self):
@@ -654,4 +657,5 @@ class FleetOneVehicleTickler(models.Model):
             )
             record._create_event("activity", _("Due reminder activity scheduled."))
         return True
+
 

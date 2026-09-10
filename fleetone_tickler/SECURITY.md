@@ -12,3 +12,8 @@ Operational Ticklers and event history are company-bound. Category/template mast
 
 `fleetone.tickler.event` cannot be created directly from RPC/import and cannot be edited. Controlled workflows use an opaque process-local capability. A second private capability is reserved for the later transaction owner; its narrow sudo path is reachable only after identity comparison with that in-process object and records the original actor.
 
+
+
+## Controlled baseline-event deletion
+
+`fleetone.tickler.event` grants the Tickler Manager a narrowly scoped **read + unlink** ACL solely so the Tickler parent's controlled delete path can complete. This does not make event history user-deletable: `FleetOneTicklerEvent.unlink()` still rejects every call that does not carry the owner's process-local `_TICKLER_INTERNAL_TOKEN`. The parent supplies that capability only after enforcing its Draft/Cancelled and lifecycle-history checks.

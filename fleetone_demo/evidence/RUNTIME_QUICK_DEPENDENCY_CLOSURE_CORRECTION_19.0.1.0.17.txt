@@ -1,0 +1,34 @@
+FLEETONE_DEMO_RUNTIME_QUICK_DEPENDENCY_CLOSURE_CORRECTION_19.0.1.0.17
+AUTHORITATIVE_SOURCE: fleetone(20260905-093834).md
+USER_RUNTIME: Odoo 19.0.20251214
+FAILED_ACTION: Generate Quick
+EARLIEST_PROVEN_FAILURE: Invalid Operation — FleetOne Tire sequence 'fleetone.tire.code' is not configured.
+SOURCE_FACT_1: fleetone_tire creates Tire ID from ir.sequence code fleetone.tire.code only when tire_id is New.
+SOURCE_FACT_2: fleetone_base source defines sequence XML ID fleetone_base.seq_fleetone_tire_code with code fleetone.tire.code.
+SOURCE_FACT_3: Quick E5 19.0.1.0.16 explicitly supplied tire_id=New, unnecessarily coupling deterministic Quick generation to mutable production sequence state.
+ROOT_CAUSE_OWNER_FOR_CURRENT_QUICK_FAILURE: fleetone_demo Quick prerequisite payload.
+PRODUCTION_CONFIGURATION_DRIFT_REVEALED: YES — database lacks/inactivates a Base-owned Tire sequence that exists in supplied source.
+CORRECTION_STRATEGY: QUICK RUNTIME DEPENDENCY CLOSURE, NOT SINGLE-ERROR PATCHING.
+QUICK_SEQUENCE_INDEPENDENT_IDENTITIES: 8/8
+- fleetone.fuel.ticket.name
+- fleetone.fluid.ticket.name
+- fleetone.tire.tire_id
+- fleetone.vehicle.tickler.code
+- fleetone.tool.inventory.code
+- fleetone.tool.assignment.name
+- fleetone.assignment.name
+- fleetone.trip.name
+TIRE_ID_LIMIT: <=15 characters / PASS
+PUBLIC_OWNER_CREATE_METHODS: PRESERVED
+PREDECESSOR_PRIVATE_TOKEN_BYPASS: NO
+E4_BUCKETS: 15/15
+E4_COMPLETE_MODEL_FIELD_CLOSURE: PASS
+E4_UNKNOWN_FIELD_RUNTIME_GATE: PASS
+SOURCE_COMPAT_COMPLETE_QUICK_CLOSURE: PASS
+NEGATIVE_GUARDRAIL: 97/97 PASS
+SOURCE_STATIC_VALIDATION: PASS
+ODOO_RUNTIME_19.0.1.0.17: NOT_RUN
+
+
+
+

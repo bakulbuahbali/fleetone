@@ -1,0 +1,238 @@
+# -*- coding: utf-8 -*-
+from odoo import api,fields,models,_
+from odoo.exceptions import ValidationError
+from .demo_internal import internal_context,require_demo_viewer
+
+
+class FleetOneDemoCompatibilityService(models.AbstractModel):
+    _name="fleetone.demo.compatibility.service"
+    _description="FleetOne Demo Source Compatibility Service"
+
+    OFFICIAL_40=("fleetone_base","fleetone_security","fleetone_vendor","fleetone_cost","fleetone_vehicle","fleetone_component","fleetone_driver","fleetone_license_cert","fleetone_license","fleetone_documents","fleetone_tracker","fleetone_meter","fleetone_inventory","fleetone_fluid","fleetone_fuel","fleetone_transfer","fleetone_supplies","fleetone_purchase","fleetone_tire","fleetone_pm","fleetone_tickler","fleetone_repair","fleetone_workshop","fleetone_maintenance_history","fleetone_recall","fleetone_assignment","fleetone_trip","fleetone_payroll_time","fleetone_violation","fleetone_tool_inventory","fleetone_tool","fleetone_contract","fleetone_insurance","fleetone_compliance","fleetone_alerts","fleetone_reporting","fleetone_dashboard","fleetone_integration","fleetone_mobile","fleetone_ai_predictive")
+    CRITICAL_MODELS=("res.company","stock.warehouse","stock.location","product.product","fleet.vehicle","fleetone.driver","fleetone.location","fleetone.inventory.master","fleetone.fuel.type","fleetone.fuel.ticket","fleetone.fluid.type","fleetone.fluid.ticket","fleetone.inventory.transfer","fleetone.supplies.tx","purchase.order","purchase.order.line","fleetone.tire","fleetone.vehicle.pm.schedule","fleetone.workshop.site","fleetone.vehicle.tickler","fleetone.tool.inventory","fleetone.tool.assignment","fleetone.assignment","fleetone.trip","fleetone.tickler.event","fleetone.tool.event","fleetone.tool.assignment.event","fleetone.assignment.history","fleetone.trip.event","fleetone.reporting.report","fleetone.reporting.kpi","fleetone.dashboard.workspace")
+    CRITICAL_FIELDS={
+        "res.company":("fleetone_fuel_require_meter","fleetone_fluid_require_meter","fleetone_supplies_consumption_location_id"),
+        "stock.warehouse":("company_id","view_location_id","lot_stock_id","in_type_id","int_type_id","out_type_id"),
+        "stock.location":("active","usage","company_id"),
+        "product.product":("name","default_code","is_storable","company_id","uom_id","product_tmpl_id"),
+        "purchase.order.line":("order_id","product_id","product_qty","product_uom_id","price_unit","date_planned"),
+        "fleetone.tire.definition":("company_id","code","name","size","application","tread_uom","distance_uom"),
+        "fleetone.fuel.type":("company_id","uom_id","require_meter"),
+        "fleetone.fuel.ticket":("company_id","vehicle_id","driver_id","fuel_type_id","uom_id","quantity","source_kind","external_unit_cost"),
+        "fleetone.fluid.type":("company_id","category","uom_id","integration_mode","meter_required"),
+        "fleetone.fluid.ticket":("company_id","vehicle_id","fluid_type_id","uom_id","quantity","inventory_mode","external_unit_cost"),
+    }
+    CRITICAL_REQUIRED_FIELDS={
+        "fleetone.tire.definition":("company_id","code","name","size","application","tread_uom","distance_uom"),
+    }
+    CRITICAL_RELATIONS={
+        ("fleetone.fuel.ticket","driver_id"):"hr.employee",
+        ("fleetone.driver","employee_id"):"hr.employee",
+        ("purchase.order.line","product_uom_id"):"uom.uom",
+    }
+    CRITICAL_SELECTIONS={
+        "fleetone.tire.definition":{
+            "application":("all_position",),
+            "tread_uom":("mm",),
+            "distance_uom":("kilometers",),
+        },
+        "fleetone.fuel.ticket":{
+            "source_kind":("external_vendor",),
+        },
+        "fleetone.fluid.type":{
+            "integration_mode":("external",),
+        },
+        "fleetone.fluid.ticket":{
+            "inventory_mode":("external",),
+        },
+    }
+    CRITICAL_METHODS={"purchase.order":("button_cancel",),"fleetone.driver":("action_activate",),"fleet.vehicle":("action_fleetone_put_in_service",),"fleetone.fuel.ticket":("action_validate","action_reset_to_draft"),"fleetone.fluid.ticket":("action_validate","action_reset_to_draft"),"fleetone.vehicle.pm.schedule":("action_cancel",),"fleetone.reporting.report":("action_run_report",),"fleetone.reporting.run":("action_execute",),"fleetone.reporting.kpi":("action_refresh_snapshot","refresh_snapshot"),"fleetone.dashboard.workspace":("action_refresh_now",)}
+    CRITICAL_XMLIDS=("fleetone_base.menu_fleetone_root","fleetone_base.fleetone_class_code_heavy_duty","fleetone_base.fleetone_unit_status_active","fleetone_base.fleetone_pm_group_a_service","fleetone_tool_inventory.group_tool_inventory_manager","fleetone_tickler.access_tickler_event_manager")
+    INTERNAL_RUNTIME_CONTRACTS={"fleetone.demo.clock":("for_dataset",),"fleetone.demo.company.scope":("activate_for_generation","activate_for_dataset"),"fleetone.demo.deterministic.identity":("identity_fields","contract_snapshot","source_contract_issues","assert_prerequisites"),"fleetone.demo.quick.acceptance.contract":("registry_shape_issues","clean_reset_shape_issues","semantic_reset_issues","protected_child_source_issues","reset_root_source_capability_issues","reset_unlink_access_issues","runtime_reset_authority_issues","assert_rebuild_preview_shape","assert_rebuild_source_ready","capture_binding_revisions","assert_rebuild_rebound")}
+    MINIMUM_MODULE_VERSIONS={"fleetone_tickler":"19.0.2.0.3"}
+
+    @api.model
+    def _version_tuple(self,value):
+        parts=[]
+        for token in str(value or "").split("."):
+            try: parts.append(int(token))
+            except ValueError: parts.append(0)
+        return tuple(parts)
+
+
+    @api.model
+    def source_contract_issues(self, dataset=False):
+        issues=[]
+        installed=dict(self.env["ir.module.module"].sudo().search([("name","in",self.OFFICIAL_40)]).mapped(lambda m:(m.name,m.state)))
+        issues += [f"module:{x}" for x in self.OFFICIAL_40 if installed.get(x)!="installed"]
+        module_rows={m.name:m for m in self.env["ir.module.module"].sudo().search([("name","in",tuple(self.MINIMUM_MODULE_VERSIONS))])}
+        for module_name,minimum_version in self.MINIMUM_MODULE_VERSIONS.items():
+            row=module_rows.get(module_name)
+            actual=getattr(row,"latest_version",False) if row else False
+            if not actual or self._version_tuple(actual) < self._version_tuple(minimum_version):
+                issues.append(f"module_version:{module_name}>={minimum_version}")
+        issues += [f"model:{x}" for x in self.CRITICAL_MODELS if x not in self.env]
+        for model, field_names in self.CRITICAL_FIELDS.items():
+            if model in self.env:
+                issues += [f"field:{model}.{field_name}" for field_name in field_names if field_name not in self.env[model]._fields]
+        for model, field_names in self.CRITICAL_REQUIRED_FIELDS.items():
+            if model in self.env:
+                issues += [
+                    f"field_required:{model}.{field_name}"
+                    for field_name in field_names
+                    if field_name in self.env[model]._fields and not self.env[model]._fields[field_name].required
+                ]
+        for (model, field_name), expected_comodel in self.CRITICAL_RELATIONS.items():
+            if model in self.env and field_name in self.env[model]._fields:
+                field = self.env[model]._fields[field_name]
+                actual_comodel = getattr(field, "comodel_name", None)
+                if actual_comodel != expected_comodel:
+                    issues.append(f"relation:{model}.{field_name}:{expected_comodel}")
+        for model, field_values in self.CRITICAL_SELECTIONS.items():
+            if model in self.env:
+                for field_name, expected_values in field_values.items():
+                    field = self.env[model]._fields.get(field_name)
+                    if not field:
+                        continue
+                    selection = field.selection(self.env) if callable(field.selection) else field.selection
+                    actual_values = {item[0] for item in (selection or ())}
+                    issues += [
+                        f"selection:{model}.{field_name}:{value}"
+                        for value in expected_values
+                        if value not in actual_values
+                    ]
+        for model,methods in self.CRITICAL_METHODS.items():
+            if model in self.env:
+                issues += [f"method:{model}.{m}" for m in methods if not callable(getattr(self.env[model],m,None))]
+        for xmlid in self.CRITICAL_XMLIDS:
+            if not self.env.ref(xmlid,raise_if_not_found=False):
+                issues.append("xmlid:"+xmlid)
+
+        # Supplies owner treats ``stock.stock_location_inventory`` as optional.
+        # Source Compatibility validates the Stock/Company field contract but
+        # must not fail merely because that convenience XML ID is absent.
+
+
+        # Self-preflight: local Demo runtime services must be registered before any
+        # business payload starts. This prevents a missing Python import from passing
+        # Source Compatibility and failing only after Generate enters DOMAIN_PAYLOAD.
+        for model, methods in self.INTERNAL_RUNTIME_CONTRACTS.items():
+            if model not in self.env:
+                issues.append("demo_model:" + model)
+                continue
+            issues += [
+                f"demo_method:{model}.{method}"
+                for method in methods
+                if not callable(getattr(self.env[model], method, None))
+            ]
+
+        # Quick runtime dependency closure: ask the frozen E4 producer for the
+        # complete model/field contract of all 15 prerequisite buckets.  This
+        # prevents Source Compatibility from checking only the field that failed
+        # most recently while leaving the next bucket unchecked.
+        if dataset and dataset.profile == "quick":
+            # Source Compatibility is intentionally source/registry-only.
+            # It may select the Quick source contract by profile, but it must not
+            # inspect current Dataset-owned business records, current unlink access,
+            # or the caller's currently enabled companies. Those are runtime
+            # acceptance concerns handled by Generate/Validate/Reset Preview.
+            producer=self.env["fleetone.demo.quick.transaction.generator"]
+            # Producer preflight includes the same deterministic-identity service used
+            # immediately before owner creation, so Source Compatibility closes the
+            # complete identity/field/hook family before DOMAIN_PAYLOAD.
+            issues += producer.source_contract_issues()
+
+            # 19.0.1.0.26 protected-child source closure remains part of
+            # Source Compatibility because relation/ondelete/ACL XML contracts
+            # are registry/source facts. Current-user unlink authority is
+            # deliberately excluded and validated later under Dataset scope.
+            quick_contract=self.env["fleetone.demo.quick.acceptance.contract"]
+            issues += quick_contract.protected_child_source_issues()
+            # Invariant destructive-source capability: every created Quick root must
+            # have at least one installed unlink ACL grant. This would have rejected
+            # the v29 FleetOne Location ownership classification before generation.
+            issues += quick_contract.reset_root_source_capability_issues()
+
+        return list(dict.fromkeys(issues))
+
+    @api.model
+    def _issues(self, dataset=False):
+        """Backward-compatible alias for the pure source-contract preflight."""
+        return self.source_contract_issues(dataset)
+
+    @api.model
+    def run_preflight(self,dataset):
+        dataset.ensure_one()
+        require_demo_viewer(self.env)
+
+        # SOURCE COMPATIBILITY PURITY BOUNDARY (19.0.1.0.29):
+        # this gate validates installed source/registry contracts only.  It does
+        # not inspect Dataset-owned business records and therefore must not depend
+        # on web-company selection, current unlink authority, or current owner-role
+        # possession. Runtime actor/reset readiness is checked by the later gates.
+        issues=self.source_contract_issues(dataset)
+        status="incompatible" if issues else "compatible"
+        generation_enabled = self.env["fleetone.demo.safety"].generation_enabled()
+        if issues:
+            msg="SOURCE_INCOMPATIBLE: "+", ".join(issues)
+            next_state = "failed"
+        else:
+            latch_text = "ENABLED" if generation_enabled else "DISABLED"
+            msg=("FleetOne #1-#40, FleetOne Demo internal runtime services, critical owner contracts, "
+                 "and the complete deterministic Quick source contract are compatible. "
+                 "Runtime actor/company/unlink readiness is validated separately by Generate, "
+                 "Validate, and Reset Preview. Supplemental maintenance recall remains optional. "
+                 "Demo Generation backend latch is %s." % latch_text)
+
+            # A prior Source Compatibility / Generate failure can leave the controller
+            # in Failed even though Phase7 rolled back all payload ownership. Recover
+            # only an empty failed controller; never hide a failed generated dataset.
+            has_active_registry = bool(self.env["fleetone.demo.record"].search_count([
+                ("dataset_id", "=", dataset.id),
+                ("registry_state", "=", "active"),
+            ]))
+            if dataset.state in ("preflight", "failed") and not has_active_registry:
+                next_state = "draft"
+            else:
+                next_state = dataset.state
+
+            if not generation_enabled:
+                msg += " Enable Demo Generation in FleetOne Settings before clicking Generate."
+        dataset.with_context(**internal_context(),_fleetone_demo_operation_internal=True).write({
+            "compatibility_status":status,
+            "compatibility_checked_at":fields.Datetime.now(),
+            "compatibility_message":msg,
+            "state":next_state,
+        })
+        if issues:
+            return {
+                "type": "ir.actions.client",
+                "tag": "display_notification",
+                "params": {
+                    "title": _("FleetOne Demo Source Compatibility"),
+                    "message": msg,
+                    "type": "danger",
+                    "sticky": True,
+                },
+            }
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {
+                "title": _("FleetOne Demo Source Compatibility"),
+                "message": msg,
+                "type": "success",
+                "sticky": False,
+            },
+        }
+
+    @api.model
+    def assert_compatible(self,dataset):
+        dataset.ensure_one()
+        if dataset.compatibility_status!="compatible":
+            self.run_preflight(dataset)
+        issues=self.source_contract_issues(dataset)
+        if issues:
+            raise ValidationError(_("SOURCE_INCOMPATIBLE: %s") % ", ".join(issues))
+        return True
+

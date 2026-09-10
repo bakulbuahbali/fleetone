@@ -1,0 +1,29 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_demo_dataset_viewer,Demo Dataset viewer,model_fleetone_demo_dataset,fleetone_demo.group_demo_viewer,1,0,0,0
+access_demo_dataset_manager,Demo Dataset manager,model_fleetone_demo_dataset,fleetone_demo.group_demo_manager,1,1,1,0
+access_demo_record_viewer,Demo Registry viewer,model_fleetone_demo_record,fleetone_demo.group_demo_viewer,1,0,0,0
+access_demo_log_viewer,Demo Log viewer,model_fleetone_demo_generation_log,fleetone_demo.group_demo_viewer,1,0,0,0
+access_demo_validation_viewer,Demo Validation viewer,model_fleetone_demo_validation_line,fleetone_demo.group_demo_viewer,1,0,0,0
+access_demo_foundation_viewer,Demo Foundation viewer,model_fleetone_demo_foundation,fleetone_demo.group_demo_viewer,1,0,0,0
+access_demo_foundation_record_viewer,Demo Foundation Anchor viewer,model_fleetone_demo_foundation_record,fleetone_demo.group_demo_viewer,1,0,0,0
+access_demo_preview_manager,Demo Preview manager,model_fleetone_demo_reset_preview_wizard,fleetone_demo.group_demo_manager,1,1,1,1
+access_demo_preview_line_manager,Demo Preview Line manager,model_fleetone_demo_reset_preview_line,fleetone_demo.group_demo_manager,1,1,1,1
+access_demo_reset_rebuild_manager,Demo Reset Rebuild manager,model_fleetone_demo_reset_rebuild_wizard,fleetone_demo.group_demo_manager,1,1,1,1
+access_demo_record_manager,Demo Registry manager,model_fleetone_demo_record,fleetone_demo.group_demo_manager,1,1,1,0
+access_demo_log_manager,Demo Log manager,model_fleetone_demo_generation_log,fleetone_demo.group_demo_manager,1,0,1,0
+access_demo_validation_manager,Demo Validation manager,model_fleetone_demo_validation_line,fleetone_demo.group_demo_manager,1,0,1,0
+access_demo_foundation_manager,Demo Foundation manager,model_fleetone_demo_foundation,fleetone_demo.group_demo_manager,1,1,1,0
+access_demo_foundation_record_manager,Demo Foundation Anchor manager,model_fleetone_demo_foundation_record,fleetone_demo.group_demo_manager,1,1,1,0
+access_demo_dataset_system,Demo Dataset system,model_fleetone_demo_dataset,base.group_system,1,1,1,0
+access_demo_record_system,Demo Registry system,model_fleetone_demo_record,base.group_system,1,1,1,0
+access_demo_log_system,Demo Log system,model_fleetone_demo_generation_log,base.group_system,1,0,1,0
+access_demo_validation_system,Demo Validation system,model_fleetone_demo_validation_line,base.group_system,1,0,1,0
+access_demo_foundation_system,Demo Foundation system,model_fleetone_demo_foundation,base.group_system,1,1,1,0
+access_demo_foundation_record_system,Demo Foundation Anchor system,model_fleetone_demo_foundation_record,base.group_system,1,1,1,0
+
+
+
+
+
+
+

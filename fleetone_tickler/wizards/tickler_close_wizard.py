@@ -22,3 +22,4 @@ class FleetOneTicklerCloseWizard(models.TransientModel):
         ticklers._action_resolve(note=self.resolution_note)
         return {"type": "ir.actions.act_window_close"}
 
+

@@ -19,3 +19,4 @@ The failure family existed in all four Tickler search views. Odoo 19 search root
 Replace the complete addon folder with version `19.0.2.0.1`, restart Odoo, update Apps List and Activate FleetOne Tickler again. Require a clean registry load with no traceback/ERROR/CRITICAL. After install succeeds, run the module `post_install` tests with a positive count and zero failures/errors, verify Tickler roles/UI, and perform upgrade plus repeated-upgrade/idempotency checks.
 
 A new traceback, if any, must drive one bounded root-cause repair class. Features, security and named-owner contracts may not be deleted simply to make installation pass.
+

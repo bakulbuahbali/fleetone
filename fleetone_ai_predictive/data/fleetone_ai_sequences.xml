@@ -1,0 +1,8 @@
+<odoo><data noupdate="1">
+<record id="seq_ai_feature" model="ir.sequence"><field name="name">AI Feature Snapshot</field><field name="code">fleetone.ai.feature.snapshot</field><field name="prefix">AIFEA/%(year)s/</field><field name="padding">6</field></record>
+<record id="seq_ai_dataset" model="ir.sequence"><field name="name">AI Dataset</field><field name="code">fleetone.ai.dataset</field><field name="prefix">AIDATA/%(year)s/</field><field name="padding">5</field></record>
+<record id="seq_ai_training" model="ir.sequence"><field name="name">AI Training Run</field><field name="code">fleetone.ai.training.run</field><field name="prefix">AITRAIN/%(year)s/</field><field name="padding">5</field></record>
+<record id="seq_ai_scoring" model="ir.sequence"><field name="name">AI Scoring Run</field><field name="code">fleetone.ai.scoring.run</field><field name="prefix">AISCORE/%(year)s/</field><field name="padding">5</field></record>
+<record id="seq_ai_prediction" model="ir.sequence"><field name="name">AI Prediction</field><field name="code">fleetone.ai.prediction</field><field name="prefix">AIPRED/%(year)s/</field><field name="padding">6</field></record>
+<record id="seq_ai_forecast" model="ir.sequence"><field name="name">AI Forecast</field><field name="code">fleetone.ai.forecast</field><field name="prefix">AIFC/%(year)s/</field><field name="padding">6</field></record>
+</data></odoo>

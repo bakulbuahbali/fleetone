@@ -1,5 +1,17 @@
 # Changelog
 
+## 19.0.2.0.1
+
+- Runtime repair for Odoo 19 Search View validation on `fleetone.integration.channel`.
+- Replaced the `Failed Events` filter domain on computed non-stored `failed_event_count`
+  with the equivalent owner-safe relational domain on `event_ids.state` for `failed` and
+  `dead_letter` Integration Events.
+- Added a static hard gate that rejects Search View domains using computed non-stored
+  fields without an explicit `search=` method.
+- Added a negative guardrail mutation reproducing the exact failed-domain defect.
+- Preserved live Channel counts, Integration Event ownership, transport/security logic,
+  predecessor contracts, and all existing enterprise workflows unchanged.
+
 ## 19.0.2.0.0
 
 - Rebuilt `fleetone_integration` #38 from the latest supplied active FleetOne composite.

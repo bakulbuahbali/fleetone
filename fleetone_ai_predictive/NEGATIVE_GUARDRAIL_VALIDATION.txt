@@ -1,0 +1,20 @@
+FLEETONE_AI_PREDICTIVE_NEGATIVE_GUARDRAIL_VALIDATION
+DIGIT_BACKUP: PASS — FAIL: Digit-prefixed backup forbidden: 0_backup.py
+LEGACY_SQL_CONSTRAINT: PASS — FAIL: Legacy _sql_constraints forbidden
+CORE247_DEPENDENCY: PASS — FAIL: Core247 dependency forbidden
+MOBILE_39_DEPENDENCY_LOSS: PASS — FAIL: #40 must consume completed Mobile #39
+BRIDGE_METHOD_LOSS: PASS — FAIL: Original AI bridge method missing
+BRIDGE_KEY_LOSS: PASS — FAIL: AI bridge payload key loss
+HISTORICAL_ACL_LOSS: PASS — FAIL: Historical ACL ID missing
+ODOO19_RES_GROUPS_CATEGORY_ID: PASS — FAIL: Odoo 19 res.groups must not use legacy category_id: group_ai_viewer
+ODOO_VIEW_UNKNOWN_FIELD: PASS — FAIL: Unknown field in owned view: model=fleetone.ai.explanation field=name view=views/ai_explanation_views.xml#view_ai_explanation_search
+SAFE_EVAL: PASS — FAIL: Arbitrary/unsafe execution forbidden: safe_eval(
+PICKLE_EXECUTION: PASS — FAIL: Arbitrary/unsafe execution forbidden: pickle.
+ODOO19_TREE: PASS — FAIL: Odoo 19 <tree> forbidden: views/ai_forecast_views.xml
+SEARCH_VIEW_LOSS: PASS — FAIL: mismatched tag: line 2, column 385
+DUPLICATE_XML_ID: PASS — FAIL: Duplicate XML IDs: ['view_ai_dataset_search']
+OWNER_MODEL_LOSS: PASS — FAIL: Owned models missing: ['fleetone.ai.prediction']
+EXPLANATION_MODEL_LOSS: PASS — FAIL: Owned models missing: ['fleetone.ai.explanation']
+MODEL_REGISTRY_LOSS: PASS — FAIL: Owned models missing: ['fleetone.ai.model.profile']
+NEGATIVE_FAILURE_CLASSES: 17
+NEGATIVE_GUARDRAIL_VALIDATION: PASS

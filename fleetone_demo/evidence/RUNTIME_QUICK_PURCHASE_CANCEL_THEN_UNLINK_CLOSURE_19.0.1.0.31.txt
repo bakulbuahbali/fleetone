@@ -1,0 +1,12 @@
+FLEETONE_DEMO_RUNTIME_QUICK_PURCHASE_CANCEL_THEN_UNLINK_CLOSURE_19.0.1.0.31
+PROVEN_RUNTIME_FAILURE: Invalid Operation — In order to delete a purchase order, you must cancel it first.
+RUNTIME_PATH: Rebuild confirmation -> exact dependency-ordered reset -> purchase.order parent unlink.
+LOG_EVIDENCE: prior Quick roots were reached in delete-priority order; failure occurred at Purchase Order owner unlink boundary.
+ROOT_CAUSE_OWNER: fleetone_demo fixed standard Purchase reset adapter.
+ROOT_CAUSE: adapter classified Purchase root correctly as OWNER_ACTION_THEN_RESETTABLE but implementation only validated Draft/Cancelled and directly called unlink(); it did not execute the required owner button_cancel() for Draft RFQ.
+CORRECTION: fixed literal adapter now preflights purchase.order.button_cancel, proves current-user write+unlink authority for Draft, calls public button_cancel(), verifies state=cancel, then unlinks the exact registered Purchase Order. Purchase Order Line remains deferred cascade verification.
+FULL_PATH_AUDIT: ownership type/count unchanged; delete priority unchanged; company scope unchanged; confirmation/fingerprint unchanged; side-effect provenance unchanged; no broad search/delete; no sudo unlink; no predecessor mutation.
+DETERMINISM: Quick 15/15 prerequisite buckets preserved; 11 sequence-sensitive buckets / 16 direct records preserved; semantic identities remain explicit; mutable production-sequence dependency remains 0.
+ODOO_RUNTIME_AFTER_19.0.1.0.31: NOT_RUN.
+
+NEGATIVE_GUARDRAIL_TARGET: 168/168 failure classes, including cancel-before-unlink, owner-method preflight, write-authority preflight, and cancelled-state verification.

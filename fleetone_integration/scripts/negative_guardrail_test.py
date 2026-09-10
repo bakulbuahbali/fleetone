@@ -58,6 +58,7 @@ cases = [
     ("HISTORICAL_ACL_LOSS", lambda d: replace(d / "security/ir.model.access.csv", "access_fleetone_integration_fleetone_integration,", "access_fleetone_integration_historical_removed,")),
     ("ODOO19_TREE_TAG", lambda d: (replace(d / "views/integration_provider_views.xml", "<list>", "<tree>"), replace(d / "views/integration_provider_views.xml", "</list>", "</tree>"))),
     ("ODOO19_SEARCH_GROUP_ATTR", lambda d: replace(d / "views/integration_provider_views.xml", "<group><filter", '<group string="Legacy"><filter')),
+    ("UNSEARCHABLE_SEARCH_DOMAIN", lambda d: replace(d / "views/integration_channel_views.xml", "domain=\"[('event_ids.state','in',['failed','dead_letter'])]\"", "domain=\"[('failed_event_count','&gt;',0)]\"")),
     ("UNSAFE_ORM_MULTIPLE_BASE", lambda d: replace(d / "models/integration_provider.py", "class FleetOneIntegrationProvider(models.Model):", "class FleetOneIntegrationProvider(models.Model, object):")),
     ("POSTGRES_M2M_IDENTIFIER", lambda d: replace(d / "wizards/retry_events_wizard.py", '"fo_int_retry_event_rel"', '"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"')),
     ("SEARCH_VIEW_LOSS", lambda d: replace(d / "views/integration_provider_views.xml", '<field name="model">fleetone.integration.provider</field><field name="arch" type="xml"><search', '<field name="model">fleetone.integration.provider.missing</field><field name="arch" type="xml"><search')),

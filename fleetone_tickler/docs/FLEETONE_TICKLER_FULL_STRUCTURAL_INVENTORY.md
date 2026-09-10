@@ -30,3 +30,4 @@ UI inventory: **7 list**, **7 form**, **4 search**, **1 kanban**, **1 calendar**
 - Legacy `_sql_constraints`: **0 remaining**.
 - Digit-prefix backup artifacts in final package: **0**.
 
+

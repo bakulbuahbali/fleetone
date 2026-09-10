@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_recall_campaign_form_maintenance_workbench" model="ir.ui.view">
+    <field name="name">fleetone.recall.campaign.form.maintenance.workbench</field>
+    <field name="model">fleetone.recall.campaign</field>
+    <field name="inherit_id" ref="fleetone_recall.view_fleetone_recall_campaign_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_view_maintenance_checkpoints" type="object" class="oe_stat_button" icon="fa-check-square-o"
+                groups="fleetone_recall.group_fleetone_recall_viewer">
+          <field name="maintenance_checkpoint_count" widget="statinfo" string="Reviews"/>
+        </button>
+        <button name="action_view_maintenance_workshop_orders" type="object" class="oe_stat_button" icon="fa-wrench"
+                groups="fleetone_recall.group_fleetone_recall_viewer">
+          <field name="maintenance_workshop_order_count" widget="statinfo" string="Workshop"/>
+        </button>
+        <button name="action_view_maintenance_alerts" type="object" class="oe_stat_button" icon="fa-bell"
+                groups="fleetone_recall.group_fleetone_recall_viewer">
+          <field name="maintenance_alert_count" widget="statinfo" string="Alerts"/>
+        </button>
+        <button name="action_view_maintenance_ai_predictions" type="object" class="oe_stat_button" icon="fa-line-chart"
+                groups="fleetone_recall.group_fleetone_recall_viewer">
+          <field name="maintenance_ai_prediction_count" widget="statinfo" string="AI Risk"/>
+        </button>
+        <button name="action_view_maintenance_integration_events" type="object" class="oe_stat_button" icon="fa-exchange"
+                groups="fleetone_recall.group_fleetone_recall_viewer">
+          <field name="maintenance_integration_event_count" widget="statinfo" string="Integration"/>
+        </button>
+      </xpath>
+      <xpath expr="//notebook" position="inside">
+        <page string="Maintenance Coordination" name="maintenance_coordination"
+              groups="fleetone_recall.group_fleetone_recall_viewer">
+          <div class="mb-3">
+            <button name="action_open_maintenance_review_wizard" type="object" string="Review &amp; Snapshot"
+                    class="btn-primary" groups="fleetone_recall.group_fleetone_recall_user"/>
+            <button name="action_view_maintenance_workshop_orders" type="object" string="Open Workshop Execution"
+                    class="btn-secondary"/>
+          </div>
+          <group>
+            <group string="Maintenance Governance">
+              <field name="maintenance_priority"/>
+              <field name="maintenance_attention_state" widget="badge" readonly="1"/>
+              <field name="maintenance_next_review_date"/>
+              <field name="maintenance_last_reviewed_at" readonly="1"/>
+              <field name="maintenance_last_reviewed_by_id" readonly="1"/>
+            </group>
+            <group string="Execution Signals">
+              <field name="maintenance_open_workshop_order_count" readonly="1"/>
+              <field name="maintenance_open_alert_count" readonly="1"/>
+              <field name="maintenance_critical_ai_prediction_count" readonly="1"/>
+              <field name="maintenance_checkpoint_count" readonly="1"/>
+            </group>
+          </group>
+          <div class="alert alert-info" role="alert">
+            Recall lifecycle, Unit membership, Repair Order/Tickler generation and History provenance remain owned by
+            FleetOne Recall. This page coordinates maintenance execution and review evidence only.
+          </div>
+        </page>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_maintenance_recall_workbench_search" model="ir.ui.view">
+    <field name="name">fleetone.recall.campaign.maintenance.workbench.search</field>
+    <field name="model">fleetone.recall.campaign</field>
+    <field name="arch" type="xml">
+      <search string="Maintenance Recall Workbench">
+        <field name="name"/>
+        <field name="subject"/>
+        <field name="manufacturer_id"/>
+        <field name="model_id"/>
+        <field name="repair_code_id"/>
+        <field name="responsible_user_id"/>
+        <field name="maintenance_priority"/>
+        <field name="maintenance_next_review_date"/>
+        <field name="company_id"/>
+        <separator/>
+        <filter name="operational" string="Operational" domain="[('state','in',['ready','active','ready_to_close'])]"/>
+        <filter name="campaign_overdue" string="Campaign Overdue" domain="[('target_date','&lt;',context_today().strftime('%Y-%m-%d')),('state','in',['ready','active','ready_to_close'])]"/>
+        <filter name="review_due" string="Review Due" domain="[('maintenance_next_review_date','!=',False),('maintenance_next_review_date','&lt;=',context_today().strftime('%Y-%m-%d')),('state','not in',['closed','cancelled'])]"/>
+        <filter name="urgent" string="Urgent / Critical" domain="[('maintenance_priority','in',['urgent','critical'])]"/>
+        <filter name="repair_orders" string="Repair Order Campaigns" domain="[('action_type','=','repair_order')]"/>
+        <filter name="ticklers" string="Tickler Campaigns" domain="[('action_type','=','tickler')]"/>
+        <group>
+          <filter name="group_state" string="Status" context="{'group_by':'state'}"/>
+          <filter name="group_priority" string="Maintenance Priority" context="{'group_by':'maintenance_priority'}"/>
+          <filter name="group_action" string="Action Type" context="{'group_by':'action_type'}"/>
+          <filter name="group_owner" string="Campaign Owner" context="{'group_by':'responsible_user_id'}"/>
+          <filter name="group_company" string="Company" context="{'group_by':'company_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <record id="view_maintenance_recall_workbench_list" model="ir.ui.view">
+    <field name="name">fleetone.recall.campaign.maintenance.workbench.list</field>
+    <field name="model">fleetone.recall.campaign</field>
+    <field name="arch" type="xml">
+      <list string="Maintenance Recall Workbench"
+            decoration-danger="maintenance_priority == 'critical' or is_overdue"
+            decoration-warning="maintenance_priority in ['high','urgent']"
+            decoration-success="state == 'closed'">
+        <field name="name"/>
+        <field name="subject"/>
+        <field name="manufacturer_id"/>
+        <field name="model_id"/>
+        <field name="repair_code_id" optional="show"/>
+        <field name="action_type"/>
+        <field name="maintenance_priority" widget="badge"/>
+        <field name="maintenance_attention_state" widget="badge"/>
+        <field name="target_date"/>
+        <field name="maintenance_next_review_date" optional="show"/>
+        <field name="unit_count"/>
+        <field name="completed_count"/>
+        <field name="completion_percent" widget="progressbar"/>
+        <field name="maintenance_open_workshop_order_count" optional="show"/>
+        <field name="maintenance_open_alert_count" optional="show"/>
+        <field name="maintenance_critical_ai_prediction_count" optional="show"/>
+        <field name="state" widget="badge"/>
+        <field name="is_overdue" column_invisible="True"/>
+        <field name="company_id" groups="base.group_multi_company" optional="show"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="action_maintenance_recall_workbench" model="ir.actions.act_window">
+    <field name="name">Maintenance Recall Workbench</field>
+    <field name="res_model">fleetone.recall.campaign</field>
+    <field name="view_mode">list,kanban,form</field>
+    <field name="view_id" ref="view_maintenance_recall_workbench_list"/>
+    <field name="search_view_id" ref="view_maintenance_recall_workbench_search"/>
+    <field name="context">{'search_default_operational': 1}</field>
+  </record>
+</odoo>

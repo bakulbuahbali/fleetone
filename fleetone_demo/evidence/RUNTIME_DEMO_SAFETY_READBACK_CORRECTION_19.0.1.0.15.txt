@@ -1,0 +1,16 @@
+FLEETONE_DEMO_RUNTIME_UI_SAFETY_READBACK_CORRECTION
+VERSION: 19.0.1.0.15
+USER_RUNTIME_OBSERVATION: Enable Demo Generation checked/saved; Demo controller still appeared Failed after Source Compatibility.
+ROOT_CAUSE_1: The red NON-PRODUCTION banner is unconditional static safety guidance; it is not a live latch/error indicator.
+ROOT_CAUSE_2: Successful Source Compatibility preserved an existing dataset state=failed unless the state was exactly preflight.
+PARAMETER_KEY_MISMATCH: NONE — Settings and safety service both use fleetone_demo.allow_generation.
+CORRECTION: Explicit Settings write/readback verification; live backend latch fields; Source Compatibility latch readback message; safe empty-failed-controller recovery to Draft.
+OWNED_FAILED_DATASET_MASKING: FORBIDDEN — recovery occurs only when no active ownership-registry rows exist.
+HISTORICAL_FAILURE_EVIDENCE: RETAINED.
+PREDECESSOR_ADDONS_CHANGED: 0
+E4_E5_BUSINESS_GENERATORS_CHANGED: 0
+ODOO_RUNTIME_AFTER_CORRECTION: NOT_RUN
+
+
+
+

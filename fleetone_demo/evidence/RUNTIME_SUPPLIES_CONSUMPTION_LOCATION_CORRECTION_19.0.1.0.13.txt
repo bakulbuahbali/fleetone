@@ -1,0 +1,49 @@
+FLEETONE_DEMO_RUNTIME_SUPPLIES_CONSUMPTION_LOCATION_CORRECTION
+VERSION: 19.0.1.0.13
+AUTHORITATIVE_SOURCE: fleetone(20260905-003155).md
+AUTHORITATIVE_SOURCE_SHA256: 32c8d108289df3087510e48b37d3ab9f37207e8b0d22f56115054ba1fde55cef
+
+USER_RUNTIME_EARLIEST_FAILURE:
+Validation Error
+Consumption Location must be an active Inventory/Loss location.
+
+RUNTIME_PROGRESSION_INTERPRETATION:
+- Source Compatibility: PASS (user-proven)
+- Generate Quick reached E4 after Fuel and Fluid corrections
+- Quick Fluid action_validate() passed the previous blocker
+- E4 then creates Inventory Transfer (Draft), followed by Supplies Transaction (Draft)
+- Exact message belongs to FleetOne Supplies header validation
+
+ROOT_CAUSE:
+E5 supplies_vals used stock_b for consumption_location_id.
+stock_b is created with usage="internal" and fleetone_inventory_enabled=True.
+fleetone.supplies.tx requires consumption_location_id to be an active stock.location with usage="inventory".
+
+SOURCE-SUPPORTED REPAIR:
+- Resolve stock.stock_location_inventory
+- Require record model stock.location
+- Require active=True
+- Require usage="inventory"
+- Require shared or Demo Company scope
+- Pass its id as Quick Supplies consumption_location_id
+- Keep stock_a as the internal FleetOne-enabled source location
+
+NO_BYPASS:
+- predecessor fleetone_supplies modified: NO
+- Supplies validation weakened: NO
+- sudo business bypass added: NO
+- fabricated Inventory/Loss location added: NO
+- reset surface enlarged: NO
+- E4 transaction producer modified: NO
+- Phase7 atomicity modified: NO
+
+SOURCE_STATIC_VALIDATION: PASS
+NEGATIVE_GUARDRAIL_VALIDATION: 80/80 PASS
+ODOO_RUNTIME_19_0_1_0_13: NOT_RUN
+SOURCE_READY_FOR_ODOO_RUNTIME_TEST: YES
+
+
+
+
+
+

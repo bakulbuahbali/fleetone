@@ -1,0 +1,22 @@
+FLEETONE_DEMO_RUNTIME_SUPPLIES_OPTIONAL_XMLID_CORRECTION
+VERSION: 19.0.1.0.14
+AUTHORITATIVE_SOURCE: fleetone(20260905-014224).md
+USER_RUNTIME_EARLIEST_FAILURE:
+FleetOne Demo Source Compatibility. SOURCE_INCOMPATIBLE: xmlid:stock.stock_location_inventory
+
+ROOT_CAUSE:
+19.0.1.0.13 promoted an optional Odoo Stock convenience XML ID into CRITICAL_XMLIDS. Latest fleetone_supplies owner source uses env.ref(..., raise_if_not_found=False) and then searches stock.location usage=inventory when the XML ID is absent.
+
+CORRECTION:
+- optional XML ID removed from mandatory Source Compatibility
+- res.company Supplies consumption configuration field remains preflighted
+- E5 resolver precedence mirrors owner semantics: company config -> optional XML ID -> active shared/Demo-company Inventory/Loss search
+- invalid explicit config remains fail-closed
+- no predecessor/private method call, no sudo business bypass, no internal location accepted
+
+RUNTIME_19_0_1_0_14: NOT_RUN
+
+
+
+
+

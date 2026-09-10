@@ -1,0 +1,34 @@
+FLEETONE_DEMO_BYTE_PRESERVATION_19.0.1.0.19_TO_19.0.1.0.20
+RUNTIME_PRODUCTION_CHANGES:
+- __manifest__.py (version only)
+- models/demo_dataset.py
+- models/demo_quick_acceptance_contract.py
+- models/demo_validation_service.py
+- views/demo_dataset_views.xml
+
+STATIC_TEST_CHANGES:
+- scripts/validate_manifest.py
+- scripts/negative_guardrail.py
+- tests/test_demo_quick_contract.py
+
+FROZEN/BYTE-IDENTICAL RUNTIME AREAS INCLUDE:
+- models/demo_quick_composite_phase25e5.py
+- models/demo_quick_transaction_phase25e4.py
+- models/demo_quick_transaction_reset_phase25e4.py
+- models/demo_profile_generator.py
+- models/demo_operation_runtime_phase25.py
+- models/demo_registry_rebind_phase25.py
+- models/demo_reset_preview_terminal_phase25.py
+- models/demo_reset_service_phase24b.py
+- models/demo_rebuild_service_phase25.py
+- models/demo_company_scope.py
+- models/demo_foundation.py
+- models/demo_foundation_service.py
+- models/demo_safety_phase24b.py
+- all predecessor FleetOne addons
+
+GENERATION_E4_E5_PAYLOAD_CHANGED: NO
+QUICK_SEQUENCE_INDEPENDENT_IDENTITIES: 8/8 PRESERVED
+
+
+

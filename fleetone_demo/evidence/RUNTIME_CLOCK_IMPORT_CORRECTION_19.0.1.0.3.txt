@@ -1,0 +1,24 @@
+FLEETONE_DEMO_RUNTIME_CLOCK_IMPORT_CORRECTION
+VERSION: 19.0.1.0.3
+USER_RUNTIME: Odoo 19.0.20251214 / localhost:8070
+FAILED_ACTION: FleetOne Demo Dataset -> Generate Quick
+EARLIEST_RUNTIME_FAILURE: KeyError: fleetone.demo.clock
+CALL_PATH: fleetone.demo.dataset.action_generate -> fleetone.demo.operation.runtime.run_atomic_payload -> runtime_env["fleetone.demo.clock"].for_dataset(dataset)
+SOURCE_FACT: models/demo_clock.py exists and defines AbstractModel _name="fleetone.demo.clock" with for_dataset().
+ROOT_CAUSE: models/__init__.py did not import demo_clock, therefore Odoo did not register the AbstractModel.
+BOUNDED_CORRECTION: add `from . import demo_clock`; add internal Source Compatibility runtime contract; add deterministic static/negative gates.
+GENERATOR_LOGIC_CHANGED: NO
+FOUNDATION_CHANGED: NO
+PHASE25E4_CHANGED: NO
+PHASE25E5_CHANGED: NO
+REGISTRY_CHANGED: NO
+RESET_REBUILD_CHANGED: NO
+PREDECESSOR_ADDONS_CHANGED: NO
+ODOO_RUNTIME_19.0.1.0.3: NOT_RUN
+
+
+
+
+
+
+

@@ -26,3 +26,4 @@ def require_tickler_manager(env):
     if not _has_group(env, "fleetone_tickler.group_fleetone_tickler_manager"):
         raise AccessError(_("You need the FleetOne Tickler Manager role for this operation."))
 
+

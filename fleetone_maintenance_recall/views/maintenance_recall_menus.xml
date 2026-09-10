@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <menuitem id="menu_maintenance_recall_workbench"
+            name="Maintenance Workbench"
+            parent="fleetone_recall.menu_fleetone_recall_root"
+            action="action_maintenance_recall_workbench"
+            sequence="50"
+            groups="fleetone_recall.group_fleetone_recall_viewer"/>
+  <menuitem id="menu_maintenance_recall_checkpoints"
+            name="Review Checkpoints"
+            parent="fleetone_recall.menu_fleetone_recall_root"
+            action="action_maintenance_recall_checkpoints"
+            sequence="55"
+            groups="fleetone_recall.group_fleetone_recall_viewer"/>
+</odoo>

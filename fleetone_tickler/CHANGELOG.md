@@ -1,5 +1,21 @@
 # Changelog
 
+## 19.0.2.0.3
+
+- Closed the complete Tickler safe-delete owner path exposed by FleetOne Demo Reset: the Tickler parent already owns deletion of its baseline Event through a private internal capability, but Odoo ACL still denied the Event `unlink`.
+- Added a **narrow Manager read+unlink ACL bridge** for `fleetone.tickler.event`. Direct Event deletion remains forbidden because `FleetOneTicklerEvent.unlink()` still requires the process-local internal capability.
+- Preserved the parent lifecycle gate: only Draft/Cancelled Ticklers with no lifecycle history beyond the baseline Event can be deleted.
+- Added runtime regression coverage for safe parent deletion, Manager Event ACL availability, and direct Manager Event deletion denial.
+- Added deterministic static gates and negative mutation coverage for the complete ACL/capability pairing.
+- No Tickler generator, sequence, lifecycle, record rule, model ownership, forward dependency, or UI behavior was broadened.
+
+## 19.0.2.0.2
+
+- Fixed Tickler Responsible role validation to honor Odoo implied group hierarchy through `res.users.has_group()`.
+- A Tickler Manager/User that implies Tickler Viewer is now valid as Responsible; direct-only `group_ids` membership is no longer required.
+- Added deterministic source gate and regression coverage for implied Viewer membership.
+- No Tickler lifecycle, ACL, record-rule, dependency, model ownership, or UI contract changed.
+
 ## 19.0.2.0.1
 
 - Runtime Repair Cycle 1 after the first Windows Odoo 19 activation attempt failed while validating `fleetone.vehicle.tickler.category.search`.
@@ -20,4 +36,5 @@
 - Added immutable Tickler event evidence, Due/Attention views, pre-trip finding capture, repair handoff package, Unit and Repair Code smart navigation, settings, reports and runtime tests.
 - Removed forward Repair/Recall dependencies from the old backup manifest design.
 - Added exact 15-hard-gate documentation and deterministic source validation.
+
 

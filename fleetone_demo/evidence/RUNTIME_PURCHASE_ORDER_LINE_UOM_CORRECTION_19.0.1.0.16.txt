@@ -1,0 +1,32 @@
+FLEETONE_DEMO_RUNTIME_PURCHASE_ORDER_LINE_UOM_CORRECTION
+VERSION: 19.0.1.0.16
+AUTHORITATIVE_SOURCE: fleetone(20260905-091149).md
+USER_RUNTIME: Odoo 19.0.20251214
+EARLIEST_PROVEN_FAILURE: ValueError: Invalid field 'product_uom' on model 'purchase.order.line'
+TRACEBACK_OWNER_PATH: fleetone_demo E5 prerequisite -> E4 Quick transaction producer -> purchase.order.line.create -> Odoo purchase _prepare_add_missing_fields/new/_update_cache
+ROOT_CAUSE_OWNER: fleetone_demo
+ROOT_CAUSE: Quick Purchase line prerequisite used the legacy field name product_uom. Current Odoo 19/FleetOne Purchase contract exposes product_uom_id.
+SOURCE_EVIDENCE:
+- FleetOne Purchase Order Line view uses product_uom_id.
+- FleetOne Purchase onchange writes product_uom_id from fleetone.part.uom_id.
+- FleetOne Purchase protected line fields include product_uom_id.
+- FleetOne Purchase line contract compares product_uom_id with part.uom_id.
+CORRECTION:
+- E5 purchase_line_vals product_uom -> product_uom_id.
+- Source Compatibility requires purchase.order.line fields order_id/product_id/product_qty/product_uom_id/price_unit/date_planned.
+- Source Compatibility requires product_uom_id comodel uom.uom.
+- Static validator rejects legacy product_uom in the Quick Purchase payload.
+- Negative suite rejects both legacy-field reintroduction and purchase UoM preflight loss.
+PRESERVATION:
+- fleetone_purchase modified: NO
+- E4 transaction producer modified: NO
+- Quick bucket cardinality modified: NO
+- Phase7 atomicity modified: NO
+- ownership/reset semantics modified: NO
+- predecessor addons modified: NO
+- private owner token imported: NO
+ODOO_RUNTIME_AFTER_CORRECTION: NOT_RUN
+
+
+
+

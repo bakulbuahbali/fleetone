@@ -12,6 +12,7 @@ TRACKER_RATE_KEY_LOSS: PASS — validator return=1; FAIL: Tracker Rate external 
 HISTORICAL_ACL_LOSS: PASS — validator return=1; FAIL: Historical Integration ACL XML ID is missing
 ODOO19_TREE_TAG: PASS — validator return=1; FAIL: Odoo 19 <tree> tag is forbidden: views/integration_provider_views.xml
 ODOO19_SEARCH_GROUP_ATTR: PASS — validator return=1; FAIL: Odoo 19 search-view <group> must be plain: views/integration_provider_views.xml attrs={'string': 'Legacy'}
+UNSEARCHABLE_SEARCH_DOMAIN: PASS — validator return=1; FAIL: Unsearchable computed field in Search View domain: views/integration_channel_views.xml model=fleetone.integration.channel node=attention field=failed_event_count domain=[('failed_event_count','>',0)]
 UNSAFE_ORM_MULTIPLE_BASE: PASS — validator return=1; FAIL: Unsafe ORM multiple inheritance: models/integration_provider.py FleetOneIntegrationProvider bases=['models.Model', 'object']
 POSTGRES_M2M_IDENTIFIER: PASS — validator return=1; FAIL: Explicit Many2many identifier exceeds PostgreSQL 63-byte limit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 SEARCH_VIEW_LOSS: PASS — validator return=1; FAIL: Dedicated enterprise view coverage missing for fleetone.integration.provider: ['search']
@@ -27,5 +28,5 @@ CUSTOM_HEADER_REDACTION_LOSS: PASS — validator return=1; FAIL: Inbound securit
 OUTBOUND_ALLOWED_HOST_LOSS: PASS — validator return=1; FAIL: Outbound host/redirect hardening missing: parsed.hostname.lower() != expected_host.lower()
 OUTBOUND_REDIRECT_GUARD_LOSS: PASS — validator return=1; FAIL: Outbound host/redirect hardening missing: class _NoRedirectHandler(HTTPRedirectHandler):
 DASHBOARD_PREDECESSOR_DEPENDENCY_LOSS: PASS — validator return=1; FAIL: Dashboard #37 predecessor dependency is required
-NEGATIVE_FAILURE_CLASSES: 28
+NEGATIVE_FAILURE_CLASSES: 29
 NEGATIVE_GUARDRAIL_VALIDATION: PASS

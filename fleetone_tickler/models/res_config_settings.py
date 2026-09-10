@@ -30,3 +30,4 @@ class ResConfigSettings(models.TransientModel):
             if record.fleetone_tickler_default_lead_days < 0 or record.fleetone_tickler_default_escalation_days < 0:
                 raise ValidationError(_("Tickler default day values cannot be negative."))
 
+

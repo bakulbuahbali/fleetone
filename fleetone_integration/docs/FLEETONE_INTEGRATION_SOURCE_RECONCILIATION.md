@@ -21,3 +21,12 @@ Decisions:
 - **REJECT** — digit-prefixed backups.
 - **REWRITE** — any legacy SQL constraint pattern to Odoo 19 `models.Constraint`.
 - **DEFER_WITH_CONTRACT** — Mobile #39 and AI Predictive #40.
+
+## Odoo 19 runtime repair 2026-08-26
+
+Runtime registry validation proved that the Channel Search View could not domain-filter on
+`failed_event_count` because that field is intentionally computed and non-stored with no
+custom search method. The filter now uses `event_ids.state in ('failed', 'dead_letter')`,
+which is business-equivalent, searchable through the Integration Event owner relation, and
+keeps all Channel count fields live/non-stored. The static validator and negative guardrail
+now fail closed on recurrence of this defect family.

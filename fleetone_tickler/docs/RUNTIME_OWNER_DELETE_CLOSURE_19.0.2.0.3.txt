@@ -1,0 +1,15 @@
+FLEETONE_TICKLER_RUNTIME_OWNER_DELETE_CLOSURE_19.0.2.0.3
+ROOT_CAUSE: Tickler parent explicitly invokes fleetone.tickler.event ORM unlink before parent unlink.
+SOURCE_DEFECT: Tickler Event had no unlink ACL, so the private owner token passed method-level immutability but Odoo ACL still denied super().unlink().
+CORRECTION: Manager receives read+unlink only ACL for fleetone.tickler.event. Direct manager deletion remains denied by the Event private owner token guard.
+OWNERSHIP_BOUNDARY: PRESERVED — no fleetone_demo private token import and no sudo child delete.
+FAMILY_AUDIT:
+- purchase.order -> purchase.order.line: DB cascade / deferred verify PASS
+- fleetone.vehicle.tickler -> fleetone.tickler.event: owner ORM child unlink; corrected ACL bridge PASS (source)
+- fleetone.tool.inventory -> fleetone.tool.event: DB cascade PASS
+- fleetone.tool.assignment -> fleetone.tool.assignment.event: DB cascade PASS
+- fleetone.assignment -> fleetone.assignment.history: DB cascade PASS
+- fleetone.trip -> fleetone.trip.event: DB cascade PASS
+SOURCE_STATIC_VALIDATION: PASS
+NEGATIVE_GUARDRAIL_VALIDATION: 4/4 PASS
+WINDOWS_ODOO_RUNTIME: NOT_RUN

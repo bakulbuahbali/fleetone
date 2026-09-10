@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_demo_dataset_search" model="ir.ui.view">
+    <field name="name">fleetone.demo.dataset.search</field>
+    <field name="model">fleetone.demo.dataset</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <field name="code"/>
+        <field name="profile"/>
+        <field name="state"/>
+        <field name="validation_status"/>
+        <field name="control_company_id"/>
+        <filter name="ready" string="Ready" domain="[('state','=','ready')]"/>
+        <filter name="failed" string="Failed" domain="[('state','=','failed')]"/>
+        <group>
+          <filter name="group_profile" string="Profile" context="{'group_by':'profile'}"/>
+          <filter name="group_state" string="State" context="{'group_by':'state'}"/>
+          <filter name="group_company" string="Control Company" context="{'group_by':'control_company_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <record id="view_demo_dataset_list" model="ir.ui.view">
+    <field name="name">fleetone.demo.dataset.list</field>
+    <field name="model">fleetone.demo.dataset</field>
+    <field name="arch" type="xml">
+      <list delete="0">
+        <field name="code"/>
+        <field name="name"/>
+        <field name="profile"/>
+        <field name="reference_date"/>
+        <field name="demo_company_id"/>
+        <field name="state" widget="badge"/>
+        <field name="validation_status" widget="badge"/>
+        <field name="readiness_status" widget="badge"/>
+        <field name="owned_record_count"/>
+        <field name="side_effect_record_count"/>
+        <field name="reference_record_count"/>
+        <field name="retained_immutable_count"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_demo_dataset_form" model="ir.ui.view">
+    <field name="name">fleetone.demo.dataset.form</field>
+    <field name="model">fleetone.demo.dataset</field>
+    <field name="arch" type="xml">
+      <form delete="0">
+        <header>
+          <!-- Quick profile: explicit acceptance workflow in operator order. -->
+          <button name="action_run_source_preflight" type="object" string="1. Source Compatibility"
+                  class="btn-secondary"
+                  invisible="profile != 'quick' or state == 'archived'"
+                  groups="base.group_system,fleetone_demo.group_demo_manager"/>
+          <button name="action_generate" type="object" string="2. Generate Quick"
+                  class="btn-primary"
+                  invisible="profile != 'quick' or state not in ['draft','reset','failed']"
+                  groups="base.group_system,fleetone_demo.group_demo_manager"/>
+          <button name="action_validate_dataset" type="object" string="3. Validate Quick"
+                  class="btn-primary"
+                  invisible="profile != 'quick' or state not in ['generated','ready','failed']"
+                  groups="base.group_system,fleetone_demo.group_demo_manager"/>
+          <button name="action_open_reset_preview" type="object" string="4. Reset Preview"
+                  invisible="profile != 'quick' or state not in ['generated','ready','failed','reset_partial']"
+                  groups="fleetone_demo.group_demo_manager"/>
+          <button name="action_open_reset" type="object" string="5. Reset Quick"
+                  class="btn-danger"
+                  invisible="profile != 'quick' or state not in ['generated','ready','failed','reset_partial']"
+                  groups="fleetone_demo.group_demo_manager"/>
+          <button name="action_open_rebuild" type="object" string="6. Rebuild Quick"
+                  class="btn-secondary"
+                  invisible="profile != 'quick' or state not in ['generated','ready','failed','reset','reset_partial']"
+                  groups="fleetone_demo.group_demo_manager"/>
+
+          <!-- Sales / Full / Training retain the same backend actions with neutral labels. -->
+          <button name="action_run_source_preflight" type="object" string="Source Compatibility"
+                  class="btn-secondary"
+                  invisible="profile == 'quick' or state == 'archived'"
+                  groups="base.group_system,fleetone_demo.group_demo_manager"/>
+          <button name="action_generate" type="object" string="Generate Dataset"
+                  class="btn-primary"
+                  invisible="profile == 'quick' or state not in ['draft','reset','failed','generated','ready']"
+                  groups="base.group_system,fleetone_demo.group_demo_manager"/>
+          <button name="action_validate_dataset" type="object" string="Validate Dataset"
+                  class="btn-primary"
+                  invisible="profile == 'quick' or state not in ['generated','ready','failed']"
+                  groups="base.group_system,fleetone_demo.group_demo_manager"/>
+          <button name="action_open_reset_preview" type="object" string="Reset Preview"
+                  invisible="profile == 'quick' or state not in ['generated','ready','failed','reset_partial']"
+                  groups="fleetone_demo.group_demo_manager"/>
+          <button name="action_open_reset" type="object" string="Reset Dataset"
+                  class="btn-danger"
+                  invisible="profile == 'quick' or state not in ['generated','ready','failed','reset_partial']"
+                  groups="fleetone_demo.group_demo_manager"/>
+          <button name="action_open_rebuild" type="object" string="Rebuild Dataset"
+                  class="btn-secondary"
+                  invisible="profile == 'quick' or state not in ['generated','ready','failed','reset','reset_partial']"
+                  groups="fleetone_demo.group_demo_manager"/>
+          <field name="state" widget="statusbar"
+                 statusbar_visible="draft,preflight,generating,generated,validating,ready,failed,resetting,reset,reset_partial,archived"/>
+        </header>
+        <sheet>
+          <div class="alert alert-danger" role="alert">
+            <strong>NON-PRODUCTION DEMO DATASET ENGINE</strong>
+            <br/>
+            Generates fictional FleetOne business data. Before Generate, a System Administrator must enable
+            <strong>Enable Demo Generation</strong> in FleetOne Settings. Reset/Rebuild additionally requires
+            explicit <strong>Demo Dataset Manager</strong> membership, <strong>Enable Reset / Rebuild</strong>,
+            a fresh exact ownership preview, and typed confirmation.
+            <br/>
+            <em>This red banner is a permanent safety notice, not a live failure indicator.
+            The backend latch readback is shown in the Demo Safety Readback section below.</em>
+          </div>
+
+          <div class="oe_button_box" name="button_box">
+            <button name="action_open_records" type="object" class="oe_stat_button" icon="fa-database">
+              <field name="registry_active_count" widget="statinfo" string="Registry"/>
+            </button>
+            <button name="action_open_validation" type="object" class="oe_stat_button" icon="fa-check-square-o">
+              <field name="validation_fail_count" widget="statinfo" string="Validation Fail"/>
+            </button>
+            <button name="action_open_generation_log" type="object" class="oe_stat_button" icon="fa-list-alt">
+              <field name="generation_log_count" widget="statinfo" string="Generation Log"/>
+            </button>
+          </div>
+
+          <div class="oe_title">
+            <label for="name"/>
+            <h1><field name="name" placeholder="FleetOne Demo Dataset"/></h1>
+            <div><field name="code" class="oe_inline"/></div>
+          </div>
+
+          <group>
+            <group string="Dataset Profile">
+              <field name="profile"/>
+              <field name="control_company_id"/>
+              <field name="demo_company_id"/>
+              <field name="foundation_id"/>
+              <field name="reference_date"/>
+              <field name="reference_timezone"/>
+              <field name="reference_clock_mode"/>
+            </group>
+            <group string="Determinism">
+              <field name="historical_period_days"/>
+              <field name="volume_scale"/>
+              <field name="deterministic_seed"/>
+              <field name="generator_version"/>
+              <field name="source_contract_version"/>
+              <field name="source_snapshot_evidence"/>
+            </group>
+          </group>
+
+          <group>
+            <group string="Source Compatibility">
+              <field name="compatibility_status" widget="badge"/>
+              <field name="compatibility_checked_at"/>
+              <field name="compatibility_message"/>
+            </group>
+            <group string="Demo Safety Readback">
+              <field name="demo_generation_enabled"/>
+              <field name="demo_destructive_enabled"/>
+              <field name="demo_safety_summary"/>
+            </group>
+            <group string="Readiness">
+              <field name="validation_status" widget="badge"/>
+              <field name="readiness_status" widget="badge"/>
+              <field name="last_validation_date"/>
+              <field name="validation_token"/>
+            </group>
+          </group>
+
+          <group string="Ownership Summary">
+            <field name="owned_record_count"/>
+            <field name="side_effect_record_count"/>
+            <field name="reference_record_count"/>
+            <field name="retained_immutable_count"/>
+            <field name="reset_blocked_count"/>
+            <field name="record_statistics"/>
+          </group>
+
+          <notebook>
+            <page string="Validation">
+              <group>
+                <field name="validation_pass_count"/>
+                <field name="validation_warn_count"/>
+                <field name="validation_fail_count"/>
+                <field name="validation_gap_count"/>
+                <field name="validation_blocking_gap_count"/>
+              </group>
+              <field name="readiness_summary"/>
+            </page>
+            <page string="Generation / Failure">
+              <group>
+                <field name="operation_revision"/>
+                <field name="current_operation_type"/>
+                <field name="operation_started_at"/>
+                <field name="generation_started_at"/>
+                <field name="generation_finished_at"/>
+                <field name="generated_by_id"/>
+              </group>
+              <group string="Last Failure Evidence (Retained for Audit)">
+                <field name="failure_step"/>
+                <field name="failure_message"/>
+              </group>
+            </page>
+            <page string="Reset Evidence">
+              <group>
+                <field name="last_reset_at"/>
+                <field name="last_reset_by_id"/>
+                <field name="last_reset_result" widget="badge"/>
+                <field name="reset_revision"/>
+              </group>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_demo_datasets" model="ir.actions.act_window">
+    <field name="name">Demo Datasets</field>
+    <field name="res_model">fleetone.demo.dataset</field>
+    <field name="view_mode">list,form</field>
+    <field name="context">{'default_profile':'quick'}</field>
+  </record>
+</odoo>
+
+
+
+
+
+
+

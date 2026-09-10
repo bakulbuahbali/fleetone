@@ -15,3 +15,9 @@
 
 Predecessor forms add smart/action buttons only where they shorten real operator work:
 Tracker Unit/Rate, Unit, Vendor, Purchase, Receipt, Alert, Reporting Run and Dashboard Workspace.
+
+### Runtime searchability note
+
+The Integration Channel **Failed Events** Search filter uses the searchable relation
+`event_ids.state` for `failed` / `dead_letter` states. The displayed `failed_event_count`
+remains a live computed non-stored KPI and is not used directly as a Search View domain.

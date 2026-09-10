@@ -1,0 +1,20 @@
+FLEETONE_DEMO_RUNTIME_PROTECTED_CHILD_DELETE_ACCESS_CLOSURE_19.0.1.0.26
+AUTHORITATIVE_SOURCE: fleetone(20260908-045620).md
+AUTHORITATIVE_SOURCE_SHA256: 559cc57200c261d9402b4644406c4879fe01d14c24a5e3f8ef96dec649fe94cd
+TICKLER_OWNER_MINIMUM_VERSION: 19.0.2.0.3
+PROTECTED_CHILD_FAMILIES: 6/6
+- purchase.order -> purchase.order.line: DB cascade / deferred verification
+- fleetone.vehicle.tickler -> fleetone.tickler.event: owner ORM child unlink; narrow manager ACL bridge required
+- fleetone.tool.inventory -> fleetone.tool.event: DB cascade
+- fleetone.tool.assignment -> fleetone.tool.assignment.event: DB cascade
+- fleetone.assignment -> fleetone.assignment.history: DB cascade
+- fleetone.trip -> fleetone.trip.event: DB cascade
+SOURCE_COMPATIBILITY_RELATION_GATE: PASS (source/static)
+SOURCE_COMPATIBILITY_UNLINK_ACCESS_GATE: PASS (implemented; runtime subject to current user/database)
+RESET_PREVIEW_PARENT_UNLINK_ACCESS_GATE: PASS (source/static)
+RESET_PREVIEW_TICKLER_CHILD_UNLINK_ACCESS_GATE: PASS (source/static)
+RESET_EXECUTION_RECHECK: PASS (source/static)
+SUDO_UNLINK_BYPASS: 0
+PRIVATE_PREDECESSOR_TOKEN_IMPORTS: 0
+WINDOWS_ODOO_RESET_PREVIEW_RESET_REBUILD: NOT_RUN
+

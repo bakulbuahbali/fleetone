@@ -85,3 +85,4 @@ class FleetVehicle(models.Model):
             "context": {"default_vehicle_id": self.id, "default_company_id": self.company_id.id},
         }
 
+

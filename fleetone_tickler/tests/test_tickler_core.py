@@ -196,3 +196,8 @@ class TestFleetOneTicklerCore(FleetOneTicklerCase):
         with self.assertRaises(UserError):
             self.repair_code.with_user(self.manager).unlink()
 
+    def test_99_manager_implied_viewer_is_valid_responsible(self):
+        self.assertTrue(self.manager.has_group("fleetone_tickler.group_fleetone_tickler_viewer"))
+        tickler = self._new_tickler(responsible_id=self.manager.id)
+        self.assertEqual(tickler.responsible_id, self.manager)
+

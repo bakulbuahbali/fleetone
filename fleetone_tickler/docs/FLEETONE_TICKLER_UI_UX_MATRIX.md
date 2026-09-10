@@ -13,3 +13,4 @@
 | Pre-trip finding wizard | — | modal | — | — | Fast operational finding capture. |
 | Repair package + line | embedded | modal | — | — | Select All/Clear All, row Open Tickler, Prepare Handoff. |
 
+

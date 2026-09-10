@@ -1,0 +1,72 @@
+FLEETONE_DEMO_RUNTIME_SOURCE_COMPATIBILITY_PURITY_CLOSURE
+VERSION: 19.0.1.0.29
+AUTHORITATIVE_SOURCE: fleetone(20260909-063213).md
+AUTHORITATIVE_SOURCE_SHA256: 63e6b4cf6a493775da7ddc0e6eb823b9617ddd2cafea580701b18d9f9f8cfba6
+MASTER_PROMPT: FleetOne_MasterPrompt_DemoDataset_V2_REVISED(20260909-061034).md
+MASTER_PROMPT_SHA256: fa902d03ced33b53caae6371ac23cfadc825e181ceb8fc3dae42c96989c84a5b
+FLEETWISE_V6: FleetWiseDocumentation_Version6(20260909-061037).pdf
+FLEETWISE_V6_SHA256: c6779b431bdea8a105902211bb41b0bd117d6be214708e1f9b3ea13f1fe06024
+
+USER_RUNTIME_V28:
+- USER_REPORTED_SOURCE_COMPATIBILITY_FAILED: YES
+- EXACT_NOTIFICATION_BODY_PRESENT_IN_RECEIVED_MESSAGE: NO
+- EXACT_V28_TRACEBACK_CLAIMED_BY_THIS_CORRECTION: NO
+
+FULL_PATH_SOURCE_AUDIT:
+- Source Compatibility v28: source/registry checks PLUS current Dataset unlink readiness PLUS current operator owner-role checks.
+- v28 attempted to make those current-record probes valid by activating Dataset Demo + control company scope.
+- Generate: independent current Demo generation authority + E4 owner-role check before owner record creation.
+- Validate: already activates Dataset company scope and consumes semantic reset/authority readiness.
+- Reset Preview: already activates Dataset company scope before exact resetability probes.
+- Reset / Verify Reset: already activates Dataset company scope and fixed reset adapters.
+- Rebuild: already activates Dataset company scope and the Reset/Generate/Validate pipeline.
+
+ROOT_CONTRACT_DEFECT:
+Source Compatibility mixed stable installed-source compatibility with mutable runtime actor/reset readiness. Therefore its result could vary with current user roles, current allowed-company context, and current Dataset business records even when the installed FleetOne source was unchanged.
+
+V29 CORRECTION:
+- Added/standardized fleetone.demo.compatibility.service.source_contract_issues(dataset=False) as the pure source/registry contract.
+- run_preflight() and assert_compatible() consume exactly that same contract.
+- Source Compatibility no longer calls activate_for_dataset().
+- Source Compatibility no longer calls reset_unlink_access_issues(dataset).
+- Source Compatibility no longer checks current owner-role possession or emits owner_role: issues.
+- Source Compatibility no longer calls current owner-record check_access('unlink').
+- Protected-child model/relation/ACL/XML-ID contracts remain source-preflight checks.
+- Added fleetone.demo.quick.acceptance.contract.runtime_reset_authority_issues(dataset) for current owner roles + exact unlink authority.
+- semantic_reset_issues(dataset) consumes runtime_reset_authority_issues(dataset) after Dataset scoping in Validation/Reset acceptance paths.
+
+SECURITY_BOUNDARY:
+SUDO_OWNER_RECORD_BYPASS: NO
+PREDECESSOR_RECORD_RULE_MUTATION: 0
+PREDECESSOR_ACL_MUTATION: 0
+ROLE_ESCALATION: 0
+ACCEPTANCE_COMPANY_ENROLLMENT: 0
+PRIVATE_OWNER_TOKEN_IMPORT: 0
+GENERATION_OWNER_ROLE_GATE: PRESERVED
+RESET_CURRENT_USER_UNLINK_GATE: PRESERVED OUTSIDE SOURCE COMPATIBILITY
+
+FROZEN_DETERMINISTIC_BUSINESS_CONTRACT:
+PHASE25E4_CONTRACT: 2026.09.09.27E4 UNCHANGED
+PHASE25E5_CONTRACT: 2026.09.09.27E5 UNCHANGED
+QUICK_PREREQUISITE_BUCKETS: 15/15 UNCHANGED
+SEQUENCE_SENSITIVE_BUCKETS: 11/11 UNCHANGED
+SEQUENCE_SENSITIVE_DIRECT_RECORDS: 16 UNCHANGED
+MUTABLE_PRODUCTION_SEQUENCE_DEPENDENCY_FOR_QUICK_IDENTITIES: 0
+ACTIVE_OWNED_SLOTS: 55 = 48 created_owned + 7 side_effect_owned
+REFERENCE_BINDINGS: 19
+
+SOURCE_STATIC_VALIDATION: PASS
+NEGATIVE_GUARDRAIL_VALIDATION: 155/155 PASS
+ODOO_RUNTIME_19_0_1_0_29: NOT_RUN
+
+V28_TO_V29_FROZEN_FILE_COMPARISON:
+demo_quick_transaction_phase25e4.py: BYTE_IDENTICAL
+demo_quick_composite_phase25e5.py: BYTE_IDENTICAL
+demo_deterministic_identity.py: BYTE_IDENTICAL
+demo_quick_transaction_reset_phase25e4.py: BYTE_IDENTICAL
+demo_reset_adapter_phase24b.py: BYTE_IDENTICAL
+demo_reset_adapter_quick_transaction_phase25e4.py: BYTE_IDENTICAL
+demo_company_scope.py: BYTE_IDENTICAL
+demo_profile_generator.py: BYTE_IDENTICAL
+demo_enterprise_profile.py: BYTE_IDENTICAL
+PREDECESSOR_FLEETONE_ADDONS_MUTATED: 0

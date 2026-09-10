@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="report_maintenance_recall_checkpoint_document">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-call="web.external_layout">
+          <div class="page">
+            <h2>Maintenance Recall Review — <span t-field="o.name"/></h2>
+            <table class="table table-sm">
+              <tr><th>Campaign</th><td><span t-field="o.campaign_id"/></td><th>Reviewed</th><td><span t-field="o.reviewed_at"/></td></tr>
+              <tr><th>Priority</th><td><span t-field="o.priority"/></td><th>Attention</th><td><span t-field="o.attention_state"/></td></tr>
+              <tr><th>Progress</th><td><span t-field="o.completion_percent"/>%</td><th>Overdue Units</th><td><span t-field="o.overdue_unit_count"/></td></tr>
+            </table>
+            <h4>Execution Snapshot</h4>
+            <table class="table table-sm">
+              <tr><th>Repair Orders</th><td><span t-field="o.repair_order_count"/></td><th>Ticklers</th><td><span t-field="o.tickler_count"/></td></tr>
+              <tr><th>Open Workshop</th><td><span t-field="o.open_workshop_order_count"/></td><th>History</th><td><span t-field="o.maintenance_history_count"/></td></tr>
+              <tr><th>Open Alerts</th><td><span t-field="o.open_alert_count"/></td><th>Critical AI Risks</th><td><span t-field="o.critical_ai_prediction_count"/></td></tr>
+            </table>
+            <h4>Review Note</h4>
+            <p t-esc="o.note or ''"/>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>

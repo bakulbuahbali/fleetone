@@ -1,30 +1,35 @@
 # -*- coding: utf-8 -*-
 {
-    "name": "FleetOne Recall Management",
-    "summary": "Kelola Recall Campaign kendaraan dan tindakan massal (Repair Order / Tickler) terintegrasi FleetOne.",
+    "name": "FleetOne Maintenance Recall Workbench",
+    "summary": "Supplemental maintenance execution workbench and review evidence for canonical FleetOne Recall campaigns.",
     "description": "file:README.md",
-    "version": "19.0.1.0.0",
-    "author": "FleetOne Project",
-    "maintainer": "FleetOne Project",
-    "website": "https://example.com/fleetone",
+    "version": "19.0.2.0.0",
+    "category": "Fleet/Maintenance",
+    "author": "FleetOne Team",
     "license": "LGPL-3",
-    "category": "Operations/Fleet",
     "application": False,
     "installable": True,
     "auto_install": False,
-
-    # any module necessary for this one to work correctly
-    'depends': ['base'],
-
-    # always loaded
-    'data': [
-        # 'security/ir.model.access.csv',
-        'views/views.xml',
-        'views/templates.xml',
+    "depends": [
+        "base",
+        "web",
+        "mail",
+        "fleet",
+        "fleetone_recall",
+        "fleetone_workshop",
+        "fleetone_alerts",
+        "fleetone_integration",
+        "fleetone_ai_predictive",
     ],
-    # only loaded in demonstration mode
-    'demo': [
-        'demo/demo.xml',
+    "data": [
+        "security/ir.model.access.csv",
+        "security/maintenance_recall_rules.xml",
+        "data/maintenance_recall_sequence.xml",
+        "views/maintenance_recall_checkpoint_views.xml",
+        "wizards/maintenance_recall_review_wizard_views.xml",
+        "views/recall_campaign_inherit_views.xml",
+        "views/maintenance_recall_menus.xml",
+        "report/maintenance_recall_reports.xml",
+        "report/maintenance_recall_report_templates.xml",
     ],
 }
-

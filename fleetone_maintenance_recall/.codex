@@ -1,0 +1,2 @@
+# FleetOne Maintenance Recall Codex Boundary
+Codex is a bounded implementation worker only. The canonical Recall lifecycle remains owned by fleetone_recall. Codex may not create a parallel Campaign/Repair/Tickler/History engine, simplify security, change predecessor ownership, or retry indefinitely. Any proven runtime defect family gets at most TWO bounded correction cycles using the earliest exact traceback and full deterministic gate reruns. Nested Codex is forbidden.

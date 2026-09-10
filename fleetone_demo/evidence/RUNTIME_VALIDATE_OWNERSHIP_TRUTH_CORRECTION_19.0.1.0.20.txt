@@ -1,0 +1,15 @@
+FLEETONE_DEMO_RUNTIME_VALIDATE_OWNERSHIP_TRUTH_CORRECTION_19.0.1.0.20
+PROVEN_USER_RUNTIME: Source Compatibility PASS; Generate Quick PASS; Validate Quick on 19.0.1.0.19 = 16 PASS / 1 FAIL, State Failed, Readiness Blocked.
+RUNTIME_REGISTRY_STATISTICS: Created 48 | Side effects 7 | References 19 | Retained 0 | Blocked 0.
+SOURCE_TRUTH: demo_standard_owner_registry.register_purchase_tree() registers standard.purchase.order as created_owned / OWNER_ACTION_THEN_RESETTABLE and standard.purchase.order.line as side_effect_owned / CASCADE_RESETTABLE with parent/provenance.
+ROOT_CAUSE: 19.0.1.0.19 Quick acceptance contract counted standard.purchase.order.line correctly but classified its ownership type incorrectly, causing QUICK-EXACT-REGISTRY-SHAPE to fail against otherwise correct runtime data.
+CORRECTION: One authoritative 55-slot map now owns count + ownership + delete strategy. Distribution = 48 created_owned + 7 side_effect_owned. Every side effect requires exact parent/provenance.
+WORKFLOW_HARDENING: Direct Generate is blocked if current/other Quick payload remains active; Validate returns a standard current-token Validation Evidence action and projects blocking details into Dataset failure/readiness fields.
+GENERATOR_E4_E5_CHANGED: NO
+DETERMINISTIC_IDENTITIES: 8/8 PRESERVED
+MUTABLE_PRODUCTION_SEQUENCE_DEPENDENCE_REINTRODUCED: NO
+PREDECESSOR_ADDONS_CHANGED: NO
+ODOO_RUNTIME_AFTER_V20: NOT_RUN
+
+
+

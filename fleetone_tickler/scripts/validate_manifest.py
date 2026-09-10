@@ -46,7 +46,7 @@ def load_manifest():
 
 manifest = load_manifest()
 if manifest.get("name") != "FleetOne Tickler": fail("manifest name")
-if manifest.get("version") != "19.0.2.0.1": fail("manifest version")
+if manifest.get("version") != "19.0.2.0.3": fail("manifest version")
 if manifest.get("depends") != EXPECTED_DEPENDS: fail(f"manifest depends != {EXPECTED_DEPENDS}")
 if manifest.get("installable") is not True or manifest.get("application") is not False or manifest.get("auto_install") is not False:
     fail("manifest flags")
@@ -163,6 +163,27 @@ acl_ids = {row["id"] for row in acls}
 if "access_fleetone_tickler_fleetone_tickler" not in acl_ids: fail("historical ACL ID not preserved")
 if any(row["group_id:id"] == "base.group_user" for row in acls): fail("broad base.group_user ACL present")
 
+event_acl_rows = [row for row in acls if row["model_id:id"] == "model_fleetone_tickler_event"]
+manager_event_acl = [
+    row for row in event_acl_rows
+    if row["id"] == "access_tickler_event_manager"
+    and row["group_id:id"] == "fleetone_tickler.group_fleetone_tickler_manager"
+]
+if len(manager_event_acl) != 1: fail("missing narrow Tickler Event manager owner-delete ACL bridge")
+else:
+    row = manager_event_acl[0]
+    if row["perm_read"] != "1" or row["perm_write"] != "0" or row["perm_create"] != "0" or row["perm_unlink"] != "1":
+        fail("Tickler Event manager owner-delete ACL bridge must be read+unlink only")
+if any(row["perm_unlink"] == "1" and row["group_id:id"] != "fleetone_tickler.group_fleetone_tickler_manager" for row in event_acl_rows):
+    fail("Tickler Event unlink permission broadened beyond Manager")
+
+tickler_text = (ROOT / "models/tickler.py").read_text(encoding="utf-8")
+tickler_event_text = (ROOT / "models/tickler_event.py").read_text(encoding="utf-8")
+if 'def unlink(self):\n        if self.env.context.get("fleetone_tickler_internal_token") is not _TICKLER_INTERNAL_TOKEN:' not in tickler_event_text:
+    fail("Tickler Event direct unlink capability guard missing")
+if 'self.mapped("event_ids").with_context(fleetone_tickler_internal_token=_TICKLER_INTERNAL_TOKEN).unlink()' not in tickler_text:
+    fail("Tickler parent must retain its controlled child-event delete route")
+
 rules_root = ET.parse(ROOT / "security" / "tickler_record_rules.xml").getroot()
 record_rules = [r for r in rules_root.findall("record") if r.attrib.get("model") == "ir.rule"]
 if len(record_rules) < 4: fail("record rule coverage")
@@ -172,11 +193,17 @@ for p in [ROOT / "views/fleet_vehicle_views.xml", ROOT / "views/pm_repair_code_v
     if "@string" in p.read_text(encoding="utf-8"): fail(f"string selector {p.name}")
 
 # One-way repair handoff must not create a later transaction model.
-tickler_text = (ROOT / "models/tickler.py").read_text(encoding="utf-8")
 for marker in ["_prepare_repair_bridge_payload", "get_repair_candidates", "resolve_from_owner"]:
     if marker not in tickler_text: fail(f"missing repair bridge {marker}")
 if "_TICKLER_OWNER_TOKEN = object()" not in (ROOT / "models/common.py").read_text(encoding="utf-8"):
     fail("private owner capability missing")
+
+# Role hierarchy gate: selected Responsible users must be validated with has_group(),
+# so Manager/User implied Viewer membership is accepted by Odoo semantics.
+if 'record.responsible_id.has_group(' not in tickler_text:
+    fail("responsible role validation must honor implied Tickler Viewer membership via has_group")
+if 'viewer_group not in record.responsible_id.group_ids' in tickler_text:
+    fail("direct group_ids membership check is forbidden for Tickler Responsible role")
 
 metrics.update({
     "PYTHON_AST_COMPILE": len(list(ROOT.rglob("*.py"))),
@@ -209,6 +236,8 @@ for key, value in metrics.items(): print(f"{key}: {value}")
 print("ORIGINAL_TICKLER_FIELD_PRESERVATION: PASS (26/26)")
 print("ORIGINAL_TICKLER_METHOD_PRESERVATION: PASS (17/17)")
 print("HISTORICAL_ACL_ID_PRESERVATION: PASS")
+print("TICKLER_EVENT_OWNER_DELETE_ACL_BRIDGE: PASS")
+print("TICKLER_EVENT_DIRECT_DELETE_IMMUTABILITY: PASS")
 print("ODOO19_INHERIT_SELECTOR_STABILITY_GATE: PASS")
 print("ODOO19_SEARCH_STRUCTURE_GATE: PASS")
 print("LATER_ADDON_DEPENDENCY_GATE: PASS")
@@ -219,6 +248,7 @@ print("FLEETWISE_UNIT_REPAIR_IDENTITY_LOCK_GATE: PASS")
 print("FLEETWISE_DUE_TICKLER_GATE: PASS")
 print("FLEETWISE_REPAIR_HANDOFF_CONTRACT_GATE: PASS")
 print("FLEETWISE_PRETRIP_FINDING_GATE: PASS")
+print("TICKLER_RESPONSIBLE_IMPLIED_ROLE_SEMANTICS: PASS")
 print("CODEX_EXECUTED: NO")
 print("USER_WINDOWS_INSTALL_ATTEMPT_1: FAIL")
 print("RUNTIME_REPAIR_CYCLE_1_SOURCE_STATUS: READY_FOR_RETRY")
@@ -226,4 +256,5 @@ print("WINDOWS_ODOO_INSTALL_VALIDATED: NO")
 print("ODOO_TESTS_EXECUTED: NO")
 print("SOURCE_READY_FOR_WINDOWS_INSTALL_RETRY: YES")
 print("ERRORS: None")
+
 

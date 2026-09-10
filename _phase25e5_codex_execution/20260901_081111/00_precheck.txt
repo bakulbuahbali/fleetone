@@ -1,0 +1,7 @@
+============================================================
+FleetOne Demo Phase25E5 One-Shot Execution Gate
+============================================================
+ROOT=/mnt/d/projects/fleetone
+ADDON=/mnt/d/projects/fleetone/fleetone_demo
+RUN_DIR=/mnt/d/projects/fleetone/_phase25e5_codex_execution/20260901_081111
+

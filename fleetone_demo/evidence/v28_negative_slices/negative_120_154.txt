@@ -1,0 +1,38 @@
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 120:154 of 154
+PARTNER_AUTOCOMPLETE_IAP_FIREWALL_LOSS: PASS — FAIL: Demo Company create must suppress Odoo Partner Autocomplete IAP via install_demo context
+QUICK_ACCEPTANCE_REGISTRY_SHAPE_LOSS: PASS — FAIL: Quick acceptance registry cardinality drift
+QUICK_RESET_OWNER_ROLE_PREFLIGHT_LOSS: PASS — FAIL: Quick Reset owner-role closure missing
+QUICK_RESET_SEMANTIC_PREFLIGHT_LOSS: PASS — FAIL: Quick Reset Preview/Execute must share one owner-semantic contract
+QUICK_RESET_PREVIEW_BLOCKER_ACCUMULATION_LOSS: PASS — FAIL: Reset Preview must accumulate semantic owner blockers instead of stopping at the first row
+SOURCE_COMPAT_DATASET_SCOPE_HELPER_LOSS: PASS — FAIL: Source Compatibility Dataset runtime scope helper missing
+SOURCE_COMPAT_RUN_PREFLIGHT_SCOPE_BYPASS: PASS — FAIL: Source Compatibility run_preflight must scope before Dataset-bound runtime probes
+SOURCE_COMPAT_ASSERT_SCOPE_BYPASS: PASS — FAIL: Source Compatibility assert_compatible must repeat the scoped runtime contract
+SOURCE_COMPAT_UNSCOPED_RUNTIME_GUARD_LOSS: PASS — FAIL: Source Compatibility must fail closed if Dataset runtime probes are accidentally unscoped
+VALIDATE_COMPANY_SCOPE_CLOSURE_LOSS: PASS — FAIL: Validate Quick must run inside the Demo Company scope
+RESET_PREVIEW_COMPANY_SCOPE_CLOSURE_LOSS: PASS — FAIL: Reset Preview company/registry/role closure missing
+RESET_EXECUTION_COMPANY_SCOPE_CLOSURE_LOSS: PASS — FAIL: Reset/Verify must remain Demo-Company scoped
+REBUILD_COMPANY_SCOPE_CLOSURE_LOSS: PASS — FAIL: Rebuild company-scope/deterministic-rebind closure missing
+QUICK_REBUILD_BINDING_REVISION_LOSS: PASS — FAIL: Rebuild company-scope/deterministic-rebind closure missing
+QUICK_PURCHASE_LINE_SIDE_EFFECT_CLASSIFICATION_LOSS: PASS — FAIL: Purchase Order Line must remain side-effect-owned/cascade-resettable in Quick acceptance
+QUICK_PURCHASE_LINE_DELETE_STRATEGY_LOSS: PASS — FAIL: Purchase Order Line must remain side-effect-owned/cascade-resettable in Quick acceptance
+QUICK_SIDE_EFFECT_PROVENANCE_GATE_LOSS: PASS — FAIL: Quick side-effect provenance closure missing
+QUICK_DIRECT_REGENERATE_GUARD_LOSS: PASS — FAIL: Dataset Generate must reject active/generated/ready Quick payloads before DOMAIN_PAYLOAD
+QUICK_CROSS_DATASET_ACTIVE_GUARD_LOSS: PASS — FAIL: Quick direct re-generation/cross-Dataset collision guard missing
+VALIDATION_HUMAN_EVIDENCE_ACTION_LOSS: PASS — FAIL: Validate Dataset must open current human-readable evidence instead of returning custom web-action properties
+VALIDATION_CURRENT_TOKEN_DOMAIN_LOSS: PASS — FAIL: Validate Dataset evidence action must pin the exact token returned by the current validation run
+VALIDATION_FAILURE_SUMMARY_PROJECTION_LOSS: PASS — FAIL: Validation failure summary/evidence projection missing
+QUICK_POST_RESET_TERMINAL_SHAPE_LOSS: PASS — FAIL: Quick clean-Reset terminal ownership contract missing
+QUICK_REBUILD_DUAL_START_MODE_LOSS: PASS — FAIL: Quick Rebuild dual-start preview contract missing
+REBUILD_PREVIEW_POST_RESET_HANDOFF_LOSS: PASS — FAIL: Rebuild Preview must accept the exact clean Reset terminal shape
+RESET_REBUILD_FINGERPRINT_BINDING_REVISION_LOSS: PASS — FAIL: Reset/Rebuild Preview fingerprint must bind registry lifecycle state and binding revision
+QUICK_CLEAN_RESET_REBUILD_NOOP_VERIFY_LOSS: PASS — FAIL: Rebuild must verify—not destructively reset again—when explicit Quick Reset already completed
+RESET_PREVIEW_FOUNDATION_PRESCOPE_REGRESSION: PASS — FAIL: Reset Preview must establish Dataset company scope before Foundation ownership proof
+RESET_EXECUTION_FOUNDATION_PRESCOPE_REGRESSION: PASS — FAIL: Reset execution must establish Dataset company scope before Foundation ownership proof
+REBUILD_FOUNDATION_PRESCOPE_REGRESSION: PASS — FAIL: Rebuild must establish Dataset company scope before Foundation ownership proof
+DATASET_DUAL_COMPANY_CONTEXT_LOSS: PASS — FAIL: Dataset acceptance scope must explicitly carry Demo + control companies
+RESET_PREVIEW_REAL_MATERIALIZATION_LOSS: PASS — FAIL: Reset Preview button must materialize a real scoped Preview before opening the modal
+RESET_REBUILD_RPC_CONTEXT_LOSS: PASS — FAIL: Reset/Rebuild modal and return actions must preserve Dataset company context across RPCs
+CONFIRMATION_SCOPED_FALLBACK_LOSS: PASS — FAIL: Confirmation wizard fallback must rebuild Preview only after Dataset company scoping
+NEGATIVE_FAILURE_CLASSES_SLICE: 34
+NEGATIVE_GUARDRAIL_VALIDATION: PASS

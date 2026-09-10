@@ -1,0 +1,34 @@
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 60:90 of 154
+QUICK_TIRE_MUTABLE_SEQUENCE_REINTRODUCED: PASS — FAIL: Quick Tire payload must not depend on mutable fleetone.tire.code sequence
+QUICK_FUEL_DETERMINISTIC_IDENTITY_LOSS: PASS — FAIL: Quick Fuel Ticket must provide deterministic identity and avoid mutable production sequence dependency
+E4_BUCKET_FIELD_CLOSURE_LOSS: PASS — FAIL: E4 complete Quick bucket model/field closure contract missing
+E4_DETERMINISTIC_IDENTITY_GATE_LOSS: PASS — FAIL: E4 deterministic identity contract missing
+E4_UNKNOWN_FIELD_GATE_LOSS: PASS — FAIL: E4 must reject unknown Quick payload fields before record creation
+SOURCE_COMPAT_QUICK_CLOSURE_LOSS: PASS — FAIL: Source Compatibility must consume the complete E4 Quick source-contract closure
+SOURCE_COMPAT_PURCHASE_UOM_FIELD_LOSS: PASS — FAIL: Source Compatibility must preflight exact Odoo 19 Purchase Order Line field contract
+QUICK_USER_RELATION_SEMANTIC_MAP_LOSS: PASS — FAIL: Quick user relationship semantic contract map missing
+QUICK_USER_IMPLIED_ROLE_CHECK_LOSS: PASS — FAIL: Quick user role semantics must honor implied Odoo groups
+QUICK_PM_HIDDEN_RESPONSIBLE_DEFAULT_REINTRODUCED: PASS — FAIL: Quick PM must explicitly disable hidden responsible-user default dependence
+SOURCE_COMPAT_TICKLER_ROLE_VERSION_GATE_LOSS: PASS — FAIL: Source Compatibility must require Tickler 19.0.2.0.3 owner-delete ACL closure
+QUICK_PROTECTED_CHILD_RELATION_CLOSURE_LOSS: PASS — FAIL: Quick protected-child relation family must remain exact 6/6
+QUICK_PROTECTED_CHILD_SOURCE_PREFLIGHT_LOSS: PASS — FAIL: Protected-child source/ACL contract missing or not narrow
+QUICK_RESET_PARENT_UNLINK_ACCESS_PREFLIGHT_LOSS: PASS — FAIL: Fixed-adapter current-user unlink access probes missing
+QUICK_TICKLER_CHILD_UNLINK_ACCESS_PREFLIGHT_LOSS: PASS — FAIL: Tickler owner explicit child ORM-unlink ACL preflight missing
+SOURCE_COMPAT_PROTECTED_CHILD_DELETE_ACCESS_CLOSURE_LOSS: PASS — FAIL: Source Compatibility must consume the full protected-child delete/access closure
+DETERMINISTIC_IDENTITY_SERVICE_IMPORT_LOSS: PASS — FAIL: Model modules not imported by models/__init__.py: ['demo_deterministic_identity']
+DETERMINISTIC_IDENTITY_SERVICE_MODEL_LOSS: PASS — FAIL: fleetone.demo.deterministic.identity AbstractModel contract missing
+QUICK_TRANSFER_DETERMINISTIC_IDENTITY_LOSS: PASS — FAIL: Quick Inventory Transfer must provide deterministic identity and avoid mutable production sequence dependency
+QUICK_SUPPLIES_DETERMINISTIC_IDENTITY_LOSS: PASS — FAIL: Quick Supplies Transaction must provide deterministic identity and avoid mutable production sequence dependency
+QUICK_PURCHASE_ORDER_DETERMINISTIC_IDENTITY_LOSS: PASS — FAIL: Quick Purchase Order must provide deterministic identity and avoid mutable production sequence dependency
+QUICK_DETERMINISTIC_EXACT_VALUE_DRIFT: PASS — FAIL: Quick deterministic identity exact 11-bucket contract drift
+QUICK_INHERITED_SEQUENCE_HOOK_CONTRACT_DRIFT: PASS — FAIL: Transfer/Supplies inherited Inventory-document sequence-hook contract drift
+E4_DETERMINISTIC_EXACT_GATE_LOSS: PASS — FAIL: E4 must run the exact deterministic identity gate before owner creation
+SOURCE_COMPAT_DETERMINISTIC_IDENTITY_SERVICE_LOSS: PASS — FAIL: Source Compatibility internal deterministic/acceptance service closure missing
+ODOO19_TREE: PASS — FAIL: mismatched tag: line 35, column 8
+ODOO19_RES_GROUP_CATEGORY_ID: PASS — FAIL: Odoo19 res.groups category_id forbidden: group_demo_viewer
+PREDECESSOR_ROLE_ESCALATION: PASS — FAIL: Phase22 forbids Demo Manager predecessor-role escalation: fleetone_tool.group_fleetone_tool_manager
+GENERATION_LATCH_LOSS: PASS — FAIL: Safety parameter missing: fleetone_demo.allow_generation
+DESTRUCTIVE_LATCH_LOSS: PASS — FAIL: Safety parameter missing: fleetone_demo.allow_destructive_actions
+NEGATIVE_FAILURE_CLASSES_SLICE: 30
+NEGATIVE_GUARDRAIL_VALIDATION: PASS

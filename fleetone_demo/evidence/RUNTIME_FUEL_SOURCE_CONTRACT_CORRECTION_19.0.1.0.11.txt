@@ -1,0 +1,46 @@
+FLEETONE_DEMO_RUNTIME_FUEL_SOURCE_CONTRACT_CORRECTION_19.0.1.0.11
+
+AUTHORITATIVE_SOURCE: fleetone(20260902-084750).md
+SOURCE_SHA256: 2b4f0658e39b5de9800cc0c775c7c0d5ee663a6e75698d28c83f061bde8f4d05
+RUNTIME_FAILURE: Manual/Pump-import Fuel Tickets require a managed Fuel Tank.
+
+SOURCE_TRUTH:
+- fleetone.fuel.ticket.source_kind supports manual, pump_import, external_vendor.
+- manual and pump_import require fleetone.fuel.tank.
+- external_vendor is the owner-supported no-Tank path.
+- action_validate() requires an active Tank only for non-external-vendor tickets.
+- fleetone.fuel.type.require_meter defaults True.
+- res.company.fleetone_fuel_require_meter also defaults True.
+- Fuel validation requires Meter evidence when either policy is True.
+- external_vendor validation accepts deterministic non-negative external_unit_cost.
+
+ROOT_CAUSE:
+E5 Quick prerequisites used source_kind=manual without a managed Tank. The Fuel owner constraint correctly rejected the ticket before lifecycle progression.
+
+ARCHITECTURE DECISION:
+Do not create/activate a managed Tank merely for Quick. Tank activation can create controlled FleetOne Inventory Profile side effects, widening the reset ownership surface. Quick is contractually fully resettable, so use the canonical source-supported external_vendor path.
+
+CORRECTION:
+- Reusable Demo Company: fleetone_fuel_require_meter=False at creation; Foundation validates it remains False.
+- Quick Demo Diesel: require_meter=False.
+- Quick Fuel Ticket #1/#2: source_kind=external_vendor.
+- deterministic external_unit_cost values: 1.50 and 1.55.
+- Fuel #1 remains Draft.
+- Fuel #2 remains Validated only through E4 action_validate().
+- Source Compatibility preflights external-vendor fields/selection and meter-policy field.
+
+E4_MUTATED: NO
+FLEETONE_FUEL_MUTATED: NO
+FUEL_OWNER_CONSTRAINT_WEAKENED: NO
+MANAGED_TANK_FABRICATED_FOR_QUICK: NO
+PRIVATE_INVENTORY_TOKEN_IMPORTED: NO
+METER_EVIDENCE_FABRICATED_ONLY_TO_SATISFY_SMOKE: NO
+SUDO_BYPASS_ADDED: NO
+PHASE7_ATOMICITY_MUTATED: NO
+ODOO_RUNTIME_AFTER_CORRECTION: NOT_RUN
+
+
+
+
+
+

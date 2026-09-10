@@ -67,3 +67,4 @@ class FleetOneTicklerPretripWizard(models.TransientModel):
             "target": "current",
         }
 
+

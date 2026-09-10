@@ -20,5 +20,6 @@ Legacy `_sql_constraints` are not used. Database invariants use `models.Constrai
 
 ## Validation status
 
-The package includes deterministic source validation and 39 Odoo runtime test methods. Windows activation attempt #1 reached real Odoo runtime and failed on a legacy search-view structure before installation completed. Version `19.0.2.0.1` repairs that complete four-view defect family and is source-ready for the next Windows retry. A successful install, upgrade and Odoo test execution are still not claimed until they actually pass in the target environment.
+The package includes deterministic source validation and 39 Odoo runtime test methods. Windows activation attempt #1 reached real Odoo runtime and failed on a legacy search-view structure before installation completed. Version `19.0.2.0.3` additionally closes the controlled safe-delete owner path needed by deterministic Demo Reset. The Tickler Manager has a narrow Event read+unlink ACL bridge, while direct Event deletion remains blocked by the existing process-local capability guard. A successful upgrade and Demo Reset execution are still not claimed until they actually pass in the target environment.
+
 

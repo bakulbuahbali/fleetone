@@ -1,0 +1,19 @@
+FLEETONE_DEMO_RUNTIME_STOCK_WAREHOUSE_CORRECTION_19.0.1.0.6
+RUNTIME_EVIDENCE_19_0_1_0_5_SOURCE_COMPATIBILITY: PASS
+RUNTIME_EVIDENCE_19_0_1_0_5_GENERATE_QUICK: FAIL
+EARLIEST_RUNTIME_MESSAGE: Quick requires the standard Stock warehouse created for the Demo Company.
+ROOT_CAUSE: Odoo 19 res.company.create() does not create a stock.warehouse for every new company outside the core test-only path; fleetone_demo Quick Master incorrectly assumed one would exist.
+CORRECTION: Reusable Foundation creates one canonical warehouse using standard stock.warehouse.create() after controlled Demo-company scope activation.
+FOUNDATION_ANCHOR: FND-STOCK-WAREHOUSE
+FOUNDATION_RESET_SEMANTICS: RETAINED across Quick Reset/Rebuild; Dataset registry binds it reference_only through Foundation binding.
+CORE_STOCK_SIDE_EFFECT_OWNER: stock.warehouse.create() creates its own locations, picking types/sequences, routes, and rules.
+NO_DIRECT_STOCK_STRUCTURE_FABRICATION: PASS
+NO_SUDO_BYPASS_IN_FLEETONE_DEMO_CORRECTION: PASS
+ODOO_RUNTIME_19_0_1_0_6: NOT_RUN
+
+
+
+
+
+
+

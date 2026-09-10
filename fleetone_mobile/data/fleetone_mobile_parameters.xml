@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data noupdate="1">
+  <record id="param_mobile_access_ttl" model="ir.config_parameter"><field name="key">fleetone_mobile.access_ttl_seconds</field><field name="value">900</field></record>
+  <record id="param_mobile_refresh_ttl" model="ir.config_parameter"><field name="key">fleetone_mobile.refresh_ttl_seconds</field><field name="value">2592000</field></record>
+  <record id="param_mobile_sync_attempts" model="ir.config_parameter"><field name="key">fleetone_mobile.sync_max_attempts</field><field name="value">3</field></record>
+  <record id="param_mobile_media_max_mb" model="ir.config_parameter"><field name="key">fleetone_mobile.media_max_mb</field><field name="value">12</field></record>
+</data></odoo>

@@ -32,3 +32,4 @@ class FleetOneVehicleTicklerCategory(models.Model):
             raise ValidationError(_("Archive a referenced Tickler Category instead of deleting it."))
         return super().unlink()
 
+

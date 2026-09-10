@@ -1,0 +1,29 @@
+FLEETONE_DEMO_V23_TO_V24_BYTE_PRESERVATION
+FROM: 19.0.1.0.23
+TO: 19.0.1.0.24
+AUTHORITATIVE_SOURCE: fleetone(20260908-010622).md
+SOURCE_SHA256: 5ce40b8e9dfef77a3a12a693aca1d30db81d5b5c24928773f18c076801313f27
+
+RUNTIME_BUSINESS_FAMILIES models/: BYTE_IDENTICAL
+RUNTIME_BUSINESS_FAMILIES wizards/: BYTE_IDENTICAL
+RUNTIME_BUSINESS_FAMILIES data/: BYTE_IDENTICAL
+RUNTIME_BUSINESS_FAMILIES security/: BYTE_IDENTICAL
+OTHER_VIEWS_EXCEPT_demo_menu.xml: BYTE_IDENTICAL
+
+QUICK_CRITICAL_FILES:
+models/demo_quick_transaction_phase25e4.py: BYTE_IDENTICAL
+models/demo_quick_composite_phase25e5.py: BYTE_IDENTICAL
+models/demo_quick_acceptance_contract.py: BYTE_IDENTICAL
+models/demo_reset_preview_terminal_phase25.py: BYTE_IDENTICAL
+models/demo_reset_service_phase24b.py: BYTE_IDENTICAL
+models/demo_rebuild_service_phase25.py: BYTE_IDENTICAL
+models/demo_registry_rebind_phase25.py: BYTE_IDENTICAL
+models/demo_dataset.py: BYTE_IDENTICAL
+
+INTENTIONAL_RUNTIME_METADATA_CHANGE:
+views/demo_menu.xml: groups_id -> group_ids
+__manifest__.py: version 19.0.1.0.24
+PREPARED TEST / VALIDATOR / DOC / EVIDENCE updated for the same Odoo 19 menu-field contract.
+PREDECESSOR_ADDONS_MUTATED: 0
+
+

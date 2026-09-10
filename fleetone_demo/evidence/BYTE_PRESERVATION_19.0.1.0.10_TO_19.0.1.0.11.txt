@@ -1,0 +1,48 @@
+FLEETONE_DEMO_BYTE_PRESERVATION_19.0.1.0.10_TO_19.0.1.0.11
+
+PRODUCTION_AREAS: models, wizards, data, security, views
+PRODUCTION_AREA_MISSING: []
+PRODUCTION_AREA_EXTRA: []
+PRODUCTION_AREA_CHANGED: ['models/demo_compatibility_service.py', 'models/demo_foundation_service.py', 'models/demo_master_generator_phase24b.py', 'models/demo_quick_composite_phase25e5.py']
+
+ARCHITECTURE_CRITICAL_TOTAL: 20
+ARCHITECTURE_CRITICAL_BYTE_IDENTICAL: 16/20
+EXPECTED_CRITICAL_CHANGED: ['models/demo_foundation_service.py', 'models/demo_master_generator_phase24b.py', 'models/demo_quick_composite_phase25e5.py', 'models/demo_compatibility_service.py']
+
+BYTE_IDENTICAL: models/demo_foundation.py
+BYTE_IDENTICAL: models/demo_operation_runtime_phase25.py
+BYTE_IDENTICAL: models/demo_reset_preview_terminal_phase25.py
+BYTE_IDENTICAL: models/demo_standard_owner_registry.py
+BYTE_IDENTICAL: models/demo_standard_owner_reset.py
+BYTE_IDENTICAL: models/demo_reset_adapter_phase24b.py
+BYTE_IDENTICAL: models/demo_safety_phase24b.py
+BYTE_IDENTICAL: models/demo_reset_service_phase24b.py
+BYTE_IDENTICAL: models/demo_registry_rebind_phase25.py
+BYTE_IDENTICAL: models/demo_rebuild_service_phase25.py
+BYTE_IDENTICAL: models/demo_quick_transaction_phase25e4.py
+BYTE_IDENTICAL: models/demo_quick_transaction_reset_phase25e4.py
+BYTE_IDENTICAL: models/demo_reset_adapter_quick_transaction_phase25e4.py
+BYTE_IDENTICAL: models/demo_company_scope.py
+BYTE_IDENTICAL: models/demo_profile_generator.py
+BYTE_IDENTICAL: models/demo_enterprise_profile.py
+
+EXPECTED PRODUCTION CHANGES ONLY:
+models/demo_foundation_service.py
+models/demo_master_generator_phase24b.py
+models/demo_quick_composite_phase25e5.py
+models/demo_compatibility_service.py
+
+FOUNDATION_CHANGE_CLASS: DEMO COMPANY FUEL METER POLICY ONLY
+E4_TRANSACTION_PRODUCER_MUTATED: NO
+PHASE7_ATOMICITY_MUTATED: NO
+COMPANY_SCOPE_SERVICE_MUTATED: NO
+CLOCK_MUTATED: NO
+REGISTRY_MUTATED: NO
+RESET_REBUILD_MUTATED: NO
+PREDECESSOR_ADDONS_MUTATED: NO
+
+
+
+
+
+

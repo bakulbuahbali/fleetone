@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="report_mobile_device_security_document">
+    <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout">
+      <div class="page">
+        <h2>FleetOne Mobile Device Security Brief — <span t-field="o.code"/></h2>
+        <table class="table table-sm"><tbody>
+          <tr><th>Device</th><td><span t-field="o.name"/></td><th>Status</th><td><span t-field="o.state"/></td></tr>
+          <tr><th>User</th><td><span t-field="o.user_id"/></td><th>Company</th><td><span t-field="o.company_id"/></td></tr>
+          <tr><th>Driver</th><td><span t-field="o.driver_id"/></td><th>Unit</th><td><span t-field="o.vehicle_id"/></td></tr>
+          <tr><th>Platform</th><td><span t-field="o.platform"/></td><th>Last Seen</th><td><span t-field="o.last_seen_at"/></td></tr>
+          <tr><th>Paired At</th><td><span t-field="o.paired_at"/></td><th>Paired By</th><td><span t-field="o.paired_by_id"/></td></tr>
+        </tbody></table>
+        <p><strong>Evidence counts:</strong> Sessions <span t-field="o.session_count"/> · Sync <span t-field="o.sync_count"/> · GPS <span t-field="o.gps_count"/></p>
+        <p t-if="o.state == 'revoked'"><strong>Revocation:</strong> <span t-field="o.revoked_at"/> — <span t-field="o.revoke_reason"/></p>
+      </div>
+    </t></t></t>
+  </template>
+
+  <template id="report_mobile_sync_evidence_document">
+    <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout">
+      <div class="page">
+        <h2>FleetOne Mobile Sync Evidence — <span t-field="o.name"/></h2>
+        <table class="table table-sm"><tbody>
+          <tr><th>Operation</th><td><span t-field="o.operation"/></td><th>Status</th><td><span t-field="o.state"/></td></tr>
+          <tr><th>User</th><td><span t-field="o.user_id"/></td><th>Device</th><td><span t-field="o.device_id"/></td></tr>
+          <tr><th>Queued</th><td><span t-field="o.queued_at"/></td><th>Processed</th><td><span t-field="o.processed_at"/></td></tr>
+          <tr><th>Source</th><td><span t-field="o.source_reference"/></td><th>Result</th><td><span t-field="o.result_reference"/></td></tr>
+          <tr><th>Attempts</th><td><span t-field="o.attempt_count"/></td><th>Idempotency</th><td><span t-field="o.idempotency_key"/></td></tr>
+        </tbody></table>
+        <h4>Result</h4><pre t-esc="o.result_json or ''"/>
+        <h4 t-if="o.error_message">Error Evidence</h4><pre t-if="o.error_message" t-esc="o.error_message"/>
+      </div>
+    </t></t></t>
+  </template>
+</odoo>

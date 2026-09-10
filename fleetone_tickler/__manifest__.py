@@ -3,7 +3,7 @@
     "name": "FleetOne Tickler",
     "summary": "FleetWise-style Unit Ticklers, due work reminders, pre-trip findings and repair handoff.",
     "description": "file:README.md",
-    "version": "19.0.2.0.1",
+    "version": "19.0.2.0.3",
     "category": "Fleet/Maintenance",
     "author": "FleetOne Team",
     "license": "LGPL-3",
@@ -39,4 +39,5 @@
         "views/tickler_menus.xml",
     ],
 }
+
 

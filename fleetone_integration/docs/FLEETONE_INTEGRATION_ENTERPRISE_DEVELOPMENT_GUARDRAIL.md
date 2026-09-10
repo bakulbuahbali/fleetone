@@ -48,7 +48,10 @@ add analytical views where useful. One2many rows expose purposeful navigation/ac
 
 ## HARD GATE 8 — SEARCH VIEW WAJIB
 All ten persistent models must have dedicated Odoo 19 Search views with operational fields,
-filters and plain `<group>` containers.
+filters and plain `<group>` containers. Search/filter domains may only reference searchable
+fields: computed non-stored fields without an explicit `search=` method are forbidden in
+Search View domains. Derived attention filters must use equivalent stored/relational owner
+fields instead of denormalizing live counts merely to satisfy view compilation.
 
 ## HARD GATE 9 — LIST VIEW ENTERPRISE QUALITY
 Use Odoo 19 `<list>`, useful identifiers, company/provider/state/direction/time/error context,

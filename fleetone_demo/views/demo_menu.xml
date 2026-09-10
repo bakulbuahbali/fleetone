@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!--
+    Dedicated top-level NON-PRODUCTION control plane.
+    parent_id is explicitly cleared so an upgrade from v22 cannot retain the
+    historical FleetOne -> Configuration parent in ir.ui.menu.
+  -->
+  <record id="menu_fleetone_demo" model="ir.ui.menu">
+    <field name="name">FleetOne Demo</field>
+    <field name="parent_id" eval="False"/>
+    <field name="action" ref="action_demo_datasets"/>
+    <field name="sequence">31</field>
+    <field name="group_ids" eval="[(6, 0, [ref('base.group_system'), ref('fleetone_demo.group_demo_viewer')])]"/>
+  </record>
+
+  <menuitem id="menu_fleetone_demo_datasets"
+            name="Demo Datasets"
+            parent="menu_fleetone_demo"
+            action="action_demo_datasets"
+            sequence="10"/>
+
+  <menuitem id="menu_fleetone_demo_registry"
+            name="Ownership Registry"
+            parent="menu_fleetone_demo"
+            action="action_demo_records"
+            sequence="20"/>
+
+  <menuitem id="menu_fleetone_demo_validation"
+            name="Validation Evidence"
+            parent="menu_fleetone_demo"
+            action="action_demo_validation"
+            sequence="30"/>
+
+  <menuitem id="menu_fleetone_demo_journal"
+            name="Generation Journal"
+            parent="menu_fleetone_demo"
+            action="action_demo_generation_logs"
+            sequence="40"/>
+
+  <menuitem id="menu_fleetone_demo_foundation"
+            name="Reusable Foundations"
+            parent="menu_fleetone_demo"
+            action="action_demo_foundations"
+            sequence="50"/>
+</odoo>
+
+

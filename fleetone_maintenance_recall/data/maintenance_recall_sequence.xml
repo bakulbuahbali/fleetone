@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+    <record id="seq_maintenance_recall_checkpoint" model="ir.sequence">
+      <field name="name">Maintenance Recall Checkpoint</field>
+      <field name="code">fleetone.maintenance.recall.checkpoint</field>
+      <field name="prefix">MRCHK/%(year)s/</field>
+      <field name="padding">6</field>
+    </record>
+  </data>
+</odoo>

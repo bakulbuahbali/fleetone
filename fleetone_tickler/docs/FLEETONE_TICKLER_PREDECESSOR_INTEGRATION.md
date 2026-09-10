@@ -8,3 +8,4 @@ The manifest directly depends only on contracts it executes: `fleetone_base`, `f
 
 `fleetone_repair` is addon #22 and therefore cannot be a dependency of addon #21. Tickler exposes `_prepare_repair_bridge_payload()`, `get_repair_candidates()` and protected `resolve_from_owner()` so the later owner can depend one-way on Tickler. The same direction rule applies to Recall, Alerts, Reporting and every later addon.
 
+

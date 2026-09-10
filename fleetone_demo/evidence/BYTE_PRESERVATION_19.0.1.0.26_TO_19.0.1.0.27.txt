@@ -1,0 +1,58 @@
+FLEETONE_DEMO_BYTE_PRESERVATION
+FROM_VERSION: 19.0.1.0.26
+TO_VERSION: 19.0.1.0.27
+BASELINE: latest composite embedded fleetone_demo v26
+UNCHANGED_EXISTING_FILES: 136
+CHANGED_EXISTING_FILES: 18
+ADDED_FILES: 10
+REMOVED_FILES: 0
+IMPLEMENTATION_CHANGED_EXISTING: 8
+IMPLEMENTATION_ADDED: 1
+PREDECESSOR_ADDONS_MUTATED: 0
+
+IMPLEMENTATION_CHANGED_FILES:
+- __manifest__.py
+- models/__init__.py
+- models/demo_compatibility_service.py
+- models/demo_quick_composite_phase25e5.py
+- models/demo_quick_transaction_phase25e4.py
+- scripts/negative_guardrail.py
+- scripts/validate_manifest.py
+- tests/test_demo_quick_contract.py
+
+IMPLEMENTATION_ADDED_FILES:
+- models/demo_deterministic_identity.py
+
+ALL_CHANGED_EXISTING_FILES:
+- CHANGELOG.md
+- CODEX_REPORT.md
+- NEGATIVE_GUARDRAIL_VALIDATION.txt
+- README.md
+- SECURITY.md
+- SOURCE_STATIC_VALIDATION.txt
+- __manifest__.py
+- evidence/LATEST_SOURCE_RECONCILIATION.txt
+- evidence/NEGATIVE_GUARDRAIL_BATCH_OUTPUT.txt
+- evidence/NEGATIVE_GUARDRAIL_VALIDATION.txt
+- evidence/SOURCE_STATIC_VALIDATION.txt
+- models/__init__.py
+- models/demo_compatibility_service.py
+- models/demo_quick_composite_phase25e5.py
+- models/demo_quick_transaction_phase25e4.py
+- scripts/negative_guardrail.py
+- scripts/validate_manifest.py
+- tests/test_demo_quick_contract.py
+
+ALL_ADDED_FILES:
+- docs/FLEETONE_DEMO_DETERMINISTIC_IDENTITY_CONTRACT.md
+- evidence/BYTE_PRESERVATION_19.0.1.0.26_TO_19.0.1.0.27.txt
+- evidence/FULL_QUICK_SEQUENCE_DEPENDENCY_AUDIT_19.0.1.0.27.txt
+- evidence/LATEST_SOURCE_RECONCILIATION_19.0.1.0.27.txt
+- evidence/NEGATIVE_GUARDRAIL_BATCH_OUTPUT_19.0.1.0.27.txt
+- evidence/NEGATIVE_GUARDRAIL_VALIDATION_19.0.1.0.27.txt
+- evidence/PACKAGE_BUILD_PRECHECK_19.0.1.0.27.txt
+- evidence/RUNTIME_FULL_PATH_DETERMINISTIC_IDENTITY_CLOSURE_19.0.1.0.27.txt
+- evidence/SOURCE_STATIC_VALIDATOR_OUTPUT_19.0.1.0.27.txt
+- models/demo_deterministic_identity.py
+
+REMOVED_FILES:

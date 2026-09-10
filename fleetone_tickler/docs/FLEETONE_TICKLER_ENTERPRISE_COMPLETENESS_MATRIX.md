@@ -19,3 +19,4 @@
 | Fresh successful Windows install | PENDING | NOT YET PROVEN |
 | Upgrade/idempotency | PENDING | NOT RUN |
 | Production readiness | PENDING | NOT CLAIMED |
+

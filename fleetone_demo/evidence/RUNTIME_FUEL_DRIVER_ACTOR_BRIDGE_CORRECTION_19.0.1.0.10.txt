@@ -1,0 +1,33 @@
+FLEETONE_DEMO_RUNTIME_FUEL_DRIVER_ACTOR_BRIDGE_CORRECTION_19.0.1.0.10
+
+AUTHORITATIVE_SOURCE: fleetone(20260902-081730).md
+SOURCE_SHA256: 56f19d0499e719ed0da9234a7fcf64148cc2b60e520179952db0083260af00f7
+RUNTIME_FAILURE: Driver must belong to the Fuel Ticket company.
+
+SOURCE_TRUTH:
+- fleetone.fuel.ticket.driver_id comodel = hr.employee
+- fleetone.driver.employee_id comodel = hr.employee
+- Reusable Foundation owns both FND-DRIVER-A and FND-DRIVER-EMPLOYEE-A
+
+ROOT_CAUSE:
+E5 supplied fleetone.driver.id into fleetone.fuel.ticket.driver_id. Odoo numeric record IDs are model-local; the same integer was therefore interpreted as an unrelated hr.employee record and failed the Fuel company constraint.
+
+CORRECTION:
+- Fuel Ticket prerequisite uses FND-DRIVER-EMPLOYEE-A / employee.id.
+- Quick actor bridge verifies driver.company_id == Demo Company.
+- Quick actor bridge verifies employee.company_id == Demo Company.
+- Quick actor bridge verifies driver.employee_id == employee.
+- Source Compatibility verifies the relation/comodel contracts before DOMAIN_PAYLOAD.
+
+E4_MUTATED: NO
+FLEETONE_FUEL_MUTATED: NO
+FLEETONE_DRIVER_MUTATED: NO
+SUDO_BYPASS_ADDED: NO
+OWNER_CONSTRAINT_WEAKENED: NO
+ODOO_RUNTIME_AFTER_CORRECTION: NOT_RUN
+
+
+
+
+
+

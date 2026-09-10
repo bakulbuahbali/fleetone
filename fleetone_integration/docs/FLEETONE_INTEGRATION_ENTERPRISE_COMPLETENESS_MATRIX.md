@@ -18,7 +18,7 @@
 | PO/Receipt EDI metadata | Implemented | Pending owner ACL tests |
 | Fixed outbound adapter catalog through #37 | Implemented | Pending source/profile smoke |
 | Run As User owner-security boundary | Implemented | Pending role tests |
-| 10/10 Search/List/Form | Implemented | Pending view compilation |
+| 10/10 Search/List/Form + Search-domain searchability gate | Implemented | Pending view compilation |
 | Statusbar/action/smart/body/O2M UX | Implemented | Pending browser UI |
 | QWeb reports | Implemented | Pending render |
 | Odoo 19 `models.Constraint` / identifier safety | Implemented | Pending DB schema |

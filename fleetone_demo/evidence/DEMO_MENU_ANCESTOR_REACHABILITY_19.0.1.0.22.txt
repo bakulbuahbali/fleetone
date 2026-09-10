@@ -1,0 +1,18 @@
+FLEETONE_DEMO_MENU_ANCESTOR_REACHABILITY_CORRECTION
+VERSION: 19.0.1.0.22
+AUTHORITATIVE_SOURCE: fleetone(20260907-235353).md
+PROVEN_RUNTIME_SYMPTOM: Demo Dataset menu not visible after v21 upgrade despite Demo access assignment
+ROOT_CAUSE: Demo child menu allowed System Administrator/Demo Viewer, but its FleetOne Configuration ancestors require fleetone_base.group_fleetone_viewer or fleetone_base.group_fleetone_user. Demo Viewer implied only base.group_user, so ancestor reachability was not guaranteed.
+CORRECTION: fleetone_demo.group_demo_viewer now implies fleetone_base.group_fleetone_viewer.
+FUNCTIONAL_ROLE_ESCALATION: NO
+FLEETONE_USER_ROLE_GRANTED: NO
+FLEETONE_MANAGER_ROLE_GRANTED: NO
+DEMO_MANAGER_SEPARATION_OF_DUTIES: PRESERVED
+BACKEND_GENERATION_AUTHORITY: UNCHANGED
+RESET_REBUILD_AUTHORITY: UNCHANGED
+PREDECESSOR_ADDONS_MUTATED: 0
+STATIC_MENU_ANCESTOR_GATE: PASS
+NEGATIVE_MUTATION_CLASS: DEMO_MENU_ANCESTOR_REACHABILITY_LOSS
+ODOO_RUNTIME_19_0_1_0_22: NOT_RUN
+
+

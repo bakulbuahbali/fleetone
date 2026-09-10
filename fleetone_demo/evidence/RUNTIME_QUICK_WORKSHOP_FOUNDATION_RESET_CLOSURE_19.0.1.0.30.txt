@@ -1,0 +1,36 @@
+FLEETONE_DEMO_RUNTIME_QUICK_WORKSHOP_FOUNDATION_RESET_CLOSURE_19.0.1.0.30
+TECHNICAL_TRUTH: fleetone(20260909-095934).md
+TECHNICAL_TRUTH_SHA256: 9b9b1cfd43a2ff0b9382d300f76c4efd1f435b6768d611a5bbd1b07e45e7d90d
+MASTER_PROMPT_SHA256: fa902d03ced33b53caae6371ac23cfadc825e181ceb8fc3dae42c96989c84a5b
+PROVEN_RUNTIME_PREDECESSOR: fleetone_demo 19.0.1.0.29
+PROVEN_RUNTIME: Source Compatibility PASS; Validate Quick = 16 PASS / 1 FAIL
+FAILURE_STEP: VALIDATE/QUICK-RESET-SEMANTIC-PREFLIGHT
+FAILURE_TARGET: QUICK/MASTER/WORKSHOP-LOCATION / fleetone.location
+FAILURE: No group currently allows unlink of FleetOne Location.
+
+FULL_PATH_ROOT_CAUSE:
+- v29 classified NLD-QWS FleetOne Location as created_owned / DIRECT_RESETTABLE.
+- Current FleetOne Base ACL grants Location Manager read/write/create but perm_unlink=0.
+- Therefore current actor role escalation cannot make this root truthfully resettable.
+- Full Quick reset-root audit shows this is the structural outlier; no predecessor security weakening is justified.
+
+V30_CLOSURE:
+- NLD-QWS is reusable Foundation anchor FND-LOC-WORKSHOP.
+- E5 no longer creates/registers a Quick-owned FleetOne Location.
+- v29 Registry row is migrated in place to foundation.reference / reference_only / REFERENCE_ONLY.
+- Existing business record is retained; no unlink, sudo().unlink(), private token, ACL/rule change, or predecessor mutation.
+- Source Compatibility adds invariant reset-root ACL capability preflight before Generate.
+- Runtime actor/company/rule authority remains Validate/Reset responsibility.
+
+CANONICAL_QUICK_SHAPE_V30:
+OWNED_SIDE_EFFECT_TOTAL: 54
+CREATED_OWNED: 47
+SIDE_EFFECT_OWNED: 7
+FOUNDATION_REFERENCES: 20
+TOTAL_ACTIVE_REGISTRY: 74
+DETERMINISTIC_IDENTITY_BUCKETS: 11
+DETERMINISTIC_DIRECT_RECORDS: 16
+MUTABLE_PRODUCTION_SEQUENCE_DEPENDENCY: 0
+E4_CONTRACT: 2026.09.09.27E4
+E5_CONTRACT: 2026.09.09.30E5
+ODOO_RUNTIME_19.0.1.0.30: NOT_RUN

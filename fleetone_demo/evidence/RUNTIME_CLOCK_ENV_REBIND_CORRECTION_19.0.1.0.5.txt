@@ -1,0 +1,22 @@
+FLEETONE_DEMO_RUNTIME_CLOCK_ENV_REBIND_CORRECTION
+VERSION: 19.0.1.0.5
+RUNTIME_EVIDENCE: AttributeError: FleetOneDemoClockValue object has no attribute with_env
+ROOT_CAUSE: deterministic clock is a plain Python value object; 19.0.1.0.4 correctly requested environment rebinding but the value object did not implement that contract
+BOUNDED_FIX: add FleetOneDemoClockValue.with_env(env) returning a new value from self.dataset.with_env(env)
+REFERENCE_DATE_SEMANTICS: PRESERVED
+DETERMINISTIC_SEED_SEMANTICS: PRESERVED
+PHASE7_ATOMICITY_MUTATED: NO
+FOUNDATION_WORKFLOW_MUTATED: NO
+PHASE25E4_MUTATED: NO
+PHASE25E5_MUTATED: NO
+REGISTRY_MUTATED: NO
+RESET_REBUILD_MUTATED: NO
+PREDECESSOR_ADDONS_MUTATED: NO
+ODOO_RUNTIME: NOT_RUN
+
+
+
+
+
+
+

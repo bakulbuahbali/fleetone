@@ -1,0 +1,43 @@
+FLEETONE_DEMO_RUNTIME_TIRE_DEFINITION_CORRECTION_19.0.1.0.8
+TECHNICAL_TRUTH: fleetone(20260902-033551).md
+RUNTIME_PREDECESSOR: fleetone_demo 19.0.1.0.7
+EARLIEST_PROVEN_FAILURE: Validation Error — Missing required value for field 'Size' (size), model fleetone.tire.definition
+ROOT_CAUSE_OWNER: fleetone_demo Quick Master supplement
+ROOT_CAUSE: Quick Tire Definition payload omitted required source field size and relied on defaults for other required semantic selections.
+SOURCE_OWNER: fleetone_tire
+SOURCE_CONTRACT: fleetone.tire.definition size is required; application, tread_uom, and distance_uom are required selections.
+CORRECTION_SCOPE:
+- models/demo_master_generator_phase24b.py
+- models/demo_compatibility_service.py
+CORRECTED_QUICK_TIRE_DEFINITION_PAYLOAD:
+- size=11R22.5
+- application=all_position
+- tread_uom=mm
+- new_tread_depth=16.0
+- minimum_tread_depth=3.0
+- anticipated_distance=100000.0
+- distance_uom=kilometers
+SOURCE_COMPATIBILITY_HARDENING:
+- required Tire Definition fields checked for existence
+- required=True contract checked at runtime preflight
+- expected selection values all_position/mm/kilometers checked at runtime preflight
+OWNER_METHOD: fleetone.tire.definition.create preserved
+FLEETONE_TIRE_MANAGER_AUTHORIZATION: preserved
+E4_TIRE_TRANSACTION_PRODUCER_MUTATED: NO
+E5_COMPOSITE_MUTATED: NO
+PHASE7_ATOMICITY_MUTATED: NO
+FOUNDATION_WAREHOUSE_MUTATED: NO
+COMPANY_SCOPE_MUTATED: NO
+CLOCK_MUTATED: NO
+SUDO_BUSINESS_BYPASS: NO
+PREDECESSOR_ADDONS_MUTATED: NO
+SOURCE_STATIC_VALIDATION: PASS
+NEGATIVE_GUARDRAIL_VALIDATION: 59/59 PASS
+ODOO_RUNTIME_19.0.1.0.8: NOT_RUN
+
+
+
+
+
+
+

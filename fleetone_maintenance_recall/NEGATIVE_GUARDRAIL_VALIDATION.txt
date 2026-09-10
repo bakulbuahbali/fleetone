@@ -1,0 +1,27 @@
+FLEETONE_MAINTENANCE_RECALL_NEGATIVE_GUARDRAIL_VALIDATION
+DIGIT_BACKUP: PASS — FAIL: Digit-prefixed backup forbidden: 0_backup.py
+LEGACY_SQL_CONSTRAINT: PASS — FAIL: Legacy _sql_constraints forbidden
+CORE247_DEPENDENCY: PASS — FAIL: Core247 dependency forbidden
+RECALL_DEPENDENCY_LOSS: PASS — FAIL: Required direct dependencies missing: ['fleetone_recall']
+WORKSHOP_DEPENDENCY_LOSS: PASS — FAIL: Required direct dependencies missing: ['fleetone_workshop']
+AI_DEPENDENCY_LOSS: PASS — FAIL: Required direct dependencies missing: ['fleetone_ai_predictive']
+TUTORIAL_OWNER_RESURRECTION: PASS — FAIL: Tutorial fake owner model must not be resurrected
+CANONICAL_RECALL_OWNER_REDEFINITION: PASS — FAIL: Owned model contract mismatch: ['fleetone.maintenance.recall.checkpoint', 'fleetone.recall.campaign']
+HISTORICAL_ACL_LOSS: PASS — FAIL: Historical Maintenance Recall ACL XML ID missing
+HISTORICAL_ACL_WRONG_MODEL: PASS — FAIL: Historical ACL must point safely to canonical Recall Campaign
+PUBLIC_ROUTE: PASS — FAIL: Public/HTTP route forbidden in Maintenance Recall workbench
+CHECKPOINT_MODEL_LOSS: PASS — FAIL: Owned model contract mismatch: ['fleetone.maintenance.recall.checkpoint.removed']
+WIZARD_MODEL_LOSS: PASS — FAIL: Transient model missing: ['fleetone.maintenance.recall.review.wizard']
+UNKNOWN_OWNED_VIEW_FIELD: PASS — FAIL: Unknown field in local view: model=fleetone.maintenance.recall.checkpoint field=missing_field view=views/maintenance_recall_checkpoint_views.xml#view_maintenance_recall_checkpoint_search
+UNKNOWN_CAMPAIGN_VIEW_FIELD: PASS — FAIL: Unknown field in local view: model=fleetone.recall.campaign field=maintenance_missing view=views/recall_campaign_inherit_views.xml#view_recall_campaign_form_maintenance_workbench
+ODOO19_TREE_TAG: PASS — FAIL: Odoo 19 <tree> forbidden: views/maintenance_recall_checkpoint_views.xml
+ODOO19_SEARCH_GROUP_ATTR: PASS — FAIL: Odoo 19 search <group> must be plain: views/maintenance_recall_checkpoint_views.xml
+DUPLICATE_XML_ID: PASS — FAIL: Duplicate XML IDs: ['view_maintenance_recall_checkpoint_search']
+SAFE_EVAL: PASS — FAIL: Unsafe/dynamic execution forbidden: safe_eval(
+PICKLE_EXECUTION: PASS — FAIL: Unsafe/dynamic execution forbidden: pickle.
+CANONICAL_SYNC_LOSS: PASS — FAIL: Review workflow must synchronize through canonical Recall owner
+CHECKPOINT_INTERNAL_TOKEN_LOSS: PASS — FAIL: Checkpoint backend create guard missing
+REVIEW_PROVENANCE_GUARD_LOSS: PASS — FAIL: Review provenance anti-forgery guard missing
+DRILLDOWN_SUDO: PASS — FAIL: Cross-domain drill-down must not sudo: action_view_maintenance_workshop_orders
+NEGATIVE_FAILURE_CLASSES: 24
+NEGATIVE_GUARDRAIL_VALIDATION: PASS

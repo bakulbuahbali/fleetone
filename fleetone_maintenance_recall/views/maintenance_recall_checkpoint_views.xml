@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_maintenance_recall_checkpoint_search" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.recall.checkpoint.search</field>
+    <field name="model">fleetone.maintenance.recall.checkpoint</field>
+    <field name="arch" type="xml">
+      <search string="Maintenance Recall Checkpoints">
+        <field name="name"/>
+        <field name="campaign_id"/>
+        <field name="reviewed_by_id"/>
+        <field name="priority"/>
+        <field name="attention_state"/>
+        <field name="company_id"/>
+        <separator/>
+        <filter name="critical" string="Critical" domain="[('attention_state','=','critical')]"/>
+        <filter name="needs_attention" string="Needs Attention" domain="[('attention_state','in',['attention','critical'])]"/>
+        <filter name="completed" string="Complete" domain="[('attention_state','=','complete')]"/>
+        <filter name="reviewed_at" string="Reviewed" date="reviewed_at"/>
+        <group>
+          <filter name="group_campaign" string="Campaign" context="{'group_by':'campaign_id'}"/>
+          <filter name="group_priority" string="Priority" context="{'group_by':'priority'}"/>
+          <filter name="group_attention" string="Attention" context="{'group_by':'attention_state'}"/>
+          <filter name="group_reviewer" string="Reviewer" context="{'group_by':'reviewed_by_id'}"/>
+          <filter name="group_company" string="Company" context="{'group_by':'company_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <record id="view_maintenance_recall_checkpoint_list" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.recall.checkpoint.list</field>
+    <field name="model">fleetone.maintenance.recall.checkpoint</field>
+    <field name="arch" type="xml">
+      <list string="Maintenance Recall Checkpoints"
+            decoration-danger="attention_state == 'critical'"
+            decoration-warning="attention_state == 'attention'"
+            decoration-success="attention_state == 'complete'">
+        <field name="name"/>
+        <field name="campaign_id"/>
+        <field name="priority" widget="badge"/>
+        <field name="attention_state" widget="badge"/>
+        <field name="completion_percent" widget="progressbar"/>
+        <field name="open_workshop_order_count" optional="show"/>
+        <field name="open_alert_count" optional="show"/>
+        <field name="critical_ai_prediction_count" optional="show"/>
+        <field name="reviewed_at"/>
+        <field name="reviewed_by_id"/>
+        <field name="company_id" groups="base.group_multi_company" optional="show"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_maintenance_recall_checkpoint_form" model="ir.ui.view">
+    <field name="name">fleetone.maintenance.recall.checkpoint.form</field>
+    <field name="model">fleetone.maintenance.recall.checkpoint</field>
+    <field name="arch" type="xml">
+      <form string="Maintenance Recall Checkpoint" create="0" edit="0" delete="0">
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_open_campaign" type="object" class="oe_stat_button" icon="fa-bullhorn">
+              <div class="o_stat_info"><span class="o_stat_text">Campaign</span></div>
+            </button>
+            <button name="action_view_workshop_orders" type="object" class="oe_stat_button" icon="fa-wrench">
+              <field name="workshop_order_count" widget="statinfo" string="Workshop"/>
+            </button>
+            <button name="action_view_alerts" type="object" class="oe_stat_button" icon="fa-bell">
+              <field name="alert_count" widget="statinfo" string="Alerts"/>
+            </button>
+            <button name="action_view_ai_predictions" type="object" class="oe_stat_button" icon="fa-line-chart">
+              <field name="ai_prediction_count" widget="statinfo" string="AI Predictions"/>
+            </button>
+            <button name="action_view_integration_events" type="object" class="oe_stat_button" icon="fa-exchange">
+              <field name="integration_event_count" widget="statinfo" string="Integration"/>
+            </button>
+          </div>
+          <div class="oe_title">
+            <label for="name"/>
+            <h1><field name="name"/></h1>
+          </div>
+          <group>
+            <group string="Review Identity">
+              <field name="campaign_id"/>
+              <field name="company_id" groups="base.group_multi_company"/>
+              <field name="reviewed_at"/>
+              <field name="reviewed_by_id"/>
+            </group>
+            <group string="Assessment">
+              <field name="priority" widget="badge"/>
+              <field name="campaign_state" widget="badge"/>
+              <field name="attention_state" widget="badge"/>
+              <field name="next_review_date"/>
+              <field name="completion_percent" widget="progressbar"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Recall Progress">
+              <group>
+                <group>
+                  <field name="unit_count"/>
+                  <field name="pending_count"/>
+                  <field name="action_created_count"/>
+                  <field name="completed_count"/>
+                </group>
+                <group>
+                  <field name="skipped_count"/>
+                  <field name="cancelled_count"/>
+                  <field name="overdue_unit_count"/>
+                  <field name="maintenance_history_count"/>
+                </group>
+              </group>
+            </page>
+            <page string="Execution &amp; Risk">
+              <group>
+                <group string="Generated Work">
+                  <field name="repair_order_count"/>
+                  <field name="tickler_count"/>
+                  <field name="workshop_order_count"/>
+                  <field name="open_workshop_order_count"/>
+                </group>
+                <group string="Cross-domain Signals">
+                  <field name="alert_count"/>
+                  <field name="open_alert_count"/>
+                  <field name="ai_prediction_count"/>
+                  <field name="critical_ai_prediction_count"/>
+                  <field name="integration_event_count"/>
+                </group>
+              </group>
+            </page>
+            <page string="Review Note">
+              <field name="note"/>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_maintenance_recall_checkpoints" model="ir.actions.act_window">
+    <field name="name">Maintenance Recall Checkpoints</field>
+    <field name="res_model">fleetone.maintenance.recall.checkpoint</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_maintenance_recall_checkpoint_search"/>
+  </record>
+</odoo>

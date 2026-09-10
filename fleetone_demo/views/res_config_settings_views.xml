@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="res_config_settings_view_fleetone_demo" model="ir.ui.view">
+    <field name="name">res.config.settings.view.fleetone.demo</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="fleetone_base.res_config_settings_view_form_fleetone"/>
+    <field name="arch" type="xml">
+      <!--
+        FleetOne Configuration -> Settings opens the canonical fleetone_base
+        Settings app.  Keep Demo Safety inside that existing app so the
+        operator does not need a second/sibling Settings application.
+      -->
+      <xpath expr="//app[@name='fleetone']" position="inside">
+        <block title="NON-PRODUCTION Demo Safety" groups="base.group_system">
+          <setting id="fleetone_demo_allow_generation_setting"
+                   string="Enable Demo Generation"
+                   help="Default False. Allows controlled FleetOne Demo dataset generation only.">
+            <field name="fleetone_demo_allow_generation"/>
+          </setting>
+          <setting id="fleetone_demo_allow_destructive_setting"
+                   string="Enable Demo Reset / Rebuild"
+                   help="Default False. Destructive actions additionally require explicit Demo Manager membership.">
+            <field name="fleetone_demo_allow_destructive_actions"/>
+          </setting>
+        </block>
+      </xpath>
+    </field>
+  </record>
+</odoo>
+
+
+
+
+
+
+

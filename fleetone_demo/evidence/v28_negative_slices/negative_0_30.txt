@@ -1,0 +1,34 @@
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 0:30 of 154
+DIGIT_BACKUP: PASS — FAIL: Digit-prefixed backup forbidden: 0_backup.py
+CORE247_DEPENDENCY: PASS — FAIL: Core247 dependency forbidden
+OFFICIAL_40_LOSS: PASS — FAIL: Manifest must consume all official FleetOne #1-#40
+SUPPLEMENTAL_HARD_DEPENDENCY: PASS — FAIL: Supplemental maintenance recall must remain optional
+LEGACY_SQL_CONSTRAINT: PASS — FAIL: Forbidden production token: _sql_constraints
+SAFE_EVAL: PASS — FAIL: Forbidden production token: safe_eval(
+DYNAMIC_REGISTRY_DISPATCH: PASS — FAIL: Unsafe dynamic/transaction token: env[row.model_name]
+PRIVATE_AI_TOKEN: PASS — FAIL: Predecessor-private token import/usage forbidden: _AI_INTERNAL_TOKEN
+MANUAL_COMMIT: PASS — FAIL: Unsafe dynamic/transaction token: .commit(
+PHASE7_SAVEPOINT_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_operation_runtime_phase25.py :: with self.env.cr.savepoint():
+FOUNDATION_BOOTSTRAP_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_foundation_service.py :: def bootstrap_for_quick
+FOUNDATION_BINDING_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_foundation_service.py :: def assert_dataset_binding
+FOUNDATION_STOCK_WAREHOUSE_BOOTSTRAP_LOSS: PASS — FAIL: Reusable Foundation Stock warehouse bootstrap contract missing
+FOUNDATION_STOCK_WAREHOUSE_OWNER_API_LOSS: PASS — FAIL: Foundation must create Stock warehouse through standard owner API
+FOUNDATION_STOCK_WAREHOUSE_ANCHOR_LOSS: PASS — FAIL: Reusable Foundation Stock warehouse anchor missing
+FOUNDATION_STOCK_WAREHOUSE_VALIDATION_LOSS: PASS — FAIL: Foundation Stock warehouse validation contract missing
+SOURCE_COMPAT_STOCK_WAREHOUSE_FIELD_LOSS: PASS — FAIL: Source Compatibility must preflight standard Stock warehouse field contract
+QUICK_PRODUCT_LEGACY_PURCHASE_UOM_FIELD: PASS — FAIL: Odoo 19 removed product purchase-UoM field uom_po_id; Quick Product payload must use uom_id only
+SOURCE_COMPAT_PRODUCT_FIELD_LOSS: PASS — FAIL: Source Compatibility must preflight standard Odoo 19 Product field contract
+QUICK_TIRE_DEFINITION_SIZE_LOSS: PASS — FAIL: Quick Tire Definition required semantic payload contract incomplete
+QUICK_TIRE_DEFINITION_REQUIRED_SELECTION_LOSS: PASS — FAIL: Quick Tire Definition required semantic payload contract incomplete
+SOURCE_COMPAT_TIRE_DEFINITION_FIELD_LOSS: PASS — FAIL: Source Compatibility must preflight FleetOne Tire Definition required field contract
+SOURCE_COMPAT_TIRE_REQUIREDNESS_LOSS: PASS — FAIL: Source Compatibility must verify Tire Definition requiredness contract
+SOURCE_COMPAT_TIRE_SELECTION_LOSS: PASS — FAIL: Source Compatibility must verify Quick Tire Definition selection values
+REGISTRY_REBIND_TOKEN_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_registry_rebind_phase25.py :: _REBIND_TOKEN = object()
+REGISTER_EXACT_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_registry_rebind_phase25.py :: def register_exact
+REBUILD_GENERATE_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_rebuild_service_phase25.py :: dataset.action_generate()
+REBUILD_VALIDATE_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_rebuild_service_phase25.py :: dataset.action_validate_dataset()
+E4_RESERVED_REGISTER_COLLISION: PASS — FAIL: E4 exact registry helper contract missing
+E4_REGISTRY_HELPER_LOSS: PASS — FAIL: E4 exact registry helper contract missing
+NEGATIVE_FAILURE_CLASSES_SLICE: 30
+NEGATIVE_GUARDRAIL_VALIDATION: PASS

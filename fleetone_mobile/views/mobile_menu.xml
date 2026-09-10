@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_mobile_pwa" model="ir.actions.act_url">
+    <field name="name">Open FleetOne Mobile</field>
+    <field name="url">/fleetone/mobile/app</field>
+    <field name="target">self</field>
+  </record>
+  <menuitem id="menu_fleetone_mobile_root" name="Mobile Operations" parent="fleetone_base.menu_fleetone_root" sequence="390" groups="fleetone_mobile.group_fleetone_mobile_user"/>
+  <menuitem id="menu_mobile_pwa" name="Open Mobile App" parent="menu_fleetone_mobile_root" action="action_mobile_pwa" sequence="5"/>
+  <menuitem id="menu_mobile_devices" name="Trusted Devices" parent="menu_fleetone_mobile_root" action="action_mobile_device" sequence="10"/>
+  <menuitem id="menu_mobile_sessions" name="Sessions" parent="menu_fleetone_mobile_root" action="action_mobile_session" sequence="20" groups="fleetone_mobile.group_fleetone_mobile_supervisor,fleetone_mobile.group_fleetone_mobile_auditor"/>
+  <menuitem id="menu_mobile_sync" name="Offline Sync" parent="menu_fleetone_mobile_root" action="action_mobile_sync" sequence="30"/>
+  <menuitem id="menu_mobile_inbox" name="Mobile Inbox" parent="menu_fleetone_mobile_root" action="action_mobile_push" sequence="40"/>
+  <menuitem id="menu_mobile_media" name="Media Evidence" parent="menu_fleetone_mobile_root" action="action_mobile_media" sequence="50"/>
+  <menuitem id="menu_mobile_gps" name="GPS Evidence" parent="menu_fleetone_mobile_root" action="action_mobile_gps" sequence="60"/>
+  <menuitem id="menu_mobile_settings" name="Settings" parent="menu_fleetone_mobile_root" action="fleetone_base.action_fleetone_settings" sequence="90" groups="fleetone_mobile.group_fleetone_mobile_manager"/>
+</odoo>

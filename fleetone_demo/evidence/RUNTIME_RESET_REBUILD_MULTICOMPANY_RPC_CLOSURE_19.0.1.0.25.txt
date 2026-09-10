@@ -1,0 +1,48 @@
+FLEETONE_DEMO_RUNTIME_RESET_REBUILD_MULTICOMPANY_RPC_CLOSURE
+VERSION: 19.0.1.0.25
+AUTHORITATIVE_SOURCE: fleetone(20260908-020238).md
+AUTHORITATIVE_SOURCE_SHA256: 2aa34942a6053ee7b0352da04a0ea860e82ccefd3e5af95e001b6842a7930eb3
+MASTER_PROMPT: FleetOne_MasterPrompt_DemoDataset_V2_REVISED(20260908-020231).md
+MASTER_PROMPT_SHA256: fa902d03ced33b53caae6371ac23cfadc825e181ceb8fc3dae42c96989c84a5b
+
+USER_RUNTIME_EVIDENCE
+- fleetone_demo 19.0.1.0.24 upgrade: PASS (user reported)
+- Source Compatibility Quick: previously PASS
+- Generate Quick: previously PASS
+- Validate Quick: previously PASS / Ready / FAIL=0
+- Reset Preview continuation v24: FAIL before deletion
+- Earliest exact error: stock.warehouse read denied by Warehouse multi-company for NLD Main Parts & Operations Warehouse, company PT Nusantara Logistics Demo.
+
+FULL-PATH ROOT CAUSE FAMILY
+1. Reset Preview called Demo/Foundation ownership proof before activate_for_dataset().
+2. Reset execution had the same pre-scope ownership ordering.
+3. Rebuild had the same pre-scope ownership ordering.
+4. Quick Foundation ownership proof validates retained FND-STOCK-WAREHOUSE, so the wrong browser company triggers standard Stock multi-company rules.
+5. Scoped recordsets alone do not preserve context across later modal web RPCs.
+6. v24 Reset Preview action did not materialize its real preview server-side; later wizard flow could become the first company-sensitive materialization.
+
+19.0.1.0.25 CLOSURE
+- activate_for_dataset() now builds explicit dual-company allowed_company_ids: Demo Company first + Dataset control company, plus only already-authorized enabled companies.
+- Both required companies must already belong to the current user's normal Allowed Companies.
+- No sudo and no acceptance-time company enrollment.
+- Reset Preview / Reset / Rebuild scope before Foundation ownership proof.
+- Reset Preview and confirmation are materialized server-side with exact res_id.
+- Preview/confirmation/refresh/return actions carry explicit allowed_company_ids across RPC boundaries.
+- Confirmation default_get remains a compatibility fallback but scopes before preview build.
+
+FROZEN CONTRACTS
+- Phase25E4 generator: unchanged
+- Phase25E5 generator: unchanged
+- Quick Master generator: unchanged
+- Profile generator: unchanged
+- 8 explicit deterministic sequence-independent business identities: unchanged
+- Quick exact ownership: 55 = 48 created + 7 side effects
+- Quick references: 19
+- fixed reset adapters / clean-reset handoff / +1 binding revision: unchanged
+- predecessor FleetOne addons modified: 0
+
+RUNTIME_19_0_1_0_25_RESET_PREVIEW: NOT_RUN
+RUNTIME_19_0_1_0_25_RESET: NOT_RUN
+RUNTIME_19_0_1_0_25_REBUILD: NOT_RUN
+
+

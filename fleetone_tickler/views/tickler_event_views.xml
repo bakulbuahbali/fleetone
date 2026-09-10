@@ -24,3 +24,4 @@
     <record id="action_fleetone_tickler_events" model="ir.actions.act_window"><field name="name">Tickler History</field><field name="res_model">fleetone.tickler.event</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_fleetone_tickler_event_search"/></record>
 </odoo>
 
+

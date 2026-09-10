@@ -1,180 +1,54 @@
-# FleetOne – Urutan Pengembangan Addon (Odoo 19 CE)
+# FleetOne Mobile — Odoo 19 Community
 
-Dokumen ini mendefinisikan **urutan pengembangan 40 addon FleetOne** secara kronologis,
-berdasarkan **dependensi teknis dan logika bisnis** antar modul.
+`fleetone_mobile` is addon **#39** in the authoritative FleetOne order. It is the secure
+field/mobile/PWA boundary for drivers, technicians and supervisors, above completed
+predecessors #1–#38 and below `fleetone_ai_predictive` #40. It never depends on #40.
 
-Urutan ini dirancang agar:
-- Instalasi addon berjalan **tanpa konflik dependensi**
-- Fondasi data kuat sebelum modul operasional dibangun
-- Modul analitik, integrasi, dan AI berada di lapisan akhir
-- Cocok untuk **project enterprise berskala besar**
+## Business scope
 
----
+The addon owns trusted Mobile Device registration, revocable signed Sessions,
+idempotent Offline Sync evidence, Mobile Inbox evidence, Media evidence and GPS/heartbeat
+evidence. It does **not** become the lifecycle owner of Assignment, Trip, Workshop,
+Meter, Fuel, Alerts, Tracker, Unit or Driver.
 
-## 1. Fondasi Inti (Core Foundation)
+Field operations call the secured predecessor service/action methods. A Mobile role alone
+never grants a Trip, Workshop, Fuel, Meter or Alerts role. Bearer authorization re-enters
+Odoo as the paired real `res.users` record, so predecessor ACLs, record rules and backend
+action guards remain authoritative.
 
-1. **fleetone_base**  
-   Fondasi seluruh sistem FleetOne.  
-   Berisi master reference, mixin, sequence, company context, dan common utilities.
+The dispatcher is a fixed 13-operation whitelist: Assignment Start/Hold/Resume; Trip
+Inspection Post/Start/Complete; Workshop Start/Pause/Complete; Meter Reading; Fuel Draft;
+Alert Acknowledge/Resolve. There is no arbitrary model/method RPC, `safe_eval`, dynamic
+`getattr`, textual-domain execution or client-defined Python.
 
-2. **fleetone_security**  
-   Manajemen user, grup keamanan, hak akses, rule, dan audit dasar.
+## Compatibility preservation
 
-3. **fleetone_vendor**  
-   Master vendor, customer, terms, dan tax reference.
+The active original `fleetone.tracker.unit._prepare_mobile_bridge_payload()` is preserved
+exactly with all eight original keys. The historical Mobile ACL XML ID is retained on a
+real Mobile model. Every digit-prefixed basename is excluded. Legacy `_sql_constraints`
+is forbidden; Odoo 19 `models.Constraint` is used for Mobile-owned uniqueness constraints.
 
-4. **fleetone_cost**  
-   Klasifikasi biaya dan cost code untuk seluruh modul operasional.
+Exact owner reconciliation includes Trip Inspection values `pretrip/posttrip`, Trip
+Inspection field `comment`, Meter source `api`, and an explicit FleetOne Driver → linked
+`hr.employee` bridge for Fuel Drafts. Mobile refuses Fuel `pump_import`, which remains an
+Integration/Fuel owner workflow.
 
----
+## PWA and security
 
-## 2. Master Armada & SDM
+The package includes a PWA shell/service worker for pairing, workspace bootstrap,
+Inbox and trusted-session use. Raw access/refresh tokens are not persisted in Odoo and
+are stored only in browser `sessionStorage`; Device UUID is non-secret browser identity.
+Pairing uses an assigned user, expiring one-time code, Device UUID hash, custom header and
+same-origin guard. Refresh rotates credentials without extending the absolute refresh
+Session expiry.
 
-5. **fleetone_vehicle**  
-   Master kendaraan / unit armada, spesifikasi, status, dan lifecycle dasar.
+## Validation boundary
 
-6. **fleetone_component**  
-   Komponen utama kendaraan (engine, transmission, axle, dll).
+The package includes deterministic source validation, latest-predecessor validation,
+35-class negative mutation testing and 46 prepared Odoo test methods. Prepared tests are
+not claimed as executed against the user's Windows Odoo service/database. Fresh install,
+upgrade, HTTP/PWA, role matrix and workflow acceptance remain separate runtime gates.
 
-7. **fleetone_driver**  
-   Master pengemudi / pegawai operasional armada.
+## Odoo 19 runtime repair 19.0.2.0.1
 
-8. **fleetone_license_cert**  
-   Lisensi dan sertifikasi pengemudi (SIM, medical check, drug test).
-
-9. **fleetone_license**  
-   Lisensi dan perizinan kendaraan (STNK, fuel permit, pajak jalan).
-
-10. **fleetone_documents**  
-    Dokumen digital kendaraan dan driver (PDF, kontrak, polis).
-
----
-
-## 3. Tracking & Metering
-
-11. **fleetone_tracker**  
-    Tracking lokasi unit dan histori perpindahan.
-
-12. **fleetone_meter**  
-    Odometer, hour-meter, penggantian meter, dan histori meter.
-
----
-
-## 4. Inventory & Logistik
-
-13. **fleetone_inventory**  
-    Inventori sparepart multi lokasi dan multi gudang.
-
-14. **fleetone_fluid**  
-    Catatan konsumsi cairan (oli, coolant, hydraulic) dan validasi model.
-
-15. **fleetone_fuel**  
-    Manajemen BBM, tank, pompa, MPG/GPH, dan anomali konsumsi.
-
-16. **fleetone_transfer**  
-    Transfer inventory antar lokasi.
-
-17. **fleetone_supplies**  
-    Pengeluaran barang langsung ke pegawai (non repair).
-
-18. **fleetone_purchase**  
-    Pembelian sparepart dan supplies dari vendor.
-
-19. **fleetone_tire**  
-    Manajemen ban: inventory, posisi ban, flat, dan retread.
-
----
-
-## 5. Maintenance & Workshop
-
-20. **fleetone_pm**  
-    Preventive Maintenance: PM Group, Schedule, Due PM.
-
-21. **fleetone_tickler**  
-    Temuan inspeksi dan pekerjaan non-urgent.
-
-22. **fleetone_repair**  
-    Repair Order internal & eksternal, parts, labor, vendor cost.
-
-23. **fleetone_workshop**  
-    Manajemen bengkel internal, teknisi, kapasitas kerja.
-
-24. **fleetone_maintenance_history**  
-    Histori lengkap perawatan kendaraan.
-
-25. **fleetone_recall**  
-    Kampanye recall massal dan pembuatan RO/Tickler otomatis.
-
----
-
-## 6. Operasional Lapangan
-
-26. **fleetone_assignment**  
-    Penugasan kendaraan dan driver.
-
-27. **fleetone_trip**  
-    Perjalanan, rute, waktu tempuh, dan biaya perjalanan.
-
----
-
-## 7. SDM & Asset Pendukung
-
-28. **fleetone_payroll_time**  
-    Waktu kerja, payroll reference, dan produktivitas.
-
-29. **fleetone_violation**  
-    Pelanggaran lalu lintas dan sanksi driver.
-
-30. **fleetone_tool_inventory**  
-    Inventaris alat kerja dengan serial number.
-
-31. **fleetone_tool**  
-    Assignment tool & toolkit ke driver atau vehicle.
-
----
-
-## 8. Governance & Compliance
-
-32. **fleetone_contract**  
-    Kontrak operasional, sewa kendaraan, dan SLA.
-
-33. **fleetone_insurance**  
-    Polis asuransi dan klaim kendaraan.
-
-34. **fleetone_compliance**  
-    Kepatuhan regulasi (license, insurance, PM, repair).
-
----
-
-## 9. Monitoring, Analitik & Integrasi
-
-35. **fleetone_alerts**  
-    Reminder & notifikasi otomatis (PM, license, anomaly).
-
-36. **fleetone_reporting**  
-    Laporan enterprise lintas modul.
-
-37. **fleetone_dashboard**  
-    Dashboard KPI dan visualisasi performa armada.
-
-38. **fleetone_integration**  
-    API & webhooks (GPS, IoT, ERP, eksternal system).
-
-39. **fleetone_mobile**  
-    Akses mobile untuk driver, teknisi, dan supervisor.
-
-40. **fleetone_ai_predictive**  
-    Analitik prediktif: estimasi kerusakan & rekomendasi maintenance.
-
----
-
-## Catatan Penting
-
-- Urutan ini **WAJIB** diikuti untuk development dan install addon
-- Setiap addon hanya boleh depend ke addon **di atasnya**
-- Modul AI dan Mobile adalah **lapisan terakhir**
-- Cocok untuk **FleetOne sebagai Enterprise Fleet Management System**
-
----
-
-© FleetOne Project – Enterprise Fleet Management on Odoo
+Odoo 19 removed `get_module_resource` from `odoo.modules.module`. FleetOne Mobile now reads its service-worker and web-manifest text assets through `odoo.tools.file_open`, preserving the same public PWA routes and headers while remaining addons-path aware on Windows and POSIX deployments.

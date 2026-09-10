@@ -1,0 +1,16 @@
+FLEETONE_DEMO_ODOO19_IR_UI_MENU_GROUP_FIELD_CLOSURE
+VERSION: 19.0.1.0.24
+AUTHORITATIVE_SOURCE: fleetone(20260908-010622).md
+RUNTIME_EVIDENCE: Odoo 19.0.20251214 rejected ir.ui.menu field groups_id during v23 upgrade.
+CORRECTION: views/demo_menu.xml uses group_ids.
+PREPARED_RUNTIME_TEST: menu.group_ids.
+STATIC_HARD_GATE: groups_id forbidden; group_ids required on dedicated root.
+FULL_COMPOSITE_MENU_AUDIT: fleetone_demo/views/demo_menu.xml was the only supplied ir.ui.menu record using groups_id.
+QUICK_BUSINESS_PATH_MUTATED: NO
+PREDECESSOR_ADDONS_MUTATED: 0
+ODOO_RUNTIME_19_0_1_0_24: NOT_RUN
+NEGATIVE_MUTATION_XML_FIELD: REJECTED/PASS
+NEGATIVE_MUTATION_RUNTIME_TEST_FIELD: REJECTED/PASS
+NEGATIVE_FAILURE_CLASSES_TOTAL: 129/129 PASS
+
+

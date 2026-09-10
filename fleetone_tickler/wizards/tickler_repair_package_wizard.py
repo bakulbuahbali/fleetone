@@ -94,3 +94,4 @@ class FleetOneTicklerRepairPackageWizardLine(models.TransientModel):
             "target": "current",
         }
 
+

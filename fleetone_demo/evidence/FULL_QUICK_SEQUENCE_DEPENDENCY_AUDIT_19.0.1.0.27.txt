@@ -1,0 +1,31 @@
+FLEETONE_DEMO_V27_FULL_QUICK_SEQUENCE_DEPENDENCY_AUDIT
+TECHNICAL_TRUTH: fleetone(20260909-041940).md
+TECHNICAL_TRUTH_SHA256: 6498d9d0a9a42fd7df753422d2df21f6e7ee9dee3a0b045048ffa128f148abd8
+AUDIT_SCOPE: all 15 Phase25E4 prerequisite buckets as one runtime contract
+
+BUCKET AUDIT
+1. inventory_master_vals -> fleetone.inventory.master -> no sequence-backed business identity in owner source -> explicit composite uniqueness, NOT sequence-sensitive
+2. fuel_ticket_vals -> fleetone.fuel.ticket -> owner create uses ir.sequence fleetone.fuel.ticket when name == New -> EXPLICIT NLD-Q-FUEL-01/02
+3. fluid_ticket_vals -> fleetone.fluid.ticket -> owner create uses ir.sequence fleetone.fluid.ticket when name == New -> EXPLICIT NLD-Q-FLUID-01
+4. transfer_vals -> fleetone.inventory.transfer -> inherits fleetone.inventory.document.mixin; _inventory_sequence_code=fleetone.inventory.transfer -> EXPLICIT NLD-Q-TRF-01
+5. supplies_vals -> fleetone.supplies.tx -> inherits fleetone.inventory.document.mixin; _inventory_sequence_code=fleetone.supplies.tx -> EXPLICIT NLD-Q-SUP-01
+6. purchase_order_vals -> purchase.order -> standard Odoo Purchase name fallback is sequence-backed -> EXPLICIT NLD-Q-RFQ-01
+7. purchase_line_vals -> purchase.order.line -> no sequence-backed document identity; name is business description -> NOT sequence-sensitive
+8. tire_vals -> fleetone.tire -> owner create uses ir.sequence fleetone.tire.code when tire_id == New -> EXPLICIT NLDQTIRE000001..000004
+9. pm_schedule_vals -> fleetone.vehicle.pm.schedule -> name is computed from source fields, not sequence-backed -> NOT sequence-sensitive
+10. workshop_site_vals -> fleetone.workshop.site -> name/code are required explicit fields; no sequence fallback -> NOT sequence-sensitive
+11. tickler_vals -> fleetone.vehicle.tickler -> owner code fallback uses fleetone.tickler sequence -> EXPLICIT NLD-Q-TICK-01
+12. tool_inventory_vals -> fleetone.tool.inventory -> owner code fallback uses fleetone.tool.inventory sequence -> EXPLICIT NLD-Q-TOOL-01/02
+13. tool_assignment_vals -> fleetone.tool.assignment -> owner name fallback uses fleetone.tool.assignment sequence -> EXPLICIT NLD-Q-TA-01
+14. assignment_vals -> fleetone.assignment -> owner name fallback uses fleetone.assignment sequence -> EXPLICIT NLD-Q-ASG-01
+15. trip_vals -> fleetone.trip -> owner name fallback uses fleetone.trip sequence -> EXPLICIT NLD-Q-TRIP-01
+
+SEQUENCE_SENSITIVE_BUCKETS: 11/11
+SEQUENCE_SENSITIVE_DIRECT_RECORDS: 16
+NON_SEQUENCE_BUCKETS: 4/4
+TOTAL_E4_BUCKETS: 15/15
+PACKAGING_ARITHMETIC_CORRECTION: previous prose label 17 was corrected to the mathematically exact 16; no E4 cardinality changed.
+MUTABLE_PRODUCTION_SEQUENCE_DEPENDENCY_FOR_QUICK_SEMANTIC_IDENTITIES: 0
+PRODUCTION_SEQUENCE_MUTATION_BY_FLEETONE_DEMO: 0
+RESULT: PASS
+ODOO_RUNTIME: NOT_RUN

@@ -1,0 +1,43 @@
+FLEETONE_DEMO_BYTE_PRESERVATION_19.0.1.0.18_TO_19.0.1.0.19
+BASELINE: extracted user-supplied/latest 19.0.1.0.18 source
+TARGET: 19.0.1.0.19
+PURPOSE: post-Generate Quick acceptance-path closure
+FROZEN_GENERATION_FILES_BYTE_IDENTICAL:
+- models/demo_master_generator_phase24b.py
+- models/demo_quick_composite_phase25e5.py
+- models/demo_quick_transaction_phase25e4.py
+- models/demo_operation_runtime_phase25.py
+NO_PREDECESSOR_ADDON_MODIFICATION: YES
+MODIFIED_OR_ADDED_FILES_BEFORE_DOCUMENTATION_REFRESH:
+- Files /mnt/data/fleetone_demo_latest_extract/CHANGELOG.md and /mnt/data/fleetone_demo_v19_work/CHANGELOG.md differ
+- Files /mnt/data/fleetone_demo_latest_extract/CODEX_REPORT.md and /mnt/data/fleetone_demo_v19_work/CODEX_REPORT.md differ
+- Files /mnt/data/fleetone_demo_latest_extract/README.md and /mnt/data/fleetone_demo_v19_work/README.md differ
+- Files /mnt/data/fleetone_demo_latest_extract/SECURITY.md and /mnt/data/fleetone_demo_v19_work/SECURITY.md differ
+- Files /mnt/data/fleetone_demo_latest_extract/__manifest__.py and /mnt/data/fleetone_demo_v19_work/__manifest__.py differ
+- Files /mnt/data/fleetone_demo_latest_extract/docs/FLEETONE_DEMO_OWNERSHIP_RESET_MATRIX.md and /mnt/data/fleetone_demo_v19_work/docs/FLEETONE_DEMO_OWNERSHIP_RESET_MATRIX.md differ
+- Files /mnt/data/fleetone_demo_latest_extract/docs/FLEETONE_DEMO_OWNERSHIP_RESET_POLICY_MATRIX.md and /mnt/data/fleetone_demo_v19_work/docs/FLEETONE_DEMO_OWNERSHIP_RESET_POLICY_MATRIX.md differ
+- Files /mnt/data/fleetone_demo_latest_extract/docs/FLEETONE_DEMO_RESET_REBUILD_SAFETY_MATRIX.md and /mnt/data/fleetone_demo_v19_work/docs/FLEETONE_DEMO_RESET_REBUILD_SAFETY_MATRIX.md differ
+- Files /mnt/data/fleetone_demo_latest_extract/docs/FLEETONE_DEMO_RUNTIME_ACCEPTANCE.md and /mnt/data/fleetone_demo_v19_work/docs/FLEETONE_DEMO_RUNTIME_ACCEPTANCE.md differ
+- Files /mnt/data/fleetone_demo_latest_extract/docs/FLEETONE_DEMO_SIDE_EFFECT_SAFETY_MATRIX.md and /mnt/data/fleetone_demo_v19_work/docs/FLEETONE_DEMO_SIDE_EFFECT_SAFETY_MATRIX.md differ
+- Files /mnt/data/fleetone_demo_latest_extract/docs/FLEETONE_DEMO_SOURCE_COMPATIBILITY_MATRIX.md and /mnt/data/fleetone_demo_v19_work/docs/FLEETONE_DEMO_SOURCE_COMPATIBILITY_MATRIX.md differ
+- Files /mnt/data/fleetone_demo_latest_extract/evidence/LATEST_SOURCE_RECONCILIATION.txt and /mnt/data/fleetone_demo_v19_work/evidence/LATEST_SOURCE_RECONCILIATION.txt differ
+- Only in /mnt/data/fleetone_demo_v19_work/evidence: QUICK_ACCEPTANCE_PATH_CLOSURE_19.0.1.0.19.txt
+- Files /mnt/data/fleetone_demo_latest_extract/models/__init__.py and /mnt/data/fleetone_demo_v19_work/models/__init__.py differ
+- Files /mnt/data/fleetone_demo_latest_extract/models/demo_company_scope.py and /mnt/data/fleetone_demo_v19_work/models/demo_company_scope.py differ
+- Files /mnt/data/fleetone_demo_latest_extract/models/demo_compatibility_service.py and /mnt/data/fleetone_demo_v19_work/models/demo_compatibility_service.py differ
+- Files /mnt/data/fleetone_demo_latest_extract/models/demo_enterprise_profile.py and /mnt/data/fleetone_demo_v19_work/models/demo_enterprise_profile.py differ
+- Files /mnt/data/fleetone_demo_latest_extract/models/demo_foundation_service.py and /mnt/data/fleetone_demo_v19_work/models/demo_foundation_service.py differ
+- Only in /mnt/data/fleetone_demo_v19_work/models: demo_quick_acceptance_contract.py
+- Files /mnt/data/fleetone_demo_latest_extract/models/demo_quick_transaction_reset_phase25e4.py and /mnt/data/fleetone_demo_v19_work/models/demo_quick_transaction_reset_phase25e4.py differ
+- Files /mnt/data/fleetone_demo_latest_extract/models/demo_rebuild_service_phase25.py and /mnt/data/fleetone_demo_v19_work/models/demo_rebuild_service_phase25.py differ
+- Files /mnt/data/fleetone_demo_latest_extract/models/demo_reset_preview_terminal_phase25.py and /mnt/data/fleetone_demo_v19_work/models/demo_reset_preview_terminal_phase25.py differ
+- Files /mnt/data/fleetone_demo_latest_extract/models/demo_reset_service_phase24b.py and /mnt/data/fleetone_demo_v19_work/models/demo_reset_service_phase24b.py differ
+- Files /mnt/data/fleetone_demo_latest_extract/models/demo_safety_phase24b.py and /mnt/data/fleetone_demo_v19_work/models/demo_safety_phase24b.py differ
+- Files /mnt/data/fleetone_demo_latest_extract/models/demo_standard_owner_reset.py and /mnt/data/fleetone_demo_v19_work/models/demo_standard_owner_reset.py differ
+- Files /mnt/data/fleetone_demo_latest_extract/models/demo_validation_service.py and /mnt/data/fleetone_demo_v19_work/models/demo_validation_service.py differ
+- Files /mnt/data/fleetone_demo_latest_extract/scripts/negative_guardrail.py and /mnt/data/fleetone_demo_v19_work/scripts/negative_guardrail.py differ
+- Files /mnt/data/fleetone_demo_latest_extract/scripts/validate_manifest.py and /mnt/data/fleetone_demo_v19_work/scripts/validate_manifest.py differ
+- Files /mnt/data/fleetone_demo_latest_extract/tests/test_demo_quick_contract.py and /mnt/data/fleetone_demo_v19_work/tests/test_demo_quick_contract.py differ
+
+
+

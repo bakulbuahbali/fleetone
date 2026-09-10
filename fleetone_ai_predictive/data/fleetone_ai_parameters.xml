@@ -1,0 +1,1 @@
+<odoo><data noupdate="1"><record id="param_ai_auto_score" model="ir.config_parameter"><field name="key">fleetone_ai.auto_score</field><field name="value">True</field></record><record id="param_ai_batch_limit" model="ir.config_parameter"><field name="key">fleetone_ai.batch_limit</field><field name="value">500</field></record></data></odoo>

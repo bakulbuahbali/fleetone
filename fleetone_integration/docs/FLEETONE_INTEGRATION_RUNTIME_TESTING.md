@@ -3,7 +3,9 @@
 Source/static PASS is not runtime acceptance. Required Odoo 19 CE runtime checks:
 
 1. fresh install and upgrade against a real FleetOne database;
-2. open all ten Search/List/Form view sets and inherited predecessor views;
+2. confirm `fleetone.integration.channel.search` compiles and the **Failed Events** filter
+   returns Channels having `failed` or `dead_letter` Integration Events; then open all ten
+   Search/List/Form view sets and inherited predecessor views;
 3. role matrix and cross-company isolation;
 4. API Key and HMAC webhook calls including bad signature, timestamp skew, duplicate event,
    payload limit and rate limit;

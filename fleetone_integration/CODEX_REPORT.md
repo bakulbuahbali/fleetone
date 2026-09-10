@@ -5,8 +5,8 @@
 - Project: FleetOne standalone
 - Addon: `fleetone_integration` (#38)
 - Target: Odoo 19 Community
-- Version: `19.0.2.0.0`
-- Authoritative baseline: `fleetone(20260826-095415).md`, excluding every digit-prefixed basename
+- Version: `19.0.2.0.1`
+- Authoritative baseline: `fleetone(20260826-111106).md`, excluding every digit-prefixed basename
 - Functional blueprint: FleetWise Documentation Version 6
 - Direct Full Addon Build: **YES**
 - Codex executed by ChatGPT for this build: **NO**
@@ -26,6 +26,15 @@ rate/payload limits, credential redaction, exact-host HTTPS with redirect reject
 User owner security, retry/dead-letter controls, professional Odoo 19 UI and evidence reports.
 There is no arbitrary `safe_eval`, textual-domain engine, later-addon dependency or Core247
 coupling.
+
+## Runtime repair 2026-08-26 — Search View searchability
+
+The Odoo 19 activation traceback proved one Integration-owned view defect: the Channel
+`Failed Events` filter searched computed non-stored `failed_event_count`. The repaired view
+uses the equivalent relational Event-state domain (`failed` / `dead_letter`) and leaves the
+live count field non-stored. A new static searchability gate and negative mutation test make
+this failure family deterministic before the next runtime attempt. No predecessor addon,
+security rule, transport adapter, owner API, or evidence lifecycle was changed.
 
 ## Hard Gate source status
 
@@ -51,7 +60,7 @@ Final source evidence records **93 packaged source files**, including **47 Pytho
 and **1 CSV** file; **10 owned persistent models**, **4 transients**, **10 predecessor/standard
 extensions**, **44 fixed outbound adapters**, **6 fixed inbound adapters**, **107 XML IDs**, and
 **72 prepared Odoo test methods**. Deterministic predecessor validation passes **137 assertions**
-and negative guardrail validation passes **28 mutation/failure classes**.
+and negative guardrail validation passes **29 mutation/failure classes**.
 
 ORIGINAL_ACTIVE_FEATURE_LOSS: NONE
 TRACKER_UNIT_EXTERNAL_BRIDGE_PRESERVED: YES (10/10 keys)

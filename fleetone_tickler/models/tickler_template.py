@@ -86,3 +86,4 @@ class FleetOneVehicleTicklerTemplate(models.Model):
             "context": {"default_template_id": self.id},
         }
 
+

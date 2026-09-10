@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_demo_validation_search" model="ir.ui.view">
+    <field name="name">fleetone.demo.validation.line.search</field>
+    <field name="model">fleetone.demo.validation.line</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="dataset_id"/>
+        <field name="check_code"/>
+        <field name="category"/>
+        <field name="result"/>
+        <filter name="fail" string="FAIL" domain="[('result','=','fail')]"/>
+        <filter name="gap" string="GAP" domain="[('result','=','gap')]"/>
+        <filter name="warning" string="WARN" domain="[('result','=','warn')]"/>
+        <group>
+          <filter name="group_category" string="Category" context="{'group_by':'category'}"/>
+          <filter name="group_result" string="Result" context="{'group_by':'result'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="view_demo_validation_list" model="ir.ui.view">
+    <field name="name">fleetone.demo.validation.line.list</field>
+    <field name="model">fleetone.demo.validation.line</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="dataset_id"/>
+        <field name="category"/>
+        <field name="check_code"/>
+        <field name="result" widget="badge"/>
+        <field name="severity" widget="badge"/>
+        <field name="message"/>
+        <field name="created_at"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_demo_validation_form" model="ir.ui.view">
+    <field name="name">fleetone.demo.validation.line.form</field>
+    <field name="model">fleetone.demo.validation.line</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0">
+        <sheet>
+          <group>
+            <field name="dataset_id"/>
+            <field name="validation_token"/>
+            <field name="category"/>
+            <field name="check_code"/>
+            <field name="result"/>
+            <field name="severity"/>
+            <field name="created_at"/>
+          </group>
+          <group>
+            <field name="model_name"/>
+            <field name="record_id"/>
+          </group>
+          <field name="message"/>
+          <field name="suggested_action"/>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_demo_validation" model="ir.actions.act_window">
+    <field name="name">Demo Validation Evidence</field>
+    <field name="res_model">fleetone.demo.validation.line</field>
+    <field name="view_mode">list,form</field>
+  </record>
+</odoo>
+
+
+
+
+
+
+

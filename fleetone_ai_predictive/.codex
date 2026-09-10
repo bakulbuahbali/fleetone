@@ -1,0 +1,2 @@
+# FleetOne AI Predictive Codex Boundary
+Codex is a bounded implementation worker only. Architecture, ownership, security, evidence, and acceptance gates are fixed by the Enterprise Development Guardrail. Codex may not replace predecessor ownership, invent opaque ML dependencies, simplify authorization, or retry indefinitely. Any proven runtime defect family gets at most TWO bounded correction cycles using the exact earliest traceback and rerunning deterministic gates. Nested Codex is forbidden.

@@ -1,0 +1,10 @@
+{
+  "name": "FleetOne Mobile",
+  "short_name": "FleetOne",
+  "start_url": "/fleetone/mobile/app",
+  "scope": "/fleetone/mobile/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#111827",
+  "description": "Trusted FleetOne mobile workspace for authorized field operations."
+}

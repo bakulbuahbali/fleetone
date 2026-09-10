@@ -1,0 +1,12 @@
+# FleetOne Mobile Codex Boundary
+
+Codex is a bounded implementation worker only. It is not the architect, not a
+simplifier, and not an autonomous retry engine. Architecture, ownership,
+dependencies, security, API contracts, UI/UX and acceptance gates are fixed by
+the FleetOne Mobile Enterprise Development Guardrail before Codex may act.
+
+A proven Mobile-owned runtime defect family gets at most TWO bounded correction
+cycles. Each cycle must consume the earliest exact traceback/log, modify only the
+Mobile candidate, preserve predecessor contracts and security boundaries, rerun
+deterministic source gates, and stop after cycle two if the same family still
+fails. Nested Codex and indefinite retries are forbidden.

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="rule_maintenance_recall_checkpoint_company" model="ir.rule">
+    <field name="name">Maintenance Recall Checkpoint allowed companies</field>
+    <field name="model_id" ref="model_fleetone_maintenance_recall_checkpoint"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    <field name="groups" eval="[(4, ref('fleetone_recall.group_fleetone_recall_viewer'))]"/>
+  </record>
+</odoo>

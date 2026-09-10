@@ -82,7 +82,21 @@ class TestFleetOneTicklerSecurityUI(FleetOneTicklerCase):
         self.assertTrue(self.env.ref("fleetone_tickler.view_fleetone_tickler_template_search"))
         self.assertTrue(self.env.ref("fleetone_tickler.res_config_settings_view_form_inherit_fleetone_tickler"))
 
-    def test_13_search_views_use_odoo19_structure(self):
+    def test_13_manager_event_acl_is_narrow_owner_delete_bridge(self):
+        acl = self.env.ref("fleetone_tickler.access_tickler_event_manager")
+        self.assertEqual(acl.model_id.model, "fleetone.tickler.event")
+        self.assertEqual(acl.group_id, self.env.ref("fleetone_tickler.group_fleetone_tickler_manager"))
+        self.assertTrue(acl.perm_read and acl.perm_unlink)
+        self.assertFalse(acl.perm_write or acl.perm_create)
+
+        tickler = self._new_tickler()
+        event = tickler.event_ids[:1].with_user(self.manager)
+        event.check_access("unlink")
+        with self.assertRaises(AccessError):
+            event.unlink()
+        self.assertTrue(event.exists())
+
+    def test_14_search_views_use_odoo19_structure(self):
         """Odoo 19 search roots/groups do not accept legacy display attributes."""
         for xmlid in [
             "fleetone_tickler.view_fleetone_tickler_category_search",
@@ -94,3 +108,4 @@ class TestFleetOneTicklerSecurityUI(FleetOneTicklerCase):
             self.assertNotIn("<search string=", arch)
             self.assertNotIn("<group expand=", arch)
             self.assertNotIn('string="Group By"', arch)
+
