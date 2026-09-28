@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from datetime import timedelta
 from dateutil.relativedelta import relativedelta
@@ -147,3 +148,4 @@ class FleetoneReportingSchedule(models.Model):
                 "next_run_date": schedule._advance_date(schedule.next_run_date),
             })
         return True
+

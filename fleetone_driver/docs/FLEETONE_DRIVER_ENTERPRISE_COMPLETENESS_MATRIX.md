@@ -1,3 +1,4 @@
+
 # FleetOne Driver — Enterprise Completeness Matrix
 
 | Dimension | Source status | Evidence | Runtime status |
@@ -20,3 +21,4 @@
 | Production readiness | PENDING | Requires runtime + operational acceptance | NOT CLAIMED |
 
 Source/static completion is intentionally separated from Odoo registry, database, view-inheritance, permission, and workflow runtime acceptance.
+

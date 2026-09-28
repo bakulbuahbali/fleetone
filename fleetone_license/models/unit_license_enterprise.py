@@ -169,3 +169,4 @@ class FleetoneUnitLicenseEnterprise(models.Model):
                 "default_amount": self.amount,
             },
         }
+

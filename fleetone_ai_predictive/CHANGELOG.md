@@ -1,5 +1,14 @@
 # Changelog
 
+## 19.0.2.0.3
+- Closed the AI feature-source runtime contract for live/non-stored predecessor fields.
+- Tire `condition_state` and Trip `is_overdue` are now evaluated only after bounded Vehicle-scoped searches; neither is sent to SQL domains.
+- Added a shared searchability guard that permits stored fields or computed fields with explicit search adapters and fails closed on live-only SQL-domain regressions.
+- Audited Repair, PM, Fuel, Fluid, Meter, Tire, Trip, Alerts, Integration, Mobile, Component and Tracker feature sources as one family.
+- Added negative mutation coverage for searchability-guard loss and Tire/Trip SQL regressions.
+- Reuse exact immutable Feature Snapshot evidence by `(company, vehicle, feature_hash)` before create, preventing repeated scoring from colliding with the unique evidence contract.
+
+
 ## 19.0.2.0.2
 - Bounded Odoo 19 runtime repair for AI Explanation Search View validation.
 - Removed invalid `name` reference from `fleetone.ai.explanation` Search View and exposed `feature_label` instead.

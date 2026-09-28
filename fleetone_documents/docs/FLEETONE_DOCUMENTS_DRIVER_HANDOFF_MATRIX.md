@@ -16,3 +16,4 @@ All original handed-off method names are preserved:
 `_check_dates`, `_check_type_requirements`, `_compute_days_to_expire`, `_compute_display_name`, `_compute_is_expired`, `_compute_reminder_date`, `_onchange_type_id`, `_prepare_expiry_alert_payload`, `action_cancel`, `action_set_draft`, `action_set_expired`, `action_set_valid`.
 
 Actions delegate to the canonical `fleetone.document` workflow. Create/write/unlink on compatibility rows are forbidden, preventing parallel source-of-truth behavior.
+

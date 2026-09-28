@@ -21,3 +21,4 @@ Source/static validation is necessary but not sufficient. The final acceptance t
 - `ODOO_TESTS_EXECUTED: NO`
 
 If a real traceback occurs, repair only the proven root cause and scan sibling files for the same defect class. Do not redesign or simplify the addon to make a traceback disappear.
+

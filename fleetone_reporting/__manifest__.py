@@ -1,9 +1,10 @@
+
 # -*- coding: utf-8 -*-
 {
     "name": "FleetOne Reporting",
     "summary": "Enterprise cross-domain reporting, KPI snapshots, governed analytics, and exports for FleetOne.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.0.3",
     "category": "Operations/Fleet",
     "author": "FleetOne",
     "license": "LGPL-3",
@@ -48,3 +49,4 @@
         "report/reporting_report_templates.xml"
     ],
 }
+

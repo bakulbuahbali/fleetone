@@ -1,0 +1,10 @@
+
+
+FLEETONE_DEMO_SOURCE_PARSE_COMPILE
+VERSION: 19.0.3.0.23
+PYTHON_AST_PARSE: PASS (54 files)
+PYTHON_COMPILE: PASS (54 files; in-memory compile, no pycache)
+XML_PARSE: PASS (14 files)
+CSV_PARSE: PASS (1 file)
+
+

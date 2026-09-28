@@ -28,3 +28,4 @@ Addon #12 may depend on standard Odoo and completed FleetOne #1-#11 only. It mus
 ## No-loss rule
 
 A model being moved from an earlier temporary owner to `fleetone_meter` is not permission to rename/delete its persistent identity. Historical names handed off by Vehicle are deliberately restored here to protect database and cross-addon compatibility.
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -318,3 +319,4 @@ class MaintenanceRequest(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+

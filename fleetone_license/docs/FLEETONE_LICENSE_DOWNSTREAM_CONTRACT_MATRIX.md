@@ -10,3 +10,4 @@
 | reporting/dashboard/AI | Read canonical Unit-document and regulatory status records; do not create shadow license masters. |
 
 Dependencies stay one-directional. #9 does not import later addons.
+

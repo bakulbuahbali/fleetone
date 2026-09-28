@@ -100,3 +100,4 @@ class TestFleetOneLicenseSecurityUI(FleetOneLicenseCommon):
             self.env["fleetone.unit.license"]._fields["vehicle_id"].help or ""
         )
         self.assertIn("vehicle", source.lower())
+

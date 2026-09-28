@@ -35,3 +35,4 @@ now enforces this as a source hard gate.
 
 This is a source/static root-cause correction based on actual runtime evidence.
 Successful Odoo activation must still be proven by the next Windows runtime retest.
+

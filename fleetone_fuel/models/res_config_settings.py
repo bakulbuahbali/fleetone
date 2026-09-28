@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import fields, models
 
@@ -15,3 +16,4 @@ class ResConfigSettingsFuel(models.TransientModel):
     fleetone_fuel_check_vehicle_capacity = fields.Boolean(related="company_id.fleetone_fuel_check_vehicle_capacity", readonly=False)
     fleetone_fuel_import_delimiter = fields.Selection(related="company_id.fleetone_fuel_import_delimiter", readonly=False)
     fleetone_fuel_stale_review_days = fields.Integer(related="company_id.fleetone_fuel_stale_review_days", readonly=False)
+

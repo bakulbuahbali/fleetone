@@ -1,3 +1,4 @@
+
 # FleetOne Security — FleetWise V6 Parity Matrix
 
 | FleetWise V6 function | FleetOne Security mapping | Enforcement / UI | Status |
@@ -17,3 +18,4 @@
 | Security change evidence | `fleetone.security.audit.log` | Read-only list/form/search | ENTERPRISE EXTENSION |
 
 FleetWise V6 is treated as the functional target, not as a requirement to reproduce its SQL Server authentication implementation. Odoo's native identity/authentication framework remains authoritative.
+

@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 
 import re
@@ -721,3 +720,4 @@ class FleetonePermitType(models.Model):
         default.setdefault("name", _("%s (Copy)") % self.name)
         default.setdefault("code", _("%s_COPY") % self.code)
         return super().copy(default)
+

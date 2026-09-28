@@ -1,7 +1,10 @@
+
+
 #!/usr/bin/env python3
 from __future__ import annotations
 from pathlib import Path
 import os,shutil,subprocess,sys,tempfile
+from concurrent.futures import ThreadPoolExecutor
 ROOT=Path(__file__).resolve().parents[1]
 VALID='scripts/validate_manifest.py'
 def repl(p,a,b):
@@ -18,9 +21,9 @@ def run(name,mut):
   d=Path(td)/'fleetone_demo'; shutil.copytree(ROOT,d,ignore=shutil.ignore_patterns('__pycache__','*.pyc','SOURCE_STATIC_VALIDATION.txt','NEGATIVE_GUARDRAIL_VALIDATION.txt'))
   mut(d)
   p=subprocess.run([sys.executable,str(d/VALID)],cwd=d,text=True,capture_output=True)
-  if p.returncode==0: print('FAIL:',name,'not rejected'); raise SystemExit(1)
+  if p.returncode==0: return name,False,'not rejected'
   line=(p.stderr or p.stdout).strip().splitlines()[-1] if (p.stderr or p.stdout).strip() else 'validator rejected'
-  print(f'{name}: PASS — {line}')
+  return name,True,line
 
 def reintroduce_sibling_settings_app(d):
  p=d/'views/res_config_settings_views.xml'
@@ -65,7 +68,7 @@ cases=[
  ('E4_REGISTRY_HELPER_LOSS',lambda d:repl(d/'models/demo_quick_transaction_phase25e4.py','def _register_demo_record(self,','def removed_register_demo_record(self,')),
  ('E4_CONTRACT_VERSION_DRIFT',lambda d:repl(d/'models/demo_quick_transaction_phase25e4.py','2026.09.09.27E4','2026.BAD')),
  ('E4_BUCKET_LOSS',lambda d:repl(d/'models/demo_quick_transaction_phase25e4.py','"trip_vals":1','"trip_vals":2')),
- ('E4_FUEL_OWNER_VALIDATE_LOSS',lambda d:repl(d/'models/demo_quick_transaction_phase25e4.py','r.action_validate()','r.write({"state":"validated"})')),
+ ('E4_FUEL_OWNER_VALIDATE_LOSS',lambda d:repl(d/'models/demo_quick_transaction_phase25e4.py','record.action_validate()','record.write({"state":"validated"})')),
  ('E4_RESET_OWNER_LOSS',lambda d:repl(d/'models/demo_quick_transaction_reset_phase25e4.py','record.action_reset_to_draft()','record.write({"state":"draft"})',)),
  ('E4_TIRE_MOVE_GUARD_LOSS',lambda d:repl(d/'models/demo_quick_transaction_reset_phase25e4.py','("fleetone.tire.move", [("tire_id", "=", record.id)], "Tire Move"),','')),
  ('E5_CONTRACT_VERSION_DRIFT',lambda d:repl(d/'models/demo_quick_composite_phase25e5.py','2026.09.09.30E5','2026.BAD')),
@@ -103,7 +106,8 @@ cases=[
  ('QUICK_USER_RELATION_SEMANTIC_MAP_LOSS',lambda d:repl(d/'models/demo_quick_transaction_phase25e4.py','USER_FIELD_CONTRACTS={','USER_FIELD_CONTRACTS_REMOVED={')),
  ('QUICK_USER_IMPLIED_ROLE_CHECK_LOSS',lambda d:repl(d/'models/demo_quick_transaction_phase25e4.py','user.has_group(required_group)','required_group in user.group_ids')),
  ('QUICK_PM_HIDDEN_RESPONSIBLE_DEFAULT_REINTRODUCED',lambda d:repl(d/'models/demo_quick_composite_phase25e5.py',',"responsible_user_id":False','')),
- ('SOURCE_COMPAT_TICKLER_ROLE_VERSION_GATE_LOSS',lambda d:repl(d/'models/demo_compatibility_service.py','MINIMUM_MODULE_VERSIONS={"fleetone_tickler":"19.0.2.0.3"}','MINIMUM_MODULE_VERSIONS={}')),
+ ('SOURCE_COMPAT_READY_OWNERSHIP_LOSS',lambda d:repl(d/'models/demo_compatibility_service.py','"compatibility_message":msg,','"compatibility_message":msg,\n            "state": "ready",')),
+ ('SOURCE_COMPAT_TICKLER_ROLE_VERSION_GATE_LOSS',lambda d:repl(d/'models/demo_compatibility_service.py','MINIMUM_MODULE_VERSIONS={"fleetone_tickler":"19.0.2.0.3","fleetone_reporting":"19.0.2.0.3","fleetone_ai_predictive":"19.0.2.0.3"}','MINIMUM_MODULE_VERSIONS={"fleetone_reporting":"19.0.2.0.3","fleetone_ai_predictive":"19.0.2.0.3"}')),
  ('QUICK_PROTECTED_CHILD_RELATION_CLOSURE_LOSS',lambda d:repl(d/'models/demo_quick_acceptance_contract.py','("fleetone.tickler.event", "tickler_id", "fleetone.vehicle.tickler")','("fleetone.tickler.event", "tickler_id", "fleetone.trip")')),
  ('QUICK_PROTECTED_CHILD_SOURCE_PREFLIGHT_LOSS',lambda d:repl(d/'models/demo_quick_acceptance_contract.py','def protected_child_source_issues(self):','def removed_protected_child_source_issues(self):')),
  ('QUICK_RESET_PARENT_UNLINK_ACCESS_PREFLIGHT_LOSS',lambda d:repl(d/'models/demo_standard_owner_reset.py','record.check_access("unlink")','True  # removed exact unlink ACL check')),
@@ -126,11 +130,11 @@ cases=[
  ('ODOO19_IR_UI_MENU_LEGACY_GROUPS_ID',lambda d:repl(d/'views/demo_menu.xml','<field name="group_ids"','<field name="groups_id"')),
  ('ODOO19_IR_UI_MENU_RUNTIME_TEST_FIELD_DRIFT',lambda d:repl(d/'tests/test_demo_contracts.py','menu.group_ids','menu.groups_id')),
  ('DEMO_MENU_SYSTEM_DISCOVERABILITY_LOSS',lambda d:repl(d/'views/demo_menu.xml',"ref('base.group_system'), ref('fleetone_demo.group_demo_viewer')","ref('fleetone_demo.group_demo_viewer')")),
- ('DEMO_MENU_ANCESTOR_INDEPENDENCE_LOSS',lambda d:repl(d/'views/demo_menu.xml','<field name="parent_id" eval="False"/>','<field name="parent_id" ref="fleetone_base.menu_fleetone_configuration"/>')),
+ ('DEMO_MENU_ANCESTOR_INDEPENDENCE_LOSS',lambda d:repl(d/'views/demo_menu.xml','<field name="parent_id" ref="fleetone_base.menu_fleetone_domain_admin"/>','<field name="parent_id" ref="fleetone_base.menu_fleetone_configuration"/>')),
  ('DEMO_MENU_ROOT_ACTION_LOSS',lambda d:repl(d/'views/demo_menu.xml','<field name="action" ref="action_demo_datasets"/>','<field name="action" eval="False"/>')),
  ('DEMO_APPLICATION_ENTRY_LOSS',lambda d:repl(d/'__manifest__.py',"'application': True","'application': False")),
  ('QUICK_RESET_ACTION_LOSS',lambda d:repl(d/'models/demo_dataset.py','def action_open_reset(self):','def removed_action_open_reset(self):')),
- ('QUICK_WORKFLOW_LABEL_LOSS',lambda d:repl(d/'views/demo_dataset_views.xml','5. Reset Quick','5. Hidden Reset')),
+ ('QUICK_WORKFLOW_LABEL_LOSS',lambda d:repl(d/'views/demo_dataset_views.xml','Reset Dataset','Hidden Reset')),
  ('DESTRUCTIVE_UI_AUTHORITY_BROADENED',lambda d:repl(d/'views/demo_dataset_views.xml','groups="fleetone_demo.group_demo_manager"/>','groups="base.group_system,fleetone_demo.group_demo_manager"/>')),
  ('FLEETONE_SETTINGS_CANONICAL_APP_ANCHOR_LOSS',lambda d:repl(d/'views/res_config_settings_views.xml',"//app[@name='fleetone']",'//form')),
  ('DEMO_SETTINGS_SIBLING_APP_REINTRODUCED',reintroduce_sibling_settings_app),
@@ -139,20 +143,20 @@ cases=[
  ('GENERATION_LATCH_EXPLICIT_WRITEBACK_LOSS',lambda d:repl(d/'models/res_config_settings.py','"fleetone_demo.allow_generation",\n            "True" if self.fleetone_demo_allow_generation else "False",','"fleetone_demo.allow_generation_removed",\n            "True" if self.fleetone_demo_allow_generation else "False",')),
  ('GENERATION_LATCH_READBACK_VERIFY_LOSS',lambda d:repl(d/'models/res_config_settings.py','FleetOne Demo Generation safety latch did not persist.','FleetOne Demo Generation safety latch check removed.')),
  ('DEMO_SAFETY_BACKEND_READBACK_METHOD_LOSS',lambda d:repl(d/'models/demo_safety_phase24b.py','def generation_enabled(self):','def removed_generation_enabled(self):')),
- ('SOURCE_COMPAT_EMPTY_FAILED_RECOVERY_LOSS',lambda d:repl(d/'models/demo_compatibility_service.py','has_active_registry = bool(self.env["fleetone.demo.record"].search_count([','has_active_registry = True or bool(self.env["fleetone.demo.record"].search_count([')),
+ ('SOURCE_COMPAT_EMPTY_FAILED_RECOVERY_LOSS',lambda d:repl(d/'models/demo_compatibility_service.py','"compatibility_status":status,','"state":"ready","compatibility_status":status,')),
  ('PERMANENT_BANNER_CLARITY_LOSS',lambda d:repl(d/'views/demo_dataset_views.xml','This red banner is a permanent safety notice, not a live failure indicator.','This banner is an error.')),
  ('DEMO_CLOCK_IMPORT_LOSS',lambda d:repl(d/'models/__init__.py','from . import demo_clock\n','')),
  ('DEMO_CLOCK_MODEL_CONTRACT_LOSS',lambda d:repl(d/'models/demo_clock.py','_name = "fleetone.demo.clock"','_name = "fleetone.demo.clock.removed"')),
  ('DEMO_CLOCK_METHOD_CONTRACT_LOSS',lambda d:repl(d/'models/demo_clock.py','def for_dataset(self, dataset):','def removed_for_dataset(self, dataset):')),
  ('DEMO_CLOCK_ENV_REBIND_LOSS',lambda d:repl(d/'models/demo_clock.py','def with_env(self, env):','def removed_with_env(self, env):')),
- ('DEMO_INTERNAL_PREFLIGHT_LOSS',lambda d:repl(d/'models/demo_compatibility_service.py','INTERNAL_RUNTIME_CONTRACTS={"fleetone.demo.clock":("for_dataset",),"fleetone.demo.company.scope":("activate_for_generation","activate_for_dataset"),"fleetone.demo.deterministic.identity":("identity_fields","contract_snapshot","source_contract_issues","assert_prerequisites"),"fleetone.demo.quick.acceptance.contract":("registry_shape_issues","clean_reset_shape_issues","semantic_reset_issues","protected_child_source_issues","reset_root_source_capability_issues","reset_unlink_access_issues","runtime_reset_authority_issues","assert_rebuild_preview_shape","assert_rebuild_source_ready","capture_binding_revisions","assert_rebuild_rebound")}','INTERNAL_RUNTIME_CONTRACTS={}')),
+ ('DEMO_INTERNAL_PREFLIGHT_LOSS',lambda d:repl(d/'models/demo_compatibility_service.py','"fleetone.demo.journey.engine":("ensure_catalog","reconcile","execute_current","execute_next","execute_next_batch","generate_full","execute_key","_refresh_progress_chain")','"fleetone.demo.journey.engine.removed":("ensure_catalog",)')),
  ('DEMO_COMPANY_SCOPE_IMPORT_LOSS',lambda d:repl(d/'models/__init__.py','from . import demo_company_scope\n','')),
  ('DEMO_COMPANY_SCOPE_METHOD_LOSS',lambda d:repl(d/'models/demo_company_scope.py','def activate_for_generation(self, company):','def removed_activate_for_generation(self, company):')),
  ('DEMO_COMPANY_SCOPE_USER_ENROLLMENT_LOSS',lambda d:repl(d/'models/demo_company_scope.py','user.write({"company_ids": [(4, company.id)]})','pass  # removed user company enrollment')),
  ('DEMO_COMPANY_SCOPE_WITH_COMPANY_LOSS',lambda d:repl(d/'models/demo_company_scope.py','scoped = self.with_company(company)','scoped = self')),
  ('DEMO_COMPANY_SCOPE_SUDO_BYPASS',lambda d:repl(d/'models/demo_company_scope.py','return self.env["res.users"].browse(self.env.uid)','return self.env["res.users"].sudo().browse(self.env.uid)')),
  ('QUICK_COMPANY_SCOPE_PROPAGATION_LOSS',lambda d:repl(d/'models/demo_profile_generator.py','scope.env["fleetone.demo.quick.composite"]','self.env["fleetone.demo.quick.composite"]')),
- ('ENTERPRISE_COMPANY_SCOPE_PROPAGATION_LOSS',lambda d:repl(d/'models/demo_enterprise_profile.py','partners = service._generate_partners','partners = self._generate_partners')),
+ ('ENTERPRISE_COMPANY_SCOPE_PROPAGATION_LOSS',lambda d:repl(d/'models/demo_enterprise_profile.py','service._generate_partners','self._generate_partners')),
  ('PARTNER_AUTOCOMPLETE_IAP_FIREWALL_LOSS',lambda d:repl(d/'models/demo_safety_phase24b.py','with_context(install_demo=True).create(vals)','create(vals)')),
  ('QUICK_ACCEPTANCE_REGISTRY_SHAPE_LOSS',lambda d:repl(d/'models/demo_quick_acceptance_contract.py','"quick.tire": {"count": 4','"quick.tire": {"count": 3')),
  ('QUICK_RESET_OWNER_ROLE_PREFLIGHT_LOSS',lambda d:repl(d/'models/demo_quick_acceptance_contract.py','generator.REQUIRED_ROLES','()')),
@@ -204,19 +208,75 @@ cases=[
  ('RESET_PREVIEW_OWNER_CANCEL_SELECTION_LOSS',lambda d:repl(d/'models/demo_reset_preview_terminal_phase25.py','        ("owner_cancel_then_unlink", "Owner Cancel then Unlink"),\n','')),
  ('RESET_PREVIEW_PLANNED_ACTION_RUNTIME_GUARD_LOSS',lambda d:repl(d/'models/demo_reset_preview_terminal_phase25.py','        self._assert_planned_action_contract(specs)','        True  # removed planned-action runtime contract guard')),
  ('RESET_PREVIEW_PRODUCER_SELECTION_DRIFT',lambda d:repl(d/'models/demo_standard_owner_reset.py','"planned_action":"owner_cancel_then_unlink" if rec.state != "cancel" else "exact_unlink"','"planned_action":"owner_cancel_then_delete" if rec.state != "cancel" else "exact_unlink"')),
+ ('ENTERPRISE_QUICK_CONTEXT_DATASET_BOOTSTRAP_LOSS',lambda d:repl(d/'models/demo_journey_engine.py','foundation = foundation_service.bootstrap_for_dataset(dataset, clock)','foundation = foundation_service.bootstrap_for_quick(dataset, clock)')),
+ ('ENTERPRISE_SUPPORT_MASTER_CONTRACT_LOSS',lambda d:repl(d/'models/demo_journey_engine.py','master_service.ensure_enterprise_support_master_supplement(','master_service.resolve_quick_master_supplement(')),
+ ('ENTERPRISE_SHARED_GROUP_SLICE_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','slice_created, slice_reconciled = self._run_quick_domain_slice(dataset, domain)','created += self._run_quick_group(dataset, group)')),
+ ('ENTERPRISE_SUPPLIES_SLICE_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','"ENTERPRISE/SUPPLIES/01"','"ENTERPRISE/SUPPLIES-REMOVED/01"')),
+ ('ENTERPRISE_SLICE_RECONCILE_METHOD_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','def _reconcile_existing_quick_slice_record(','def _removed_reconcile_existing_quick_slice_record(')),
+ ('ENTERPRISE_SLICE_RECONCILE_PROVENANCE_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','def _prove_quick_slice_reconcile_ownership(','def _removed_prove_quick_slice_reconcile_ownership(')),
+ ('ENTERPRISE_SUPPLIES_RECONCILE_FIELD_POLICY_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','"supplies": ("transaction_date", "recipient_id", "source_location_id", "consumption_location_id")','"supplies": ()')),
+ ('ENTERPRISE_SLICE_SUDO_MUTATION_REINTRODUCED',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','owner_record.write(write_vals)','owner_record.sudo().write(write_vals)')),
+ ('ENTERPRISE_OWNER_LIFECYCLE_RECONCILE_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','def _prepare_quick_slice_reconcile_state(','def _removed_prepare_quick_slice_reconcile_state(')),
+ ('ENTERPRISE_FOREIGN_QUICK_VALIDATOR_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','def _validate_foreign_quick_owner_candidate(','def _removed_validate_foreign_quick_owner_candidate(')),
+ ('ENTERPRISE_FOREIGN_QUICK_SOURCE_PAYLOAD_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','source_engine._quick_context(owner_dataset)','source_engine._quick_context(dataset)')),
+ ('ENTERPRISE_FOREIGN_QUICK_PROFILE_GUARD_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','if owner_dataset.profile != "quick":','if False:')),
+ ('ENTERPRISE_ONE_TO_ONE_GROUP_SPEC_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','QUICK_GROUP_REUSE_SPECS = {','QUICK_GROUP_REUSE_SPECS_REMOVED = {')),
+ ('ENTERPRISE_ONE_TO_ONE_GROUP_ADOPTION_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','def _adopt_complete_foreign_quick_group(','def _removed_adopt_complete_foreign_quick_group(')),
+ ('ENTERPRISE_ONE_TO_ONE_COLLISION_GUARD_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','def _assert_no_unregistered_quick_group_collision(','def _removed_assert_no_unregistered_quick_group_collision(')),
+ ('ENTERPRISE_ONE_TO_ONE_ALIAS_OWNER_COUNT_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','def _quick_group_alias_owner_count(','def _removed_quick_group_alias_owner_count(')),
+ ('ENTERPRISE_ONE_TO_ONE_HEURISTIC_FALLTHROUGH',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','return group_alias_count if group_alias_count is not None else 0','return group_alias_count if group_alias_count is not None else None')),
+ ('ENTERPRISE_TIRE_BASELINE_STATE_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','"tire": "inventory",','"tire": "mounted",')),
+ ('ENTERPRISE_REPAIR_WORKSHOP_LOCATION_RESOLVER_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','def _enterprise_workshop_location(','def _removed_enterprise_workshop_location(')),
+ ('ENTERPRISE_REPAIR_EXPLICIT_LOCATION_BINDING_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','"repair_type": "inside",\n            "location_id": location.id,','"repair_type": "inside",\n            "location_id": False,')),
+ ('ENTERPRISE_WORKSHOP_DETERMINISTIC_REPAIR_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','repair = self._ensure_repair_evidence(dataset)','repair = self._find_repair_evidence(dataset)')),
+ ('ENTERPRISE_MAINTENANCE_HISTORY_BOUNDED_SYNC_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','sync_from_repair_orders(repair)','sync_from_repair_orders(self.env["fleetone.repair.order"].search([]))')),
+ ('ENTERPRISE_MAINTENANCE_FAMILY_EXACT_OWNER_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','if short in {"repair", "workshop", "maintenance_history"}:','if short in {"repair"}:')),
+ ('CROSS_DATASET_REFERENCE_RESET_GUARD_LOSS',lambda d:repl(d/'models/demo_reset_preview_terminal_phase25.py','Owned target is referenced by another active Demo Dataset','Reference ignored during reset')),
+ ('ENTERPRISE_RECALL_PM_CODE_MODEL_DRIFT',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','            "fleetone.pm.repair.code",','            "fleetone.repair.code",')),
+ ('ENTERPRISE_RECALL_GLOBAL_CODE_FALLBACK',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','vehicle = self._hero_vehicle(dataset, "E")\n        repair_code = self._recall_repair_code(dataset)\n        Recall =','vehicle = self._hero_vehicle(dataset, "E")\n        repair_code = self.env["fleetone.pm.repair.code"].search([], limit=1)\n        Recall =')),
+ ('ENTERPRISE_RECALL_SUBJECT_ONLY_OWNER_EVIDENCE',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','if short == "recall":','if False and short == "recall":')),
+ ('ENTERPRISE_RECALL_WORKFLOW_GUARD_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','if existing.state not in ("draft", "ready"):','if False:')),
+ ('ENTERPRISE_RECALL_PM_CODE_IDENTITY_GUARD_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','repair_code.code != "DEMO-PM-CHECK"','False')),
+ ('ENTERPRISE_ALERT_RULE_RESOLVER_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','def _find_alert_rule(self, dataset):','def _removed_find_alert_rule(self, dataset):')),
+ ('ENTERPRISE_ALERT_EVENT_RESOLVER_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','def _find_alert_event(self, dataset, contract=False, rule=False):','def _removed_find_alert_event(self, dataset, contract=False, rule=False):')),
+ ('ENTERPRISE_ALERT_SINGLE_SOURCE_OWNER_API_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','event = rule._evaluate_single_source(','event = rule.action_run_now(')),
+ ('ENTERPRISE_ALERT_EXACT_OWNER_COUNT_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','if short == "alerts":','if False and short == "alerts":')),
+ ('SOURCE_COMPAT_ALERT_OWNER_METHOD_LOSS',lambda d:repl(d/'models/demo_compatibility_service.py','"fleetone.alert.rule":("_evaluate_single_source","_evaluate_record")','"fleetone.alert.rule":("action_run_now",)')),
+ ('JOURNEYS_PROGRESS_ACTION_LOSS',lambda d:repl(d/'models/demo_dataset_journeys.py','def action_open_journeys_progress(self):','def removed_action_open_journeys_progress(self):')),
+ ('JOURNEYS_PROGRESS_BUTTON_LOSS',lambda d:repl(d/'views/demo_dataset_views.xml','name="action_open_journeys_progress"','name="action_open_journeys"')),
+ ('REPORTING_MINIMUM_VERSION_GATE_LOSS',lambda d:repl(d/'models/demo_compatibility_service.py','"fleetone_reporting":"19.0.2.0.3"','"fleetone_reporting":"19.0.2.0.0"')),
+ ('REPORTING_LIVE_DATE_SORT_API_LOSS',lambda d:repl(d/'models/demo_compatibility_service.py','"_assert_order_sql_safe","_sort_live_date_records"','"_assert_order_sql_safe","_sort_live_date_records_removed"')),
+ ('REPORTING_SQL_SAFETY_METHOD_GATE_LOSS',lambda d:repl(d/'models/demo_compatibility_service.py','"_assert_domain_sql_safe","_assert_order_sql_safe"','"_assert_domain_sql_safe_removed","_assert_order_sql_safe_removed"')),
+ ('REPORTING_KPI_LIVE_METHOD_GATE_LOSS',lambda d:repl(d/'models/demo_compatibility_service.py','"_assert_kpi_domain_sql_safe","_count_live"','"_assert_kpi_domain_sql_safe_removed","_count_live_removed"')),
+ ('AI_PREDICTIVE_MINIMUM_VERSION_GATE_LOSS',lambda d:repl(d/'models/demo_compatibility_service.py','"fleetone_ai_predictive":"19.0.2.0.3"','"fleetone_ai_predictive":"19.0.2.0.2"')),
+ ('AI_FEATURE_OWNER_METHOD_PREFLIGHT_LOSS',lambda d:repl(d/'models/demo_compatibility_service.py','"fleetone.ai.service":("build_feature_snapshot","score_vehicle","_feature_assert_searchable_domain","_feature_count_searchable","_feature_count_live")','"fleetone.ai.service":("build_feature_snapshot","score_vehicle")')),
+ ('FINAL_VALIDATION_RETRY_CONTEXT_LOSS',lambda d:repl(d/'models/demo_journey_engine.py','self.with_context(_fleetone_demo_final_post_execution=True)','self.with_context(_fleetone_demo_final_post_execution=False)')),
+ ('FINAL_L1_L8_REVALIDATION_LOSS',lambda d:repl(d/'models/demo_validation_service.py','def _check_journey_and_reporting_readiness(self, dataset, token):','def removed_check_journey_and_reporting_readiness(self, dataset, token):')),
+ ('REPORTING_GATE_CONTRACT_FAMILY_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','REPORTING_GATE_CONTRACTS = {','REPORTING_GATE_CONTRACTS_REMOVED = {')),
+ ('REPORTING_L5_CROSS_DOMAIN_DENSITY_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','"unit_overview", "driver_overview", "inventory", "tire",','"cost_analytics",')),
+ ('REPORTING_L7_COMPLIANCE_CROSS_DOMAIN_DENSITY_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','"compliance", "vehicle_license", "driver_credential", "documents",','"compliance",')),
+ ('REPORTING_L7_GOVERNANCE_SUMMARY_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','"insurance_policy", "contract", "violation", "alerts",\n                "unit_overview", "driver_overview",','"insurance_policy", "contract", "violation", "alerts",\n                "unit_overview_removed", "driver_overview_removed",')),
+ ('REPORTING_L7_POSITIVE_EVIDENCE_GATE_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','"min_exceptions": 1, "min_non_exceptions": 1','"min_exceptions": 1')),
+ ('REPORTING_NON_EXCEPTION_METRIC_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','non_exception_lines = max(total_lines - exception_lines, 0)','non_exception_lines = 0')),
+ ('REPORTING_GENERIC_ANY_RUN_REINTRODUCED',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','runs = self._reporting_gate_runs(dataset, gate)','runs = self._reporting_gate_runs(dataset, gate); Run.search_count(domain)')),
+ ('DASHBOARD_SUFFICIENCY_TILE_CONTRACT_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','DEMO_DASHBOARD_TILE_CONTRACTS = (','DEMO_DASHBOARD_TILE_CONTRACTS_REMOVED = (')),
 ]
 start = int(os.environ.get('FLEETONE_NEGATIVE_START', '0'))
 end = int(os.environ.get('FLEETONE_NEGATIVE_END', str(len(cases))))
 selected = cases[start:end]
 print('FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION')
 print(f'NEGATIVE_SLICE: {start}:{end} of {len(cases)}')
-for n,m in selected: run(n,m)
+workers = min(int(os.environ.get('FLEETONE_NEGATIVE_WORKERS', '8')), max(1, len(selected)))
+with ThreadPoolExecutor(max_workers=workers) as pool:
+ results=list(pool.map(lambda item: run(*item), selected))
+failed=[]
+for name,ok,line in results:
+ if ok: print(f'{name}: PASS — {line}')
+ else:
+  print(f'FAIL: {name} {line}')
+  failed.append(name)
+if failed: raise SystemExit('negative mutations not rejected: '+', '.join(failed))
 print('NEGATIVE_FAILURE_CLASSES_SLICE:',len(selected))
 print('NEGATIVE_GUARDRAIL_VALIDATION: PASS')
-
-
-
-
-
 
 

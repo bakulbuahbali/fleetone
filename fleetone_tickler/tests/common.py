@@ -75,3 +75,4 @@ class FleetOneTicklerCase(TransactionCase):
         return self.env["fleetone.vehicle.tickler"].with_user(self.user).create(values)
 
 
+

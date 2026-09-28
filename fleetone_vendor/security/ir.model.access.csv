@@ -36,3 +36,4 @@ access_fleetone_vendor_history_manager,FleetOne History Manager,model_fleetone_v
 access_fleetone_vendor_rating_manager,FleetOne Vendor Rating Manager,model_fleetone_vendor_rating,fleetone_base.group_fleetone_manager,1,0,0,0
 access_fleetone_vendor_lookup_wizard_manager,FleetOne Vendor Locator Manager,model_fleetone_vendor_lookup_wizard,fleetone_base.group_fleetone_manager,1,1,1,1
 access_fleetone_vendor_lookup_result_manager,FleetOne Vendor Locator Result Manager,model_fleetone_vendor_lookup_result,fleetone_base.group_fleetone_manager,1,1,1,1
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import fields, models, _
 from odoo.exceptions import UserError
@@ -23,3 +24,4 @@ class FleetOneFuelRecalculateWizard(models.TransientModel):
             raise UserError(_("No posted Fuel Tickets match this Unit/date scope."))
         tickets.recalculate_efficiency()
         return {"type": "ir.actions.act_window", "name": _("Recalculated Fuel Tickets"), "res_model": "fleetone.fuel.ticket", "view_mode": "list,form", "domain": [("id", "in", tickets.ids)]}
+

@@ -1,3 +1,4 @@
+
 # FleetOne Component — Downstream Contract Matrix
 
 The current 40-addon source export contains no active later-addon executable dependency on Component model names yet. The corrected Vehicle addon does, however, explicitly transfer two legacy Unit Component contracts to this addon.
@@ -13,3 +14,4 @@ The current 40-addon source export contains no active later-addon executable dep
 | reporting/dashboard/integration/AI | Registry/event/warranty/usage models are stable analytics inputs | later → Component only |
 
 `fleetone_component` has no manifest dependency, Python import, XML reference, or executable model choice pointing to a later FleetOne addon.
+

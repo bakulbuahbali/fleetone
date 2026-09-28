@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from .common import ReportingCase
 from ..models.common import REPORT_TYPE_CODES
@@ -25,3 +26,4 @@ class TestReportingGuardrails(ReportingCase):
     def test_13_line_company_is_related(self): self.assertEqual(self.Line._fields["company_id"].related, "run_id.company_id")
     def test_14_line_report_is_related(self): self.assertEqual(self.Line._fields["report_id"].related, "run_id.report_id")
     def test_15_line_report_type_is_related(self): self.assertEqual(self.Line._fields["report_type"].related, "run_id.report_type")
+

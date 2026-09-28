@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 from .common import ComponentCase
@@ -36,3 +37,4 @@ class TestFleetOneComponentUIContract(ComponentCase):
             "fleetone_component.fleetone_component_attachment_analysis_action",
         ):
             self.assertTrue(self.env.ref(xmlid).exists())
+

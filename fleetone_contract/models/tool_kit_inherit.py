@@ -28,3 +28,4 @@ class FleetOneToolKit(models.Model):
     def action_open_contracts(self):
         self.ensure_one()
         return {"type": "ir.actions.act_window", "name": _("Tool Kit Contracts"), "res_model": "fleetone.contract", "view_mode": "list,form", "domain": [("line_ids.tool_kit_id", "=", self.id)]}
+

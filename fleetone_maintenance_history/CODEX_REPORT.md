@@ -108,3 +108,4 @@ The source validator now rejects this Odoo 19 search-view grammar regression.
 Runtime activation after this correction remains pending user retest. No runtime
 PASS is claimed.
 
+

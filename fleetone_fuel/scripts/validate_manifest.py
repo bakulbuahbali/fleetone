@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 from __future__ import annotations
 
@@ -214,3 +215,4 @@ if ERRORS:
     print("\nERRORS:")
     for error in ERRORS: print("-", error)
     sys.exit(1)
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetOne non-fuel Fluid Type master."""
 
@@ -168,3 +169,4 @@ class FleetOneFluidType(models.Model):
 
     def name_get(self):
         return [(record.id, f"[{record.code}] {record.name}") for record in self]
+

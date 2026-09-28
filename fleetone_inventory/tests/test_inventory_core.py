@@ -146,3 +146,4 @@ class TestFleetOneInventoryCoreHardening(FleetOneInventoryCase):
     def test_18_inventory_master_primary_and_alternate_supplier_fields(self):
         self.assertIn("preferred_vendor_id", self.env["fleetone.inventory.master"]._fields)
         self.assertIn("alternate_vendor_id", self.env["fleetone.inventory.master"]._fields)
+

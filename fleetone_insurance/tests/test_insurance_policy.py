@@ -78,3 +78,4 @@ class TestInsurancePolicy(InsuranceCase):
         self.policy.action_activate()
         action = self.policy.action_open_renewal_wizard()
         self.assertEqual(action["res_model"], "fleetone.insurance.policy.renew.wizard")
+

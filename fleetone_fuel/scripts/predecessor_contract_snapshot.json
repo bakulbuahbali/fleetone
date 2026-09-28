@@ -1,3 +1,4 @@
+
 {
   "fleetone_fluid_named_handoff": [
     "Tank Code / tank balances",
@@ -12,3 +13,4 @@
   "canonical_unit": "fleet.vehicle",
   "physical_stock_authority": "Odoo Stock"
 }
+

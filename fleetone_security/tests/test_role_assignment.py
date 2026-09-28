@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import Command
 from odoo.exceptions import AccessError, ValidationError
@@ -91,3 +92,4 @@ class TestFleetOneSecurityRole(TransactionCase):
         })
         with self.assertRaises(AccessError):
             role.with_user(manager)._check_no_privilege_escalation()
+

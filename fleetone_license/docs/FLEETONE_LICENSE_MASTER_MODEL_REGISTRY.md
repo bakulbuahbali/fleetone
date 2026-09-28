@@ -20,3 +20,4 @@
 | compliance orchestration | **DEFER_WITH_CONTRACT** | `fleetone_compliance` #34 | #9 exposes regulatory status but does not become the cross-domain compliance engine. |
 
 No active business contract is silently removed because another addon is richer.
+

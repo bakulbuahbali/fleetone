@@ -21,3 +21,4 @@
     </record>
     <record id="action_contract_type" model="ir.actions.act_window"><field name="name">Contract Types</field><field name="res_model">fleetone.contract.type</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_contract_type_search"/></record>
 </odoo>
+

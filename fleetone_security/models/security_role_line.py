@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Human-readable access matrix lines for FleetOne roles.
 
@@ -158,3 +159,4 @@ class FleetOneSecurityRole(models.Model):
             for line in role.line_ids:
                 entries.append(line.get_matrix_entry())
         return entries
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 from odoo import _, fields, models
@@ -41,3 +42,4 @@ class FleetOneDriverStatusWizard(models.TransientModel):
             effective_date=self.effective_date,
         )
         return {"type": "ir.actions.act_window_close"}
+

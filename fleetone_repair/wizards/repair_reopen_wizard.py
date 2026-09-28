@@ -15,3 +15,4 @@ class FleetOneRepairReopenWizard(models.TransientModel):
             raise ValidationError(_("Reopen Reason is required."))
         self.repair_order_id._reopen_from_wizard(self)
         return {"type":"ir.actions.act_window_close"}
+

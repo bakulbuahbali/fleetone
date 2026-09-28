@@ -39,3 +39,4 @@ Version-line deletion is Manager-only. Active/system reference masters also reta
 ## Compatibility registers
 
 `fleetone.driver.document.type` and `fleetone.driver.document` are read-only compatibility SQL views over canonical FleetOne Documents data. Their create/write/unlink methods fail closed.
+

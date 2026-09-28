@@ -27,3 +27,4 @@ class ResConfigSettings(models.TransientModel):
     fleetone_inventory_default_high_level = fields.Float(
         related="company_id.fleetone_inventory_default_high_level", readonly=False
     )
+

@@ -137,3 +137,4 @@ class MaintenanceRequest(models.Model):
         if {"fleet_vehicle_id", "fleetone_repair_order_id", "fleetone_workshop_order_id"}.intersection(vals):
             self._fleetone_sync_request_links()
         return result
+

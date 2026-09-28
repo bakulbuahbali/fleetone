@@ -1,3 +1,4 @@
+
 # FleetOne Supplies — Enterprise Completeness Matrix
 
 | Dimension | Source/static status | Evidence | Runtime status |
@@ -29,3 +30,4 @@
 | Fresh Odoo 19 install | PENDING | user's Windows Odoo | NOT RUN |
 | First/repeated upgrade | PENDING | user's Windows Odoo | NOT RUN |
 | Production readiness | PENDING | requires all runtime gates | NOT CLAIMED |
+

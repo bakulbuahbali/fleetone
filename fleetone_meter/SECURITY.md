@@ -26,3 +26,4 @@ Hiding a button does not authorize an operation.
 - Internal synchronization uses private Python object tokens, not client-spoofable context strings.
 - Normal Unit summary synchronization reuses Vehicle's unforgeable internal-write API rather than bypassing Vehicle policy.
 - Narrow `sudo()` is reserved for bootstrap/provisioning and internal migration-style synchronization after FleetOne owner logic has established the operation.
+

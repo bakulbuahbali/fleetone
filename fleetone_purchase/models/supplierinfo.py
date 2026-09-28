@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetOne metadata on Odoo's authoritative product.supplierinfo vendor-price engine."""
 
@@ -129,3 +130,4 @@ class ProductSupplierInfo(models.Model):
                     raise ValidationError(
                         _("FleetOne Part and supplier price must belong to the same company.")
                     )
+

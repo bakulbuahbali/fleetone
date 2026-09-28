@@ -34,3 +34,4 @@
 | Windows Odoo install / upgrade | Source ready | **NOT VALIDATED** |
 
 Source/static PASS intentionally does not equal runtime or production acceptance.
+

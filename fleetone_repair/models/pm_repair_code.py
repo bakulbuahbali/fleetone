@@ -21,3 +21,4 @@ class FleetOnePMRepairCode(models.Model):
         return {"type":"ir.actions.act_window","name":_("Repair Order Jobs"),
                 "res_model":"fleetone.repair.job","view_mode":"list,form",
                 "domain":[("repair_code_id","=",self.id)]}
+

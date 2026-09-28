@@ -12,3 +12,4 @@
 - Added enterprise campaign/unit/event list/form/search/kanban/pivot/graph UX, statusbars, smart buttons, One2many actions and QWeb Recall Brief/Progress reports.
 - Replaced legacy ACL scaffold semantics while preserving historical ACL XML ID `access_fleetone_recall_fleetone_recall`.
 - Added Hard Gate 11 database identifier / ORM naming validation, legacy SQL constraint detection, Odoo 19 search-group checks and dependency-direction checks.
+

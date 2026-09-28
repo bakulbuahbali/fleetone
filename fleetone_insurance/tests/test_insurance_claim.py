@@ -78,3 +78,4 @@ class TestInsuranceClaim(InsuranceCase):
         event = self.claim.event_ids[:1]
         with self.assertRaises(AccessError):
             event.write({"message": "tampered"})
+

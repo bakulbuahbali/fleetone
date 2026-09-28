@@ -142,3 +142,4 @@
     <field name="search_view_id" ref="view_compliance_certification_search"/>
   </record>
 </odoo>
+

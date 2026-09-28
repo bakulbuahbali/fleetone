@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo.tests import TransactionCase, tagged
 
@@ -49,3 +50,4 @@ class TestFuelTicketContracts(TransactionCase):
 
     def test_10_recovery_callable(self):
         self.assertTrue(callable(getattr(self.env["fleetone.fuel.ticket"], "recover_ticket_sequence")))
+

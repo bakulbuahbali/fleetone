@@ -18,3 +18,4 @@ class ResPartner(models.Model):
     def action_open_fleetone_contracts(self):
         self.ensure_one()
         return {"type": "ir.actions.act_window", "name": _("FleetOne Contracts"), "res_model": "fleetone.contract", "view_mode": "list,form,kanban,calendar", "domain": [("partner_id", "=", self.id)], "context": {"default_partner_id": self.id}}
+

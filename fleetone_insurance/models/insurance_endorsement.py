@@ -234,3 +234,4 @@ class FleetOneInsuranceEndorsement(models.Model):
     def action_open_policy(self):
         self.ensure_one(); require_insurance_viewer(self.env)
         return {"type": "ir.actions.act_window", "name": _("Insurance Policy"), "res_model": "fleetone.insurance.policy", "res_id": self.policy_id.id, "view_mode": "form", "target": "current"}
+

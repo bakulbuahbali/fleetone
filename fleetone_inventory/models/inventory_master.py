@@ -339,3 +339,4 @@ class FleetOneInventoryMaster(models.Model):
             "type": "ir.actions.act_window", "name": _("Inventory Transactions"), "res_model": "fleetone.inventory.transaction", "view_mode": "list,form",
             "domain": [("part_id", "=", self.part_id.id), "|", ("location_from_id", "=", self.location_id.id), ("location_to_id", "=", self.location_id.id)],
         }
+

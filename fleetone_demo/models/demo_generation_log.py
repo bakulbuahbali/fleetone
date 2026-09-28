@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError
@@ -13,7 +15,7 @@ class FleetOneDemoGenerationLog(models.Model):
     operation_revision = fields.Integer(required=True,index=True)
     operation_type = fields.Selection([
         ("preflight","Preflight"),("generate","Generate"),("validate","Validate"),
-        ("reset","Reset"),("rebuild","Rebuild"),("archive","Archive"),
+        ("journey","Journey"),("reset","Reset"),("rebuild","Rebuild"),("archive","Archive"),
     ], required=True,index=True)
     step = fields.Char(required=True,index=True)
     result = fields.Selection([
@@ -33,10 +35,5 @@ class FleetOneDemoGenerationLog(models.Model):
 
     def unlink(self):
         raise AccessError(_("Generation Journal is retained."))
-
-
-
-
-
 
 

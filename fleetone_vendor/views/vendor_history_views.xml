@@ -114,3 +114,4 @@
         <field name="sequence" eval="20"/><field name="view_mode">form</field><field name="view_id" ref="view_fleetone_vendor_history_form"/><field name="act_window_id" ref="action_fleetone_vendor_history"/>
     </record>
 </odoo>
+

@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 """Deterministic source/static gate for FleetOne Tire.
 
@@ -347,3 +348,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

@@ -79,3 +79,4 @@ class TestFleetOneTrackerMaster(FleetOneTrackerCase):
     def test_12_tracker_master_preserves_canonical_fleet_vehicle(self):
         self.assertIn("fleet.vehicle", self.env)
         self.assertNotIn("fleetone.vehicle.master", self.env)
+

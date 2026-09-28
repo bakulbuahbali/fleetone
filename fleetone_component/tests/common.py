@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 from odoo.fields import Command
@@ -49,3 +50,4 @@ class ComponentCase(TransactionCase):
         return self.env["fleet.vehicle"].with_context(fleetone_vehicle_master_action=True).create({
             "fleetone_unit_id": unit_id,
         })
+

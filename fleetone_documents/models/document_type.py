@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 
 import re
@@ -527,3 +526,4 @@ class FleetoneDocumentType(models.Model):
                 record.default_reminder_days = 0
             elif record.default_reminder_days < 1:
                 record.default_reminder_days = 30
+

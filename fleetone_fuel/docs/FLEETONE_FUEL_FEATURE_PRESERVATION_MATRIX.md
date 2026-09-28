@@ -1,3 +1,4 @@
+
 # FleetOne Fuel — Feature Preservation Matrix
 
 The active original addon contains 12 non-backup files after the user-defined digit-prefix exclusion. It has no executable production ORM Fuel domain; its strongest active functional intent is `docs/folder_file_structure.md`.
@@ -28,3 +29,4 @@ The active original addon contains 12 non-backup files after the user-defined di
 | Legacy ACL XML ID | PRESERVED_COMPATIBLY — repointed to Fuel Ticket User rights, unlink denied |
 
 `ORIGINAL_ACTIVE_FEATURE_LOSS: NONE` means valid active business intent is implemented or explicitly assigned to its named owner; it does not mean nonfunctional scaffold is shipped.
+

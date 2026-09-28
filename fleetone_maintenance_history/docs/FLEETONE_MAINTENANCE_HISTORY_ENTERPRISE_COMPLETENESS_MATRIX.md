@@ -26,3 +26,4 @@
 | Upgrade on actual FleetOne database | external runtime | NOT YET VALIDATED |
 
 Enterprise source completeness does not override the runtime acceptance boundary.
+

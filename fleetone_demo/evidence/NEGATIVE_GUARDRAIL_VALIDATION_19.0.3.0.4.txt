@@ -1,0 +1,60 @@
+
+
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+VERSION: 19.0.3.0.4
+LEGACY_NEGATIVE_FAILURE_CLASSES: 172/172 PASS
+MODEL_BY_MODEL_NEGATIVE_FAILURE_CLASSES: 21/21 PASS
+N7_NEGATIVE_FAILURE_CLASSES: 5/5 PASS
+TOTAL_BOUNDED_NEGATIVE_CLASSES: 198/198 PASS
+
+FLEETONE_DEMO_MODEL_BY_MODEL_NEGATIVE_GUARDRAIL
+JOURNEY_STATE_LOSS: PASS — FAIL: Journey state machine drift
+LEGACY_CLASSIFICATION_LOSS: PASS — FAIL: Legacy classification vocabulary drift
+QUICK_JOURNEY_LOSS: PASS — FAIL: 'quick.purchase'
+QUICK_54_CARDINALITY_DRIFT: PASS — FAIL: Quick supporting-master cardinality drift
+SHARED_ENGINE_GENERATE_BYPASS: PASS — FAIL: Legacy Generate API is not retired into shared Journey Engine
+EXECUTE_NEXT_LOSS: PASS — FAIL: Shared Journey Engine method missing: execute_next
+PENDING_FAIL_CLOSED_LOSS: PASS — FAIL: Both enterprise domain and L1-L8 reporting pending loops must fail closed
+L8_REPORTING_LOSS: PASS — FAIL: L1-L8 reporting sufficiency registry drift
+QUICK_GROUP_DISPATCH_LOSS: PASS — FAIL: Quick E4 bounded group dispatcher missing
+ENTERPRISE_STAGE_DISPATCH_LOSS: PASS — FAIL: Enterprise stage dispatcher missing
+CONTROL_CENTER_RECONCILE_LOSS: PASS — FAIL: Control Center actions missing: ['action_reconcile_existing_dataset']
+JOURNEY_SECURITY_RULE_LOSS: PASS — FAIL: Journey multi-company record rule missing
+JOURNEY_ENGINE_PREFLIGHT_LOSS: PASS — FAIL: Source Compatibility self-preflight does not include Journey Engine progression contract
+JOURNEY_DATASET_SCOPE_LOSS: PASS — FAIL: Journey Dataset company-scope helper missing
+JOURNEY_SCOPE_SUDO_BYPASS: PASS — FAIL: Journey Engine must not sudo-bypass Dataset company security
+POST_PASS_PROGRESS_PROPAGATION_LOSS: PASS — FAIL: PASS Journey must immediately propagate downstream PASS/READY/WAITING state
+CREATED_METRIC_ORDERING_LOSS: PASS — FAIL: Created metric must be persisted before post-execution Journey validation
+JOURNEY_LOG_SELECTION_LOSS: PASS — FAIL: Generation Journal canonical Journey operation type missing
+JOURNEY_LOG_NORMALIZATION_LOSS: PASS — FAIL: Journey operation must journal canonical operation_type + journey-specific step
+ENTERPRISE_BASELINE_PREFLIGHT_LOSS: PASS — FAIL: Enterprise stages 20-80 source-compatibility closure missing
+ENTERPRISE_COMPUTED_PARTNER_WRITE_REINTRODUCED: PASS — FAIL: Enterprise partner producer must not direct-write computed fleetone_is_fleet_partner
+NEGATIVE_FAILURE_CLASSES: 21
+MODEL_BY_MODEL_NEGATIVE_GUARDRAIL: PASS
+
+N7_NEGATIVE_LEGACY_CONFIGURATION_PARENT: REJECTED/PASS
+N7_NEGATIVE_RECONCILER_LOSS: REJECTED/PASS
+N7_NEGATIVE_SECOND_ROOT_REINTRODUCED: REJECTED/PASS
+N7_NEGATIVE_LEGACY_RECOVERY_RETIREMENT_LOSS: REJECTED/PASS
+N7_NEGATIVE_MENU_ACTION_INTEGER_REFERENCE: REJECTED/PASS
+N7_NEGATIVE_GUARDRAIL_VALIDATION: PASS (5/5)
+
+LEGACY_PARALLEL_SLICES:
+fo_neg_slice_0_11.out: PASS
+fo_neg_slice_110_121.out: PASS
+fo_neg_slice_11_22.out: PASS
+fo_neg_slice_121_132.out: PASS
+fo_neg_slice_132_143.out: PASS
+fo_neg_slice_143_154.out: PASS
+fo_neg_slice_154_165.out: PASS
+fo_neg_slice_165_172.out: PASS
+fo_neg_slice_22_33.out: PASS
+fo_neg_slice_33_44.out: PASS
+fo_neg_slice_44_55.out: PASS
+fo_neg_slice_55_66.out: PASS
+fo_neg_slice_66_77.out: PASS
+fo_neg_slice_77_88.out: PASS
+fo_neg_slice_88_99.out: PASS
+fo_neg_slice_99_110.out: PASS
+
+

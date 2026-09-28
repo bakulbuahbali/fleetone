@@ -46,3 +46,4 @@ validation remains authoritative before immutable FleetOne evidence is finalized
 The delivered source has deterministic static validation and independent predecessor
 contract auditing. Windows Odoo activation and Odoo post-install/upgrade tests remain
 separate runtime gates and are not claimed by source validation.
+

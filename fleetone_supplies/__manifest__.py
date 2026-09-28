@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 {
     "name": "FleetOne Supplies",
@@ -38,3 +39,4 @@
         "views/supplies_menu.xml",
     ],
 }
+

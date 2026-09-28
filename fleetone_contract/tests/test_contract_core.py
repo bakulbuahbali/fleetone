@@ -81,3 +81,4 @@ class TestContractCore(ContractCase):
         contract = self._create_contract(contract_type_id=required.id)
         with self.assertRaises(ValidationError):
             contract.action_activate()
+

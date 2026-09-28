@@ -1,3 +1,4 @@
+
 # FleetOne Transfer Runtime Acceptance
 
 Run this only after replacing the old `fleetone_transfer` source with the corrected addon and restarting Odoo/update-app-list as appropriate.
@@ -17,3 +18,4 @@ Minimum acceptance sequence:
 11. Upgrade the same addon a second time to prove idempotent XML/data loading.
 
 Do not mark runtime complete based only on module state `installed`; the stock/WAC/security/UI evidence above is part of the hard gate.
+

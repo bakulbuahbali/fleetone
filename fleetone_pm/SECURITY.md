@@ -26,3 +26,4 @@ A separate object-token owner API (`complete_from_owner`) is reserved for a futu
 ## Multi-company and evidence authority
 
 PM transactional records are company scoped. Unit company, PM Group company, Repair Code company, Meter evidence, Component Category support and completion history are validated fail-closed. PM reuses predecessor authorities rather than duplicating them: `fleet.vehicle` for Unit, `fleetone.vehicle.meter.current_effective_value` for lifetime meter continuity, posted `fleetone.fuel.ticket` evidence for Fuel intervals, and `fleetone.component.category` for component/assembly classification.
+

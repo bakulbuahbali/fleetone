@@ -147,3 +147,4 @@ class FleetOnePMRepairCode(models.Model):
             if self.env["fleetone.vehicle.pm.schedule"].with_context(active_test=False).search_count([("repair_code_id", "=", record.id)]):
                 raise UserError(_("Archive this PM Repair Code instead of deleting it because Unit PM history exists."))
         return super().unlink()
+

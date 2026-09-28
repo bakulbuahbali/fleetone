@@ -22,8 +22,8 @@
             <field name="context">{'search_default_active': 1}</field>
         </record>
 
-        <menuitem id="menu_fleetone_component_root" name="Components"
-                  parent="fleetone_base.menu_fleetone_root" sequence="100"
+        <menuitem id="menu_fleetone_component_root" name="Vehicle Components"
+                  parent="fleetone_base.menu_fleetone_master_fleet_units" sequence="100"
                   groups="fleetone_component.group_fleetone_component_user"/>
 
         <menuitem id="menu_fleetone_component_operations" name="Operations"
@@ -64,3 +64,4 @@
                   parent="menu_fleetone_component_analysis" action="fleetone_component_attachment_analysis_action" sequence="40"/>
     </data>
 </odoo>
+

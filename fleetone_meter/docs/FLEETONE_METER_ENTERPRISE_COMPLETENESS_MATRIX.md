@@ -35,3 +35,4 @@
 | Windows Odoo install/upgrade | Prepared | Source ready | **PENDING** |
 
 **Completion truth:** source/static readiness is not runtime acceptance. Final runtime status remains pending until the user installs/upgrades this exact package on the target Windows Odoo 19 environment.
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetOne Documents bridge for Fuel Ticket evidence."""
 
@@ -67,3 +68,4 @@ class MailActivityFuel(models.Model):
     _inherit = "mail.activity"
 
     fleetone_document_scope = fields.Selection(selection_add=[("fuel", "Fuel")], ondelete={"fuel": "set null"})
+

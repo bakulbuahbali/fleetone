@@ -14,3 +14,4 @@ This backlog records intentionally deferred work. It is not permission for addon
 | `fleetone_integration` #38 | telematics/import connectors and idempotency adapters | integration connectors belong to #38 |
 
 No predecessor source should be patched from this addon to implement these deferred domains.
+

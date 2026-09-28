@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 """Phase25 executable deterministic Rebuild service."""
 from odoo import api, models, _
@@ -92,10 +94,5 @@ class FleetOneDemoRebuildService(models.AbstractModel):
         # Quick must have zero retained evidence. Non-Quick profiles remain
         # fail-closed unless a future exact owner/idempotency contract is proven.
         return False
-
-
-
-
-
 
 

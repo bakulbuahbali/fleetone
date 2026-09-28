@@ -21,3 +21,4 @@ Minimum runtime acceptance after copying this addon to the FleetOne addons path:
 
 Do not label the addon runtime-complete until those checks produce real
 evidence.
+

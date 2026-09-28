@@ -71,3 +71,4 @@ The original comment-only scaffold controller/templates/views and nonexistent sc
 ## Acceptance statement
 
 The deterministic validator reports zero missing kept fields and zero missing kept methods. Runtime remains a separate acceptance gate.
+

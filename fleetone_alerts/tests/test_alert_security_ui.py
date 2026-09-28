@@ -27,3 +27,4 @@ class TestAlertSecurityUI(AlertsCase):
     def test_14_main_form_ids_exist(self):
         for xmlid in ('view_alert_event_form','view_alert_rule_form','view_alert_channel_form','view_alert_subscription_form','view_alert_delivery_form','view_alert_execution_form','view_alert_digest_form'):
             self.assertTrue(self.env.ref('fleetone_alerts.'+xmlid))
+

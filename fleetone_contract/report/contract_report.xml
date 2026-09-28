@@ -21,3 +21,4 @@
         <field name="print_report_name">'Contract Closure - %s' % (object.contract_code or object.name)</field>
     </record>
 </odoo>
+

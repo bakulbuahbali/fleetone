@@ -124,3 +124,4 @@
         <field name="view_id" ref="view_fleetone_vendor_zip_coverage_form"/><field name="act_window_id" ref="action_fleetone_vendor_zip_coverage"/>
     </record>
 </odoo>
+

@@ -60,3 +60,4 @@ class FleetoneDriver(models.Model):
         action["views"] = [(False, "form")]
         action["target"] = "current"
         return action
+

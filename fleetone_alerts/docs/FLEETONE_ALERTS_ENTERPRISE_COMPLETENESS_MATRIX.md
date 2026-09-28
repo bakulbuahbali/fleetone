@@ -32,3 +32,4 @@
 | Windows fresh install / upgrade | Source ready | **NOT VALIDATED** |
 
 Source/static PASS is intentionally not equivalent to runtime or production acceptance.
+

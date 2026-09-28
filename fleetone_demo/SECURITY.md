@@ -1,3 +1,107 @@
+# FleetOne Demo Security — 19.0.3.0.33
+
+Runtime L7 evidence-density closure. Windows runtime v32 reached L7 without an owner Reporting exception, but the gate correctly remained fail-closed at `current_lines=1<5`. v33 preserves Reporting 19.0.2.0.3 and broadens L7 acceptance only through real owner-derived compliance/governance reports: Compliance, Vehicle License, Driver Credential, Documents, Insurance Policy, Contract, Violation, Alerts, Unit Overview and Driver Overview. L7 now requires at least 7 Done runs, 10 current lines, 3 source models, 3 categories, at least one exception and at least one non-exception. No threshold is weakened and no filler Reporting line is created.
+
+Authoritative source SHA-256: `0a685dca7c5b2ac38879bb29e0ce5306dddc551592e1415de2e3fc0627953099`  
+Governing Model-by-Model SHA-256: `1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b`  
+Runtime log SHA-256: `2824d36933e91b3334b918665d14cdb024b98832482c2af96d74057f07ff8fa1`  
+Windows Odoo runtime acceptance for v33: NOT YET CLAIMED.
+
+
+# 19.0.3.0.32 Reporting owner boundary
+
+Demo does not bypass Reporting owner APIs, SQL safety, ACLs, record rules, or company scope. Source Compatibility requires Reporting 19.0.2.0.3 and its bounded delegated-date sorting contract before L1–L8 execution can continue.
+
+# FleetOne Demo Security
+
+## 19.0.3.0.31 analytical evidence boundary
+L5 expansion is read/owner-report evidence only. It does not widen ACLs, add broad sudo mutation, change ownership, or create synthetic reporting-line filler.
+
+# FleetOne Demo Security
+
+## 19.0.3.0.30 Reporting owner contract
+
+Demo does not bypass Reporting owner APIs. Source Compatibility requires `fleetone_reporting >= 19.0.2.0.2` plus the fixed owner methods for SQL-domain/order safety and KPI live evaluation. No ACL, record rule, company scope, or owner workflow is weakened.
+
+# FleetOne Demo Security — v19.0.3.0.29 Addendum
+
+Reporting generation remains owner-controlled. `fleetone_demo` requires `fleetone_reporting >= 19.0.2.0.1` and invokes only published Reporting actions. The owner correction performs typed relation projection and company-safe target validation; Demo does not fabricate Reporting lines, weaken normalized foreign keys, import private Reporting internals, or broaden predecessor ACL/record rules. Existing Dataset ownership and prior PASS progress are unchanged.
+
+# FleetOne Demo Security — v19.0.3.0.27 Addendum
+
+AI Predictive generation remains owner-controlled. `fleetone_demo` invokes the published `fleetone.ai.service` only; it does not import private AI tokens, mutate predecessor feature sources, or emulate AI scoring. Source Compatibility requires the owner live-feature safety API and minimum fixed AI version before Journey execution. No ACL, record rule, company scope, lifecycle authority, or predecessor ownership is widened.
+
+# FleetOne Demo Security — v19.0.3.0.26 Addendum
+
+Alerts generation remains owner-controlled and bounded. The Demo engine never directly creates or mutates `fleetone.alert.event`; it resolves the exact Demo rule/source identity and invokes the Alerts owner's fixed `_evaluate_single_source()` adapter. Existing unrelated Contract alerts are not accepted as evidence. Event mutation/reopen semantics remain owned by `fleetone_alerts`. No predecessor ACL, record rule, workflow state, or notification authority is weakened.
+
+`Journeys Progress` is read-only control evidence. It computes progress only from the active Journey catalog and does not execute, reconcile, reset, or mutate owner business records. The smart button uses the existing Demo Viewer authorization boundary.
+
+# FleetOne Demo Security — v19.0.3.0.25 Addendum
+
+Recall migration resolution is deterministic and bounded. The Demo engine resolves only the current Dataset registry slot `QUICK/MASTER/PM-REPAIR-CODE` with expected model `fleetone.pm.repair.code`; it does not scan globally for an arbitrary repair code. Ambiguous Recall candidates remain blocked. Existing Recall identity fields are reconciled only while owner workflow permits changes (`draft` / `ready`); no workflow state is directly forced and no predecessor ACL or record rule is weakened.
+
+# FleetOne Demo Security — 19.0.3.0.24
+
+## v24 maintenance-family owner scope
+Repair, Workshop and Maintenance History are now bound to one deterministic maintenance aggregate. The Demo engine resolves only the canonical Enterprise Workshop Location (`NLD-WS`), validates company/workshop semantics, and uses the Repair owner model for bounded Draft-only location reconciliation. Workshop cannot select an arbitrary/latest company Repair Order, and Maintenance History cannot bulk-sync unrelated company Repair Orders. Ambiguous or non-owner-safe evidence remains fail-closed. No predecessor ACL, record rule, workflow state rule, or Execute Next 10 authorization path is weakened.
+
+
+
+# FleetOne Demo Security — 19.0.3.0.23
+
+## v23 cross-Dataset Quick-group reuse
+Foreign Quick-owned transaction evidence is read only for exact migration validation. The current Enterprise Dataset receives `reference_only` registry bindings only after canonical source ownership, company, fixed model keys, parent provenance, deterministic source payload and baseline lifecycle are proven. No foreign business record is mutated, re-owned, unlinked or workflow-advanced. Ambiguous/partial/unregistered collisions block before owner create.
+
+
+Foreign active Demo ownership is never taken over or mutated during legacy migration. Reuse is limited to one canonical prior Quick owner in the same Demo Company and is validated against that source Dataset's own deterministic payload before `reference_only` adoption.
+
+Reset Preview is cross-Dataset reference-aware: an owned record is blocked from destructive reset while another active Dataset references the same exact model/record. No predecessor ACL or record rule is weakened. Execute Next 10 remains shared-engine orchestration only.
+
+# FleetOne Demo Security — 19.0.3.0.21
+
+The legacy semantic reconciliation path is least-privilege and fail-closed. Bounded `sudo()` is permitted only to discover an exact deterministic owner record and historical Demo Registry provenance that can otherwise be hidden by record-rule projection. Before any mutation the record is re-browsed through the normal owner model under the Dataset-authorized company scope. Business fields are written without `sudo()`, deterministic identity/company are immutable, and workflow state is changed only through public owner lifecycle actions. Missing provenance, ambiguous candidates, active ownership by another Dataset, unsupported drift, or unsafe owner state blocks reconciliation.
+
+No predecessor ACL or record rule is weakened by 19.0.3.0.21. Execute Next 10 remains a shared-engine orchestration action and does not add an authorization bypass.
+
+# 19.0.3.0.20 deterministic legacy-adoption security addendum
+
+Enterprise split-domain adoption uses technical elevation only for an exact read of one deterministic owner identity and for exact cross-Dataset ownership evidence. The search is constrained by owner model, Demo Company, and stable business identity; it never performs elevated owner mutation. A record actively owned by another Demo Dataset is blocked. Valid legacy evidence is registered `reference_only`, so the current Dataset does not acquire destructive ownership merely to avoid a unique-key collision. Normal owner `create()`/workflow execution remains non-sudo. Execute Next 10, company scoping, ACLs, record rules, and reset ownership semantics are unchanged.
+
+# 19.0.3.0.19 Enterprise Quick-reuse security addendum
+
+Enterprise bounded Journeys may reuse the Quick transaction context only through the Dataset-aware Foundation bootstrap. Reusable support masters are adopted only when the exact complete 23-record set resolves unambiguously; adoption is `reference_only`, so the Enterprise Dataset does not acquire delete ownership of records proven to belong to another Demo Dataset. Partial or ambiguous sets block. Split-domain producers continue through owner create/workflow methods and do not broaden ACLs, record rules, `sudo()` scope, allowed companies, or reset ownership.
+
+
+
+
+## 19.0.3.0.8 reserved ORM metadata closure
+
+The Enterprise generator no longer declares or calls `_register`, because Odoo reserves that name as model-registration metadata. Registry writes continue only through the existing `fleetone.demo.registry.service.register_exact()` contract via `_register_demo_record()`. This changes no ACL, record rule, ownership classification, company scope, or reset policy.
+
+# 19.0.3.0.7 Retained Foundation semantic-reconciliation security addendum
+
+The retained Demo Company may be changed only after the reusable Foundation itself validates and the exact `FND-COMPANY` anchor resolves to `foundation.company_id`. The bounded migration recognizes only the one runtime-proven historical email value and rewrites only the Company email to the canonical `office@example.invalid`. Any other email drift, Company identity drift, Country mismatch, or Foundation provenance ambiguity is blocked. The safety firewall is not widened, no `sudo()` is introduced, and Full Enterprise still does not acquire reset/delete ownership of the Foundation Company.
+
+# 19.0.3.0.6 Reusable Foundation adoption security addendum
+
+Full Enterprise may reuse canonical masters only through the validated reusable FleetOne Demo Foundation. Adopted records are registered as `reference_only`; Full Enterprise does not claim delete ownership of Foundation Company, Customer East, Yard, Customer East site, DemoMotors/Hauler 300, Driver A aggregate, or Hero A. Name-only or heuristic adoption is explicitly refused. The `@example.invalid` outbound safety firewall from 19.0.3.0.5 remains unchanged.
+
+# 19.0.3.0.4 Model-by-Model progression addendum
+
+Immediate downstream progress propagation reuses the already-authorized Dataset company scope and the same reconciliation metrics. It does not add `sudo()`, alter predecessor ACLs/rules, enroll new companies, or execute downstream owner mutations. State propagation is validation-only until the first READY journey is explicitly executed.
+
+
+# 19.0.3.0.2 Model-by-Model security addendum
+## 19.0.3.0.2 Journey reconciliation company scope
+
+Reconcile Existing Dataset and Execute Journey use `fleetone.demo.company.scope.activate_for_dataset()` once a Dataset owns a Demo Company. The scope requires the Demo and control companies to already be authorized to the acting user and uses normal `allowed_company_ids`/`with_company()` semantics. It never sudo-bypasses owner records, never changes Allowed Companies during reconciliation, and persists a BLOCK diagnostic when the scope cannot be established.
+
+
+`fleetone.demo.journey` is audit/control evidence scoped by `dataset_id.control_company_id`. Viewers read Journey evidence; Demo Managers and System Administrators have bounded create/write authority used through the engine. Backend `require_control_authority()` / `require_generation_authority()` remains authoritative; button visibility is not security. Journey evidence cannot be unlinked through ordinary ORM access.
+
+The migration does not weaken predecessor ACLs or record rules. Existing owner APIs/workflows and ownership-aware Reset/Rebuild remain authoritative.
+
 ## 19.0.1.0.30 — Workshop Foundation ownership truth
 
 `fleetone.location` remains protected exactly by predecessor FleetOne Base security; v30 does not add an unlink ACL, role escalation, record-rule bypass, or `sudo().unlink()`. The Quick Workshop Location is retained as reusable Foundation anchor `FND-LOC-WORKSHOP` and referenced by the disposable Quick payload. Upgrade migration changes only FleetOne Demo ownership/control evidence and retains the business record. Source Compatibility checks invariant installed unlink-capability for every remaining Quick created root, while current-user company/role/rule authority remains a Validate/Reset runtime gate.
@@ -67,4 +171,40 @@ Quick generation fails closed when the current Dataset or another Quick Dataset 
 
 ## 19.0.1.0.25 destructive acceptance company scope
 Reset Preview, Reset and Rebuild use normal Odoo multi-company context, never sudo, to enable the Dataset Demo Company and control company together. Demo Company is first so Stock and owner record rules resolve against the correct operating company; the control company remains enabled so Demo controller/registry rules stay readable. Both companies must already be in the user's Allowed Companies. Modal actions carry this exact `allowed_company_ids` context across RPC boundaries.
+
+
+
+### Enterprise retained-master reset boundary
+Enterprise registry rows using `reset_unsupported` are probeable but not resettable. Exact identity/existence checks are allowed; unlink access, mutation preview, and reset execution remain fail-closed until an explicit owner-safe reset contract exists.
+
+
+## Demo-company sequence boundary
+Compatibility sequences created by the Demo engine are scoped only to the authoritative Demo company. Global and other-company owner sequences are neither rewritten nor reactivated. Multiple active sequences for the same owner code in the Demo company block generation rather than being guessed.
+
+## Retained compatibility infrastructure
+Demo-created owner compatibility sequences are registered as `retained_immutable` with the model-declared `IMMUTABLE_RETAINED` delete strategy. They are never broad-deleted by Demo reset. Existing owner sequences are reference-only. Registry enum values are statically validated against `fleetone.demo.record` before packaging.
+
+## Historical 19.0.3.0.16 owner sequence context
+19.0.3.0.16 attempted to combine `allowed_company_ids` with `force_company`. The September 24 runtime on Odoo 19 proved that `force_company` is deprecated/unsupported, so 19.0.3.0.18 removes that context key. Historical release notes remain evidence only and are not the current runtime contract.
+
+## 19.0.3.0.17 dual-company owner execution
+
+Custom Enterprise owner workflows execute with Demo Company as `env.company`, while `allowed_company_ids` retains the Dataset control company because `fleetone.demo.record` and controller rules are anchored to that control company. This is the same bounded dual-company scope already used by validation/reset/rebuild. The correction does not widen ACLs or record-rule domains. Execute Next 10 uses the same authorization gates as Execute Next; the JSON diagnostic attachment is also created in the same authorized operator context, without sudo.
+
+
+
+
+## 19.0.3.0.18 Component lifecycle identity boundary
+
+The Demo addon does not weaken Component ACLs or lifecycle authorization.  It enables a private Demo context only on the exact deterministic Component lifecycle recordset.  The `fleetone.component.event` extension supplies a deterministic display reference before delegating to the owner model `create()` chain.  Odoo 19 `force_company` is forbidden; Demo Company is selected with `with_company()` and the Dataset control company remains only in `allowed_company_ids` for authorized registry/control rules.
+
+## AI owner boundary — 19.0.3.0.27
+The Demo addon does not patch AI predecessor records or bypass `fleetone.ai.service`. It preflights the owner API/version and invokes it only inside the existing bounded Demo-company execution scope.
+
+
+
+
+## v19.0.3.0.28 — final/reporting acceptance safety
+Final validation never converts historical failure residue into a permanent execution block. Reporting evidence is generated only through fixed `fleetone_reporting` owner APIs and deterministic report codes; no registry-supplied model dispatch or production sequence identity is used. Dashboard acceptance uses three fixed safe source types and the owner refresh API.
+
 

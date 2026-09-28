@@ -13,3 +13,4 @@
 | #38 `fleetone_integration` | stable tracker/device/history model contracts | External GPS/API synchronization lives there |
 | #39 `fleetone_mobile` | transfer/history/device read/action contracts | No mobile client implementation here |
 | #40 `fleetone_ai_predictive` | clean historical location/device telemetry evidence | No predictive engine here |
+

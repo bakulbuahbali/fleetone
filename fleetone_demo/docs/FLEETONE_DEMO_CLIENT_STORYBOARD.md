@@ -1,3 +1,5 @@
+
+
 # FleetOne Client Demo Storyboard
 
 1. Open Demo Dataset Control Center and show source/readiness state.
@@ -16,10 +18,5 @@
 14. Show safe Integration/Mobile evidence only where owner-safe.
 15. Run AI owner service scoring/forecast/explanation for Hero F.
 16. Drill management insight back to source transactions and close with Dataset validation/readiness.
-
-
-
-
-
 
 

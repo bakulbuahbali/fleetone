@@ -70,3 +70,4 @@ replaced/canonicalized as follows:
 
 LEGACY_SQL_CONSTRAINTS_REMAINING: 0
 ORIGINAL_ACTIVE_FEATURE_LOSS: NONE
+

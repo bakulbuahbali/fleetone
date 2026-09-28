@@ -30,3 +30,4 @@ access_comp_schedule_audit_wiz,Schedule Compliance Audit Wizard,model_fleetone_c
 access_comp_bulk_wiz,Bulk Compliance Update Wizard,model_fleetone_compliance_bulk_update_wizard,group_fleetone_compliance_officer,1,1,1,1
 access_comp_import_wiz,Import Compliance Template Wizard,model_fleetone_compliance_import_template_wizard,group_fleetone_compliance_manager,1,1,1,1
 access_comp_reason_wiz,Compliance Governed Reason Wizard,model_fleetone_compliance_reason_wizard,group_fleetone_compliance_manager,1,1,1,1
+

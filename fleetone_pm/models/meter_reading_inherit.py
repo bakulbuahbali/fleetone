@@ -30,3 +30,4 @@ class FleetOneVehicleMeterLine(models.Model):
         result = super().action_set_to_draft()
         self._pm_refresh_if_authorized()
         return result
+

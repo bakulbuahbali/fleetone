@@ -34,3 +34,4 @@ passed=sum(run_case(name,fn) for name,fn in cases)
 print(f'NEGATIVE_FAILURE_CLASSES: {len(cases)}')
 print('NEGATIVE_GUARDRAIL_VALIDATION: PASS' if passed==len(cases) else 'NEGATIVE_GUARDRAIL_VALIDATION: FAIL')
 raise SystemExit(0 if passed==len(cases) else 1)
+

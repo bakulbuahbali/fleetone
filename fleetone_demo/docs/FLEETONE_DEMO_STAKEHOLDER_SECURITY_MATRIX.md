@@ -1,3 +1,5 @@
+
+
 # Stakeholder & Security Persona Matrix
 
 | Persona | Main story | Representative owner roles |
@@ -15,10 +17,5 @@
 |Top Management|read-only executive insight|Reporting/Dashboard viewer|
 
 `group_demo_manager` is a control-plane role and explicitly implies the source owner-manager roles required by the frozen Quick producer; it is not a security bypass.
-
-
-
-
-
 
 

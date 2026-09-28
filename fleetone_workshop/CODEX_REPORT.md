@@ -87,3 +87,4 @@ its existing danger decoration.
 - `WINDOWS_RETRY_19.0.2.0.2: PENDING USER TEST`
 - `ODOO19_COMPUTED_SEARCHABILITY_GATE: PASS` after static validation
 - `WORKSHOP_OVERDUE_DECORATION_FIELD_GATE: PASS` after static validation
+

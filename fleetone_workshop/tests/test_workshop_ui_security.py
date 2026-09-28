@@ -33,3 +33,4 @@ class TestWorkshopUISecurity(TransactionCase):
         # Regression for Odoo 19 view validation: this exact filter domain must be executable.
         self.env["fleetone.workshop.order"].search([("overdue", "=", True)], limit=1)
 
+

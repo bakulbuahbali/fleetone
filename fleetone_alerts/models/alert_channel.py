@@ -72,3 +72,4 @@ class FleetOneAlertChannel(models.Model):
                 raise ValidationError(_("Activity channels require an Activity Type."))
             if channel.channel_type == "email" and not channel.mail_template_id:
                 raise ValidationError(_("Email channels require a Mail Template."))
+

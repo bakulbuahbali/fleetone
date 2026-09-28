@@ -13,3 +13,4 @@
 | Pre Trip Inspection can record failed inspection findings | Report Finding wizard captures failed/non-essential observation directly as a Tickler; full inspection ownership is not duplicated. |
 
 
+

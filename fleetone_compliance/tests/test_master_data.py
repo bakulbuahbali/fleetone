@@ -77,3 +77,4 @@ class TestComplianceMasterData(ComplianceCase):
                 }
             )
 
+

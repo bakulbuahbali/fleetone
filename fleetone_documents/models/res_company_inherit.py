@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 
 from odoo import _, api, fields, models
@@ -507,3 +506,4 @@ class ResCompany(models.Model):
                 "search_default_compliance_state_non_compliant": 1,
             },
         }
+

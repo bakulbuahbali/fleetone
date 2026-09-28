@@ -19,3 +19,4 @@
         <field name="groups" eval="[(4, ref('fleetone_fluid.group_fleetone_fluid_viewer'))]"/>
     </record>
 </odoo>
+

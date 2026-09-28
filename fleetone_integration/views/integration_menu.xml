@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <menuitem id="menu_fleetone_integration_root" name="Integrations &amp; APIs" parent="fleetone_base.menu_fleetone_root" sequence="88" groups="fleetone_integration.group_fleetone_integration_viewer"/>
+  <menuitem id="menu_fleetone_integration_root" name="Integration" parent="fleetone_base.menu_fleetone_admin_integration" sequence="88" groups="fleetone_integration.group_fleetone_integration_viewer"/>
   <menuitem id="menu_fleetone_integration_event_center" name="Integration Event Center" parent="menu_fleetone_integration_root" action="action_integration_event" sequence="10"/>
   <menuitem id="menu_fleetone_integration_manual_payload" name="Submit Manual Payload" parent="menu_fleetone_integration_root" action="action_integration_manual_payload_wizard" sequence="20" groups="fleetone_integration.group_fleetone_integration_operator"/>
   <menuitem id="menu_fleetone_integration_retry" name="Retry Failed Events" parent="menu_fleetone_integration_root" action="action_integration_retry_events_wizard" sequence="30" groups="fleetone_integration.group_fleetone_integration_operator"/>

@@ -35,3 +35,4 @@ access_stock_move_inventory_viewer,stock.move.inventory.viewer,stock.model_stock
 access_stock_picking_inventory_viewer,stock.picking.inventory.viewer,stock.model_stock_picking,fleetone_inventory.group_fleetone_inventory_viewer,1,0,0,0
 access_stock_orderpoint_inventory_viewer,stock.orderpoint.inventory.viewer,stock.model_stock_warehouse_orderpoint,fleetone_inventory.group_fleetone_inventory_viewer,1,0,0,0
 access_vendor_inventory_viewer,fleetone.vendor.inventory.viewer,fleetone_vendor.model_fleetone_vendor,fleetone_inventory.group_fleetone_inventory_viewer,1,0,0,0
+

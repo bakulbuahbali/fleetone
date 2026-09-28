@@ -1,3 +1,4 @@
+
 # FleetOne Vendor — Windows Runtime Acceptance
 
 This package has been source/static validated only.  ChatGPT has not installed
@@ -19,3 +20,4 @@ Required acceptance before declaring `fleetone_vendor` DONE at runtime:
 
 If a Windows traceback occurs, correction must be bounded to the proven root
 cause.  Do not restart the old multi-baseline/reconciliation workflow.
+

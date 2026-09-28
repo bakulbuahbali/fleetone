@@ -40,3 +40,4 @@ using the underlying stored compliance/expiry evidence.
 This is a bounded Odoo 19 runtime compatibility repair. No model ownership, feature, field, method, ACL, workflow, or dependency contract was removed.
 
 Runtime after this repair remains pending until the corrected addon installs successfully on the user's Windows Odoo 19 instance.
+

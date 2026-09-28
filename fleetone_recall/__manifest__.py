@@ -44,3 +44,4 @@
         "report/recall_report_actions.xml",
     ],
 }
+

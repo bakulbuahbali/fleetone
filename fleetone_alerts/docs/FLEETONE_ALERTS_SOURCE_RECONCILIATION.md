@@ -26,3 +26,4 @@ as preservation evidence.
 - **REJECT** — digit-prefixed backup basenames.
 - **REWRITE** — any legacy `_sql_constraints` pattern to `models.Constraint`.
 - **DEFER_WITH_CONTRACT** — Reporting/Dashboard/Integration/Mobile/AI to #36–#40.
+

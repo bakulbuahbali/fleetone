@@ -1,0 +1,22 @@
+
+
+FLEETONE_DEMO_MODEL_BY_MODEL_NEGATIVE_GUARDRAIL
+JOURNEY_STATE_LOSS: PASS — FAIL: Journey state machine drift
+LEGACY_CLASSIFICATION_LOSS: PASS — FAIL: Legacy classification vocabulary drift
+QUICK_JOURNEY_LOSS: PASS — FAIL: 'quick.purchase'
+QUICK_54_CARDINALITY_DRIFT: PASS — FAIL: Quick supporting-master cardinality drift
+SHARED_ENGINE_GENERATE_BYPASS: PASS — FAIL: Legacy Generate API is not retired into shared Journey Engine
+EXECUTE_NEXT_LOSS: PASS — FAIL: Shared Journey Engine method missing: execute_next
+PENDING_FAIL_CLOSED_LOSS: PASS — FAIL: Both enterprise domain and L1-L8 reporting pending loops must fail closed
+L8_REPORTING_LOSS: PASS — FAIL: L1-L8 reporting sufficiency registry drift
+QUICK_GROUP_DISPATCH_LOSS: PASS — FAIL: Quick E4 bounded group dispatcher missing
+ENTERPRISE_STAGE_DISPATCH_LOSS: PASS — FAIL: Enterprise stage dispatcher missing
+CONTROL_CENTER_RECONCILE_LOSS: PASS — FAIL: Control Center actions missing: ['action_reconcile_existing_dataset']
+JOURNEY_SECURITY_RULE_LOSS: PASS — FAIL: Journey multi-company record rule missing
+JOURNEY_ENGINE_PREFLIGHT_LOSS: PASS — FAIL: Source Compatibility self-preflight does not include Journey Engine
+JOURNEY_DATASET_SCOPE_LOSS: PASS — FAIL: Journey Dataset company-scope helper missing
+JOURNEY_SCOPE_SUDO_BYPASS: PASS — FAIL: Journey Engine must not sudo-bypass Dataset company security
+NEGATIVE_FAILURE_CLASSES: 15
+MODEL_BY_MODEL_NEGATIVE_GUARDRAIL: PASS
+
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Fixed operational reporting adapters.
 
@@ -7,7 +8,7 @@ user-supplied Python, domain expression, model name, or dynamic code execution.
 
 from odoo import fields, models
 
-from .common import field_value, first_m2o_id, first_text, as_float
+from .common import field_value, first_text, as_float, fleet_vehicle_id, fleetone_driver_id, business_partner_id
 
 
 class FleetoneReportingRunOperations(models.Model):
@@ -52,7 +53,7 @@ class FleetoneReportingRunOperations(models.Model):
                 due_date=field_value(record, "warranty_end_date", False),
                 is_exception=str(warranty_status or "").lower() in {"expired", "expiring", "warning"} or state in {"failed", "scrapped"},
                 text_value=warranty_status,
-                vehicle_id=first_m2o_id(record, ["vehicle_id"]),
+                vehicle_id=fleet_vehicle_id(record),
             ))
         return rows
 
@@ -81,7 +82,16 @@ class FleetoneReportingRunOperations(models.Model):
     def _adapter_vehicle_license(self):
         self.ensure_one()
         rows = []
-        records = self._search_source("fleetone.vehicle.license", date_field="expiry_date", order="expiry_date, id")
+        # `expiry_date` is delegated from fleetone.unit.license through `_inherits`.
+        # Odoo exposes it as searchable on the child, but runtime proves it is not SQL-orderable.
+        # Keep expiry-period semantics in the bounded owner search, then sort the fetched
+        # recordset by the live/delegated value in Python.
+        records = self._search_source(
+            "fleetone.vehicle.license",
+            date_field="expiry_date",
+            order="unit_license_id, id",
+        )
+        records = self._sort_live_date_records(records, "expiry_date")
         for record in records:
             expired = bool(field_value(record, "is_expired", False)) or bool(field_value(record, "is_suspended", False))
             expiring = bool(field_value(record, "is_expiring", False) or field_value(record, "is_expiring_soon", False))
@@ -109,7 +119,7 @@ class FleetoneReportingRunOperations(models.Model):
                 expiring = bool(field_value(record, "is_expiring", False))
                 compliance = field_value(record, "compliance_status", False)
                 exception = expired or expiring or str(compliance or "").lower() in {"non_compliant", "expired", "blocked"}
-                driver_id = first_m2o_id(record, ["driver_id"])
+                driver_id = fleetone_driver_id(record, self.company_id)
                 if not driver_id and "employee_id" in record._fields and record.employee_id:
                     driver = self.env["fleetone.driver"].sudo().search([("employee_id", "=", record.employee_id.id)], limit=1)
                     driver_id = driver.id
@@ -168,7 +178,7 @@ class FleetoneReportingRunOperations(models.Model):
     def _adapter_pm_due(self):
         self.ensure_one()
         rows = []
-        records = self._search_source("fleetone.vehicle.pm.schedule", order="next_due_date, id")
+        records = self._search_source("fleetone.vehicle.pm.schedule", order="vehicle_id, service_level, repair_code, id")
         for record in records:
             due = str(field_value(record, "due_status", "") or "").lower()
             quality = str(field_value(record, "data_quality_state", "") or "").lower()
@@ -339,7 +349,7 @@ class FleetoneReportingRunOperations(models.Model):
                 percent_value=field_value(record, "productivity_percent", 0.0),
                 is_exception=as_float(field_value(record, "unaccounted_hours", 0.0)) > 0.0,
                 text_value=field_value(record, "coverage_percent", False),
-                driver_id=first_m2o_id(record, ["driver_id"]),
+                driver_id=fleetone_driver_id(record, self.company_id),
             ))
         return rows
 
@@ -362,3 +372,4 @@ class FleetoneReportingRunOperations(models.Model):
                 is_exception=overdue or state not in {"closed", "settled", "cancelled", "waived"},
             ))
         return rows
+

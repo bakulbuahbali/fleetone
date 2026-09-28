@@ -13,3 +13,4 @@
 | PM continuity after meter replacement | Replacement records `carry_pm_schedules_requested`; actual schedule migration remains #20 owner | Deferred with explicit contract |
 
 The implementation follows FleetWise business intent while adapting it to Odoo's record model, security, and native Fleet odometer coexistence. Runtime parity remains subject to the user's Windows Odoo validation.
+

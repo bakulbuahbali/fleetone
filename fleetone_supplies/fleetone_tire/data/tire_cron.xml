@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="ir_cron_fleetone_tire_condition_review" model="ir.cron">
+    <field name="name">FleetOne Tire: Condition Review</field>
+    <field name="model_id" ref="model_fleetone_tire"/>
+    <field name="state">code</field>
+    <field name="code">model._cron_tire_condition_activities()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">days</field>
+    <field name="priority">20</field>
+    <field name="active">1</field>
+  </record>
+</odoo>
+

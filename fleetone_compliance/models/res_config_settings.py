@@ -55,3 +55,4 @@ class ResConfigSettings(models.TransientModel):
                     raise ValidationError(
                         _("%(label)s must be between 0 and 3650 days.", label=label)
                     )
+

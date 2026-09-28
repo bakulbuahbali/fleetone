@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo.tests.common import TransactionCase
 
@@ -46,3 +47,4 @@ class FluidCommonCase(TransactionCase):
         }
         values.update(overrides)
         return self.env["fleetone.fluid.ticket"].create(values)
+

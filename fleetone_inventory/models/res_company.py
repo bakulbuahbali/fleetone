@@ -43,3 +43,4 @@ class ResCompany(models.Model):
             if high and high < low:
                 raise ValidationError(_("Default High Level must be greater than or equal to Default Low Level."))
 
+

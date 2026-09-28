@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Unit navigation and non-authoritative Fluid summary."""
 
@@ -52,3 +53,4 @@ class FleetVehicleFluid(models.Model):
                 ("state", "in", ["waiting_stock", "waiting_void_stock"]),
             ],
         }
+

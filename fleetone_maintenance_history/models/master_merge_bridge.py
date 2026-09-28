@@ -81,3 +81,4 @@ class FleetOneMaintenanceHistoryPMRepairCode(models.Model):
             "repair_code_id",
         )
         return super().action_merge_master_code(replacement)
+

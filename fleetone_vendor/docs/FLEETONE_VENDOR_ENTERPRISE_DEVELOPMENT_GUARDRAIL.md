@@ -1,3 +1,4 @@
+
 # FleetOne Vendor — Enterprise Development Guardrail
 
 ## Mission
@@ -116,3 +117,4 @@ blockers.  Nested Codex and infinite retries are forbidden.
 preservation, FleetWise parity, source/Odoo 19 adaptation, UI/UX, security,
 tests, documentation, static validation, and runtime status.  Source PASS never
 means runtime PASS.
+

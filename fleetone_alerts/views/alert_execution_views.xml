@@ -107,3 +107,4 @@
     <field name="search_view_id" ref="view_alert_execution_search" />
   </record>
 </odoo>
+

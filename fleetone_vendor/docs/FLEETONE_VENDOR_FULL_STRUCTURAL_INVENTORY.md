@@ -1,3 +1,4 @@
+
 # FleetOne Vendor — Full Structural Inventory
 
 ## Baseline and corrected counts
@@ -46,3 +47,4 @@ All six original legacy SQL-constraint blocks were migrated to Odoo 19 `models.C
 ## Preservation result
 
 `ORIGINAL_ACTIVE_FEATURE_LOSS: NONE` at source/static level. Runtime behavior must still be proven on Windows Odoo.
+

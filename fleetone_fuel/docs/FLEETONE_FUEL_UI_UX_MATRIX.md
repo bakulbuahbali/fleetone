@@ -1,3 +1,4 @@
+
 # FleetOne Fuel — UI/UX Matrix
 
 | Model / extension | List | Search | Form | Enterprise operations |
@@ -14,3 +15,4 @@
 | `stock.picking` | inherited | standard | inherited | Fuel Source smart button |
 | `fleetone.document` | standard | standard | inherited | typed Fuel evidence |
 | `res.config.settings` | n/a | n/a | inherited | Fuel policy block |
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo.exceptions import AccessError
 
@@ -65,3 +66,4 @@ class TestReportingBridge(ReportingCase):
 
     def test_15_bridge_currency_related_company(self):
         self.assertEqual(self.Bridge._fields["currency_id"].related, "company_id.currency_id")
+

@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="view_fleetone_tire_location_list" model="ir.ui.view">
+    <field name="name">fleetone.tire.location.list</field>
+    <field name="model">fleetone.tire.location</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="sequence" widget="handle"/>
+        <field name="code"/>
+        <field name="name"/>
+        <field name="location_kind"/>
+        <field name="is_mounted"/>
+        <field name="axle_number" optional="show"/>
+        <field name="side" optional="show"/>
+        <field name="wheel_position" optional="show"/>
+        <field name="stock_location_id" optional="show"/>
+        <field name="tire_count"/>
+        <field name="active" optional="hide"/>
+        <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_fleetone_tire_location_form" model="ir.ui.view">
+    <field name="name">fleetone.tire.location.form</field>
+    <field name="model">fleetone.tire.location</field>
+    <field name="arch" type="xml">
+      <form string="Tire Location">
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_view_tires" type="object" class="oe_stat_button" icon="fa-map-marker">
+              <field name="tire_count" widget="statinfo" string="Tires"/>
+            </button>
+          </div>
+          <widget name="web_ribbon" title="Archived" bg_color="text-bg-secondary" invisible="active"/>
+          <div class="oe_title">
+            <label for="code"/>
+            <h1>
+              <field name="code"/>
+            </h1>
+            <h2>
+              <field name="name"/>
+            </h2>
+          </div>
+          <group>
+            <group string="Placement Semantics">
+              <field name="company_id" groups="base.group_multi_company"/>
+              <field name="location_kind"/>
+              <field name="is_mounted"/>
+              <field name="active"/>
+            </group>
+            <group string="Vehicle Position">
+              <field name="axle_number" invisible="not is_mounted"/>
+              <field name="side" invisible="not is_mounted"/>
+              <field name="wheel_position" invisible="not is_mounted"/>
+              <field name="stock_location_id" invisible="is_mounted" options="{'no_create': True}"/>
+              <field name="sequence"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Notes">
+              <field name="note"/>
+            </page>
+          </notebook>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="view_fleetone_tire_location_search" model="ir.ui.view">
+    <field name="name">fleetone.tire.location.search</field>
+    <field name="model">fleetone.tire.location</field>
+    <field name="arch" type="xml">
+      <search string="Tire Locations">
+        <field name="code"/>
+        <field name="name"/>
+        <field name="stock_location_id"/>
+        <filter name="mounted" string="Mounted Positions" domain="[('is_mounted','=',True)]"/>
+        <filter name="unmounted" string="Inventory / Spare" domain="[('is_mounted','=',False)]"/>
+        <filter name="active" string="Active" domain="[('active','=',True)]"/>
+        <group>
+          <filter name="group_kind" string="Kind" context="{'group_by':'location_kind'}"/>
+          <filter name="group_axle" string="Axle" context="{'group_by':'axle_number'}"/>
+          <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="action_fleetone_tire_location" model="ir.actions.act_window">
+    <field name="name">Tire Locations / Positions</field>
+    <field name="res_model">fleetone.tire.location</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_fleetone_tire_location_search"/>
+  </record>
+</odoo>
+

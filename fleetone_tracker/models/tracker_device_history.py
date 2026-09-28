@@ -75,3 +75,4 @@ class FleetOneVehicleTrackerHistory(models.Model):
             "res_id": self.device_id.id,
             "target": "current",
         }
+

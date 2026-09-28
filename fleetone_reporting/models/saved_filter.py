@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from datetime import timedelta
 
@@ -83,3 +84,4 @@ class FleetoneReportingSavedFilter(models.Model):
             "res_model": "fleetone.reporting.report", "res_id": self.report_id.id,
             "view_mode": "form", "target": "current",
         }
+

@@ -46,3 +46,4 @@
         <field name="comment">FleetOne Inventory configuration administration; immutable posted history remains protected.</field>
     </record>
 </odoo>
+

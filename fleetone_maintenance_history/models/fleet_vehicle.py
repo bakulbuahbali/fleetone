@@ -34,3 +34,4 @@ class FleetVehicle(models.Model):
         action["context"] = {"default_vehicle_id": self.id}
         action["name"] = _("Maintenance History - %s") % (self.fleetone_unit_id or self.display_name)
         return action
+

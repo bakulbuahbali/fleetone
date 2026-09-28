@@ -12,3 +12,4 @@
 | Vehicle licensing is separate from Employee licensing | Original addon #8 vehicle license/permit code is moved explicitly to `fleetone_license` #9. |
 
 The Odoo implementation modernizes the original form into workflow, compliance, search/filtering, evidence and audit behavior without collapsing later published domains into addon #8.
+

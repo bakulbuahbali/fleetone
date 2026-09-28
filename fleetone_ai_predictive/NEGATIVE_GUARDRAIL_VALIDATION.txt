@@ -16,5 +16,10 @@ DUPLICATE_XML_ID: PASS — FAIL: Duplicate XML IDs: ['view_ai_dataset_search']
 OWNER_MODEL_LOSS: PASS — FAIL: Owned models missing: ['fleetone.ai.prediction']
 EXPLANATION_MODEL_LOSS: PASS — FAIL: Owned models missing: ['fleetone.ai.explanation']
 MODEL_REGISTRY_LOSS: PASS — FAIL: Owned models missing: ['fleetone.ai.model.profile']
-NEGATIVE_FAILURE_CLASSES: 17
+AI_FEATURE_SEARCHABILITY_GUARD_LOSS: PASS — FAIL: AI feature live-field SQL guard missing
+AI_TIRE_LIVE_EVALUATION_LOSS: PASS — FAIL: Tire warning feature must use bounded live evaluation
+AI_TIRE_REPLACE_LIVE_EVALUATION_LOSS: PASS — FAIL: Tire replacement feature must use bounded live evaluation
+AI_TRIP_LIVE_EVALUATION_LOSS: PASS — FAIL: Trip overdue feature must use bounded live evaluation
+AI_FEATURE_HASH_REUSE_LOSS: PASS — FAIL: AI immutable Feature Snapshot hash reuse contract missing
+NEGATIVE_FAILURE_CLASSES: 22
 NEGATIVE_GUARDRAIL_VALIDATION: PASS

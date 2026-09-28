@@ -16,3 +16,4 @@ class FleetoneTrackerUnit(models.Model):
             "current_partner_id": self.current_partner_id.id if self.current_partner_id else False,
             "history_count": self.history_count,
         }
+

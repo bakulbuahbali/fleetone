@@ -51,3 +51,4 @@ It has **no Core247 dependency** and no executable dependency on a later FleetOn
 
 The packaged source is statically validated and prepared for Windows Odoo 19 install/upgrade
 testing. Runtime acceptance is deliberately not claimed until Odoo actually executes it.
+

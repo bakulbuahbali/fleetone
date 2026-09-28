@@ -7,3 +7,4 @@
  <record id="view_repair_due_tickler_wizard_form" model="ir.ui.view"><field name="name">fleetone.repair.due.tickler.wizard.form</field><field name="model">fleetone.repair.due.tickler.wizard</field><field name="arch" type="xml"><form string="Create RO from Due Ticklers"><group><field name="vehicle_id"/><field name="tickler_ids" widget="many2many_tags"/></group><footer><button name="action_create_repair_order" type="object" string="Create Repair Order" class="btn-primary"/><button string="Cancel" special="cancel"/></footer></form></field></record>
  <record id="action_repair_due_tickler_wizard" model="ir.actions.act_window"><field name="name">Create RO from Due Ticklers</field><field name="res_model">fleetone.repair.due.tickler.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>
 </odoo>
+

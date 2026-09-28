@@ -36,3 +36,4 @@ This addon may depend only on standard Odoo and FleetOne predecessors **#1–#24
 ## Validation status
 
 The package includes `scripts/validate_manifest.py`, Odoo test source, the Enterprise Development Guardrail, FleetWise parity mapping, UI/UX matrix, preservation matrix, model ownership and runtime acceptance guidance. A source/static PASS is **not** a Windows Odoo runtime PASS. Actual installation/activation on the target Odoo 19 environment remains a separate acceptance gate.
+

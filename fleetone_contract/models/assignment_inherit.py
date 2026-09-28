@@ -32,3 +32,4 @@ class FleetOneAssignment(models.Model):
         if not self.contract_id:
             return False
         return {"type": "ir.actions.act_window", "name": _("Contract"), "res_model": "fleetone.contract", "res_id": self.contract_id.id, "view_mode": "form", "target": "current"}
+

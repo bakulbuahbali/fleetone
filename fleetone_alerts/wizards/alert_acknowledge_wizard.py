@@ -12,3 +12,4 @@ class FleetOneAlertAcknowledgeWizard(models.TransientModel):
         if not (self.note or "").strip(): raise ValidationError("Acknowledgement Note is required.")
         self.event_id._acknowledge(self.note)
         return {"type":"ir.actions.act_window_close"}
+

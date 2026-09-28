@@ -1,3 +1,4 @@
+
 # FleetOne Component — Master Model Registry
 
 This registry records ownership decisions after reconciling the original active Component addon, the finished FleetOne Vehicle ownership handoff, the 40-addon dependency order, and FleetWise V6.
@@ -30,3 +31,4 @@ This registry records ownership decisions after reconciling the original active 
 | Accounting posting | MOVE_TO_NAMED_OWNER | future FleetOne finance/accounting foundation | Event costs are snapshots/classification only; no journal posting here. |
 
 No model or capability was silently removed because another addon may become richer later. Ownership is one-directional and explicit.
+

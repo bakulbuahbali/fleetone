@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetWise Automated PO / Quick Receipt wizard driven by Inventory Master low stock."""
 
@@ -412,3 +413,4 @@ class FleetOnePurchaseLowStockWizardLine(models.TransientModel):
             "res_id": self.preferred_vendor_id.id,
             "view_mode": "form",
         }
+

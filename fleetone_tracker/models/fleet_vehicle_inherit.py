@@ -613,3 +613,4 @@ class FleetVehicle(models.Model):
     # - quick tracker location update from mobile UI
     # Warning:
     # - mobile-owned bridge must live in fleetone_mobile.
+

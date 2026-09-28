@@ -52,3 +52,4 @@ Persistent/abstract/transient identities exposed by the corrected package:
 ## Final package count
 
 The corrected production source contains **63 files**, including `docs/SOURCE_STATIC_VALIDATION.txt`. Digit-prefixed backup/history files, bytecode/cache artifacts, and `.ssh` repair scripts are excluded.
+

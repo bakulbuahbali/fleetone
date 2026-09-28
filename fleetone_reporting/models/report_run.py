@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 import base64
 import csv
@@ -11,8 +12,9 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from .common import (
     REPORT_TYPE_SELECTION,
     field_value,
-    first_m2o_id,
     first_text,
+    fleet_vehicle_id,
+    fleetone_driver_id,
     internal_context,
     is_internal,
     m2o_id,
@@ -220,6 +222,68 @@ class FleetoneReportingRun(models.Model):
     def _company_domain(self, model):
         return [("company_id", "=", self.company_id.id)] if "company_id" in model._fields else []
 
+    def _resolve_domain_field(self, model, field_path):
+        """Resolve a fixed ORM domain/order field path against the live registry."""
+        current = model
+        field = False
+        parts = str(field_path or "").split(".")
+        for index, part in enumerate(parts):
+            field = current._fields.get(part)
+            if not field:
+                raise ValidationError(_(
+                    "Reporting source %(model)s has no domain/order field %(field)s.",
+                    model=current._name, field=part,
+                ))
+            if index < len(parts) - 1:
+                comodel = getattr(field, "comodel_name", None)
+                if not comodel or not self.env.registry.get(comodel):
+                    raise ValidationError(_(
+                        "Reporting source field path %(path)s cannot be resolved through %(model)s.%(field)s.",
+                        path=field_path, model=current._name, field=part,
+                    ))
+                current = self.env[comodel]
+        return field
+
+    def _assert_domain_sql_safe(self, model, domain):
+        """Reject live-only computed fields before Odoo attempts SQL compilation."""
+        for token in list(domain or []):
+            if isinstance(token, str):
+                continue
+            if not isinstance(token, (tuple, list)) or len(token) < 3:
+                raise ValidationError(_("Reporting source domain contains an unsupported token: %s") % (token,))
+            field_path = str(token[0])
+            field = self._resolve_domain_field(model, field_path)
+            if not field.store and not getattr(field, "search", None):
+                raise ValidationError(_(
+                    "Reporting source %(model)s.%(field)s is live/non-stored and cannot be used in an SQL domain. "
+                    "Use a bounded live evaluation in the fixed owner adapter.",
+                    model=model._name, field=field_path,
+                ))
+        return True
+
+    def _assert_order_sql_safe(self, model, order):
+        """Validate fixed ORDER BY terms; computed live fields can never be SQL ordered."""
+        if not order:
+            return order
+        allowed_words = {"asc", "desc", "nulls", "first", "last"}
+        for raw_term in str(order).split(","):
+            parts = raw_term.strip().lower().split()
+            if not parts:
+                continue
+            if any(word not in allowed_words for word in parts[1:]):
+                raise ValidationError(_("Unsupported Reporting source order term: %s") % raw_term.strip())
+            field_path = raw_term.strip().split()[0]
+            if field_path == "id":
+                continue
+            field = self._resolve_domain_field(model, field_path)
+            if not field.store:
+                raise ValidationError(_(
+                    "Reporting source %(model)s.%(field)s is live/non-stored and cannot be used in SQL ORDER BY. "
+                    "Choose stored deterministic owner fields and evaluate live values only after the bounded search.",
+                    model=model._name, field=field_path,
+                ))
+        return order
+
     def _date_domain(self, model, field_name):
         if field_name not in model._fields:
             return []
@@ -239,12 +303,40 @@ class FleetoneReportingRun(models.Model):
         if date_field:
             search_domain += self._date_domain(model, date_field)
         if self.vehicle_ids and "vehicle_id" in model._fields:
-            search_domain.append(("vehicle_id", "in", self.vehicle_ids.ids))
+            vehicle_field = model._fields["vehicle_id"]
+            if getattr(vehicle_field, "comodel_name", None) == "fleet.vehicle":
+                search_domain.append(("vehicle_id", "in", self.vehicle_ids.ids))
         if self.driver_ids and "driver_id" in model._fields:
-            search_domain.append(("driver_id", "in", self.driver_ids.ids))
+            driver_field = model._fields["driver_id"]
+            driver_comodel = getattr(driver_field, "comodel_name", None)
+            if driver_comodel == "fleetone.driver":
+                search_domain.append(("driver_id", "in", self.driver_ids.ids))
+            elif driver_comodel == "hr.employee":
+                employee_ids = self.driver_ids.mapped("employee_id").ids
+                search_domain.append(("driver_id", "in", employee_ids or [0]))
         if not self.include_inactive and "active" in model._fields:
             search_domain.append(("active", "=", True))
-        return model.search(search_domain, limit=self._source_limit(), order=order)
+        self._assert_domain_sql_safe(model, search_domain)
+        safe_order = self._assert_order_sql_safe(model, order)
+        return model.search(search_domain, limit=self._source_limit(), order=safe_order)
+
+    def _sort_live_date_records(self, records, field_name):
+        """Deterministically sort bounded owner records by a live/delegated date in Python.
+
+        `_inherits` child fields can be searchable through an owner-provided search adapter
+        while still being non-stored on the child model and therefore illegal in SQL ORDER BY.
+        Search/filter remains bounded and owner-scoped; only the final presentation order is
+        evaluated from the already-fetched recordset.
+        """
+        if not records or field_name not in records._fields:
+            return records
+        high_date = fields.Date.to_date("9999-12-31")
+
+        def _key(record):
+            value = as_date(field_value(record, field_name, False))
+            return (value is False, value or high_date, record.id)
+
+        return records.sorted(key=_key)
 
     def _record_reference(self, record):
         return first_text(record, [
@@ -266,8 +358,8 @@ class FleetoneReportingRun(models.Model):
         """
         self.ensure_one()
         model_name = record._name
-        vehicle_id = vehicle_id or first_m2o_id(record, ["vehicle_id", "unit_id"])
-        driver_id = driver_id or first_m2o_id(record, ["driver_id"])
+        vehicle_id = vehicle_id or fleet_vehicle_id(record)
+        driver_id = driver_id or fleetone_driver_id(record, self.company_id)
         partner_id = partner_id or business_partner_id(record)
         location_id = location_id or m2o_id_if_model(record, ["location_id", "source_location_id", "incident_location_id"], "fleetone.location")
         values = {
@@ -298,6 +390,43 @@ class FleetoneReportingRun(models.Model):
             "note": str(note) if note not in (False, None, "") else False,
         }
         return values
+
+    def _assert_line_relation_targets(self, rows):
+        """Fail closed before INSERT if any normalized FK target is not real.
+
+        This protects every adapter family from stale or incorrectly projected
+        numeric identities and keeps a SQL FK violation from being the first place
+        the contract is discovered.
+        """
+        relation_models = {
+            "vehicle_id": "fleet.vehicle",
+            "driver_id": "fleetone.driver",
+            "partner_id": "res.partner",
+            "location_id": "fleetone.location",
+        }
+        for field_name, model_name in relation_models.items():
+            ids = sorted({int(row.get(field_name) or 0) for row in rows if row.get(field_name)})
+            if not ids:
+                continue
+            targets = self.env[model_name].sudo().browse(ids).exists()
+            existing = set(targets.ids)
+            missing = [record_id for record_id in ids if record_id not in existing]
+            if missing:
+                raise ValidationError(_(
+                    "Reporting relation projection %(field)s -> %(model)s contains missing target ID(s): %(ids)s.",
+                    field=field_name, model=model_name, ids=", ".join(map(str, missing[:20])),
+                ))
+            cross_company = targets.filtered(
+                lambda target: "company_id" in target._fields
+                and target.company_id
+                and target.company_id != self.company_id
+            )
+            if cross_company:
+                raise ValidationError(_(
+                    "Reporting relation projection %(field)s -> %(model)s contains target(s) from another company: %(ids)s.",
+                    field=field_name, model=model_name, ids=", ".join(map(str, cross_company.ids[:20])),
+                ))
+        return True
 
     def _filter_exception_rows(self, rows):
         if not self.only_exceptions:
@@ -345,13 +474,17 @@ class FleetoneReportingRun(models.Model):
                 "state": "running", "started_at": fields.Datetime.now(),
                 "finished_at": False, "error_message": False,
             })
-            if record.line_ids:
-                record.line_ids.sudo().with_context(**internal_context()).unlink()
             try:
-                rows = record._collect_adapter_rows()
-                if rows:
-                    line_model.create(rows)
-                record._internal_write({"state": "done", "finished_at": fields.Datetime.now()})
+                # SQL/constraint failures must be contained inside a savepoint.
+                # Otherwise PostgreSQL marks the whole request transaction aborted
+                # and the governed Failed evidence cannot be persisted afterwards.
+                with self.env.cr.savepoint():
+                    if record.line_ids:
+                        record.line_ids.sudo().with_context(**internal_context()).unlink()
+                    rows = record._collect_adapter_rows()
+                    record._assert_line_relation_targets(rows)
+                    if rows:
+                        line_model.create(rows)
             except (UserError, ValidationError, AccessError) as exc:
                 record._internal_write({
                     "state": "failed", "finished_at": fields.Datetime.now(),
@@ -364,6 +497,8 @@ class FleetoneReportingRun(models.Model):
                     "error_message": str(exc),
                 })
                 _logger.exception("FleetOne Reporting execution failed unexpectedly for %s", record.name)
+            else:
+                record._internal_write({"state": "done", "finished_at": fields.Datetime.now()})
         return True
 
     def action_retry(self):
@@ -439,3 +574,4 @@ class FleetoneReportingRun(models.Model):
         if not self.export_attachment_id:
             raise UserError(_("No export attachment exists for this run."))
         return {"type": "ir.actions.act_url", "url": f"/web/content/{self.export_attachment_id.id}?download=true", "target": "self"}
+

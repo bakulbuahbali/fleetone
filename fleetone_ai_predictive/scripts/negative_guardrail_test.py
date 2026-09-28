@@ -29,6 +29,11 @@ cases=[
 ('OWNER_MODEL_LOSS',lambda d:repl(d/'models/ai_prediction.py','_name="fleetone.ai.prediction"','_name="fleetone.ai.prediction.removed"')),
 ('EXPLANATION_MODEL_LOSS',lambda d:repl(d/'models/ai_explanation.py','_name="fleetone.ai.explanation"','_name="fleetone.ai.explanation.removed"')),
 ('MODEL_REGISTRY_LOSS',lambda d:repl(d/'models/ai_model_profile.py','_name="fleetone.ai.model.profile"','_name="fleetone.ai.model.profile.removed"')),
+('AI_FEATURE_SEARCHABILITY_GUARD_LOSS',lambda d:repl(d/'models/ai_service.py','if not field.store and not getattr(field, "search", None):','if False:')),
+('AI_TIRE_LIVE_EVALUATION_LOSS',lambda d:repl(d/'models/ai_service.py','live_count("fleetone.tire",base,lambda record: record.condition_state == "warning")','count("fleetone.tire",base+[("condition_state","=","warning")])')),
+('AI_TIRE_REPLACE_LIVE_EVALUATION_LOSS',lambda d:repl(d/'models/ai_service.py','live_count("fleetone.tire",base,lambda record: record.condition_state == "replace")','count("fleetone.tire",base+[("condition_state","=","replace")])')),
+('AI_TRIP_LIVE_EVALUATION_LOSS',lambda d:repl(d/'models/ai_service.py','live_count("fleetone.trip",base,lambda record: bool(record.is_overdue))','count("fleetone.trip",base+[("is_overdue","=",True)])')),
+('AI_FEATURE_HASH_REUSE_LOSS',lambda d:repl(d/'models/ai_service.py','("feature_hash", "=", digest)','("name", "=", str(digest))')),
 ]
 print('FLEETONE_AI_PREDICTIVE_NEGATIVE_GUARDRAIL_VALIDATION')
 for n,f in cases:run(n,f)

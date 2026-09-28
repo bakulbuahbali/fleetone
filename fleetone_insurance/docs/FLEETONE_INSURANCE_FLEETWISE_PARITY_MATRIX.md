@@ -17,3 +17,4 @@ FleetWise Documentation Version 6 is the functional direction; FleetOne adapts i
 | Documents | uses `fleetone.document` evidence rather than filesystem path engine | IMPLEMENTED OWNER-SAFE |
 | Browse/search/report | Odoo Search/List/Form/Kanban/Calendar/Pivot/Graph + QWeb | ODOO 19 ADAPTATION |
 | Compliance/Alerts/Reporting | later #34+ owners consume stable Insurance evidence | DEFERRED WITH CONTRACT |
+

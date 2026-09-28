@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Company-level defaults for FleetOne Purchase."""
 
@@ -56,3 +57,4 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.fleetone_purchase_reorder_to_high",
         readonly=False,
     )
+

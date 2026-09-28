@@ -13,3 +13,4 @@
 | Vendor Contract | inherited | inherited | predecessor | n/a | Create/Open Enterprise Contract |
 | Tracker Unit/History | inherited | inherited | predecessor | n/a | Current Contract + commercial bridge |
 | Assignment/Trip/Repair/Tool/Purchase | inherited | inherited | predecessor | n/a | Contract reference/navigation |
+

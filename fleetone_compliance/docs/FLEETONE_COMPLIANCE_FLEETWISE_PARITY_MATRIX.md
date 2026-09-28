@@ -22,3 +22,4 @@ cross-domain governance layer while keeping each source record in its named owne
 FleetOne uses relational Odoo IDs and controlled workflows rather than copying legacy
 desktop key-cascade behavior. It does not recreate source-domain tables merely to
 match the layout of the older application.
+

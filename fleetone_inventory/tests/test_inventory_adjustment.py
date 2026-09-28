@@ -133,3 +133,4 @@ class TestFleetOneInventoryAdjustmentCost(FleetOneInventoryCase):
         line.action_refresh_system_quantity()
         action = line.action_open_inventory_master()
         self.assertEqual(action.get("res_model"), "fleetone.inventory.master")
+

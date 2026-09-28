@@ -678,3 +678,4 @@ class FleetoneDocumentLineEnterprise(models.Model):
     def unlink(self):
         self.document_id._fleetone_require_document_manager()
         return super().unlink()
+

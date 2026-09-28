@@ -1,3 +1,4 @@
+
 # FleetOne Vendor — UI/UX Matrix Per Model
 
 | Model | Form | List | Search | Advanced workflow / buttons |
@@ -19,3 +20,4 @@
 
 Statusbars are used only where a real business state exists.  Reference masters
 do not receive decorative workflow widgets.
+

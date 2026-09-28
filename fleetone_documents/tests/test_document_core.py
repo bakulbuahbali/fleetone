@@ -87,3 +87,4 @@ class TestFleetOneDocumentCore(FleetOneDocumentsCommon):
         summary = self.document._get_related_summary()
         self.assertEqual(summary["document_id"], self.document.id)
         self.assertEqual(summary["state"], self.document.state)
+

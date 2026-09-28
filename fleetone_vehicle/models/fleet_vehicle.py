@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetOne Vehicle / Unit Master enterprise controls.
 
@@ -645,3 +646,4 @@ class FleetVehicle(models.Model):
             "domain": [("target_model", "=", "fleet.vehicle"), ("target_res_id", "=", self.id)],
             "context": {"create": False, "edit": False, "delete": False},
         }
+

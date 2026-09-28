@@ -17,3 +17,4 @@
 | QWeb reports | Implemented | Pending render |
 | Odoo 19 constraint/view/identifier hardening | Implemented | Pending registry/schema |
 | Windows fresh install / upgrade | Source ready | **NOT VALIDATED** |
+

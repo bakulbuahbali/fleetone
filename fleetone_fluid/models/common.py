@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Small shared constants for FleetOne Fluid.
 
@@ -9,3 +10,4 @@ trusted owner workflows from ordinary create/write calls.
 _FLUID_LIFECYCLE_TOKEN = object()
 _FLUID_STOCK_LINK_TOKEN = object()
 _FLUID_RECOVERY_TOKEN = object()
+

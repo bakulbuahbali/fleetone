@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetWise-style Supplies Inventory Transaction header and posting workflow.
 
@@ -674,3 +675,4 @@ class FleetOneSuppliesTransaction(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+

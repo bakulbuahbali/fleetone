@@ -154,3 +154,4 @@
         <field name="context">{'search_default_filter_unit_scope': 1}</field>
     </record>
 </odoo>
+

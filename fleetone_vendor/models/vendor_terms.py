@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 ##############################################################################
 # FleetOne (Odoo 19 CE) - fleetone_vendor
@@ -327,3 +328,4 @@ class FleetoneVendorTerms(models.Model):
             # gunakan display_name yang sudah computed
             res.append((rec.id, rec.display_name or rec.name or rec.code))
         return res
+

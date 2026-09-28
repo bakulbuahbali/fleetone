@@ -10,3 +10,4 @@
 - Added backend context-forgery protection and immutable device evidence.
 - Deferred Tool Tracker to `fleetone_tool_inventory` #30 / `fleetone_tool` #31 without executable later-addon references.
 - Added 48 source test methods and deterministic static validation.
+

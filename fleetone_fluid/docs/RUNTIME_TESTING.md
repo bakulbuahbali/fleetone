@@ -1,3 +1,4 @@
+
 # FleetOne Fluid — Runtime Testing
 
 Source/static validation does not execute the user's Windows Odoo registry/database.
@@ -23,3 +24,4 @@ Source/static validation does not execute the user's Windows Odoo registry/datab
 - verify a plain Fluid user cannot directly overwrite state/system evidence or delete Posted history.
 
 If a runtime traceback appears, repair only the proven root cause and scan for the same defect class. Do not redesign architecture or weaken the guardrails merely to make installation pass.
+

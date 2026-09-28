@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 
 from odoo import _, fields, models
@@ -297,3 +296,4 @@ class ResConfigSettings(models.TransientModel):
         if not self.fleetone_license_enable_employee_documents:
             raise UserError(_("Employee document feature is currently disabled in settings."))
         return self.env["fleetone.employee.license"]._cron_schedule_expiry_activities()
+

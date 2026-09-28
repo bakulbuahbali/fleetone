@@ -203,3 +203,4 @@ class StockPicking(models.Model):
                 "view_mode": "form",
             }
         return False
+

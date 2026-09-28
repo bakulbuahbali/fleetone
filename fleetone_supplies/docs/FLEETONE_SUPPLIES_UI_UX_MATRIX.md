@@ -1,3 +1,4 @@
+
 # FleetOne Supplies — UI/UX Matrix
 
 | Model / extension | List | Form | Search | Kanban/Pivot/Graph | Action / Statusbar / Smart / Body / One2many | Decision |
@@ -18,3 +19,4 @@
 - Consumption Location is manager-visible because it is a controlled stock-policy field, not everyday operator input.
 - One2many buttons exist only where a real backend navigation action is useful.
 - Kanban is retained from the original design contract for at-a-glance transaction browsing; Pivot/Graph are line-centric because Parts/quantity/cost tags are the meaningful analysis grain.
+

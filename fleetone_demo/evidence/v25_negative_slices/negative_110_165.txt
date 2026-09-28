@@ -1,0 +1,63 @@
+
+
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 110:165 of 201
+DEMO_CLOCK_MODEL_CONTRACT_LOSS: PASS — FAIL: fleetone.demo.clock AbstractModel contract missing
+DEMO_CLOCK_METHOD_CONTRACT_LOSS: PASS — FAIL: fleetone.demo.clock.for_dataset contract missing
+DEMO_CLOCK_ENV_REBIND_LOSS: PASS — FAIL: FleetOneDemoClockValue.with_env contract missing
+DEMO_INTERNAL_PREFLIGHT_LOSS: PASS — FAIL: Source Compatibility self-preflight must require the complete Journey Engine runtime contract
+DEMO_COMPANY_SCOPE_IMPORT_LOSS: PASS — FAIL: Model modules not imported by models/__init__.py: ['demo_company_scope']
+DEMO_COMPANY_SCOPE_METHOD_LOSS: PASS — FAIL: fleetone.demo.company.scope.activate_for_generation contract missing
+DEMO_COMPANY_SCOPE_USER_ENROLLMENT_LOSS: PASS — FAIL: Demo company scope must explicitly enroll the current generation user
+DEMO_COMPANY_SCOPE_WITH_COMPANY_LOSS: PASS — FAIL: Demo company scope must establish Odoo with_company context
+DEMO_COMPANY_SCOPE_SUDO_BYPASS: PASS — FAIL: Demo company scope must use a normal res.users record, not env.user sudo semantics
+QUICK_COMPANY_SCOPE_PROPAGATION_LOSS: PASS — FAIL: Quick profile must hand frozen E5 a Demo-company-scoped environment
+ENTERPRISE_COMPANY_SCOPE_PROPAGATION_LOSS: PASS — FAIL: Enterprise profile must continue company-bound generation in controlled Demo-company scope
+PARTNER_AUTOCOMPLETE_IAP_FIREWALL_LOSS: PASS — FAIL: Demo Company create must suppress Odoo Partner Autocomplete IAP via install_demo context
+QUICK_ACCEPTANCE_REGISTRY_SHAPE_LOSS: PASS — FAIL: Quick acceptance registry cardinality drift
+QUICK_RESET_OWNER_ROLE_PREFLIGHT_LOSS: PASS — FAIL: Quick Reset owner-role closure missing
+QUICK_RESET_SEMANTIC_PREFLIGHT_LOSS: PASS — FAIL: Quick Reset Preview/Execute must share one owner-semantic contract
+QUICK_RESET_PREVIEW_BLOCKER_ACCUMULATION_LOSS: PASS — FAIL: Reset Preview must accumulate semantic owner blockers instead of stopping at the first row
+SOURCE_COMPAT_CURRENT_UNLINK_REINTRODUCED: PASS — FAIL: Source Compatibility must not execute current-operator reset/access probes
+SOURCE_COMPAT_CURRENT_ROLE_REINTRODUCED: PASS — FAIL: Source Compatibility must not execute current-operator reset/access probes
+SOURCE_COMPAT_DATASET_SCOPE_REINTRODUCED: PASS — FAIL: Source Compatibility must not depend on Dataset company runtime scope
+SOURCE_COMPAT_OWNER_ACCESS_PROBE_REINTRODUCED: PASS — FAIL: Source Compatibility must not execute current-operator reset/access probes
+QUICK_RUNTIME_AUTHORITY_SPLIT_LOSS: PASS — FAIL: Runtime reset authority must remain explicit in Quick acceptance, outside Source Compatibility
+VALIDATE_COMPANY_SCOPE_CLOSURE_LOSS: PASS — FAIL: Validate Quick must run inside the Demo Company scope
+RESET_PREVIEW_COMPANY_SCOPE_CLOSURE_LOSS: PASS — FAIL: Reset Preview company/registry/role closure missing
+RESET_EXECUTION_COMPANY_SCOPE_CLOSURE_LOSS: PASS — FAIL: Reset/Verify must remain Demo-Company scoped
+REBUILD_COMPANY_SCOPE_CLOSURE_LOSS: PASS — FAIL: Rebuild company-scope/deterministic-rebind closure missing
+QUICK_REBUILD_BINDING_REVISION_LOSS: PASS — FAIL: Rebuild company-scope/deterministic-rebind closure missing
+QUICK_PURCHASE_LINE_SIDE_EFFECT_CLASSIFICATION_LOSS: PASS — FAIL: Purchase Order Line must remain side-effect-owned/cascade-resettable in Quick acceptance
+QUICK_PURCHASE_LINE_DELETE_STRATEGY_LOSS: PASS — FAIL: Purchase Order Line must remain side-effect-owned/cascade-resettable in Quick acceptance
+QUICK_SIDE_EFFECT_PROVENANCE_GATE_LOSS: PASS — FAIL: Quick side-effect provenance closure missing
+QUICK_DIRECT_REGENERATE_GUARD_LOSS: PASS — FAIL: Dataset Generate must reject active/generated/ready Quick payloads before DOMAIN_PAYLOAD
+QUICK_CROSS_DATASET_ACTIVE_GUARD_LOSS: PASS — FAIL: Quick direct re-generation/cross-Dataset collision guard missing
+VALIDATION_HUMAN_EVIDENCE_ACTION_LOSS: PASS — FAIL: Validate Dataset must open current human-readable evidence instead of returning custom web-action properties
+VALIDATION_CURRENT_TOKEN_DOMAIN_LOSS: PASS — FAIL: Validate Dataset evidence action must pin the exact token returned by the current validation run
+VALIDATION_FAILURE_SUMMARY_PROJECTION_LOSS: PASS — FAIL: Validation failure summary/evidence projection missing
+QUICK_POST_RESET_TERMINAL_SHAPE_LOSS: PASS — FAIL: list index out of range
+QUICK_REBUILD_DUAL_START_MODE_LOSS: PASS — FAIL: Quick Rebuild dual-start preview contract missing
+REBUILD_PREVIEW_POST_RESET_HANDOFF_LOSS: PASS — FAIL: Rebuild Preview must accept the exact clean Reset terminal shape
+RESET_REBUILD_FINGERPRINT_BINDING_REVISION_LOSS: PASS — FAIL: Reset/Rebuild Preview fingerprint must bind registry lifecycle state and binding revision
+QUICK_CLEAN_RESET_REBUILD_NOOP_VERIFY_LOSS: PASS — FAIL: Rebuild must verify—not destructively reset again—when explicit Quick Reset already completed
+RESET_PREVIEW_FOUNDATION_PRESCOPE_REGRESSION: PASS — FAIL: Reset Preview must establish Dataset company scope before Foundation ownership proof
+RESET_EXECUTION_FOUNDATION_PRESCOPE_REGRESSION: PASS — FAIL: Reset execution must establish Dataset company scope before Foundation ownership proof
+REBUILD_FOUNDATION_PRESCOPE_REGRESSION: PASS — FAIL: Rebuild must establish Dataset company scope before Foundation ownership proof
+DATASET_DUAL_COMPANY_CONTEXT_LOSS: PASS — FAIL: Dataset acceptance scope must explicitly carry Demo + control companies
+RESET_PREVIEW_REAL_MATERIALIZATION_LOSS: PASS — FAIL: Reset Preview button must materialize a real scoped Preview before opening the modal
+RESET_REBUILD_RPC_CONTEXT_LOSS: PASS — FAIL: Reset/Rebuild modal and return actions must preserve Dataset company context across RPCs
+CONFIRMATION_SCOPED_FALLBACK_LOSS: PASS — FAIL: Confirmation wizard fallback must rebuild Preview only after Dataset company scoping
+QUICK_WORKSHOP_FOUNDATION_ANCHOR_LOSS: PASS — FAIL: Quick Workshop reusable Foundation anchor contract missing
+QUICK_WORKSHOP_LOCATION_OWNED_REINTRODUCED: PASS — FAIL: Quick Workshop Site must consume the reusable Foundation Workshop Location
+QUICK_WORKSHOP_RESET_ADAPTER_REINTRODUCED: PASS — FAIL: Non-deletable FleetOne Location must not have a Quick direct-unlink adapter
+QUICK_WORKSHOP_ACCEPTANCE_SLOT_REINTRODUCED: PASS — FAIL: Non-deletable FleetOne Location must not be reintroduced into the Quick owned acceptance map
+V29_WORKSHOP_REGISTRY_MIGRATION_LOSS: PASS — FAIL: v29 Workshop ownership-truth migration contract missing
+V30_WORKSHOP_MIGRATION_ENTRYPOINT_LOSS: PASS — FAIL: v30 post-migrate must invoke Workshop Foundation ownership-truth adoption
+V30_WORKSHOP_MIGRATION_BUSINESS_UNLINK_BYPASS: PASS — FAIL: v30 ownership-truth migration must not delete FleetOne business records
+QUICK_CLEAN_RESET_FOUNDATION_REFERENCE_GATE_LOSS: PASS — FAIL: Quick clean-reset shape must preserve exact Foundation reference cardinality/identity
+QUICK_RESET_ROOT_SOURCE_CAPABILITY_GATE_LOSS: PASS — FAIL: Source Compatibility must preflight invariant Quick reset-root unlink capability
+NEGATIVE_FAILURE_CLASSES_SLICE: 55
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+
+

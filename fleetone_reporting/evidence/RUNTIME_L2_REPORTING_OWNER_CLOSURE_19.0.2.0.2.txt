@@ -1,0 +1,14 @@
+
+FLEETONE_REPORTING_RUNTIME_L2_OWNER_CLOSURE
+VERSION: 19.0.2.0.2
+RUNTIME_EVIDENCE: odoo(4).log 2026-09-28 01:10
+FAILED_JOURNEY: L2 Exception & Control
+OWNER_REPORT: pm_due
+ROOT_CAUSE: fleetone.vehicle.pm.schedule.next_due_date is computed/non-stored and was used in SQL ORDER BY
+CORRECTION: PM Due SQL order uses stored deterministic fields vehicle_id, service_level, repair_code, id
+LIVE_DUE_EVIDENCE: evaluated after bounded owner search
+WHOLE_FAMILY_GUARD: all Reporting SQL domains require stored/search-adapted fields; all SQL ORDER BY fields require store=True
+LATENT_KPI_CLOSURE: fleetone.tire.condition_state uses bounded live KPI evaluation, never SQL domain
+PREVIOUS_19.0.2.0.1_RELATION_FIX: PRESERVED
+PREVIOUS_19.0.2.0.1_SAVEPOINT_FIX: PRESERVED
+WINDOWS_RUNTIME_19.0.2.0.2: NOT YET CLAIMED

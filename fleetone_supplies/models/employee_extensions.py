@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Read-only Supplies navigation from the canonical FleetOne Employee/Driver Master."""
 
@@ -31,3 +32,4 @@ class FleetOneDriver(models.Model):
             "domain": [("recipient_id", "=", self.id)],
             "context": {"default_recipient_id": self.id, "default_company_id": self.company_id.id},
         }
+

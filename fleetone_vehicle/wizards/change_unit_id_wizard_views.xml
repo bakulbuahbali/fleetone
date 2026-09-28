@@ -17,3 +17,4 @@
         <field name="name">Assign / Change Unit ID</field><field name="res_model">fleetone.vehicle.change.unit.id.wizard</field><field name="view_mode">form</field><field name="target">new</field>
     </record>
 </odoo>
+

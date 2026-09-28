@@ -1,3 +1,4 @@
+
 # FleetOne Supplies — FleetWise V6 Parity Matrix
 
 FleetWise Version 6 pages 94–96 define the Supplies Inventory Transaction behavior used as the functional target.
@@ -19,3 +20,4 @@ FleetWise Version 6 pages 94–96 define the Supplies Inventory Transaction beha
 | Printed handover evidence | QWeb Supplies Issue Note with issuer/recipient signature areas | ENTERPRISE ADDITION |
 
 FleetOne adds readiness, stock reservation recheck, stale-readiness invalidation, multi-company security, chatter, smart navigation, analytics and Odoo Stock traceability without changing FleetWise's core business meaning.
+

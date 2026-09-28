@@ -45,3 +45,4 @@
         "report/compliance_report_templates.xml",
     ],
 }
+

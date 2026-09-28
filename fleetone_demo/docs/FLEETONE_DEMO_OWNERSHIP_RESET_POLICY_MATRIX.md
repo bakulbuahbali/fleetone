@@ -1,3 +1,5 @@
+
+
 # Ownership / Reset Policy Matrix
 
 | Ownership | Meaning | Reset |
@@ -31,3 +33,5 @@ Quick `standard.purchase.order` remains `created_owned / OWNER_ACTION_THEN_RESET
 ## 19.0.1.0.32 Reset Preview action-vocabulary closure
 
 Purchase Order remains `OWNER_ACTION_THEN_RESETTABLE` and still executes public owner `button_cancel()` before exact unlink. Preview now represents that lifecycle explicitly as `owner_cancel_then_unlink`. The Preview Selection, producer emissions, fingerprint materialization, and reset-execution vocabulary are cross-checked; an unregistered action fails closed before transient preview-line creation. No production sequence, predecessor ACL/rule, or business payload contract is changed.
+
+

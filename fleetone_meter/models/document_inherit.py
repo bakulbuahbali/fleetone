@@ -58,3 +58,4 @@ class FleetOneDocument(models.Model):
                 raise ValidationError(_("Meter evidence and Document Unit must match."))
             if target_vehicle and document.company_id != target_vehicle.company_id:
                 raise ValidationError(_("Meter evidence and Document company must match."))
+

@@ -1,4 +1,3 @@
-
 # Workflow Membuat Wizard di Odoo 19 Community Edition
 
 Dokumen ini adalah panduan praktis (workflow) untuk membuat **wizard** di **Odoo 19 CE** secara rapi dan aman.

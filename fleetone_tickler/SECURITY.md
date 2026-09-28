@@ -17,3 +17,4 @@ Operational Ticklers and event history are company-bound. Category/template mast
 ## Controlled baseline-event deletion
 
 `fleetone.tickler.event` grants the Tickler Manager a narrowly scoped **read + unlink** ACL solely so the Tickler parent's controlled delete path can complete. This does not make event history user-deletable: `FleetOneTicklerEvent.unlink()` still rejects every call that does not carry the owner's process-local `_TICKLER_INTERNAL_TOKEN`. The parent supplies that capability only after enforcing its Draft/Cancelled and lifecycle-history checks.
+

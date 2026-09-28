@@ -21,3 +21,4 @@ access_fleetone_security_access_review_line_auditor,FleetOne Access Review Line 
 access_fleetone_security_audit_log_auditor,FleetOne Audit Log (Auditor),model_fleetone_security_audit_log,fleetone_security.group_fleetone_security_auditor,1,0,0,0
 access_fleetone_security_users_read,FleetOne Security Users Read,base.model_res_users,fleetone_security.group_fleetone_security_auditor,1,0,0,0
 access_fleetone_security_groups_read,FleetOne Security Groups Read,base.model_res_groups,fleetone_security.group_fleetone_security_auditor,1,0,0,0
+

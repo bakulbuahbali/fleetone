@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError
@@ -26,3 +27,4 @@ class ResConfigSettings(models.TransientModel):
                 raise ValidationError(_("Default Reporting Range must be between 1 and 3650 days."))
             if not 100 <= record.fleetone_reporting_run_line_limit <= 20000:
                 raise ValidationError(_("Maximum Reporting Lines must be between 100 and 20,000."))
+

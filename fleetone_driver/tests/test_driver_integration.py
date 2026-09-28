@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 from odoo.exceptions import ValidationError
@@ -99,3 +100,4 @@ class TestFleetOneDriverIntegration(TransactionCase):
         })
         if not vehicle._assignment_model_available():
             self.assertFalse(vehicle._fleetone_create_assignment_history(self.env["fleetone.driver"]))
+

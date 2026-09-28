@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError, ValidationError
@@ -78,3 +79,4 @@ class FleetOneTireCreateFromPurchaseWizard(models.TransientModel):
             "type": "ir.actions.act_window", "name": _("Created Tires"), "res_model": "fleetone.tire",
             "view_mode": "list,form", "domain": [("id", "in", tires.ids)],
         }
+

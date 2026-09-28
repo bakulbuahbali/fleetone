@@ -105,3 +105,4 @@ class TestFleetOneInventoryUIHardening(TransactionCase):
         arch = self.env.ref("fleetone_inventory.view_fleetone_inventory_transaction_form").arch
         for token in ("quantity_before", "quantity_after", "cost_before", "cost_after"):
             self.assertIn(token, arch)
+

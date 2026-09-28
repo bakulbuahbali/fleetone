@@ -1,3 +1,4 @@
+
 # FleetOne Fuel — Enterprise Development Guardrail
 
 ## PROJECT IDENTITY PREFLIGHT — HARD GATE 0
@@ -78,3 +79,4 @@ One Codex invocation at most when explicitly authorized. At most three bounded s
 - Use `<list>`, modern expression modifiers and safe Search group syntax.
 - No public scaffold controller or unauthenticated pump endpoint.
 - Source/static success never claims Windows Odoo runtime success.
+

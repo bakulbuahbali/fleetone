@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="res_groups_privilege_fleetone_tire" model="res.groups.privilege">
+    <field name="name">FleetOne Tire</field>
+    <field name="sequence">60</field>
+    <field name="category_id" ref="fleetone_base.module_category_fleetone"/>
+  </record>
+  <record id="group_fleetone_tire_viewer" model="res.groups">
+    <field name="name">Tire Viewer</field>
+    <field name="sequence">10</field>
+    <field name="privilege_id" ref="fleetone_tire.res_groups_privilege_fleetone_tire"/>
+    <field name="implied_ids" eval="[(4, ref('fleetone_inventory.group_fleetone_inventory_viewer')), (4, ref('fleetone_meter.group_fleetone_meter_viewer')), (4, ref('fleetone_purchase.group_fleetone_purchase_viewer'))]"/>
+    <field name="comment">Read Tire master, position, movement, flat, retread, inspection and procurement evidence.</field>
+  </record>
+  <record id="group_fleetone_tire_user" model="res.groups">
+    <field name="name">Tire User</field>
+    <field name="sequence">20</field>
+    <field name="privilege_id" ref="fleetone_tire.res_groups_privilege_fleetone_tire"/>
+    <field name="implied_ids" eval="[(4, ref('fleetone_tire.group_fleetone_tire_viewer')), (4, ref('fleetone_base.group_fleetone_user'))]"/>
+    <field name="comment">Create Tires and execute controlled mount, movement, flat, retread and inspection workflows.</field>
+  </record>
+  <record id="group_fleetone_tire_auditor" model="res.groups">
+    <field name="name">Tire Auditor</field>
+    <field name="sequence">25</field>
+    <field name="privilege_id" ref="fleetone_tire.res_groups_privilege_fleetone_tire"/>
+    <field name="implied_ids" eval="[(4, ref('fleetone_tire.group_fleetone_tire_viewer'))]"/>
+    <field name="comment">Read-only Tire lifecycle and cost evidence.</field>
+  </record>
+  <record id="group_fleetone_tire_manager" model="res.groups">
+    <field name="name">Tire Manager</field>
+    <field name="sequence">30</field>
+    <field name="privilege_id" ref="fleetone_tire.res_groups_privilege_fleetone_tire"/>
+    <field name="implied_ids" eval="[(4, ref('fleetone_tire.group_fleetone_tire_user')), (4, ref('fleetone_tire.group_fleetone_tire_auditor')), (4, ref('fleetone_base.group_fleetone_manager'))]"/>
+    <field name="comment">Maintain Tire codes, configure Tire Parts and execute controlled scrap/destructive maintenance.</field>
+  </record>
+</odoo>
+

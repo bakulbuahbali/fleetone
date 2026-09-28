@@ -50,3 +50,4 @@ class TestFleetOneRepairFlow(TransactionCase):
     def test_23_taxable_amount_is_explicit(self):
         self.assertIn("taxable_amount", self.env["fleetone.repair.order"]._fields)
 
+

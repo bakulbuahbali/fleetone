@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Compatibility owner for Unit Component contracts moved out of fleetone_vehicle.
 
@@ -212,3 +213,4 @@ class FleetOneVehicleComponent(models.Model):
     def _compute_company_id(self):
         # Compatibility method name retained; company is a stored related field.
         return True
+

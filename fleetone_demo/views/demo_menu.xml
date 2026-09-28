@@ -1,47 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <!--
-    Dedicated top-level NON-PRODUCTION control plane.
-    parent_id is explicitly cleared so an upgrade from v22 cannot retain the
-    historical FleetOne -> Configuration parent in ir.ui.menu.
-  -->
+  <!-- N7 rebuilt Demo navigation. Deterministic XMLID reconciliation; no mutable sequence lookup. -->
   <record id="menu_fleetone_demo" model="ir.ui.menu">
     <field name="name">FleetOne Demo</field>
-    <field name="parent_id" eval="False"/>
+    <field name="parent_id" ref="fleetone_base.menu_fleetone_domain_admin"/>
     <field name="action" ref="action_demo_datasets"/>
-    <field name="sequence">31</field>
-    <field name="group_ids" eval="[(6, 0, [ref('base.group_system'), ref('fleetone_demo.group_demo_viewer')])]"/>
+    <field name="sequence">50</field>
+    <field name="group_ids" eval="[(6, 0, [ref('base.group_user'), ref('base.group_system'), ref('fleetone_demo.group_demo_viewer')])]"/>
+    <field name="active" eval="True"/>
   </record>
-
-  <menuitem id="menu_fleetone_demo_datasets"
-            name="Demo Datasets"
-            parent="menu_fleetone_demo"
-            action="action_demo_datasets"
-            sequence="10"/>
-
-  <menuitem id="menu_fleetone_demo_registry"
-            name="Ownership Registry"
-            parent="menu_fleetone_demo"
-            action="action_demo_records"
-            sequence="20"/>
-
-  <menuitem id="menu_fleetone_demo_validation"
-            name="Validation Evidence"
-            parent="menu_fleetone_demo"
-            action="action_demo_validation"
-            sequence="30"/>
-
-  <menuitem id="menu_fleetone_demo_journal"
-            name="Generation Journal"
-            parent="menu_fleetone_demo"
-            action="action_demo_generation_logs"
-            sequence="40"/>
-
-  <menuitem id="menu_fleetone_demo_foundation"
-            name="Reusable Foundations"
-            parent="menu_fleetone_demo"
-            action="action_demo_foundations"
-            sequence="50"/>
+  <menuitem id="menu_fleetone_demo_datasets" name="Demo Datasets" parent="menu_fleetone_demo" action="action_demo_datasets" groups="base.group_system,fleetone_demo.group_demo_viewer" sequence="10"/>
+  <menuitem id="menu_fleetone_demo_control_center" name="Demo Dataset Control Center" parent="menu_fleetone_demo" action="action_demo_datasets" groups="base.group_system,fleetone_demo.group_demo_viewer" sequence="20"/>
+  <menuitem id="menu_fleetone_demo_journeys" name="Journey Registry" parent="menu_fleetone_demo" action="action_demo_journeys" groups="base.group_system,fleetone_demo.group_demo_viewer" sequence="25"/>
+  <menuitem id="menu_fleetone_demo_source_compatibility" name="Source Compatibility" parent="menu_fleetone_demo" action="action_demo_datasets" groups="base.group_system,fleetone_demo.group_demo_viewer" sequence="30"/>
+  <menuitem id="menu_fleetone_demo_generation" name="Generation" parent="menu_fleetone_demo" action="action_demo_datasets" groups="base.group_system,fleetone_demo.group_demo_viewer" sequence="40"/>
+  <menuitem id="menu_fleetone_demo_validation" name="Validation" parent="menu_fleetone_demo" action="action_demo_validation" groups="base.group_system,fleetone_demo.group_demo_viewer" sequence="50"/>
+  <menuitem id="menu_fleetone_demo_reset_preview" name="Reset Preview" parent="menu_fleetone_demo" action="action_demo_datasets" groups="base.group_system,fleetone_demo.group_demo_viewer" sequence="60"/>
+  <menuitem id="menu_fleetone_demo_reset_rebuild" name="Reset / Rebuild" parent="menu_fleetone_demo" action="action_demo_datasets" groups="base.group_system,fleetone_demo.group_demo_viewer" sequence="70"/>
+  <menuitem id="menu_fleetone_demo_readiness" name="Demo Readiness" parent="menu_fleetone_demo" action="action_demo_validation" groups="base.group_system,fleetone_demo.group_demo_viewer" sequence="80"/>
+  <function model="fleetone.demo.navigation.reconciler" name="reconcile"/>
 </odoo>
 
 

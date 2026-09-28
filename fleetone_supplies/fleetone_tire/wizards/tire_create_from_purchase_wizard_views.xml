@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="view_fleetone_tire_create_from_purchase_wizard_form" model="ir.ui.view">
+    <field name="name">fleetone.tire.create.from.purchase.wizard.form</field>
+    <field name="model">fleetone.tire.create.from.purchase.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Create Serialized Tires from Purchase Receipt">
+        <group>
+          <group string="Received Purchase Evidence">
+            <field name="purchase_line_id"/>
+            <field name="company_id" groups="base.group_multi_company"/>
+            <field name="part_id"/>
+            <field name="received_qty"/>
+            <field name="existing_tire_count"/>
+            <field name="available_qty"/>
+          </group>
+          <group string="Serialized Tire Defaults">
+            <field name="quantity_to_create"/>
+            <field name="definition_id" options="{'no_create': True}"/>
+            <field name="manufacturer_id" options="{'no_create': True}"/>
+            <field name="location_id" options="{'no_create': True}"/>
+            <field name="purchase_date"/>
+          </group>
+        </group>
+        <div class="alert alert-info" role="alert">This action creates serialized Tire lifecycle records only. It never receives goods again and never writes Odoo Stock quantity.</div>
+        <field name="note"/>
+        <footer>
+          <button name="action_confirm" type="object" string="Create Tire Records" class="btn-primary"/>
+          <button string="Cancel" special="cancel" class="btn-secondary"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+  <record id="action_fleetone_tire_create_from_purchase_wizard" model="ir.actions.act_window">
+    <field name="name">Create Tires from Purchase Receipt</field>
+    <field name="res_model">fleetone.tire.create.from.purchase.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+  </record>
+</odoo>
+

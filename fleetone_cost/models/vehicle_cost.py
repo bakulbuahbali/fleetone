@@ -315,3 +315,4 @@ class FleetVehicleLogContract(models.Model):
             ("cost_code_id", "=", self.cost_code_id.id if self.cost_code_id else False),
         ]
         return action
+

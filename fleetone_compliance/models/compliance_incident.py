@@ -135,3 +135,4 @@ class FleetOneComplianceIncident(models.Model):
         if not self.repair_order_id:
             return False
         return {'type': 'ir.actions.act_window', 'name': _('Repair Order'), 'res_model': 'fleetone.repair.order', 'res_id': self.repair_order_id.id, 'view_mode': 'form', 'target': 'current'}
+

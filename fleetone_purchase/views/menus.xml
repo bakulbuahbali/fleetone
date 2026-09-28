@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <menuitem id="menu_fleetone_purchase_root"
-              name="Purchasing"
-              parent="fleetone_inventory.menu_fleetone_inventory_root"
+              name="Purchase"
+              parent="fleetone_base.menu_fleetone_domain_cost"
               sequence="25"
               groups="fleetone_purchase.group_fleetone_purchase_viewer"/>
 
@@ -27,15 +27,16 @@
 
     <menuitem id="menu_fleetone_purchase_vendor_prices"
               name="Vendor Prices"
-              parent="fleetone_inventory.menu_fleetone_inventory_master_data"
+              parent="fleetone_base.menu_fleetone_tools_inventory_master_data"
               action="action_fleetone_supplierinfo"
               sequence="50"
               groups="fleetone_purchase.group_fleetone_purchase_viewer"/>
 
     <menuitem id="menu_fleetone_purchase_analysis"
               name="Purchase Analysis"
-              parent="fleetone_inventory.menu_fleetone_inventory_analysis"
+              parent="fleetone_base.menu_fleetone_tools_inventory_analysis"
               action="action_fleetone_purchase_line_analysis"
               sequence="30"
               groups="fleetone_purchase.group_fleetone_purchase_viewer"/>
 </odoo>
+

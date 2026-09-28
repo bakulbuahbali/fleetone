@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 from odoo.exceptions import ValidationError
@@ -43,3 +44,4 @@ class TestFleetOneComponentMaster(ComponentCase):
         registry = self._registry("MASTER-006")
         registry.write({"warranty_start_date": "2026-01-15", "warranty_months": 12})
         self.assertEqual(str(registry.warranty_end_date), "2027-01-15")
+

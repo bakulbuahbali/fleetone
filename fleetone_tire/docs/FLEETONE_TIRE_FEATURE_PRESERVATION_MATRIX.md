@@ -1,3 +1,4 @@
+
 # FleetOne Tire — Feature Preservation Matrix
 
 | Baseline / intended contract | Decision | Corrected evidence |
@@ -24,3 +25,4 @@
 | Repair integration intent | DEFER_WITH_CONTRACT | `fleetone_repair` is #22 and cannot be a #19 dependency. |
 | Reporting integration intent | DEFER_WITH_CONTRACT | reporting is later #36; Tire exposes stable data and native QWeb/analytics now. |
 | Legacy `_sql_constraints` | REWRITE | only Odoo 19 `models.Constraint` declarations. |
+

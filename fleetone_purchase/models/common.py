@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Shared FleetOne Purchase authorization and internal capability tokens."""
 
@@ -47,3 +48,4 @@ class FleetOnePurchaseAccessMixin(models.AbstractModel):
 
     def _require_record_company_access(self, company):
         return require_company_access(self.env, company)
+

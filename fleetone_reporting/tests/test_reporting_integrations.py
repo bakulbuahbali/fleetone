@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from .common import ReportingCase
 from ..models.kpi import KPI_SOURCE_SELECTION
@@ -30,3 +31,4 @@ class TestReportingIntegrations(ReportingCase):
     def test_24_insurance_source_model_installed(self): self.assertTrue(self.env.registry.get("fleetone.insurance.policy"))
     def test_25_compliance_source_model_installed(self): self.assertTrue(self.env.registry.get("fleetone.compliance.violation"))
     def test_26_alert_source_model_installed(self): self.assertTrue(self.env.registry.get("fleetone.alert.event"))
+

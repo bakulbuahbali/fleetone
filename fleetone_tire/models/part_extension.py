@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError
@@ -45,3 +46,4 @@ class FleetOnePart(models.Model):
             "type": "ir.actions.act_window", "name": _("Tires"), "res_model": "fleetone.tire",
             "view_mode": "list,form,kanban", "domain": [("part_id", "=", self.id)],
         }
+

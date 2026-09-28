@@ -345,3 +345,4 @@ class HrEmployee(models.Model):
                 "date_deadline": fields.Date.context_today(employee),
             })
         return True
+

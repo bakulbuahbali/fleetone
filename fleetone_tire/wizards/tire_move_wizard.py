@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError, ValidationError
@@ -107,3 +108,4 @@ class FleetOneTireMoveWizard(models.TransientModel):
             else:
                 tire._apply_placement(self.target_vehicle_id, location, "rotate", self.event_date, self.note)
         return {"type": "ir.actions.act_window_close"}
+

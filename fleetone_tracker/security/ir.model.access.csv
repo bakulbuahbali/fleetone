@@ -26,3 +26,4 @@ access_tracker_device_history_viewer,Tracker Device History Viewer,model_fleeton
 access_tracker_device_history_user,Tracker Device History User,model_fleetone_vehicle_tracker_history,fleetone_tracker.group_fleetone_tracker_user,1,0,0,0
 access_tracker_device_history_manager,Tracker Device History Manager,model_fleetone_vehicle_tracker_history,fleetone_tracker.group_fleetone_tracker_manager,1,0,0,0
 access_transfer_unit_wizard,Transfer Unit Wizard,model_fleetone_transfer_unit_wizard,fleetone_tracker.group_fleetone_tracker_user,1,1,1,1
+

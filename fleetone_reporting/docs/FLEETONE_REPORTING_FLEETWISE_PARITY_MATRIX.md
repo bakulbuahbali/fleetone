@@ -1,3 +1,4 @@
+
 # FleetOne Reporting — FleetWise Parity Matrix
 
 FleetWise V6 repeatedly treats historical facts as reportable evidence: retired/sold Units remain available so repair history and costs can still be reported, and Tire Manufacturer/Definition codes support Tire Analysis comparisons. FleetOne Reporting keeps those principles while using current Odoo/FleetOne owners.
@@ -10,3 +11,4 @@ FleetWise V6 repeatedly treats historical facts as reportable evidence: retired/
 | Operational lists plus analysis | Search/List/Form plus Pivot/Graph and PDF/CSV output |
 | Due/exception reporting | PM, Tickler, License, Insurance, Compliance, Alert, Tool, and Fuel adapters flag exceptions |
 | Cost and utilization analysis | Cost Analytics, Repair/Maintenance, Fuel/Fluid, Tire, Trip, Payroll, Tracker Revenue adapters expose normalized measures |
+

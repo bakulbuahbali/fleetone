@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_tool_inventory_root" name="Tool Inventory" parent="fleetone_base.menu_fleetone_root" sequence="70" groups="fleetone_tool_inventory.group_tool_inventory_viewer"/>
+    <menuitem id="menu_tool_inventory_root" name="Tool Inventory" parent="fleetone_base.menu_fleetone_domain_tools" sequence="70" groups="fleetone_tool_inventory.group_tool_inventory_viewer"/>
     <menuitem id="menu_tool_inventory_items" name="Tool Inventory" parent="menu_tool_inventory_root" action="action_tool_inventory" sequence="10" groups="fleetone_tool_inventory.group_tool_inventory_viewer"/>
     <menuitem id="menu_tool_inventory_operations" name="Operations" parent="menu_tool_inventory_root" sequence="30" groups="fleetone_tool_inventory.group_tool_inventory_user"/>
     <menuitem id="menu_tool_inspections" name="Inspections" parent="menu_tool_inventory_operations" action="action_tool_inspection" sequence="10"/>

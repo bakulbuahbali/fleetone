@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetOne Fuel Ticket lifecycle, meter evidence, MPG/GPH and tank issue posting."""
 
@@ -652,3 +653,4 @@ class FleetOneFuelTicket(models.Model):
     def action_print_ticket(self):
         self.ensure_one()
         return self.env.ref("fleetone_fuel.action_report_fleetone_fuel_ticket").report_action(self)
+

@@ -1,3 +1,4 @@
+
 # FleetOne Fluid — Enterprise Completeness Matrix
 
 | Gate | Status | Evidence |
@@ -21,3 +22,4 @@
 | Production acceptance | **NOT RUN** | requires runtime/business sign-off |
 
 `SOURCE_READY_FOR_WINDOWS_INSTALL_TEST: YES` is not equivalent to runtime completion.
+

@@ -34,3 +34,4 @@
     ],
     "demo": ["demo/demo.xml"],
 }
+

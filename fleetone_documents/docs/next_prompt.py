@@ -8,3 +8,4 @@ The active source already contains ``stock_picking_id``.  This file is
 documentation only and is deliberately valid Python so whole-tree syntax gates
 can run without special-casing it.
 """
+

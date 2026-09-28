@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import fields, models, _
 
@@ -47,3 +48,4 @@ class FleetOneVendor(models.Model):
             "view_mode": "list,form",
             "domain": [("vendor_id", "=", self.id)],
         }
+

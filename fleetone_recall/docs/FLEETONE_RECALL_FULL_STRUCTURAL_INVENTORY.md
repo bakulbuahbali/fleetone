@@ -75,3 +75,4 @@ The excluded digit-0 manifest is backup evidence and is not an implementation ba
 | Later Assignment/Trip/etc. integration | DEFER_WITH_CONTRACT — #26+ owners |
 
 No valid Recall-owned business intent is silently removed.
+

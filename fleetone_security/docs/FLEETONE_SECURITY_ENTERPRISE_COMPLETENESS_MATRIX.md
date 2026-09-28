@@ -1,3 +1,4 @@
+
 # FleetOne Security — Enterprise Completeness Matrix
 
 | Gate | Source/static status | Runtime status | Notes |
@@ -30,3 +31,4 @@
 | Production runtime ready | N/A | NO / NOT CLAIMED | requires runtime evidence |
 
 Source completeness and runtime completeness are deliberately separate. A green source matrix does not authorize a runtime PASS claim.
+

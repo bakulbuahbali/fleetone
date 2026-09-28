@@ -1,0 +1,13 @@
+
+
+FLEETONE_DEMO_RUNTIME_L5_ANALYTICAL_CLOSURE
+VERSION: 19.0.3.0.31
+RUNTIME_DATASET: FODEMO/2026/00003
+PROVEN_FAILURE: L5 Analytical / Decision-Support
+PROVEN_METRICS: current_lines=3<8, source_models=2<3, categories=2<3
+CORRECTION: L5 now reuses fixed source-owned Reporting evidence across unit_overview, driver_overview, inventory, tire, cost_analytics, fuel, repair, maintenance, trip.
+ACCEPTANCE: min_done=7, min_lines=16, min_source_models=5, min_categories=5.
+NO_SCOPE_REDUCTION: PASS
+NO_FILLER_REPORT_LINES: PASS
+CATALOG_VERSION: 2026.09.21.MBM3
+WINDOWS_ODOO_RUNTIME: NOT YET CLAIMED

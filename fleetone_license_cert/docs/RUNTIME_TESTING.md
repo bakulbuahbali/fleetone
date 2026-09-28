@@ -18,3 +18,4 @@ Recommended acceptance sequence after replacing the addon folder:
 12. Only after real evidence update `WINDOWS_ODOO_INSTALL_VALIDATED` / runtime status.
 
 Do not mark runtime PASS from the source validator alone.
+

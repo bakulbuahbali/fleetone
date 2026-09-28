@@ -43,3 +43,4 @@
         "views/inventory_menu.xml",
     ],
 }
+

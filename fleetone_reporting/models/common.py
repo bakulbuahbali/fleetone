@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Small, explicit helpers shared by FleetOne Reporting models.
 
@@ -116,10 +117,55 @@ def business_partner_id(record):
     return False
 
 def first_m2o_id(record, names):
+    """Legacy generic M2O helper.
+
+    Do not use this helper for normalized Reporting foreign keys because an integer
+    primary key is not portable across comodels.  Reporting relation projection must
+    use the typed helpers below.
+    """
     for name in names:
         value = m2o_id(record, name)
         if value:
             return value
+    return False
+
+
+def fleet_vehicle_id(record):
+    """Resolve only relations whose actual comodel is ``fleet.vehicle``."""
+    return m2o_id_if_model(
+        record,
+        ["vehicle_id", "unit_id", "fleetone_vehicle_id", "current_vehicle_id"],
+        "fleet.vehicle",
+    )
+
+
+def fleetone_driver_id(record, company=False):
+    """Resolve a source Driver into the canonical ``fleetone.driver`` identity.
+
+    Several FleetOne owner models intentionally use ``hr.employee`` for their
+    ``driver_id`` (Fuel is one of them), while normalized Reporting evidence owns a
+    Many2one to ``fleetone.driver``.  Numeric IDs must therefore never be copied
+    across those comodels.  We resolve a direct FleetOne Driver first, then bridge an
+    HR Employee through the driver's canonical ``employee_id`` relation.
+    """
+    direct = m2o_id_if_model(record, ["driver_id", "fleetone_driver_id"], "fleetone.driver")
+    if direct:
+        return direct
+
+    employee_id = m2o_id_if_model(record, ["driver_id", "employee_id"], "hr.employee")
+    if not employee_id:
+        return False
+
+    Driver = record.env["fleetone.driver"].sudo()
+    domain = [("employee_id", "=", employee_id)]
+    source_company = company or field_value(record, "company_id", False)
+    if source_company and "company_id" in Driver._fields:
+        domain.append(("company_id", "=", source_company.id))
+    drivers = Driver.search(domain, limit=2)
+    if len(drivers) == 1:
+        return drivers.id
+    # Missing or ambiguous bridges are not guessed.  Leaving the normalized relation
+    # empty preserves source lineage without inventing a cross-model identity.
     return False
 
 
@@ -170,3 +216,4 @@ def normalize_severity(value):
     if value in {"warning", "warn", "medium", "moderate", "attention", "overdue"}:
         return "warning"
     return "info"
+

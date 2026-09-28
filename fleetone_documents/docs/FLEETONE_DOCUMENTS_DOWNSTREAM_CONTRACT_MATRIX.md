@@ -13,3 +13,4 @@
 | `fleetone_ai_predictive` #40 | document/compliance signals if useful | AI consumes evidence only. |
 
 No later addon appears in the #10 manifest.
+

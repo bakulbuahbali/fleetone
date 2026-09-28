@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Meaningful post-install contract tests for FleetOne Purchase.
 
@@ -291,3 +292,4 @@ class TestFleetOnePurchaseContract(TransactionCase):
         standard = self.env["purchase.order"].create({"partner_id": self.partner.id})
         with self.assertRaises(AccessError):
             standard.with_user(generic_user).write({"fleetone_purchase_managed": True})
+

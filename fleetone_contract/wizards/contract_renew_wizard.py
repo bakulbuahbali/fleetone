@@ -61,3 +61,4 @@ class FleetOneContractRenewWizard(models.TransientModel):
         source._create_event("renewed", _("Renewal draft created: %s") % renewed.contract_code, reason=self.note)
         renewed._create_event("created", _("Renewal created from Contract %s") % source.contract_code, reason=self.note)
         return {"type": "ir.actions.act_window", "name": _("Renewed Contract"), "res_model": "fleetone.contract", "res_id": renewed.id, "view_mode": "form", "target": "current"}
+

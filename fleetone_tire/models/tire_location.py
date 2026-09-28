@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, ValidationError
@@ -82,3 +83,4 @@ class FleetOneTireLocation(models.Model):
     def action_view_tires(self):
         self.ensure_one()
         return {"type": "ir.actions.act_window", "name": _("Tires at Location"), "res_model": "fleetone.tire", "view_mode": "list,form", "domain": [("location_id", "=", self.id)]}
+

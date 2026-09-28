@@ -39,3 +39,4 @@ class FleetOneToolAssignment(models.Model):
             if assignment.contract_id:
                 assignment.contract_id._validate_resource(vehicle=assignment.vehicle_id or None)
         return super().action_issue()
+

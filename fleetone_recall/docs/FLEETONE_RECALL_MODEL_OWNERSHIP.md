@@ -18,3 +18,4 @@
 | External API / Mobile / AI | DEFER_WITH_CONTRACT | #38 / #39 / #40 |
 
 The earlier design note mentioned mechanic defaults during mass generation. That intent is not turned into a parallel mechanic-assignment engine here. Mechanic execution belongs to Repair/Workshop; Recall creates the canonical work demand and preserves a clean extension point.
+

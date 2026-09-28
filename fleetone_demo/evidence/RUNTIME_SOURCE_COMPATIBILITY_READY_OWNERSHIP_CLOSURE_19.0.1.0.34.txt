@@ -1,0 +1,17 @@
+
+
+FLEETONE_DEMO_V34_RUNTIME_SOURCE_COMPATIBILITY_READY_OWNERSHIP_CLOSURE
+VERSION: 19.0.1.0.34
+DEFECT_FAMILY: SOURCE_COMPATIBILITY_READY_OWNERSHIP_CONTRACT_DRIFT
+EARLIEST_PROVEN_RUNTIME_SYMPTOM: Source Compatibility on an already-Ready Dataset raised "Ready state is owned by Validate Dataset" because run_preflight() wrote state=ready again.
+ROOT_CONTRACT: Source Compatibility is source/registry evidence only; Validate Dataset alone owns Ready/readiness evidence.
+CORRECTION: run_preflight() now writes compatibility_status, compatibility_checked_at, and compatibility_message only.
+STATE_MUTATION_BY_SOURCE_COMPATIBILITY: FORBIDDEN
+READINESS_MUTATION_BY_SOURCE_COMPATIBILITY: FORBIDDEN
+VALIDATE_DATASET_READY_OWNERSHIP: PRESERVED
+FAILED_STATE_PRESERVATION_TEST: PASS (static test prepared)
+READY_STATE_PRESERVATION_TEST: PASS (static test prepared)
+NEW_NEGATIVE_READY_OWNERSHIP_MUTATION: PASS — validator rejected injected state=ready write in Source Compatibility.
+FULL_WINDOWS_ODOO_RUNTIME: NOT_RUN
+
+

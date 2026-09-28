@@ -1,3 +1,4 @@
+
 # FleetOne Vehicle UI/UX Matrix
 
 | Model / surface | Form | List | Search | Statusbar | Action button | Smart button | One2many button |
@@ -8,3 +9,4 @@
 | Change Unit ID wizard | modal | n/a | n/a | n/a | Change Unit ID | n/a | n/a |
 
 Search coverage includes Unit ID, equipment serial, condition, vendor, owner, lifecycle filters and group-bys.
+

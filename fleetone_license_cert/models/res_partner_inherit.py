@@ -257,3 +257,4 @@ class ResPartner(models.Model):
         if self._license_cert_protected_partner_fields().intersection(vals):
             self._require_license_cert_partner_officer()
         return super().write(vals)
+

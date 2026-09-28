@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 from odoo import Command
@@ -78,3 +79,4 @@ class TestFleetOneDriverSecurityUI(TransactionCase):
             ("model_id.model", "=", "fleetone.driver.status.history"),
         ])
         self.assertFalse(any(a.perm_write or a.perm_create or a.perm_unlink for a in access))
+

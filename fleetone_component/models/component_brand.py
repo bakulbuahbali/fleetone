@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -251,3 +252,4 @@ class FleetOneComponentBrand(models.Model):
             "context": {"search_default_brand_id": self.id},
             "target": "current",
         }
+

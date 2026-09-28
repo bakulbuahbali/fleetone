@@ -251,3 +251,4 @@ class FleetOneDriverMedical(models.Model):
 
     def name_get(self):
         return [(record.id, record.display_name) for record in self]
+

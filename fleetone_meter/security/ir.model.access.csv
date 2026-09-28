@@ -19,3 +19,4 @@ access_meter_rule_admin,Meter Rule Administrator,model_fleetone_meter_rule,fleet
 access_meter_replace_wizard,Meter Replace Wizard,model_fleetone_wiz_create_new_meter,fleetone_meter.group_fleetone_meter_manager,1,1,1,1
 access_meter_recalculate_wizard,Meter Recalculate Wizard,model_fleetone_meter_recalculate_wizard,fleetone_meter.group_fleetone_meter_manager,1,1,1,1
 access_meter_close_gap_wizard,Meter Close Gap Wizard,model_fleetone_meter_close_gap_wizard,fleetone_meter.group_fleetone_meter_user,1,1,1,1
+

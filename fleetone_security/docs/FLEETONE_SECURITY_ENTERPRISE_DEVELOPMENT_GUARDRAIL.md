@@ -1,3 +1,4 @@
+
 # FleetOne Security — Enterprise Development Guardrail
 
 This document is a **hard gate**, not optional guidance. It applies to every correction, Codex task, review, and future maintenance change for `fleetone_security`.
@@ -100,3 +101,4 @@ Final evidence must separately record: original feature preservation; FleetWise 
 ## Required source evidence before Windows runtime
 
 The source phase must provide README, SECURITY, changelog, full structural inventory, feature-preservation matrix, FleetWise parity matrix, downstream contract matrix, UI/UX matrix, enterprise completeness matrix, meaningful tests, and a deterministic validator. Source PASS must explicitly say `RUNTIME_EXECUTED: NO` until Windows Odoo is actually run.
+

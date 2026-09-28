@@ -24,3 +24,4 @@ EVENT_COMPANY_SCOPE_GUARD_LOSS: PASS — validator return=1; FAIL: Alert Event b
 TRACKER_BRIDGE_OPTOUT_GUARD_LOSS: PASS — validator return=1; FAIL: Tracker alert-bridge create/write opt-out backend guard is missing
 NEGATIVE_FAILURE_CLASSES: 23
 NEGATIVE_GUARDRAIL_VALIDATION: PASS
+

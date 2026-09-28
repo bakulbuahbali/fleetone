@@ -96,3 +96,4 @@
     <field name="search_view_id" ref="view_compliance_audit_line_search"/>
   </record>
 </odoo>
+

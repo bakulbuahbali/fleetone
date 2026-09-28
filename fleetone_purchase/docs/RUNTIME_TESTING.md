@@ -1,3 +1,4 @@
+
 # FleetOne Purchase — Windows Odoo 19 Runtime Acceptance
 
 This artifact has source/static validation only. The prepared Odoo tests have not been executed here.
@@ -17,3 +18,4 @@ Required acceptance on the user's Windows Odoo 19 test environment:
 11. Upgrade once, then repeat upgrade/idempotency validation. Only then may runtime completion be claimed.
 
 If a runtime traceback occurs, repair must be bounded to the proven root cause. Do not reopen architecture, remove features or launch an unbounded Codex loop.
+

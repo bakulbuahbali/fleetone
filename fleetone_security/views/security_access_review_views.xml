@@ -257,3 +257,4 @@
         <field name="search_view_id" ref="view_fleetone_security_access_review_line_search"/>
     </record>
 </odoo>
+

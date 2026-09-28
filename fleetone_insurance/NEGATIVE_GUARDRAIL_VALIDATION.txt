@@ -12,3 +12,4 @@ INLINE_CHILD_FIELD: PASS — validator return=1; FAIL: Inline relational child f
 POSTGRES_M2M_IDENTIFIER: PASS — validator return=1; FAIL: PostgreSQL M2M relation identifier >63 bytes in models/common.py: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 NEGATIVE_FAILURE_CLASSES: 12
 NEGATIVE_GUARDRAIL_VALIDATION: PASS
+

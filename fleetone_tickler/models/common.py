@@ -27,3 +27,4 @@ def require_tickler_manager(env):
         raise AccessError(_("You need the FleetOne Tickler Manager role for this operation."))
 
 
+

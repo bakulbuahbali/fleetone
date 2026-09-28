@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Immutable audit evidence for Recover Fluid Tickets runs."""
 
@@ -81,3 +82,4 @@ class FleetOneFluidRecoveryRun(models.Model):
             "view_mode": "list,form",
             "domain": [("id", "in", self.ticket_ids.ids)],
         }
+

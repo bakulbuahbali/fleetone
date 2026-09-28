@@ -197,3 +197,4 @@ class FleetOneLicenseCertMixinEnterprise(models.AbstractModel):
                 {"state": "expired", "lifecycle_note": _("Automatically expired by expiry date")}
             )
         return True
+

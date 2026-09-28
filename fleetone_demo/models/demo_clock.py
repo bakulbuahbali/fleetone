@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 """Deterministic reference-date clock for FleetOne Demo."""
 import hashlib
@@ -38,10 +40,5 @@ class FleetOneDemoClockValue:
         raw = f"{self.seed}|{namespace}|{logical_key}|{salt}".encode()
         value = int(hashlib.sha256(raw).hexdigest()[:16], 16)
         return int(minimum) + (value % (int(maximum) - int(minimum) + 1))
-
-
-
-
-
 
 

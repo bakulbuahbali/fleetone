@@ -140,3 +140,4 @@ class TestFleetOneDocumentsPredecessors(FleetOneDocumentsCommon):
         self.assertIn("fleetone.vehicle.picture", self.env.registry)
         model_ref = self.env.ref("fleetone_vehicle.model_fleetone_vehicle_picture")
         self.assertEqual(model_ref.model, "fleetone.vehicle.picture")
+

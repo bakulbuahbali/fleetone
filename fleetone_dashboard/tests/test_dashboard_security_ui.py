@@ -55,4 +55,3 @@ class TestDashboardSecurityUi(DashboardCase):
 
     def test_tracker_graph_exists(self):
         self.assertTrue(self.env.ref("fleetone_dashboard.view_tracker_rate_dashboard_bridge_graph"))
-

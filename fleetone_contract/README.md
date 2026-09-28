@@ -44,3 +44,4 @@ Static/source validation is not an Odoo runtime PASS. Fresh install, upgrade,
 ACL/rule behavior, inherited-view compilation, report rendering, cron and
 workflow acceptance must still be executed in the target Windows Odoo 19
 runtime.
+

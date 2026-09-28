@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetOne Security model registration.
 
@@ -15,3 +16,4 @@ from . import res_company_inherit
 from . import res_partner_inherit
 from . import fleet_inherit_security
 from . import backend_guards
+

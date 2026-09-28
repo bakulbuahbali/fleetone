@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 """Exact-registry Reset engine with fresh-preview confirmation."""
 from odoo import api, fields, models, _
@@ -145,10 +147,5 @@ class FleetOneDemoResetService(models.AbstractModel):
             "blocked": len(blocked),
             "reference_deleted": len(deleted_refs),
         }
-
-
-
-
-
 
 

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import Command
 from odoo.tests import TransactionCase, tagged
@@ -46,3 +47,4 @@ class TestFleetOneAccessReview(TransactionCase):
         review.action_prepare_lines()
         self.assertTrue(review.line_ids.snapshot_group_ids)
         self.assertIn(self.env.ref("base.group_user"), review.line_ids.snapshot_group_ids)
+

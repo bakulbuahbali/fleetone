@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Purchase smart navigation on the existing FleetOne Part master."""
 
@@ -60,3 +61,4 @@ class FleetOnePart(models.Model):
             "view_mode": "list,form",
             "domain": [("id", "in", prices.ids)],
         }
+

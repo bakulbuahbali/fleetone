@@ -86,3 +86,4 @@ class FleetVehicle(models.Model):
         }
 
 
+

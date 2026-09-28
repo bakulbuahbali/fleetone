@@ -1,3 +1,4 @@
+
 # Changelog
 
 ## 19.0.2.0.0
@@ -10,3 +11,4 @@
 - Replaced the unsafe legacy ACL contract and added multi-company rules.
 - Uses Odoo 19 `models.Constraint`; no legacy `_sql_constraints` remain.
 - Added Enterprise Development Guardrail, structural/preservation evidence, static validator, and post-install tests.
+

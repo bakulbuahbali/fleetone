@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import fields
 from odoo.exceptions import AccessError
@@ -63,3 +64,4 @@ class TestFleetOneVendorSecurityContract(TransactionCase):
         )
         self.assertEqual(history.source_model, "purchase.order")
         self.assertEqual(history.source_res_id, 1)
+

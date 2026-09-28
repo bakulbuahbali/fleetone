@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 
 from datetime import date
@@ -462,3 +461,4 @@ class FleetoneDocumentMixin(models.AbstractModel):
     @api.model
     def _python_today(self):
         return date.today()
+

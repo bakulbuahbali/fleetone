@@ -85,3 +85,4 @@ If Codex is explicitly requested later for a proven runtime defect: maximum **3 
 ## HARD GATE 15 — ENTERPRISE COMPLETENESS MATRIX
 
 `FLEETONE_LICENSE_CERT_ENTERPRISE_COMPLETENESS_MATRIX.md` separately records source/static, prepared tests, runtime install, upgrade, security smoke and production acceptance. Source/static PASS must never be rewritten as runtime completion.
+

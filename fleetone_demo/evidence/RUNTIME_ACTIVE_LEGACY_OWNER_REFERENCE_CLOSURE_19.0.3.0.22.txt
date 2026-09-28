@@ -1,0 +1,22 @@
+
+
+FLEETONE_DEMO_RUNTIME_CLOSURE
+VERSION: 19.0.3.0.22
+JOURNEY_CATALOG: 2026.09.21.MBM3
+RUNTIME_ANCHOR: 2026-09-24 06:24:57
+FAILED_JOURNEY: domain.supplies / Supplies Issues
+RUNTIME_EXCEPTION: Enterprise supplies deterministic record NLD-Q-SUP-01 is actively owned by another Demo Dataset.
+ROOT_CONTRACT: active foreign Quick ownership is legacy provenance, not automatic corruption.
+V22_RESOLUTION: validate exactly one canonical prior Quick owner against that owner Dataset's deterministic Quick payload and workflow state; current Enterprise Dataset registers reference_only and does not mutate or steal ownership.
+RESET_SAFETY: Reset Preview blocks deletion of an owned target while any other active Demo Dataset has reference_only evidence to the exact target.
+AMBIGUOUS_OR_NON_QUICK_FOREIGN_OWNER: BLOCK
+FOREIGN_COMPANY_MISMATCH: BLOCK
+FOREIGN_SOURCE_PAYLOAD_DRIFT: BLOCK
+EXECUTE_NEXT_10: PRESERVED / SHARED execute_key / STOP-ON-FIRST-NON-PASS
+WINDOWS_ODOO_RUNTIME_V22: NOT_RUN_NOT_CLAIMED
+
+AUTHORITATIVE_COMPOSITE_SHA256: b8a08a1243d0d515caec49417f2323286f47730003d5a27c805496d8aa46860f
+GOVERNING_MODEL_BY_MODEL_SHA256: 1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b
+RUNTIME_LOG_SHA256: c646579eecaccd0256286a4b6c72f4bdbc003679bb4d9e0df84cef2c625d80d3
+
+

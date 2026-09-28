@@ -14,3 +14,4 @@ backend workflow methods are authoritative.
 provenance cannot be forged by ordinary RPC/import. `fleetone.contract.event`
 is append-only through a module-private non-serializable capability token and
 cannot be edited or deleted.
+

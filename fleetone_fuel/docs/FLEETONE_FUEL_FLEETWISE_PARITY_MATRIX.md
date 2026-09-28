@@ -1,3 +1,4 @@
+
 # FleetOne Fuel — FleetWise V6 Parity Matrix
 
 | FleetWise V6 concept | FleetOne #15 implementation | Status |
@@ -16,3 +17,4 @@
 | Historical direct edit of posted tickets | replaced by controlled Void/Reverse/Recovery evidence | HARDENED ODOO ADAPTATION |
 
 FleetWise is the functional blueprint; Odoo Stock, relational evidence, explicit workflows and backend authorization replace legacy parallel stock/edit behavior where appropriate.
+

@@ -34,3 +34,4 @@ class TestContractSecurity(ContractCase):
     def test_06_stage_is_synchronized(self):
         contract = self._create_contract(); self.assertEqual(contract.stage_id.state_key, "draft")
         contract.action_activate(); self.assertEqual(contract.stage_id.state_key, "active")
+

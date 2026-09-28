@@ -74,3 +74,4 @@ If Codex is later used for a proven runtime defect, it is limited to three bound
 ## HARD GATE 15 — ENTERPRISE COMPLETENESS MATRIX
 
 `docs/FLEETONE_DOCUMENTS_ENTERPRISE_COMPLETENESS_MATRIX.md` tracks preservation, FleetWise parity, model/data, UI, security, tests, documentation, static validation and runtime separately. `SOURCE_STATIC_VALIDATION: PASS` can never be substituted for `RUNTIME: PASS`.
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetWise Receive PO evidence on Odoo Stock receipts.
 
@@ -633,3 +634,4 @@ class StockMove(models.Model):
             "res_id": self.fleetone_purchase_inventory_master_id.id,
             "view_mode": "form",
         }
+

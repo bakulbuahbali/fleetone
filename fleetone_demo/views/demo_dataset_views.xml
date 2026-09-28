@@ -49,54 +49,38 @@
     <field name="arch" type="xml">
       <form delete="0">
         <header>
-          <!-- Quick profile: explicit acceptance workflow in operator order. -->
-          <button name="action_run_source_preflight" type="object" string="1. Source Compatibility"
-                  class="btn-secondary"
-                  invisible="profile != 'quick' or state == 'archived'"
+          <button name="action_run_source_preflight" type="object" string="Validate Source Contract"
+                  class="btn-secondary" invisible="state == 'archived'"
                   groups="base.group_system,fleetone_demo.group_demo_manager"/>
-          <button name="action_generate" type="object" string="2. Generate Quick"
-                  class="btn-primary"
-                  invisible="profile != 'quick' or state not in ['draft','reset','failed']"
+          <button name="action_reconcile_existing_dataset" type="object" string="Reconcile Existing Dataset"
+                  class="btn-secondary" invisible="state == 'archived'"
                   groups="base.group_system,fleetone_demo.group_demo_manager"/>
-          <button name="action_validate_dataset" type="object" string="3. Validate Quick"
-                  class="btn-primary"
-                  invisible="profile != 'quick' or state not in ['generated','ready','failed']"
+          <button name="action_execute_current" type="object" string="Execute Current"
+                  class="btn-primary" invisible="state == 'archived'"
                   groups="base.group_system,fleetone_demo.group_demo_manager"/>
-          <button name="action_open_reset_preview" type="object" string="4. Reset Preview"
-                  invisible="profile != 'quick' or state not in ['generated','ready','failed','reset_partial']"
-                  groups="fleetone_demo.group_demo_manager"/>
-          <button name="action_open_reset" type="object" string="5. Reset Quick"
-                  class="btn-danger"
-                  invisible="profile != 'quick' or state not in ['generated','ready','failed','reset_partial']"
-                  groups="fleetone_demo.group_demo_manager"/>
-          <button name="action_open_rebuild" type="object" string="6. Rebuild Quick"
-                  class="btn-secondary"
-                  invisible="profile != 'quick' or state not in ['generated','ready','failed','reset','reset_partial']"
-                  groups="fleetone_demo.group_demo_manager"/>
-
-          <!-- Sales / Full / Training retain the same backend actions with neutral labels. -->
-          <button name="action_run_source_preflight" type="object" string="Source Compatibility"
-                  class="btn-secondary"
-                  invisible="profile == 'quick' or state == 'archived'"
+          <button name="action_execute_next" type="object" string="Execute Next"
+                  class="btn-primary" invisible="state == 'archived'"
                   groups="base.group_system,fleetone_demo.group_demo_manager"/>
-          <button name="action_generate" type="object" string="Generate Dataset"
-                  class="btn-primary"
-                  invisible="profile == 'quick' or state not in ['draft','reset','failed','generated','ready']"
+          <button name="action_execute_next_10" type="object" string="Execute Next 10"
+                  class="btn-primary" invisible="state == 'archived'"
+                  groups="base.group_system,fleetone_demo.group_demo_manager"/>
+          <button name="action_download_last_batch_diagnostic" type="object" string="Download Batch Diagnostic"
+                  class="btn-secondary" invisible="not last_batch_diagnostic_attachment_id"
+                  groups="base.group_system,fleetone_demo.group_demo_manager,fleetone_demo.group_demo_auditor"/>
+          <button name="action_generate_full" type="object" string="Generate Full"
+                  class="btn-primary" invisible="state == 'archived'"
                   groups="base.group_system,fleetone_demo.group_demo_manager"/>
           <button name="action_validate_dataset" type="object" string="Validate Dataset"
-                  class="btn-primary"
-                  invisible="profile == 'quick' or state not in ['generated','ready','failed']"
+                  class="btn-secondary" invisible="state == 'archived'"
                   groups="base.group_system,fleetone_demo.group_demo_manager"/>
           <button name="action_open_reset_preview" type="object" string="Reset Preview"
-                  invisible="profile == 'quick' or state not in ['generated','ready','failed','reset_partial']"
+                  invisible="state not in ['generated','ready','failed','reset_partial']"
                   groups="fleetone_demo.group_demo_manager"/>
           <button name="action_open_reset" type="object" string="Reset Dataset"
-                  class="btn-danger"
-                  invisible="profile == 'quick' or state not in ['generated','ready','failed','reset_partial']"
+                  class="btn-danger" invisible="state not in ['generated','ready','failed','reset_partial']"
                   groups="fleetone_demo.group_demo_manager"/>
           <button name="action_open_rebuild" type="object" string="Rebuild Dataset"
-                  class="btn-secondary"
-                  invisible="profile == 'quick' or state not in ['generated','ready','failed','reset','reset_partial']"
+                  class="btn-secondary" invisible="state not in ['generated','ready','failed','reset','reset_partial']"
                   groups="fleetone_demo.group_demo_manager"/>
           <field name="state" widget="statusbar"
                  statusbar_visible="draft,preflight,generating,generated,validating,ready,failed,resetting,reset,reset_partial,archived"/>
@@ -115,6 +99,9 @@
           </div>
 
           <div class="oe_button_box" name="button_box">
+            <button name="action_open_journeys_progress" type="object" class="oe_stat_button" icon="fa-tasks">
+              <field name="journey_progress_label" widget="statinfo" string="Journeys Progress"/>
+            </button>
             <button name="action_open_records" type="object" class="oe_stat_button" icon="fa-database">
               <field name="registry_active_count" widget="statinfo" string="Registry"/>
             </button>
@@ -171,6 +158,41 @@
             </group>
           </group>
 
+          <group string="Model-by-Model / Bounded-Journey Progress">
+            <group>
+              <field name="journey_engine_version"/>
+              <field name="journey_count" string="Total Journeys"/>
+              <field name="journey_pass_count" string="PASS"/>
+              <field name="journey_remaining_count" string="Remaining"/>
+              <field name="journey_progress_percent" widget="percentage"/>
+            </group>
+            <group>
+              <field name="current_journey_position" string="Current Position"/>
+              <field name="current_journey_id"/>
+              <field name="current_journey_state" widget="badge"/>
+              <field name="journey_ready_count" string="READY"/>
+              <field name="journey_partial_count" string="PARTIAL"/>
+              <field name="journey_blocked_count" string="BLOCKED"/>
+              <field name="journey_failed_count" string="FAILED"/>
+              <field name="journey_waiting_count" string="WAITING"/>
+            </group>
+            <field name="journey_progress_summary" string="Progress Summary" colspan="4"/>
+          </group>
+
+          <group string="Execute Next Batch Evidence">
+            <group>
+              <field name="last_batch_run_at"/>
+              <field name="last_batch_result" widget="badge"/>
+              <field name="last_batch_limit"/>
+            </group>
+            <group>
+              <field name="last_batch_executed_count"/>
+              <field name="last_batch_pass_count"/>
+              <field name="last_batch_diagnostic_attachment_id" invisible="1"/>
+            </group>
+            <field name="last_batch_summary"/>
+          </group>
+
           <group string="Ownership Summary">
             <field name="owned_record_count"/>
             <field name="side_effect_record_count"/>
@@ -181,6 +203,27 @@
           </group>
 
           <notebook>
+            <page string="Execution Journeys">
+              <field name="journey_ids" readonly="1">
+                <list create="0" edit="0" delete="0" decoration-success="state == 'pass'" decoration-danger="state in ['blocked','failed']" decoration-warning="state == 'partial'">
+                  <field name="sequence"/>
+                  <field name="journey_name"/>
+                  <field name="primary_model" optional="show"/>
+                  <field name="state" widget="badge"/>
+                  <field name="classification" widget="badge"/>
+                  <field name="expected_count" string="Expected"/>
+                  <field name="existing_count" string="Existing"/>
+                  <field name="adopted_count" string="Adopted" optional="show"/>
+                  <field name="created_count" string="Created" optional="show"/>
+                  <field name="reconciled_count" string="Reconciled" optional="show"/>
+                  <field name="invalid_count" string="Invalid" optional="show"/>
+                  <field name="missing_count" string="Missing"/>
+                  <field name="duplicate_count" string="Duplicate"/>
+                  <field name="last_message" optional="hide"/>
+                  <button name="action_execute" type="object" string="Execute" class="btn-link" invisible="state in ['pass','waiting','running']" groups="base.group_system,fleetone_demo.group_demo_manager"/>
+                </list>
+              </field>
+            </page>
             <page string="Validation">
               <group>
                 <field name="validation_pass_count"/>
@@ -226,10 +269,5 @@
     <field name="context">{'default_profile':'quick'}</field>
   </record>
 </odoo>
-
-
-
-
-
 
 

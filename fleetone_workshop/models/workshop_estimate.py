@@ -140,3 +140,4 @@ class FleetOneWorkshopEstimate(models.Model):
     def action_print_estimate(self):
         self.ensure_one()
         return self.env.ref("fleetone_workshop.action_report_workshop_estimate").report_action(self)
+

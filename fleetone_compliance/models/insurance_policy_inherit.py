@@ -17,3 +17,4 @@ class FleetOneInsurancePolicy(models.Model):
         require_compliance_viewer(self.env)
         vehicle_ids = self.vehicle_ids.filtered('active').mapped('vehicle_id').ids
         return {'type': 'ir.actions.act_window', 'name': _('Policy Unit Compliance Tasks'), 'res_model': 'fleetone.compliance.task', 'view_mode': 'list,kanban,form,calendar', 'domain': [('vehicle_id', 'in', vehicle_ids)]}
+

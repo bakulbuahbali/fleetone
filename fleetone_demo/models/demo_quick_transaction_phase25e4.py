@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 """Phase25E4 exact Quick transactional producer — no private predecessor tokens."""
 from odoo import api, models, _
@@ -148,64 +150,306 @@ class FleetOneDemoQuickTransactionGenerator(models.AbstractModel):
         return rec
 
     @api.model
-    def generate_quick_transactions(self,dataset,clock,prerequisites):
-        b=self._validate_prerequisites(dataset,prerequisites); records={}
-        inv=self.env["fleetone.inventory.master"]
-        for i,vals in enumerate(b["inventory_master_vals"],1):
-            r=self.env["fleetone.inventory.master"].create(vals); inv|=r
-            self._register_demo_record(dataset,model_key="quick.inventory.master",record=r,logical_key=f"QUICK/INVENTORY/MASTER/{i:02d}",step="quick.transaction.inventory",delete_priority=9100+i)
-        records["inventory_masters"]=inv
-        fuels=self.env["fleetone.fuel.ticket"]
-        for i,vals in enumerate(b["fuel_ticket_vals"],1):
-            r=self.env["fleetone.fuel.ticket"].create(vals)
-            if i==2:
-                r.action_validate()
-                if r.state!="validated": raise ValidationError(_("Second Quick Fuel Ticket did not reach Validated via owner method."))
-            elif r.state!="draft": raise ValidationError(_("First Quick Fuel Ticket must remain Draft."))
-            fuels|=r; self._register_demo_record(dataset,model_key="quick.fuel.ticket",record=r,logical_key=f"QUICK/FUEL/TICKET/{i:02d}",step="quick.transaction.fuel_fluid",delete_strategy="OWNER_ACTION_THEN_RESETTABLE",delete_priority=9200+i)
-        records["fuel_tickets"]=fuels
-        fluid=self.env["fleetone.fluid.ticket"].create(b["fluid_ticket_vals"][0]); fluid.action_validate()
-        if fluid.state!="validated": raise ValidationError(_("Quick Fluid Ticket did not reach Validated via owner method."))
-        self._register_demo_record(dataset,model_key="quick.fluid.ticket",record=fluid,logical_key="QUICK/FLUID/TICKET/01",step="quick.transaction.fuel_fluid",delete_strategy="OWNER_ACTION_THEN_RESETTABLE",delete_priority=9210);records["fluid_ticket"]=fluid
-        transfer=self.env["fleetone.inventory.transfer"].create(b["transfer_vals"][0])
-        if transfer.state!="draft": raise ValidationError(_("Quick Inventory Transfer must remain Draft."))
-        self._register_demo_record(dataset,model_key="quick.inventory.transfer",record=transfer,logical_key="QUICK/TRANSFER/01",step="quick.transaction.inventory_movement",delete_strategy="OWNER_ACTION_THEN_RESETTABLE",delete_priority=9300);records["inventory_transfer"]=transfer
-        supplies=self.env["fleetone.supplies.tx"].create(b["supplies_vals"][0])
-        if supplies.state!="draft": raise ValidationError(_("Quick Supplies Transaction must remain Draft."))
-        self._register_demo_record(dataset,model_key="quick.supplies.tx",record=supplies,logical_key="QUICK/SUPPLIES/01",step="quick.transaction.inventory_movement",delete_strategy="OWNER_ACTION_THEN_RESETTABLE",delete_priority=9310);records["supplies_transaction"]=supplies
-        po=self.env["purchase.order"].create(b["purchase_order_vals"][0]); line_vals=dict(b["purchase_line_vals"][0],order_id=po.id); self.env["purchase.order.line"].create(line_vals)
-        self.env["fleetone.demo.standard.owner.registry"].register_purchase_tree(dataset,po,"QUICK/PURCHASE/RFQ/01","quick.transaction.purchase");records["purchase_order"]=po
-        tires=self.env["fleetone.tire"]
-        for i,vals in enumerate(b["tire_vals"],1):
-            r=self.env["fleetone.tire"].create(vals);tires|=r
-            if r.vehicle_id: raise ValidationError(_("Quick Tires must remain unmounted inventory."))
-            self._register_demo_record(dataset,model_key="quick.tire",record=r,logical_key=f"QUICK/TIRE/{i:02d}",step="quick.transaction.tire",delete_priority=9400+i)
-        records["tires"]=tires
-        pm=self.env["fleetone.vehicle.pm.schedule"].create(b["pm_schedule_vals"][0]); self._register_demo_record(dataset,model_key="quick.pm.schedule",record=pm,logical_key="QUICK/PM/SCHEDULE/01",step="quick.transaction.pm",delete_strategy="OWNER_ACTION_THEN_RESETTABLE",delete_priority=9500);records["pm_schedule"]=pm
-        site=self.env["fleetone.workshop.site"].create(b["workshop_site_vals"][0]); self._register_demo_record(dataset,model_key="quick.workshop.site",record=site,logical_key="QUICK/WORKSHOP/SITE/01",step="quick.transaction.workshop",delete_priority=9000);records["workshop_site"]=site
-        tick=self.env["fleetone.vehicle.tickler"].create(b["tickler_vals"][0]); tickrow=self._register_demo_record(dataset,model_key="quick.tickler",record=tick,logical_key="QUICK/TICKLER/01",step="quick.transaction.tickler",delete_strategy="CASCADE_RESETTABLE",delete_priority=9600)
-        te=self._exact_created(self.env["fleetone.tickler.event"],[('tickler_id','=',tick.id),('event_type','=','created')],"Quick Tickler must produce exactly one created event.")
-        self._register_demo_record(dataset,model_key="quick.tickler.event.created",record=te,logical_key=tickrow.logical_demo_key+"/EVENT/CREATED",step="quick.transaction.tickler",ownership_type="side_effect_owned",delete_strategy="CASCADE_RESETTABLE",delete_priority=9605,parent_logical_key=tickrow.logical_demo_key,provenance_record=tick);records["tickler"]=tick
-        tools=self.env["fleetone.tool.inventory"]
-        for i,vals in enumerate(b["tool_inventory_vals"],1):
-            tool=self.env["fleetone.tool.inventory"].create(vals);tools|=tool; tr=self._register_demo_record(dataset,model_key="quick.tool.inventory",record=tool,logical_key=f"QUICK/TOOL/INVENTORY/{i:02d}",step="quick.transaction.tools",delete_strategy="CASCADE_RESETTABLE",delete_priority=9700+i)
-            ev=self._exact_created(self.env["fleetone.tool.event"],[('tool_id','=',tool.id),('event_type','=','created')],"Quick Tool Inventory must produce exactly one created event.")
-            self._register_demo_record(dataset,model_key="quick.tool.event.created",record=ev,logical_key=tr.logical_demo_key+"/EVENT/CREATED",step="quick.transaction.tools",ownership_type="side_effect_owned",delete_strategy="CASCADE_RESETTABLE",delete_priority=9705+i,parent_logical_key=tr.logical_demo_key,provenance_record=tool)
-        records["tools"]=tools
-        ta=self.env["fleetone.tool.assignment"].create(b["tool_assignment_vals"][0]);tarow=self._register_demo_record(dataset,model_key="quick.tool.assignment",record=ta,logical_key="QUICK/TOOL/ASSIGNMENT/01",step="quick.transaction.tools",delete_strategy="CASCADE_RESETTABLE",delete_priority=9800)
-        tae=self._exact_created(self.env["fleetone.tool.assignment.event"],[('assignment_id','=',ta.id),('event_type','=','created')],"Quick Tool Assignment must produce exactly one created event.")
-        self._register_demo_record(dataset,model_key="quick.tool.assignment.event.created",record=tae,logical_key=tarow.logical_demo_key+"/EVENT/CREATED",step="quick.transaction.tools",ownership_type="side_effect_owned",delete_strategy="CASCADE_RESETTABLE",delete_priority=9805,parent_logical_key=tarow.logical_demo_key,provenance_record=ta);records["tool_assignment"]=ta
-        assignment=self.env["fleetone.assignment"].create(b["assignment_vals"][0]);arow=self._register_demo_record(dataset,model_key="quick.assignment",record=assignment,logical_key="QUICK/ASSIGNMENT/01",step="quick.transaction.assignment",delete_strategy="CASCADE_RESETTABLE",delete_priority=9900)
-        ah=self._exact_created(self.env["fleetone.assignment.history"],[('assignment_id','=',assignment.id),('event_type','=','created')],"Quick Assignment must produce exactly one created history row.")
-        self._register_demo_record(dataset,model_key="quick.assignment.history.created",record=ah,logical_key=arow.logical_demo_key+"/HISTORY/CREATED",step="quick.transaction.assignment",ownership_type="side_effect_owned",delete_strategy="CASCADE_RESETTABLE",delete_priority=9905,parent_logical_key=arow.logical_demo_key,provenance_record=assignment);records["assignment"]=assignment
-        trip=self.env["fleetone.trip"].create(b["trip_vals"][0]);trow=self._register_demo_record(dataset,model_key="quick.trip",record=trip,logical_key="QUICK/TRIP/01",step="quick.transaction.trip",delete_strategy="CASCADE_RESETTABLE",delete_priority=9910)
-        tev=self._exact_created(self.env["fleetone.trip.event"],[('trip_id','=',trip.id),('event_type','=','created')],"Quick Trip must produce exactly one created event.")
-        self._register_demo_record(dataset,model_key="quick.trip.event.created",record=tev,logical_key=trow.logical_demo_key+"/EVENT/CREATED",step="quick.transaction.trip",ownership_type="side_effect_owned",delete_strategy="CASCADE_RESETTABLE",delete_priority=9915,parent_logical_key=trow.logical_demo_key,provenance_record=trip);records["trip"]=trip
-        return records
+    def _assert_group_slot_empty_or_complete(self, dataset, step, expected):
+        """Return True when the exact journey is already complete, False when empty.
 
+        Partial active ownership is never auto-completed because that could create
+        duplicates or hide an interrupted owner workflow.
+        """
+        rows = self.env["fleetone.demo.record"].search([
+            ("dataset_id", "=", dataset.id),
+            ("generation_step", "=", step),
+            ("registry_state", "=", "active"),
+        ])
+        if not rows:
+            return False
+        if len(rows) != expected:
+            raise ValidationError(
+                _("Bounded Quick journey %(step)s is PARTIAL: expected %(expected)s active registry rows, found %(found)s.",
+                  step=step, expected=expected, found=len(rows))
+            )
+        adapters = self.env["fleetone.demo.reset.adapter.registry"]
+        for row in rows:
+            adapter = adapters.get_fixed_adapter(row.model_key)
+            if not adapter or adapter.get("model_name") != row.model_name:
+                raise ValidationError(_("Bounded Quick journey has an invalid reset identity binding: %s") % row.logical_demo_key)
+            if not adapters._fleetone_demo_phase25_rebind_probe(row):
+                raise ValidationError(_("Bounded Quick journey target is missing: %s") % row.logical_demo_key)
+        return True
 
+    @api.model
+    def _group_inventory(self, dataset, b):
+        step = "quick.transaction.inventory"
+        if self._assert_group_slot_empty_or_complete(dataset, step, 6):
+            return 0
+        for i, vals in enumerate(b["inventory_master_vals"], 1):
+            record = self.env["fleetone.inventory.master"].create(vals)
+            self._register_demo_record(
+                dataset, model_key="quick.inventory.master", record=record,
+                logical_key=f"QUICK/INVENTORY/MASTER/{i:02d}", step=step,
+                delete_priority=9100+i,
+            )
+        return 6
 
+    @api.model
+    def _group_fuel_fluid(self, dataset, b):
+        step = "quick.transaction.fuel_fluid"
+        if self._assert_group_slot_empty_or_complete(dataset, step, 3):
+            return 0
+        for i, vals in enumerate(b["fuel_ticket_vals"], 1):
+            record = self.env["fleetone.fuel.ticket"].create(vals)
+            if i == 2:
+                record.action_validate()
+                if record.state != "validated":
+                    raise ValidationError(_("Second Quick Fuel Ticket did not reach Validated via owner method."))
+            elif record.state != "draft":
+                raise ValidationError(_("First Quick Fuel Ticket must remain Draft."))
+            self._register_demo_record(
+                dataset, model_key="quick.fuel.ticket", record=record,
+                logical_key=f"QUICK/FUEL/TICKET/{i:02d}", step=step,
+                delete_strategy="OWNER_ACTION_THEN_RESETTABLE", delete_priority=9200+i,
+            )
+        fluid = self.env["fleetone.fluid.ticket"].create(b["fluid_ticket_vals"][0])
+        fluid.action_validate()
+        if fluid.state != "validated":
+            raise ValidationError(_("Quick Fluid Ticket did not reach Validated via owner method."))
+        self._register_demo_record(
+            dataset, model_key="quick.fluid.ticket", record=fluid,
+            logical_key="QUICK/FLUID/TICKET/01", step=step,
+            delete_strategy="OWNER_ACTION_THEN_RESETTABLE", delete_priority=9210,
+        )
+        return 3
 
+    @api.model
+    def _group_inventory_movement(self, dataset, b):
+        step = "quick.transaction.inventory_movement"
+        if self._assert_group_slot_empty_or_complete(dataset, step, 2):
+            return 0
+        transfer = self.env["fleetone.inventory.transfer"].create(b["transfer_vals"][0])
+        if transfer.state != "draft":
+            raise ValidationError(_("Quick Inventory Transfer must remain Draft."))
+        self._register_demo_record(
+            dataset, model_key="quick.inventory.transfer", record=transfer,
+            logical_key="QUICK/TRANSFER/01", step=step,
+            delete_strategy="OWNER_ACTION_THEN_RESETTABLE", delete_priority=9300,
+        )
+        supplies = self.env["fleetone.supplies.tx"].create(b["supplies_vals"][0])
+        if supplies.state != "draft":
+            raise ValidationError(_("Quick Supplies Transaction must remain Draft."))
+        self._register_demo_record(
+            dataset, model_key="quick.supplies.tx", record=supplies,
+            logical_key="QUICK/SUPPLIES/01", step=step,
+            delete_strategy="OWNER_ACTION_THEN_RESETTABLE", delete_priority=9310,
+        )
+        return 2
 
+    @api.model
+    def _group_purchase(self, dataset, b):
+        step = "quick.transaction.purchase"
+        if self._assert_group_slot_empty_or_complete(dataset, step, 2):
+            return 0
+        po = self.env["purchase.order"].create(b["purchase_order_vals"][0])
+        line_vals = dict(b["purchase_line_vals"][0], order_id=po.id)
+        self.env["purchase.order.line"].create(line_vals)
+        self.env["fleetone.demo.standard.owner.registry"].register_purchase_tree(
+            dataset, po, "QUICK/PURCHASE/RFQ/01", step
+        )
+        return 2
+
+    @api.model
+    def _group_tire(self, dataset, b):
+        step = "quick.transaction.tire"
+        if self._assert_group_slot_empty_or_complete(dataset, step, 4):
+            return 0
+        for i, vals in enumerate(b["tire_vals"], 1):
+            record = self.env["fleetone.tire"].create(vals)
+            if record.vehicle_id:
+                raise ValidationError(_("Quick Tires must remain unmounted inventory."))
+            self._register_demo_record(
+                dataset, model_key="quick.tire", record=record,
+                logical_key=f"QUICK/TIRE/{i:02d}", step=step, delete_priority=9400+i,
+            )
+        return 4
+
+    @api.model
+    def _group_pm(self, dataset, b):
+        step = "quick.transaction.pm"
+        if self._assert_group_slot_empty_or_complete(dataset, step, 1):
+            return 0
+        record = self.env["fleetone.vehicle.pm.schedule"].create(b["pm_schedule_vals"][0])
+        self._register_demo_record(
+            dataset, model_key="quick.pm.schedule", record=record,
+            logical_key="QUICK/PM/SCHEDULE/01", step=step,
+            delete_strategy="OWNER_ACTION_THEN_RESETTABLE", delete_priority=9500,
+        )
+        return 1
+
+    @api.model
+    def _group_workshop(self, dataset, b):
+        step = "quick.transaction.workshop"
+        if self._assert_group_slot_empty_or_complete(dataset, step, 1):
+            return 0
+        record = self.env["fleetone.workshop.site"].create(b["workshop_site_vals"][0])
+        self._register_demo_record(
+            dataset, model_key="quick.workshop.site", record=record,
+            logical_key="QUICK/WORKSHOP/SITE/01", step=step, delete_priority=9000,
+        )
+        return 1
+
+    @api.model
+    def _group_tickler(self, dataset, b):
+        step = "quick.transaction.tickler"
+        if self._assert_group_slot_empty_or_complete(dataset, step, 2):
+            return 0
+        tick = self.env["fleetone.vehicle.tickler"].create(b["tickler_vals"][0])
+        tickrow = self._register_demo_record(
+            dataset, model_key="quick.tickler", record=tick,
+            logical_key="QUICK/TICKLER/01", step=step,
+            delete_strategy="CASCADE_RESETTABLE", delete_priority=9600,
+        )
+        event = self._exact_created(
+            self.env["fleetone.tickler.event"],
+            [("tickler_id", "=", tick.id), ("event_type", "=", "created")],
+            "Quick Tickler must produce exactly one created event.",
+        )
+        self._register_demo_record(
+            dataset, model_key="quick.tickler.event.created", record=event,
+            logical_key=tickrow.logical_demo_key + "/EVENT/CREATED", step=step,
+            ownership_type="side_effect_owned", delete_strategy="CASCADE_RESETTABLE",
+            delete_priority=9605, parent_logical_key=tickrow.logical_demo_key,
+            provenance_record=tick,
+        )
+        return 2
+
+    @api.model
+    def _group_tools(self, dataset, b):
+        step = "quick.transaction.tools"
+        if self._assert_group_slot_empty_or_complete(dataset, step, 6):
+            return 0
+        for i, vals in enumerate(b["tool_inventory_vals"], 1):
+            tool = self.env["fleetone.tool.inventory"].create(vals)
+            row = self._register_demo_record(
+                dataset, model_key="quick.tool.inventory", record=tool,
+                logical_key=f"QUICK/TOOL/INVENTORY/{i:02d}", step=step,
+                delete_strategy="CASCADE_RESETTABLE", delete_priority=9700+i,
+            )
+            event = self._exact_created(
+                self.env["fleetone.tool.event"],
+                [("tool_id", "=", tool.id), ("event_type", "=", "created")],
+                "Quick Tool Inventory must produce exactly one created event.",
+            )
+            self._register_demo_record(
+                dataset, model_key="quick.tool.event.created", record=event,
+                logical_key=row.logical_demo_key + "/EVENT/CREATED", step=step,
+                ownership_type="side_effect_owned", delete_strategy="CASCADE_RESETTABLE",
+                delete_priority=9705+i, parent_logical_key=row.logical_demo_key,
+                provenance_record=tool,
+            )
+        assignment = self.env["fleetone.tool.assignment"].create(b["tool_assignment_vals"][0])
+        row = self._register_demo_record(
+            dataset, model_key="quick.tool.assignment", record=assignment,
+            logical_key="QUICK/TOOL/ASSIGNMENT/01", step=step,
+            delete_strategy="CASCADE_RESETTABLE", delete_priority=9800,
+        )
+        event = self._exact_created(
+            self.env["fleetone.tool.assignment.event"],
+            [("assignment_id", "=", assignment.id), ("event_type", "=", "created")],
+            "Quick Tool Assignment must produce exactly one created event.",
+        )
+        self._register_demo_record(
+            dataset, model_key="quick.tool.assignment.event.created", record=event,
+            logical_key=row.logical_demo_key + "/EVENT/CREATED", step=step,
+            ownership_type="side_effect_owned", delete_strategy="CASCADE_RESETTABLE",
+            delete_priority=9805, parent_logical_key=row.logical_demo_key,
+            provenance_record=assignment,
+        )
+        return 6
+
+    @api.model
+    def _group_assignment(self, dataset, b):
+        step = "quick.transaction.assignment"
+        if self._assert_group_slot_empty_or_complete(dataset, step, 2):
+            return 0
+        assignment = self.env["fleetone.assignment"].create(b["assignment_vals"][0])
+        row = self._register_demo_record(
+            dataset, model_key="quick.assignment", record=assignment,
+            logical_key="QUICK/ASSIGNMENT/01", step=step,
+            delete_strategy="CASCADE_RESETTABLE", delete_priority=9900,
+        )
+        history = self._exact_created(
+            self.env["fleetone.assignment.history"],
+            [("assignment_id", "=", assignment.id), ("event_type", "=", "created")],
+            "Quick Assignment must produce exactly one created history row.",
+        )
+        self._register_demo_record(
+            dataset, model_key="quick.assignment.history.created", record=history,
+            logical_key=row.logical_demo_key + "/HISTORY/CREATED", step=step,
+            ownership_type="side_effect_owned", delete_strategy="CASCADE_RESETTABLE",
+            delete_priority=9905, parent_logical_key=row.logical_demo_key,
+            provenance_record=assignment,
+        )
+        return 2
+
+    @api.model
+    def _group_trip(self, dataset, b):
+        step = "quick.transaction.trip"
+        if self._assert_group_slot_empty_or_complete(dataset, step, 2):
+            return 0
+        trip = self.env["fleetone.trip"].create(b["trip_vals"][0])
+        row = self._register_demo_record(
+            dataset, model_key="quick.trip", record=trip,
+            logical_key="QUICK/TRIP/01", step=step,
+            delete_strategy="CASCADE_RESETTABLE", delete_priority=9910,
+        )
+        event = self._exact_created(
+            self.env["fleetone.trip.event"],
+            [("trip_id", "=", trip.id), ("event_type", "=", "created")],
+            "Quick Trip must produce exactly one created event.",
+        )
+        self._register_demo_record(
+            dataset, model_key="quick.trip.event.created", record=event,
+            logical_key=row.logical_demo_key + "/EVENT/CREATED", step=step,
+            ownership_type="side_effect_owned", delete_strategy="CASCADE_RESETTABLE",
+            delete_priority=9915, parent_logical_key=row.logical_demo_key,
+            provenance_record=trip,
+        )
+        return 2
+
+    QUICK_GROUP_ORDER = (
+        "inventory", "fuel_fluid", "inventory_movement", "purchase", "tire",
+        "pm", "workshop", "tickler", "tools", "assignment", "trip",
+    )
+
+    @api.model
+    def generate_quick_group(self, dataset, clock, group_key, prerequisites):
+        """Execute exactly one bounded Quick business journey."""
+        b = self._validate_prerequisites(dataset, prerequisites)
+        dispatch = {
+            "inventory": self._group_inventory,
+            "fuel_fluid": self._group_fuel_fluid,
+            "inventory_movement": self._group_inventory_movement,
+            "purchase": self._group_purchase,
+            "tire": self._group_tire,
+            "pm": self._group_pm,
+            "workshop": self._group_workshop,
+            "tickler": self._group_tickler,
+            "tools": self._group_tools,
+            "assignment": self._group_assignment,
+            "trip": self._group_trip,
+        }
+        handler = dispatch.get(group_key)
+        if not handler:
+            raise ValidationError(_("Unknown Quick bounded journey: %s") % group_key)
+        return handler(dataset, b)
+
+    @api.model
+    def generate_quick_transactions(self, dataset, clock, prerequisites):
+        """Backward-compatible orchestration over the same bounded group engine."""
+        created = {}
+        for group_key in self.QUICK_GROUP_ORDER:
+            created[group_key] = self.generate_quick_group(
+                dataset, clock, group_key, prerequisites
+            )
+        return created
 
 

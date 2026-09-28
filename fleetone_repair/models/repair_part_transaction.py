@@ -84,3 +84,4 @@ class FleetOneRepairPartTransaction(models.Model):
         if not self.picking_id:
             return False
         return {"type": "ir.actions.act_window", "res_model": "stock.picking", "res_id": self.picking_id.id, "view_mode": "form"}
+

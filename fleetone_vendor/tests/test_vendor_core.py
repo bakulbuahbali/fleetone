@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import fields
 from odoo.exceptions import ValidationError
@@ -93,3 +94,4 @@ class TestFleetOneVendorCore(TransactionCase):
         self.vendor.tax_code_id = base_tax
         self.vendor._onchange_tax_code_id()
         self.assertEqual(self.vendor.tax_rate, 11.0)
+

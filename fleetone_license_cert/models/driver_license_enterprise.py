@@ -192,3 +192,4 @@ class FleetOneDriverLicenseEnterprise(models.Model):
     def action_receive_document(self):
         self._lc_require_officer()
         return super().action_receive_document()
+

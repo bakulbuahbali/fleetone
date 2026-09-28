@@ -55,3 +55,4 @@ If Codex is explicitly used later for a proven runtime defect: maximum 2 focused
 
 ## HARD GATE 15 — ENTERPRISE COMPLETENESS MATRIX
 `docs/FLEETONE_COST_ENTERPRISE_COMPLETENESS_MATRIX.md` separately tracks source/static, tests, runtime, upgrade and production acceptance.
+

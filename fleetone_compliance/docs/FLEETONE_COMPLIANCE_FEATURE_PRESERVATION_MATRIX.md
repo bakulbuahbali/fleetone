@@ -29,3 +29,4 @@
 | Tutorial controller/templates/demo | REJECT_WITH_REASON | Not active business capability; no public fake route ships. |
 | Digit-prefixed backup files | REJECT | Excluded and validator-enforced. |
 | Legacy `_sql_constraints` | REWRITE | Odoo 19 `models.Constraint` only. |
+

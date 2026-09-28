@@ -120,3 +120,4 @@
         <field name="search_view_id" ref="view_fleetone_inventory_return_search"/>
     </record>
 </odoo>
+

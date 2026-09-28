@@ -70,3 +70,4 @@ class FleetOneRecallCloseWizard(models.TransientModel):
         )
         campaign._create_event("closed", _("Recall Campaign closed: %s") % reason)
         return {"type": "ir.actions.act_window_close"}
+

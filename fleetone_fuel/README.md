@@ -1,3 +1,4 @@
+
 # FleetOne Fuel Management
 
 `fleetone_fuel` is FleetOne addon **#15** for Odoo 19 Community. It owns conventional fuel/BBM operations that were intentionally left to this named owner by `fleetone_fluid`: Fuel Type policy, Fuel Tank, Fuel Pump, Fuel Ticket, Fuel Pump Interface import, MPG/GPH-style efficiency, anomaly validation, Update Tank weighted-average cost, posted history and recovery.
@@ -29,3 +30,4 @@ Required headers:
 ## Runtime boundary
 
 This package is delivered as source/static validated. Windows Odoo install/upgrade and tagged Odoo tests are separate runtime gates and must not be inferred from source validation.
+

@@ -54,3 +54,8 @@ RUNTIME_EXECUTED: NO
 WINDOWS_ODOO_INSTALL_VALIDATED: NO
 SOURCE_STATIC_VALIDATION: PASS
 SOURCE_READY_FOR_WINDOWS_INSTALL_TEST: YES
+
+
+## Navigation Contract Correction — 2026-09-18
+
+The prior runtime package incorrectly modeled `FleetOne` as a single top-level application with nine child domain menus. This package corrects that architecture. The nine domain menus are now themselves top-level Home Menu applications. The old `menu_fleetone_root` XMLID is retained only for backward compatibility and is deterministically deactivated. Existing installed addon menu records are reconciled by `fleetone_base` using module ownership, avoiding a requirement to upgrade every addon solely for menu visibility.

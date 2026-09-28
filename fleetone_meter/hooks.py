@@ -9,3 +9,4 @@ def post_init_hook(env):
     evidence. It does not overwrite existing FleetOne Meter Masters.
     """
     env["fleetone.vehicle.meter"].sudo().action_sync_missing_from_vehicle_master()
+

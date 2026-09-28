@@ -84,3 +84,4 @@ Codex is **not architect, not simplifier, and not an autonomous retry engine**. 
 ## Runtime repair cycle 1 — 2026-08-20
 
 The supplied Windows Odoo traceback is accepted as runtime evidence. Scope is frozen to the Odoo 19 relational-field domain/view-validation defect family. The repair may remove invalid UI-domain dependencies, add regression gates, and preserve backend company rules/constraints; it may not redesign PM, delete enterprise features, change model ownership, or invoke Codex as architect. This consumes repair cycle 1 under Hard Gate 14.
+

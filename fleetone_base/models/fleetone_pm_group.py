@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # File: models/fleetone_pm_group.py
 # Addon: fleetone_base

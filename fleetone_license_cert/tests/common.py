@@ -62,3 +62,4 @@ class FleetOneLicenseCertCommon(TransactionCase):
                 "medical_status": "fit",
             }
         )
+

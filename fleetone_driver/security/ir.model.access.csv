@@ -10,3 +10,4 @@ access_fleetone_driver_history_user,FleetOne Driver History User,model_fleetone_
 access_fleetone_driver_history_auditor,FleetOne Driver History Auditor,model_fleetone_driver_status_history,fleetone_driver.group_driver_auditor,1,0,0,0
 access_fleetone_driver_history_manager,FleetOne Driver History Manager,model_fleetone_driver_status_history,fleetone_driver.group_driver_manager,1,0,0,0
 access_fleetone_driver_status_wizard,FleetOne Driver Status Wizard,model_fleetone_driver_status_wizard,fleetone_driver.group_driver_manager,1,1,1,1
+

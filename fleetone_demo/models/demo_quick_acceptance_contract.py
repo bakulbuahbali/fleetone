@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 """Complete Quick acceptance-path contract.
 
@@ -611,6 +613,5 @@ class FleetOneDemoQuickAcceptanceContract(models.AbstractModel):
                 % "\n- ".join(drift)
             )
         return True
-
 
 

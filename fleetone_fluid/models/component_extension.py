@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Component navigation for component-specific oil/coolant/hydraulic usage."""
 
@@ -33,3 +34,4 @@ class FleetOneComponentRegistryFluid(models.Model):
                 "default_company_id": self.company_id.id,
             },
         }
+

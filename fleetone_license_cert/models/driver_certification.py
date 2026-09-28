@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # Part of FleetOne (Odoo 19 CE). See LICENSE file for full copyright and licensing details.
 
@@ -526,4 +525,5 @@ class FleetoneDriverCertification(models.Model):
             domain = search_domain + domain
 
         return self.search(domain, limit=limit).name_get()
+
 

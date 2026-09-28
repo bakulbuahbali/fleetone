@@ -24,3 +24,4 @@ class ResCompany(models.Model):
         string="Allow Same-Location Transfer",
         default=False,
     )
+

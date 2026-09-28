@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 # from odoo import http
 
@@ -19,4 +20,5 @@
 #         return http.request.render('fleetone_vendor.object', {
 #             'object': obj
 #         })
+
 

@@ -1,3 +1,4 @@
+
 # FleetOne Inventory Transfer — Odoo 19 Community
 
 `fleetone_transfer` is addon #16 in the FleetOne development order. Its business ownership is **Transfer Inventory Transaction**, not Unit Tracker relocation. FleetWise Documentation Version 6 describes a three-step transfer: choose the source and receiving inventory locations, choose Parts and quantities, then post the Transfer Transaction so inventory is updated. After posting, the transaction is closed/immutable and the receiving location's Part cost is calculated on a weighted-average basis.
@@ -25,3 +26,4 @@ A transfer carries the source location's FleetWise average Part cost. Source uni
 ## Validation status
 
 The packaged source includes deterministic source validation and post-install Odoo tests. ChatGPT has not executed the user's Windows Odoo runtime, so source/static PASS and runtime PASS are deliberately separate gates. See `CODEX_REPORT.md` and `docs/RUNTIME_TESTING.md`.
+

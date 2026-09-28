@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Manager-only Fluid Ticket void/reversal reason capture."""
 
@@ -24,3 +25,4 @@ class FleetOneFluidVoidWizard(models.TransientModel):
         if not (self.reason or "").strip():
             raise ValidationError(_("Void Reason is required."))
         return self.ticket_id._void_with_reason(self.reason)
+

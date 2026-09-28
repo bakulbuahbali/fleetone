@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetWise-friendly navigation from Fuel Tickets to mounted Tires.
 
@@ -27,3 +28,4 @@ class FleetOneFuelTicket(models.Model):
             "res_model": "fleetone.tire", "view_mode": "list,form",
             "domain": [("vehicle_id", "=", self.vehicle_id.id), ("state", "=", "mounted")],
         }
+

@@ -891,3 +891,4 @@ class FleetOneVehiclePMSchedule(models.Model):
                 note=_("Preventive Maintenance %s is %s.") % (schedule.repair_code, schedule.due_status.replace("_", " ").title()),
             )
         return True
+

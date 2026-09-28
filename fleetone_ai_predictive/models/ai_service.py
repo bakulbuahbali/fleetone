@@ -15,14 +15,68 @@ class FleetOneAIService(models.AbstractModel):
         if not model: raise UserError(_("No Production AI Model is configured for this company."))
         return model
     @api.model
+    def _feature_assert_searchable_domain(self, model_name, domain):
+        """Fail closed before ORM SQL when a feature domain uses a live-only field.
+
+        Stored fields and computed fields with an explicit search adapter are safe
+        for ORM domains.  Live computed fields without ``store``/``search`` must be
+        evaluated only after a bounded search on deterministic stored fields.
+        """
+        if model_name not in self.env:
+            return False
+        Model = self.env[model_name]
+        for leaf in domain:
+            if not isinstance(leaf, (tuple, list)) or len(leaf) < 3:
+                continue
+            field_name = str(leaf[0]).split(".", 1)[0]
+            field = Model._fields.get(field_name)
+            if not field:
+                raise ValidationError(_(
+                    "AI feature source %(model)s has no field %(field)s.",
+                    model=model_name, field=field_name,
+                ))
+            if not field.store and not getattr(field, "search", None):
+                raise ValidationError(_(
+                    "AI feature source %(model)s.%(field)s is live/non-stored and cannot be used in an SQL domain. "
+                    "Use bounded live evaluation instead.",
+                    model=model_name, field=field_name,
+                ))
+        return True
+
+    @api.model
+    def _feature_count_searchable(self, model_name, domain):
+        if model_name not in self.env:
+            return 0
+        self._feature_assert_searchable_domain(model_name, domain)
+        return self.env[model_name].sudo().search_count(domain)
+
+    @api.model
+    def _feature_count_live(self, model_name, base_domain, predicate):
+        """Evaluate live/computed feature state only on a bounded deterministic set."""
+        if model_name not in self.env:
+            return 0
+        self._feature_assert_searchable_domain(model_name, base_domain)
+        records = self.env[model_name].sudo().search(base_domain)
+        return len(records.filtered(predicate))
+
+    @api.model
+    def _feature_sum_searchable(self, model_name, domain, field_name):
+        if model_name not in self.env:
+            return 0.0
+        self._feature_assert_searchable_domain(model_name, domain)
+        Model = self.env[model_name]
+        if field_name not in Model._fields:
+            return 0.0
+        return sum(Model.sudo().search(domain).mapped(field_name))
+
+    @api.model
     def build_feature_snapshot(self, vehicle, window_days=90):
         vehicle.ensure_one(); company=vehicle.company_id or self.env.company
         cutoff=fields.Datetime.now()-timedelta(days=window_days)
-        def count(model, domain): return self.env[model].sudo().search_count(domain) if model in self.env else 0
-        def sum_field(model, domain, fname):
-            if model not in self.env:return 0.0
-            return sum(self.env[model].sudo().search(domain).mapped(fname)) if fname in self.env[model]._fields else 0.0
         base=[("vehicle_id","=",vehicle.id)]
+        count=self._feature_count_searchable
+        sum_field=self._feature_sum_searchable
+        live_count=self._feature_count_live
         features={
             "repair_open_count":count("fleetone.repair.order",base+[("state","not in",("closed","cancelled"))]),
             "repair_waiting_count":count("fleetone.repair.order",base+[("state","in",("waiting_parts","waiting_vendor"))]),
@@ -32,9 +86,9 @@ class FleetOneAIService(models.AbstractModel):
             "fuel_error_count":count("fleetone.fuel.ticket",base+[("transaction_date",">=",cutoff),("validation_state","=","error")]),
             "fluid_error_count":count("fleetone.fluid.ticket",base+[("transaction_date",">=",cutoff),("validation_state","=","error")]),
             "meter_error_count":count("fleetone.vehicle.meter.line",base+[("date",">=",cutoff),("validation_state","=","error")]),
-            "tire_warning_count":count("fleetone.tire",base+[("condition_state","=","warning")]),
-            "tire_replace_count":count("fleetone.tire",base+[("condition_state","=","replace")]),
-            "trip_overdue_count":count("fleetone.trip",base+[("is_overdue","=",True)]),
+            "tire_warning_count":live_count("fleetone.tire",base,lambda record: record.condition_state == "warning"),
+            "tire_replace_count":live_count("fleetone.tire",base,lambda record: record.condition_state == "replace"),
+            "trip_overdue_count":live_count("fleetone.trip",base,lambda record: bool(record.is_overdue)),
             "open_alert_count":count("fleetone.alert.event",base+[("state","in",("open","acknowledged"))]),
             "critical_alert_count":count("fleetone.alert.event",base+[("state","in",("open","acknowledged")),("severity","=","critical")]),
             "integration_failed_count":count("fleetone.integration.event",[("company_id","=",company.id),("source_model","=","fleet.vehicle"),("source_res_id","=",vehicle.id),("state","in",("failed","dead_letter"))]),
@@ -45,6 +99,10 @@ class FleetOneAIService(models.AbstractModel):
         features["tracker_duration_hours"]=tracker.current_duration_hours if tracker else 0.0
         features["tracker_status"]=tracker.status if tracker else False
         raw=json.dumps(features,sort_keys=True,default=str); digest=hashlib.sha256((f"{company.id}:{vehicle.id}:{window_days}:"+raw).encode()).hexdigest()
+        Snapshot = self.env["fleetone.ai.feature.snapshot"].sudo().with_company(company)
+        existing = Snapshot.search([("company_id", "=", company.id), ("vehicle_id", "=", vehicle.id), ("feature_hash", "=", digest)], limit=1)
+        if existing:
+            return existing
         vals={"name":self.env["ir.sequence"].next_by_code("fleetone.ai.feature.snapshot") or "AIFEA","company_id":company.id,"vehicle_id":vehicle.id,"window_days":window_days,"currency_id":company.currency_id.id,"raw_feature_json":raw,"feature_hash":digest,**features}
         return self.env["fleetone.ai.feature.snapshot"].with_context(**internal_context()).create(vals)
     @api.model

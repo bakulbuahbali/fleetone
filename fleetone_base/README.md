@@ -41,3 +41,20 @@ See `SECURITY.md` and `docs/FLEETONE_BASE_ENTERPRISE_DEVELOPMENT_GUARDRAIL.md`.
 ## Validation status
 
 Source/static validation is included in `scripts/validate_manifest.py`. The test suite is prepared for Odoo runtime execution, but this packaged source has **not** been installed or executed in the user's Windows Odoo database by ChatGPT. Runtime acceptance must therefore be performed separately.
+
+
+## Home Menu Navigation Contract
+
+FleetOne is intentionally presented as nine top-level enterprise applications in the Odoo Home Menu. There is no visible single `FleetOne` wrapper application. The nine top-level domains are:
+
+1. FleetOne Master
+2. Repair & Maintenance
+3. Tire & Fluid
+4. Fleet Operations
+5. Cost & Expense
+6. Compliance & Insurance
+7. Tools & Inventory
+8. Fleet Analytics
+9. Administration & Integration
+
+`fleetone_base` owns the runtime reconciliation point. Upgrading `fleetone_base` once reconciles existing FleetOne menu records across installed addons by their `ir.model.data` module ownership, so individual addon upgrades are not required merely to expose the corrected Home Menu structure.

@@ -117,3 +117,4 @@ class FleetOneInventoryTransaction(models.Model):
         if not self.stock_move_id:
             return False
         return {"type": "ir.actions.act_window", "res_model": "stock.move", "res_id": self.stock_move_id.id, "view_mode": "form"}
+

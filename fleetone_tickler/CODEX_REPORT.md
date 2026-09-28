@@ -30,3 +30,4 @@ The protected baseline-child family was reviewed end-to-end. Tool Event, Tool As
 - Codex: not executed
 
 No runtime PASS is claimed until the user upgrades this owner addon and proves the Reset path in the target Odoo database.
+

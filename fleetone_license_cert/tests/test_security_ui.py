@@ -96,3 +96,4 @@ class TestFleetOneLicenseCertSecurityUI(FleetOneLicenseCertCommon):
         self.env["fleetone.driver"].search([
             ("license_cert_operationally_compliant", "in", [True]),
         ])
+

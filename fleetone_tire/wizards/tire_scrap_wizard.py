@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import fields, models, _
 from odoo.exceptions import UserError
@@ -31,3 +32,4 @@ class FleetOneTireScrapWizard(models.TransientModel):
         })
         tire.message_post(body=_("Tire scrapped on %s. Reason: %s") % (self.scrap_date, self.reason))
         return {"type": "ir.actions.act_window_close"}
+

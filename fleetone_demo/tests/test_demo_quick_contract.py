@@ -1,3 +1,5 @@
+
+
 from pathlib import Path
 
 from odoo.tests.common import TransactionCase
@@ -6,7 +8,7 @@ from odoo.tests.common import TransactionCase
 class TestFleetOneDemoQuickContract(TransactionCase):
     def test_e4_contract_and_cardinality(self):
         service = self.env["fleetone.demo.quick.transaction.generator"]
-        self.assertEqual(service.PHASE25E4_CONTRACT_VERSION, "2026.08.31.25E4")
+        self.assertEqual(service.PHASE25E4_CONTRACT_VERSION, "2026.09.09.27E4")
         self.assertEqual(len(service.CARDINALITY), 15)
         self.assertEqual(service.CARDINALITY["inventory_master_vals"], 6)
         self.assertEqual(service.CARDINALITY["fuel_ticket_vals"], 2)
@@ -15,7 +17,7 @@ class TestFleetOneDemoQuickContract(TransactionCase):
 
     def test_e5_contract(self):
         service = self.env["fleetone.demo.quick.composite"]
-        self.assertEqual(service.PHASE25E5_CONTRACT_VERSION, "2026.08.31.25E5")
+        self.assertEqual(service.PHASE25E5_CONTRACT_VERSION, "2026.09.09.30E5")
         self.assertTrue(callable(service.assemble_quick_payload))
 
     def test_phase25_rebuild_contract(self):
@@ -72,11 +74,15 @@ class TestFleetOneDemoQuickContract(TransactionCase):
 
 
     def test_quick_supplies_consumption_location_source_contract(self):
+        # The convenience XMLID is optional; the owner-equivalent resolver may
+        # use company configuration or an active Inventory/Loss fallback.
+        service = self.env["fleetone.demo.quick.composite"]
+        self.assertTrue(callable(service._resolve_quick_supplies_consumption_location))
         location = self.env.ref("stock.stock_location_inventory", raise_if_not_found=False)
-        self.assertTrue(location)
-        self.assertEqual(location._name, "stock.location")
-        self.assertTrue(location.active)
-        self.assertEqual(location.usage, "inventory")
+        if location:
+            self.assertEqual(location._name, "stock.location")
+            self.assertTrue(location.active)
+            self.assertEqual(location.usage, "inventory")
 
     def test_supplies_consumption_field_contract(self):
         field = self.env["fleetone.supplies.tx"]._fields["consumption_location_id"]
@@ -251,6 +257,5 @@ class TestFleetOneDemoQuickAcceptanceClosure(TransactionCase):
         self.assertIn('"binding_revision": registry_by_id[s["registry_row_id"]].binding_revision', preview)
         self.assertIn('rebuild_mode == "clean_reset"', rebuild)
         self.assertIn('reset_result = reset_service.verify_reset(dataset)', rebuild)
-
 
 

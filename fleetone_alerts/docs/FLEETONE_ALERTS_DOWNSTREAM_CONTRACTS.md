@@ -16,3 +16,4 @@ Addon #35 may expose stable Alert identities to later addons but may never depen
 The two Tracker bridge payload contracts preserved from the original source remain public
 compatibility APIs. Later consumers must not redefine Tracker, source domain or Alert
 ownership around them.
+

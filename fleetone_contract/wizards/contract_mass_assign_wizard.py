@@ -59,3 +59,4 @@ class FleetOneContractMassAssignWizard(models.TransientModel):
             for row in created:
                 row.action_make_primary()
         return {"type": "ir.actions.act_window", "name": _("Unit Coverage"), "res_model": "fleetone.contract.vehicle", "view_mode": "list,form,calendar", "domain": [("contract_id", "=", self.contract_id.id)]}
+

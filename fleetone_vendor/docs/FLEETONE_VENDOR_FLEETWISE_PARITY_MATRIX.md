@@ -1,3 +1,4 @@
+
 # FleetOne Vendor — FleetWise Version 6 Parity Matrix
 
 | FleetWise V6 target | FleetOne Vendor implementation | Source status |
@@ -17,3 +18,4 @@
 FleetWise transaction flows that belong to later FleetOne addons are not
 pulled forward into Vendor.  Addon #3 supplies the stable vendor-domain
 contracts they require.
+

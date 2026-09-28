@@ -33,3 +33,4 @@ The two legacy checks from the abstract mixin are enforced through Odoo 19
 
 - non-empty License / Permit Number;
 - non-empty Document Name.
+

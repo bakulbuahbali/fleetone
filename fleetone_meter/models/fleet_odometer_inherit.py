@@ -54,3 +54,4 @@ class FleetVehicleOdometer(models.Model):
     def fleetone_meter_unlink_linked(self):
         """Narrow internal deletion used only when its Meter Reading is voided/reset."""
         return self.with_context(_fleetone_odometer_internal_token=_ODOMETER_INTERNAL_TOKEN).unlink()
+

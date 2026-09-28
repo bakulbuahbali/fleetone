@@ -68,3 +68,4 @@ class FleetOneLicenseCommon(TransactionCase):
             "expiry_date": today + timedelta(days=90),
             "name": "Route Permit UNIT-LIC-900",
         })
+

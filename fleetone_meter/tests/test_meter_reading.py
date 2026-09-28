@@ -97,3 +97,4 @@ class TestFleetOneMeterReading(FleetOneMeterCase):
         meter = self._new_secondary_meter(self._new_vehicle("READ-26"))
         reading = self._posted_reading(meter, 25.0)
         self.assertFalse(reading.fleet_odometer_id)
+

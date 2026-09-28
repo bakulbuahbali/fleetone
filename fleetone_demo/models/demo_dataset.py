@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -39,12 +41,12 @@ class FleetOneDemoDataset(models.Model):
     historical_period_days = fields.Integer(default=30, required=True)
     volume_scale = fields.Integer(default=1, required=True)
     deterministic_seed = fields.Integer(default=4101, required=True)
-    generator_version = fields.Char(default="2026.09.01.full.3", required=True, readonly=True)
+    generator_version = fields.Char(default="2026.09.21.MBM2", required=True, readonly=True)
     source_contract_version = fields.Char(
-        default="FleetOne-Demo-V2-Revised/2026.09.01", required=True, readonly=True
+        default="FleetOne-Demo-ModelByModel/2026.09.21.MBM2", required=True, readonly=True
     )
     source_snapshot_evidence = fields.Char(
-        default="fleetone(20260901-053041).md", readonly=True
+        default="fleetone(20260921-003140).md", readonly=True
     )
     source_fingerprint = fields.Char(readonly=True)
 
@@ -108,6 +110,24 @@ class FleetOneDemoDataset(models.Model):
         ("blocked", "Blocked"), ("failed", "Failed"),
     ], default="not_run", readonly=True)
     reset_revision = fields.Integer(default=0, readonly=True)
+
+    # Execute Next 10 is orchestration over the same shared Journey Engine.
+    # These fields retain only bounded batch evidence and the downloadable JSON
+    # diagnostic; they do not create a second generation source of truth.
+    last_batch_run_at = fields.Datetime(readonly=True)
+    last_batch_limit = fields.Integer(default=0, readonly=True)
+    last_batch_executed_count = fields.Integer(default=0, readonly=True)
+    last_batch_pass_count = fields.Integer(default=0, readonly=True)
+    last_batch_result = fields.Selection([
+        ("not_run", "Not Run"),
+        ("pass", "Batch PASS / More Remain"),
+        ("complete", "Dataset Journeys Complete"),
+        ("stopped", "Stopped Fail-Closed"),
+    ], default="not_run", readonly=True, index=True)
+    last_batch_summary = fields.Text(readonly=True)
+    last_batch_diagnostic_attachment_id = fields.Many2one(
+        "ir.attachment", readonly=True, copy=False, ondelete="set null"
+    )
 
     record_ids = fields.One2many("fleetone.demo.record", "dataset_id", readonly=True)
     generation_log_ids = fields.One2many(
@@ -205,6 +225,9 @@ class FleetOneDemoDataset(models.Model):
             "operation_revision", "current_operation_type", "operation_started_at",
             "failure_step", "failure_message", "demo_company_id", "foundation_id",
             "last_reset_at", "last_reset_by_id", "last_reset_result", "reset_revision",
+            "last_batch_run_at", "last_batch_limit", "last_batch_executed_count",
+            "last_batch_pass_count", "last_batch_result", "last_batch_summary",
+            "last_batch_diagnostic_attachment_id",
         }
         if protected.intersection(vals) and not (
             is_internal(self.env)
@@ -373,11 +396,5 @@ class FleetOneDemoDataset(models.Model):
 
     def action_open_rebuild(self):
         return self._open_reset_rebuild_confirmation("rebuild")
-
-
-
-
-
-
 
 

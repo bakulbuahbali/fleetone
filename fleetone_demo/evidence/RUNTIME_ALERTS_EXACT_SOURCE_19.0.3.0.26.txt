@@ -1,0 +1,18 @@
+
+
+FLEETONE_DEMO_RUNTIME_ALERTS_EXACT_SOURCE_CLOSURE
+VERSION: 19.0.3.0.26
+RUNTIME_LOG: odoo.log
+PROVEN_STOPPER: domain.alerts / Alerts & Exceptions
+PROVEN_MESSAGE: Bounded Enterprise producer executed but owner evidence is still missing for alerts (fleetone.alert.event).
+ROOT_CONTRACT: prior Demo producer could accept an unrelated same-company Contract Alert before evaluating the deterministic Demo Contract.
+CLOSURE:
+- source Contract: DEMO-CONTRACT-001 only
+- Alert Rule: DEMO-CONTRACT-EXPIRY only
+- Event identity: exact company + rule_id + source_model + source_res_id
+- owner API: fleetone.alert.rule._evaluate_single_source("fleetone.contract", contract.id, notify=False)
+- semantic validation: dedupe key + severity + due date + open/acknowledged state
+- broad action_run_now scan forbidden in Demo producer
+WINDOWS_RUNTIME_V26: NOT RUN / NOT CLAIMED
+
+

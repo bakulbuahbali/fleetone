@@ -10,3 +10,4 @@
 | `fleetone_compliance` #34 | Driver-level and record-level compliance/expiry states | Compliance aggregates; it does not replace source evidence. |
 | `fleetone_alerts` #35 | expiry dates/statuses and cron-safe review hooks | Alerts may extend notification delivery; #8 keeps source-of-truth dates. |
 | Reporting/Dashboard/AI | stable model identities and status fields | Read/aggregate only unless a named extension contract says otherwise. |
+

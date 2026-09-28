@@ -27,3 +27,4 @@ class FleetOneDriver(models.Model):
             "domain": [("mechanic_id", "=", self.id)],
             "context": {"search_default_my_open": 1},
         }
+

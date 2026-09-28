@@ -19,3 +19,4 @@
 
 Search coverage is explicit for all six Repair-owned operational/audit browse surfaces. Lists
 use Odoo 19 `<list>` with business columns, totals, badges/decorations and real row actions.
+

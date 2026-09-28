@@ -1,0 +1,35 @@
+
+
+FLEETONE DEMO PHASE N7 — DETERMINISTIC RECONCILIATION
+VERSION: 19.0.1.0.40
+
+CANONICAL WHOLE-STACK NAVIGATION OWNER: fleetone_base
+CANONICAL ADMIN DOMAIN XMLID: fleetone_base.menu_fleetone_domain_admin
+CANONICAL DEMO XMLID: fleetone_demo.menu_fleetone_demo
+CANONICAL DEMO PARENT: fleetone_base.menu_fleetone_domain_admin
+CANONICAL DEMO ACTION: fleetone_demo.action_demo_datasets
+CANONICAL ROOT DISCOVERABILITY: base.group_user + base.group_system + fleetone_demo.group_demo_viewer
+CHILD AUTHORIZATION: base.group_system + fleetone_demo.group_demo_viewer
+LEGACY V37 ROOT DEPENDENCY: REMOVED
+V38 RECOVERY ROOT: retired by stable XMLID when present
+V38 RECOVERY CHILD: retired by stable XMLID when present
+DUPLICATE PERMANENT DEMO ROOTS: 0
+MUTABLE PRODUCTION SEQUENCE SEMANTIC DEPENDENCY: 0
+PREDECESSOR BUSINESS LOGIC MUTATED: NO
+PREDECESSOR ADDONS MUTATED: 0
+NAME-BASED MENU RECONCILIATION: 0
+DETERMINISTIC XMLID RECONCILIATION: PASS
+IDEMPOTENT RECONCILIATION CONTRACT: PASS
+STATIC N7 VALIDATOR: PASS
+PYTHON_COMPILE: PASS
+WINDOWS_ODOO_RUNTIME: NOT_RUN
+
+NOTE: fleetone_menu.md remains the whole-stack navigation blueprint. fleetone_demo does not invent menus/actions owned by other addons; N7 reconciles only its owned Demo control-plane subtree into the canonical Administration & Integration domain.
+
+N7_NEGATIVE_GUARDRAIL: PASS (4/4)
+N7_STATIC_VALIDATOR: PASS
+FULL_VALIDATE_MANIFEST: PASS
+PYTHON_COMPILEALL: PASS
+EXISTING_FULL_NEGATIVE_GUARDRAIL: NOT_COMPLETED_WITHIN_LOCAL_EXECUTION_WINDOW (no failure inferred)
+
+

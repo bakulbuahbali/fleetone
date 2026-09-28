@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 {
     "name": "FleetOne Tire Management",
@@ -51,3 +52,4 @@
         "views/menus.xml",
     ],
 }
+

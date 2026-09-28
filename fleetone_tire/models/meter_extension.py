@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Checkpoint mounted Tire distance whenever authoritative Meter evidence posts."""
 
@@ -19,3 +20,4 @@ class FleetOneVehicleMeterLine(models.Model):
                 source_reference="meter-reading",
             )
         return result
+

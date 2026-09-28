@@ -1,0 +1,34 @@
+
+
+FLEETONE_DEMO_PACKAGE_BUILD_PRECHECK
+VERSION: 19.0.3.0.17
+CATALOG_VERSION: 2026.09.21.MBM3
+AUTHORITATIVE_COMPOSITE_SHA256: 010a8d26501a439963874e2f99ceb28ad387a8b2cdb51b9717f63e13d11d28e1
+GOVERNING_MODEL_BY_MODEL_SHA256: 1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b
+RUNTIME_LOG_SHA256: 51bb89c6b627d6fa2a49ed6b84e2255ceb8d3d15f5c1ccc4b102bc804ecacec8
+
+SOURCE_STATIC_VALIDATION: PASS
+MODEL_BY_MODEL_STATIC_VALIDATION: PASS
+MODEL_BY_MODEL_NEGATIVE_GUARDRAIL: PASS (51/51)
+N7_STATIC_VALIDATION: PASS
+N7_NEGATIVE_GUARDRAIL: PASS (5/5)
+PYTHON_COMPILEALL: PASS (53 source Python files)
+XML_PARSE: PASS (14 files)
+CSV_PARSE: PASS (1 ACL CSV)
+WINDOWS_ODOO_RUNTIME_19_0_3_0_17: NOT_RUN_NOT_CLAIMED
+
+FILES_BEFORE_PRECHECK: 308
+PYTHON_FILES: 53
+XML_FILES: 14
+CSV_FILES: 1
+TREE_SHA256_BEFORE_PRECHECK: ef8b88bd5059c97eb7cf7d5200a30ca3a89179077fbb4f19c24b10e6288a46cd
+
+CORRECTION_SCOPE:
+- Preserve Dataset dual-company scope in custom Enterprise owner producer and owner-sequence preflight.
+- Demo Company remains env.company; Demo + control company remain in allowed_company_ids.
+- No ACL or record-rule weakening; no Journey Engine sudo bypass.
+- Execute Next 10 uses the same execute_key() engine and stops on the first non-PASS Journey.
+- Downloadable JSON diagnostic stores batch Journey metrics, structured failure fields and traceback.
+- Existing Catalog version is preserved to retain/reconcile valid progress.
+
+

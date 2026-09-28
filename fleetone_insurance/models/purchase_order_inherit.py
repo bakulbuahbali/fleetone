@@ -57,3 +57,4 @@ class PurchaseOrder(models.Model):
         if not self.fleetone_insurance_claim_id:
             return False
         return {"type": "ir.actions.act_window", "name": _("Insurance Claim"), "res_model": "fleetone.insurance.claim", "res_id": self.fleetone_insurance_claim_id.id, "view_mode": "form", "target": "current"}
+

@@ -29,3 +29,4 @@ class FleetOneFuelTicket(models.Model):
         result = super().action_sync_stock_result()
         self._pm_refresh_if_authorized()
         return result
+

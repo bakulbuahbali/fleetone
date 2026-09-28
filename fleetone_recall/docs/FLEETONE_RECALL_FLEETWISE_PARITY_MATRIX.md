@@ -22,3 +22,4 @@ FleetWise V6 page 71 defines Recall Campaign behavior. The implementation transl
 | Recall Brief / Progress printing | two QWeb PDF reports | ENTERPRISE EXTENSION |
 
 Recall does not duplicate Repair, Tickler, Workshop, Unit, PM Repair Code, vendor, or Maintenance History engines.
+

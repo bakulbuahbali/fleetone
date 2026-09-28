@@ -37,3 +37,4 @@
         <field name="implied_ids" eval="[Command.link(ref('group_fleetone_contract_manager')), Command.link(ref('fleetone_base.group_fleetone_admin'))]"/>
     </record>
 </odoo>
+

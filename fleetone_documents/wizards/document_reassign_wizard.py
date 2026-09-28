@@ -137,3 +137,4 @@ class FleetoneDocumentReassignWizard(models.TransientModel):
             "view_mode": "form",
             "target": "current",
         }
+

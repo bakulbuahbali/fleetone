@@ -158,3 +158,4 @@
     <field name="context">{'search_default_open_orders': 1}</field>
   </record>
 </odoo>
+

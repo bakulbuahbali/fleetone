@@ -158,3 +158,4 @@ class FleetoneDriverTraining(models.Model):
         action["view_mode"] = "form"
         action["views"] = [(False, "form")]
         return action
+

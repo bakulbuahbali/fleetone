@@ -1,0 +1,35 @@
+
+
+FLEETONE_DEMO_RUNTIME_ENTERPRISE_LEGACY_SEMANTIC_RECONCILIATION
+VERSION: 19.0.3.0.21
+JOURNEY_CATALOG: 2026.09.21.MBM3
+RUNTIME_BASELINE: 19.0.3.0.20
+RUNTIME_DATE: 2026-09-24
+RUNTIME_JOURNEY: domain.supplies / Supplies Issues
+RUNTIME_EXECUTION_ACTION: Execute Next 10
+RUNTIME_RESULT: FAILED / FAIL-CLOSED
+RUNTIME_ROOT_CAUSE: Exact deterministic Supplies identity was resolved, but legacy semantic transaction_date drifted from current Dataset-relative payload.
+BUSINESS_IDENTITY: NLD-Q-SUP-01
+EXPECTED_TRANSACTION_DATE: 2026-09-20 00:00:00
+FOUND_TRANSACTION_DATE: 2026-08-31 00:00:00
+LATEST_COMPOSITE_SHA256: b7d90c10290eba41be67acdd98ae1e708affdfb580104675f529780af344eb6b
+GOVERNING_MODEL_BY_MODEL_SHA256: 1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b
+RUNTIME_LOG_SHA256: d0da880fa465d92f779cad707f88a441286d598ddc7d07e6c6c26ad6012957bf
+
+CORRECTION CONTRACT:
+- Existing exact deterministic evidence is classified ADOPT / RECONCILE / BLOCK instead of exact-match-or-fail only.
+- RECONCILE requires historical Demo Registry provenance: created_owned or side_effect_owned.
+- Active foreign-Dataset ownership remains blocked.
+- Deterministic identity and company are immutable.
+- Only explicit per-domain owner-safe fields may be changed.
+- Sudo is bounded to exact discovery/provenance reads; owner mutation is non-sudo.
+- Fuel/Fluid mutable inputs use owner reset-to-draft and validate lifecycle actions.
+- Transfer/Supplies use owner reset-to-draft where supported.
+- Workflow state is never directly written.
+- Tool Inventory / Tool Assignment remain strict adopt/create.
+- Shared Journey Engine receives separate reconciled metrics.
+- Execute Next 10 remains unchanged in fail-closed orchestration semantics.
+- Journey Catalog remains MBM3 so valid progress is resumable.
+WINDOWS_ODOO_RUNTIME_AFTER_CORRECTION: NOT_RUN / NOT_CLAIMED
+
+

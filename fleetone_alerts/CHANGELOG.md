@@ -24,3 +24,4 @@
   shared-scope uniqueness checks where PostgreSQL NULL semantics require them.
 - Added Enterprise Development Guardrail Hard Gates 0–15, preservation/UI/security/parity/
   completeness documentation, deterministic validators and prepared runtime tests.
+

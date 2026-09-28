@@ -50,3 +50,4 @@
         "report/contract_report_templates.xml",
     ],
 }
+

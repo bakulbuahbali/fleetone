@@ -80,3 +80,4 @@ corrections preserve the Maintenance History architecture and enterprise UI; the
 do not constitute a runtime PASS until the corrected package activates cleanly in
 the target Odoo database.
 
+

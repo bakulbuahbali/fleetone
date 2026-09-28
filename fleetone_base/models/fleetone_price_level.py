@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # File: models/fleetone_price_level.py
 # Addon: fleetone_base

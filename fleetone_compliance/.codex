@@ -20,3 +20,4 @@ For a proven runtime failure, Codex receives the exact traceback/evidence and ma
 perform at most TWO bounded correction cycles for that failure family. Every
 cycle must preserve Hard Gates 0–15 and rerun the same deterministic validation.
 After two failed bounded cycles, STOP and report the blocker; do not simplify.
+

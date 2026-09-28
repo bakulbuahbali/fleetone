@@ -36,3 +36,4 @@ access_workshop_qa_check_manager,Workshop QA Check Manager,model_fleetone_worksh
 access_workshop_event_viewer,Workshop Event Viewer,model_fleetone_workshop_event,fleetone_workshop.group_fleetone_workshop_viewer,1,0,0,0
 access_workshop_assign_wizard,Workshop Assign Wizard,model_fleetone_workshop_assign_wizard,fleetone_workshop.group_fleetone_workshop_planner,1,1,1,1
 access_workshop_complete_wizard,Workshop Complete Wizard,model_fleetone_workshop_complete_wizard,fleetone_workshop.group_fleetone_workshop_supervisor,1,1,1,1
+

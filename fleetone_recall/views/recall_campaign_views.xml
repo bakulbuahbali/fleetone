@@ -277,3 +277,4 @@
     <field name="search_view_id" ref="view_fleetone_recall_campaign_search"/>
   </record>
 </odoo>
+

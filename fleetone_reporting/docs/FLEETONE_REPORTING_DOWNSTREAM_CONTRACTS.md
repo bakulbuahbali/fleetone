@@ -1,3 +1,4 @@
+
 # FleetOne Reporting — Downstream Contracts
 
 Reporting is #36 and may not import or depend on later addons. It publishes stable read-only contracts instead.
@@ -10,3 +11,4 @@ Reporting is #36 and may not import or depend on later addons. It publishes stab
 | `fleetone_ai_predictive` #40 | Historical immutable Lines/KPI snapshots as features; AI must not rewrite owner or Reporting evidence |
 
 Stable original bridge contracts remain available on `fleetone.tracker.history`, `fleetone.tracker.unit`, and `fleetone.tracker.rate.report.bridge`.
+

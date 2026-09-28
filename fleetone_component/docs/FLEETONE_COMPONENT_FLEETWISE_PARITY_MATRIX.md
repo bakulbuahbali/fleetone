@@ -1,3 +1,4 @@
+
 # FleetOne Component — FleetWise Version 6 Parity Matrix
 
 | FleetWise V6 target | FleetOne implementation | Status |
@@ -15,3 +16,4 @@
 | Unit License & Permit / Unit Meter / Unit PM / Tickler are separate forms (pp. 49–54) | Explicitly not recreated in Component; later named owner addons retain scope | OWNERSHIP PRESERVED |
 
 The FleetWise blueprint is adapted to Odoo relational identity: Unit ID renumbering does not require rewriting component foreign keys because components reference the stable `fleet.vehicle` database identity.
+

@@ -7,3 +7,4 @@
   <record id="view_tracker_rate_report_bridge_graph" model="ir.ui.view"><field name="name">fleetone.tracker.rate.report.bridge.graph</field><field name="model">fleetone.tracker.rate.report.bridge</field><field name="arch" type="xml"><graph string="Tracker Revenue Trend" type="line"><field name="report_date" interval="month"/><field name="total_should_have_earned" type="measure"/><field name="total_actual_revenue_amount" type="measure"/></graph></field></record>
   <record id="action_tracker_rate_report_bridge" model="ir.actions.act_window"><field name="name">Tracker Revenue Bridge</field><field name="res_model">fleetone.tracker.rate.report.bridge</field><field name="view_mode">list,form,pivot,graph</field><field name="search_view_id" ref="view_tracker_rate_report_bridge_search"/></record>
 </odoo>
+

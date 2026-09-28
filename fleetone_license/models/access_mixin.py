@@ -43,3 +43,4 @@ class FleetOneVehicleLicenseAccessMixin(models.AbstractModel):
     def _vl_identity_internal(self):
         """Return this recordset with the module-private identity capability."""
         return self.with_context(**{_IDENTITY_CONTEXT_KEY: _IDENTITY_TOKEN})
+

@@ -110,3 +110,4 @@ The final production package must contain no:
 ## Preservation result
 
 `ORIGINAL_ACTIVE_FEATURE_LOSS: NONE` means every active business contract is either implemented/hardened in addon #8 or explicitly transferred to a named published owner. It does not mean the later owner or Windows runtime has already passed acceptance.
+

@@ -77,3 +77,4 @@ FROZEN: NOT CLAIMED
 
 Hard Gate 11 is intentionally absent because the user's canonical numbering intentionally
 skips it. Static/source PASS does not imply Windows runtime PASS.
+

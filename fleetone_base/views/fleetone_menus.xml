@@ -1,81 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_fleetone_root" name="FleetOne" sequence="30" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
-    <menuitem id="menu_fleetone_units" name="Units" parent="menu_fleetone_root" action="fleet.fleet_vehicle_action" sequence="10" groups="fleetone_base.group_fleetone_user"/>
-    <menuitem id="menu_fleetone_configuration" name="Configuration" parent="menu_fleetone_root" sequence="90" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
-    <menuitem id="menu_fleetone_master_data" name="Master Data" parent="menu_fleetone_configuration" sequence="20" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
-    <record id="action_fleetone_class_code" model="ir.actions.act_window">
-        <field name="name">Class Codes</field>
-        <field name="res_model">fleetone.class.code</field>
-        <field name="view_mode">list,form</field>
-        <field name="context">{'search_default_filter_active': 1}</field>
-    </record>
-    <menuitem id="menu_fleetone_class_code" name="Class Codes" parent="menu_fleetone_master_data" action="action_fleetone_class_code" sequence="10"/>
-    <record id="action_fleetone_unit_status" model="ir.actions.act_window">
-        <field name="name">Unit Status</field>
-        <field name="res_model">fleetone.unit.status</field>
-        <field name="view_mode">list,form</field>
-        <field name="context">{'search_default_filter_active': 1}</field>
-    </record>
-    <menuitem id="menu_fleetone_unit_status" name="Unit Status" parent="menu_fleetone_master_data" action="action_fleetone_unit_status" sequence="20"/>
-    <record id="action_fleetone_department" model="ir.actions.act_window">
-        <field name="name">Departments</field>
-        <field name="res_model">fleetone.department</field>
-        <field name="view_mode">list,form</field>
-        <field name="context">{'search_default_filter_active': 1}</field>
-    </record>
-    <menuitem id="menu_fleetone_department" name="Departments" parent="menu_fleetone_master_data" action="action_fleetone_department" sequence="30"/>
-    <record id="action_fleetone_location" model="ir.actions.act_window">
-        <field name="name">Locations</field>
-        <field name="res_model">fleetone.location</field>
-        <field name="view_mode">list,form</field>
-        <field name="context">{'search_default_filter_active': 1}</field>
-    </record>
-    <menuitem id="menu_fleetone_location" name="Locations" parent="menu_fleetone_master_data" action="action_fleetone_location" sequence="40"/>
-    <record id="action_fleetone_pm_group" model="ir.actions.act_window">
-        <field name="name">PM Groups</field>
-        <field name="res_model">fleetone.pm.group</field>
-        <field name="view_mode">list,form</field>
-        <field name="context">{'search_default_filter_active': 1}</field>
-    </record>
-    <menuitem id="menu_fleetone_pm_group" name="PM Groups" parent="menu_fleetone_master_data" action="action_fleetone_pm_group" sequence="50"/>
-    <record id="action_fleetone_cost_code" model="ir.actions.act_window">
-        <field name="name">Cost Codes</field>
-        <field name="res_model">fleetone.cost.code</field>
-        <field name="view_mode">list,form</field>
-        <field name="context">{'search_default_filter_active': 1}</field>
-    </record>
-    <menuitem id="menu_fleetone_cost_code" name="Cost Codes" parent="menu_fleetone_master_data" action="action_fleetone_cost_code" sequence="60"/>
-    <record id="action_fleetone_tax_code" model="ir.actions.act_window">
-        <field name="name">Tax Codes</field>
-        <field name="res_model">fleetone.tax.code</field>
-        <field name="view_mode">list,form</field>
-        <field name="context">{'search_default_filter_active': 1}</field>
-    </record>
-    <menuitem id="menu_fleetone_tax_code" name="Tax Codes" parent="menu_fleetone_master_data" action="action_fleetone_tax_code" sequence="70"/>
-    <record id="action_fleetone_terms_code" model="ir.actions.act_window">
-        <field name="name">Terms Codes</field>
-        <field name="res_model">fleetone.terms.code</field>
-        <field name="view_mode">list,form</field>
-        <field name="context">{'search_default_filter_active': 1}</field>
-    </record>
-    <menuitem id="menu_fleetone_terms_code" name="Terms Codes" parent="menu_fleetone_master_data" action="action_fleetone_terms_code" sequence="80"/>
-    <record id="action_fleetone_price_level" model="ir.actions.act_window">
-        <field name="name">Price Levels</field>
-        <field name="res_model">fleetone.price.level</field>
-        <field name="view_mode">list,form</field>
-        <field name="context">{'search_default_filter_active': 1}</field>
-    </record>
-    <menuitem id="menu_fleetone_price_level" name="Price Levels" parent="menu_fleetone_master_data" action="action_fleetone_price_level" sequence="90"/>
-    <record id="action_fleetone_highway_tax_code" model="ir.actions.act_window">
-        <field name="name">Highway Tax Codes</field>
-        <field name="res_model">fleetone.highway.tax.code</field>
-        <field name="view_mode">list,form</field>
-        <field name="context">{'search_default_filter_active': 1}</field>
-    </record>
-    <menuitem id="menu_fleetone_highway_tax_code" name="Highway Tax Codes" parent="menu_fleetone_master_data" action="action_fleetone_highway_tax_code" sequence="100"/>
-    <menuitem id="menu_fleetone_tools" name="Tools" parent="menu_fleetone_root" sequence="80" groups="fleetone_base.group_fleetone_manager"/>
-    <menuitem id="fleetone_menu_global_wizard" name="Global Wizard" parent="menu_fleetone_tools" action="action_fleetone_global_wizard" sequence="10" groups="fleetone_base.group_fleetone_manager"/>
-    <menuitem id="menu_fleetone_audit_log" name="Audit Logs" parent="menu_fleetone_tools" action="action_fleetone_audit_log" sequence="20" groups="fleetone_base.group_fleetone_audit_manager"/>
-    <menuitem id="menu_fleetone_settings" name="Settings" parent="menu_fleetone_configuration" action="action_fleetone_settings" sequence="200" groups="fleetone_base.group_fleetone_manager"/>
+  <!-- N7 canonical whole-stack navigation skeleton. No runtime reconciler. -->
+  <menuitem id="menu_fleetone_root" name="FleetOne" sequence="30" active="False" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_domain_master" name="FleetOne Master" sequence="10" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_domain_maintenance" name="Repair &amp; Maintenance" sequence="20" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_domain_fluid" name="Tire &amp; Fluid" sequence="30" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_domain_operations" name="Fleet Operations" sequence="40" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_domain_cost" name="Cost &amp; Expense" sequence="50" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_domain_compliance" name="Compliance &amp; Insurance" sequence="60" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_domain_tools" name="Tools &amp; Inventory" sequence="70" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_domain_analytics" name="Fleet Analytics" sequence="80" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_domain_admin" name="Administration &amp; Integration" sequence="90" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+
+  <!-- Master-only structural categories not owned by a business addon. -->
+  <menuitem id="menu_fleetone_master_dashboard" name="Dashboard" parent="menu_fleetone_domain_master" sequence="10" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_master_reports" name="Reports" parent="menu_fleetone_domain_master" sequence="90" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_maintenance_dashboard" name="Dashboard" parent="menu_fleetone_domain_maintenance" sequence="10"/>
+  <menuitem id="menu_fleetone_maintenance_reports" name="Reports" parent="menu_fleetone_domain_maintenance" sequence="90"/>
+  <menuitem id="menu_fleetone_fluid_dashboard" name="Dashboard" parent="menu_fleetone_domain_fluid" sequence="10"/>
+  <menuitem id="menu_fleetone_fluid_reports" name="Reports" parent="menu_fleetone_domain_fluid" sequence="90"/>
+  <menuitem id="menu_fleetone_operations_dashboard" name="Dashboard" parent="menu_fleetone_domain_operations" sequence="10"/>
+  <menuitem id="menu_fleetone_operations_reports" name="Reports" parent="menu_fleetone_domain_operations" sequence="90"/>
+  <menuitem id="menu_fleetone_cost_dashboard" name="Dashboard" parent="menu_fleetone_domain_cost" sequence="10"/>
+  <menuitem id="menu_fleetone_cost_reports" name="Reports" parent="menu_fleetone_domain_cost" sequence="90"/>
+  <menuitem id="menu_fleetone_compliance_dashboard" name="Dashboard" parent="menu_fleetone_domain_compliance" sequence="10"/>
+  <menuitem id="menu_fleetone_compliance_reports" name="Reports" parent="menu_fleetone_domain_compliance" sequence="90"/>
+  <menuitem id="menu_fleetone_tools_dashboard" name="Dashboard" parent="menu_fleetone_domain_tools" sequence="10"/>
+  <menuitem id="menu_fleetone_tools_reports" name="Reports" parent="menu_fleetone_domain_tools" sequence="90"/>
+  <menuitem id="menu_fleetone_admin_configuration" name="FleetOne Configuration" parent="menu_fleetone_domain_admin" sequence="10" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_admin_security" name="Security" parent="menu_fleetone_domain_admin" sequence="20" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_admin_integration" name="Integration" parent="menu_fleetone_domain_admin" sequence="30" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_admin_mobile" name="Mobile" parent="menu_fleetone_domain_admin" sequence="40" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_admin_monitoring" name="System Monitoring" parent="menu_fleetone_domain_admin" sequence="60" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_admin_reports" name="Administration Reports" parent="menu_fleetone_domain_admin" sequence="90" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_admin_reference_data" name="Reference Data" parent="menu_fleetone_admin_configuration" sequence="20" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_admin_sequences" name="Sequences" parent="menu_fleetone_admin_configuration" sequence="30" groups="fleetone_base.group_fleetone_manager"/>
+
+  <!-- Base-owned master actions. Vehicle menu is now owned by fleetone_vehicle. -->
+  <record id="action_fleetone_class_code" model="ir.actions.act_window"><field name="name">Class Codes</field><field name="res_model">fleetone.class.code</field><field name="view_mode">list,form</field><field name="context">{'search_default_filter_active': 1}</field></record>
+  <record id="action_fleetone_unit_status" model="ir.actions.act_window"><field name="name">Unit Status</field><field name="res_model">fleetone.unit.status</field><field name="view_mode">list,form</field><field name="context">{'search_default_filter_active': 1}</field></record>
+  <record id="action_fleetone_department" model="ir.actions.act_window"><field name="name">Departments</field><field name="res_model">fleetone.department</field><field name="view_mode">list,form</field><field name="context">{'search_default_filter_active': 1}</field></record>
+  <record id="action_fleetone_location" model="ir.actions.act_window"><field name="name">Locations</field><field name="res_model">fleetone.location</field><field name="view_mode">list,form</field><field name="context">{'search_default_filter_active': 1}</field></record>
+  <record id="action_fleetone_pm_group" model="ir.actions.act_window"><field name="name">PM Groups</field><field name="res_model">fleetone.pm.group</field><field name="view_mode">list,form</field><field name="context">{'search_default_filter_active': 1}</field></record>
+  <record id="action_fleetone_cost_code" model="ir.actions.act_window"><field name="name">Cost Codes</field><field name="res_model">fleetone.cost.code</field><field name="view_mode">list,form</field><field name="context">{'search_default_filter_active': 1}</field></record>
+  <record id="action_fleetone_tax_code" model="ir.actions.act_window"><field name="name">Tax Codes</field><field name="res_model">fleetone.tax.code</field><field name="view_mode">list,form</field><field name="context">{'search_default_filter_active': 1}</field></record>
+  <record id="action_fleetone_terms_code" model="ir.actions.act_window"><field name="name">Terms Codes</field><field name="res_model">fleetone.terms.code</field><field name="view_mode">list,form</field><field name="context">{'search_default_filter_active': 1}</field></record>
+  <record id="action_fleetone_price_level" model="ir.actions.act_window"><field name="name">Price Levels</field><field name="res_model">fleetone.price.level</field><field name="view_mode">list,form</field><field name="context">{'search_default_filter_active': 1}</field></record>
+  <record id="action_fleetone_highway_tax_code" model="ir.actions.act_window"><field name="name">Highway Tax Codes</field><field name="res_model">fleetone.highway.tax.code</field><field name="view_mode">list,form</field><field name="context">{'search_default_filter_active': 1}</field></record>
+  <menuitem id="menu_fleetone_class_code" name="Class Codes" parent="menu_fleetone_admin_reference_data" action="action_fleetone_class_code" sequence="10"/>
+  <menuitem id="menu_fleetone_unit_status" name="Unit Status" parent="menu_fleetone_admin_reference_data" action="action_fleetone_unit_status" sequence="20"/>
+  <menuitem id="menu_fleetone_department" name="Departments" parent="menu_fleetone_admin_reference_data" action="action_fleetone_department" sequence="30"/>
+  <menuitem id="menu_fleetone_location" name="Locations" parent="menu_fleetone_admin_reference_data" action="action_fleetone_location" sequence="40"/>
+  <menuitem id="menu_fleetone_pm_group" name="PM Groups" parent="menu_fleetone_admin_reference_data" action="action_fleetone_pm_group" sequence="50"/>
+  <menuitem id="menu_fleetone_cost_code" name="Cost Codes" parent="menu_fleetone_admin_reference_data" action="action_fleetone_cost_code" sequence="60"/>
+  <menuitem id="menu_fleetone_tax_code" name="Tax Codes" parent="menu_fleetone_admin_reference_data" action="action_fleetone_tax_code" sequence="70"/>
+  <menuitem id="menu_fleetone_terms_code" name="Terms Codes" parent="menu_fleetone_admin_reference_data" action="action_fleetone_terms_code" sequence="80"/>
+  <menuitem id="menu_fleetone_price_level" name="Price Levels" parent="menu_fleetone_admin_reference_data" action="action_fleetone_price_level" sequence="90"/>
+  <menuitem id="menu_fleetone_highway_tax_code" name="Highway Tax Codes" parent="menu_fleetone_admin_reference_data" action="action_fleetone_highway_tax_code" sequence="100"/>
+  <menuitem id="menu_fleetone_settings" name="General Settings" parent="menu_fleetone_admin_configuration" action="action_fleetone_settings" sequence="10" groups="fleetone_base.group_fleetone_manager"/>
+
+  <!-- Canonical cross-addon attachment points. -->
+  <menuitem id="menu_fleetone_master_fleet_units" name="Fleet Units" parent="menu_fleetone_domain_master" sequence="20" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_tools_inventory" name="Inventory" parent="menu_fleetone_domain_tools" sequence="20" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_tools_inventory_operations" name="Inventory Operations" parent="menu_fleetone_tools_inventory" sequence="10"/>
+  <menuitem id="menu_fleetone_tools_inventory_master_data" name="Inventory Master" parent="menu_fleetone_tools_inventory" sequence="20"/>
+  <menuitem id="menu_fleetone_tools_inventory_analysis" name="Inventory Analysis" parent="menu_fleetone_tools_inventory" sequence="30"/>
+  <menuitem id="menu_fleetone_tools_tool_inventory" name="Tool Inventory" parent="menu_fleetone_domain_tools" sequence="60" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+  <menuitem id="menu_fleetone_maintenance_repair" name="Repair" parent="menu_fleetone_domain_maintenance" sequence="40"/>
 </odoo>

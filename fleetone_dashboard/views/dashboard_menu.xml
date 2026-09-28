@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <menuitem id="menu_fleetone_dashboard_root" name="Dashboard" parent="fleetone_base.menu_fleetone_root" sequence="370" groups="fleetone_dashboard.group_fleetone_dashboard_viewer"/>
+  <menuitem id="menu_fleetone_dashboard_root" name="Executive Dashboard" parent="fleetone_base.menu_fleetone_domain_analytics" sequence="370" groups="fleetone_dashboard.group_fleetone_dashboard_viewer"/>
   <menuitem id="menu_fleetone_dashboard_command_center" name="Fleet Command Center" parent="menu_fleetone_dashboard_root" action="action_fleetone_dashboard_client" sequence="10"/>
   <menuitem id="menu_fleetone_dashboard_period" name="Open by Period" parent="menu_fleetone_dashboard_root" action="action_dashboard_period_wizard" sequence="20"/>
   <menuitem id="menu_fleetone_dashboard_saved_views" name="My Saved Views" parent="menu_fleetone_dashboard_root" action="action_dashboard_saved_view" sequence="30"/>

@@ -41,3 +41,4 @@ class PurchaseOrder(models.Model):
             if order.fleetone_contract_id:
                 order.fleetone_contract_id._validate_resource()
         return super().button_confirm()
+

@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError
@@ -43,10 +45,5 @@ class FleetOneDemoValidationLine(models.Model):
         if not is_internal(self.env):
             raise AccessError(_("Validation evidence is controlled by Validate Dataset."))
         return super().unlink()
-
-
-
-
-
 
 

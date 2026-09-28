@@ -181,3 +181,4 @@ class FleetOneCreateNewMeterWizard(models.TransientModel):
             )
         )
         return new_meter.action_open_record()
+

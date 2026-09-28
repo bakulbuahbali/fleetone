@@ -22,3 +22,4 @@ class FleetOneRepairJob(models.Model):
             "domain": [("repair_job_id", "=", self.id)],
             "context": {"default_repair_job_id": self.id},
         }
+

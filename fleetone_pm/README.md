@@ -29,3 +29,4 @@ Canonical status is `USER_WINDOWS_INSTALL_ATTEMPT_1: FAIL`, `USER_WINDOWS_INSTAL
 Odoo 19 rejected the Meter Replacement inherited view because it used `//group[@string='Preservation Options']` as an inheritance selector. The corrected view anchors on the stable technical child field `carry_pm_schedules_requested` instead of the translatable label. Every PM inherited view and inheritance XPath was audited for the same family; no `@string` selector remains.
 
 Hard Gate 14 is now fully consumed for this install gate. The next Windows run is the **final retry for this three-cycle repair sequence**. If another runtime failure appears, the correct next step is architecture/root-cause review rather than a fourth incremental repair.
+

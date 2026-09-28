@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetWise Pump Code master."""
 
@@ -111,3 +112,4 @@ class FleetOneFuelPump(models.Model):
 
     def action_view_tickets(self):
         self.ensure_one(); return {"type": "ir.actions.act_window", "name": _("Fuel Tickets"), "res_model": "fleetone.fuel.ticket", "view_mode": "list,form", "domain": [("pump_id", "=", self.id)]}
+

@@ -74,3 +74,4 @@
         <field name="search_view_id" ref="view_fleetone_driver_note_search"/>
     </record>
 </odoo>
+

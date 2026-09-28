@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo.tests import TransactionCase, tagged
 
@@ -39,3 +40,4 @@ class TestFuelIntegrationContracts(TransactionCase):
 
     def test_10_inventory_ledger_service_available(self):
         self.assertTrue(callable(getattr(self.env["fleetone.inventory.transaction"], "create_from_owner")))
+

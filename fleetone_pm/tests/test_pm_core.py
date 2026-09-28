@@ -256,3 +256,4 @@ class TestFleetOnePMCore(FleetOnePMCase):
         ])
         self.assertTrue(generated)
         self.assertFalse(generated.responsible_user_id)
+

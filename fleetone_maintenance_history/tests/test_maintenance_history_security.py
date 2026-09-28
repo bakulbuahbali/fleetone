@@ -22,3 +22,4 @@ class TestMaintenanceHistorySecurity(TransactionCase):
         })
         with self.assertRaises(ValidationError):
             wizard._check_filter()
+

@@ -90,3 +90,4 @@ class FleetOneInsuranceCoverage(models.Model):
             ):
                 raise UserError(_("Referenced Coverage definitions cannot be deleted. Archive them instead."))
         return super().unlink()
+

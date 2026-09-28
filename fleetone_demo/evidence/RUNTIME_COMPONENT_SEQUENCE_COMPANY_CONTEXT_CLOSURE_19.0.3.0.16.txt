@@ -1,0 +1,24 @@
+
+
+FLEETONE_DEMO_RUNTIME_COMPONENT_SEQUENCE_COMPANY_CONTEXT_CLOSURE
+VERSION: 19.0.3.0.16
+CATALOG: 2026.09.21.MBM3
+RUNTIME_LOG: odoo(20260923-085733).log
+RUNTIME_LOG_SHA256: f06ab0e1f131bed5e8908d125e29a013f755e709bac81847ac881d83b6acd033
+GOVERNING: modelbymodel(20260923-085727).md
+GOVERNING_SHA256: 1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b
+COMPOSITE_SOURCE: fleetone(20260923-090253).md
+COMPOSITE_SOURCE_SHA256: b89d2cb0a3c7c09ffb256cf583153688bff7dfdabd6931f3188ff21ab4bcc405
+PROVEN_RUNTIME_FAILURE: Component lifecycle Install event attempted name=New after Receive had already consumed the same fallback, violating UNIQUE(company_id,name).
+ROOT_CONTRACT: owner nested ir.sequence.next_by_code() must execute in the same authoritative Demo-company environment as the owner business record.
+CLOSURE: custom Enterprise owner call graph is bound through with_company(Demo Company) plus allowed_company_ids=[Demo Company] and force_company=Demo Company; Component technical lifecycle recordset is explicitly rebound with_company after sudo.
+DEFECT_FAMILY_SCOPE: all custom sequence-backed Enterprise producers share the same runner context; no per-domain alternate engine.
+DETERMINISTIC_IDENTITY: owner display sequence remains non-authoritative for Demo identity.
+SOURCE_STATIC: PASS
+MODEL_BY_MODEL: PASS
+MODEL_BY_MODEL_NEGATIVE: PASS (48/48)
+LEGACY_NEGATIVE: PASS (172/172)
+N7_NEGATIVE: PASS (5/5)
+WINDOWS_ODOO_RUNTIME_19_0_3_0_16: NOT_RUN
+
+

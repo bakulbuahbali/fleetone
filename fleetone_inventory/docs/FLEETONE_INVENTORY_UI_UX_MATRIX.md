@@ -12,3 +12,4 @@
 | `stock.location` | dedicated FleetOne list | dedicated search | dedicated FleetOne form | Inventory Profile smart button; Bin/Shelf O2M. |
 | `fleet.vehicle` | inherited | native | inherited | Inventory Moves smart button and inventory-context tab. |
 | `res.config.settings` | n/a | n/a | inherited | Inventory warehouse, low-stock activity/defaults and future Fuel/Fluid bridge settings. |
+

@@ -1,3 +1,4 @@
+
 # FleetOne Security — Odoo 19 Community
 
 `fleetone_security` is addon #2 in the FleetOne development order. It provides the security-policy foundation used by later FleetOne addons while leaving authentication and passwords to standard Odoo.
@@ -55,3 +56,4 @@ The original security category XML IDs are preserved on fresh install as aliases
 `python3 scripts/validate_manifest.py` performs source/static validation without importing Odoo or touching a database. The included Odoo tests are source-ready for the separate Windows runtime gate.
 
 This source package has **not** been executed against the user's Windows Odoo database by ChatGPT. Therefore fresh-install, upgrade, post-install test, and production-runtime status remain separate gates.
+

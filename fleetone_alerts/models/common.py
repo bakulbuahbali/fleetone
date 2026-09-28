@@ -57,3 +57,4 @@ def source_action(model_name, record_id, title):
         "view_mode": "form",
         "target": "current",
     }
+

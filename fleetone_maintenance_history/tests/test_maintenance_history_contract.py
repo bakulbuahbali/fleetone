@@ -44,3 +44,4 @@ class TestMaintenanceHistoryContract(TransactionCase):
             "fleetone.maintenance.history.part",
         ):
             self.assertIn("history_id", self.env[model_name]._fields)
+

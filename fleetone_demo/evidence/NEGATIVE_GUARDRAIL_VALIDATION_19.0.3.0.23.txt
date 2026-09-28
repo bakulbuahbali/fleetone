@@ -1,0 +1,237 @@
+
+
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+VERSION: 19.0.3.0.23
+NEGATIVE_FAILURE_CLASSES: 191
+EXECUTION_MODE: bounded slices
+SLICE 0:50: PASS
+SLICE 50:100: PASS
+SLICE 100:150: PASS
+SLICE 150:191: PASS
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+
+---- FULL SLICE OUTPUTS ----
+
+### SLICE 0:50
+
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 0:50 of 191
+DIGIT_BACKUP: PASS — FAIL: Digit-prefixed backup forbidden: 0_backup.py
+CORE247_DEPENDENCY: PASS — FAIL: Core247 dependency forbidden
+OFFICIAL_40_LOSS: PASS — FAIL: Manifest must consume all official FleetOne #1-#40
+SUPPLEMENTAL_HARD_DEPENDENCY: PASS — FAIL: Supplemental maintenance recall must remain optional
+LEGACY_SQL_CONSTRAINT: PASS — FAIL: Forbidden production token: _sql_constraints
+SAFE_EVAL: PASS — FAIL: Forbidden production token: safe_eval(
+DYNAMIC_REGISTRY_DISPATCH: PASS — FAIL: Unsafe dynamic/transaction token: env[row.model_name]
+PRIVATE_AI_TOKEN: PASS — FAIL: Predecessor-private token import/usage forbidden: _AI_INTERNAL_TOKEN
+MANUAL_COMMIT: PASS — FAIL: Unsafe dynamic/transaction token: .commit(
+PHASE7_SAVEPOINT_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_operation_runtime_phase25.py :: with self.env.cr.savepoint():
+FOUNDATION_BOOTSTRAP_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_foundation_service.py :: def bootstrap_for_quick
+FOUNDATION_BINDING_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_foundation_service.py :: def assert_dataset_binding
+FOUNDATION_STOCK_WAREHOUSE_BOOTSTRAP_LOSS: PASS — FAIL: Reusable Foundation Stock warehouse bootstrap contract missing
+FOUNDATION_STOCK_WAREHOUSE_OWNER_API_LOSS: PASS — FAIL: Foundation must create Stock warehouse through standard owner API
+FOUNDATION_STOCK_WAREHOUSE_ANCHOR_LOSS: PASS — FAIL: Reusable Foundation Stock warehouse anchor missing
+FOUNDATION_STOCK_WAREHOUSE_VALIDATION_LOSS: PASS — FAIL: Foundation Stock warehouse validation contract missing
+SOURCE_COMPAT_STOCK_WAREHOUSE_FIELD_LOSS: PASS — FAIL: Source Compatibility must preflight standard Stock warehouse field contract
+QUICK_PRODUCT_LEGACY_PURCHASE_UOM_FIELD: PASS — FAIL: Odoo 19 removed product purchase-UoM field uom_po_id; Quick Product payload must use uom_id only
+SOURCE_COMPAT_PRODUCT_FIELD_LOSS: PASS — FAIL: Source Compatibility must preflight standard Odoo 19 Product field contract
+QUICK_TIRE_DEFINITION_SIZE_LOSS: PASS — FAIL: Quick Tire Definition required semantic payload contract incomplete
+QUICK_TIRE_DEFINITION_REQUIRED_SELECTION_LOSS: PASS — FAIL: Quick Tire Definition required semantic payload contract incomplete
+SOURCE_COMPAT_TIRE_DEFINITION_FIELD_LOSS: PASS — FAIL: Source Compatibility must preflight FleetOne Tire Definition required field contract
+SOURCE_COMPAT_TIRE_REQUIREDNESS_LOSS: PASS — FAIL: Source Compatibility must verify Tire Definition requiredness contract
+SOURCE_COMPAT_TIRE_SELECTION_LOSS: PASS — FAIL: Source Compatibility must verify Quick Tire Definition selection values
+REGISTRY_REBIND_TOKEN_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_registry_rebind_phase25.py :: _REBIND_TOKEN = object()
+REGISTER_EXACT_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_registry_rebind_phase25.py :: def register_exact
+REBUILD_GENERATE_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_rebuild_service_phase25.py :: dataset.action_generate()
+REBUILD_VALIDATE_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_rebuild_service_phase25.py :: dataset.action_validate_dataset()
+E4_RESERVED_REGISTER_COLLISION: PASS — FAIL: Odoo ORM reserved _register helper name forbidden: demo_quick_transaction_phase25e4.py
+E4_REGISTRY_HELPER_LOSS: PASS — FAIL: E4 exact registry helper contract missing
+E4_CONTRACT_VERSION_DRIFT: PASS — FAIL: Frozen/final contract missing: models/demo_quick_transaction_phase25e4.py :: PHASE25E4_CONTRACT_VERSION="2026.09.09.27E4"
+E4_BUCKET_LOSS: PASS — FAIL: E4 cardinality drift: trip_vals=1
+E4_FUEL_OWNER_VALIDATE_LOSS: PASS — FAIL: E4 Fuel #2 must use owner action_validate
+E4_RESET_OWNER_LOSS: PASS — FAIL: E4 Fuel/Fluid public Reset-to-Draft contract lost
+E4_TIRE_MOVE_GUARD_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_quick_transaction_reset_phase25e4.py :: fleetone.tire.move
+E5_CONTRACT_VERSION_DRIFT: PASS — FAIL: Frozen/final contract missing: models/demo_quick_composite_phase25e5.py :: PHASE25E5_CONTRACT_VERSION="2026.09.09.30E5"
+E5_FUEL_DRIVER_MODEL_DRIFT: PASS — FAIL: Quick Fuel Ticket must receive the HR Employee anchor, not fleetone.driver ID
+E5_QUICK_ACTOR_BRIDGE_GUARD_LOSS: PASS — FAIL: E5 Quick actor bridge guard missing
+SOURCE_COMPAT_FUEL_DRIVER_RELATION_LOSS: PASS — FAIL: Source Compatibility must preflight Fuel Ticket driver_id as hr.employee
+QUICK_FUEL_MANUAL_TANK_PATH_REINTRODUCED: PASS — FAIL: Quick Fuel must use the source-supported external-vendor path to remain tank-side-effect-free and fully resettable
+QUICK_FUEL_EXTERNAL_COST_LOSS: PASS — FAIL: Quick external-vendor Fuel payload must provide deterministic external unit cost
+QUICK_FUEL_METER_POLICY_DRIFT: PASS — FAIL: Quick Fuel Type must explicitly disable meter requirement for the reset-safe external-vendor smoke path
+QUICK_FUEL_COMPANY_METER_POLICY_DRIFT: PASS — FAIL: Reusable Quick Foundation must explicitly disable the Demo Company Fuel meter requirement
+SOURCE_COMPAT_FUEL_COMPANY_POLICY_FIELD_LOSS: PASS — FAIL: Source Compatibility must preflight the Demo Company Fuel meter-policy field
+SOURCE_COMPAT_FUEL_EXTERNAL_VENDOR_SELECTION_LOSS: PASS — FAIL: Source Compatibility must verify external_vendor remains a valid Fuel Ticket source_kind
+QUICK_FLUID_TYPE_METER_POLICY_DRIFT: PASS — FAIL: Quick Fluid Type must explicitly use the external/no-meter smoke contract
+QUICK_FLUID_COMPANY_METER_POLICY_DRIFT: PASS — FAIL: Reusable Quick Foundation must explicitly disable the Demo Company Fluid meter requirement
+QUICK_FLUID_MASTER_MODE_DRIFT: PASS — FAIL: Quick Fluid Type must explicitly use the external/no-meter smoke contract
+QUICK_FLUID_TICKET_MODE_DRIFT: PASS — FAIL: Quick Fluid must use the source-supported external/non-stock path
+SOURCE_COMPAT_FLUID_COMPANY_POLICY_FIELD_LOSS: PASS — FAIL: invalid syntax (demo_compatibility_service.py, line 15)
+NEGATIVE_FAILURE_CLASSES_SLICE: 50
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+
+
+### SLICE 50:100
+
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 50:100 of 191
+SOURCE_COMPAT_FLUID_EXTERNAL_SELECTION_LOSS: PASS — FAIL: Source Compatibility must verify external remains a valid Fluid Ticket inventory_mode
+QUICK_SUPPLIES_INTERNAL_CONSUMPTION_REINTRODUCED: PASS — FAIL: Quick Supplies must use the resolved Inventory/Loss location
+QUICK_SUPPLIES_OWNER_FALLBACK_RESOLVER_LOSS: PASS — FAIL: Quick Supplies owner-equivalent Consumption Location resolver missing
+QUICK_SUPPLIES_COMPANY_CONFIG_PRECEDENCE_LOSS: PASS — FAIL: Quick Supplies resolver must honor company-configured Consumption Location first
+QUICK_SUPPLIES_OPTIONAL_XMLID_STRICT_REINTRODUCED: PASS — FAIL: Quick Supplies resolver must treat stock.stock_location_inventory as optional
+QUICK_SUPPLIES_FALLBACK_SEARCH_LOSS: PASS — FAIL: Quick Supplies resolver must provide active Inventory/Loss fallback search
+SOURCE_COMPAT_SUPPLIES_LOCATION_FIELD_LOSS: PASS — FAIL: Source Compatibility must preflight Stock Location semantic fields for Quick Supplies
+SOURCE_COMPAT_SUPPLIES_COMPANY_FIELD_LOSS: PASS — FAIL: Source Compatibility must preflight FleetOne Supplies company consumption-location field
+SOURCE_COMPAT_SUPPLIES_OPTIONAL_XMLID_HARD_GATE_REINTRODUCED: PASS — FAIL: Source Compatibility must not hard-require optional stock.stock_location_inventory
+QUICK_PURCHASE_LEGACY_UOM_FIELD_REINTRODUCED: PASS — FAIL: Quick Purchase line must use Odoo 19 purchase.order.line.product_uom_id
+QUICK_TIRE_MUTABLE_SEQUENCE_REINTRODUCED: PASS — FAIL: Quick Tire payload must not depend on mutable fleetone.tire.code sequence
+QUICK_FUEL_DETERMINISTIC_IDENTITY_LOSS: PASS — FAIL: Quick Fuel Ticket must provide deterministic identity and avoid mutable production sequence dependency
+E4_BUCKET_FIELD_CLOSURE_LOSS: PASS — FAIL: E4 complete Quick bucket model/field closure contract missing
+E4_DETERMINISTIC_IDENTITY_GATE_LOSS: PASS — FAIL: E4 deterministic identity contract missing
+E4_UNKNOWN_FIELD_GATE_LOSS: PASS — FAIL: E4 must reject unknown Quick payload fields before record creation
+SOURCE_COMPAT_QUICK_CLOSURE_LOSS: PASS — FAIL: Source Compatibility must consume the complete E4 Quick source-contract closure
+SOURCE_COMPAT_PURCHASE_UOM_FIELD_LOSS: PASS — FAIL: Source Compatibility must preflight exact Odoo 19 Purchase Order Line field contract
+QUICK_USER_RELATION_SEMANTIC_MAP_LOSS: PASS — FAIL: Quick user relationship semantic contract map missing
+QUICK_USER_IMPLIED_ROLE_CHECK_LOSS: PASS — FAIL: Quick user role semantics must honor implied Odoo groups
+QUICK_PM_HIDDEN_RESPONSIBLE_DEFAULT_REINTRODUCED: PASS — FAIL: Quick PM must explicitly disable hidden responsible-user default dependence
+SOURCE_COMPAT_READY_OWNERSHIP_LOSS: PASS — FAIL: Source Compatibility must not mutate Dataset lifecycle/readiness state; Ready is owned by Validate Dataset
+SOURCE_COMPAT_TICKLER_ROLE_VERSION_GATE_LOSS: PASS — FAIL: Source Compatibility must require Tickler 19.0.2.0.3 owner-delete ACL closure
+QUICK_PROTECTED_CHILD_RELATION_CLOSURE_LOSS: PASS — FAIL: Quick protected-child relation family must remain exact 6/6
+QUICK_PROTECTED_CHILD_SOURCE_PREFLIGHT_LOSS: PASS — FAIL: Protected-child source/ACL contract missing or not narrow
+QUICK_RESET_PARENT_UNLINK_ACCESS_PREFLIGHT_LOSS: PASS — FAIL: Fixed-adapter current-user unlink access probes missing
+QUICK_TICKLER_CHILD_UNLINK_ACCESS_PREFLIGHT_LOSS: PASS — FAIL: Tickler owner explicit child ORM-unlink ACL preflight missing
+SOURCE_COMPAT_PROTECTED_CHILD_DELETE_ACCESS_CLOSURE_LOSS: PASS — FAIL: Source Compatibility must consume the full protected-child source/ACL closure
+DETERMINISTIC_IDENTITY_SERVICE_IMPORT_LOSS: PASS — FAIL: Model modules not imported by models/__init__.py: ['demo_deterministic_identity']
+DETERMINISTIC_IDENTITY_SERVICE_MODEL_LOSS: PASS — FAIL: fleetone.demo.deterministic.identity AbstractModel contract missing
+QUICK_TRANSFER_DETERMINISTIC_IDENTITY_LOSS: PASS — FAIL: Quick Inventory Transfer must provide deterministic identity and avoid mutable production sequence dependency
+QUICK_SUPPLIES_DETERMINISTIC_IDENTITY_LOSS: PASS — FAIL: Quick Supplies Transaction must provide deterministic identity and avoid mutable production sequence dependency
+QUICK_PURCHASE_ORDER_DETERMINISTIC_IDENTITY_LOSS: PASS — FAIL: Quick Purchase Order must provide deterministic identity and avoid mutable production sequence dependency
+QUICK_DETERMINISTIC_EXACT_VALUE_DRIFT: PASS — FAIL: Quick deterministic identity exact 11-bucket contract drift
+QUICK_INHERITED_SEQUENCE_HOOK_CONTRACT_DRIFT: PASS — FAIL: Transfer/Supplies inherited Inventory-document sequence-hook contract drift
+E4_DETERMINISTIC_EXACT_GATE_LOSS: PASS — FAIL: E4 must run the exact deterministic identity gate before owner creation
+SOURCE_COMPAT_DETERMINISTIC_IDENTITY_SERVICE_LOSS: PASS — FAIL: Source Compatibility internal deterministic/acceptance service closure missing
+ODOO19_TREE: PASS — FAIL: mismatched tag: line 35, column 8
+ODOO19_RES_GROUP_CATEGORY_ID: PASS — FAIL: Odoo19 res.groups category_id forbidden: group_demo_viewer
+PREDECESSOR_ROLE_ESCALATION: PASS — FAIL: Phase22 forbids Demo Manager predecessor-role escalation: fleetone_tool.group_fleetone_tool_manager
+GENERATION_LATCH_LOSS: PASS — FAIL: Safety parameter missing: fleetone_demo.allow_generation
+DESTRUCTIVE_LATCH_LOSS: PASS — FAIL: Safety parameter missing: fleetone_demo.allow_destructive_actions
+ODOO19_IR_UI_MENU_LEGACY_GROUPS_ID: PASS — FAIL: Odoo 19 ir.ui.menu invalid groups_id field: views/demo_menu.xml#menu_fleetone_demo
+ODOO19_IR_UI_MENU_RUNTIME_TEST_FIELD_DRIFT: PASS — FAIL: Prepared Odoo menu runtime test must use ir.ui.menu.group_ids
+DEMO_MENU_SYSTEM_DISCOVERABILITY_LOSS: PASS — FAIL: FleetOne Demo root must be discoverable by System Administrator and Demo Viewer
+DEMO_MENU_ANCESTOR_INDEPENDENCE_LOSS: PASS — FAIL: FleetOne Demo root must be deterministically attached to canonical Administration & Integration
+DEMO_MENU_ROOT_ACTION_LOSS: PASS — FAIL: FleetOne Demo root must open the Demo Datasets Control Center
+DEMO_APPLICATION_ENTRY_LOSS: PASS — FAIL: fleetone_demo must be an explicit dedicated Odoo application/control-plane entry
+QUICK_RESET_ACTION_LOSS: PASS — FAIL: Dataset Reset action method missing
+QUICK_WORKFLOW_LABEL_LOSS: PASS — FAIL: Model-by-Model Control Center label missing: Reset Dataset
+DESTRUCTIVE_UI_AUTHORITY_BROADENED: PASS — FAIL: Reset Preview must remain explicit Demo Manager-only UI authority
+NEGATIVE_FAILURE_CLASSES_SLICE: 50
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+
+
+### SLICE 100:150
+
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 100:150 of 191
+FLEETONE_SETTINGS_CANONICAL_APP_ANCHOR_LOSS: PASS — FAIL: Demo Safety must be inserted inside canonical FleetOne Settings app
+DEMO_SETTINGS_SIBLING_APP_REINTRODUCED: PASS — FAIL: Sibling Demo Dataset Settings app is forbidden; use canonical FleetOne app
+DEMO_SAFETY_SYSTEM_ADMIN_SCOPE_LOSS: PASS — FAIL: Demo Safety Settings block must remain System Administrator-only
+GENERATION_LATCH_UI_FIELD_LOSS: PASS — FAIL: Demo Safety UI must expose both generation and destructive safety latches
+GENERATION_LATCH_EXPLICIT_WRITEBACK_LOSS: PASS — FAIL: Settings must explicitly persist the Demo Generation latch
+GENERATION_LATCH_READBACK_VERIFY_LOSS: PASS — FAIL: Settings must verify Demo Generation latch backend readback
+DEMO_SAFETY_BACKEND_READBACK_METHOD_LOSS: PASS — FAIL: Demo safety backend readback methods missing
+SOURCE_COMPAT_EMPTY_FAILED_RECOVERY_LOSS: PASS — FAIL: Source Compatibility must not mutate Dataset lifecycle/readiness state; Ready is owned by Validate Dataset
+PERMANENT_BANNER_CLARITY_LOSS: PASS — FAIL: Permanent safety banner must be explicitly distinguished from live failure status
+DEMO_CLOCK_IMPORT_LOSS: PASS — FAIL: Model modules not imported by models/__init__.py: ['demo_clock']
+DEMO_CLOCK_MODEL_CONTRACT_LOSS: PASS — FAIL: fleetone.demo.clock AbstractModel contract missing
+DEMO_CLOCK_METHOD_CONTRACT_LOSS: PASS — FAIL: fleetone.demo.clock.for_dataset contract missing
+DEMO_CLOCK_ENV_REBIND_LOSS: PASS — FAIL: FleetOneDemoClockValue.with_env contract missing
+DEMO_INTERNAL_PREFLIGHT_LOSS: PASS — FAIL: Source Compatibility self-preflight must require the complete Journey Engine runtime contract
+DEMO_COMPANY_SCOPE_IMPORT_LOSS: PASS — FAIL: Model modules not imported by models/__init__.py: ['demo_company_scope']
+DEMO_COMPANY_SCOPE_METHOD_LOSS: PASS — FAIL: fleetone.demo.company.scope.activate_for_generation contract missing
+DEMO_COMPANY_SCOPE_USER_ENROLLMENT_LOSS: PASS — FAIL: Demo company scope must explicitly enroll the current generation user
+DEMO_COMPANY_SCOPE_WITH_COMPANY_LOSS: PASS — FAIL: Demo company scope must establish Odoo with_company context
+DEMO_COMPANY_SCOPE_SUDO_BYPASS: PASS — FAIL: Demo company scope must use a normal res.users record, not env.user sudo semantics
+QUICK_COMPANY_SCOPE_PROPAGATION_LOSS: PASS — FAIL: Quick profile must hand frozen E5 a Demo-company-scoped environment
+ENTERPRISE_COMPANY_SCOPE_PROPAGATION_LOSS: PASS — FAIL: Enterprise profile must continue company-bound generation in controlled Demo-company scope
+PARTNER_AUTOCOMPLETE_IAP_FIREWALL_LOSS: PASS — FAIL: Demo Company create must suppress Odoo Partner Autocomplete IAP via install_demo context
+QUICK_ACCEPTANCE_REGISTRY_SHAPE_LOSS: PASS — FAIL: Quick acceptance registry cardinality drift
+QUICK_RESET_OWNER_ROLE_PREFLIGHT_LOSS: PASS — FAIL: Quick Reset owner-role closure missing
+QUICK_RESET_SEMANTIC_PREFLIGHT_LOSS: PASS — FAIL: Quick Reset Preview/Execute must share one owner-semantic contract
+QUICK_RESET_PREVIEW_BLOCKER_ACCUMULATION_LOSS: PASS — FAIL: Reset Preview must accumulate semantic owner blockers instead of stopping at the first row
+SOURCE_COMPAT_CURRENT_UNLINK_REINTRODUCED: PASS — FAIL: Source Compatibility must not execute current-operator reset/access probes
+SOURCE_COMPAT_CURRENT_ROLE_REINTRODUCED: PASS — FAIL: Source Compatibility must not execute current-operator reset/access probes
+SOURCE_COMPAT_DATASET_SCOPE_REINTRODUCED: PASS — FAIL: Source Compatibility must not depend on Dataset company runtime scope
+SOURCE_COMPAT_OWNER_ACCESS_PROBE_REINTRODUCED: PASS — FAIL: Source Compatibility must not execute current-operator reset/access probes
+QUICK_RUNTIME_AUTHORITY_SPLIT_LOSS: PASS — FAIL: Runtime reset authority must remain explicit in Quick acceptance, outside Source Compatibility
+VALIDATE_COMPANY_SCOPE_CLOSURE_LOSS: PASS — FAIL: Validate Quick must run inside the Demo Company scope
+RESET_PREVIEW_COMPANY_SCOPE_CLOSURE_LOSS: PASS — FAIL: Reset Preview company/registry/role closure missing
+RESET_EXECUTION_COMPANY_SCOPE_CLOSURE_LOSS: PASS — FAIL: Reset/Verify must remain Demo-Company scoped
+REBUILD_COMPANY_SCOPE_CLOSURE_LOSS: PASS — FAIL: Rebuild company-scope/deterministic-rebind closure missing
+QUICK_REBUILD_BINDING_REVISION_LOSS: PASS — FAIL: Rebuild company-scope/deterministic-rebind closure missing
+QUICK_PURCHASE_LINE_SIDE_EFFECT_CLASSIFICATION_LOSS: PASS — FAIL: Purchase Order Line must remain side-effect-owned/cascade-resettable in Quick acceptance
+QUICK_PURCHASE_LINE_DELETE_STRATEGY_LOSS: PASS — FAIL: Purchase Order Line must remain side-effect-owned/cascade-resettable in Quick acceptance
+QUICK_SIDE_EFFECT_PROVENANCE_GATE_LOSS: PASS — FAIL: Quick side-effect provenance closure missing
+QUICK_DIRECT_REGENERATE_GUARD_LOSS: PASS — FAIL: Dataset Generate must reject active/generated/ready Quick payloads before DOMAIN_PAYLOAD
+QUICK_CROSS_DATASET_ACTIVE_GUARD_LOSS: PASS — FAIL: Quick direct re-generation/cross-Dataset collision guard missing
+VALIDATION_HUMAN_EVIDENCE_ACTION_LOSS: PASS — FAIL: Validate Dataset must open current human-readable evidence instead of returning custom web-action properties
+VALIDATION_CURRENT_TOKEN_DOMAIN_LOSS: PASS — FAIL: Validate Dataset evidence action must pin the exact token returned by the current validation run
+VALIDATION_FAILURE_SUMMARY_PROJECTION_LOSS: PASS — FAIL: Validation failure summary/evidence projection missing
+QUICK_POST_RESET_TERMINAL_SHAPE_LOSS: PASS — FAIL: list index out of range
+QUICK_REBUILD_DUAL_START_MODE_LOSS: PASS — FAIL: Quick Rebuild dual-start preview contract missing
+REBUILD_PREVIEW_POST_RESET_HANDOFF_LOSS: PASS — FAIL: Rebuild Preview must accept the exact clean Reset terminal shape
+RESET_REBUILD_FINGERPRINT_BINDING_REVISION_LOSS: PASS — FAIL: Reset/Rebuild Preview fingerprint must bind registry lifecycle state and binding revision
+QUICK_CLEAN_RESET_REBUILD_NOOP_VERIFY_LOSS: PASS — FAIL: Rebuild must verify—not destructively reset again—when explicit Quick Reset already completed
+RESET_PREVIEW_FOUNDATION_PRESCOPE_REGRESSION: PASS — FAIL: Reset Preview must establish Dataset company scope before Foundation ownership proof
+NEGATIVE_FAILURE_CLASSES_SLICE: 50
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+
+
+### SLICE 150:191
+
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 150:191 of 191
+RESET_EXECUTION_FOUNDATION_PRESCOPE_REGRESSION: PASS — FAIL: Reset execution must establish Dataset company scope before Foundation ownership proof
+REBUILD_FOUNDATION_PRESCOPE_REGRESSION: PASS — FAIL: Rebuild must establish Dataset company scope before Foundation ownership proof
+DATASET_DUAL_COMPANY_CONTEXT_LOSS: PASS — FAIL: Dataset acceptance scope must explicitly carry Demo + control companies
+RESET_PREVIEW_REAL_MATERIALIZATION_LOSS: PASS — FAIL: Reset Preview button must materialize a real scoped Preview before opening the modal
+RESET_REBUILD_RPC_CONTEXT_LOSS: PASS — FAIL: Reset/Rebuild modal and return actions must preserve Dataset company context across RPCs
+CONFIRMATION_SCOPED_FALLBACK_LOSS: PASS — FAIL: Confirmation wizard fallback must rebuild Preview only after Dataset company scoping
+QUICK_WORKSHOP_FOUNDATION_ANCHOR_LOSS: PASS — FAIL: Quick Workshop reusable Foundation anchor contract missing
+QUICK_WORKSHOP_LOCATION_OWNED_REINTRODUCED: PASS — FAIL: Quick Workshop Site must consume the reusable Foundation Workshop Location
+QUICK_WORKSHOP_RESET_ADAPTER_REINTRODUCED: PASS — FAIL: Non-deletable FleetOne Location must not have a Quick direct-unlink adapter
+QUICK_WORKSHOP_ACCEPTANCE_SLOT_REINTRODUCED: PASS — FAIL: Non-deletable FleetOne Location must not be reintroduced into the Quick owned acceptance map
+V29_WORKSHOP_REGISTRY_MIGRATION_LOSS: PASS — FAIL: v29 Workshop ownership-truth migration contract missing
+V30_WORKSHOP_MIGRATION_ENTRYPOINT_LOSS: PASS — FAIL: v30 post-migrate must invoke Workshop Foundation ownership-truth adoption
+V30_WORKSHOP_MIGRATION_BUSINESS_UNLINK_BYPASS: PASS — FAIL: v30 ownership-truth migration must not delete FleetOne business records
+QUICK_CLEAN_RESET_FOUNDATION_REFERENCE_GATE_LOSS: PASS — FAIL: Quick clean-reset shape must preserve exact Foundation reference cardinality/identity
+QUICK_RESET_ROOT_SOURCE_CAPABILITY_GATE_LOSS: PASS — FAIL: Source Compatibility must preflight invariant Quick reset-root unlink capability
+QUICK_PURCHASE_CANCEL_BEFORE_UNLINK_LOSS: PASS — FAIL: Quick Purchase reset must invoke owner button_cancel before exact unlink
+PURCHASE_ORDER_CANCEL_METHOD_PREFLIGHT_LOSS: PASS — FAIL: Source Compatibility must preflight Purchase Order button_cancel owner method
+QUICK_PURCHASE_WRITE_AUTHORITY_PREFLIGHT_LOSS: PASS — FAIL: Quick Purchase runtime readiness must preflight write authority before owner cancellation
+QUICK_PURCHASE_CANCELLED_STATE_VERIFY_LOSS: PASS — FAIL: Quick Purchase reset must verify Cancelled state before unlink
+RESET_PREVIEW_OWNER_CANCEL_SELECTION_LOSS: PASS — FAIL: Reset Preview planned_action Selection incomplete: ['owner_cancel_then_unlink']
+RESET_PREVIEW_PLANNED_ACTION_RUNTIME_GUARD_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_reset_preview_terminal_phase25.py :: self._assert_planned_action_contract(specs)
+RESET_PREVIEW_PRODUCER_SELECTION_DRIFT: PASS — FAIL: Reset Preview producer emits unregistered planned_action values: ['owner_cancel_then_delete']
+ENTERPRISE_QUICK_CONTEXT_DATASET_BOOTSTRAP_LOSS: PASS — FAIL: Enterprise Quick-reuse context must use Dataset-aware Foundation bootstrap and Enterprise support-master resolution
+ENTERPRISE_SUPPORT_MASTER_CONTRACT_LOSS: PASS — FAIL: Enterprise Quick-reuse context must use Dataset-aware Foundation bootstrap and Enterprise support-master resolution
+ENTERPRISE_SHARED_GROUP_SLICE_LOSS: PASS — FAIL: Enterprise shared Quick aggregate domains must execute bounded domain slices instead of replaying whole aggregates
+ENTERPRISE_SUPPLIES_SLICE_LOSS: PASS — FAIL: Supplies Enterprise exact alias registry mapping drift
+ENTERPRISE_SLICE_RECONCILE_METHOD_LOSS: PASS — FAIL: Enterprise legacy semantic reconciliation must be owner-proven and bounded
+ENTERPRISE_SLICE_RECONCILE_PROVENANCE_LOSS: PASS — FAIL: Enterprise legacy semantic reconciliation must be owner-proven and bounded
+ENTERPRISE_SUPPLIES_RECONCILE_FIELD_POLICY_LOSS: PASS — FAIL: Supplies legacy semantic drift must reconcile only owner-safe Draft business inputs
+ENTERPRISE_SLICE_SUDO_MUTATION_REINTRODUCED: PASS — FAIL: Legacy reconciliation must mutate through normal owner authority and public lifecycle actions
+ENTERPRISE_OWNER_LIFECYCLE_RECONCILE_LOSS: PASS — FAIL: Legacy reconciliation must mutate through normal owner authority and public lifecycle actions
+ENTERPRISE_FOREIGN_QUICK_VALIDATOR_LOSS: PASS — FAIL: Enterprise split-domain migration must validate active foreign Quick ownership against its source Dataset payload and adopt it reference-only
+ENTERPRISE_FOREIGN_QUICK_SOURCE_PAYLOAD_LOSS: PASS — FAIL: Enterprise split-domain migration must validate active foreign Quick ownership against its source Dataset payload and adopt it reference-only
+ENTERPRISE_FOREIGN_QUICK_PROFILE_GUARD_LOSS: PASS — FAIL: Enterprise split-domain migration must validate active foreign Quick ownership against its source Dataset payload and adopt it reference-only
+ENTERPRISE_ONE_TO_ONE_GROUP_SPEC_LOSS: PASS — FAIL: Enterprise one-to-one Quick-group reuse specification incomplete
+ENTERPRISE_ONE_TO_ONE_GROUP_ADOPTION_LOSS: PASS — FAIL: Enterprise one-to-one Quick group must validate source-owner payload and adopt reference-only
+ENTERPRISE_ONE_TO_ONE_COLLISION_GUARD_LOSS: PASS — FAIL: Enterprise one-to-one Quick group must block legacy collisions before owner create
+ENTERPRISE_ONE_TO_ONE_ALIAS_OWNER_COUNT_LOSS: PASS — FAIL: Enterprise one-to-one Quick-group exact owner evidence missing
+ENTERPRISE_ONE_TO_ONE_HEURISTIC_FALLTHROUGH: PASS — FAIL: One-to-one Quick-group domains must not bypass migration via broad owner heuristics
+ENTERPRISE_TIRE_BASELINE_STATE_LOSS: PASS — FAIL: Tire complete-group baseline contract missing
+CROSS_DATASET_REFERENCE_RESET_GUARD_LOSS: PASS — FAIL: Reset Preview must block deletion of an owned target referenced by another active Demo Dataset
+NEGATIVE_FAILURE_CLASSES_SLICE: 41
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+
+

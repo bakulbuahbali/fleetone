@@ -111,3 +111,4 @@
         <field name="groups" eval="[(4, ref('fleetone_component.group_fleetone_component_user'))]"/>
     </record>
 </odoo>
+

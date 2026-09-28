@@ -56,3 +56,4 @@ class FleetOneRepairUpdateLog(models.Model):
         self.ensure_one()
         require_repair_viewer(self.env)
         return {"type": "ir.actions.act_window", "res_model": "fleetone.repair.order", "res_id": self.repair_order_id.id, "view_mode": "form"}
+

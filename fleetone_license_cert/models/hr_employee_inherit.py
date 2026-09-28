@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # Part of FleetOne (Odoo 19 CE). See LICENSE file for full copyright and licensing details.
 
@@ -426,4 +425,5 @@ class HrEmployee(models.Model):
                 employee.driver_certification_ids.write(certification_vals)
 
         return True
+
 

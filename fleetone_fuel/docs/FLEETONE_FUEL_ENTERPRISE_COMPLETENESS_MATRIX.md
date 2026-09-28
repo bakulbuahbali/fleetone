@@ -1,3 +1,4 @@
+
 # FleetOne Fuel — Enterprise Completeness Matrix
 
 | Area | Status | Evidence |
@@ -27,3 +28,4 @@
 | Source/static validation | SOURCE_READY_FOR_RUNTIME | deterministic validator + AST/XML/CSV/compile checks |
 | Windows Odoo install | RUNTIME_NOT_EXECUTED | must be run by user |
 | Odoo tagged tests | RUNTIME_NOT_EXECUTED | must be run by user |
+

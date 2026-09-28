@@ -1,3 +1,4 @@
+
 # FleetOne Tire — Predecessor Integration Contract
 
 - `fleet.vehicle` is the only Unit master. Tire adds mounted Tire navigation; it never creates `fleetone.vehicle.master`.
@@ -8,3 +9,4 @@
 - `fleetone.vendor` remains Vendor authority. Flat and Retread posting append `fleetone.vendor.history` service events rather than building a second vendor-cost history engine.
 - `fleetone_inventory` explicitly deferred Tire inventory specialization to addon #19; Tire consumes that named-owner handoff without rewriting Inventory.
 - Addons #20+ are forbidden dependencies. Repair integration remains a downstream concern for `fleetone_repair` (#22); `fleetone_tire` exposes stable Tire APIs instead of reverse-depending on Repair.
+

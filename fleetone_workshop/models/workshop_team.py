@@ -74,3 +74,4 @@ class FleetOneWorkshopTeam(models.Model):
     def action_view_assignments(self):
         self.ensure_one()
         return {"type": "ir.actions.act_window", "name": _("Team Assignments"), "res_model": "fleetone.workshop.assignment", "view_mode": "list,calendar,form", "domain": [("team_id", "=", self.id)], "context": {"default_team_id": self.id}}
+

@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # File: models/res_config_settings.py
 # Target: Odoo 19 CE

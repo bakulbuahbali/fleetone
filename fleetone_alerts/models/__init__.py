@@ -17,3 +17,4 @@ from . import insurance_policy_inherit
 from . import contract_inherit
 from . import repair_order_inherit
 from . import res_config_settings
+

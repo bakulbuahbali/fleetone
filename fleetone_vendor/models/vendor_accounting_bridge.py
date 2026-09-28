@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Bridges FleetWise-style vendor references to Odoo accounting masters.
 
@@ -85,3 +86,4 @@ class FleetOneVendorAccountingBridge(models.Model):
         for rec in self:
             if rec.vendor_tax_code_id:
                 rec.tax_rate = rec.vendor_tax_code_id.default_tax_rate or 0.0
+

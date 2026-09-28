@@ -58,4 +58,3 @@ class TestDashboardCore(DashboardCase):
 
     def test_workspace_client_action_method(self):
         self.assertTrue(hasattr(self.executive, "action_open_dashboard"))
-

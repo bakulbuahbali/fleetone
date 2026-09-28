@@ -47,3 +47,4 @@ class FleetOneInventoryCase(TransactionCase):
             }
         )
         cls.part.action_activate()
+

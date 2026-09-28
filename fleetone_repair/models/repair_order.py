@@ -681,3 +681,4 @@ class FleetOneRepairOrder(models.Model):
                     summary=_("Review stale Repair Order %s") % rec.name,
                 )
         return True
+

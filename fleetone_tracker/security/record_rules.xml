@@ -43,3 +43,4 @@
         <field name="groups" eval="[(4, ref('fleetone_tracker.group_fleetone_tracker_viewer')), (4, ref('fleetone_tracker.group_fleetone_tracker_user'))]"/>
     </record>
 </odoo>
+

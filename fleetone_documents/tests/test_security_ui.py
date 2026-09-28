@@ -124,3 +124,4 @@ class TestFleetOneDocumentsSecurityUI(FleetOneDocumentsCommon):
         ):
             arch = self.env.ref(xmlid).arch_db
             self.assertIn("Document", arch)
+

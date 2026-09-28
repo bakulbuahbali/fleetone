@@ -21,3 +21,4 @@
 | Legacy `_sql_constraints` | REWRITE | Odoo 19 `models.Constraint`; final active Python contains zero `_sql_constraints` |
 
 `ORIGINAL_ACTIVE_FEATURE_LOSS: NONE` is a source-preservation statement, not a runtime-pass claim.
+

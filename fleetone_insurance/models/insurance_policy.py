@@ -621,3 +621,4 @@ class FleetOneInsurancePolicy(models.Model):
             policy._create_event("policy_expired", _("Policy expired automatically by scheduled review."))
             policy.vehicle_ids._sync_vehicle_summary()
         return True
+

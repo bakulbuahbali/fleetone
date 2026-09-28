@@ -81,3 +81,4 @@ class FleetOneInsurancePremium(models.Model):
         require_insurance_user(self.env)
         self.with_context(**internal_context()).write({"paid": False, "paid_date": False})
         return True
+

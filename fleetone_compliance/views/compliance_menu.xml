@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <odoo>
-  <menuitem id="menu_compliance_root" name="Compliance" parent="fleetone_base.menu_fleetone_root" sequence="340" groups="fleetone_compliance.group_fleetone_compliance_viewer"/>
+  <menuitem id="menu_compliance_root" name="Compliance" parent="fleetone_base.menu_fleetone_domain_compliance" sequence="340" groups="fleetone_compliance.group_fleetone_compliance_viewer"/>
   <menuitem id="menu_compliance_operations" name="Compliance Operations" parent="menu_compliance_root" sequence="10"/>
   <menuitem id="menu_compliance_governance" name="Governance &amp; Evidence" parent="menu_compliance_root" sequence="20"/>
   <menuitem id="menu_compliance_configuration" name="Configuration" parent="menu_compliance_root" sequence="90" groups="fleetone_compliance.group_fleetone_compliance_manager"/>
@@ -18,3 +18,4 @@
   <menuitem id="menu_compliance_checklists" name="Checklist Library" parent="menu_compliance_configuration" action="action_compliance_checklist" sequence="30"/>
   <menuitem id="menu_compliance_import_template" name="Import Requirement Template" parent="menu_compliance_configuration" action="action_import_compliance_template_wizard" sequence="40"/>
 </odoo>
+

@@ -30,3 +30,4 @@
 | `fleetone.document.reassign.wizard` | transient | ADD | Manager-only controlled reassignment with reason/chatter evidence. |
 | `fleetone.vehicle.picture` | persistent | KEEP_WITH_EXISTING_OWNER | `fleetone_vehicle` | Explicitly not redefined in #10; Unit Picture gallery remains #5 responsibility. |
 | Repair/Contract/Insurance/Compliance target engines | later domain | DEFER_WITH_CONTRACT | #22/#32/#33/#34 | #10 keeps classification/extension points only; no reverse dependency. |
+

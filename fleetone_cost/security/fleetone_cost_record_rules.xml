@@ -91,3 +91,4 @@
 <field name="groups" eval="[Command.link(ref('fleetone_cost.group_fleetone_cost_admin'))]"/>
 </record>
 </data></odoo>
+

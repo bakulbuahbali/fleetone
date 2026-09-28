@@ -20,3 +20,4 @@
 | Later Time Tracker integration | DEFER_WITH_CONTRACT | No #28 dependency; training helper detects later model dynamically. |
 
 `ORIGINAL_ACTIVE_FEATURE_LOSS: NONE` means every active business contract is implemented here or explicitly assigned to its published named owner. It does not claim later owner runtime completion.
+

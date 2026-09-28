@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 from odoo import fields
@@ -234,3 +235,4 @@ class TestFleetOneTireCore(TransactionCase):
         self.assertTrue(tire.mounted_slot_key)
         tire._apply_placement(False, self.spare_location, "dismount")
         self.assertFalse(tire.mounted_slot_key)
+

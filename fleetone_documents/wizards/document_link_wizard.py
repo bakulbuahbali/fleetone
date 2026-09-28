@@ -63,3 +63,4 @@ class FleetoneDocumentLinkWizard(models.TransientModel):
             "view_mode": "form",
             "target": "current",
         }
+

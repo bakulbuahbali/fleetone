@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_fleetone_inventory_root" name="Inventory" parent="fleetone_base.menu_fleetone_root" sequence="35" groups="fleetone_inventory.group_fleetone_inventory_viewer"/>
+    <menuitem id="menu_fleetone_inventory_root" name="Inventory" parent="fleetone_base.menu_fleetone_domain_tools" sequence="35" groups="fleetone_inventory.group_fleetone_inventory_viewer"/>
 
     <menuitem id="menu_fleetone_inventory_operations" name="Operations" parent="menu_fleetone_inventory_root" sequence="10" groups="fleetone_inventory.group_fleetone_inventory_user"/>
     <menuitem id="menu_fleetone_inventory_quick_receive" name="Quick Receive" parent="menu_fleetone_inventory_operations" action="action_fleetone_inventory_quick_receive" sequence="10" groups="fleetone_inventory.group_fleetone_inventory_user"/>
@@ -19,3 +19,4 @@
 
     <menuitem id="menu_fleetone_inventory_settings" name="Settings" parent="menu_fleetone_inventory_root" action="fleetone_base.action_fleetone_settings" sequence="90" groups="fleetone_inventory.group_fleetone_inventory_manager"/>
 </odoo>
+

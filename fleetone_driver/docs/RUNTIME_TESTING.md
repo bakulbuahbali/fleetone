@@ -1,3 +1,4 @@
+
 # FleetOne Driver — Runtime Testing
 
 This package is source/static validated only until it is actually installed in the user's Odoo 19 Community environment.
@@ -13,3 +14,4 @@ This package is source/static validated only until it is actually installed in t
 7. Perform upgrade and repeated upgrade/idempotency before freezing addon #7.
 
 A runtime defect should trigger a bounded root-cause repair only; it must not reopen architecture or start an unbounded Codex loop.
+

@@ -18,3 +18,4 @@
   smart buttons, body actions and One2many row actions.
 - Added QWeb reports, notice cron/activity, security, Hard Gate 0–15 docs,
   deterministic validators and prepared runtime tests.
+

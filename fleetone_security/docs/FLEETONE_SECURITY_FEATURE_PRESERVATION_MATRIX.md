@@ -1,3 +1,4 @@
+
 # FleetOne Security — Feature Preservation Matrix
 
 | Original capability | Corrected status | Evidence / treatment |
@@ -23,3 +24,4 @@
 | 2FA / password-reset / lock policy fields | PRESERVED_WITH_EXPLICIT_BOUNDARY | Metadata retained; no false claim that booleans replace Odoo authentication/session modules |
 
 `docs/FLEETONE_SECURITY_ORIGINAL_ACTIVE_INVENTORY.json` is the machine-readable fail-closed structural baseline.
+

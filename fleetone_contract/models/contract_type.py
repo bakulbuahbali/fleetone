@@ -89,3 +89,4 @@ class FleetOneContractType(models.Model):
             if self.env["fleetone.contract"].search_count([("contract_type_id", "=", record.id)]):
                 raise UserError(_("Referenced Contract Types cannot be deleted. Archive them instead."))
         return super().unlink()
+

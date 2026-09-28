@@ -200,3 +200,4 @@ class FleetOneCostCode(models.Model):
         )
         action["domain"] = [("cost_code_id", "=", self.id)]
         return action
+

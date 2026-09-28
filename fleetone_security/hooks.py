@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Installation compatibility hooks for FleetOne Security."""
 
@@ -26,3 +27,4 @@ def post_init_hook(env):
         ],
         update=False,
     )
+

@@ -53,3 +53,4 @@ class ResPartner(models.Model):
             ("compliance_state", "=", "non_compliant"),
         ]
         return action
+

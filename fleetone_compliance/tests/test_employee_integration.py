@@ -29,3 +29,4 @@ class TestComplianceEmployeeIntegration(ComplianceCase):
         finding = self.env['fleetone.compliance.violation'].create({'company_id': self.company.id, 'title': 'Employee Finding', 'task_id': self.employee_task.id, 'description': 'Employee compliance evidence requires correction.'})
         finding._onchange_task()
         self.assertEqual(finding.employee_id, self.employee)
+

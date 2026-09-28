@@ -1,3 +1,4 @@
+
 # FleetOne Tire — Enterprise Completeness Matrix
 
 | Dimension | Source/static status | Evidence | Runtime status |
@@ -28,3 +29,4 @@
 | Fresh Odoo 19 install | PENDING | user's Windows Odoo | NOT RUN |
 | Upgrade/idempotency | PENDING | user's Windows Odoo | NOT RUN |
 | Production ready | PENDING | requires runtime + acceptance | NOT CLAIMED |
+

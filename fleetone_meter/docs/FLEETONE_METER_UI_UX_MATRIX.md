@@ -19,3 +19,4 @@
 ## Odoo 19 search-view rule
 
 Every dedicated Meter search view uses attribute-free `<group>` containers. Legacy `<group expand="0" string="Group By">` patterns are forbidden by the static gate.
+

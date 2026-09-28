@@ -21,3 +21,4 @@ from . import res_partner_inherit
 from . import license_cert_inherit
 from . import license_inherit
 from . import res_config_settings
+

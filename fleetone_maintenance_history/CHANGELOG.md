@@ -47,3 +47,4 @@
 - Added user saved filters, quick review, bulk print, QWeb summary/detail reports, and reconciliation cron.
 - Added explicit Odoo 19 `models.Constraint` usage and no legacy `_sql_constraints`.
 - Added source validator, runtime tests, UI/UX matrix, parity matrix, completeness matrix, and hard-gate guardrail.
+

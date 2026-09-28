@@ -15,3 +15,4 @@ from . import res_company
 from . import res_config_settings
 from . import tracker_unit_inherit
 from . import tickler_package
+

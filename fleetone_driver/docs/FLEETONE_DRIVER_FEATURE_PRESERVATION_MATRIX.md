@@ -1,3 +1,4 @@
+
 # FleetOne Driver — Feature Preservation Matrix
 
 | Original capability | Original contract | Decision | Corrected evidence |
@@ -21,3 +22,4 @@
 | Mail thread helper | FleetOne mail-thread mixin | MOVE_TO_NAMED_OWNER | Already moved to `fleetone_base`; Driver consumes Base audit/mail foundation rather than duplicate. |
 
 `ORIGINAL_ACTIVE_FEATURE_LOSS: NONE` means every active source capability is either implemented in its canonical Driver scope or explicitly preserved for a named owner. It does **not** mean later owner addons are already runtime-complete.
+

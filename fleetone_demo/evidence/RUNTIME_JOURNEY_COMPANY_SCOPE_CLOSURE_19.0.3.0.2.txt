@@ -1,0 +1,38 @@
+
+
+FLEETONE_DEMO_RUNTIME_JOURNEY_COMPANY_SCOPE_CLOSURE
+VERSION: 19.0.3.0.2
+DATE: 2026-09-19
+USER_RUNTIME_BASELINE: 19.0.3.0.1
+
+PROVEN RUNTIME EVIDENCE
+- Validate Source Contract HTTP 200.
+- Reconcile Existing Dataset HTTP 200.
+- Odoo record-rule log between those calls:
+  Access Denied by record rules for operation: read on record ids: [15], uid: 2, model: stock.warehouse
+- User-visible reconciliation result:
+  1/15 journeys validated PASS. Next: Reusable Quick Foundation [BLOCKED].
+
+DEFECT FAMILY
+- Journey reconciliation validated the reusable Foundation in incidental web-client company context.
+- The Foundation includes retained stock.warehouse evidence owned by the Demo Company.
+- Validate/Reset/Rebuild already used the explicit Demo + control company Dataset scope; Journey reconciliation/execution was the outlier.
+
+CLOSURE
+- Reconcile Existing Dataset delegates into fleetone.demo.company.scope.activate_for_dataset() when demo_company_id exists.
+- Execute Journey delegates into the same Dataset scope before owner/Foundation validation.
+- Source Compatibility remains pure and does not require Dataset business scope.
+- No sudo owner bypass, ACL broadening, or reconciliation-time company enrollment.
+- Scope failures are persisted as Journey BLOCK evidence with model/business-key/operation/company/dependency/exception diagnostics.
+- Reconciliation notification includes the first non-PASS diagnostic.
+- Resolved rows clear stale failure evidence.
+
+STATIC ACCEPTANCE
+- Source/static validator: PASS.
+- Model-by-Model validator: PASS.
+- Model-by-Model negative guardrail: 15/15 PASS.
+- N7 deterministic menu reconciliation: PASS.
+- N7 negative guardrail: 5/5 PASS.
+- Windows Odoo runtime for 19.0.3.0.2: NOT_RUN.
+
+

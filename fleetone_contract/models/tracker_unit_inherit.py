@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # Part of FleetOne (Odoo 19 CE). See LICENSE file for full copyright and licensing details.
 
@@ -74,3 +73,4 @@ class FleetoneTrackerUnit(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+

@@ -5,7 +5,7 @@
     <field name="url">/fleetone/mobile/app</field>
     <field name="target">self</field>
   </record>
-  <menuitem id="menu_fleetone_mobile_root" name="Mobile Operations" parent="fleetone_base.menu_fleetone_root" sequence="390" groups="fleetone_mobile.group_fleetone_mobile_user"/>
+  <menuitem id="menu_fleetone_mobile_root" name="Mobile" parent="fleetone_base.menu_fleetone_admin_mobile" sequence="390" groups="fleetone_mobile.group_fleetone_mobile_user"/>
   <menuitem id="menu_mobile_pwa" name="Open Mobile App" parent="menu_fleetone_mobile_root" action="action_mobile_pwa" sequence="5"/>
   <menuitem id="menu_mobile_devices" name="Trusted Devices" parent="menu_fleetone_mobile_root" action="action_mobile_device" sequence="10"/>
   <menuitem id="menu_mobile_sessions" name="Sessions" parent="menu_fleetone_mobile_root" action="action_mobile_session" sequence="20" groups="fleetone_mobile.group_fleetone_mobile_supervisor,fleetone_mobile.group_fleetone_mobile_auditor"/>

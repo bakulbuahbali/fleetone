@@ -7,3 +7,4 @@
   <record id="view_reporting_kpi_snapshot_graph" model="ir.ui.view"><field name="name">fleetone.reporting.kpi.snapshot.graph</field><field name="model">fleetone.reporting.kpi.snapshot</field><field name="arch" type="xml"><graph string="KPI Trend" type="line"><field name="snapshot_date" interval="day"/><field name="value" type="measure"/><field name="target_value" type="measure"/></graph></field></record>
   <record id="action_reporting_kpi_snapshot" model="ir.actions.act_window"><field name="name">KPI Snapshots</field><field name="res_model">fleetone.reporting.kpi.snapshot</field><field name="view_mode">list,form,pivot,graph</field><field name="search_view_id" ref="view_reporting_kpi_snapshot_search"/></record>
 </odoo>
+

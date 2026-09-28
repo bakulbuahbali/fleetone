@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Preserved Tracker Rate reporting bridge, hardened for idempotent rebuilds."""
 
@@ -185,3 +186,4 @@ class FleetoneTrackerRateReportBridge(models.Model):
             ("location_id", "=", self.location_id.id if self.location_id else False),
         ]
         return action
+

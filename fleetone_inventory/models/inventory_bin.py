@@ -112,3 +112,4 @@ class FleetOneInventoryBin(models.Model):
             "domain": [("bin_id", "=", self.id)],
             "context": {"default_bin_id": self.id, "default_location_id": self.location_id.id},
         }
+

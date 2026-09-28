@@ -14,3 +14,4 @@ When asked to repair this addon, Codex must:
 8. stop and report evidence if the same class still fails.
 
 Forbidden shortcuts: deleting the failing view/model/test, weakening ACLs, bypassing company rules, commenting out a report, removing source hooks, or replacing a real workflow with a mock just to make installation pass.
+

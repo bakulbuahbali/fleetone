@@ -58,3 +58,4 @@ class FleetOneAlertRunRulesWizard(models.TransientModel):
                 ("state", "in", ("open", "acknowledged")),
             ],
         }
+

@@ -5,3 +5,4 @@
 def post_init_hook(env):
     """Create Tracker Master rows for FleetOne-managed units that predate addon #11."""
     env["fleetone.tracker.unit"].sudo().action_sync_missing_from_vehicle_master()
+

@@ -1,0 +1,40 @@
+
+
+FLEETONE_DEMO_RUNTIME_ENTERPRISE_FOUNDATION_ADOPTION_CLOSURE
+VERSION: 19.0.3.0.6
+CATALOG: 2026.09.21.MBM2
+RUNTIME_EVIDENCE_DATE: 2026-09-21
+
+PROVEN USER RUNTIME EVIDENCE
+- Quick profile previously reached Validate Dataset PASS and Generate Full 15/15 PASS.
+- Full Enterprise Source Contract and Reconcile completed as controlled HTTP 200 actions.
+- Full Enterprise enterprise.company attempted INSERT of canonical Company:
+  PT Nusantara Logistics Demo / office@example.invalid / 000-DEMO-NLD-100.
+- PostgreSQL rejected the second Company through res_company_name_uniq because that canonical Company already exists.
+
+ROOT CONTRACT FAMILY
+The runtime-proven Quick reusable Foundation intentionally retains the canonical Demo Company and several master identities across Reset/Rebuild. Full Enterprise described the same fictional enterprise but its baseline producer independently attempted to create overlapping masters. Company was merely the first database uniqueness constraint to expose the family.
+
+19.0.3.0.6 CLOSURE
+- Full Enterprise resolves exactly one reusable Foundation by canonical Foundation code.
+- Foundation state, company binding and complete anchor fingerprint are validated before adoption.
+- Dataset is bound to the same Foundation using the established Foundation reference service.
+- Overlapping masters are ADOPTED as reference_only / REFERENCE_ONLY evidence:
+  Company; Customer East; Yard; Customer East site; DemoMotors; Hauler 300;
+  Driver A partner/employee/driver/activation; Hero A.
+- Enterprise logical keys remain separate and traceable while the underlying business record is reused.
+- Created metrics count only genuinely new records; adopted records remain Created=0.
+- A Company-name collision without validated Foundation provenance is not guessed/adopted; generation fails closed with an explicit provenance diagnostic before INSERT.
+- Existing 51-Journey progress and Catalog 2026.09.21.MBM2 are preserved.
+- Quick generation, Foundation ownership, Reset/Rebuild preservation, email safety and official FleetOne #1-#40 scope are unchanged.
+
+EXPECTED FIRST ENTERPRISE MASTER BAND WHEN STARTING FROM THE PROVEN FOUNDATION
+- Demo Company: expected 1; create 0; adopt 1.
+- Partners: expected 8; create 7; adopt 1.
+- Locations: expected 7; create 5; adopt 2.
+- Vehicle Models aggregate: expected 5; create 3; adopt 2.
+- People/Drivers aggregate: expected 24; create 20; adopt 4.
+- Hero Units: expected 6; create 5; adopt 1.
+These counts are source-contract expectations; Windows Odoo runtime acceptance remains NOT_RUN for 19.0.3.0.6.
+
+

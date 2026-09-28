@@ -49,3 +49,4 @@
     <field name="groups" eval="[(4, ref('fleetone_tire.group_fleetone_tire_viewer'))]"/>
   </record>
 </odoo>
+

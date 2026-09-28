@@ -126,3 +126,4 @@ class FleetVehicleTrackerDeviceBridge(models.Model):
             "res_id": self.fleetone_tracker_device_id.id,
             "target": "current",
         }
+

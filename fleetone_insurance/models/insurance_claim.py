@@ -407,3 +407,4 @@ class FleetOneInsuranceClaim(models.Model):
     def action_print_claim(self):
         self.ensure_one(); require_insurance_viewer(self.env)
         return self.env.ref("fleetone_insurance.action_report_insurance_claim").report_action(self)
+

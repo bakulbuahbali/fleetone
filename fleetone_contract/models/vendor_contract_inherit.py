@@ -56,3 +56,4 @@ class FleetOneVendorContract(models.Model):
         if not self.master_contract_id:
             return False
         return {"type": "ir.actions.act_window", "name": _("Enterprise Contract"), "res_model": "fleetone.contract", "res_id": self.master_contract_id.id, "view_mode": "form", "target": "current"}
+

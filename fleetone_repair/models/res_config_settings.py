@@ -22,3 +22,4 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.fleetone_default_inventory_location_id",
         readonly=False,
     )
+

@@ -102,3 +102,4 @@ UI invisibility is never the security boundary.
 importing Odoo. Prepared Odoo tests are included, but this package is not called
 runtime-valid until it is installed/upgraded and its tests execute on the user's actual
 Windows Odoo 19 environment.
+

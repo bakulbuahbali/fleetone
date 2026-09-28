@@ -1,3 +1,4 @@
+
 # FleetOne Vehicle Enterprise Completeness Matrix
 
 | Gate | Source/static status | Runtime status |
@@ -22,3 +23,4 @@
 | Windows Odoo acceptance | NOT RUN | PENDING |
 
 Static PASS is intentionally not treated as enterprise completion.
+

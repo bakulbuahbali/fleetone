@@ -36,3 +36,4 @@ Source success is not a runtime/frozen/production claim.
 
 Under Hard Gate 14, any runtime defect must be root-caused first. A repair cycle may change
 only the proven defect class and may not simplify functionality/security to obtain a green install.
+

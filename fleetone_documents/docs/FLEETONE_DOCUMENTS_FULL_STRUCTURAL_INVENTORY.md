@@ -177,3 +177,4 @@ The inventory describes source structure only. Runtime model registration remain
 ## Final corrected source count
 
 The source/static-ready corrected addon contains **85 files**. Digit-prefixed backup/history files, `.ssh` repair artifacts, bytecode and `__pycache__` are excluded from production packaging. Runtime acceptance remains separate.
+

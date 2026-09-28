@@ -68,3 +68,4 @@ class FleetOneTicklerPretripWizard(models.TransientModel):
         }
 
 
+

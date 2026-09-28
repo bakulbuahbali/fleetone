@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <menuitem id="menu_fleetone_reporting_root" name="Reporting" parent="fleetone_base.menu_fleetone_root" sequence="360" groups="fleetone_reporting.group_fleetone_reporting_viewer"/>
+  <menuitem id="menu_fleetone_reporting_root" name="Enterprise Reports" parent="fleetone_base.menu_fleetone_domain_analytics" sequence="360" groups="fleetone_reporting.group_fleetone_reporting_viewer"/>
   <menuitem id="menu_fleetone_reporting_workspace" name="Reporting Workspace" parent="menu_fleetone_reporting_root" sequence="10"/>
   <menuitem id="menu_fleetone_reporting_run_new" name="Run Report" parent="menu_fleetone_reporting_workspace" action="action_reporting_run_wizard" sequence="10" groups="fleetone_reporting.group_fleetone_reporting_analyst"/>
   <menuitem id="menu_fleetone_reporting_runs" name="Report Runs" parent="menu_fleetone_reporting_workspace" action="action_reporting_run" sequence="20"/>
@@ -20,3 +20,4 @@
   <menuitem id="menu_fleetone_reporting_schedules" name="Schedules" parent="menu_fleetone_reporting_governance" action="action_reporting_schedule" sequence="20"/>
   <menuitem id="menu_fleetone_reporting_schedule_new" name="Create Schedule" parent="menu_fleetone_reporting_governance" action="action_reporting_schedule_wizard" sequence="30"/>
 </odoo>
+

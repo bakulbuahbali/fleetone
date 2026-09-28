@@ -1,3 +1,4 @@
+
 fleetone_component/
 ├── __init__.py
 ├── __manifest__.py
@@ -77,3 +78,4 @@ fleetone_component/
     ├── ARCHITECTURE.md                 # Diagram model & flow install/replace
     ├── INTEGRATIONS.md                 # Titik integrasi ke modul FleetOne lain
     └── API.md                          # Fields, onchanges, constraints, hooks
+

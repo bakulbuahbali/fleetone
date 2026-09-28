@@ -9,3 +9,4 @@
   <record id="view_workshop_time_entry_graph" model="ir.ui.view"><field name="name">fleetone.workshop.time.entry.graph</field><field name="model">fleetone.workshop.time.entry</field><field name="arch" type="xml"><graph type="bar"><field name="mechanic_id"/><field name="duration_hours" type="measure"/></graph></field></record>
   <record id="action_workshop_time_entries" model="ir.actions.act_window"><field name="name">Workshop Time Entries</field><field name="res_model">fleetone.workshop.time.entry</field><field name="view_mode">list,pivot,graph,form</field><field name="search_view_id" ref="view_workshop_time_entry_search"/></record>
 </odoo>
+

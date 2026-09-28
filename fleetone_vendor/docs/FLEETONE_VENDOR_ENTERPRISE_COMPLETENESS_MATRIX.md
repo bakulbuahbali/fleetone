@@ -1,3 +1,4 @@
+
 # FleetOne Vendor — Enterprise Completeness Matrix
 
 | Dimension | Source status | Evidence | Runtime status |
@@ -20,3 +21,4 @@
 | Production readiness | PENDING | Requires runtime acceptance | NOT CLAIMED |
 
 **Enterprise source completion is not the same as enterprise runtime completion.**
+

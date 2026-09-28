@@ -93,3 +93,4 @@
     <field name="search_view_id" ref="view_fleetone_tire_definition_search"/>
   </record>
 </odoo>
+

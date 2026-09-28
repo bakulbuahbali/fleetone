@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 import uuid
 from odoo import api, fields, models, _
@@ -214,37 +216,99 @@ class FleetOneDemoValidationService(models.AbstractModel):
                    "pass", "Quick profile intentionally requires no Dashboard refresh.")
 
     @api.model
-    def _check_report_readiness(self, dataset, token):
+    def _check_journey_and_reporting_readiness(self, dataset, token):
         if dataset.profile == "quick":
             return
-        self._line(
-            dataset, token, "Reporting", "PROFILE-PENDING-REPORT-OWNER-RUNTIME",
-            "gap",
-            "Business source data exists, but 33-report owner execution is not claimed before runtime.",
-            "warning",
-            "Run the source-owned Reporting catalog acceptance on a disposable database.",
-        )
+        engine = self.env["fleetone.demo.journey.engine"]
+        rows = engine.ensure_catalog(dataset)
+        predecessors = rows.filtered(lambda row: row.journey_key != "final.validation")
+        non_pass = predecessors.filtered(lambda row: row.state != "pass")
+        if non_pass:
+            detail = ", ".join(
+                "%s[%s]" % (row.journey_name, row.state.upper())
+                for row in non_pass.sorted(lambda row: (row.sequence, row.id))[:10]
+            )
+            self._line(
+                dataset, token, "Journey", "JOURNEY-PREREQUISITES-PASS",
+                "fail", "Final acceptance requires every predecessor Journey PASS: %s" % detail,
+                "blocking",
+            )
+        else:
+            self._line(
+                dataset, token, "Journey", "JOURNEY-PREREQUISITES-PASS",
+                "pass", "%s predecessor Journeys are PASS." % len(predecessors),
+            )
 
-    @api.model
-    def _check_kpi_readiness(self, dataset, token):
-        if dataset.profile == "quick":
-            return
-        self._line(
-            dataset, token, "KPI", "PROFILE-PENDING-KPI-OWNER-RUNTIME",
-            "gap",
-            "15 KPI owner refreshes remain runtime-pending; no KPI snapshot was fabricated.",
-            "warning",
-        )
+        producer = self.env["fleetone.demo.enterprise.journey.producer"]
+        reporting_rows = rows.filtered(lambda row: row.journey_key.startswith("reporting."))
+        gate_failures = []
+        gate_messages = []
+        for row in reporting_rows.sorted(lambda rec: (rec.sequence, rec.id)):
+            spec = engine._spec_map(dataset).get(row.journey_key)
+            metrics = producer.reporting_metrics(dataset, spec) if spec else {
+                "existing": 0, "invalid": 1, "missing": 1, "duplicates": 0,
+                "message": "Journey specification missing.",
+            }
+            ok = bool(
+                row.state == "pass"
+                and metrics.get("existing") == 1
+                and not metrics.get("invalid")
+                and not metrics.get("missing")
+                and not metrics.get("duplicates")
+            )
+            short = row.journey_key.split(".", 1)[1].upper()
+            code = "REPORTING-%s" % short.replace("_", "-")
+            self._line(
+                dataset, token, "Reporting", code,
+                "pass" if ok else "fail",
+                metrics.get("message") or row.last_message or row.journey_name,
+                "info" if ok else "blocking",
+            )
+            gate_messages.append(metrics.get("message") or "")
+            if not ok:
+                gate_failures.append(row.journey_key)
 
-    @api.model
-    def _check_dashboard_readiness(self, dataset, token):
-        if dataset.profile == "quick":
-            return
+        if len(reporting_rows) != 8:
+            self._line(
+                dataset, token, "Reporting", "REPORTING-L1-L8-CARDINALITY",
+                "fail", "Expected 8 reporting sufficiency Journeys; found %s." % len(reporting_rows),
+                "blocking",
+            )
+        elif gate_failures:
+            self._line(
+                dataset, token, "Reporting", "REPORTING-L1-L8-ALL-PASS",
+                "fail", "Reporting sufficiency remains incomplete: %s" % ", ".join(gate_failures),
+                "blocking",
+            )
+        else:
+            self._line(
+                dataset, token, "Reporting", "REPORTING-L1-L8-ALL-PASS",
+                "pass", "L1-L8 source-derived reporting sufficiency gates are all PASS.",
+            )
+
+        # Concise source-derived population summary required by the governing final gate.
+        company = dataset.demo_company_id
+        Run = self.env["fleetone.reporting.run"].sudo().with_company(company)
+        runs = Run.search([
+            ("company_id", "=", company.id),
+            ("state", "=", "done"),
+            ("notes", "ilike", producer.REPORTING_EVIDENCE_PREFIX),
+        ])
+        lines = runs.mapped("line_ids").filtered(lambda line: line.period_key == "current")
+        dates = [date for date in lines.mapped("bucket_date") if date]
+        coverage_days = (max(dates) - min(dates)).days if len(dates) >= 2 else 0
+        source_models = len(set(lines.mapped("source_model")))
+        dimensions = len({value for value in lines.mapped("category") if value})
+        exception_count = len(lines.filtered(lambda line: line.is_exception))
+        summary = (
+            "Historical coverage=%s day(s); reporting runs=%s; current analytical lines=%s; "
+            "source models=%s; categories/dimensions=%s; exception lines=%s."
+            % (coverage_days, len(runs), len(lines), source_models, dimensions, exception_count)
+        )
         self._line(
-            dataset, token, "Dashboard", "PROFILE-PENDING-DASHBOARD-OWNER-RUNTIME",
-            "gap",
-            "Executive/Operations Dashboard refresh remains runtime-pending; no metric snapshot was fabricated.",
-            "warning",
+            dataset, token, "Reporting", "REPORTING-POPULATION-SUMMARY",
+            "pass" if runs and lines else "fail", summary,
+            "info" if runs and lines else "blocking",
         )
 
     @api.model
@@ -388,12 +452,8 @@ class FleetOneDemoValidationService(models.AbstractModel):
                 else "Expected 6 Hero Unit master anchors; found %s." % hero_count,
                 "info" if hero_count == 6 else "blocking",
             )
-        self._check_report_readiness(dataset, token)
-        self._check_kpi_readiness(dataset, token)
-        self._check_dashboard_readiness(dataset, token)
+        self._check_journey_and_reporting_readiness(dataset, token)
         self._check_safety(dataset, token)
         return self._finalize(dataset, token)
-
-
 
 

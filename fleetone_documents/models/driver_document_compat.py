@@ -264,3 +264,4 @@ class FleetoneDriverDocument(models.Model):
         raise AccessError(
             _("Driver Document compatibility rows cannot be deleted. Maintain the canonical FleetOne Document.")
         )
+

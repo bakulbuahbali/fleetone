@@ -125,3 +125,4 @@ class FleetVehicle(models.Model):
             raise UserError(_("FleetOne Meter Manager access is required to create a primary Meter."))
         meter = self.env["fleetone.vehicle.meter"]._provision_for_vehicle(self)
         return meter.action_open_record() if meter else True
+

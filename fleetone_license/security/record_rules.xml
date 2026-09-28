@@ -35,3 +35,4 @@
         <field name="groups" eval="[(4, ref('fleetone_license.group_vehicle_license_user'))]"/>
     </record>
 </odoo>
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Operational bulk Tire inspection for all Tires mounted on one Unit."""
 
@@ -123,3 +124,4 @@ class FleetOneTireBulkInspectionWizardLine(models.TransientModel):
             "view_mode": "form",
             "target": "current",
         }
+

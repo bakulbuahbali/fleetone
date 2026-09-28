@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetWise Tank Code adapted to Odoo Stock + FleetOne Inventory authority."""
 
@@ -212,3 +213,4 @@ class FleetOneFuelTank(models.Model):
         return {"type": "ir.actions.act_window", "res_model": "fleetone.inventory.master", "res_id": profile.id, "view_mode": "form"}
     def action_view_inventory_transactions(self):
         self.ensure_one(); return {"type": "ir.actions.act_window", "name": _("Fuel Inventory Transactions"), "res_model": "fleetone.inventory.transaction", "view_mode": "list,form", "domain": [("transaction_type", "=", "fuel"), ("part_id", "=", self.part_id.id), ("location_id", "=", self.stock_location_id.id)]}
+

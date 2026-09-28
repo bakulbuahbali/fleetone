@@ -14,3 +14,4 @@ FleetWise V6 is used as the functional direction, adapted to Odoo relational/doc
 | Search by meaningful business criteria | document number/name/reference/type/Unit/Driver/component/partner/responsible + expiry/compliance filters | IMPLEMENTED |
 
 FleetWise later domains such as Repair, Contract, Insurance and Compliance are not pulled backward into addon #10.
+

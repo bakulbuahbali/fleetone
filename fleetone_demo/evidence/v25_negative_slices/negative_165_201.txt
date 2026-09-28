@@ -1,0 +1,44 @@
+
+
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 165:201 of 201
+QUICK_PURCHASE_CANCEL_BEFORE_UNLINK_LOSS: PASS — FAIL: Quick Purchase reset must invoke owner button_cancel before exact unlink
+PURCHASE_ORDER_CANCEL_METHOD_PREFLIGHT_LOSS: PASS — FAIL: Source Compatibility must preflight Purchase Order button_cancel owner method
+QUICK_PURCHASE_WRITE_AUTHORITY_PREFLIGHT_LOSS: PASS — FAIL: Quick Purchase runtime readiness must preflight write authority before owner cancellation
+QUICK_PURCHASE_CANCELLED_STATE_VERIFY_LOSS: PASS — FAIL: Quick Purchase reset must verify Cancelled state before unlink
+RESET_PREVIEW_OWNER_CANCEL_SELECTION_LOSS: PASS — FAIL: Reset Preview planned_action Selection incomplete: ['owner_cancel_then_unlink']
+RESET_PREVIEW_PLANNED_ACTION_RUNTIME_GUARD_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_reset_preview_terminal_phase25.py :: self._assert_planned_action_contract(specs)
+RESET_PREVIEW_PRODUCER_SELECTION_DRIFT: PASS — FAIL: Reset Preview producer emits unregistered planned_action values: ['owner_cancel_then_delete']
+ENTERPRISE_QUICK_CONTEXT_DATASET_BOOTSTRAP_LOSS: PASS — FAIL: Enterprise Quick-reuse context must use Dataset-aware Foundation bootstrap and Enterprise support-master resolution
+ENTERPRISE_SUPPORT_MASTER_CONTRACT_LOSS: PASS — FAIL: Enterprise Quick-reuse context must use Dataset-aware Foundation bootstrap and Enterprise support-master resolution
+ENTERPRISE_SHARED_GROUP_SLICE_LOSS: PASS — FAIL: Enterprise shared Quick aggregate domains must execute bounded domain slices instead of replaying whole aggregates
+ENTERPRISE_SUPPLIES_SLICE_LOSS: PASS — FAIL: Supplies Enterprise exact alias registry mapping drift
+ENTERPRISE_SLICE_RECONCILE_METHOD_LOSS: PASS — FAIL: Enterprise legacy semantic reconciliation must be owner-proven and bounded
+ENTERPRISE_SLICE_RECONCILE_PROVENANCE_LOSS: PASS — FAIL: Enterprise legacy semantic reconciliation must be owner-proven and bounded
+ENTERPRISE_SUPPLIES_RECONCILE_FIELD_POLICY_LOSS: PASS — FAIL: Supplies legacy semantic drift must reconcile only owner-safe Draft business inputs
+ENTERPRISE_SLICE_SUDO_MUTATION_REINTRODUCED: PASS — FAIL: Legacy reconciliation must mutate through normal owner authority and public lifecycle actions
+ENTERPRISE_OWNER_LIFECYCLE_RECONCILE_LOSS: PASS — FAIL: Legacy reconciliation must mutate through normal owner authority and public lifecycle actions
+ENTERPRISE_FOREIGN_QUICK_VALIDATOR_LOSS: PASS — FAIL: Enterprise split-domain migration must validate active foreign Quick ownership against its source Dataset payload and adopt it reference-only
+ENTERPRISE_FOREIGN_QUICK_SOURCE_PAYLOAD_LOSS: PASS — FAIL: Enterprise split-domain migration must validate active foreign Quick ownership against its source Dataset payload and adopt it reference-only
+ENTERPRISE_FOREIGN_QUICK_PROFILE_GUARD_LOSS: PASS — FAIL: Enterprise split-domain migration must validate active foreign Quick ownership against its source Dataset payload and adopt it reference-only
+ENTERPRISE_ONE_TO_ONE_GROUP_SPEC_LOSS: PASS — FAIL: Enterprise one-to-one Quick-group reuse specification incomplete
+ENTERPRISE_ONE_TO_ONE_GROUP_ADOPTION_LOSS: PASS — FAIL: Enterprise one-to-one Quick group must validate source-owner payload and adopt reference-only
+ENTERPRISE_ONE_TO_ONE_COLLISION_GUARD_LOSS: PASS — FAIL: Enterprise one-to-one Quick group must block legacy collisions before owner create
+ENTERPRISE_ONE_TO_ONE_ALIAS_OWNER_COUNT_LOSS: PASS — FAIL: Enterprise one-to-one Quick-group exact owner evidence missing
+ENTERPRISE_ONE_TO_ONE_HEURISTIC_FALLTHROUGH: PASS — FAIL: One-to-one Quick-group domains must not bypass migration via broad owner heuristics
+ENTERPRISE_TIRE_BASELINE_STATE_LOSS: PASS — FAIL: Tire complete-group baseline contract missing
+ENTERPRISE_REPAIR_WORKSHOP_LOCATION_RESOLVER_LOSS: PASS — FAIL: Repair/Workshop must resolve and validate the canonical Enterprise workshop location
+ENTERPRISE_REPAIR_EXPLICIT_LOCATION_BINDING_LOSS: PASS — FAIL: Inside Repair producer must explicitly bind NLD-WS and reconcile deterministic existing evidence
+ENTERPRISE_WORKSHOP_DETERMINISTIC_REPAIR_LOSS: PASS — FAIL: Workshop producer must use DEMO-REPAIR-A001 and its canonical Workshop Site, never latest-company Repair
+ENTERPRISE_MAINTENANCE_HISTORY_BOUNDED_SYNC_LOSS: PASS — FAIL: Maintenance History synchronization must be bounded to DEMO-REPAIR-A001, not all company Repair Orders
+ENTERPRISE_MAINTENANCE_FAMILY_EXACT_OWNER_LOSS: PASS — FAIL: Maintenance family owner evidence must be rooted in the deterministic Repair aggregate
+CROSS_DATASET_REFERENCE_RESET_GUARD_LOSS: PASS — FAIL: Reset Preview must block deletion of an owned target referenced by another active Demo Dataset
+ENTERPRISE_RECALL_PM_CODE_MODEL_DRIFT: PASS — FAIL: Demo producer must not reference non-canonical fleetone.repair.code
+ENTERPRISE_RECALL_GLOBAL_CODE_FALLBACK: PASS — FAIL: Recall must forbid broad PM-code fallback and reconcile only owner-safe Draft/Ready identity drift
+ENTERPRISE_RECALL_SUBJECT_ONLY_OWNER_EVIDENCE: PASS — FAIL: Recall owner-count must validate canonical relationship semantics instead of subject-only existence
+ENTERPRISE_RECALL_WORKFLOW_GUARD_LOSS: PASS — FAIL: Recall must forbid broad PM-code fallback and reconcile only owner-safe Draft/Ready identity drift
+ENTERPRISE_RECALL_PM_CODE_IDENTITY_GUARD_LOSS: PASS — FAIL: Recall must consume the deterministic PM Repair Code owner model
+NEGATIVE_FAILURE_CLASSES_SLICE: 36
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+
+

@@ -1,3 +1,4 @@
+
 # FleetOne Purchase — Source Completion Report
 
 ## Identity
@@ -84,3 +85,4 @@ WINDOWS_ODOO_INSTALL_VALIDATED: NO
 SOURCE_STATIC_VALIDATION: PASS
 SOURCE_READY_FOR_WINDOWS_INSTALL_TEST: YES
 ```
+

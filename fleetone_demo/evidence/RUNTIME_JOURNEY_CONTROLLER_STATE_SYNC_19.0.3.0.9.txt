@@ -1,0 +1,27 @@
+
+
+FLEETONE_DEMO_RUNTIME_JOURNEY_CONTROLLER_STATE_SYNC
+VERSION: 19.0.3.0.9
+CATALOG_VERSION: 2026.09.21.MBM2
+RUNTIME_EVIDENCE_DATE: 2026-09-21
+
+USER_RUNTIME_EVIDENCE
+- Full Enterprise Execute Next: Operational Locations validated PASS.
+- Next Journey: Vehicle Brand & Models [READY].
+- Dataset form statusbar nevertheless remained Failed.
+
+ROOT CONTRACT
+- A prior Journey failure correctly set Dataset.state=failed.
+- Successful Journey retry passed Dataset.state back into run_atomic_payload as final_state.
+- Therefore success cleared failure evidence but persisted the stale failed controller state.
+
+CLOSURE
+- Successful bounded Journey final controller state is generated.
+- Reconcile heals only the exact stale-failure residue when no validation failure, no failure_step, no active BLOCKED/FAILED Journey, and proven Demo payload exists.
+- Validate Dataset remains sole owner of ready.
+- Real failures remain fail-closed.
+- Existing Journey progress and Catalog MBM2 are preserved.
+
+WINDOWS_ODOO_RUNTIME_19_0_3_0_9: NOT_RUN
+
+

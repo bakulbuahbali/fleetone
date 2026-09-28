@@ -169,3 +169,4 @@
         <field name="search_view_id" ref="view_vehicle_tracker_device_search"/>
     </record>
 </odoo>
+

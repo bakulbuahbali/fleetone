@@ -45,3 +45,4 @@ class FleetOneTrip(models.Model):
             inspection=inspection,
             note=note,
         )
+

@@ -91,3 +91,4 @@ class ResConfigSettings(models.TransientModel):
     fleetone_document_allow_delete_archived = fields.Boolean(
         related="company_id.fleetone_document_allow_delete_archived", readonly=False
     )
+

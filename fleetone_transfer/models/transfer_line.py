@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetOne Inventory Transfer line and cost/quantity evidence."""
 
@@ -390,3 +391,4 @@ class FleetOneInventoryTransferLine(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+

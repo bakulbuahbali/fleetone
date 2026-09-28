@@ -15,3 +15,4 @@
 
 Search view hard gate: all search `<group>` containers are attribute-free Odoo 19-compatible
 containers; group-by behavior remains on contained filters via `context="{'group_by': ...}"`.
+

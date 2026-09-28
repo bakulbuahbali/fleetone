@@ -13,3 +13,4 @@ access_fluid_post_wizard,Fluid Post Wizard,model_fleetone_fluid_post_wizard,flee
 access_fluid_recover_wizard,Fluid Recover Wizard,model_fleetone_fluid_recover_wizard,fleetone_fluid.group_fleetone_fluid_manager,1,1,1,1
 access_fluid_void_wizard,Fluid Void Wizard,model_fleetone_fluid_void_wizard,fleetone_fluid.group_fleetone_fluid_manager,1,1,1,1
 access_fleetone_fluid_fleetone_fluid,Legacy FleetOne Fluid ACL Alias,model_fleetone_fluid_ticket,fleetone_fluid.group_fleetone_fluid_user,1,1,1,0
+

@@ -16,3 +16,4 @@ from . import fleetone_document_inherit
 from . import purchase_order_inherit
 from . import repair_order_inherit
 from . import contract_inherit
+

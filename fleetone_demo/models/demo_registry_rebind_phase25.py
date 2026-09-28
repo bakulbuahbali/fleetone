@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 """Stable ownership registry with exact post-reset rebind semantics."""
 from odoo import api, models, _
@@ -27,7 +29,7 @@ class FleetOneDemoRegistryService(models.AbstractModel):
                 _("Ownership registration requires an active Demo operation revision.")
             )
         adapter = self.env["fleetone.demo.reset.adapter.registry"].get_fixed_adapter(model_key)
-        if ownership_type != "reference_only" and not adapter:
+        if ownership_type not in ("reference_only", "retained_immutable") and not adapter:
             raise ValidationError(
                 _("Owned Demo model key has no fixed reset identity binding: %s") % model_key
             )
@@ -61,8 +63,8 @@ class FleetOneDemoRegistryService(models.AbstractModel):
         if not slot:
             values.update({"dataset_id": dataset.id, "binding_revision": 1})
             return Registry.with_context(**internal_context()).create(values)
-        if slot.ownership_type == "reference_only" or ownership_type == "reference_only":
-            if slot.ownership_type != "reference_only" or ownership_type != "reference_only":
+        if slot.ownership_type in ("reference_only", "retained_immutable") or ownership_type in ("reference_only", "retained_immutable"):
+            if slot.ownership_type != ownership_type:
                 raise ValidationError(_("Reference-only registry slots can never be rebound as owned payload."))
             if slot.model_name != record._name or slot.record_id != record.id or slot.model_key != model_key:
                 raise ValidationError(_("Reference-only logical key drift detected: %s") % logical_demo_key)
@@ -113,10 +115,5 @@ class FleetOneDemoRegistryService(models.AbstractModel):
             ownership_type="reference_only", delete_strategy="REFERENCE_ONLY",
             delete_priority=0,
         )
-
-
-
-
-
 
 

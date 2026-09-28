@@ -40,3 +40,4 @@ class FleetOneCostAnalyticsRecomputeWizard(models.TransientModel):
             ("period_end", ">=", self.date_from),
         ]
         return action
+

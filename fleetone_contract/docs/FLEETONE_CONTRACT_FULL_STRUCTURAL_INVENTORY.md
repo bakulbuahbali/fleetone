@@ -21,3 +21,4 @@ Predecessor extensions: `fleetone.vendor.contract`, `fleet.vehicle`,
 The package also contains security, sequences/master data, activity/cron,
 Search/List/Form/Kanban/Calendar/Pivot/Graph views, wizards, QWeb reports,
 Hard Gate documentation, validators and runtime test source.
+

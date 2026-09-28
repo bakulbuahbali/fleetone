@@ -38,3 +38,4 @@ Latest attached Workshop block contains 14 files total. Basenames `00__manifest_
 - Odoo Maintenance bridge: **MOVE_TO_NAMED_OWNER fulfilled here**, preserving legacy field/method names.
 
 Feature-level reconciliation is recorded in `FLEETONE_WORKSHOP_FEATURE_PRESERVATION_MATRIX.md`.
+

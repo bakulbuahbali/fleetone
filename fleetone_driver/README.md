@@ -1,3 +1,4 @@
+
 # FleetOne Driver — Odoo 19 Community
 
 `fleetone_driver` is addon #7 in the standalone FleetOne development order. It owns the FleetOne **Employee / Driver Master** layer and keeps Odoo `hr.employee`, `res.partner`, and `fleet.vehicle` synchronized through explicit, auditable contracts.
@@ -50,3 +51,4 @@ UI visibility is not a security boundary. Driver lifecycle, identity edits, arch
 ## Validation status
 
 The package includes deterministic static validation and meaningful Odoo test sources. The package has **not** been installed or executed against the user's Windows Odoo runtime by ChatGPT. Fresh install, upgrade, view-registry, security-runtime, and business smoke acceptance remain separate runtime gates.
+

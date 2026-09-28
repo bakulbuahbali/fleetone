@@ -1,3 +1,4 @@
+
 # FleetOne Reporting — Runtime Testing Contract
 
 Static/source validation is necessary but insufficient. A release is not move-ready until a real Odoo 19 CE environment proves all of the following on disposable and target databases:
@@ -16,3 +17,4 @@ Static/source validation is necessary but insufficient. A release is not move-re
 12. post-upgrade smoke confirms models, fields, XML IDs, menu/actions, module state, and no source mutation.
 
 Until that evidence exists, the correct status is `SOURCE_READY_FOR_ODOO_RUNTIME_TEST`, not runtime PASS.
+

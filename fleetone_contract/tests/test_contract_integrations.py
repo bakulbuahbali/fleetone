@@ -42,3 +42,4 @@ class TestContractIntegrations(ContractCase):
 
     def test_10_purchase_order_contract_field_exists(self):
         self.assertIn("fleetone_contract_id", self.env["purchase.order"]._fields)
+

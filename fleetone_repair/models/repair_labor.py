@@ -103,3 +103,4 @@ class FleetOneRepairLabor(models.Model):
         self.ensure_one()
         return {"type": "ir.actions.act_window", "res_model": "fleetone.repair.job",
                 "res_id": self.job_id.id, "view_mode": "form"}
+

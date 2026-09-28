@@ -13,3 +13,4 @@
 | recompute wizard | modal | N/A | N/A | manager Recompute action |
 
 One2many row button: **N/A by semantic review**. The original Cost scope has no owned line model with a meaningful row action, so no fake child model was added.
+

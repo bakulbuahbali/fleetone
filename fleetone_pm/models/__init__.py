@@ -11,3 +11,4 @@ from . import meter_replacement_inherit
 from . import meter_reading_inherit
 from . import fuel_ticket_inherit
 from . import res_config_settings
+

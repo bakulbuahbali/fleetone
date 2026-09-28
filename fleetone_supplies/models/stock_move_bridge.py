@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Traceability links from Odoo Stock evidence to FleetOne Supplies documents."""
 
@@ -74,3 +75,4 @@ class StockMove(models.Model):
         if "fleetone_supplies_tx_line_id" in vals and not trusted:
             raise AccessError(_("FleetOne Supplies move links are workflow-controlled."))
         return super().write(vals)
+

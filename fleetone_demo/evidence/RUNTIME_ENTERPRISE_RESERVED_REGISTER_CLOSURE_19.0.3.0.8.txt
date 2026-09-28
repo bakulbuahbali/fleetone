@@ -1,0 +1,33 @@
+
+
+FLEETONE_DEMO_RUNTIME_ENTERPRISE_RESERVED_REGISTER_CLOSURE
+VERSION: 19.0.3.0.8
+CATALOG: 2026.09.21.MBM2
+RUNTIME_EVIDENCE_DATE: 2026-09-21
+
+PROVEN USER RUNTIME EVIDENCE
+- 19.0.3.0.7 upgraded and Full Enterprise actions remained bounded HTTP 200 requests.
+- Execute Current stopped at Journey `enterprise.company` with:
+  TypeError: 'bool' object is not callable
+
+ROOT CONTRACT FAMILY
+- `fleetone.demo.enterprise.profile` declared `def _register(...)` and called `self._register(...)`.
+- Odoo ORM reserves `_register` as model-registration metadata, represented as a boolean rather than a callable helper.
+- FleetOne Demo already contains historical runtime evidence for the identical defect family in Quick E4 (19.0.1.0.9), where the same TypeError was corrected by renaming `_register` to `_register_demo_record`.
+- The Full Enterprise implementation had independently reintroduced the forbidden helper name.
+
+19.0.3.0.8 CLOSURE
+- Rename Enterprise `def _register(...)` to `def _register_demo_record(...)`.
+- Rewrite every Enterprise `self._register(...)` call to `self._register_demo_record(...)`.
+- Guard the entire Demo models directory: no `def _register(` and no `self._register(` may remain.
+- Preserve v0.7 Foundation Company provenance and exact legacy-email reconciliation unchanged.
+- Add `_logger.exception(...)` at the shared Journey Engine failure boundary so future bounded failures produce exact traceback in odoo.log.
+- No sudo, SQL, ACL/rule broadening, catalog reset, dataset reset, or predecessor change.
+
+EXPECTED RUNTIME RESUME
+- Existing Full Enterprise Dataset is reused.
+- Demo Company should complete its registry-reference handoff without reserved-name TypeError.
+- If the retained email was already reconciled by the prior failed request, Company should validate/adopt without repeating the mutation.
+- If another journey fails, odoo.log should now contain the full Python traceback while the UI remains bounded FAILED.
+
+

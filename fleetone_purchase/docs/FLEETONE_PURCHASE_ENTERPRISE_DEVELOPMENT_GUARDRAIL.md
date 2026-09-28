@@ -1,3 +1,4 @@
+
 # FleetOne Purchase — Enterprise Development Guardrail
 
 ## Mission and permanent boundary
@@ -75,3 +76,4 @@ If a proven Windows runtime defect later requires Codex, maximum **three bounded
 ## HARD GATE 15 — ENTERPRISE COMPLETENESS MATRIX
 
 `FLEETONE_PURCHASE_ENTERPRISE_COMPLETENESS_MATRIX.md` separately records preservation, FleetWise parity, ownership, UI, security, constraints, tests, documentation, static validation and runtime status. Source readiness is never labelled runtime PASS.
+

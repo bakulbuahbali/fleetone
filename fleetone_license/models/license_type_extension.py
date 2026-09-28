@@ -27,3 +27,4 @@ class FleetoneLicenseType(models.Model):
             "view_mode": "list,form",
             "domain": [("license_type_id", "=", self.id)],
         }
+

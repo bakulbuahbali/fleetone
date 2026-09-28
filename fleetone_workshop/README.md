@@ -45,3 +45,4 @@ Version `19.0.2.0.2` keeps the field live/non-stored and adds `_search_overdue()
 search filters translate to stored `promised_date` and `state` criteria. The complete
 Workshop search-view set is now statically audited for this same computed-searchability
 defect family.
+

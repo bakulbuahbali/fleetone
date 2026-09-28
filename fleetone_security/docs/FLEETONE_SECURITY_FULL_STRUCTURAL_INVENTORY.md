@@ -1,3 +1,4 @@
+
 # FleetOne Security — Full Structural Inventory
 
 ## Baseline rule
@@ -53,3 +54,4 @@ Additional explicit ACLs are additive hardening for FleetOne Auditor / Security 
 ## Preservation interpretation
 
 Structural identity is compared by actual Odoo model/extension ownership, not Python class-name spelling. A model extension may be consolidated or wrapped for backend authorization as long as its original fields/method contracts remain present and compatible.
+

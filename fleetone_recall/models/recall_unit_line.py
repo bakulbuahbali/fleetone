@@ -392,3 +392,4 @@ class FleetOneRecallUnitLine(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+

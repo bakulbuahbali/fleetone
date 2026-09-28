@@ -98,3 +98,4 @@ class FleetOneCostDimension(models.Model):
             "name": name or code,
             "company_id": company_id,
         })
+

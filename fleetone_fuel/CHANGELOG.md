@@ -1,3 +1,4 @@
+
 # FleetOne Fuel Changelog
 
 ## 19.0.2.0.0 — 2026-08-18
@@ -11,3 +12,4 @@
 - Added enterprise security, List/Form/Search UI, statusbars, action/smart/body/One2many buttons, analysis and QWeb report.
 - Added documentation, tagged source tests and deterministic source/static validator.
 - Legacy `_sql_constraints` production declarations: zero.
+

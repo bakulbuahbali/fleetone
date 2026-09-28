@@ -1,3 +1,4 @@
+
 Buatkan coding lengkap dan detail dari file: 
 yang ada di folder models, pada addon fleetone_component disini
 
@@ -98,3 +99,4 @@ yang mempunyai 40 addon secara keseluruhan
  __init__.py yang ada di folder models, pada addon fleetone_component disini
  dari project besar FleetOne dengan platform Odoo 19 CE
  yang mempunyai 40 addon secara keseluruhan
+

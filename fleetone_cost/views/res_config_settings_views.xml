@@ -6,3 +6,4 @@
  </record>
  <record id="action_fleetone_cost_settings" model="ir.actions.act_window"><field name="name">FleetOne Cost Settings</field><field name="res_model">res.config.settings</field><field name="view_mode">form</field><field name="target">current</field><field name="context">{'module': 'fleetone_cost'}</field></record>
 </odoo>
+

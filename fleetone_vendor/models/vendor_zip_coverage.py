@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError
@@ -322,3 +323,4 @@ class FleetOneVendorZipCoverage(models.Model):
         # For now, minimal match: center_zip equals
         center = (self.center_zip or "").strip().replace(" ", "").replace("-", "")
         return bool(center and center == z)
+

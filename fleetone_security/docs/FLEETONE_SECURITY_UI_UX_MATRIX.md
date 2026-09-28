@@ -1,3 +1,4 @@
+
 # FleetOne Security — UI/UX Matrix
 
 | Model / extension | List | Form | Search | Statusbar | Action button | Smart button | Body/O2M button | Decision |
@@ -14,3 +15,4 @@
 | vehicle service/contract logs | standard Odoo | standard Odoo | standard Odoo | standard Odoo | N/A | N/A | N/A | Audit occurs backend-side; no unnecessary UI clutter |
 
 Search views contain operational fields, filters, and group-bys for every independently browsed FleetOne Security model.
+

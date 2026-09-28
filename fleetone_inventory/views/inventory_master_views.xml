@@ -147,3 +147,4 @@
         <field name="domain">[('is_low_stock','=',True)]</field>
     </record>
 </odoo>
+

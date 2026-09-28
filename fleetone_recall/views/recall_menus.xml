@@ -2,7 +2,7 @@
 <odoo>
   <menuitem id="menu_fleetone_recall_root"
             name="Recall"
-            parent="fleetone_repair.menu_fleetone_repair_root"
+            parent="fleetone_base.menu_fleetone_domain_maintenance"
             sequence="60"
             groups="fleetone_recall.group_fleetone_recall_viewer"/>
 
@@ -41,3 +41,4 @@
             sequence="90"
             groups="fleetone_recall.group_fleetone_recall_auditor"/>
 </odoo>
+

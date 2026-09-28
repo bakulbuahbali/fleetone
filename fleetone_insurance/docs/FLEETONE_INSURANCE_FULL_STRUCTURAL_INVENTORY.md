@@ -44,3 +44,4 @@
 Dedicated Search/List/Form for all nine persistent Insurance models; Policy and Claim Kanban/Calendar/Pivot/Graph; monetary evidence analysis; three modal wizards; sequences; Coverage seeds; activities/cron; QWeb Policy and Claim reports; role hierarchy, ACLs and company rules; deterministic validator and prepared tests.
 
 Digit-prefixed backup files and tutorial scaffold are excluded from production package.
+

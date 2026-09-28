@@ -30,3 +30,4 @@
         <field name="groups" eval="[(4, ref('fleetone_supplies.group_fleetone_supplies_viewer'))]"/>
     </record>
 </odoo>
+

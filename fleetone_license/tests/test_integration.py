@@ -56,3 +56,4 @@ class TestFleetOneLicenseIntegration(FleetOneLicenseCommon):
             "fleetone_license_default_document_priority",
         ):
             self.assertIn(name, settings)
+

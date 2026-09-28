@@ -19,3 +19,4 @@
         <field name="name">Post Tagged Fluid Tickets</field><field name="res_model">fleetone.fluid.post.wizard</field><field name="view_mode">form</field><field name="target">new</field>
     </record>
 </odoo>
+

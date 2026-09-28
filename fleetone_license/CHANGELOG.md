@@ -16,3 +16,4 @@
 - Added backend lifecycle and identity guards, multi-company security, renewal
   wizard, scheduled expiry processing and enterprise-grade UI.
 - Added deterministic validation and prepared Odoo tests.
+

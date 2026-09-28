@@ -97,3 +97,4 @@ class FleetoneTrackerHistory(models.Model):
     def action_generate_fleetone_alert(self):
         self.ensure_one()
         return self.env["fleetone.alert.rule"]._run_source_now("tracker_history", self._name, self.id)
+

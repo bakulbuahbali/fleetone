@@ -25,3 +25,4 @@ This addon does not write Repair, PM, Tickler, Inventory, Meter, or Workshop bus
 - Workshop child evidence (Assignment, Time Entry, QA Check) refreshes History because those child writes can change Workshop metrics without writing the Workshop Order header.
 - FleetOne Base/PM **Replace & Delete** master-code workflows remain operational. Department, Location, Cost Code, and Repair Code references inside protected snapshots are moved under a private History owner token before the canonical merge continues. The transaction remains atomic.
 - Addons #25-#40 are not imported and are not dependencies. Later owners may consume History one-way.
+

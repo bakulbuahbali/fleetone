@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError
@@ -336,3 +337,4 @@ class FleetOneVendorHistory(models.Model):
         if event_types:
             domain.append(("event_type", "in", list(event_types)))
         return domain
+

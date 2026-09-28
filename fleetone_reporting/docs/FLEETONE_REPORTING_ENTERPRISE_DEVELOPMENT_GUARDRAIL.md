@@ -1,3 +1,4 @@
+
 # FleetOne Reporting — Enterprise Development Guardrail
 
 This document is a **hard gate**. Syntax PASS, XML PASS, static PASS, or an isolated test PASS never overrides a failed preservation, ownership, security, UX, business, or runtime gate.
@@ -72,3 +73,4 @@ For each **proven runtime failure class**, Codex gets at most two bounded correc
 ## HARD GATE 15 — ENTERPRISE COMPLETENESS MATRIX
 
 `FLEETONE_REPORTING_ENTERPRISE_COMPLETENESS_MATRIX.md` is mandatory. Source may be declared ready for runtime only after all non-runtime rows are satisfied. Production/move-ready status still requires real install, upgrade, test, view compilation, report rendering, cron, and security evidence.
+

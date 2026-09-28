@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 {
     "name": "FleetOne Vendor",
@@ -45,3 +46,4 @@
         "demo/vendor_history_demo.xml",
     ],
 }
+

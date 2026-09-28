@@ -155,3 +155,4 @@ class FleetOneTransferUnitWizard(models.TransientModel):
             "res_id": unit.id,
             "target": "current",
         }
+

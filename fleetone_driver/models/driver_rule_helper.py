@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 # Part of FleetOne (Odoo 19 CE). See LICENSE file for full copyright and licensing details.
 
@@ -570,3 +571,4 @@ class FleetOneDriverRuleHelper(models.AbstractModel):
             "is_compliance_officer": self.is_compliance_officer(),
             "is_system_user": self.is_system_user(),
         }
+

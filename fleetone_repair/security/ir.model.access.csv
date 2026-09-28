@@ -18,3 +18,4 @@ access_repair_reopen_wizard,Repair Reopen Wizard,model_fleetone_repair_reopen_wi
 access_repair_due_pm_wizard,Repair Due PM Wizard,model_fleetone_repair_due_pm_wizard,fleetone_repair.group_fleetone_repair_user,1,1,1,1
 access_repair_due_tickler_wizard,Repair Due Tickler Wizard,model_fleetone_repair_due_tickler_wizard,fleetone_repair.group_fleetone_repair_user,1,1,1,1
 access_repair_driver_viewer,Repair Driver Read,fleetone_driver.model_fleetone_driver,fleetone_repair.group_fleetone_repair_viewer,1,0,0,0
+

@@ -22,3 +22,4 @@
 | Contract/Insurance/Compliance scopes | DEFER_WITH_CONTRACT | Classification preserved; direct later-model links intentionally not created yet. |
 
 `ORIGINAL_ACTIVE_FEATURE_LOSS: NONE` is a source preservation statement, not a runtime statement.
+

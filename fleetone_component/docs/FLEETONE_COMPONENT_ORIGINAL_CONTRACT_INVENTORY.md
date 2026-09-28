@@ -1,3 +1,4 @@
+
 # FleetOne Component — Original Active Contract Inventory
 
 Authoritative baseline: original `fleetone_component` files whose basename does not start with `0`.
@@ -111,4 +112,5 @@ Authoritative baseline: original `fleetone_component` files whose basename does 
 - Fields (6): `fleetone_component_event_id`, `fleetone_component_flow`, `fleetone_component_note`, `fleetone_component_registry_id`, `fleetone_component_template_id`, `fleetone_vehicle_id`
 - Methods (6): `_action_done()`, `_check_component_link_consistency()`, `_fleetone_component_after_done()`, `_onchange_component_registry()`, `action_open_component_event()`, `action_open_component_registry()`
 - Odoo-19 constraints in original active source (0): _none; legacy declaration used where applicable_
+
 

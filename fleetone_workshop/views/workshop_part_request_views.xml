@@ -8,3 +8,4 @@
   <record id="view_workshop_part_request_line_search" model="ir.ui.view"><field name="name">fleetone.workshop.part.request.line.search</field><field name="model">fleetone.workshop.part.request.line</field><field name="arch" type="xml"><search><field name="request_id"/><field name="repair_job_id"/><field name="part_id"/><field name="source_location_id"/><field name="repair_part_id"/><group><filter name="group_part" string="Part" context="{'group_by':'part_id'}"/><filter name="group_location" string="Source Location" context="{'group_by':'source_location_id'}"/></group></search></field></record>
   <record id="action_workshop_part_requests" model="ir.actions.act_window"><field name="name">Workshop Part Requests</field><field name="res_model">fleetone.workshop.part.request</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_workshop_part_request_search"/></record>
 </odoo>
+

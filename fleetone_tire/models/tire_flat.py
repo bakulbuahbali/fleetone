@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetWise Tire Flat / repair cost history."""
 
@@ -129,4 +130,5 @@ class FleetOneTireFlat(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+
 

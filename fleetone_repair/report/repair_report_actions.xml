@@ -1,2 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo><record id="action_report_repair_order" model="ir.actions.report"><field name="name">Repair Order</field><field name="model">fleetone.repair.order</field><field name="report_type">qweb-pdf</field><field name="report_name">fleetone_repair.report_repair_order</field><field name="report_file">fleetone_repair.report_repair_order</field><field name="binding_model_id" ref="model_fleetone_repair_order"/><field name="binding_type">report</field></record></odoo>
+

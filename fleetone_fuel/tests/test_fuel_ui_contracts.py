@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo.tests import TransactionCase, tagged
 
@@ -32,3 +33,4 @@ class TestFuelUIContracts(TransactionCase):
         self.assertTrue(self.env.ref("fleetone_fuel.action_report_fleetone_fuel_ticket"))
     def test_10_root_menu(self):
         self.assertTrue(self.env.ref("fleetone_fuel.menu_fleetone_fuel_root"))
+

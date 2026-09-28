@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -247,3 +248,4 @@ class FleetOneComponentCategory(models.Model):
             },
             "target": "current",
         }
+

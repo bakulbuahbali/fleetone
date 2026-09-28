@@ -24,3 +24,4 @@ class TestFleetOneRepairSecurityUI(TransactionCase):
         view = self.env.ref("fleetone_repair.view_fleetone_repair_order_form")
         self.assertIn("action_view_meter_readings", view.arch_db)
 
+

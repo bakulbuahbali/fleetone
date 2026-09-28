@@ -208,3 +208,4 @@ class FleetOneWorkshopAssignment(models.Model):
     def action_open_workshop_order(self):
         self.ensure_one()
         return {"type": "ir.actions.act_window", "res_model": "fleetone.workshop.order", "res_id": self.workshop_order_id.id, "view_mode": "form"}
+

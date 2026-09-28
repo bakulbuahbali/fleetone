@@ -27,3 +27,4 @@ Record rules restrict history header and all history detail rows to `company_ids
 ## Public / portal access
 
 No public controller is created. The original generated controller examples were commented scaffold only and remain intentionally disabled. No portal/public ACL is granted to history models.
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import fields
 from odoo.exceptions import AccessError, ValidationError
@@ -98,3 +99,4 @@ class TestFleetOneVendorWorkflows(TransactionCase):
         )
         wizard.action_search()
         self.assertIn(self.vendor, wizard.result_line_ids.mapped("vendor_id"))
+

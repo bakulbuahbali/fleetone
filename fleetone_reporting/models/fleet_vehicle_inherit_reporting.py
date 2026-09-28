@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import fields, models, _
 
@@ -20,3 +21,4 @@ class FleetVehicle(models.Model):
         action["domain"] = ["|", ("vehicle_ids", "in", self.id), ("line_ids.vehicle_id", "=", self.id)]
         action["context"] = {"default_vehicle_ids": [(6, 0, [self.id])]}
         return action
+

@@ -25,7 +25,7 @@
 
     <menuitem id="menu_fleetone_security_root"
               name="Security"
-              parent="fleetone_base.menu_fleetone_configuration"
+              parent="fleetone_base.menu_fleetone_admin_security"
               sequence="70"
               groups="fleetone_security.group_fleetone_security_auditor"/>
 
@@ -64,3 +64,4 @@
               sequence="50"
               groups="fleetone_security.group_fleetone_security_auditor"/>
 </odoo>
+

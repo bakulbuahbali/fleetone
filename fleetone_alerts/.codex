@@ -10,3 +10,4 @@ most TWO correction cycles for that root-cause family. Each cycle must consume
 the exact traceback/log evidence, preserve all valid functionality, modify only
 the bounded Alerts candidate, rerun deterministic source gates, and stop after
 the second failed cycle with explicit blockers. Nested Codex is forbidden.
+

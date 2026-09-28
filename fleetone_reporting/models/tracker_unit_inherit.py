@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import models
 
@@ -19,3 +20,4 @@ class FleetoneTrackerUnit(models.Model):
             "current_duration_hours": self.current_duration_hours,
             "current_earned_amount": self.current_earned_amount,
         }
+

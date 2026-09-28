@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # File: models/fleetone_class_code.py
 # Addon: fleetone_base

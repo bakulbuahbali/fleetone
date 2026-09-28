@@ -1,3 +1,4 @@
+
 # Changelog
 
 ## 19.0.2.0.1
@@ -23,3 +24,4 @@
 - Prevented production loading of dogfooding/sample records.
 - Added professional Component Registry workflow UI, smart buttons, body action, One2many row actions, Unit integration, settings, search/list quality, and analysis continuity.
 - Added 28 meaningful Odoo test methods plus deterministic source/static validation and enterprise evidence documents.
+

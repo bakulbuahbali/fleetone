@@ -29,3 +29,4 @@ class FleetOneRepairDueTicklerWizard(models.TransientModel):
             }) for t in self.tickler_ids],
         })
         return {"type":"ir.actions.act_window","res_model":"fleetone.repair.order","res_id":order.id,"view_mode":"form"}
+

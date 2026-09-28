@@ -1,0 +1,37 @@
+
+
+FLEETONE_DEMO_RUNTIME_RETAINED_FOUNDATION_COMPANY_SEMANTIC_RECONCILIATION
+VERSION: 19.0.3.0.7
+CATALOG: 2026.09.21.MBM2
+RUNTIME_EVIDENCE_DATE: 2026-09-21
+
+PROVEN USER RUNTIME EVIDENCE
+- 19.0.3.0.6 upgraded successfully and Full Enterprise Source Contract/Reconcile/Execute Current completed as controlled HTTP 200 requests.
+- Execute Current stopped at bounded Journey `enterprise.company` with:
+  Demo email addresses must use the reserved example.invalid domain.
+- The retained reusable Foundation Company predates the 19.0.3.0.5 source-literal correction and may still carry:
+  office@nusantara-logistics.example.invalid
+
+ROOT CONTRACT FAMILY
+The reusable Quick Foundation is intentionally persistent across Reset/Rebuild.
+Changing future source payload literals therefore cannot mutate an already-retained Foundation Company.
+The Full Enterprise Company Journey must reconcile the proven legacy semantic value under Foundation provenance,
+not relax the safety firewall and not create another Company.
+
+19.0.3.0.7 CLOSURE
+- Require canonical Ready Foundation code.
+- Require exactly one `FND-COMPANY` anchor resolving to `foundation.company_id`.
+- Require canonical Company name, phone and country before migration.
+- Recognize only the exact historical email value.
+- Rewrite only email to `office@example.invalid`.
+- Unknown email drift fails closed.
+- No broad sudo; no name-only adoption; no predecessor ACL/rule change.
+- Shared Journey engine records Reconciled independently from Created and Adopted.
+- Successful Company migration is classified RECONCILE.
+- Catalog and existing Dataset progress remain unchanged.
+
+EXPECTED RUNTIME RESUME
+Demo Company: Created 0 / Reconciled 1 / Adopted 0 / Existing 1 / Missing 0 / Duplicate 0 / PASS.
+Subsequent idempotent executions: no duplicate Company and no further mutation.
+
+

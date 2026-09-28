@@ -166,3 +166,4 @@
         <field name="search_view_id" ref="fleetone_documents.view_fleetone_driver_document_type_compat_search"/>
     </record>
 </odoo>
+

@@ -57,3 +57,4 @@ class FleetOneContractEvent(models.Model):
         if not self.vehicle_id:
             return False
         return {"type": "ir.actions.act_window", "name": _("Unit"), "res_model": "fleet.vehicle", "res_id": self.vehicle_id.id, "view_mode": "form", "target": "current"}
+

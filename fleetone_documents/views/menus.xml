@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <menuitem id="menu_fleetone_documents_root"
-              name="Documents"
-              parent="fleetone_base.menu_fleetone_root"
+              name="Fleet Documents"
+              parent="fleetone_base.menu_fleetone_domain_master"
               sequence="40"
               groups="fleetone_documents.group_document_user"/>
 
@@ -60,3 +60,4 @@
               action="action_fleetone_driver_document_type_compat"
               sequence="20"/>
 </odoo>
+

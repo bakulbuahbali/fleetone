@@ -24,3 +24,4 @@
 - `fleetone_documents` #10 will own the real document engine; `documents_document_id` remains a dependency-free integer handoff ID until that owner is built.
 - `fleetone_payroll_time` #28 will own Driver Time; `time_id` remains a dependency-free integer handoff ID until then.
 - `fleetone_license` #9 must import/extend `fleetone.license.type` and implement the three moved vehicle identities. Its old `fleetone.employee.license` overlaps #8 employee licensing and must be reconciled/migrated rather than run as a parallel engine.
+

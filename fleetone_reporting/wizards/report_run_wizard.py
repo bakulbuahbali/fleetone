@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from datetime import timedelta
 
@@ -92,3 +93,4 @@ class FleetoneReportingRunWizard(models.TransientModel):
             "res_model": "fleetone.reporting.run", "res_id": run.id,
             "view_mode": "form", "target": "current",
         }
+

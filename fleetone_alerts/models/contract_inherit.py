@@ -37,3 +37,4 @@ class FleetOneContract(models.Model):
                 ("source_res_id", "=", self.id),
             ],
         }
+

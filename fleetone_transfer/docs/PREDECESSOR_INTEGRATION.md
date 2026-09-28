@@ -1,3 +1,4 @@
+
 # FleetOne #16 Predecessor Integration Matrix
 
 | Earlier addon | Relationship | Integration decision |
@@ -19,3 +20,4 @@
 | fleetone_fuel | COMPATIBILITY | Fuel tank/pump/MPG/GPH workflows remain Fuel-owned; no reverse mutation. |
 
 No later FleetOne addon is a hard dependency or executable reference.
+

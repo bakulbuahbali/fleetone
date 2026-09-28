@@ -36,3 +36,4 @@ class ResConfigSettings(models.TransientModel):
                 raise ValidationError(_("Large Cost Threshold cannot be negative."))
             if not 1 <= settings.fleetone_cost_analytics_months_back <= 60:
                 raise ValidationError(_("Analytics Months Back must be between 1 and 60."))
+

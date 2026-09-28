@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo.tests import tagged
 
@@ -50,3 +51,4 @@ class TestFluidUIContracts(FluidCommonCase):
 
     def test_15_settings_inherited_view_exists(self):
         self.assertTrue(self.env.ref("fleetone_fluid.res_config_settings_view_form_fleetone_fluid"))
+

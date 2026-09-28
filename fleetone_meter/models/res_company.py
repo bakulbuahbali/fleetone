@@ -38,3 +38,4 @@ class ResCompany(models.Model):
                 raise ValidationError(_("Default Meter Back-date Days cannot be negative."))
             if company.fleetone_meter_tracker_variance_warning < 0:
                 raise ValidationError(_("Tracker/Meter Variance Warning cannot be negative."))
+

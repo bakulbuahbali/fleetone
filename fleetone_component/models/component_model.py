@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -339,3 +340,4 @@ class FleetOneComponentModel(models.Model):
         for rec in self:
             if rec.product_id and rec.product_id.uom_id:
                 rec.uom_id = rec.product_id.uom_id
+

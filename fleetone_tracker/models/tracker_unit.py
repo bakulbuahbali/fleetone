@@ -646,3 +646,4 @@ class FleetoneTrackerUnit(models.Model):
             return tracker_unit
 
         return self._sync_tracker_unit_from_vehicle(vehicle)
+

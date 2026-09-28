@@ -183,3 +183,4 @@
     <field name="code">action = records.action_bulk_generate_actions()</field>
   </record>
 </odoo>
+

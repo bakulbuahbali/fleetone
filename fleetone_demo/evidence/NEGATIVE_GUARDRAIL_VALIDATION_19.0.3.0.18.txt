@@ -1,0 +1,13 @@
+
+
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+VERSION: 19.0.3.0.18
+AUTHORITATIVE_SUITE: scripts/negative_guardrail.py
+TOTAL_FAILURE_CLASSES: 172
+EXECUTION_MODE: bounded slices over the same current 19.0.3.0.18 source
+SLICES_PASS: 0:25, 25:50, 50:75, 75:100, 100:125, 125:150, 150:172
+NEGATIVE_FAILURE_CLASSES: 172/172 PASS
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+NOTE: scripts/negative_guardrail_test.py is only a compatibility wrapper around scripts/negative_guardrail.py.
+
+

@@ -1,3 +1,4 @@
+
 # FleetOne Supplies — Model Ownership
 
 | Contract | Decision | Canonical owner / treatment |
@@ -25,3 +26,4 @@
 | Repair part consumption | MOVE_TO_NAMED_OWNER | #22 `fleetone_repair`; Supplies remains explicitly non-RO. |
 
 No parallel Product, Part, Employee, Unit, Stock ledger, Inventory Master, valuation or approval engine is created.
+

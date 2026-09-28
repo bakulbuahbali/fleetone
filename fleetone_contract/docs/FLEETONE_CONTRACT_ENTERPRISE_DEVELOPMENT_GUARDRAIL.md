@@ -89,3 +89,4 @@ the same deterministic gate. Nested Codex/endless retry is forbidden.
 
 Source completeness and real Windows Odoo runtime acceptance are reported
 separately. Static PASS never means install/upgrade/production PASS.
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetWise-style Inventory Transfer header and posting workflow.
 
@@ -595,3 +596,4 @@ class FleetOneInventoryTransfer(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+

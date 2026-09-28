@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import fields, models, _
 from odoo.exceptions import AccessError
@@ -29,3 +30,4 @@ class FleetOneFuelUpdateTankWizard(models.TransientModel):
         if isinstance(result, dict) and result.get("res_model") != "fleetone.fuel.tank.receipt":
             return result
         return {"type": "ir.actions.act_window", "res_model": "fleetone.fuel.tank.receipt", "res_id": receipt.id, "view_mode": "form", "target": "current"}
+

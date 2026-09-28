@@ -17,3 +17,4 @@ access_driver_training_officer,Driver Training Officer,model_fleetone_driver_tra
 access_driver_training_auditor,Driver Training Auditor,model_fleetone_driver_training,fleetone_license_cert.group_license_cert_auditor,1,0,0,0
 access_license_cert_renewal_wizard,License Cert Renewal Wizard,model_fleetone_license_cert_renewal_wizard,fleetone_license_cert.group_license_cert_officer,1,1,1,1
 access_fleetone_license_cert_fleetone_license_cert,Legacy License Cert ACL ID,model_fleetone_driver_license,fleetone_license_cert.group_license_cert_user,1,0,0,0
+

@@ -1,3 +1,4 @@
+
 # Changelog
 
 ## 19.0.2.0.0
@@ -19,3 +20,4 @@
 - Added dedicated Tire security roles, multi-company rules, private workflow capability tokens and immutable posted evidence.
 - Used Odoo 19 `models.Constraint`; no legacy `_sql_constraints` remain.
 - Added Enterprise Development Guardrail, UI/UX and completeness matrices, deterministic source validator and post-install test source.
+

@@ -63,3 +63,4 @@ the Tracker alert bridge requires Alerts Manager authority.
 This package is source/static validated only. Prepared Odoo tests are included but are
 not claimed as executed against the user's Windows Odoo service/database. Fresh install,
 upgrade, scheduler, mail/activity and role-matrix runtime acceptance remain separate.
+

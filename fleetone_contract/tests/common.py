@@ -33,3 +33,4 @@ class ContractCase(TransactionCase):
 
     def _create_contract(self, **extra):
         return self.env["fleetone.contract"].create(self._contract_vals(**extra))
+

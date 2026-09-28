@@ -10,3 +10,4 @@ Future named-owner follow-up:
 4. `fleetone_tool` #31 — implement original active Tool Kit/Kit Line and Tracker Unit/Employee tool-link intent.
 5. `fleetone_contract` #32 — optional commercial comparison between should-have-earned and contract rules.
 6. reporting/integration/mobile/AI addons — consume stable read/payload contracts; do not move Tracker transactional ownership.
+

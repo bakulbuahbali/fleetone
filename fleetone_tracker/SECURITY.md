@@ -31,3 +31,4 @@ UI readonly/invisible rules are not treated as security. In particular:
 Narrow `sudo()` calls are used only inside private workflow primitives to create immutable
 history or synchronize derived Tracker state. The initiating user's identity is snapshotted
 before elevation where evidence requires it.
+

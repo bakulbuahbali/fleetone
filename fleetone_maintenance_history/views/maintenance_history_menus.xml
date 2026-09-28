@@ -8,7 +8,7 @@
     <field name="context">{'search_default_closed': 1, 'search_default_group_by_year': 1}</field>
   </record>
 
-  <menuitem id="menu_mh_root" name="Maintenance History" parent="fleetone_repair.menu_fleetone_repair_root" sequence="50" groups="fleetone_maintenance_history.group_fleetone_mh_viewer"/>
+  <menuitem id="menu_mh_root" name="Maintenance History" parent="fleetone_base.menu_fleetone_domain_maintenance" sequence="50" groups="fleetone_maintenance_history.group_fleetone_mh_viewer"/>
   <menuitem id="menu_mh_review" name="History Review" parent="menu_mh_root" action="action_maintenance_history" sequence="10"/>
   <menuitem id="menu_mh_quick_review" name="Quick Review" parent="menu_mh_root" action="action_mh_filter_wizard" sequence="20" groups="fleetone_maintenance_history.group_fleetone_mh_analyst"/>
   <menuitem id="menu_mh_analysis" name="Cost &amp; Downtime Analysis" parent="menu_mh_root" action="action_maintenance_history_analysis" sequence="30" groups="fleetone_maintenance_history.group_fleetone_mh_analyst"/>
@@ -22,3 +22,4 @@
   <menuitem id="menu_mh_print" name="Print History" parent="menu_mh_root" action="action_mh_bulk_print_wizard" sequence="80" groups="fleetone_maintenance_history.group_fleetone_mh_analyst"/>
   <menuitem id="menu_mh_settings" name="Settings" parent="menu_mh_root" action="fleetone_base.action_fleetone_settings" sequence="90" groups="fleetone_maintenance_history.group_fleetone_mh_manager"/>
 </odoo>
+

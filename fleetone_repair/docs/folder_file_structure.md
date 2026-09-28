@@ -25,3 +25,4 @@ fleetone_repair/
 ├── scripts/                         # deterministic source validator
 └── docs/                            # guardrail, preservation, parity, UI, runtime evidence
 ```
+

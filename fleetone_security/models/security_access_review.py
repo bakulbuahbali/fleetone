@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetOne periodic and ad-hoc access review workflow."""
 
@@ -602,3 +603,4 @@ class FleetOneSecurityAccessReviewLine(models.Model):
                 },
             )
         return True
+

@@ -33,3 +33,4 @@
 - tagged Odoo test source and deterministic source validator.
 
 Machine-derived final counts are recorded by `scripts/validate_manifest.py` and `docs/SOURCE_STATIC_VALIDATION.txt` after the final tree is complete.
+

@@ -31,3 +31,4 @@ class FleetVehicle(models.Model):
         if not self.fleetone_primary_contract_id:
             return False
         return {"type": "ir.actions.act_window", "name": _("Primary Contract"), "res_model": "fleetone.contract", "res_id": self.fleetone_primary_contract_id.id, "view_mode": "form", "target": "current"}
+

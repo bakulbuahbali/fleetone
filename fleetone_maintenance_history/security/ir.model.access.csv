@@ -6,3 +6,4 @@ access_mh_part_viewer,maintenance.history.part.viewer,model_fleetone_maintenance
 access_mh_saved_filter_analyst,maintenance.history.saved.filter.analyst,model_fleetone_maintenance_history_saved_filter,group_fleetone_mh_analyst,1,1,1,1
 access_mh_filter_wizard_analyst,maintenance.history.filter.wizard.analyst,model_fleetone_maintenance_history_filter_wizard,group_fleetone_mh_analyst,1,1,1,1
 access_mh_bulk_print_wizard_analyst,maintenance.history.bulk.print.wizard.analyst,model_fleetone_maintenance_history_bulk_print_wizard,group_fleetone_mh_analyst,1,1,1,1
+

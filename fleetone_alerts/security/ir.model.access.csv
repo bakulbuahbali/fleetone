@@ -16,3 +16,4 @@ access_alert_run_rules_wiz,Run Alert Rules Wizard,model_fleetone_alert_run_rules
 access_alert_ack_wiz,Acknowledge Alert Wizard,model_fleetone_alert_acknowledge_wizard,group_fleetone_alerts_operator,1,1,1,1
 access_alert_resolve_wiz,Resolve Alert Wizard,model_fleetone_alert_resolve_wizard,group_fleetone_alerts_operator,1,1,1,1
 access_alert_digest_wiz,Prepare Alert Digest Wizard,model_fleetone_alert_send_digest_wizard,group_fleetone_alerts_operator,1,1,1,1
+

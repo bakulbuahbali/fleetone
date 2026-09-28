@@ -1,3 +1,4 @@
+
 # FleetOne Tire — FleetWise Version 6 Parity
 
 | FleetWise contract | FleetOne implementation | Source status |
@@ -17,3 +18,4 @@
 | Comparable life/cost analysis | list/search/pivot/graph event analysis, Tire lifecycle cost and cost/distance | IMPLEMENTED |
 
 | Tire lifecycle analysis | Tire-level Pivot/Graph by manufacturer/definition/state plus Flat/Retread/Inspection analytics, leaving cross-module reporting to later `fleetone_reporting` | IMPLEMENTED IN ADDON SCOPE |
+

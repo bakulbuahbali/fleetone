@@ -1,0 +1,42 @@
+
+
+FLEETONE_DEMO_RUNTIME_DEMO_EMAIL_SAFETY_CLOSURE
+VERSION: 19.0.3.0.5
+CATALOG_VERSION: 2026.09.21.MBM2
+RUNTIME_EVIDENCE_DATE: 2026-09-21
+
+USER_RUNTIME_EVIDENCE
+- Quick Validate Dataset: all validation lines PASS.
+- Quick Generate Full idempotency: all 15 active Journeys PASS through shared execution engine.
+- Full Enterprise Source Compatibility: PASS.
+- Full Enterprise Reconcile Existing Dataset: 2/51 Journeys PASS; Demo Company READY.
+- Full Enterprise Execute Current: FAILED at Demo Company with exact diagnostic:
+  Demo email addresses must use the reserved example.invalid domain.
+- Odoo log confirms Source Contract, Reconcile and Execute Current completed as controlled HTTP 200 calls; Journey engine persisted the bounded failure instead of leaking an RPC traceback.
+
+ROOT CONTRACT
+- fleetone.demo.safety.assert_safe_email() requires explicit demo addresses to end in @example.invalid.
+- Enterprise Demo Company producer used office@nusantara-logistics.example.invalid, which violates that exact contract.
+- Reusable Quick Foundation carried the same latent Company literal and therefore belonged to the same defect family.
+
+CLOSURE
+- Enterprise Demo Company email: office@example.invalid.
+- Reusable Quick Foundation Demo Company email: office@example.invalid.
+- Safety firewall is NOT relaxed.
+- Enterprise partner/person and Quick/Foundation explicit email identities are safety-asserted before create.
+- Static validator scans explicit Demo model email literals and rejects any address not ending @example.invalid.
+- Two bounded Model-by-Model negative mutations prove Enterprise and Foundation Company regressions are rejected.
+- Existing Full Enterprise progress is preserved; Journey Catalog remains 2026.09.21.MBM2.
+- Quick 15/15 runtime-proven semantics are not redefined.
+
+STATIC/SOURCE_ACCEPTANCE
+- Main source/static validator: PASS.
+- Model-by-Model validator: PASS.
+- N7 deterministic reconciliation: PASS.
+- Legacy negative guardrails: 172/172 PASS.
+- Model-by-Model negative guardrails: 23/23 PASS.
+- N7 negative guardrails: 5/5 PASS.
+- Total negative failure classes: 200/200 PASS.
+- Native Windows Odoo runtime for 19.0.3.0.5: NOT_RUN until user upgrade/resume.
+
+

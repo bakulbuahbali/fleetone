@@ -65,3 +65,4 @@ cron/workflow acceptance remains a separate real-runtime gate.
 - Core247 dependencies: **0**
 
 Static evidence remains separate from Windows Odoo runtime acceptance.
+

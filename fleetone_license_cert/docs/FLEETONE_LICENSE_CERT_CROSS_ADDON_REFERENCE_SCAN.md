@@ -14,3 +14,4 @@ A read-only scan of the supplied active FleetOne source (excluding every digit-p
 ## Dependency result
 
 Addon #8 requires only standard Odoo modules and completed predecessors. No executable reference forces a hard dependency on `fleetone_license`, `fleetone_documents`, `fleetone_payroll_time`, or any Core247 module.
+

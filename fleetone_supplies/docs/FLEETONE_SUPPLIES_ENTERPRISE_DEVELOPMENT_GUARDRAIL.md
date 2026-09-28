@@ -1,3 +1,4 @@
+
 # FleetOne Supplies — Enterprise Development Guardrail
 
 This document is a **HARD GATE**. Syntax PASS, static PASS or isolated test PASS cannot override a failed business, preservation, security, UI or runtime gate. The user's numbering intentionally skips Hard Gate 11; no new Gate 11 is invented.
@@ -89,3 +90,4 @@ Any future Codex repair is limited to **one bounded implementation attempt for o
 ## HARD GATE 15 — ENTERPRISE COMPLETENESS MATRIX
 
 `FLEETONE_SUPPLIES_ENTERPRISE_COMPLETENESS_MATRIX.md` separately tracks preservation, FleetWise parity, ownership, dependency direction, Odoo 19 compatibility, UI/UX, security, Stock authority, cost semantics, evidence, tests, static validation and runtime status. **Source/static PASS is never runtime PASS.**
+

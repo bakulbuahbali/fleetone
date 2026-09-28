@@ -80,3 +80,4 @@ class FleetOneTrackerCase(TransactionCase):
             "note": note,
         })
         return wizard.action_confirm_transfer()
+

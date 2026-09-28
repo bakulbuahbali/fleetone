@@ -115,3 +115,4 @@ class TestComplianceAuditFinding(ComplianceCase):
         self.assertEqual(len(lines), 2)
         self.assertEqual(set(lines.mapped("checklist_id").ids), {first.id, second.id})
 
+

@@ -9,3 +9,4 @@ Later corrective-work ownership consumes Tickler, never the reverse.
 No field in this addon points to a later Repair Order/Recall/Workshop model. Source references are generic provenance only and are validated against installed models when used.
 
 
+

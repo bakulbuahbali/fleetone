@@ -1,3 +1,4 @@
+
 # FleetOne Vendor — Downstream Contract Matrix
 
 The supplied FleetOne composite was scanned read-only for active later-addon
@@ -18,3 +19,4 @@ Dependency direction remains:
 `fleetone_base → fleetone_security → fleetone_vendor`
 
 No reverse dependency and no Core247 bridge is introduced.
+

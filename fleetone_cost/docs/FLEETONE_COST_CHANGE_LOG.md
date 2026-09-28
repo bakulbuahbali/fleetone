@@ -27,3 +27,4 @@
 - Added real smart/action buttons and manual analytics recompute.
 - Updated mail-template inline expressions.
 - Added tests, guardrail, matrices and deterministic source validation.
+

@@ -35,3 +35,4 @@ class FleetVehicle(models.Model):
         return {"type":"ir.actions.act_window","name":_("New Repair Order"),
                 "res_model":"fleetone.repair.order","view_mode":"form",
                 "context":{"default_vehicle_id":self.id,"default_company_id":self.company_id.id}}
+

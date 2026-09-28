@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # File: models/mixins/__init__.py
 # Addon: fleetone_base

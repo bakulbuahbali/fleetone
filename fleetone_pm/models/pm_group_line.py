@@ -216,3 +216,4 @@ class FleetOnePMGroupLine(models.Model):
             if self.env["fleetone.vehicle.pm.schedule"].with_context(active_test=False).search_count([("group_line_id", "=", line.id)]):
                 raise UserError(_("Archive this PM template line instead of deleting it because Unit schedules reference it."))
         return super().unlink()
+

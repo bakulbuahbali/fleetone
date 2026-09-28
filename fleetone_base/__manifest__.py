@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 {
     "name": "FleetOne Base",
@@ -53,3 +54,4 @@
         "demo/demo.xml",
     ],
 }
+

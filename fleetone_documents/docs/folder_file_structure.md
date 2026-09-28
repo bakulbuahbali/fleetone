@@ -1,4 +1,3 @@
-
 fleetone_documents/
 ├── __init__.py
 ├── __manifest__.py
@@ -71,3 +70,4 @@ fleetone_documents/
 │
 └── demo/
     └── documents_demo.xml                      # contoh: STNK, asuransi, permit, foto insiden per unit
+

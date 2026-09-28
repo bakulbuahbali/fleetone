@@ -372,3 +372,4 @@ class FleetOneCostAnalytics(models.Model):
         action = self.env["ir.actions.actions"]._for_xml_id(action_xml)
         action["domain"] = domain
         return action
+

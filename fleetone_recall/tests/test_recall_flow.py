@@ -145,3 +145,4 @@ class TestFleetOneRecallContracts(TransactionCase):
             "action_print_progress",
         ):
             self.assertTrue(hasattr(Campaign, method_name), method_name)
+

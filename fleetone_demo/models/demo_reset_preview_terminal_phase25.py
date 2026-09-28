@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 """Phase24 Reset Preview plus Phase25 terminal-row semantics."""
 import hashlib
@@ -126,6 +128,19 @@ class FleetOneDemoResetPreviewWizard(models.TransientModel):
             elif row.ownership_type == "reference_only":
                 counts["reference_count"] += 1
 
+            # Shared reference safety is cross-Dataset, not merely local.  If a
+            # different active Demo Dataset references this exact owned target,
+            # deleting it would invalidate that Dataset's deterministic evidence.
+            # The owner therefore remains authoritative but its reset is blocked
+            # until no active foreign reference depends on the target.
+            foreign_references = scoped.env["fleetone.demo.record"].sudo().search([
+                ("dataset_id", "!=", dataset.id),
+                ("model_name", "=", row.model_name),
+                ("record_id", "=", row.record_id),
+                ("registry_state", "=", "active"),
+                ("ownership_type", "=", "reference_only"),
+            ]) if row.ownership_type in ("created_owned", "side_effect_owned") else scoped.env["fleetone.demo.record"]
+
             if row.registry_state in _TERMINAL_RESET_STATES:
                 spec.update(
                     planned_action="already_reset",
@@ -157,6 +172,18 @@ class FleetOneDemoResetPreviewWizard(models.TransientModel):
                     planned_action="blocked",
                     blocking=True,
                     note="Registry row is reset-blocked by its owner contract.",
+                )
+                counts["blocked_count"] += 1
+            elif foreign_references:
+                dependent_codes = ", ".join(sorted(set(foreign_references.mapped("dataset_id.code"))))
+                spec.update(
+                    planned_action="blocked",
+                    record_exists=True,
+                    blocking=True,
+                    note=(
+                        "Owned target is referenced by another active Demo Dataset"
+                        + (": " + dependent_codes if dependent_codes else ".")
+                    ),
                 )
                 counts["blocked_count"] += 1
             else:
@@ -354,10 +381,5 @@ class FleetOneDemoResetPreviewLinePhase25(models.TransientModel):
 
 
 _TERMINAL_RESET_STATES = {"reset_deleted", "cascade_deleted"}
-
-
-
-
-
 
 

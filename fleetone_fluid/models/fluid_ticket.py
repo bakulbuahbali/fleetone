@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetOne Fluid Ticket workflow.
 
@@ -1302,3 +1303,4 @@ class FleetOneFluidTicket(models.Model):
                 note=ticket.validation_note or _("Fluid Ticket requires operational review."),
             )
         return True
+

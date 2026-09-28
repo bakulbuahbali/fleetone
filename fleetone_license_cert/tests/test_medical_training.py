@@ -56,3 +56,4 @@ class TestFleetOneMedicalTraining(FleetOneLicenseCertCommon):
     def test_27_training_time_hook_is_bounded(self):
         training = self.env["fleetone.driver.training"].create({"driver_id": self.driver.id, "training_type": "safety", "duration_hours": 1})
         self.assertIsInstance(training._time_tracker_model_loaded(), bool)
+

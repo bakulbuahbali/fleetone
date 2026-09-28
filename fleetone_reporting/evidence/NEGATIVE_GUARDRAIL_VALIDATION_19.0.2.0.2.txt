@@ -1,0 +1,58 @@
+
+FLEETONE_REPORTING_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 0:15 of 45
+DIGIT_BACKUP: PASS — validator return=1; FAIL: Digit-prefixed backup artifact is forbidden: 0_runtime_backup.py
+LEGACY_SQL_CONSTRAINT: PASS — validator return=1; FAIL: Legacy _sql_constraints is forbidden: models/report_catalog.py
+LATER_ADDON_DEPENDENCY: PASS — validator return=1; FAIL: Later FleetOne dependency forbidden for addon #36: ['fleetone_dashboard']
+CORE247_DEPENDENCY: PASS — validator return=1; FAIL: Core247 dependency is forbidden
+TRACKER_HISTORY_FIELD_LOSS: PASS — validator return=1; FAIL: Tracker History bridge fields missing: ['reporting_bridge_enabled']
+TRACKER_HISTORY_METHOD_LOSS: PASS — validator return=1; FAIL: Tracker History bridge methods missing: ['_prepare_reporting_bridge_payload']
+TRACKER_HISTORY_PAYLOAD_KEY_LOSS: PASS — validator return=1; FAIL: Tracker History reporting payload key loss: ['source_location_code']
+TRACKER_UNIT_PAYLOAD_KEY_LOSS: PASS — validator return=1; FAIL: Tracker Unit reporting payload key loss: ['current_earned_amount']
+BRIDGE_FIELD_LOSS: PASS — validator return=1; FAIL: Tracker Rate bridge fields missing: ['prepared_for_actual_revenue_bridge']
+BRIDGE_METHOD_LOSS: PASS — validator return=1; FAIL: Tracker Rate bridge methods missing: ['build_from_tracker_history']
+BRIDGE_PAYLOAD_KEY_LOSS: PASS — validator return=1; FAIL: Tracker Rate bridge payload key loss: ['total_billable_units']
+HISTORICAL_ACL_LOSS: PASS — validator return=1; FAIL: Historical Reporting ACL XML ID is missing
+ODOO19_TREE_TAG: PASS — validator return=1; FAIL: Odoo 19 <tree> tag is forbidden: views/report_catalog_views.xml
+ODOO19_SEARCH_GROUP: PASS — validator return=1; FAIL: Odoo 19 search-view <group> must be plain: views/report_catalog_views.xml attrs={'string': 'Legacy Group'}
+UNSAFE_ORM_MULTIPLE_BASE: PASS — validator return=1; FAIL: Unsafe ORM multiple inheritance: models/report_catalog.py FleetoneReportingReport bases=['models.Model', 'object']
+NEGATIVE_FAILURE_CLASSES_SLICE: 15
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+FLEETONE_REPORTING_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 15:30 of 45
+POSTGRES_M2M_IDENTIFIER: PASS — validator return=1; FAIL: Potential PostgreSQL Many2many identifier >63 bytes: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+SEARCH_VIEW_LOSS: PASS — validator return=1; FAIL: Dedicated view coverage missing for fleetone.reporting.kpi.snapshot: ['search']
+ARBITRARY_SAFE_EVAL: PASS — validator return=1; FAIL: Arbitrary/dynamic execution token forbidden (safe_eval() in models/unsafe_dynamic.py
+DUPLICATE_XML_ID: PASS — validator return=1; FAIL: Duplicate XML ID(s): ['view_reporting_report_search']
+PREDECESSOR_OWNER_REDEFINITION: PASS — validator return=1; FAIL: Reporting-owned model identity mismatch: missing=[] extra=['fleetone.alert.event']
+REPORT_ADAPTER_LOSS: PASS — validator return=1; FAIL: Reporting adapter coverage mismatch: missing=['alerts'] extra=['alerts_removed']
+KPI_SOURCE_LOSS: PASS — validator return=1; FAIL: KPI source selection mismatch: missing=['open_alert'] extra=['open_alert_removed']
+SOURCE_DRILLDOWN_SUDO: PASS — validator return=1; FAIL: Source drill-down must not sudo
+IMMUTABLE_LINE_GUARD_LOSS: PASS — validator return=1; FAIL: Reporting Line immutability guard is missing
+SNAPSHOT_IMMUTABILITY_GUARD_LOSS: PASS — validator return=1; FAIL: KPI Snapshot immutability guard is missing
+SNAPSHOT_IDEMPOTENCY_LOSS: PASS — validator return=1; FAIL: KPI Snapshot idempotency constraint is missing
+TRACKER_OPTOUT_GUARD_LOSS: PASS — validator return=1; FAIL: Tracker reporting bridge create opt-out backend guard is missing
+TRACKER_REFRESH_AUTH_LOSS: PASS — validator return=1; FAIL: Tracker reporting bridge refresh authorization is missing
+TRACKER_REBUILD_AUTH_LOSS: PASS — validator return=1; FAIL: Tracker reporting bridge rebuild authorization is missing
+TRACKER_IDEMPOTENT_REBUILD_LOSS: PASS — validator return=1; FAIL: Tracker reporting bridge idempotent rebuild guard is missing
+NEGATIVE_FAILURE_CLASSES_SLICE: 15
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+FLEETONE_REPORTING_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 30:45 of 45
+REPORT_LIFECYCLE_BACKEND_GUARD_LOSS: PASS — validator return=1; FAIL: Report Catalog lifecycle backend guard is missing
+SCHEDULE_LIFECYCLE_BACKEND_GUARD_LOSS: PASS — validator return=1; FAIL: Reporting Schedule lifecycle backend guard is missing
+RUN_CREATE_EVIDENCE_GUARD_LOSS: PASS — validator return=1; FAIL: Reporting Run create-evidence backend guard is missing
+RELATION_TYPED_DRIVER_RESOLVER_LOSS: PASS — validator return=1; FAIL: Typed FleetOne Driver projection resolver is missing
+RELATION_HR_EMPLOYEE_BRIDGE_LOSS: PASS — validator return=1; FAIL: HR Employee -> FleetOne Driver bridge is missing
+RELATION_UNTYPED_M2O_REINTRODUCED: PASS — validator return=1; FAIL: Normalized Reporting FKs must not use untyped numeric M2O projection
+SOURCE_FILTER_COMODEL_GUARD_LOSS: PASS — validator return=1; FAIL: Driver filter comodel bridge is missing
+RELATION_COMPANY_SCOPE_GUARD_LOSS: PASS — validator return=1; FAIL: Reporting normalized relation company-scope guard is missing
+RELATION_PREINSERT_VALIDATION_LOSS: PASS — validator return=1; FAIL: Reporting execution must prevalidate normalized FK targets before line create
+REPORT_EXECUTION_SAVEPOINT_LOSS: PASS — validator return=1; FAIL: Reporting execution must isolate SQL/constraint failures in a savepoint
+REPORT_DOMAIN_SEARCHABILITY_GUARD_LOSS: PASS — validator return=1; FAIL: Reporting SQL-domain searchability guard is missing
+REPORT_ORDER_SEARCHABILITY_GUARD_LOSS: PASS — validator return=1; FAIL: Reporting SQL ORDER BY stored-field guard is missing
+PM_DUE_NONSTORED_ORDER_REINTRODUCED: PASS — validator return=1; FAIL: PM Due adapter must not SQL-order by live/non-stored next_due_date
+KPI_DOMAIN_SEARCHABILITY_GUARD_LOSS: PASS — validator return=1; FAIL: KPI SQL-domain searchability guard is missing
+TIRE_KPI_LIVE_EVALUATION_LOSS: PASS — validator return=1; FAIL: Tire attention KPI must evaluate live condition_state on bounded records
+NEGATIVE_FAILURE_CLASSES_SLICE: 15
+NEGATIVE_GUARDRAIL_VALIDATION: PASS

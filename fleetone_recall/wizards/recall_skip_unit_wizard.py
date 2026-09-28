@@ -45,3 +45,4 @@ class FleetOneRecallSkipUnitWizard(models.TransientModel):
             )
         self.line_ids.mapped("campaign_id")._try_mark_ready_to_close()
         return {"type": "ir.actions.act_window_close"}
+

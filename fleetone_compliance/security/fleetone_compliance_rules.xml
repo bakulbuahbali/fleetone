@@ -67,3 +67,4 @@
     <field name="groups" eval="[(4, ref('group_fleetone_compliance_viewer'))]"/>
   </record>
 </odoo>
+

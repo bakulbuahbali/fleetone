@@ -60,3 +60,4 @@ Transient workflow: `fleetone.transfer.unit.wizard`.
 - post-init Tracker Master synchronization hook;
 - 48 test methods;
 - deterministic static validator and canonical Guardrail documentation.
+

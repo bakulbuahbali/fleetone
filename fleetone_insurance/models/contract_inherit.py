@@ -31,3 +31,4 @@ class FleetOneContract(models.Model):
     def action_open_insurance_claims(self):
         self.ensure_one(); require_insurance_viewer(self.env)
         return {"type": "ir.actions.act_window", "name": _("Contract Insurance Claims"), "res_model": "fleetone.insurance.claim", "view_mode": "list,kanban,form,pivot,graph", "domain": [("policy_id.contract_id", "=", self.id)]}
+

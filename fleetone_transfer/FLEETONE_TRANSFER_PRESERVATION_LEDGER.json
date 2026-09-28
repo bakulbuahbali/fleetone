@@ -1,3 +1,4 @@
+
 {
   "project": "FleetOne",
   "addon": "fleetone_transfer",
@@ -38,3 +39,4 @@
   ],
   "original_active_feature_loss": "NONE"
 }
+

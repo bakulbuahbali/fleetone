@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError
@@ -583,3 +584,4 @@ class FleetOneVendorRating(models.Model):
         for rec in self:
             if rec.score < 0 or rec.score > 5:
                 raise ValidationError(_("Score must be between 0 and 5."))
+

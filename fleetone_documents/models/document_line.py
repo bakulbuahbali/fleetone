@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 
 from odoo import _, api, fields, models
@@ -669,3 +668,4 @@ class FleetoneDocumentLine(models.Model):
             "effective_date": self.effective_date,
             "expiry_date": self.expiry_date,
         }
+

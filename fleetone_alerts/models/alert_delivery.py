@@ -51,3 +51,4 @@ class FleetOneAlertDelivery(models.Model):
     def action_open_event(self):
         self.ensure_one(); require_alert_viewer(self.env)
         return source_action("fleetone.alert.event", self.event_id.id, _("Alert Event"))
+

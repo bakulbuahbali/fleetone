@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 """Static source validator for FleetOne Security.
 
@@ -295,3 +296,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

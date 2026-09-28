@@ -19,3 +19,4 @@ class ResConfigSettings(models.TransientModel):
     fleetone_meter_tracker_variance_warning = fields.Float(
         related="company_id.fleetone_meter_tracker_variance_warning", readonly=False,
     )
+

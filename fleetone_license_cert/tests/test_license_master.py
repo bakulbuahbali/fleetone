@@ -60,3 +60,4 @@ class TestFleetOneLicenseMaster(FleetOneLicenseCertCommon):
         self.assertEqual(self.driver.license_count, 1)
         self.assertEqual(self.driver.certification_count, 1)
         self.assertIn(self.driver.license_cert_compliance_status, ("compliant", "warning", "non_compliant"))
+

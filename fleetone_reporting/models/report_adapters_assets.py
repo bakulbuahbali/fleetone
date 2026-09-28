@@ -1,9 +1,10 @@
+
 # -*- coding: utf-8 -*-
 """Fixed cost, inventory, purchasing, tire, tool, and supplier adapters."""
 
 from odoo import models
 
-from .common import field_value, first_m2o_id, first_text, as_float
+from .common import field_value, first_text, as_float, fleet_vehicle_id, fleetone_driver_id, business_partner_id
 
 
 class FleetoneReportingRunAssets(models.Model):
@@ -31,7 +32,7 @@ class FleetoneReportingRunAssets(models.Model):
                 amount_secondary=field_value(record, "cost_per_km", 0.0),
                 variance_amount=field_value(record, "cost_per_hour", 0.0),
                 is_exception=False,
-                vehicle_id=first_m2o_id(record, ["vehicle_id"]),
+                vehicle_id=fleet_vehicle_id(record),
             ))
         return rows
 
@@ -163,8 +164,8 @@ class FleetoneReportingRunAssets(models.Model):
                 amount_secondary=field_value(record, "fleetone_freight_amount", 0.0),
                 variance_amount=as_float(ordered) - as_float(received),
                 is_exception=as_float(ordered) > as_float(received) and str(state or "").lower() in {"purchase", "done"},
-                partner_id=first_m2o_id(record, ["partner_id"]),
-                vehicle_id=first_m2o_id(record, ["fleetone_vehicle_id"]),
+                partner_id=business_partner_id(record),
+                vehicle_id=fleet_vehicle_id(record),
             ))
         return rows
 
@@ -210,7 +211,7 @@ class FleetoneReportingRunAssets(models.Model):
                 due_date=field_value(record, "calibration_due_date", False) or field_value(record, "maintenance_due_date", False),
                 severity="warning" if exception else "info",
                 is_exception=exception,
-                vehicle_id=first_m2o_id(record, ["current_vehicle_id"]),
+                vehicle_id=fleet_vehicle_id(record),
             ))
         assignments = self._search_source("fleetone.tool.assignment", date_field="planned_issue_datetime", order="planned_issue_datetime desc, id desc")
         for record in assignments:
@@ -248,6 +249,7 @@ class FleetoneReportingRunAssets(models.Model):
                 amount_secondary=field_value(record, "parts_markup_pct", 0.0),
                 severity="critical" if compliance in {"blocked", "suspended"} else "warning" if exception else "info",
                 is_exception=exception,
-                partner_id=first_m2o_id(record, ["partner_id"]),
+                partner_id=business_partner_id(record),
             ))
         return rows
+

@@ -67,3 +67,4 @@
         <field name="groups" eval="[(4, ref('fleetone_license_cert.group_license_cert_officer')), (4, ref('fleetone_license_cert.group_license_cert_auditor'))]"/>
     </record>
 </odoo>
+

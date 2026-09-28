@@ -1,5 +1,22 @@
 # FleetOne AI Predictive — Direct Full Corrected Build Report
 
+Project: FleetOne standalone  
+Addon: `fleetone_ai_predictive` #40  
+Target: Odoo 19 Community  
+Version: `19.0.2.0.3`  
+Authoritative technical baseline: latest supplied composite SHA-256 `b2e0932be40eb38e72ceca2e7853a0f6661997ae0686272b3da5b1b11e9ff19c`  
+Windows runtime acceptance: NOT YET CLAIMED for 19.0.2.0.3
+
+## Runtime repair 19.0.2.0.3
+- Runtime-proven defect: SQL search on non-stored `fleetone.tire.condition_state`.
+- Same-family latent defect closed: SQL search on non-stored `fleetone.trip.is_overdue`.
+- Stored/search-adapted feature fields continue through guarded ORM domains.
+- Live-only features use bounded recordset filtering after Vehicle-scoped searchable domains.
+- Exact immutable Feature Snapshot hash evidence is reused before create.
+- No predecessor record is mutated and the existing interpretable scoring model is preserved.
+
+# FleetOne AI Predictive — Direct Full Corrected Build Report
+
 Project: FleetOne standalone
 Addon: `fleetone_ai_predictive` #40
 Target: Odoo 19 Community
@@ -41,3 +58,10 @@ Runtime: not claimed until Windows Odoo proves install/upgrade.
 - Full owned/transient view-field audit found no second mismatch.
 - Deterministic validator now rejects unknown view fields, invalid object-button methods, unknown Search-domain fields, and unknown group-by fields before runtime.
 - No predictive business model, scoring formula, forecast formula, predecessor ownership, security role, ACL, or Tracker bridge contract changed.
+
+## Runtime repair 19.0.2.0.3
+- Windows runtime evidence proved `fleetone.tire.condition_state` is live/non-stored and cannot be compiled into SQL.
+- Full feature-source audit also identified `fleetone.trip.is_overdue` as the same defect family.
+- Both are now bounded live evaluations after Vehicle-scoped searchable domains; all ordinary feature domains pass through a stored/search-adapter guard.
+- No predecessor lifecycle data is mutated; AI remains read-only toward #1–#39.
+

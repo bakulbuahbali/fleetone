@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import Command
 from odoo.exceptions import AccessError
@@ -53,3 +54,4 @@ class TestFleetOneSecurityGuards(TransactionCase):
             ("group_id", "=", portal_group.id),
         ])
         self.assertFalse(acl)
+

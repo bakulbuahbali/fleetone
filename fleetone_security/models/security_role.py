@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetOne security role.
 
@@ -406,3 +407,4 @@ class FleetOneSecurityRole(models.Model):
     def unlink(self):
         self.env.user._fleetone_require_security_admin()
         return super().unlink()
+

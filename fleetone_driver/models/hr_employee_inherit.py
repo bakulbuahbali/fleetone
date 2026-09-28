@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 from odoo import _, api, fields, models
@@ -202,3 +203,4 @@ class HREmployee(models.Model):
         else:
             self._fleetone_sync_driver_profile()
         return self.action_open_fleetone_driver()
+

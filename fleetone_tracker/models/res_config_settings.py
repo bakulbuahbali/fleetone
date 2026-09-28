@@ -23,3 +23,4 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.fleetone_tracker_allow_same_location_transfer",
         readonly=False,
     )
+

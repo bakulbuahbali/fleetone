@@ -1,0 +1,10 @@
+
+
+FLEETONE_DEMO_MODEL_BY_MODEL_TARGETED_NEGATIVE
+VERSION: 19.0.3.0.9
+JOURNEY_SUCCESS_FINAL_STATE_STALE_FAILED: PASS — validator rejected preservation of dataset.state as successful Journey final state.
+STALE_CONTROLLER_FAILURE_REPAIR_LOSS: PASS — validator rejected removal of stale FAILED controller reconciliation repair.
+TARGETED_NEW_NEGATIVE_GUARDS: 2/2 PASS
+Historical 19.0.3.0.8 Model-by-Model negative suite remains packaged as prior evidence; this file records the two new v0.9 regression families executed against the v0.9 validator.
+
+

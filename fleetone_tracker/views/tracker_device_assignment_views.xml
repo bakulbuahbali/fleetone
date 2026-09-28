@@ -102,3 +102,4 @@
         <field name="context">{'search_default_open': 1}</field>
     </record>
 </odoo>
+

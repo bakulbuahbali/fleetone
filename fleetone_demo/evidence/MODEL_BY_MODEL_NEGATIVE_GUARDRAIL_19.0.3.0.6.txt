@@ -1,0 +1,34 @@
+
+
+FLEETONE_DEMO_MODEL_BY_MODEL_NEGATIVE_GUARDRAIL
+JOURNEY_STATE_LOSS: PASS — FAIL: Journey state machine drift
+LEGACY_CLASSIFICATION_LOSS: PASS — FAIL: Legacy classification vocabulary drift
+QUICK_JOURNEY_LOSS: PASS — FAIL: 'quick.purchase'
+QUICK_54_CARDINALITY_DRIFT: PASS — FAIL: Quick supporting-master cardinality drift
+SHARED_ENGINE_GENERATE_BYPASS: PASS — FAIL: Legacy Generate API is not retired into shared Journey Engine
+EXECUTE_NEXT_LOSS: PASS — FAIL: Shared Journey Engine method missing: execute_next
+PENDING_FAIL_CLOSED_LOSS: PASS — FAIL: Both enterprise domain and L1-L8 reporting pending loops must fail closed
+L8_REPORTING_LOSS: PASS — FAIL: L1-L8 reporting sufficiency registry drift
+QUICK_GROUP_DISPATCH_LOSS: PASS — FAIL: Quick E4 bounded group dispatcher missing
+ENTERPRISE_STAGE_DISPATCH_LOSS: PASS — FAIL: Enterprise stage dispatcher missing
+CONTROL_CENTER_RECONCILE_LOSS: PASS — FAIL: Control Center actions missing: ['action_reconcile_existing_dataset']
+JOURNEY_SECURITY_RULE_LOSS: PASS — FAIL: Journey multi-company record rule missing
+JOURNEY_ENGINE_PREFLIGHT_LOSS: PASS — FAIL: Source Compatibility self-preflight does not include Journey Engine progression contract
+JOURNEY_DATASET_SCOPE_LOSS: PASS — FAIL: Journey Dataset company-scope helper missing
+JOURNEY_SCOPE_SUDO_BYPASS: PASS — FAIL: Journey Engine must not sudo-bypass Dataset company security
+POST_PASS_PROGRESS_PROPAGATION_LOSS: PASS — FAIL: PASS Journey must immediately propagate downstream PASS/READY/WAITING state
+CREATED_METRIC_ORDERING_LOSS: PASS — FAIL: Created metric must be persisted before post-execution Journey validation
+JOURNEY_LOG_SELECTION_LOSS: PASS — FAIL: Generation Journal canonical Journey operation type missing
+JOURNEY_LOG_NORMALIZATION_LOSS: PASS — FAIL: Journey operation must journal canonical operation_type + journey-specific step
+ENTERPRISE_BASELINE_PREFLIGHT_LOSS: PASS — FAIL: Enterprise stages 20-80 source-compatibility closure missing
+ENTERPRISE_COMPUTED_PARTNER_WRITE_REINTRODUCED: PASS — FAIL: Enterprise partner producer must not direct-write computed fleetone_is_fleet_partner
+ENTERPRISE_COMPANY_SAFE_EMAIL_LOSS: PASS — FAIL: Unsafe demo email literal(s): demo_enterprise_profile.py:office@nusantara-logistics.example.invalid
+FOUNDATION_COMPANY_SAFE_EMAIL_LOSS: PASS — FAIL: Unsafe demo email literal(s): demo_foundation_service.py:office@nusantara-logistics.example.invalid
+ENTERPRISE_FOUNDATION_CONTEXT_LOSS: PASS — FAIL: Enterprise reusable Foundation adoption context missing
+ENTERPRISE_FOUNDATION_SAME_RPC_SCOPE_REFRESH_LOSS: PASS — FAIL: Enterprise Foundation binding must refresh caller Dataset scope in the same Generate Full RPC
+ENTERPRISE_FOUNDATION_OVERLAP_LOSS: PASS — FAIL: Enterprise reusable Foundation overlap mapping missing: FND-HERO-A
+ENTERPRISE_UNPROVEN_COMPANY_GUARD_LOSS: PASS — FAIL: Enterprise unproven Company collision must fail closed
+NEGATIVE_FAILURE_CLASSES: 27
+MODEL_BY_MODEL_NEGATIVE_GUARDRAIL: PASS
+
+

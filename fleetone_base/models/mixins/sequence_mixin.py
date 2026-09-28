@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # File: models/mixins/sequence_mixin.py
 # Addon: fleetone_base

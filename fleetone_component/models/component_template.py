@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -514,3 +515,4 @@ class FleetOneComponentTemplate(models.Model):
             "context": {"default_template_id": self.id},
             "target": "current",
         }
+

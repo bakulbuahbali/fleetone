@@ -87,3 +87,4 @@ class FleetOneWorkshopSite(models.Model):
     def action_view_open_orders(self):
         self.ensure_one()
         return {"type": "ir.actions.act_window", "name": _("Open Workshop Orders"), "res_model": "fleetone.workshop.order", "view_mode": "list,kanban,form", "domain": [("site_id", "=", self.id), ("state", "not in", ["done", "cancelled"])], "context": {"default_site_id": self.id}}
+

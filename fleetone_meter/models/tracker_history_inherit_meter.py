@@ -154,3 +154,4 @@ class FleetoneTrackerHistory(models.Model):
     def action_open_meter_reading(self):
         self.ensure_one()
         return self.meter_reading_id.action_open_record() if self.meter_reading_id else True
+

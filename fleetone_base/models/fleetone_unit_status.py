@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # File: models/fleetone_unit_status.py
 # Addon: fleetone_base

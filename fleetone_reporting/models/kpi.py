@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -89,18 +90,52 @@ class FleetoneReportingKpi(models.Model):
         self.ensure_one()
         return requested_company or self.company_id or self.env.company
 
+    def _assert_kpi_domain_sql_safe(self, model, domain):
+        """KPI SQL domains may use stored fields or fields with explicit search adapters."""
+        for token in list(domain or []):
+            if isinstance(token, str):
+                continue
+            if not isinstance(token, (tuple, list)) or len(token) < 3:
+                raise ValidationError(_("KPI source domain contains an unsupported token: %s") % (token,))
+            field_name = str(token[0]).split(".", 1)[0]
+            field = model._fields.get(field_name)
+            if not field:
+                raise ValidationError(_(
+                    "KPI source %(model)s has no field %(field)s.",
+                    model=model._name, field=field_name,
+                ))
+            if not field.store and not getattr(field, "search", None):
+                raise ValidationError(_(
+                    "KPI source %(model)s.%(field)s is live/non-stored and cannot be used in an SQL domain. "
+                    "Use bounded live KPI evaluation instead.",
+                    model=model._name, field=field_name,
+                ))
+        return True
+
     def _count(self, model_name, company, domain=None):
         model = self.env[model_name].sudo().with_company(company)
         domain = list(domain or [])
         if "company_id" in model._fields:
             domain.append(("company_id", "=", company.id))
+        self._assert_kpi_domain_sql_safe(model, domain)
         return model.search_count(domain)
+
+    def _count_live(self, model_name, company, predicate, domain=None):
+        """Count live/computed state only after a bounded company-scoped SQL search."""
+        model = self.env[model_name].sudo().with_company(company)
+        domain = list(domain or [])
+        if "company_id" in model._fields:
+            domain.append(("company_id", "=", company.id))
+        self._assert_kpi_domain_sql_safe(model, domain)
+        records = model.search(domain)
+        return len(records.filtered(predicate))
 
     def _sum(self, model_name, company, field_name, domain=None):
         model = self.env[model_name].sudo().with_company(company)
         domain = list(domain or [])
         if "company_id" in model._fields:
             domain.append(("company_id", "=", company.id))
+        self._assert_kpi_domain_sql_safe(model, domain)
         records = model.search(domain)
         return sum(as_float(record[field_name]) for record in records if field_name in record._fields), len(records)
 
@@ -129,7 +164,11 @@ class FleetoneReportingKpi(models.Model):
             total, count = self._sum("fleetone.inventory.master", company, "stock_value", [("active", "=", True)])
             return total, total, count
         if code == "tire_attention":
-            count = self._count("fleetone.tire", company, [("condition_state", "in", ["warning", "replace", "critical", "unsafe"])])
+            count = self._count_live(
+                "fleetone.tire",
+                company,
+                lambda record: record.condition_state in {"warning", "replace", "critical", "unsafe"},
+            )
             return float(count), 0.0, count
         if code == "tracker_expected_revenue":
             total, count = self._sum("fleetone.tracker.history", company, "should_have_earned", [("reporting_ready", "=", True)])
@@ -209,3 +248,4 @@ class FleetoneReportingKpi(models.Model):
             if kpi.frequency == "daily" or (kpi.frequency == "weekly" and today.weekday() == 0) or (kpi.frequency == "monthly" and today.day == 1):
                 kpi.with_context(**internal_context()).refresh_snapshot(today, kpi.company_id or self.env.company)
         return True
+

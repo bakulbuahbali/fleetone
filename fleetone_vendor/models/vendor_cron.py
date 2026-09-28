@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Safe cron entry points declared by the original FleetOne Vendor XML."""
 
@@ -57,3 +58,4 @@ class FleetOneVendorHistoryCron(models.Model):
     def _cron_housekeeping(self):
         """Original cron contract kept non-destructive; history is archival evidence."""
         return True
+

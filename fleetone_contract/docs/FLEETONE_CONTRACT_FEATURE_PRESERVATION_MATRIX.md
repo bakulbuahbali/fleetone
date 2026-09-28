@@ -12,3 +12,4 @@
 | Tutorial controller/demo scaffold | REJECT_WITH_REASON | Non-business scaffold not shipped |
 | Digit-prefixed backups | REJECT | Excluded from package |
 | Legacy `_sql_constraints` | REWRITE | `models.Constraint` only |
+

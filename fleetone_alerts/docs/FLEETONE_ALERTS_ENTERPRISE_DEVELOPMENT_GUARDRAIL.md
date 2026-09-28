@@ -115,3 +115,4 @@ still failing. Nested Codex and endless retry loops are forbidden.
 `FLEETONE_ALERTS_ENTERPRISE_COMPLETENESS_MATRIX.md` explicitly separates source/static
 completeness from Windows Odoo fresh-install, upgrade, scheduler, mail/activity, security
 and user-workflow acceptance. `SOURCE_STATIC_VALIDATION: PASS` is never a runtime claim.
+

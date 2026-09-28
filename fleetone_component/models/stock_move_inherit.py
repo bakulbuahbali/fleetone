@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -192,3 +193,4 @@ class StockMove(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+

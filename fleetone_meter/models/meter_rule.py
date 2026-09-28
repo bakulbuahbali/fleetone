@@ -139,3 +139,4 @@ class FleetOneMeterRule(models.Model):
             domain_common + [("scope", "=", "company")],
             order="sequence, id", limit=1,
         )
+

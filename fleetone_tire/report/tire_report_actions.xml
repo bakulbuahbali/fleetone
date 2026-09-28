@@ -21,3 +21,4 @@
     <field name="print_report_name">'Tire_Label_%s' % (object.tire_id or '')</field>
   </record>
 </odoo>
+

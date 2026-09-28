@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 """Deterministic source/static hard gate for FleetOne Supplies #17.
 
@@ -502,3 +503,4 @@ report_lines.extend([f"- {item}" for item in ERRORS] or ["- None"])
 REPORT.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
 print("\n".join(report_lines))
 sys.exit(0 if not ERRORS else 1)
+

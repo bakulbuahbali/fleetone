@@ -21,3 +21,4 @@ FleetWise V6 pages 84–103 are the functional target for Inventory.
 | Automated PO from low stock | Low-stock signal here; PO creation later owner #18 | Split by published dependency ownership |
 
 Odoo financial stock valuation/accounting remains authoritative; the FleetWise location average cost is an operational FleetOne value and does not post accounting journals.
+

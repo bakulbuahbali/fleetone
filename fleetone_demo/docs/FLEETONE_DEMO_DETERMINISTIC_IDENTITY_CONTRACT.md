@@ -1,3 +1,5 @@
+
+
 # FleetOne Demo — Deterministic Quick Identity Contract (v27)
 
 ## Purpose
@@ -35,3 +37,5 @@ Quick Demo must be repeatable for the same Dataset profile/reference date/seed w
 ## Runtime truth
 
 This is source/static contract closure. Odoo 19 runtime acceptance for v27 remains **NOT_RUN** until the user's target instance executes Source Compatibility → Generate Quick → Validate Quick → Reset Preview → Reset Quick → Rebuild Quick.
+
+

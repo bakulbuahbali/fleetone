@@ -16,3 +16,4 @@ def require_mh_manager(env):
 
 def is_internal_write(env):
     return env.context.get("_fleetone_mh_internal_token") == _MH_INTERNAL_TOKEN
+

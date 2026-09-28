@@ -80,3 +80,4 @@ All four persistent Meter-owned models have dedicated Form + List + Search views
 ## Test inventory
 
 Prepared post-install Odoo test suite: **48 test methods** across Meter Master, Reading, Replacement, integration, and backend security. Prepared tests are not runtime evidence until Odoo executes them.
+

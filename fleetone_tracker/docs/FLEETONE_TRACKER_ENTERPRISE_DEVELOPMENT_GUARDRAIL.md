@@ -98,3 +98,4 @@ form/search/list UX, actions, configuration, downstream contracts, tests, docume
 runtime status. Runtime remains `RUNTIME_NOT_EXECUTED` until actual Odoo execution proves it.
 
 > The numbering intentionally follows the user's permanent list. **Hard Gate 11 is not invented.**
+

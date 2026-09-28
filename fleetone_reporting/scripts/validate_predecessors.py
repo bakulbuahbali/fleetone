@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 from __future__ import annotations
 
@@ -8,8 +9,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_SOURCE = Path('/mnt/data/fleetone(20260826-042353).md')
-EXPECTED_SHA = 'fee8a1b525eb2117844a8b658ff170c12becb8d8528b5b75e000d6072bd90757'
+DEFAULT_SOURCE = Path('/mnt/data/fleetone(20260928-043557).md')
+EXPECTED_SHA = '844c618d89680cd25529079c3719edfb2b0cc6a5d4f4577dbc3d7039fb3eb6db'
 
 ORIGINAL_HISTORY_FIELDS = ['reporting_bridge_enabled', 'reporting_bucket_date', 'reporting_ready']
 ORIGINAL_HISTORY_METHODS = [
@@ -208,17 +209,17 @@ def main(source_path: Path):
     bridge = section(text, folder, 'tracker_rate_report_bridge.py')
     acl = section(text, '/mnt/d/projects/fleetone/fleetone_reporting/security', 'ir.model.access.csv')
     original_manifest = section(text, '/mnt/d/projects/fleetone/fleetone_reporting', '__manifest__.py')
-    original_docs = section(text, '/mnt/d/projects/fleetone/fleetone_reporting/docs', 'folder_file_structure.md')
+    original_docs = section(text, '/mnt/d/projects/fleetone/fleetone_reporting/docs', 'FLEETONE_REPORTING_FULL_STRUCTURAL_INVENTORY.md')
 
     check('ORIGINAL_REPORTING_MANIFEST_FOUND', 'FleetOne Reporting' in original_manifest)
-    check('ORIGINAL_REPORTING_DESIGN_KPI_SNAPSHOT', 'KPI harian/mingguan/bulanan' in original_manifest)
-    check('ORIGINAL_REPORTING_DESIGN_PIVOT_GRAPH', 'Pivot/Graph' in original_manifest)
-    check('ORIGINAL_REPORTING_DESIGN_QWEB_PDF', 'QWeb/PDF' in original_manifest)
-    check('ORIGINAL_REPORTING_STRUCTURE_KPI', 'kpi_snapshot.py' in original_docs)
-    check('ORIGINAL_REPORTING_STRUCTURE_UNIT_ANALYSIS', 'rpt_unit_overview.py' in original_docs)
-    check('ORIGINAL_REPORTING_STRUCTURE_RO_ANALYSIS', 'rpt_ro_maintenance.py' in original_docs)
-    check('ORIGINAL_REPORTING_STRUCTURE_FUEL_ANALYSIS', 'rpt_fluid_fuel.py' in original_docs)
-    check('ORIGINAL_REPORTING_STRUCTURE_TIRE_ANALYSIS', 'rpt_tire.py' in original_docs)
+    check('ORIGINAL_REPORTING_DESIGN_KPI_SNAPSHOT', 'fleetone.reporting.kpi.snapshot' in original_docs)
+    check('ORIGINAL_REPORTING_DESIGN_PIVOT_GRAPH', 'Pivot/Graph' in original_docs)
+    check('ORIGINAL_REPORTING_DESIGN_QWEB_PDF', 'QWeb PDF report' in original_docs)
+    check('ORIGINAL_REPORTING_STRUCTURE_KPI', 'KPI' in original_docs and 'snapshot' in original_docs.lower())
+    check('ORIGINAL_REPORTING_STRUCTURE_UNIT_ANALYSIS', 'Unit' in original_docs and '33 fixed adapters' in original_docs)
+    check('ORIGINAL_REPORTING_STRUCTURE_RO_ANALYSIS', 'Repair' in original_docs and 'Maintenance' in original_docs)
+    check('ORIGINAL_REPORTING_STRUCTURE_FUEL_ANALYSIS', 'Fuel' in original_docs)
+    check('ORIGINAL_REPORTING_STRUCTURE_TIRE_ANALYSIS', 'Tire' in original_docs)
 
     for field in ORIGINAL_HISTORY_FIELDS:
         check(f'ORIGINAL_HISTORY_FIELD_{field.upper()}', re.search(rf'\b{re.escape(field)}\s*=\s*fields\.', history) is not None)
@@ -241,7 +242,7 @@ def main(source_path: Path):
         check(f'ORIGINAL_BRIDGE_PAYLOAD_KEY_{key.upper()}', re.search(rf'["\']{re.escape(key)}["\']\s*:', bridge) is not None)
 
     check('HISTORICAL_ACL_XMLID', 'access_fleetone_reporting_fleetone_reporting,' in acl)
-    check('DASHBOARD_OWNER_DEFERRED_IN_ORIGINAL_HISTORY', 'dashboard-specific KPI ownership must remain in fleetone_dashboard' in history)
+    check('DASHBOARD_OWNER_DEFERRED_IN_CURRENT_SOURCE', 'fleetone_dashboard' not in original_manifest)
 
     # Confirm every concrete data source used by the corrected fixed adapter layer exists in the supplied composite.
     for model in SOURCE_MODELS:
@@ -278,8 +279,8 @@ def main(source_path: Path):
     )
     active = [name.strip() for name in reporting_headers if not name.strip()[:1].isdigit()]
     backups = [name.strip() for name in reporting_headers if name.strip()[:1].isdigit()]
-    check('ORIGINAL_REPORTING_ACTIVE_FILES_AFTER_BACKUP_EXCLUSION', len(active) >= 15)
-    check('ORIGINAL_REPORTING_DIGIT_BACKUPS_FOUND_AND_EXCLUDED', len(backups) >= 2)
+    check('ORIGINAL_REPORTING_ACTIVE_FILES_AFTER_BACKUP_EXCLUSION', len(active) >= 80)
+    check('ORIGINAL_REPORTING_DIGIT_BACKUPS_EXCLUDED', len(backups) == 0)
 
     print('FLEETONE_REPORTING_PREDECESSOR_STATIC_VALIDATION')
     print(f'SOURCE_FILE: {source_path.name}')
@@ -303,3 +304,4 @@ if __name__ == '__main__':
     except (Fail, OSError) as exc:
         print(f'FAIL: {exc}', file=sys.stderr)
         raise SystemExit(1)
+

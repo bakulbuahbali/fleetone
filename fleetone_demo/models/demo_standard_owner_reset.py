@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 """Literal-model reset helpers for standard/E1 Quick roots."""
 from odoo import api, models, _
@@ -9,6 +11,10 @@ class FleetOneDemoStandardOwnerReset(models.AbstractModel):
 
     @api.model
     def _browse_literal(self, model_name, rid):
+        # Exact literal allow-list. Enterprise reset_unsupported rows are browseable
+        # for deterministic existence/reconciliation proof, but remain mutation-
+        # blocked by check/preview/execute below.
+        if model_name == "res.company": return self.env["res.company"].browse(rid)
         if model_name == "stock.location": return self.env["stock.location"].browse(rid)
         if model_name == "product.product": return self.env["product.product"].browse(rid)
         if model_name == "fleetone.part": return self.env["fleetone.part"].browse(rid)
@@ -22,6 +28,12 @@ class FleetOneDemoStandardOwnerReset(models.AbstractModel):
         if model_name == "fleetone.tool.category": return self.env["fleetone.tool.category"].browse(rid)
         if model_name == "res.partner": return self.env["res.partner"].browse(rid)
         if model_name == "fleetone.location": return self.env["fleetone.location"].browse(rid)
+        if model_name == "fleet.vehicle.model.brand": return self.env["fleet.vehicle.model.brand"].browse(rid)
+        if model_name == "fleet.vehicle.model": return self.env["fleet.vehicle.model"].browse(rid)
+        if model_name == "hr.employee": return self.env["hr.employee"].browse(rid)
+        if model_name == "fleetone.driver": return self.env["fleetone.driver"].browse(rid)
+        if model_name == "fleetone.driver.status.history": return self.env["fleetone.driver.status.history"].browse(rid)
+        if model_name == "fleet.vehicle": return self.env["fleet.vehicle"].browse(rid)
         if model_name == "purchase.order": return self.env["purchase.order"].browse(rid)
         if model_name == "purchase.order.line": return self.env["purchase.order.line"].browse(rid)
         raise ValidationError(_("Unsupported standard Demo reset model: %s") % model_name)
@@ -32,6 +44,11 @@ class FleetOneDemoStandardOwnerReset(models.AbstractModel):
 
     @api.model
     def check_unlink_access(self, row, adapter):
+        if adapter.get("adapter_key") == "reset_unsupported":
+            raise ValidationError(
+                _("Demo reset is intentionally unsupported for enterprise master model: %s")
+                % adapter["model_name"]
+            )
         record = self._browse_literal(adapter["model_name"], row.record_id).exists()
         if record:
             record.check_access("unlink")
@@ -46,8 +63,16 @@ class FleetOneDemoStandardOwnerReset(models.AbstractModel):
         exists = self.record_exists(row, adapter)
         if not exists:
             return {"planned_action":"already_reset","record_exists":False,"warning":False}
-        self.check_unlink_access(row, adapter)
         key = adapter["adapter_key"]
+        if key == "reset_unsupported":
+            return {
+                "planned_action": "blocked",
+                "record_exists": True,
+                "warning": False,
+                "blocking": True,
+                "note": _("Enterprise master is intentionally retained until an explicit owner-safe reset contract exists."),
+            }
+        self.check_unlink_access(row, adapter)
         if key == "standard_parent_cascade_verify":
             return {"planned_action":"cascade_verify","record_exists":True,"warning":False,"blocking":False}
         if key == "standard_purchase_cancel_then_unlink":
@@ -63,11 +88,16 @@ class FleetOneDemoStandardOwnerReset(models.AbstractModel):
 
     @api.model
     def execute_exact(self, row, adapter):
+        key = adapter["adapter_key"]
+        if key == "reset_unsupported":
+            raise ValidationError(
+                _("Demo reset is intentionally unsupported for enterprise master model: %s")
+                % adapter["model_name"]
+            )
         rec = self._browse_literal(adapter["model_name"], row.record_id).exists()
         if not rec:
             row.with_context(_fleetone_demo_reset_internal=True).write({"registry_state":"reset_deleted","reset_result":"already_missing","reset_note":"Target already absent."})
             return True
-        key = adapter["adapter_key"]
         if key == "standard_parent_cascade_verify":
             return {"deferred": True}
         if key == "standard_purchase_cancel_then_unlink":
@@ -95,10 +125,5 @@ class FleetOneDemoStandardOwnerReset(models.AbstractModel):
                 raise ValidationError(_("Purchase line expected cascade deletion but still exists."))
             row.with_context(_fleetone_demo_reset_internal=True).write({"registry_state":"cascade_deleted","reset_result":"cascade_deleted","reset_note":"Deleted by parent Purchase Order cascade."})
         return True
-
-
-
-
-
 
 

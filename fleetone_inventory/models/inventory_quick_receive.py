@@ -474,3 +474,4 @@ class FleetOneInventoryQuickReceiveLine(models.Model):
             "res_id": self.inventory_master_id.id,
             "view_mode": "form",
         }
+

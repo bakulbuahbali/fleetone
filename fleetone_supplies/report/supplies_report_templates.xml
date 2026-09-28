@@ -75,3 +75,4 @@
         <t t-call="fleetone_supplies.report_fleetone_supplies_issue_document"/>
     </template>
 </odoo>
+

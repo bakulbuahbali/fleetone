@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 # Copyright (C) FleetOne
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0.en.html)
@@ -508,3 +509,4 @@ class ResCompany(models.Model):
         for company in self:
             result[company.id] = company.fleetone_session_timeout_minutes or 0
         return result
+

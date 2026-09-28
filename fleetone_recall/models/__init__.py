@@ -7,3 +7,4 @@ from . import fleet_vehicle_inherit
 from . import repair_order_inherit
 from . import tickler_inherit
 from . import maintenance_history_inherit
+

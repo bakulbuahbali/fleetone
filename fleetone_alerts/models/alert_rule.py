@@ -679,3 +679,4 @@ class FleetOneAlertRule(models.Model):
     def action_view_executions(self):
         self.ensure_one(); require_alert_viewer(self.env)
         return {"type":"ir.actions.act_window","name":_("Rule Executions"),"res_model":"fleetone.alert.execution","view_mode":"list,form,pivot,graph","domain":[("rule_id","=",self.id)]}
+

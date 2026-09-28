@@ -33,3 +33,4 @@ class FleetonePermitTypeEnterprise(models.Model):
                 _("Permit Types already used by operational records cannot be deleted. Archive them instead.")
             )
         return super().unlink()
+

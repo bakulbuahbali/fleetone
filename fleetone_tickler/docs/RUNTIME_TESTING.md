@@ -20,3 +20,4 @@ Replace the complete addon folder with version `19.0.2.0.1`, restart Odoo, updat
 
 A new traceback, if any, must drive one bounded root-cause repair class. Features, security and named-owner contracts may not be deleted simply to make installation pass.
 
+

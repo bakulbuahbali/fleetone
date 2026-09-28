@@ -20,3 +20,4 @@
 - Replaced/forbade legacy `_sql_constraints` with Odoo 19 `models.Constraint`.
 - Added deterministic static, predecessor and negative-mutation guardrails plus
   prepared post-install acceptance tests.
+

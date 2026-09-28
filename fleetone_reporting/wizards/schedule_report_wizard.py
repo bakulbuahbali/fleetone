@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import fields, models, _
 from odoo.exceptions import AccessError
@@ -35,3 +36,4 @@ class FleetoneReportingScheduleWizard(models.TransientModel):
             "res_model": "fleetone.reporting.schedule", "res_id": schedule.id,
             "view_mode": "form", "target": "current",
         }
+

@@ -413,3 +413,4 @@ class FleetOneWorkshopOrder(models.Model):
             if not duplicate:
                 order.activity_schedule("mail.mail_activity_data_todo", user_id=user.id, summary="Workshop order overdue", note=_("Promised ready date has passed. Review bay, technician and parts blockers."))
         return True
+

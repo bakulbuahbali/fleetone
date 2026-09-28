@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo.tests import TransactionCase, tagged
 
@@ -33,3 +34,4 @@ class TestFleetOneSecurityUIContract(TransactionCase):
         ):
             group = self.env.ref(xmlid)
             self.assertNotIn(settings, group.all_implied_ids)
+

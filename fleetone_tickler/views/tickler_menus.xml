@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_fleetone_tickler_root" name="Ticklers" parent="fleetone_base.menu_fleetone_root" sequence="60" groups="fleetone_tickler.group_fleetone_tickler_viewer"/>
+    <menuitem id="menu_fleetone_tickler_root" name="Inspection &amp; Tickler" parent="fleetone_base.menu_fleetone_domain_maintenance" sequence="60" groups="fleetone_tickler.group_fleetone_tickler_viewer"/>
     <menuitem id="menu_fleetone_tickler_due" name="Due Ticklers" parent="menu_fleetone_tickler_root" action="action_fleetone_due_ticklers" sequence="10" groups="fleetone_tickler.group_fleetone_tickler_viewer"/>
     <menuitem id="menu_fleetone_tickler_attention" name="Attention Window" parent="menu_fleetone_tickler_root" action="action_fleetone_tickler_attention" sequence="20" groups="fleetone_tickler.group_fleetone_tickler_viewer"/>
     <menuitem id="menu_fleetone_tickler_all" name="All Ticklers" parent="menu_fleetone_tickler_root" action="action_fleetone_ticklers" sequence="30" groups="fleetone_tickler.group_fleetone_tickler_viewer"/>
@@ -12,5 +12,6 @@
     <menuitem id="menu_fleetone_tickler_repair_codes" name="Repair Codes" parent="menu_fleetone_tickler_configuration" action="fleetone_pm.action_fleetone_pm_repair_code" sequence="30"/>
     <menuitem id="menu_fleetone_tickler_settings" name="Settings" parent="menu_fleetone_tickler_configuration" action="fleetone_base.action_fleetone_settings" sequence="90"/>
 </odoo>
+
 
 

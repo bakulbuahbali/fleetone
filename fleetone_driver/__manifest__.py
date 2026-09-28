@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 {
     "name": "FleetOne - Driver Management",
@@ -36,3 +37,4 @@
         "demo/demo.xml",
     ],
 }
+

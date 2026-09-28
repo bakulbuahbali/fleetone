@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <menuitem id="menu_fleetone_meter_root"
-              name="Meters"
-              parent="fleetone_base.menu_fleetone_root"
+              name="Meter Master"
+              parent="fleetone_base.menu_fleetone_domain_master"
               sequence="120"
               groups="fleetone_meter.group_fleetone_meter_viewer,fleetone_meter.group_fleetone_meter_user"/>
 
@@ -56,3 +56,4 @@
               action="action_fleetone_meter_rule"
               sequence="10"/>
 </odoo>
+

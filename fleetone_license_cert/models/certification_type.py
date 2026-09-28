@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # Part of FleetOne (Odoo 19 CE). See LICENSE file for full copyright and licensing details.
 
@@ -337,4 +336,5 @@ class FleetoneCertificationType(models.Model):
                 "default_country_id": self.country_id.id if self.country_id else False,
             },
         }
+
 

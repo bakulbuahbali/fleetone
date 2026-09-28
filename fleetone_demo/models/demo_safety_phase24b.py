@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 """Canonical Phase22 safety firewall preserved by Phase24B/25."""
 from odoo import api, models, _
@@ -152,10 +154,5 @@ class FleetOneDemoSafety(models.AbstractModel):
         if not self._is_demo_manager():
             raise AccessError(_("FleetOne Demo Manager access is required."))
         return True
-
-
-
-
-
 
 

@@ -21,3 +21,4 @@ This file documents stable extension points for later addons without creating re
 ## Public service rule
 
 Later addons must call Meter-owned services rather than writing Posted evidence or Meter lifecycle fields directly. They may extend the `source` selection through normal Odoo extension patterns if additional source identities are required.
+

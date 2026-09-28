@@ -162,3 +162,4 @@
         <field name="context">{'search_default_active_state': 1}</field>
     </record>
 </odoo>
+

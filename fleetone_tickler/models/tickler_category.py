@@ -33,3 +33,4 @@ class FleetOneVehicleTicklerCategory(models.Model):
         return super().unlink()
 
 
+

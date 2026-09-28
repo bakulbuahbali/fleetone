@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -233,3 +234,4 @@ class FleetVehicle(models.Model):
                         _("%s harus mengacu pada component registry yang statusnya Installed pada kendaraan ini.")
                         % label
                     )
+

@@ -78,3 +78,4 @@ class FleetOneContractStage(models.Model):
             if self.env["fleetone.contract"].search_count([("stage_id", "=", record.id)]):
                 raise UserError(_("Referenced Contract Stages cannot be deleted. Archive them instead."))
         return super().unlink()
+

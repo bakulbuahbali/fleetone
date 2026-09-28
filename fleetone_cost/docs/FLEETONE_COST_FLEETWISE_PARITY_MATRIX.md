@@ -9,3 +9,4 @@
 | Contract cost classification | native Fleet contract logs + Cost Code/dimensions | IMPLEMENTED |
 | Cost analysis | monthly source/vehicle/code/department/location/vendor analytics | IMPLEMENTED |
 | Later repair/fuel/trip/inventory engines | later named addons | DEFERRED BY OWNERSHIP |
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from datetime import timedelta
 
@@ -106,3 +107,18 @@ class TestReportingCore(ReportingCase):
     def test_24_print_report_action_targets_run_model(self):
         action = self.env.ref("fleetone_reporting.action_report_reporting_run")
         self.assertEqual(action.model, "fleetone.reporting.run")
+
+    def test_25_fuel_driver_source_is_hr_employee(self):
+        self.assertEqual(self.env["fleetone.fuel.ticket"]._fields["driver_id"].comodel_name, "hr.employee")
+
+    def test_26_reporting_line_driver_is_fleetone_driver(self):
+        self.assertEqual(self.Line._fields["driver_id"].comodel_name, "fleetone.driver")
+
+    def test_27_driver_projection_bridge_is_callable(self):
+        from ..models.common import fleetone_driver_id
+        self.assertTrue(callable(fleetone_driver_id))
+
+    def test_28_relation_target_preflight_is_callable(self):
+        self.assertTrue(callable(getattr(self.make_run(), "_assert_line_relation_targets", None)))
+
+

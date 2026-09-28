@@ -1,0 +1,41 @@
+
+
+FLEETONE_DEMO_RUNTIME_ENTERPRISE_SPLIT_DOMAIN_ADOPTION
+VERSION: 19.0.3.0.20
+CATALOG_VERSION: 2026.09.21.MBM3
+AUTHORITATIVE_COMPOSITE_SHA256: 77c55159e64a47843a83860bd47cb0c9dd8000ef92757d78f34ced2a563132f6
+GOVERNING_MODEL_BY_MODEL_SHA256: 1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b
+RUNTIME_LOG_SHA256: 6b50e619be191d1470dea084e13c0c2011a2d89cd3fb4f5c7cca0fe496bde554
+
+RUNTIME_ANCHOR:
+- Journey: domain.supplies / Supplies Issues
+- Owner model: fleetone.supplies.tx
+- Deterministic identity: NLD-Q-SUP-01
+- Failure family: owner create attempted while exact deterministic identity already existed
+- SQL backstop: fleetone_supplies_tx_document_company_unique
+
+CLOSURE:
+- resolve exact deterministic identity before create
+- bounded exact technical read only; owner mutation remains non-sudo
+- validate Demo company + semantic/relational payload
+- block ambiguous identity
+- block active ownership by another Demo Dataset
+- adopt valid legacy/Quick evidence as reference_only
+- create only when exact identity is absent
+- apply family-wide to Fuel, Fluid, Transfer, Supplies, Tool Inventory, Tool Assignment
+- Execute Next 10 remains shared-engine / fail-closed / diagnostic-producing
+- prior MBM3 progress preserved
+
+STATIC_ACCEPTANCE:
+SOURCE_STATIC_VALIDATION: PASS
+MODEL_BY_MODEL_STATIC: PASS
+MODEL_BY_MODEL_NEGATIVE: PASS (58/58)
+N7_STATIC: PASS
+N7_NEGATIVE: PASS (5/5)
+MAIN_NEGATIVE_GUARDRAIL: PASS (176/176 across 4 deterministic slices)
+PYTHON_COMPILEALL: PASS (54 files)
+XML_PARSE: PASS (14 files)
+CSV_PARSE: PASS (1 file)
+WINDOWS_ODOO_RUNTIME: NOT_RUN_NOT_CLAIMED
+
+

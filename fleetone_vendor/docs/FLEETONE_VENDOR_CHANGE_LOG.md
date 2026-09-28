@@ -1,3 +1,4 @@
+
 # FleetOne Vendor — Correction Ledger
 
 ## Preservation-first
@@ -56,4 +57,5 @@ No Core247 code or dependency is present.
   ACL, workflow, and business feature is preserved.
 - `scripts/validate_manifest.py` now rejects this Odoo 19 schema regression.
 - Codex was not used for this runtime correction.
+
 

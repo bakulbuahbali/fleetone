@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetWise-style Post Tagged Fluid Tickets process."""
 
@@ -65,3 +66,4 @@ class FleetOneFluidPostWizard(models.TransientModel):
             "view_mode": "list,form",
             "domain": [("id", "in", tickets.ids)],
         }
+

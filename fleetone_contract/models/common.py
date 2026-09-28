@@ -39,3 +39,4 @@ def require_contract_manager(env):
     if not env.user.has_group("fleetone_contract.group_fleetone_contract_manager"):
         raise AccessError(_("You need the Contract Manager role to perform this operation."))
     return True
+

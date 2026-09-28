@@ -17,3 +17,4 @@
 | Tutorial controller/demo/scaffold | REJECT_WITH_REASON | commented/nonfunctional Odoo scaffold is not business capability. |
 | Digit-prefixed files | REJECT | user-declared backups excluded. |
 | Legacy `_sql_constraints` | REWRITE | Odoo 19 `models.Constraint`. |
+

@@ -57,3 +57,4 @@ class FleetVehicle(models.Model):
                 ("campaign_id.state", "not in", ["closed", "cancelled"]),
             ],
         }
+

@@ -58,3 +58,4 @@ class TestAlertIntegrations(AlertsCase):
         for field_name in ("certificate_number", "date_end", "state", "is_expired"):
             self.assertIn(field_name, Certification._fields)
 
+

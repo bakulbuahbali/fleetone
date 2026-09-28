@@ -1,3 +1,4 @@
+
 # FleetOne Security — Source Completion Report
 
 ## Identity
@@ -62,3 +63,4 @@ PRODUCTION_RUNTIME_READY: NO
 ## Runtime boundary
 
 No source statement above means the addon has already passed fresh install, upgrade, tagged Odoo tests, or post-upgrade smoke on the user's Windows Odoo environment. Those results must come from an actual runtime execution of this package.
+

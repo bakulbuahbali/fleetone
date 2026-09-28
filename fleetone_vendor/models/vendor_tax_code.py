@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError
@@ -129,3 +130,4 @@ class FleetOneVendorTaxCode(models.Model):
             display = f"[{rec.code}] {rec.name}"
             result.append((rec.id, display))
         return result
+

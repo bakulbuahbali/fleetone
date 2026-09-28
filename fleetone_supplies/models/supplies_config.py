@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Company-level FleetOne Supplies defaults exposed through Odoo Settings."""
 
@@ -76,3 +77,4 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.fleetone_supplies_require_vehicle_reference",
         readonly=False,
     )
+

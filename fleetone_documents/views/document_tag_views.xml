@@ -103,3 +103,4 @@
         <field name="search_view_id" ref="fleetone_documents.view_fleetone_document_tag_search"/>
     </record>
 </odoo>
+

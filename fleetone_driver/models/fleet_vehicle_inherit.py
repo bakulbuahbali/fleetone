@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 from odoo import _, api, fields, models
@@ -207,3 +208,4 @@ class FleetVehicle(models.Model):
                 "default_driver_id": self.fleetone_driver_id.id if self.fleetone_driver_id else False,
             },
         }
+

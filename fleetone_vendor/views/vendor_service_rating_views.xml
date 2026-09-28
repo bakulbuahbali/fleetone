@@ -161,3 +161,4 @@
         <field name="act_window_id" ref="action_fleetone_vendor_service_rating"/>
     </record>
 </odoo>
+

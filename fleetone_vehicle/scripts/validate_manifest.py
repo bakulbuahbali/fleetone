@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 """Deterministic source validator for FleetOne Vehicle.
 
@@ -166,3 +167,4 @@ print(f"TEST_METHOD_COUNT: {test_methods}")
 print("LEGACY_SQL_CONSTRAINTS_REMAINING: 0")
 print("SOURCE_STATIC_VALIDATION: PASS")
 print("SOURCE_READY_FOR_WINDOWS_INSTALL_TEST: YES")
+

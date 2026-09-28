@@ -1,3 +1,4 @@
+
 # FleetOne Vehicle — Odoo 19 Community
 
 `fleetone_vehicle` is addon #5 in the FleetOne standalone development order. It completes the **vehicle-owned Unit Master layer** on top of the canonical Odoo model `fleet.vehicle`; it does not create a second operational vehicle master.
@@ -47,3 +48,4 @@ The packaged source passes this deterministic gate and Python compileall.
 ## Runtime status
 
 Source/static validation is included and has been executed for this generated package. Windows Odoo fresh install/upgrade/runtime tests have **not** been executed by ChatGPT. Install/upgrade acceptance therefore remains a separate gate.
+

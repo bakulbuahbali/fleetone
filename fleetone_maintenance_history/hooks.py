@@ -24,3 +24,4 @@ def post_init_hook(env):
             break
         History.sync_from_repair_orders(orders)
         last_id = orders[-1].id
+

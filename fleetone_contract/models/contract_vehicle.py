@@ -129,3 +129,4 @@ class FleetOneContractVehicle(models.Model):
     def action_open_contract(self):
         self.ensure_one(); require_contract_viewer(self.env)
         return {"type": "ir.actions.act_window", "name": _("Contract"), "res_model": "fleetone.contract", "res_id": self.contract_id.id, "view_mode": "form", "target": "current"}
+

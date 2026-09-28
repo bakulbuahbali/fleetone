@@ -21,3 +21,4 @@
     <field name="print_report_name">'Compliance Certificate - %s' % (object.certificate_number)</field>
   </record>
 </odoo>
+

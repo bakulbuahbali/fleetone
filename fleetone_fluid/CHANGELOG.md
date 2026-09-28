@@ -1,3 +1,4 @@
+
 # Changelog
 
 ## 19.0.2.0.0
@@ -12,3 +13,4 @@
 - Preserved legacy ACL external ID as a safe compatibility alias.
 - Legacy `_sql_constraints`: zero; Odoo 19 `models.Constraint` used instead.
 - Added Odoo 19 UoM common-reference compatibility guard; removed legacy `uom.uom.category_id` assumption.
+

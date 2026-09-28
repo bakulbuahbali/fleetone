@@ -1,3 +1,4 @@
+
 # FleetOne Tire Management — Odoo 19 Community
 
 `fleetone_tire` is FleetOne addon #19. It implements FleetWise-style serialized Tire lifecycle management on top of the completed FleetOne Unit, Meter, Inventory, Fuel, Vendor and Purchase contracts without creating a second vehicle, product, purchase or stock engine.
@@ -33,3 +34,4 @@ Dedicated Tire Viewer, User, Auditor and Manager roles are enforced with ACLs, r
 ## Validation status
 
 This package has source/static validation and prepared Odoo tests. It has **not** been installed or executed by ChatGPT on the user's Windows Odoo runtime. `SOURCE_READY_FOR_WINDOWS_INSTALL_TEST: YES` does not mean runtime PASS.
+

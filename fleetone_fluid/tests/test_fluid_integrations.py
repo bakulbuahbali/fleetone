@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo.tests import tagged
 
@@ -60,3 +61,4 @@ class TestFluidIntegrations(FluidCommonCase):
 
     def test_15_fluid_ticket_points_to_inventory_part(self):
         self.assertEqual(self.env["fleetone.fluid.ticket"]._fields["part_id"].comodel_name, "fleetone.part")
+

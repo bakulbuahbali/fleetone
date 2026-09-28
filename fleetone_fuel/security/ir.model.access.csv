@@ -24,3 +24,4 @@ access_fuel_update_tank_wizard,Fuel Update Tank Wizard,model_fleetone_fuel_updat
 access_fuel_recover_wizard,Fuel Recover Wizard,model_fleetone_fuel_recover_wizard,fleetone_fuel.group_fleetone_fuel_manager,1,1,1,1
 access_fuel_void_wizard,Fuel Void Wizard,model_fleetone_fuel_void_wizard,fleetone_fuel.group_fleetone_fuel_manager,1,1,1,1
 access_fleetone_fuel_fleetone_fuel,Legacy FleetOne Fuel ACL Alias,model_fleetone_fuel_ticket,fleetone_fuel.group_fleetone_fuel_user,1,1,1,0
+

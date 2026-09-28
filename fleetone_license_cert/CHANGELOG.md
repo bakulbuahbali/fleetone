@@ -19,3 +19,4 @@
 - Added professional form/list/search UX, Driver/Employee/Contact integration and One2many row actions.
 - Added role security, multi-company rules, tests, deterministic validator and enterprise guardrail documents.
 - Vehicle License and Permit engines formally assigned to `fleetone_license` #9 instead of creating reverse dependency.
+

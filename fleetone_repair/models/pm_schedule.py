@@ -56,3 +56,4 @@ class FleetOneVehiclePMSchedule(models.Model):
         return {"type": "ir.actions.act_window", "name": _("Repair Order"),
                 "res_model": "fleetone.repair.order", "res_id": order.id,
                 "view_mode": "form", "target": "current"}
+

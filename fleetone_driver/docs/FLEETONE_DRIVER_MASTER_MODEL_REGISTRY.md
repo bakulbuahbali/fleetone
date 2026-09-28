@@ -1,3 +1,4 @@
+
 # FleetOne Driver — Master Model Registry
 
 Original active identities are reconciled before implementation. A model is never silently removed just because another architecture looks cleaner.
@@ -31,3 +32,4 @@ These additions do not replace any original identity. They harden the Employee M
 ## Dependency consequence
 
 `fleetone_driver` does **not** depend on `fleetone_license_cert`, `fleetone_documents`, `fleetone_assignment`, `fleetone_payroll_time`, or `fleetone_violation`. Those later addons depend forward on Driver when their turn is built.
+

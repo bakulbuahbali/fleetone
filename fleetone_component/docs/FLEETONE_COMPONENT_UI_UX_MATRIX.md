@@ -1,3 +1,4 @@
+
 # FleetOne Component — UI/UX Matrix Per Model
 
 | Model / extension | User-facing | Form | List | Search | Enterprise operations |
@@ -20,3 +21,4 @@
 | Lifecycle wizards | Modal | Yes | n/a | n/a | Install, Remove, Replace confirmation/data capture |
 
 Every independently browsed Component persistent model has a useful search view and enterprise list/form coverage. Compatibility façades intentionally do not create parallel menus or a second source of truth.
+

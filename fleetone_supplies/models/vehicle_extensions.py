@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Read-only Supplies navigation from FleetOne's canonical Unit Master."""
 
@@ -31,3 +32,4 @@ class FleetVehicle(models.Model):
             "domain": [("vehicle_id", "=", self.id)],
             "context": {"default_vehicle_id": self.id, "default_company_id": self.company_id.id},
         }
+

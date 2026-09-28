@@ -20,3 +20,4 @@ This package is source/static validated only.
 14. Perform first upgrade and repeated upgrade/idempotency checks.
 
 A runtime traceback should trigger one bounded root-cause repair. Do not redesign the architecture or delete contracts to make an install pass.
+

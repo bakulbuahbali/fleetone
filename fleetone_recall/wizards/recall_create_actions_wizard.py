@@ -190,3 +190,4 @@ class FleetOneRecallCreateActionsWizard(models.TransientModel):
             "view_mode": "list,form",
             "domain": [("id", "in", generated.ids)],
         }
+

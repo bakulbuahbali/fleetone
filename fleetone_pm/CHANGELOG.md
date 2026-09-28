@@ -49,3 +49,4 @@
 - Added 50 prepared Odoo tests and deterministic source validation.
 - Replaced legacy `_sql_constraints` style with Odoo 19 `models.Constraint` only.
 - No Core247 dependency and no executable dependency on FleetOne addon #21 or later.
+

@@ -24,3 +24,4 @@ Original identities:
 10. `res.company`
 
 The exact baseline file hashes, fields and methods are stored in the JSON snapshot and checked by `scripts/validate_manifest.py`.
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 # Original FleetOne Reporting Tracker bridge contract preserved and hardened.
 
@@ -72,3 +73,4 @@ class FleetoneTrackerHistory(models.Model):
         if ready_records:
             self.env["fleetone.tracker.rate.report.bridge"].build_from_tracker_history(ready_records)
         return True
+

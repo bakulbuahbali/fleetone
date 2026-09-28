@@ -95,3 +95,4 @@ class FleetOneTicklerRepairPackageWizardLine(models.TransientModel):
         }
 
 
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged
@@ -76,3 +77,4 @@ class TestFluidType(FluidCommonCase):
     def test_14_odoo19_incompatible_uom_is_rejected_by_reference_contract(self):
         unit = self.env.ref("uom.product_uom_unit")
         self.assertFalse(self.uom._has_common_reference(unit))
+

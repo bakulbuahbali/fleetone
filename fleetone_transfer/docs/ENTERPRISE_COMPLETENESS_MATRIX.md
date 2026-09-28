@@ -1,3 +1,4 @@
+
 # FleetOne Transfer — Enterprise Completeness Matrix
 
 | Capability | Source/static | Runtime |
@@ -22,3 +23,4 @@
 | Post-install tests | NOT RUN | PENDING |
 
 Runtime may be marked PASS only after the user's actual Odoo 19 Windows instance completes the documented gate.
+

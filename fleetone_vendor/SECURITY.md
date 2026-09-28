@@ -1,3 +1,4 @@
+
 # FleetOne Vendor Security
 
 FleetOne Vendor treats ACLs, record rules, and backend method checks as the
@@ -44,3 +45,4 @@ FleetOne Terms and Tax references can link to Odoo accounting masters.
 `account.payment.term`, `account.tax`, and `account.fiscal.position` remain the
 authoritative transaction/accounting objects; FleetOne Vendor does not create a
 parallel ledger or posting engine.
+

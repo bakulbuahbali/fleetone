@@ -99,3 +99,4 @@ class FleetOneMeterCase(TransactionCase):
 
     def _next_day(self, days=1):
         return self.base_datetime + timedelta(days=days)
+

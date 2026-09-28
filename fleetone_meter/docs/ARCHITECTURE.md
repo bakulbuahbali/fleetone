@@ -33,3 +33,4 @@ FleetOne Documents owns document/attachment lifecycle. Meter adds references and
 ## Bootstrap
 
 Post-init provisioning creates a primary Meter Master only for FleetOne-managed Units lacking one. Existing Odoo odometer/hour/other summary is used as opening evidence where present. Bootstrap elevation is deliberately narrow and is not available as a client-spoofable context string.
+

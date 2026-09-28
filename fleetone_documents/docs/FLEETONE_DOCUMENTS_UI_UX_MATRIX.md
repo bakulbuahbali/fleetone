@@ -19,3 +19,4 @@
 | `res.config.settings` | inherited | n/a | n/a | document policy settings |
 
 Abstract mixins and technical helpers are not given decorative menus.
+

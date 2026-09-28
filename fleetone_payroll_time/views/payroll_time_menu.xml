@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_fleetone_payroll_time_root" name="Payroll Time" parent="fleetone_base.menu_fleetone_root" sequence="280" groups="fleetone_payroll_time.group_fleetone_payroll_time_viewer"/>
+    <menuitem id="menu_fleetone_payroll_time_root" name="Payroll &amp; Time" parent="fleetone_base.menu_fleetone_domain_cost" sequence="280" groups="fleetone_payroll_time.group_fleetone_payroll_time_viewer"/>
     <menuitem id="menu_payroll_period" name="Payroll Periods" parent="menu_fleetone_payroll_time_root" action="action_payroll_period" sequence="10"/>
     <menuitem id="menu_payroll_entries" name="Payroll Time Entries" parent="menu_fleetone_payroll_time_root" action="action_payroll_time_line" sequence="20"/>
     <menuitem id="menu_driver_time" name="Time Tracker" parent="menu_fleetone_payroll_time_root" action="action_driver_time" sequence="30"/>

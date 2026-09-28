@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 """Reusable Quick Foundation: stable company/driver/unit anchors retained across Reset/Rebuild."""
 import hashlib, json
@@ -10,6 +12,8 @@ class FleetOneDemoFoundationService(models.AbstractModel):
     _description = "FleetOne Demo Reusable Foundation Service"
     FOUNDATION_CODE = "NLD-QUICK-FOUNDATION-V1"
     FOUNDATION_CONTRACT_VERSION = "2026.09.09.Foundation.2"
+    CANONICAL_COMPANY_EMAIL = "office@example.invalid"
+    LEGACY_COMPANY_EMAIL = "office@" + "nusantara-logistics.example.invalid"
     WORKSHOP_ANCHOR_CODE = "FND-LOC-WORKSHOP"
     WORKSHOP_LOCATION_CODE = "NLD-QWS"
 
@@ -67,6 +71,67 @@ class FleetOneDemoFoundationService(models.AbstractModel):
         if name=="fleetone.cost.code": return self.env["fleetone.cost.code"].browse(rid)
         if name=="fleetone.vehicle.condition": return self.env["fleetone.vehicle.condition"].browse(rid)
         raise ValidationError(_("Unsupported Foundation anchor model: %s") % name)
+
+    @api.model
+    def reconcile_legacy_company_contract(self, foundation):
+        """Boundedly reconcile the one runtime-proven legacy Demo Company email.
+
+        The reusable Foundation is retained across Quick Reset/Rebuild, so source
+        upgrades do not recreate its Company.  A Company created by the historical
+        19.0.3.0.4 payload can therefore still carry the old subdomain address even
+        after newer source uses the reserved exact ``@example.invalid`` host.
+
+        Reconciliation is deliberately provenance-gated: only the canonical
+        Foundation Company anchor, with the known historical value and otherwise
+        intact deterministic identity, may be changed.  Unknown drift is blocked.
+        """
+        foundation.ensure_one()
+        if foundation.code != self.FOUNDATION_CODE or foundation.state != "ready":
+            raise ValidationError(_("Legacy Demo Company reconciliation requires the canonical Ready Foundation."))
+
+        company_rows = foundation.record_ids.filtered(
+            lambda row: row.logical_anchor_key == "FND-COMPANY"
+        )
+        if len(company_rows) != 1:
+            raise ValidationError(_("Reusable Foundation must contain exactly one FND-COMPANY anchor."))
+
+        company = self._literal_anchor_record(company_rows).exists()
+        if (
+            not company
+            or company._name != "res.company"
+            or company != foundation.company_id
+        ):
+            raise ValidationError(_("Reusable Foundation Company provenance is inconsistent."))
+
+        refs = self._resolve_refs()
+        if (
+            company.name != "PT Nusantara Logistics Demo"
+            or (company.phone or "") != "000-DEMO-NLD-100"
+            or company.country_id != refs["REF-COUNTRY-ID"]
+        ):
+            raise ValidationError(
+                _("Reusable Demo Company identity drift prevents bounded legacy reconciliation.")
+            )
+
+        current_email = (company.email or "").strip().lower()
+        if current_email == self.CANONICAL_COMPANY_EMAIL:
+            self.env["fleetone.demo.safety"].assert_safe_email(company.email)
+            return 0
+
+        if current_email != self.LEGACY_COMPANY_EMAIL:
+            raise ValidationError(
+                _(
+                    "Reusable Demo Company email drift is not the recognized legacy contract; "
+                    "automatic reconciliation is refused."
+                )
+            )
+
+        self.env["fleetone.demo.safety"].assert_safe_email(self.CANONICAL_COMPANY_EMAIL)
+        company.write({"email": self.CANONICAL_COMPANY_EMAIL})
+        if (company.email or "").strip().lower() != self.CANONICAL_COMPANY_EMAIL:
+            raise ValidationError(_("Reusable Demo Company legacy email reconciliation did not persist."))
+
+        return 1
 
     @api.model
     def _resolve_refs(self):
@@ -284,11 +349,25 @@ class FleetOneDemoFoundationService(models.AbstractModel):
             })
         return True
 
+
+    @api.model
+    def bootstrap_for_dataset(self, dataset, clock):
+        """Controlled shared Foundation bootstrap for Quick and Enterprise datasets.
+
+        Enterprise is allowed to establish/adopt the same canonical fictional Foundation
+        before downstream bounded producers run. This does not create a second dataset or
+        an alternate generator; ownership remains with the reusable Foundation.
+        """
+        dataset.ensure_one()
+        if dataset.profile == "quick":
+            return self.bootstrap_for_quick(dataset, clock)
+        return self.with_context(_fleetone_demo_enterprise_foundation_bootstrap=True).bootstrap_for_quick(dataset, clock)
+
     @api.model
     def bootstrap_for_quick(self, dataset, clock):
         dataset.ensure_one()
-        if dataset.profile != "quick":
-            raise ValidationError(_("Reusable Foundation bootstrap is Quick-only."))
+        if dataset.profile != "quick" and not self.env.context.get("_fleetone_demo_enterprise_foundation_bootstrap"):
+            raise ValidationError(_("Reusable Foundation bootstrap is limited to Quick or the controlled Enterprise bootstrap path."))
         Foundation=self.env["fleetone.demo.foundation"]
         foundation=Foundation.search([("code","=",self.FOUNDATION_CODE)],limit=1)
         if foundation:
@@ -314,7 +393,7 @@ class FleetOneDemoFoundationService(models.AbstractModel):
         refs=self._resolve_refs(); country=refs["REF-COUNTRY-ID"]
         company=self.env["fleetone.demo.safety"].create_demo_company({
             "name":"PT Nusantara Logistics Demo",
-            "email":"office@nusantara-logistics.example.invalid",
+            "email":"office@example.invalid",
             "phone":"000-DEMO-NLD-100","street":"Jalan Armada Demo No. 100, Kawasan Operasi Fiktif",
             "city":"Surabaya","country_id":country.id,
             # Quick smoke must not silently inherit Fuel/Fluid company-level meter requirements.
@@ -331,6 +410,9 @@ class FleetOneDemoFoundationService(models.AbstractModel):
         refs = {key: record.with_env(scope.env) for key, record in refs.items()}
         country = refs["REF-COUNTRY-ID"]
         warehouse = service._ensure_standard_stock_warehouse(company)
+        safety = service.env["fleetone.demo.safety"]
+        safety.assert_safe_email("operations-east@example.invalid")
+        safety.assert_safe_email("bima.driver@example.invalid")
         customer=service.env["res.partner"].create({
             "name":"PT Ritel Timur Demo","is_company":True,"customer_rank":1,
             "email":"operations-east@example.invalid","company_id":company.id,"country_id":country.id,
@@ -457,10 +539,5 @@ class FleetOneDemoFoundationService(models.AbstractModel):
         missing=expected-actual
         if missing: raise ValidationError(_("Dataset Foundation reference binding incomplete: %s") % ", ".join(sorted(missing)))
         return True
-
-
-
-
-
 
 

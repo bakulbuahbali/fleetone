@@ -38,3 +38,4 @@ class ResCompany(models.Model):
                 raise ValidationError(
                     _("Repair Consumption Location must be shared or belong to the company.")
                 )
+

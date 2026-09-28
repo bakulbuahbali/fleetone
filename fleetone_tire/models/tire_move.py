@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Immutable Tire movement evidence."""
 
@@ -91,4 +92,5 @@ class FleetOneTireMove(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+
 

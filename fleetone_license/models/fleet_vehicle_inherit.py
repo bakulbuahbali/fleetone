@@ -344,3 +344,4 @@ class FleetVehicle(models.Model):
         self._compute_primary_vehicle_documents()
         self._compute_fleetone_license_cert_status()
         return True
+

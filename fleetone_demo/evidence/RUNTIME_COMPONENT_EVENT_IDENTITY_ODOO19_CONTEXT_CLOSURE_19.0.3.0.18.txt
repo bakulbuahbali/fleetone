@@ -1,0 +1,39 @@
+
+
+FLEETONE_DEMO_RUNTIME_COMPONENT_EVENT_IDENTITY_ODOO19_CONTEXT_CLOSURE
+VERSION: 19.0.3.0.18
+CATALOG_VERSION: 2026.09.21.MBM3
+AUTHORITATIVE_COMPOSITE_SHA256: 6da718562abb001407f2e5cf2af4ddf57c1a654ea8b318633f8bd419fd90425a
+GOVERNING_MODEL_BY_MODEL_SHA256: 1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b
+RUNTIME_LOG_SHA256: ffe4983b9e765b74b062bdecc200571a0bbe9148f315b191366e532a51f1b736
+
+PROVEN_WINDOWS_RUNTIME_FAILURE
+- action_execute_next_10 reached execute_next_batch(limit=10).
+- execute_next_batch reused the shared execute_key() path and stopped fail-closed at Components & Warranty after 0 PASS Journeys.
+- Component owner lifecycle reached fleetone.component.event.create().
+- The attempted Install event had name=New.
+- PostgreSQL rejected UNIQUE(company_id, name) because (Demo Company, New) already existed.
+- Odoo 19 emitted the runtime warning that force_company is no longer supported and with_company(company) must be used.
+
+CORRECTION
+- Preserve Execute Next 10 exactly as bounded fail-closed orchestration over shared execute_key().
+- Preserve Component Draft -> In Stock -> Installed owner lifecycle and owner create chain.
+- Add Demo-only fleetone.component.event create extension gated by private bounded context.
+- When owner payload would otherwise be missing/New, supply deterministic display reference DEMO-CME-<registry.serial_no>-<EVENT_TYPE>.
+- Restrict this context to deterministic DEMO-* Component registries and enforce registry/company agreement.
+- Remove force_company from custom Enterprise owner execution and sequence preflight.
+- Use with_company(Demo Company) plus explicit dual-company allowed_company_ids for Demo/control registry rules.
+
+ACCEPTANCE
+SOURCE_STATIC_VALIDATION: PASS
+MODEL_BY_MODEL_STATIC_VALIDATION: PASS
+MODEL_BY_MODEL_NEGATIVE_GUARDRAIL: 52/52 PASS
+MAIN_NEGATIVE_GUARDRAIL: 172/172 PASS
+N7_STATIC: PASS
+N7_NEGATIVE: 5/5 PASS
+PYTHON_COMPILEALL: PASS
+XML_PARSE: 14/14 PASS
+CSV_PARSE: 1/1 PASS
+WINDOWS_ODOO_RUNTIME_19.0.3.0.18: NOT_RUN / NOT_CLAIMED
+
+

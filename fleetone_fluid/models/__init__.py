@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 from . import common
@@ -11,3 +12,4 @@ from . import component_extension
 from . import document_extension
 from . import res_company
 from . import res_config_settings
+

@@ -48,3 +48,4 @@ class FleetOneRepairOrder(models.Model):
     def action_refresh_maintenance_history(self):
         self.env["fleetone.maintenance.history"].sync_from_repair_orders(self)
         return self.action_view_maintenance_history() if len(self) == 1 else True
+

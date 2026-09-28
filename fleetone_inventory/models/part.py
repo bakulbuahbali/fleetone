@@ -304,3 +304,4 @@ class FleetOnePart(models.Model):
             "view_mode": "list,form",
             "domain": [("part_id", "=", self.id)],
         }
+

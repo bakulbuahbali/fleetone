@@ -7,3 +7,4 @@
     <field name="name">FleetOne RO Part Transaction</field><field name="code">fleetone.repair.part.transaction</field><field name="prefix">ROPT/%(year)s/</field><field name="padding">7</field>
   </record>
 </data></odoo>
+

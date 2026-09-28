@@ -1,0 +1,17 @@
+
+
+FLEETONE_DEMO_RUNTIME_OWNER_SEQUENCE_CLOSURE
+VERSION: 19.0.3.0.14
+RUNTIME_EVIDENCE_DATE: 2026-09-23
+PROVEN_FAILURE: fleetone.component.event UNIQUE(company_id,name) with name=New on second Component lifecycle event
+PROVEN_PATH: domain.component -> _ensure_component_owner_evidence -> action_set_in_stock -> _action_install_component -> _create_lifecycle_event -> fleetone.component.event.create
+ROOT_CONTRACT: owner sequence code fleetone.component.event unavailable in the runtime database caused next_by_code fallback to New; Receive then Install cannot both use New under UNIQUE(company_id,name).
+CORRECTION: bounded Demo-company sequence reconciliation before custom owner mutation; global and other-company owner configuration is not rewritten.
+COMPONENT_SEQUENCE_FAMILY: fleetone.component.registry + fleetone.component.event
+PROACTIVE_CUSTOM_OWNER_SEQUENCE_FAMILIES: license_cert, license, repair, workshop, recall, payroll_time, violation, compliance, alerts, reporting, dashboard, integration, mobile, ai_predictive
+AMBIGUOUS_ACTIVE_COMPANY_SEQUENCE: FAIL_CLOSED
+DETERMINISTIC_IDENTITY_USES_SEQUENCE: NO
+RESET_POLICY: created compatibility sequences are retained infrastructure; pre-existing company sequences are reference-only
+WINDOWS_RUNTIME_AFTER_CORRECTION: NOT_RUN / NOT_CLAIMED
+
+

@@ -128,3 +128,4 @@ class FleetOneMeterReplacement(models.Model):
             "res_id": self.id,
             "target": "current",
         }
+

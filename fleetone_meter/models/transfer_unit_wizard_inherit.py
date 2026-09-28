@@ -60,3 +60,4 @@ class FleetOneTransferUnitWizard(models.TransientModel):
                     ),
                 })
         return result
+

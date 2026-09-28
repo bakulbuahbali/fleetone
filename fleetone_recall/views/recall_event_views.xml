@@ -86,3 +86,4 @@
     <field name="search_view_id" ref="view_fleetone_recall_event_search"/>
   </record>
 </odoo>
+

@@ -41,3 +41,4 @@
         <field name="implied_ids" eval="[(4, ref('fleetone_tracker.group_fleetone_tracker_manager')), (4, ref('fleetone_base.group_fleetone_admin'))]"/>
     </record>
 </odoo>
+

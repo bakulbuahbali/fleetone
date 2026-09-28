@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from . import common
 from . import report_catalog
@@ -15,3 +16,4 @@ from . import tracker_history_inherit_reporting
 from . import tracker_unit_inherit
 from . import res_config_settings
 from . import fleet_vehicle_inherit_reporting
+

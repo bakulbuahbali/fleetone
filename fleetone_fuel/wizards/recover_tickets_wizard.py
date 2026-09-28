@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import fields, models, _
 from odoo.exceptions import AccessError, UserError
@@ -27,3 +28,4 @@ class FleetOneFuelRecoverWizard(models.TransientModel):
             "ticket_count": len(tickets), "warning_count": len(tickets.filtered("anomaly")), "note": self.note,
         })
         return {"type": "ir.actions.act_window", "res_model": "fleetone.fuel.recovery.run", "res_id": run.id, "view_mode": "form", "target": "current"}
+

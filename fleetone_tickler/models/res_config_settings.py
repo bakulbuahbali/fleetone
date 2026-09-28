@@ -31,3 +31,4 @@ class ResConfigSettings(models.TransientModel):
                 raise ValidationError(_("Tickler default day values cannot be negative."))
 
 
+

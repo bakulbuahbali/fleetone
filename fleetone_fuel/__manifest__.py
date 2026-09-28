@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 {
     "name": "FleetOne Fuel Management",
@@ -45,3 +46,4 @@
         "views/fuel_menu.xml"
     ],
 }
+

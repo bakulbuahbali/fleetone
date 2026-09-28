@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Protected stock evidence links for Fluid Ticket issue/reversal flows."""
 
@@ -99,3 +100,4 @@ class StockMoveFluid(models.Model):
             "res_id": self.fleetone_fluid_ticket_id.id,
             "view_mode": "form",
         }
+

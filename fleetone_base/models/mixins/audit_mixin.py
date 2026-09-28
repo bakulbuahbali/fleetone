@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # File: models/mixins/audit_mixin.py
 # Addon: fleetone_base

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -292,3 +293,4 @@ class FleetoneVendorPriceLevel(models.Model):
     def action_unarchive(self):
         for rec in self:
             rec.active = True
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError
@@ -94,3 +95,4 @@ class PurchaseOrder(models.Model):
             "type": "ir.actions.act_window", "name": _("Purchased Tires"), "res_model": "fleetone.tire",
             "view_mode": "list,form,kanban", "domain": [("purchase_order_line_id.order_id", "=", self.id)],
         }
+

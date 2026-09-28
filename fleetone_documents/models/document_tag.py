@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 
 import re
@@ -419,3 +418,4 @@ class FleetoneDocumentTag(models.Model):
                 record.is_confidential = True
             elif record.category == "archive":
                 record.active = False
+

@@ -69,3 +69,4 @@ Release cannot be called complete unless the completeness matrix has evidence fo
 Codex MAY: implement a named defect, add a missing test, repair an Odoo 19 API mismatch, fix XML/XPath, or complete an item already specified by these artifacts.
 
 Codex MUST NOT: redesign ownership, delete models/fields to make tests green, remove reports/views/security, weaken ACLs, add later-addon dependencies, introduce Core247, change the backup rule, or retry without bound.
+

@@ -115,3 +115,4 @@ class TestFleetOneTransferAndBilling(FleetOneTrackerCase):
         })
         with self.assertRaises(ValidationError):
             history.action_close_history(end_meter_value=90.0)
+

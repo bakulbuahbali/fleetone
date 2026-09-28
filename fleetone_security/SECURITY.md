@@ -1,3 +1,4 @@
+
 # FleetOne Security — Security Model
 
 FleetOne Security uses defense in depth. UI visibility is convenience; ACLs, record rules, method-level authorization, company scoping, and privilege-escalation checks are the security boundaries.
@@ -34,3 +35,4 @@ No portal/public ACL is granted for FleetOne Security models. Explicit deny-doma
 ## Company policy administration
 
 Original company security-policy fields are preserved. Their configuration UI remains restricted to Odoo Settings Administrators because writing company-wide security policy is a broader system-administration operation than ordinary FleetOne Security role management.
+

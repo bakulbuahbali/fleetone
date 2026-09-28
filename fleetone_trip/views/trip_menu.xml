@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <menuitem id="menu_fleetone_trip_root" name="Trips" parent="fleetone_base.menu_fleetone_root" sequence="270" groups="fleetone_trip.group_fleetone_trip_viewer"/>
+  <menuitem id="menu_fleetone_trip_root" name="Trips" parent="fleetone_base.menu_fleetone_domain_operations" sequence="270" groups="fleetone_trip.group_fleetone_trip_viewer"/>
   <menuitem id="menu_trip_operations" name="Operations" parent="menu_fleetone_trip_root" sequence="10"/>
   <menuitem id="menu_trip_plan" name="Plan New Trip" parent="menu_trip_operations" action="action_trip_plan_wizard" sequence="5" groups="fleetone_trip.group_fleetone_trip_user"/>
   <menuitem id="menu_trip" name="Trips" parent="menu_trip_operations" action="action_trip" sequence="10"/>

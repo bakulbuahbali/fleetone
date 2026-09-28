@@ -26,3 +26,4 @@
 - Replacement evidence cannot be edited or deleted after creation.
 - Client context cannot forge the in-process object tokens used for controlled internal writes.
 - Narrow bootstrap/native synchronization elevation occurs only inside already-authorized owner logic.
+

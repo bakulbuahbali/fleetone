@@ -23,3 +23,4 @@ Campaigns, Unit lines and Recall events are limited to allowed companies by reco
 ## Destructive behavior
 
 Operational campaigns with generated Repair/Tickler/Maintenance History evidence cannot be deleted. Unit lines can be removed only while the campaign is Draft and before any action exists. Historical audit events cannot be edited or deleted through ordinary ORM access.
+

@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # File: models/fleet_vehicle_inherit.py
 # Addon: fleetone_base

@@ -9,3 +9,4 @@ from . import workshop_order
 from . import res_config_settings
 from . import workshop_execution_bridge
 from . import master_merge_bridge
+

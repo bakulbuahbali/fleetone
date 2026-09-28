@@ -83,3 +83,4 @@ class FleetoneTrackerUnit(models.Model):
         if not self.primary_meter_id:
             return self.vehicle_id.action_create_primary_meter()
         return self.primary_meter_id.action_record_reading()
+

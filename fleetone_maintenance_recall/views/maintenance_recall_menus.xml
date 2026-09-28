@@ -1,15 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <menuitem id="menu_maintenance_recall_workbench"
-            name="Maintenance Workbench"
-            parent="fleetone_recall.menu_fleetone_recall_root"
-            action="action_maintenance_recall_workbench"
-            sequence="50"
-            groups="fleetone_recall.group_fleetone_recall_viewer"/>
-  <menuitem id="menu_maintenance_recall_checkpoints"
-            name="Review Checkpoints"
-            parent="fleetone_recall.menu_fleetone_recall_root"
-            action="action_maintenance_recall_checkpoints"
-            sequence="55"
-            groups="fleetone_recall.group_fleetone_recall_viewer"/>
+  <!--
+    FleetOne canonical menu contract.
+
+    fleetone_maintenance_recall is supplemental and outside the official
+    FleetOne 40-addon development order. Its maintenance recall workbench
+    and checkpoint functions remain available from the canonical Recall
+    Campaign form through addon-owned smart buttons/actions.
+
+    The two historical supplemental menu XML IDs are retained for upgrade
+    compatibility, but the menu entries remain inactive so they do not add
+    navigation branches outside the canonical FleetOne menu structure.
+
+    Odoo 19 ir.ui.menu security field contract:
+    use group_ids (not invalid groups_id).
+  -->
+
+  <record id="menu_maintenance_recall_workbench" model="ir.ui.menu">
+    <field name="name">Maintenance Workbench</field>
+    <field name="parent_id" ref="fleetone_recall.menu_fleetone_recall_root"/>
+    <field name="action" ref="action_maintenance_recall_workbench"/>
+    <field name="sequence">50</field>
+    <field name="group_ids" eval="[(6, 0, [ref('fleetone_recall.group_fleetone_recall_viewer')])]"/>
+    <field name="active" eval="False"/>
+  </record>
+
+  <record id="menu_maintenance_recall_checkpoints" model="ir.ui.menu">
+    <field name="name">Review Checkpoints</field>
+    <field name="parent_id" ref="fleetone_recall.menu_fleetone_recall_root"/>
+    <field name="action" ref="action_maintenance_recall_checkpoints"/>
+    <field name="sequence">55</field>
+    <field name="group_ids" eval="[(6, 0, [ref('fleetone_recall.group_fleetone_recall_viewer')])]"/>
+    <field name="active" eval="False"/>
+  </record>
 </odoo>

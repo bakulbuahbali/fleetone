@@ -1,3 +1,4 @@
+
 # FleetOne Purchase — FleetWise V6 Parity Matrix
 
 | FleetWise Purchase behavior | FleetOne / Odoo 19 adaptation | Status at source stage |
@@ -26,3 +27,4 @@
 | Preview low-stock report | Preview action + QWeb Low Stock Review | IMPLEMENTED |
 
 Odoo financial stock valuation/accounting remains authoritative. FleetOne location average cost is operational FleetWise evidence and does not post a parallel journal.
+

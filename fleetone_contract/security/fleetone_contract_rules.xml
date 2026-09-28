@@ -37,3 +37,4 @@
         <field name="groups" eval="[Command.link(ref('group_fleetone_contract_viewer'))]"/>
     </record>
 </odoo>
+

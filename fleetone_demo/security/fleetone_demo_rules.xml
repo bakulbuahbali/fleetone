@@ -24,11 +24,12 @@
         <field name="domain_force">[('dataset_id.control_company_id','in',company_ids)]</field>
         <field name="groups" eval="[(4, ref('group_demo_viewer'))]"/>
     </record>
+    <record id="rule_demo_journey_control_company" model="ir.rule">
+        <field name="name">Demo Journey allowed control companies</field>
+        <field name="model_id" ref="model_fleetone_demo_journey"/>
+        <field name="domain_force">[('dataset_id.control_company_id','in',company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_demo_viewer'))]"/>
+    </record>
 </odoo>
-
-
-
-
-
 
 

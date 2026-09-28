@@ -63,3 +63,4 @@ class TestComplianceGovernanceSecurity(ComplianceCase):
     def test_16_crons_exist(self):
         self.assertTrue(self.env.ref('fleetone_compliance.ir_cron_fleetone_compliance_task_review'))
         self.assertTrue(self.env.ref('fleetone_compliance.ir_cron_fleetone_compliance_certificate_expiry'))
+

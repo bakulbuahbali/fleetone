@@ -37,3 +37,4 @@ class FleetOneDriver(models.Model):
             "view_mode": "list,form,kanban",
             "domain": [("driver_id", "=", self.id)],
         }
+

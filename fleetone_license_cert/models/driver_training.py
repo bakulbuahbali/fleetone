@@ -233,3 +233,4 @@ class FleetOneDriverTraining(models.Model):
         if records:
             records._compute_is_expired()
         return True
+

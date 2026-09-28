@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Immutable component event evidence and bounded predecessor integrations."""
 
@@ -68,3 +69,4 @@ class FleetOneComponentEventEnterprise(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+

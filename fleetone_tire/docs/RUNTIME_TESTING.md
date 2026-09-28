@@ -1,3 +1,4 @@
+
 # FleetOne Tire — Runtime Testing
 
 This delivered package is source/static validated only. It is not yet runtime-validated on the user's Windows Odoo database.
@@ -16,3 +17,4 @@ Recommended acceptance sequence:
 10. Upgrade once, then repeat the critical smoke to prove upgrade/idempotence.
 
 If runtime produces a traceback, future repair must be bounded to that proven root cause and related defect class. Architecture/model ownership/security must not be reopened merely to obtain a green install.
+

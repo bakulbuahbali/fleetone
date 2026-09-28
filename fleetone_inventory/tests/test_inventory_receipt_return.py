@@ -188,3 +188,4 @@ class TestFleetOneInventoryReceiptReturnCost(FleetOneInventoryCase):
         picking = rec._create_receipt()
         with self.assertRaises(AccessError):
             picking.write({"fleetone_quick_receive_id": rec.id})
+

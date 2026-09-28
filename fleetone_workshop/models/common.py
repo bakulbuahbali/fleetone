@@ -60,3 +60,4 @@ def current_mechanic(env):
         ("active", "=", True),
         ("is_mechanic", "=", True),
     ], limit=1)
+

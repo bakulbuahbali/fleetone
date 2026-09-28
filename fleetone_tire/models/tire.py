@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetWise-style serialized Tire master with controlled placement and mileage."""
 
@@ -766,3 +767,4 @@ class FleetOneTire(models.Model):
                     note=_("Review Tire tread / remaining-life evidence before continued use."),
                 )
         return True
+

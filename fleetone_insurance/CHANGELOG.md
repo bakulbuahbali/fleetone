@@ -9,3 +9,4 @@
 - Added protected workflows, immutable audit evidence, multi-company security, renewal/claim/endorsement wizards, expiry activities/cron, QWeb reports and professional enterprise views.
 - Added Hard Gates 0–15, deterministic source/predecessor/negative validation and prepared post-install tests.
 - Legacy `_sql_constraints` forbidden; Odoo 19 `models.Constraint` used instead.
+

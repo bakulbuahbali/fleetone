@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # File: models/res_company_inherit.py
 # Addon: fleetone_base

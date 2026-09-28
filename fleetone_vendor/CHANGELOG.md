@@ -1,3 +1,4 @@
+
 # Changelog
 
 ## 19.0.2.0.0
@@ -34,4 +35,5 @@
   ACL, workflow, and business feature is preserved.
 - `scripts/validate_manifest.py` now rejects this Odoo 19 schema regression.
 - Codex was not used for this runtime correction.
+
 

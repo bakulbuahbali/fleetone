@@ -70,3 +70,4 @@ class TestAlertConfiguration(AlertsCase):
             "Compliance Certificate Expiry",
         )
 
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Small Tire helpers and unforgeable in-process capability tokens."""
 
@@ -57,3 +58,4 @@ def convert_distance(value, source_uom, target_uom):
     if source_uom == "kilometers" and target_uom == "miles":
         return value / 1.609344
     raise ValidationError(_("Unsupported Tire distance conversion from %s to %s.") % (source_uom, target_uom))
+

@@ -1,3 +1,4 @@
+
 # FleetOne Fluid — Downstream Contract Matrix
 
 Later addons consume Fluid in the forward dependency direction; Fluid never imports them.
@@ -19,3 +20,4 @@ Later addons consume Fluid in the forward dependency direction; Fluid never impo
 | `fleetone_ai_predictive` #40 | consumes posted history/consumption analytics; no writes to historical evidence |
 
 Public owner contract from Meter that Fluid consumes: `fleetone.vehicle.meter.create_reading_from_source(...)` with `source='fluid'`. Inventory history is appended only through the predecessor's protected owner API.
+

@@ -154,3 +154,4 @@
         <field name="context">{'search_default_filter_active': 1, 'create': False}</field>
     </record>
 </odoo>
+

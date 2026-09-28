@@ -16,3 +16,4 @@ Protected lifecycle/evidence fields are changed only through named methods with 
 checks. Immutable Events reject ordinary create/write/unlink. Audit result fields are
 changed only through row actions. A Checklist Item that requires an attachment rejects
 a substantive result until evidence is attached.
+

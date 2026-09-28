@@ -88,3 +88,4 @@
         <field name="domain_force">[(1, '=', 1)]</field>
     </record>
 </odoo>
+

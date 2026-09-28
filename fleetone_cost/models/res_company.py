@@ -22,3 +22,4 @@ class ResCompany(models.Model):
         string="Enable Large Cost Email Action",
         default=False,
     )
+

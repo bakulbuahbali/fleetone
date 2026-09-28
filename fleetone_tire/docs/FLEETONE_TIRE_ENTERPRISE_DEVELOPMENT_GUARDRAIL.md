@@ -1,3 +1,4 @@
+
 # FleetOne Tire — Enterprise Development Guardrail
 
 ## Mission and fixed identity
@@ -73,3 +74,4 @@ Any future Codex repair is limited to **three bounded repair/validation cycles**
 ## HARD GATE 15 — ENTERPRISE COMPLETENESS MATRIX
 
 `docs/FLEETONE_TIRE_ENTERPRISE_COMPLETENESS_MATRIX.md` separately tracks source/static completion, FleetWise parity, preservation, security, UI, integration, tests and runtime acceptance. Source PASS never means runtime PASS.
+

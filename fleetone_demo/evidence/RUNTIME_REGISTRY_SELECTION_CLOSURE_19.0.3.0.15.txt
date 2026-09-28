@@ -1,0 +1,12 @@
+
+
+FLEETONE_DEMO_RUNTIME_REGISTRY_SELECTION_CLOSURE
+VERSION: 19.0.3.0.15
+RUNTIME_EVIDENCE: Windows Odoo 19 on 19.0.3.0.14 failed in domain.component before owner mutation with ValueError: Wrong value for fleetone.demo.record.delete_strategy: 'RETAINED_INFRASTRUCTURE'.
+ACTUAL_SELECTION_CONTRACT: DIRECT_RESETTABLE | OWNER_ACTION_THEN_RESETTABLE | CASCADE_RESETTABLE | IMMUTABLE_RETAINED | RESET_UNSUPPORTED | REFERENCE_ONLY
+CORRECTION: Demo-created compatibility ir.sequence evidence uses ownership_type=retained_immutable and delete_strategy=IMMUTABLE_RETAINED. Existing owner sequences remain reference_only / REFERENCE_ONLY.
+GUARDRAIL: validate_model_by_model.py reads the actual fleetone.demo.record Selection declarations and rejects any literal ownership_type/delete_strategy outside those enums across production models.
+NEGATIVE_MUTATION: RETAINED_INFRASTRUCTURE_DELETE_STRATEGY_DRIFT must fail.
+WINDOWS_ODOO_RUNTIME_VALIDATED_FOR_19.0.3.0.15: NO
+
+

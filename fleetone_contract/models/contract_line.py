@@ -124,3 +124,4 @@ class FleetOneContractLine(models.Model):
         if not self.tool_kit_id:
             return False
         return {"type": "ir.actions.act_window", "name": _("Tool Kit"), "res_model": "fleetone.tool.kit", "res_id": self.tool_kit_id.id, "view_mode": "form", "target": "current"}
+

@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """
 FleetOne Base - models package initializer
@@ -59,4 +58,3 @@ from . import fleetone_highway_tax_monthly_rate
 from . import fleet_vehicle_inherit
 
 # Jika nanti kita menambahkan master code di fleetone_base, import akan ditambah di sini, misalnya:
-

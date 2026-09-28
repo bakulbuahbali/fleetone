@@ -1,3 +1,4 @@
+
 # FleetOne Reporting — Full Structural Inventory
 
 ## Authoritative baseline reconciliation
@@ -42,3 +43,4 @@ The source contains five Reporting roles, ACLs and multi-company rules; sequence
 Deterministic source validation records **74 source files excluding the three generated validation-evidence text files**, including **33 Python**, **22 XML**, and **1 CSV** file. With the three final validation evidence files packaged, the addon contains **77 files** before ZIP directory entries. There are **8 persistent models**, **3 transient models**, **33 report adapter types**, **15 KPI source types**, **115 XML IDs**, and **110 prepared Odoo test methods**.
 
 No digit-prefixed backup, Python cache/bytecode, later-addon dependency, Core247 dependency, legacy `_sql_constraints`, Odoo 19 `<tree>` view, unsafe ORM multiple base, duplicate XML ID, or >63-byte explicit Many2many relation is permitted in the final package.
+

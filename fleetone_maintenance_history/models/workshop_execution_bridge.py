@@ -112,3 +112,4 @@ class FleetOneWorkshopQACheckMaintenanceHistory(models.Model):
         result = super().unlink()
         _sync_maintenance_history(self, orders)
         return result
+

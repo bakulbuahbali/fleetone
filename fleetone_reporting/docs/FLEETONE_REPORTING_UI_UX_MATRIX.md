@@ -1,3 +1,4 @@
+
 # FleetOne Reporting — UI/UX Matrix
 
 | Model | Search | List | Form | Analytical / enterprise interaction |
@@ -12,3 +13,4 @@
 | `fleetone.tracker.rate.report.bridge` | Yes | Yes | Yes read-only | Pivot + Graph; Tracker History / Rate drill-down |
 
 The Tracker History owner form gains a Reporting page and “Refresh Reporting Bridge” action. The Unit form gets a report-history smart button without transferring Unit ownership to Reporting.
+

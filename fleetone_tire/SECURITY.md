@@ -1,3 +1,4 @@
+
 # FleetOne Tire Security
 
 FleetOne Tire uses ACLs, allowed-company record rules, backend workflow authorization and private in-process capability tokens. Hidden buttons and readonly fields are usability controls only.
@@ -26,3 +27,4 @@ A user authorized to post FleetOne Meter evidence should not need Tire UI permis
 ## Multi-company
 
 All Tire-owned persistent records use `company_id` and record rules constrained to `company_ids`. Cross-company Tire/Definition/Manufacturer/Location/Vendor/Unit/Purchase relationships are rejected by backend validation.
+

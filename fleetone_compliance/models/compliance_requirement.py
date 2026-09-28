@@ -80,3 +80,4 @@ class FleetOneComplianceRequirement(models.Model):
     def action_open_tasks(self):
         self.ensure_one()
         return {'type': 'ir.actions.act_window', 'name': _('Requirement Tasks'), 'res_model': 'fleetone.compliance.task', 'view_mode': 'list,kanban,form,calendar', 'domain': [('requirement_id', '=', self.id)], 'context': {'default_requirement_id': self.id}}
+

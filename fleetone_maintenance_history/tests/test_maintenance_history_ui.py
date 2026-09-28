@@ -25,3 +25,4 @@ class TestMaintenanceHistoryUI(TransactionCase):
     def test_reports_are_registered(self):
         self.assertTrue(self.env.ref("fleetone_maintenance_history.action_report_maintenance_history_summary"))
         self.assertTrue(self.env.ref("fleetone_maintenance_history.action_report_maintenance_history_detail"))
+

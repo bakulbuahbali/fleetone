@@ -62,3 +62,4 @@ class FleetOneMeterRecalculateWizard(models.TransientModel):
             "res_id": self.id,
             "target": "new",
         }
+

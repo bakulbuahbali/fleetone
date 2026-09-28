@@ -113,3 +113,4 @@
     <field name="search_view_id" ref="view_compliance_requirement_search"/>
   </record>
 </odoo>
+

@@ -28,3 +28,4 @@ contract and must not be silently changed by later addons.
 - #39 Mobile may expose bounded field workflows for officers/auditors.
 - #40 AI Predictive may consume governance outcomes as features but must not auto-bypass
   Compliance authorization or immutable evidence.
+

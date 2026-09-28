@@ -268,3 +268,4 @@ class FleetoneLicenseMixin(models.AbstractModel):
             records._compute_license_lifecycle_fields()
             records._compute_last_status_check_date()
         return result
+

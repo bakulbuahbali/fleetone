@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 {
     "name": "FleetOne - Component Management",
@@ -54,3 +55,4 @@
         "demo/demo.xml",
     ],
 }
+

@@ -20,3 +20,4 @@
 
 - Repair consumption destination is now backend-validated as an active Odoo Inventory/Loss location with company coherence.
 - Final docs expanded for Base/Driver/Meter/Inventory/PM/Tickler owner reuse, standalone Labor/Part UX and downstream boundaries.
+

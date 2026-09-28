@@ -67,3 +67,4 @@ class TestFleetOneVehiclePermit(FleetOneLicenseCommon):
 
     def test_20_permit_type_is_canonical(self):
         self.assertEqual(self.permit.permit_type_id, self.permit_type)
+

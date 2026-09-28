@@ -26,3 +26,4 @@ FleetWise V6 describes Maintenance History as a fast review form for maintenance
 | Workshop execution context | Workshop Order snapshot | Enterprise extension |
 
 No claim is made that Odoo reproduces the legacy VB desktop pixel layout. The business interaction contract is preserved and adapted to native Odoo 19 patterns.
+

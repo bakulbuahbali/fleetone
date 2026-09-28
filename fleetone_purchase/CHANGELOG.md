@@ -1,3 +1,4 @@
+
 # Changelog
 
 ## 19.0.2.0.0
@@ -20,3 +21,4 @@
 - Hardened managed-PO boundary so generic Odoo Purchase users cannot enter FleetOne governance or edit FleetOne commercial content without the dedicated FleetOne role.
 - Corrected receipt and Automated PO cost basis to Odoo 19 discounted supplier/PO unit price.
 - Made FleetOne issued evidence/chatter idempotent across nested Odoo confirm/approve hooks.
+

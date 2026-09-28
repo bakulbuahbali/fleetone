@@ -15,3 +15,4 @@
 | Repair closure owner services | Workshop completion hands back to Repair Ready-to-Close; Repair close wizard remains authority | IMPLEMENTED |
 | Odoo Maintenance compatibility deferred from Vehicle | `maintenance.equipment` / `maintenance.request` legacy contracts restored | IMPLEMENTED |
 | Consolidated Maintenance History | Named owner `fleetone_maintenance_history` #24 | DEFERRED WITH CONTRACT |
+

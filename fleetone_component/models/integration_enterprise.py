@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Bounded bridges to standard Odoo stock and maintenance.
 
@@ -133,3 +134,4 @@ class MaintenanceRequestComponentEnterprise(models.Model):
                 )
                 request.fleetone_component_meter_id = meter.id
         return True
+

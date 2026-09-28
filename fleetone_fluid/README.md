@@ -1,3 +1,4 @@
+
 # FleetOne Fluid Management
 
 `fleetone_fluid` is FleetOne addon **#14** for Odoo 19 Community. It owns operational consumption of **non-fuel fluids** such as engine oil, coolant, hydraulic fluid, transmission fluid, gear oil, brake fluid, grease, DEF/urea and similar consumables.
@@ -31,3 +32,4 @@ The package contains dedicated roles, allowed-company record rules, backend life
 ## Runtime boundary
 
 The delivered artifact is source/static validated. Actual Odoo install/upgrade and tagged tests must be executed on the user's Windows Odoo environment before runtime completion is claimed. See `docs/RUNTIME_TESTING.md`.
+

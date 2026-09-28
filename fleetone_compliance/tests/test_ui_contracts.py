@@ -39,3 +39,4 @@ class TestComplianceUIContracts(ComplianceCase):
 
     def test_12_tracker_bridge_method(self):
         self.assertTrue(hasattr(self.env['fleetone.tracker.unit'], '_prepare_compliance_bridge_payload'))
+

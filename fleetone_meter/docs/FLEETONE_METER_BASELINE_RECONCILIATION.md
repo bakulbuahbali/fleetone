@@ -61,3 +61,4 @@ and Documents form/list/search views.
 No addon #13-#40 is declared as an executable dependency. Future Inventory, Fluid, Fuel,
 PM, Repair, Trip, Reporting, Alerts, Integration, Mobile, and AI addons consume Meter
 contracts in the forward direction.
+

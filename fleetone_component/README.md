@@ -1,3 +1,4 @@
+
 # FleetOne Component — Odoo 19 Community
 
 `fleetone_component` is the enterprise owner of major Unit components such as engines, transmissions, axles, electrical assemblies, batteries, and other individually tracked physical components.
@@ -47,3 +48,4 @@ Primary Engine, Transmission, and Battery fields on `fleet.vehicle` are derived 
 The included `scripts/validate_manifest.py` proves source/static contracts only. It validates backup exclusion, dependency direction, Python/XML/CSV syntax, original contract preservation, Odoo 19 constraint migration, loaded XML-ID uniqueness, enterprise UI/search coverage, security boundaries, and test source.
 
 Windows Odoo fresh install, upgrade, registry/view compilation, access-right behavior, and business smoke scenarios remain a separate runtime gate and are not claimed by this package.
+

@@ -22,3 +22,4 @@
 | Parallel `fleetone.vehicle.master` | REJECT_WITH_REASON | Canonical Unit Master remains `fleet.vehicle` |
 | Core247 integration/dependency | REJECT_WITH_REASON | FleetOne is standalone |
 | Files with basename beginning digit `0` | REJECT_WITH_REASON | User-designated backups/history excluded from baseline and package |
+

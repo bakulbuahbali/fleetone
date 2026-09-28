@@ -1,3 +1,4 @@
+
 # FleetOne Reporting — Security Matrix
 
 | Surface | Viewer | Analyst | Auditor | Manager | Admin | Backend protection |
@@ -17,3 +18,4 @@
 | Source drill-down | owner ACL decides | owner ACL decides | owner ACL decides | owner ACL decides | owner ACL decides | deliberately non-sudo |
 
 Fixed adapters may use read-only `sudo()` for aggregate extraction only after the run is company-scoped. Run/Saved Filter/Schedule Unit/Driver/User relationships are checked again in backend constraints. A Reporting role does not automatically grant access to the underlying source form.
+

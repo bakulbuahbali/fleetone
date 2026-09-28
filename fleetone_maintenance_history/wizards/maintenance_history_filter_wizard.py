@@ -119,3 +119,4 @@ class FleetOneMaintenanceHistoryFilterWizard(models.TransientModel):
         if self.vehicle_id:
             action["name"] = _("Maintenance History - %s") % (self.vehicle_id.fleetone_unit_id or self.vehicle_id.display_name)
         return action
+

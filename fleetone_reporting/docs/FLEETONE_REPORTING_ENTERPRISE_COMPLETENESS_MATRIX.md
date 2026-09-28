@@ -1,3 +1,4 @@
+
 # FleetOne Reporting — Enterprise Completeness Matrix
 
 | Capability | Source status | Runtime proof required |
@@ -27,3 +28,4 @@
 | Hard Gates 0–15 | Documented and validator-backed | runtime gates still pending |
 
 **Move-ready:** NO until all runtime-required rows are proven on the target Odoo 19 environment.
+

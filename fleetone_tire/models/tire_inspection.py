@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Tire tread/condition inspection with controlled master snapshot update."""
 
@@ -107,4 +108,5 @@ class FleetOneTireInspection(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+
 

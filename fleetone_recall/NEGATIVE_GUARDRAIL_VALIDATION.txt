@@ -4,3 +4,4 @@ UNSAFE_ORM_MULTIPLE_BASE: PASS (validator rejected) - Unsafe ORM direct multiple
 ODOO19_SEARCH_GROUP: PASS (validator rejected) - Odoo 19 search <group> uses invalid legacy attributes ['string'] in views/recall_event_views.xml
 POSTGRES_M2M_IDENTIFIER: PASS (validator rejected) - Many2many relation exceeds 63 bytes at wizards/recall_skip_unit_wizard.py:14: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 LATER_ADDON_DEPENDENCY: PASS (validator rejected) - Later FleetOne dependency forbidden for addon #25: fleetone_assignment
+

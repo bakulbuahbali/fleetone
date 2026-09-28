@@ -15,3 +15,4 @@
 | #36 Reporting | reads immutable transactions and inventory master snapshots | No report owner reverse dependency |
 | #38 Integration | may submit stock operations through named owner APIs | Direct immutable-ledger RPC write remains forbidden |
 | #40 AI Predictive | may consume historical inventory facts | History remains immutable |
+

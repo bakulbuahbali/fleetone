@@ -676,3 +676,4 @@ class FleetOneVehicleMeter(models.Model):
         if post:
             reading.action_post()
         return reading
+

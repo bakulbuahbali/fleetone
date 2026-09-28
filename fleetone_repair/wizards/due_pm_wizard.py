@@ -49,3 +49,4 @@ class FleetOneRepairDuePMWizard(models.TransientModel):
         })
         return {"type": "ir.actions.act_window", "res_model": "fleetone.repair.order",
                 "res_id": order.id, "view_mode": "form"}
+

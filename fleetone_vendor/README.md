@@ -1,3 +1,4 @@
+
 # FleetOne Vendor — Odoo 19 Community
 
 `fleetone_vendor` is FleetOne addon **#3**, installed after `fleetone_base` and
@@ -113,3 +114,4 @@ acceptance stage.
 
 See `CODEX_REPORT.md`, `SECURITY.md`, and
 `docs/FLEETONE_VENDOR_ENTERPRISE_DEVELOPMENT_GUARDRAIL.md`.
+

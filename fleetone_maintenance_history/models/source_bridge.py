@@ -68,3 +68,4 @@ class FleetOneRepairPart(models.Model):
         result = super().unlink()
         self.env["fleetone.maintenance.history"].sync_from_repair_orders(orders)
         return result
+

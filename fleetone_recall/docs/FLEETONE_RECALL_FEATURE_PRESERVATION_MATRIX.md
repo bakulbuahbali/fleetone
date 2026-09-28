@@ -25,3 +25,4 @@
 | Generic commented placeholder/demo | REJECT_WITH_REASON | not business functionality |
 
 `ORIGINAL_ACTIVE_FEATURE_LOSS: NONE` refers to business/source intent and does not claim runtime success.
+

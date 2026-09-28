@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError
@@ -533,3 +534,4 @@ class FleetoneVendorContractLine(models.Model):
     def _compute_subtotal(self):
         for line in self:
             line.subtotal = (line.qty or 0.0) * (line.price_unit or 0.0)
+

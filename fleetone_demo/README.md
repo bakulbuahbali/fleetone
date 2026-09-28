@@ -1,3 +1,185 @@
+# FleetOne Enterprise Demo Dataset — 19.0.3.0.33
+
+Runtime L7 evidence-density closure. Windows runtime v32 reached L7 without an owner Reporting exception, but the gate correctly remained fail-closed at `current_lines=1<5`. v33 preserves Reporting 19.0.2.0.3 and broadens L7 acceptance only through real owner-derived compliance/governance reports: Compliance, Vehicle License, Driver Credential, Documents, Insurance Policy, Contract, Violation, Alerts, Unit Overview and Driver Overview. L7 now requires at least 7 Done runs, 10 current lines, 3 source models, 3 categories, at least one exception and at least one non-exception. No threshold is weakened and no filler Reporting line is created.
+
+Authoritative source SHA-256: `0a685dca7c5b2ac38879bb29e0ce5306dddc551592e1415de2e3fc0627953099`  
+Governing Model-by-Model SHA-256: `1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b`  
+Runtime log SHA-256: `2824d36933e91b3334b918665d14cdb024b98832482c2af96d74057f07ff8fa1`  
+Windows Odoo runtime acceptance for v33: NOT YET CLAIMED.
+
+
+# FleetOne Enterprise Demo Dataset — 19.0.3.0.32
+
+Runtime closure v32 consumes `fleetone_reporting 19.0.2.0.3`, which fixes delegated Vehicle License expiry ordering without changing L7 compliance semantics. Demo remains only the bounded orchestration consumer: L7 still requires compliance, vehicle-license, insurance-policy, contract, and alert owner evidence through the same shared Journey Engine.
+
+# FleetOne Enterprise Demo Dataset
+
+## 19.0.3.0.31 — L5 cross-domain analytical sufficiency closure
+L5 now validates source-derived analytical evidence across Unit, Driver, Inventory, Tire, Cost, Fuel, Repair, Maintenance and Trip owner reports. It does not lower the fail-closed threshold or create filler records. Existing Dataset/Journey progress remains resumable under catalog `2026.09.21.MBM3`.
+
+# FleetOne Demo — 19.0.3.0.30
+
+Runtime closure v30 consumes `fleetone_reporting 19.0.2.0.2`, which fixes the L2 PM Due non-stored ORDER BY defect and the same-family Tire KPI live-field SQL defect. Source Compatibility refuses the older Reporting contract and verifies the owner safety methods before the L1-L8 reporting journeys continue.
+
+Journey Catalog remains `2026.09.21.MBM3`; existing valid progress is reconstructed/preserved and execution resumes from the first non-PASS Journey.
+
+# FleetOne Demo — Model-by-Model / Bounded-Journey Control Center
+
+## 19.0.3.0.29 — Reporting owner relation-integrity runtime closure
+
+Version `19.0.3.0.29` preserves Journey Catalog `2026.09.21.MBM3`, the shared Journey Engine, Execute Next 10 fail-closed semantics, Journeys Progress, and all valid Dataset progress.
+
+The 2026-09-27 runtime stopped at `reporting.l1_operational` because owner `fleetone_reporting 19.0.2.0.0` copied an `hr.employee` Fuel-driver numeric ID into a normalized `fleetone.driver` foreign key. The owner addon is corrected as `fleetone_reporting 19.0.2.0.1`; Demo Source Compatibility now requires that minimum version before reporting journeys execute. Demo does not duplicate Reporting business logic or bypass the owner.
+
+No Dataset reset or new Dataset is required. Upgrade the corrected Reporting owner first, then this Demo addon, and continue the same `FODEMO/2026/00003` with Execute Next 10.
+
+Source authority:
+- latest technical composite SHA-256: `6cc39a7f05e814c9cd6a255b9e8dffc0eb6655f38718e30a9f7113cfc8241f92`
+- governing Model-by-Model SHA-256: `1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b`
+- Windows runtime log SHA-256: `53b61bd1f8024140b0a492b276ad5b4b0d8c583a3e7885395b3b19cdf7816dc3`
+- Windows runtime acceptance for v29: NOT YET CLAIMED
+
+## 19.0.3.0.28 — Final validation resumability + L1–L8 sufficiency closure
+
+Version `19.0.3.0.28` preserves Journey Catalog `2026.09.21.MBM3`, the shared Journey Engine, Execute Next 10 fail-closed semantics, and Journeys Progress.
+
+The runtime-proven Final Validation deadlock is closed: historical failed validation evidence is retained for audit but cannot pre-block a fresh Final Enterprise Dataset Validation attempt. Final validation now revalidates all 50 predecessor Journeys and all eight gate-specific L1–L8 reporting sufficiency contracts.
+
+Reporting sufficiency is no longer satisfied by one generic Reporting Run. Each level has deterministic owner-generated report evidence over the Dataset reference-date 24-month window, immutable normalized lines, minimum meaningful multi-report density, and level-specific exception/dimensional/stakeholder checks. L6 additionally requires the deterministic `DEMO-FLEET` workspace with three fixed tiles and a completed snapshot refresh.
+
+No Dataset reset or new Dataset is required. Existing genuinely valid PASS progress is preserved; any prior reporting PASS that existed only because of the old generic-run heuristic is intentionally revalidated.
+
+
+## 19.0.3.0.27 — AI Predictive owner-contract closure
+
+Version `19.0.3.0.27` preserves Journey Catalog `2026.09.21.MBM3`, the shared Journey Engine, Execute Next 10 fail-closed behavior, and Journeys Progress.
+
+The runtime-proven AI failure is closed at the owner boundary: Demo now requires `fleetone_ai_predictive >= 19.0.2.0.3` and preflights the AI service live-feature safety API before `domain.ai_predictive` can execute. Demo does not reimplement predictive feature logic and does not bypass the owner service.
+
+Current runtime progress before this source repair: **41/51 PASS (80.39%)**, current **42/51 — AI Predictive Evidence**, **10 remaining**.
+
+Latest supplied technical composite SHA-256: `b2e0932be40eb38e72ceca2e7853a0f6661997ae0686272b3da5b1b11e9ff19c`.  
+Latest governing Model-by-Model SHA-256: `1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b`.
+
+## 19.0.3.0.26 — Alerts exact-source closure + Journeys Progress
+
+Version `19.0.3.0.26` preserves Journey Catalog `2026.09.21.MBM3`, the shared Journey Engine, and Execute Next 10 fail-closed semantics.
+
+The runtime-proven Alerts failure is closed by binding `domain.alerts` to one deterministic owner aggregate: `DEMO-CONTRACT-001` → `DEMO-CONTRACT-EXPIRY` → exact `fleetone.alert.event`. The Demo producer no longer accepts an unrelated same-company Contract Alert and no longer scans every Contract candidate with the broad rule runner. It invokes the fixed owner single-source adapter for the one deterministic Contract and validates the Event's company, rule, source identity, dedupe key, severity, due date, and lifecycle state before PASS.
+
+The Control Center now exposes a **Journeys Progress** smart button. It shows `PASS / Total`, `Remaining`, percent complete, current Journey position/name/state, and READY/PARTIAL/BLOCKED/FAILED/WAITING counts. Clicking it opens the active catalog with Not PASS filtered by default.
+
+Current package build: **19.0.3.0.26**.
+
+Latest supplied technical composite SHA-256: `ae14d7a71e865c32dbdbd225dedacd7c688b8bc75214a587bc7f5b0ec1499faf`.  
+Latest governing Model-by-Model SHA-256: `1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b`.  
+Latest Windows runtime log SHA-256: `8ea7c313fbc66dd8764b1ddd3710a301e709fa00b1397084ef51dd885cf98803`.
+
+# FleetOne Demo — Model-by-Model / Bounded-Journey Control Center
+
+## 19.0.3.0.25 — canonical PM Repair Code / Recall contract closure
+
+Version `19.0.3.0.25` preserves Journey Catalog `2026.09.21.MBM3`, the shared Journey Engine, and Execute Next 10 fail-closed semantics. The runtime-proven Recall failure is closed as a PM/Repair/Recall owner-contract family: `QUICK/MASTER/PM-REPAIR-CODE` is canonically bound to `fleetone.pm.repair.code`, Recall no longer references the non-existent parallel `fleetone.repair.code` model, and no broad/global Repair Code fallback is permitted.
+
+Recall owner evidence is now relationship-specific. `DEMO Recall E001` must resolve uniquely inside the Demo Company and match the Enterprise Hero-E vehicle model/manufacturer, the canonical `DEMO-PM-CHECK` PM Repair Code, and `action_type=repair_order`. Existing deterministic drift may reconcile only while the Recall owner workflow still permits identity edits (`draft` / `ready`); once action generation has started, drift remains fail-closed. A subject match alone can no longer satisfy Journey validation.
+
+Current package build: **19.0.3.0.25**.
+
+Latest supplied technical composite SHA-256: `1340bde2c39962ea0501324c92121e942dfeee2ba17767946e8a6e6efd93db6b`.  
+Latest governing Model-by-Model SHA-256: `1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b`.  
+Latest Windows runtime log SHA-256: `7b4af2726d9d6f59655618be8e26c5f3b90841a8536d5873a80996bdc1257971`.
+
+# FleetOne Demo — Model-by-Model / Bounded-Journey Control Center
+
+## 19.0.3.0.24 — Repair / Workshop owner-contract closure
+
+Version `19.0.3.0.24` preserves Journey Catalog `2026.09.21.MBM3`, the shared Journey Engine, and Execute Next 10 fail-closed semantics. The runtime-proven Repair failure is closed as a maintenance-family contract: Inside Repair evidence now binds explicitly to the canonical `NLD-WS` Workshop Location, Workshop consumes that exact Repair aggregate, and Maintenance History synchronizes only that deterministic Repair instead of every company Repair Order. Existing deterministic Draft Repair evidence may reconcile only its Workshop Location through the owner model; ambiguous, non-Draft, wrong-company, wrong-location-type, or wrong-site evidence remains blocked.
+
+Current package build: **19.0.3.0.24**.
+
+Latest supplied technical composite SHA-256: `dc1df5d2f2dd8f0a3c3d037cf42585820aafddd14380c6c68d87607c1c047672`.  
+Latest governing Model-by-Model SHA-256: `1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b`.  
+Latest Windows runtime log SHA-256: `03fbf3f4834a5f0d7abf40d7d1f84643e03d8bccc48ca27c3ec4dde22af2be4c`.
+
+
+# FleetOne Demo — Model-by-Model / Bounded-Journey Control Center
+
+## 19.0.3.0.23 — one-to-one Quick-group legacy adoption / Tire-family closure
+
+Version `19.0.3.0.23` preserves Journey Catalog `2026.09.21.MBM3`, the one shared Journey Engine, and **Execute Next 10** fail-closed semantics.
+
+The runtime-proven Tire blocker is closed as a transaction-family contract, not a one-record patch. Enterprise one-to-one reuse for **Inventory, Purchase, Tire, PM, Tickler, Assignment, and Trip** now resolves one complete canonical Quick-owned aggregate before any owner `create()`. The owning Quick Dataset must be unique, belong to the same Demo Company, retain the exact expected registry slots/model keys/ownership shape, remain outside reset lifecycle, and still validate against its own deterministic Quick payload and baseline workflow semantics. Valid targets are bound to the current Enterprise Dataset as `reference_only`; ownership is never stolen or mutated.
+
+If no canonical foreign Quick group exists, v23 performs an exact collision preflight on the owner business identity before creation. Existing unowned, partial, non-canonical, or ambiguously owned targets therefore fail closed with migration evidence instead of surfacing as a PostgreSQL unique-constraint error. Tire specifically validates all four `QUICK/TIRE/01..04` records as unmounted Inventory baseline evidence before adoption.
+
+Current package build: **19.0.3.0.23**.
+
+Latest supplied technical composite SHA-256: `0f359151018fa14b5da4765ed6adc7c291c4f810cabbd80f9a8427ceaaf9c786`.  
+Latest governing Model-by-Model SHA-256: `1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b`.  
+Latest Windows runtime log SHA-256: `69c707afc592390321f22eeaaa286a6c6eb056aa1ad2957cab8c7958fa64325e`.
+
+# FleetOne Demo — Model-by-Model / Bounded-Journey Control Center
+
+## 19.0.3.0.21 — provenance-gated legacy semantic reconciliation
+
+Version `19.0.3.0.21` preserves the authoritative FleetOne dataset on Journey Catalog `2026.09.21.MBM3`, one persistent Journey Registry, and one shared execution engine. Execute Current, Execute Next, **Execute Next 10**, Generate Full, reconciliation, validation, reset and rebuild continue to operate on the same Dataset intent.
+
+The v21 runtime closure completes the split-domain reuse contract introduced in v20. An exact deterministic legacy record is no longer limited to “identical = ADOPT” or “different = FAIL”. If semantic drift is confined to an explicit owner-safe field set and historical Demo ownership is proven, the record is **RECONCILED** through normal owner authority. Deterministic identity and company never change; ambiguous evidence, foreign active Dataset ownership, missing provenance, unsupported field drift, or unsafe workflow state remains blocked.
+
+For Fuel and Fluid, mutable business values are reconciled only through the owner lifecycle (`action_reset_to_draft()` before mutation when required, then `action_validate()` for a Validated target). Transfer and Supplies use their owner reset-to-draft lifecycle where applicable. Tool Inventory and Tool Assignment remain strict adopt/create. No workflow state is directly written, no owner mutation uses `sudo()`, and no scope is reduced.
+
+Current package build: **19.0.3.0.21**.
+
+Latest supplied technical composite SHA-256: `b7d90c10290eba41be67acdd98ae1e708affdfb580104675f529780af344eb6b`.  
+Latest governing Model-by-Model SHA-256: `1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b`.  
+Latest Windows runtime log SHA-256: `d0da880fa465d92f779cad707f88a441286d598ddc7d07e6c6c26ad6012957bf`.
+
+## 19.0.3.0.20 — deterministic Enterprise split-domain adoption
+
+When Enterprise reuses a Quick transaction family, Fuel/Fluid, Transfer/Supplies and Tool Inventory/Tool Assignment are executed as independent bounded Journeys. Before owner `create()`, each slice resolves its exact deterministic business identity inside the Demo Company. A single semantically matching legacy/Quick record is adopted as `reference_only`; ambiguous, drifted, or foreign-Dataset-owned evidence blocks. Only a proven missing identity is created through the normal owner model/API. `Execute Next 10` is unchanged and remains fail-closed over the shared `execute_key()` engine.
+
+
+Version `19.0.3.0.20` keeps the authoritative FleetOne demo dataset on one deterministic Journey Registry and one shared execution engine. Existing valid demo progress is reconciled from database reality; it is not discarded when the execution architecture is upgraded.
+
+The Control Center exposes Validate Source Contract, Reconcile Existing Dataset, Execute Current, Execute Next, Generate Full, Validate Dataset, Reset Preview, Reset Dataset and Rebuild Dataset. `Generate Full` is not a second generator: it iterates the same journey execution path used step-by-step.
+
+Quick preserves the proven 54 owned/side-effect + 20 Foundation reference contract. MBM3 maps all 34 downstream Enterprise domains plus L1–L8 reporting gates to implemented bounded producers. Version 19.0.3.0.12 closed the runtime-proven Components producer no-op and replaced the remaining non-Quick no-op fallback with explicit owner-domain producers. Version 19.0.3.0.13 closed the Component Template PM interval owner constraint, 19.0.3.0.14 closed owner-sequence fallback collisions, and 19.0.3.0.16 closes the Demo Registry Selection contract exposed by that sequence preflight. Fail-closed validation remains mandatory: a handler call alone never marks a Journey PASS.
+
+See `docs/FLEETONE_DEMO_MODEL_BY_MODEL_ARCHITECTURE.md` and `docs/FLEETONE_DEMO_JOURNEY_TRACEABILITY_MATRIX.md`.
+
+Historical v19 package build: **19.0.3.0.19**.
+
+Runtime closure 19.0.3.0.19 makes Enterprise bounded Journeys reuse Quick transaction producers safely without entering a Quick-only Foundation bootstrap. `_quick_context()` now uses Dataset-aware `bootstrap_for_dataset()`. Enterprise support masters are resolved from the current Dataset, adopted only as a complete exact 23-record set using `reference_only`, or created deterministically when no reusable set exists; partial/ambiguous evidence blocks fail-closed. Shared Quick aggregates are split for Fuel/Fluid, Transfer/Supplies, and Tool Inventory/Tool Assignment so a later Enterprise Journey never replays an already-PASS sibling domain. Execute Next 10 remains bounded fail-closed orchestration over the same `execute_key()` engine.
+
+Runtime closure 19.0.3.0.18 adds deterministic Demo-only Component lifecycle event display identities (`DEMO-CME-<serial>-<event_type>`) through the owner create chain and removes deprecated Odoo 19 `force_company` usage. Execute Next 10 remains fail-closed over the same shared Journey Engine.
+
+Runtime closure 19.0.3.0.17 preserves the Dataset dual-company contract inside every custom Enterprise owner producer: Demo Company remains `env.company`, while both Demo Company and Dataset control company stay in `allowed_company_ids`. This closes the runtime-proven `fleetone.demo.record` create denial without broadening ACLs, changing record rules, or using sudo for Journey/business mutation.
+
+The Control Center now provides **Execute Next 10**. It is bounded orchestration over the same `execute_key()` shared Journey Engine, stops at the first non-PASS Journey, and writes a downloadable JSON diagnostic attachment containing per-Journey metrics plus structured exception/traceback evidence. It never skips FAILED/BLOCKED/PARTIAL dependencies.
+Runtime closure 19.0.3.0.16 binds every custom Enterprise owner workflow and its sequence preflight to the same authoritative Demo-company environment (`with_company` + `allowed_company_ids` + `force_company`). This closes the runtime-proven case where Component lifecycle records belonged to Demo Company but nested `next_by_code()` resolution still fell back to `New` under the operator company.
+Runtime closure 19.0.3.0.16 aligns compatibility-sequence registry evidence with the actual `fleetone.demo.record` Selection contract: created retained infrastructure uses `retained_immutable / IMMUTABLE_RETAINED`; existing owner infrastructure remains `reference_only / REFERENCE_ONLY`. The validator now rejects any literal registry ownership/delete strategy outside the model-declared enum.
+Runtime closure 19.0.3.0.16 aligns Demo-created compatibility-sequence evidence with the actual `fleetone.demo.record` Selection contract and validator-enforces every literal registry ownership/delete-strategy value across production model source.
+
+
+19.0.3.0.8 closes the runtime-proven Full Enterprise `Demo Company — 'bool' object is not callable` failure. The root family is the Odoo ORM-reserved `_register` model metadata flag: `fleetone.demo.enterprise.profile` had reintroduced `_register` as a registry helper even though the same collision had previously been corrected in Quick E4. The Enterprise helper is now `_register_demo_record()` at every call site, and whole-addon validation rejects any future `def _register(` or `self._register(` under Demo models. The v0.7 provenance-gated retained-Company email reconciliation remains unchanged.
+
+19.0.3.0.7 preserves the 19.0.3.0.6 Foundation adoption closure and adds bounded migration of the runtime-proven retained legacy Company email. A validated canonical `FND-COMPANY` carrying exactly the historical `office@nusantara-logistics.example.invalid` value is RECONCILED to `office@example.invalid`; unknown drift remains blocked. Journey metrics keep Created, Reconciled, and Adopted distinct.
+### 19.0.3.0.4 Journey Journal Runtime Closure
+
+Full Enterprise bounded execution now journals every `journey:<key>` through the finite Odoo Selection value `journey`, while preserving the exact key in the Generation Log `step` and Dataset current-operation evidence. This prevents Selection failures before a Journey producer executes and keeps model-by-model diagnostics explicit.
+
+
+### 19.0.3.0.4 Immediate Journey Progress Propagation
+
+Native Windows runtime on 2026-09-21 proved Journey 10 and 20 could PASS while Journey 30+ still displayed stale `WAITING` until another reconciliation cycle. The shared engine now reconstructs downstream state immediately after any Journey validates PASS. Existing valid legacy payloads are ADOPTED/PASS in dependency order, the first truly missing Journey becomes READY, and later dependants remain WAITING. The operator no longer needs a second Reconcile click merely to unlock the next Journey.
+
+This build also persists the current execution's `created_count` before validation so CREATED vs ADOPTED metrics are correct in the same request.
+
+### 19.0.3.0.2 Journey company-scope closure
+
+Dataset-bound Journey reconciliation and per-Journey execution now establish the explicit Demo + control company scope before reading Foundation/owner records. This closes the runtime-proven `stock.warehouse` record-rule blocker without sudo, ACL broadening, or acceptance-time company enrollment. Company-scope failures are persisted as Journey BLOCK evidence and surfaced in the reconciliation notification.
+
+
 # FleetOne Demo 19.0.1.0.32 — Reset Preview Planned-Action Contract Closure
 
 **Latest technical truth:** `fleetone(20260910-012200).md` — SHA-256 `ca4b8f59c270519983e23fb3df25b5461c358cadc98742fb4b8db8f0620bf7c1`.  
@@ -209,3 +391,26 @@ Rebuild also remains valid directly from an active generated payload; that mode 
 The Quick destructive path is now preflighted as one fixed contract family rather than discovering ACL defects after confirmation. The six protected-child relations are Purchase Order/Line, Tickler/Event, Tool Inventory/Event, Tool Assignment/Event, Assignment/History, and Trip/Event. Every relation must retain its exact parent model and `ondelete=cascade`. Current-user unlink access is checked for every active Quick destructive root. Tickler additionally checks child Event unlink access because `fleetone.vehicle.tickler.unlink()` explicitly invokes the Event ORM unlink route; the other protected child families remain database-cascade semantics.
 
 Source Compatibility, Reset Preview, and destructive execution consume the same closure. No predecessor private token or `sudo().unlink()` bypass is introduced. The Quick generator remains frozen: 15 buckets, 55 owned slots = 48 created + 7 side effects, 19 references, and all eight sequence-independent deterministic business identities remain unchanged.
+
+## Phase N7 — Deterministic Navigation Reconciliation
+
+The whole-stack FleetOne navigation is owned by `fleetone_base`. `fleetone_demo` owns only its Demo control-plane subtree and is attached to `fleetone_base.menu_fleetone_domain_admin`. Legacy v38 recovery menus are retired by stable XMLID during upgrade. No name-based or mutable-sequence menu reconciliation is used.
+
+
+## Model-by-Model controller-state synchronization (19.0.3.0.9)
+
+Successful bounded Journey execution projects the legacy Dataset controller to `generated` instead of preserving a stale `failed` value from an earlier Journey exception. Reconcile may heal that historical residue only when no real validation failure or active BLOCKED/FAILED Journey remains. `ready` is still owned exclusively by Validate Dataset.
+
+
+## Runtime closure 19.0.3.0.10
+
+Enterprise `RESET_UNSUPPORTED` registry rows are now **probeable but not deletable**. Journey reconciliation can validate exact registry targets such as `fleet.vehicle.model` without routing them into a destructive reset path. Controller `Failed` residue is reconstructed from current Journey and blocking validation evidence; recovered Journey failures return to `Generated`, while real validation blockers remain fail-closed.
+
+
+## Runtime owner closure 19.0.3.0.14
+Custom Enterprise owner generation now reconciles the source-proven sequence families it actually traverses; Component registry/event sequences are the runtime-proven trigger and the same bounded protection is applied to credential, repair/workshop, recall, payroll, violation, compliance, alerts, reporting, integration, mobile, and AI owner paths. This prevents owner fallback `New` identities from violating per-company uniqueness while keeping sequence numbers out of Demo deterministic business identity.
+
+## 19.0.3.0.27 — AI Predictive owner contract
+The Demo Journey continues to call the owner `fleetone.ai.service`; it does not duplicate or bypass AI feature extraction. Source Compatibility requires the owner-side live/non-stored feature safety contract introduced in `fleetone_ai_predictive 19.0.2.0.3`.
+
+

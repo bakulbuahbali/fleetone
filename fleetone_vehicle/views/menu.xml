@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+  <menuitem id="menu_fleetone_units" name="Vehicles" parent="fleetone_base.menu_fleetone_master_fleet_units" action="fleet.fleet_vehicle_action" sequence="10" groups="fleetone_base.group_fleetone_user"/>
     <!-- Replace the Base menu target with the FleetOne Vehicle action while keeping the canonical menu XML ID. -->
     <record id="fleetone_base.menu_fleetone_units" model="ir.ui.menu">
         <field name="action" ref="action_fleetone_vehicle_units"/>
     </record>
-    <menuitem id="menu_fleetone_vehicle_condition" name="Vehicle Conditions" parent="fleetone_base.menu_fleetone_master_data" action="action_fleetone_vehicle_condition" sequence="25" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
-    <menuitem id="menu_fleetone_vehicle_pictures" name="Unit Pictures" parent="fleetone_base.menu_fleetone_root" action="action_fleetone_vehicle_picture" sequence="15" groups="fleetone_base.group_fleetone_user"/>
+    <menuitem id="menu_fleetone_vehicle_condition" name="Vehicle Conditions" parent="fleetone_base.menu_fleetone_master_fleet_units" action="action_fleetone_vehicle_condition" sequence="25" groups="fleetone_base.group_fleetone_viewer,fleetone_base.group_fleetone_user"/>
+    <menuitem id="menu_fleetone_vehicle_pictures" name="Unit Pictures" parent="fleetone_base.menu_fleetone_master_fleet_units" action="action_fleetone_vehicle_picture" sequence="15" groups="fleetone_base.group_fleetone_user"/>
 </odoo>
+

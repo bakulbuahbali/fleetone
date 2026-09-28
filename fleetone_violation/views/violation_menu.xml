@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_fleetone_violation_root" name="Violations" parent="fleetone_base.menu_fleetone_root" sequence="72" groups="fleetone_violation.group_fleetone_violation_viewer"/>
+    <menuitem id="menu_fleetone_violation_root" name="Traffic Violations" parent="fleetone_base.menu_fleetone_domain_compliance" sequence="72" groups="fleetone_violation.group_fleetone_violation_viewer"/>
     <menuitem id="menu_fleetone_traffic_violations" name="Traffic Violations" parent="menu_fleetone_violation_root" action="action_driver_violation" sequence="10"/>
     <menuitem id="menu_fleetone_violation_details" name="Violation Details" parent="menu_fleetone_violation_root" action="action_driver_violation_line" sequence="20"/>
     <menuitem id="menu_fleetone_violation_appeals" name="Appeals" parent="menu_fleetone_violation_root" action="action_violation_appeal" sequence="30"/>

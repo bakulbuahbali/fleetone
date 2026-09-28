@@ -118,3 +118,4 @@ class FleetOneCompliancePolicy(models.Model):
         self.ensure_one()
         require_compliance_manager(self.env)
         return {'type': 'ir.actions.act_window', 'name': _('New Policy Version'), 'res_model': 'fleetone.compliance.policy', 'view_mode': 'form', 'target': 'current', 'context': {'default_name': self.name, 'default_code': self.code, 'default_company_id': self.company_id.id, 'default_category_id': self.category_id.id if self.category_id else False, 'default_policy_type': self.policy_type, 'default_purpose': self.purpose}}
+

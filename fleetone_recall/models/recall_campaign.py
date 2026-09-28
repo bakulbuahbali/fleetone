@@ -552,3 +552,4 @@ class FleetOneRecallCampaign(models.Model):
                     date_deadline=today,
                 )
         return True
+

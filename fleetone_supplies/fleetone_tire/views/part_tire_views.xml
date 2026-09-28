@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="view_fleetone_part_form_inherit_tire" model="ir.ui.view">
+    <field name="name">fleetone.part.form.inherit.fleetone.tire</field>
+    <field name="model">fleetone.part</field>
+    <field name="inherit_id" ref="fleetone_inventory.view_fleetone_part_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_view_fleetone_tires" type="object" class="oe_stat_button" icon="fa-circle-o" groups="fleetone_tire.group_fleetone_tire_viewer" invisible="fleetone_tire_count == 0">
+          <field name="fleetone_tire_count" widget="statinfo" string="Tires"/>
+        </button>
+      </xpath>
+      <xpath expr="//notebook" position="inside">
+        <page string="Tire Classification" name="fleetone_tire_classification" groups="fleetone_tire.group_fleetone_tire_manager">
+          <group>
+            <group string="Serialized Tire Procurement">
+              <field name="fleetone_is_tire_part"/>
+              <field name="fleetone_default_tire_definition_id" options="{'no_create': True}" required="fleetone_is_tire_part"/>
+              <field name="fleetone_default_tire_manufacturer_id" options="{'no_create': True}" required="fleetone_is_tire_part"/>
+            </group>
+            <group string="Boundary">
+              <div class="text-muted">Odoo Product and Stock remain the physical bulk inventory authority. FleetOne Tire records are serialized lifecycle identities created only from received purchase quantities or deliberate manual Tire creation.</div>
+            </group>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+</odoo>
+

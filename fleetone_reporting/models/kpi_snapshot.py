@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError
@@ -73,3 +74,4 @@ class FleetoneReportingKpiSnapshot(models.Model):
             "res_model": "fleetone.reporting.kpi", "res_id": self.kpi_id.id,
             "view_mode": "form", "target": "current",
         }
+

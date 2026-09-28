@@ -15,3 +15,4 @@
 | Close wizard | modal | — | — | — | manager-only Close/Cancel with required reason |
 
 Search views are mandatory for each independently browsed Recall persistent model. UI groups only improve usability; backend authorization remains authoritative.
+

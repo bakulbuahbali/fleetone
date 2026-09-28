@@ -31,3 +31,4 @@ class FleetVehicle(models.Model):
             "domain": [("fleetone_vehicle_id", "=", self.id)],
             "context": {"default_fleetone_vehicle_id": self.id},
         }
+

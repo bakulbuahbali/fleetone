@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Fuel Type policy master for conventional FleetOne fuel/BBM."""
 
@@ -115,3 +116,4 @@ class FleetOneFuelType(models.Model):
 
     def name_get(self):
         return [(rec.id, f"[{rec.code}] {rec.name}") for rec in self]
+

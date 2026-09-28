@@ -28,3 +28,4 @@ The original active folder-structure note also listed several optional artifacts
 | custom SCSS | NOT REQUIRED | native enterprise form/list hierarchy is preferred over decorative styling that adds no business capability |
 
 These decisions are intentional architecture/preservation decisions, not test-driven simplification.
+

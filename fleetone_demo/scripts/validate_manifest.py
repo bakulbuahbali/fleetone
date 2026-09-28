@@ -1,16 +1,18 @@
+
+
 #!/usr/bin/env python3
 from __future__ import annotations
 from pathlib import Path
 import ast,csv,re,sys,xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION='19.0.1.0.32'
+VERSION='19.0.3.0.33'
 OFFICIAL=[
 'fleetone_base','fleetone_security','fleetone_vendor','fleetone_cost','fleetone_vehicle','fleetone_component','fleetone_driver','fleetone_license_cert','fleetone_license','fleetone_documents','fleetone_tracker','fleetone_meter','fleetone_inventory','fleetone_fluid','fleetone_fuel','fleetone_transfer','fleetone_supplies','fleetone_purchase','fleetone_tire','fleetone_pm','fleetone_tickler','fleetone_repair','fleetone_workshop','fleetone_maintenance_history','fleetone_recall','fleetone_assignment','fleetone_trip','fleetone_payroll_time','fleetone_violation','fleetone_tool_inventory','fleetone_tool','fleetone_contract','fleetone_insurance','fleetone_compliance','fleetone_alerts','fleetone_reporting','fleetone_dashboard','fleetone_integration','fleetone_mobile','fleetone_ai_predictive']
-REQUIRED_MODELS={'fleetone.demo.dataset','fleetone.demo.record','fleetone.demo.generation.log','fleetone.demo.validation.line','fleetone.demo.foundation','fleetone.demo.foundation.record'}
+REQUIRED_MODELS={'fleetone.demo.dataset','fleetone.demo.journey','fleetone.demo.record','fleetone.demo.generation.log','fleetone.demo.validation.line','fleetone.demo.foundation','fleetone.demo.foundation.record'}
 REQUIRED_TRANSIENTS={'fleetone.demo.reset.preview.wizard','fleetone.demo.reset.preview.line','fleetone.demo.reset.rebuild.wizard'}
 REQUIRED_DOCS={
-'FLEETONE_DEMO_DETERMINISTIC_IDENTITY_CONTRACT.md','FLEETONE_DEMO_ENTERPRISE_DEVELOPMENT_GUARDRAIL.md','FLEETONE_DEMO_CAPABILITY_MATRIX.md','FLEETONE_DEMO_SOURCE_COMPATIBILITY_MATRIX.md','FLEETONE_DEMO_OWNERSHIP_RESET_MATRIX.md','FLEETONE_DEMO_STAKEHOLDER_SECURITY_MATRIX.md','FLEETONE_DEMO_DATASET_PROFILE_MATRIX.md','FLEETONE_DEMO_STATE_COVERAGE_MATRIX.md','FLEETONE_DEMO_CROSS_ADDON_SCENARIO_MATRIX.md','FLEETONE_DEMO_SIDE_EFFECT_SAFETY_MATRIX.md','FLEETONE_DEMO_REPORT_READINESS_MATRIX.md','FLEETONE_DEMO_KPI_READINESS_MATRIX.md','FLEETONE_DEMO_DASHBOARD_READINESS_MATRIX.md','FLEETONE_DEMO_SUPPLEMENTAL_MAINTENANCE_RECALL_MATRIX.md','FLEETONE_DEMO_VALIDATION_DESIGN.md','FLEETONE_DEMO_CLIENT_STORYBOARD.md','FLEETONE_DEMO_INSTALLATION_USAGE.md','FLEETONE_DEMO_RUNTIME_ACCEPTANCE.md','FLEETONE_DEMO_FINAL_READINESS_REPORT.md'}
+'FLEETONE_DEMO_DETERMINISTIC_IDENTITY_CONTRACT.md','FLEETONE_DEMO_ENTERPRISE_DEVELOPMENT_GUARDRAIL.md','FLEETONE_DEMO_CAPABILITY_MATRIX.md','FLEETONE_DEMO_SOURCE_COMPATIBILITY_MATRIX.md','FLEETONE_DEMO_OWNERSHIP_RESET_MATRIX.md','FLEETONE_DEMO_STAKEHOLDER_SECURITY_MATRIX.md','FLEETONE_DEMO_DATASET_PROFILE_MATRIX.md','FLEETONE_DEMO_STATE_COVERAGE_MATRIX.md','FLEETONE_DEMO_CROSS_ADDON_SCENARIO_MATRIX.md','FLEETONE_DEMO_SIDE_EFFECT_SAFETY_MATRIX.md','FLEETONE_DEMO_REPORT_READINESS_MATRIX.md','FLEETONE_DEMO_KPI_READINESS_MATRIX.md','FLEETONE_DEMO_DASHBOARD_READINESS_MATRIX.md','FLEETONE_DEMO_SUPPLEMENTAL_MAINTENANCE_RECALL_MATRIX.md','FLEETONE_DEMO_VALIDATION_DESIGN.md','FLEETONE_DEMO_CLIENT_STORYBOARD.md','FLEETONE_DEMO_INSTALLATION_USAGE.md','FLEETONE_DEMO_RUNTIME_ACCEPTANCE.md','FLEETONE_DEMO_FINAL_READINESS_REPORT.md','FLEETONE_DEMO_MODEL_BY_MODEL_ARCHITECTURE.md','FLEETONE_DEMO_JOURNEY_TRACEABILITY_MATRIX.md','FLEETONE_DEMO_REPORTING_SUFFICIENCY_MBM.md'}
 STANDARD={'id','display_name','create_uid','create_date','write_uid','write_date','__last_update','message_ids','message_follower_ids','message_partner_ids','activity_ids','message_attachment_count'}
 class Fail(Exception): pass
 def req(c,m):
@@ -147,15 +149,68 @@ def main():
  req('user.write({"company_ids": [(4, company.id)]})' in company_scope,'Demo company scope must explicitly enroll the current generation user')
  req('self.with_company(company)' in company_scope,'Demo company scope must establish Odoo with_company context')
  req('.sudo(' not in company_scope,'Demo company scope must not sudo-bypass Odoo company security')
+ journey_engine=(ROOT/'models/demo_journey_engine.py').read_text(encoding='utf-8-sig')
+ req('def _dataset_scope_pair(self, dataset):' in journey_engine,'Journey engine Dataset company-scope helper missing')
+ req('self.env["fleetone.demo.company.scope"].activate_for_dataset(dataset)' in journey_engine,'Journey engine must reuse controlled Dataset company scope')
+ req('return scoped_service.reconcile(scoped_dataset)' in journey_engine,'Journey reconcile path must run inside Dataset company scope')
+ req('return scoped_service.execute_key(scoped_dataset, journey_key)' in journey_engine,'Journey execute path must run inside Dataset company scope')
+ req('def _scope_block(self, dataset, exc, journey_key=False):' in journey_engine,'Journey company-scope failures must persist BLOCK evidence')
+ req('def _refresh_progress_chain(self, dataset, rows=None, after_sequence=0):' in journey_engine,
+     'Journey engine post-execution progress propagation helper missing')
+ req('rows = self._refresh_progress_chain(dataset, rows=rows)' in journey_engine,
+     'Journey reconcile path must reuse shared progress reconstruction')
+ req('after_sequence=row.sequence' in journey_engine,
+     'Journey PASS must immediately refresh downstream dependency states')
+ req('"created_count": created' in journey_engine,
+     'Journey created-count evidence must be persisted before validation')
+ req('"reconciled_count": reconciled' in journey_engine and
+     'metrics["existing"] - row.created_count - row.reconciled_count' in journey_engine,
+     'Journey reconciliation metrics must remain distinct from adoption metrics')
+ req('.sudo(' not in journey_engine,'Journey engine must not sudo-bypass Dataset company security')
  profile=(ROOT/'models/demo_profile_generator.py').read_text(encoding='utf-8-sig')
  req('foundation.company_id' in profile and 'scoped_dataset' in profile and 'scoped_clock' in profile and 'scope.env["fleetone.demo.quick.composite"].assemble_quick_payload' in profile,'Quick profile must hand frozen E5 a Demo-company-scoped environment')
  enterprise=(ROOT/'models/demo_enterprise_profile.py').read_text(encoding='utf-8-sig')
  req('activate_for_generation(company)' in enterprise and 'service._generate_partners' in enterprise,'Enterprise profile must continue company-bound generation in controlled Demo-company scope')
+ # Safety family closure: every literal email used by Demo model code must use exact @example.invalid.
+ unsafe_demo_emails=[]
+ for path in (ROOT/'models').glob('*.py'):
+  tree=ast.parse(path.read_text(encoding='utf-8-sig'))
+  for node in ast.walk(tree):
+   if isinstance(node,ast.Constant) and isinstance(node.value,str):
+    value=node.value.strip().lower()
+    if re.fullmatch(r'[^@\\s]+@[^@\\s]+',value) and not value.endswith('@example.invalid'):
+     unsafe_demo_emails.append(f'{path.name}:{value}')
+ req(not unsafe_demo_emails,'Unsafe demo email literal(s): '+', '.join(unsafe_demo_emails))
+ req('"email": "office@example.invalid"' in enterprise,'Enterprise Demo Company safe-email payload drift')
+ foundation_email=(ROOT/'models/demo_foundation_service.py').read_text(encoding='utf-8-sig')
+ req('"email":"office@example.invalid"' in foundation_email,'Reusable Foundation Demo Company safe-email payload drift')
+ req('def reconcile_legacy_company_contract(self, foundation):' in foundation_email,
+     'Retained Foundation Company legacy-email reconciliation contract missing')
+ req('current_email != self.LEGACY_COMPANY_EMAIL' in foundation_email and
+     'company.write({"email": self.CANONICAL_COMPANY_EMAIL})' in foundation_email,
+     'Retained Foundation Company reconciliation must remain exact-value gated')
+ req('reconcile_legacy_company_contract' in enterprise,
+     'Enterprise Company stage must invoke retained Foundation reconciliation before adoption')
+ # Odoo ORM reserves `_register` as model-registration metadata (boolean). It is
+ # never a safe helper method name. This exact defect family previously occurred
+ # in Quick E4 and is now guarded across the entire Demo model layer.
+ for model_path in (ROOT/'models').glob('*.py'):
+  model_text=model_path.read_text(encoding='utf-8-sig')
+  req('def _register(' not in model_text,
+      f'Odoo ORM reserved _register helper name forbidden: {model_path.name}')
+  req('self._register(' not in model_text,
+      f'Odoo ORM reserved self._register call forbidden: {model_path.name}')
+ req('def _register_demo_record(self,' in enterprise and
+     'self._register_demo_record(' in enterprise,
+     'Enterprise registry helper must use non-reserved _register_demo_record')
+ req('_logger.exception(' in journey_engine and
+     'failed during shared-engine execution' in journey_engine,
+     'Journey failures must emit full traceback to odoo.log while remaining bounded')
  req(REQUIRED_MODELS <= {m for m,k in kinds.items() if k=='persistent'},f'Missing persistent Demo models: {sorted(REQUIRED_MODELS-{m for m,k in kinds.items() if k=="persistent"})}')
  req(REQUIRED_TRANSIENTS <= {m for m,k in kinds.items() if k=='transient'},f'Missing Demo transients: {sorted(REQUIRED_TRANSIENTS-{m for m,k in kinds.items() if k=="transient"})}')
  # Frozen phase/source tokens.
  tokens={
- 'models/demo_operation_runtime_phase25.py':['run_atomic_payload','with self.env.cr.savepoint():','DOMAIN_PAYLOAD'],
+ 'models/demo_operation_runtime_phase25.py':['run_atomic_payload','with self.env.cr.savepoint():','DOMAIN_PAYLOAD','_journal_contract','JOURNEY/%s','journal_operation_type','journal_step'],
  'models/demo_foundation_service.py':['def bootstrap_for_quick','def validate_foundation','def bind_dataset_references','def assert_dataset_binding'],
  'models/demo_reset_adapter_phase24b.py':['standard_stock_picking_cancel_then_unlink','meter_parent_cascade_verify'],
  'models/demo_registry_rebind_phase25.py':['_REBIND_TOKEN = object()','_REBINDABLE_STATES','def register_exact','binding_revision'],
@@ -164,7 +219,7 @@ def main():
  'models/demo_quick_transaction_phase25e4.py':['PHASE25E4_CONTRACT_VERSION="2026.09.09.27E4"','CARDINALITY={','generate_quick_transactions','action_validate()'],
  'models/demo_quick_transaction_reset_phase25e4.py':['action_reset_to_draft()','fleetone.pm.completion','fleetone.tire.move','finalize_deferred_cascades'],
  'models/demo_quick_composite_phase25e5.py':['PHASE25E5_CONTRACT_VERSION="2026.09.09.30E5"','def assemble_quick_payload'],
- 'models/demo_validation_service.py':['ALLOWED_RESULTS','def _check_report_readiness','def _check_kpi_readiness','def _check_dashboard_readiness','def _check_safety','def _finalize'],
+ 'models/demo_validation_service.py':['ALLOWED_RESULTS','def _check_journey_and_reporting_readiness','JOURNEY-PREREQUISITES-PASS','REPORTING-L1-L8-ALL-PASS','REPORTING-POPULATION-SUMMARY','def _check_safety','def _finalize'],
  }
  for rel,parts in tokens.items():
   txt=(ROOT/rel).read_text(encoding='utf-8-sig')
@@ -181,7 +236,7 @@ def main():
  e4=(ROOT/'models/demo_quick_transaction_phase25e4.py').read_text()
  card={'inventory_master_vals':6,'fuel_ticket_vals':2,'fluid_ticket_vals':1,'transfer_vals':1,'supplies_vals':1,'purchase_order_vals':1,'purchase_line_vals':1,'tire_vals':4,'pm_schedule_vals':1,'workshop_site_vals':1,'tickler_vals':1,'tool_inventory_vals':2,'tool_assignment_vals':1,'assignment_vals':1,'trip_vals':1}
  for k,v in card.items(): req(f'"{k}":{v}' in e4.replace(' ',''),f'E4 cardinality drift: {k}={v}')
- req('r.action_validate()' in e4,'E4 Fuel #2 must use owner action_validate')
+ req('record.action_validate()' in e4,'E4 Fuel #2 must use owner action_validate')
  req('fluid.action_validate()' in e4,'E4 Fluid must use owner action_validate')
  e5=(ROOT/'models/demo_quick_composite_phase25e5.py').read_text(encoding='utf-8-sig')
  req('def _assert_quick_actor_bridge(self, company, driver, employee):' in e5,'E5 Quick actor bridge guard missing')
@@ -195,7 +250,9 @@ def main():
  req('USER_FIELD_CONTRACTS={' in e4,'Quick user relationship semantic contract map missing')
  req('def _validate_user_relation_contracts(self, bucket, vals):' in e4,'Quick user relationship semantic validator missing')
  req('user.has_group(required_group)' in e4,'Quick user role semantics must honor implied Odoo groups')
- req('MINIMUM_MODULE_VERSIONS={"fleetone_tickler":"19.0.2.0.3"}' in (ROOT/'models/demo_compatibility_service.py').read_text(encoding='utf-8-sig'),'Source Compatibility must require Tickler 19.0.2.0.3 owner-delete ACL closure')
+ compat_source=(ROOT/'models/demo_compatibility_service.py').read_text(encoding='utf-8-sig')
+ req('MINIMUM_MODULE_VERSIONS={"fleetone_tickler":"19.0.2.0.3","fleetone_reporting":"19.0.2.0.3","fleetone_ai_predictive":"19.0.2.0.3"}' in compat_source,'Source Compatibility must require Tickler 19.0.2.0.3, Reporting 19.0.2.0.3, and AI Predictive 19.0.2.0.3 runtime closure')
+ req('"fleetone.ai.service":("build_feature_snapshot","score_vehicle","_feature_assert_searchable_domain","_feature_count_searchable","_feature_count_live")' in compat_source,'Source Compatibility must preflight AI live-feature owner API contract')
  req('"fluid_ticket_vals"' in e5 and '"inventory_mode":"external"' in e5,'Quick Fluid must use the source-supported external/non-stock path')
  req('"external_unit_cost":12.50' in e5,'Quick external Fluid payload must provide deterministic external unit cost')
  req('def _resolve_quick_supplies_consumption_location(self, company):' in e5,
@@ -420,6 +477,15 @@ def main():
      '("registry_state", "=", "active")' in acceptance_source and
      '("ownership_type", "in", ("created_owned", "side_effect_owned"))' in acceptance_source,
      'Quick direct re-generation/cross-Dataset collision guard missing')
+ generation_log_source=(ROOT/'models/demo_generation_log.py').read_text(encoding='utf-8-sig')
+ runtime_source_v304=(ROOT/'models/demo_operation_runtime_phase25.py').read_text(encoding='utf-8-sig')
+ req('("journey","Journey")' in generation_log_source,
+     'Model-by-Model Journey operation type missing from immutable Generation Journal')
+ req('operation_type.startswith("journey:")' in runtime_source_v304 and
+     'return "journey", "JOURNEY/%s" % journey_key' in runtime_source_v304 and
+     '"operation_type": journal_operation_type' in runtime_source_v304 and
+     '"step": journal_step' in runtime_source_v304,
+     'Journey operation journal normalization contract missing')
  dataset_source_v20=(ROOT/'models/demo_dataset.py').read_text(encoding='utf-8-sig')
  req('assert_generation_clean_slate(self)' in dataset_source_v20 and
      'if self.state not in ("draft", "reset", "failed"):' in dataset_source_v20,
@@ -439,8 +505,192 @@ def main():
      'delete_strategy:' in validation_source_v19 and 'side_effect_provenance:' in validation_source_v19,
      'Validate Quick must classify all ownership-shape issue families as one dedicated evidence line')
  dataset_view_v20=(ROOT/'views/demo_dataset_views.xml').read_text(encoding='utf-8-sig')
- req("state not in ['draft','reset','failed']" in dataset_view_v20,
-     'Generate Quick UI must not advertise direct regeneration from generated/ready states')
+ req('name="action_generate_full"' in dataset_view_v20 and
+     'name="action_execute_current"' in dataset_view_v20 and
+     'name="action_execute_next"' in dataset_view_v20 and
+     'name="action_execute_next_10"' in dataset_view_v20 and
+     'name="action_download_last_batch_diagnostic"' in dataset_view_v20 and
+     'name="action_reconcile_existing_dataset"' in dataset_view_v20 and
+     'name="action_open_journeys_progress"' in dataset_view_v20,
+     'Model-by-Model Control Center actions must expose one shared Journey Engine path plus Journeys Progress')
+ engine_batch_v317=(ROOT/'models/demo_journey_engine.py').read_text(encoding='utf-8-sig')
+ dataset_batch_v317=(ROOT/'models/demo_dataset.py').read_text(encoding='utf-8-sig')
+ req('def execute_next_batch(self, dataset, limit=10):' in engine_batch_v317 and
+     'self.execute_key(dataset, journey_key)' in engine_batch_v317 and
+     'if row.state != "pass":' in engine_batch_v317,
+     'Execute Next 10 must be bounded fail-closed orchestration over the shared execute_key path')
+ req(all(token in dataset_batch_v317 for token in ('last_batch_run_at','last_batch_executed_count','last_batch_pass_count','last_batch_result','last_batch_diagnostic_attachment_id')),
+     'Execute Next 10 batch evidence fields missing')
+ req('last_error_traceback = fields.Text(readonly=True)' in (ROOT/'models/demo_journey.py').read_text(encoding='utf-8-sig'),
+     'Journey failure traceback evidence field missing')
+ producer_v317=(ROOT/'models/demo_enterprise_journey_producer.py').read_text(encoding='utf-8-sig')
+ req('_dataset_allowed_company_ids(dataset)' in producer_v317 and 'allowed_company_ids=allowed_company_ids' in producer_v317 and 'allowed_company_ids=[company.id]' not in producer_v317,
+     'Enterprise owner runner must preserve Demo + control companies for ownership-registry rules')
+ # 19.0.3.0.22 — Enterprise bounded Quick-reuse closure.
+ master_v319=(ROOT/'models/demo_master_generator_phase24b.py').read_text(encoding='utf-8-sig')
+ req('foundation = foundation_service.bootstrap_for_dataset(dataset, clock)' in engine_batch_v317 and
+     'ensure_enterprise_support_master_supplement' in engine_batch_v317,
+     'Enterprise Quick-reuse context must use Dataset-aware Foundation bootstrap and Enterprise support-master resolution')
+ req('def ensure_enterprise_support_master_supplement(self, dataset, clock, foundation):' in master_v319 and
+     'def _adopt_complete_enterprise_support_master_set(self, dataset, foundation):' in master_v319 and
+     'register_reference(' in master_v319,
+     'Enterprise support-master adoption/create contract missing')
+ req('def _run_quick_domain_slice(self, dataset, domain):' in producer_v317 and
+     'domain in {"fuel", "fluid", "transfer", "supplies", "tool_inventory", "tool"}' in producer_v317 and
+     'slice_created, slice_reconciled = self._run_quick_domain_slice(dataset, domain)' in producer_v317 and
+      'reconciled += slice_reconciled' in producer_v317,
+     'Enterprise shared Quick aggregate domains must execute bounded domain slices instead of replaying whole aggregates')
+ req(all(token in producer_v317 for token in (
+     'ENTERPRISE/FUEL/TICKET/{i:02d}','ENTERPRISE/FLUID/TICKET/01','ENTERPRISE/TRANSFER/01',
+     'ENTERPRISE/SUPPLIES/01','ENTERPRISE/TOOL/INVENTORY/{i:02d}','ENTERPRISE/TOOL/ASSIGNMENT/01')),
+     'Enterprise split-domain deterministic registry keys missing')
+ req('def _find_existing_quick_slice_record(' in producer_v317 and
+     'def _adopt_or_create_quick_slice_record(' in producer_v317 and
+     'QUICK_SLICE_REGISTRY_KEYS' in producer_v317,
+     'Enterprise split-domain deterministic resolve/adopt-before-create contract missing')
+ req('"supplies": ("ENTERPRISE/SUPPLIES/01",),' in producer_v317,
+     'Supplies Enterprise exact alias registry mapping drift')
+ req('def _validate_foreign_quick_owner_candidate(' in producer_v317 and
+     'expected_legacy_key = logical_key.replace("ENTERPRISE/", "QUICK/", 1)' in producer_v317 and
+     'owner_dataset.profile != "quick"' in producer_v317 and
+     'source_engine._quick_context(owner_dataset)' in producer_v317 and
+     'if foreign_owned:' in producer_v317 and
+     'return candidate, 0' in producer_v317 and
+     'actively owned by another Demo Dataset' not in producer_v317,
+     'Enterprise split-domain migration must validate active foreign Quick ownership against its source Dataset payload and adopt it reference-only')
+ req('foreign_references = scoped.env["fleetone.demo.record"].sudo().search([' in preview_source_v19 and
+     '("ownership_type", "=", "reference_only")' in preview_source_v19 and
+     'Owned target is referenced by another active Demo Dataset' in preview_source_v19,
+     'Reset Preview must block deletion of an owned target referenced by another active Demo Dataset')
+ supplies_slice = producer_v317.split('elif domain == "supplies":',1)[1].split('elif domain == "tool_inventory":',1)[0]
+ req('_adopt_or_create_quick_slice_record(' in supplies_slice and
+     'env["fleetone.supplies.tx"].create' not in supplies_slice,
+     'Supplies slice must not perform unconditional owner create')
+ req('def _reconcile_existing_quick_slice_record(' in producer_v317 and
+     'QUICK_SLICE_RECONCILE_FIELDS' in producer_v317 and
+     'def _prove_quick_slice_reconcile_ownership(' in producer_v317 and
+     '("ownership_type", "in", ("created_owned", "side_effect_owned"))' in producer_v317,
+     'Enterprise legacy semantic reconciliation must be owner-proven and bounded')
+ req('"supplies": ("transaction_date", "recipient_id", "source_location_id", "consumption_location_id")' in producer_v317 and
+     'expected_state="draft"' in supplies_slice,
+     'Supplies legacy semantic drift must reconcile only owner-safe Draft business inputs')
+ req('owner_record.write(write_vals)' in producer_v317 and '.sudo().write(write_vals)' not in producer_v317 and
+     'def _prepare_quick_slice_reconcile_state(' in producer_v317 and
+     'record.action_reset_to_draft()' in producer_v317 and 'owner_record.action_validate()' in producer_v317,
+     'Legacy reconciliation must mutate through normal owner authority and public lifecycle actions')
+ req('return {"created": int(created), "reconciled": int(reconciled)}' in producer_v317,
+     'Enterprise split-domain reconciliation count must reach Journey metrics')
+ # 19.0.3.0.26 — one-to-one Quick-group legacy adoption / collision closure.
+ req('QUICK_GROUP_REUSE_SPECS = {' in producer_v317 and
+     all(token in producer_v317 for token in ('"inventory": {','"purchase": {','"tire": {','"pm": {','"tickler": {','"assignment": {','"trip": {')),
+     'Enterprise one-to-one Quick-group reuse specification incomplete')
+ req('def _quick_group_alias_owner_count(' in producer_v317 and
+     'group_alias_count = self._quick_group_alias_owner_count(dataset, short)' in producer_v317,
+     'Enterprise one-to-one Quick-group exact owner evidence missing')
+ req('if group in self.QUICK_GROUP_REUSE_SPECS:' in producer_v317 and
+     'return group_alias_count if group_alias_count is not None else 0' in producer_v317,
+     'One-to-one Quick-group domains must not bypass migration via broad owner heuristics')
+ req('def _adopt_complete_foreign_quick_group(' in producer_v317 and
+     'def _validate_foreign_quick_group_owner(' in producer_v317 and
+     'source_engine._quick_context(source_dataset)' in producer_v317 and
+     'registry.register_reference(' in producer_v317,
+     'Enterprise one-to-one Quick group must validate source-owner payload and adopt reference-only')
+ req('def _assert_no_unregistered_quick_group_collision(' in producer_v317 and
+     'owner create is refused' in producer_v317,
+     'Enterprise one-to-one Quick group must block legacy collisions before owner create')
+ one_to_one_body = producer_v317.split('def _run_quick_group(self, dataset, group):',1)[1].split('def _run_quick_domain_slice',1)[0]
+ req('if group in self.QUICK_GROUP_REUSE_SPECS:' in one_to_one_body and
+     '_adopt_complete_foreign_quick_group(scoped_dataset, group)' in one_to_one_body and
+     '_assert_no_unregistered_quick_group_collision(' in one_to_one_body and
+     'Tx.generate_quick_group(' in one_to_one_body,
+     'One-to-one Enterprise Quick reuse must adopt/collision-check before Quick create')
+ req('"tire": "inventory"' in producer_v317 and 'QUICK/TIRE/{i:02d}' in producer_v317,
+     'Tire complete-group baseline contract missing')
+ # 19.0.3.0.26 — Repair/Workshop/Maintenance History owner-scope closure.
+ req('def _enterprise_workshop_location(' in producer_v317 and
+     '"LOC-NLD-WS"' in producer_v317 and 'location.location_type != "workshop"' in producer_v317 and 'not location.is_workshop' in producer_v317,
+     'Repair/Workshop must resolve and validate the canonical Enterprise workshop location')
+ repair_body = producer_v317.split('def _ensure_repair_evidence(self, dataset):',1)[1].split('def _ensure_workshop_evidence',1)[0]
+ req('"repair_type": "inside",\n            "location_id": location.id,' in repair_body and '_enterprise_workshop_location(dataset)' in repair_body and '_find_repair_evidence(dataset)' in repair_body,
+     'Inside Repair producer must explicitly bind NLD-WS and reconcile deterministic existing evidence')
+ workshop_body = producer_v317.split('def _ensure_workshop_evidence(self, dataset):',1)[1].split('def _ensure_recall_evidence',1)[0]
+ req('repair = self._ensure_repair_evidence(dataset)' in workshop_body and 'order="id desc"' not in workshop_body and 'site.location_id != location' in workshop_body,
+     'Workshop producer must use DEMO-REPAIR-A001 and its canonical Workshop Site, never latest-company Repair')
+ req('if short in {"repair", "workshop", "maintenance_history"}:' in producer_v317 and
+     '("repair_order_id", "=", repair.id)' in producer_v317,
+     'Maintenance family owner evidence must be rooted in the deterministic Repair aggregate')
+ mh_block = producer_v317.split('if domain == "maintenance_history"',1)[1].split('return False',1)[0]
+ req('runner._ensure_repair_evidence(dataset)' in mh_block and 'sync_from_repair_orders(repair)' in mh_block and
+     '("company_id", "=", dataset.demo_company_id.id)' not in mh_block,
+     'Maintenance History synchronization must be bounded to DEMO-REPAIR-A001, not all company Repair Orders')
+ # 19.0.3.0.26 — canonical PM Repair Code / Recall owner-contract closure.
+ req('fleetone.repair.code' not in producer_v317,
+     'Demo producer must not reference non-canonical fleetone.repair.code')
+ req('def _recall_repair_code(self, dataset):' in producer_v317 and
+     '"QUICK/MASTER/PM-REPAIR-CODE"' in producer_v317 and
+     '"fleetone.pm.repair.code"' in producer_v317 and
+     'repair_code.code != "DEMO-PM-CHECK"' in producer_v317,
+     'Recall must consume the deterministic PM Repair Code owner model')
+ recall_body = producer_v317.split('def _ensure_recall_evidence(self, dataset):',1)[1].split('def _ensure_payroll_evidence',1)[0]
+ req('repair_code = self._recall_repair_code(dataset)' in recall_body and
+     'self.env["fleetone.pm.repair.code"].search([], limit=1)' not in recall_body and
+     'existing.state not in ("draft", "ready")' in recall_body and
+     '_recall_contract_drift(dataset, existing, repair_code=repair_code)' in recall_body,
+     'Recall must forbid broad PM-code fallback and reconcile only owner-safe Draft/Ready identity drift')
+ req('def _find_recall_evidence(self, dataset):' in producer_v317 and
+     'Multiple DEMO Recall E001 campaigns exist' in producer_v317 and
+     'def _recall_contract_drift(self, dataset, campaign, repair_code=False):' in producer_v317,
+     'Recall deterministic candidate/relationship validation is missing')
+ req('if short == "recall":' in producer_v317 and
+     'campaign = self._find_recall_evidence(dataset)' in producer_v317 and
+     'return 0 if self._recall_contract_drift(' in producer_v317,
+     'Recall owner-count must validate canonical relationship semantics instead of subject-only existence')
+ req('"fleetone.pm.repair.code"' in compatibility_v19 and
+     '("fleetone.recall.campaign","repair_code_id"):"fleetone.pm.repair.code"' in compatibility_v19 and
+     '"fleetone.recall.campaign":{' in compatibility_v19 and
+     '"action_type":("repair_order",)' in compatibility_v19,
+     'Source Compatibility must preflight canonical Recall PM Repair Code relation/selection before generation')
+ # 19.0.3.0.26 — deterministic Alerts evidence + visible Journey progress.
+ alert_body = producer_v317.split('def _ensure_alert_evidence(self, dataset):',1)[1].split('def _ensure_reporting_evidence',1)[0]
+ req('def _find_alert_contract(self, dataset):' in producer_v317 and
+     '"contract_code", "=", "DEMO-CONTRACT-001"' in producer_v317 and
+     'def _find_alert_rule(self, dataset):' in producer_v317 and
+     '"code", "=", "DEMO-CONTRACT-EXPIRY"' in producer_v317,
+     'Alerts exact Contract/Rule resolvers missing')
+ req('def _find_alert_event(self, dataset, contract=False, rule=False):' in producer_v317 and
+     '("rule_id", "=", rule.id)' in producer_v317 and
+     '("source_res_id", "=", contract.id)' in producer_v317,
+     'Alerts exact Event identity resolver missing')
+ req('rule._evaluate_single_source(' in alert_body and
+     '"fleetone.contract", contract.id, notify=False' in alert_body and
+     'action_run_now()' not in alert_body,
+     'Alerts must evaluate only DEMO-CONTRACT-001 through the fixed owner adapter')
+ req('def _alert_event_contract_drift(' in producer_v317 and
+     'expected_dedupe = "%s:fleetone.contract:%s" % (rule.id, contract.id)' in producer_v317 and
+     'event.state not in ("open", "acknowledged")' in producer_v317,
+     'Alerts semantic evidence validator missing')
+ req('if short == "alerts":' in producer_v317 and
+     'event = self._find_alert_event(dataset, contract=contract, rule=rule)' in producer_v317 and
+     'return 0 if self._alert_event_contract_drift(' in producer_v317,
+     'Alerts owner-count must not accept unrelated Contract Alerts')
+ req('"fleetone.alert.rule","fleetone.alert.event"' in compatibility_v19 and
+     '("fleetone.alert.event","rule_id"):"fleetone.alert.rule"' in compatibility_v19 and
+     '"fleetone.alert.rule":("_evaluate_single_source","_evaluate_record")' in compatibility_v19,
+     'Source Compatibility must preflight Alerts owner model/relation/method contracts')
+ dataset_journeys_v326=(ROOT/'models/demo_dataset_journeys.py').read_text(encoding='utf-8-sig')
+ req(all(token in dataset_journeys_v326 for token in (
+     'journey_remaining_count','journey_waiting_count','journey_ready_count',
+     'journey_partial_count','journey_progress_label','journey_progress_summary',
+     'current_journey_position','def action_open_journeys_progress(self):')),
+     'Journeys Progress computed observability contract missing')
+ req('"Journeys Progress — %(passed)s/%(total)s PASS · %(remaining)s Remaining"' in dataset_journeys_v326 and
+     '"search_default_not_pass": 1' in dataset_journeys_v326,
+     'Journeys Progress action summary/filter contract missing')
+ req('name="action_open_journeys_progress"' in dataset_view_v20 and
+     'string="Journeys Progress"' in dataset_view_v20 and
+     'name="journey_progress_summary"' in dataset_view_v20 and
+     'name="journey_remaining_count"' in dataset_view_v20,
+     'Journeys Progress smart button/remaining summary missing from Control Center')
  # 19.0.1.0.21 — post-Reset → Rebuild acceptance handoff closure.
  req('def clean_reset_shape_issues(self, dataset):' in acceptance_source and
      'expected_state = (' in acceptance_source and
@@ -544,6 +794,9 @@ def main():
  # browser company selection belong to later runtime acceptance gates.
  req('def source_contract_issues(self, dataset=False):' in compatibility_v19,
      'Source Compatibility pure source-contract API missing')
+ preflight_body = compatibility_v19.split('def run_preflight',1)[1].split('def assert_compatible',1)[0]
+ req('SOURCE COMPATIBILITY PURITY (v34)' in compatibility_v19 and '"compatibility_message":msg,' in compatibility_v19 and '"state"' not in preflight_body and 'readiness_status' not in preflight_body and 'next_state' not in preflight_body,
+     'Source Compatibility must not mutate Dataset lifecycle/readiness state; Ready is owned by Validate Dataset')
  req('def _dataset_runtime_scope' not in compatibility_v19 and
      'activate_for_dataset(dataset)' not in compatibility_v19,
      'Source Compatibility must not depend on Dataset company runtime scope')
@@ -610,6 +863,10 @@ def main():
  for node in compat_cls.body:
   if isinstance(node,ast.Assign) and len(node.targets)==1 and isinstance(node.targets[0],ast.Name):
    compat_assign[node.targets[0].id]=lit(node.value)
+ internal_contracts=compat_assign.get('INTERNAL_RUNTIME_CONTRACTS') or {}
+ expected_journey_methods=('ensure_catalog','reconcile','execute_current','execute_next','execute_next_batch','generate_full','execute_key','_refresh_progress_chain')
+ req(tuple(internal_contracts.get('fleetone.demo.journey.engine',()))==expected_journey_methods,
+     'Source Compatibility self-preflight must require the complete Journey Engine runtime contract')
  critical_xmlids=tuple(compat_assign.get('CRITICAL_XMLIDS') or ())
  req('stock.stock_location_inventory' not in critical_xmlids,
      'Source Compatibility must not hard-require optional stock.stock_location_inventory')
@@ -617,6 +874,12 @@ def main():
      'Source Compatibility must require the Tickler narrow Event delete ACL XML ID')
  req((compat_assign.get('MINIMUM_MODULE_VERSIONS') or {}).get('fleetone_tickler')=='19.0.2.0.3',
      'Source Compatibility must require fleetone_tickler >= 19.0.2.0.3')
+ req((compat_assign.get('MINIMUM_MODULE_VERSIONS') or {}).get('fleetone_reporting')=='19.0.2.0.3',
+     'Source Compatibility must require fleetone_reporting >= 19.0.2.0.3')
+ req('"_assert_domain_sql_safe","_assert_order_sql_safe","_sort_live_date_records"' in compat_source,
+     'Source Compatibility must require Reporting SQL domain/order/live-date safety owner methods')
+ req('"_assert_kpi_domain_sql_safe","_count_live"' in compat_source,
+     'Source Compatibility must require Reporting KPI live-evaluation owner methods')
  critical_fields=compat_assign.get('CRITICAL_FIELDS') or {}
  req('fleetone_supplies_consumption_location_id' in tuple(critical_fields.get('res.company',())),
      'Source Compatibility must preflight FleetOne Supplies company consumption-location field')
@@ -702,8 +965,8 @@ def main():
      'Demo safety backend readback methods missing')
  req(all(token in dataset_source for token in ('demo_generation_enabled','demo_destructive_enabled','demo_safety_summary')),
      'Dataset live Demo safety readback fields missing')
- req('has_active_registry = bool(self.env["fleetone.demo.record"].search_count([' in compatibility and '("dataset_id", "=", dataset.id)' in compatibility,
-     'Source Compatibility must distinguish empty failed controller recovery from owned failed datasets')
+ req('has_active_registry = bool(self.env["fleetone.demo.record"].search_count([' not in compatibility and 'next_state' not in compatibility,
+     'Source Compatibility must not perform Dataset-owned recovery/state logic')
  req('Demo Generation backend latch is %s.' in compatibility,
      'Source Compatibility must report the backend generation-latch readback')
  dataset_view_text=(ROOT/'views/demo_dataset_views.xml').read_text(encoding='utf-8-sig')
@@ -730,8 +993,8 @@ def main():
  req(menu_fields.get('name') is not None and (menu_fields['name'].text or '').strip()=='FleetOne Demo',
      'Dedicated root menu must be named FleetOne Demo')
  parent_field=menu_fields.get('parent_id')
- req(parent_field is not None and parent_field.get('eval')=='False',
-     'FleetOne Demo root must explicitly clear parent_id so upgrades cannot retain FleetOne -> Configuration')
+ req(parent_field is not None and parent_field.get('ref')=='fleetone_base.menu_fleetone_domain_admin',
+     'FleetOne Demo root must be deterministically attached to canonical Administration & Integration')
  action_field=menu_fields.get('action')
  req(action_field is not None and action_field.get('ref')=='action_demo_datasets',
      'FleetOne Demo root must open the Demo Datasets Control Center')
@@ -746,25 +1009,31 @@ def main():
      'FleetOne Demo root must be discoverable by System Administrator and Demo Viewer')
  req('parent="fleetone_base.menu_fleetone_configuration"' not in menu,
      'FleetOne Demo must not depend on FleetOne -> Configuration ancestor reachability')
+ navigation_reconciler=(ROOT/'models/demo_navigation_reconciliation.py').read_text(encoding='utf-8-sig')
+ req('"action": action.id if action else False' not in navigation_reconciler,
+     'Odoo 19 ir.ui.menu.action is a Reference field; bare integer action.id is forbidden')
+ req('"action": action if action else False' in navigation_reconciler,
+     'Navigation reconciler must assign the referenced action record, not its integer id')
+ req('"action": "fleetone_demo.action_demo_datasets"' in navigation_reconciler,
+     'Navigation reconciler canonical root action must match demo_menu.xml')
  manifest_text=(ROOT/'__manifest__.py').read_text(encoding='utf-8-sig')
  req("'application': True" in manifest_text,
      'fleetone_demo must be an explicit dedicated Odoo application/control-plane entry')
  dataset_view_path=ROOT/'views/demo_dataset_views.xml'
  dataset_view=(dataset_view_path).read_text(encoding='utf-8-sig')
- for label in ('1. Source Compatibility','2. Generate Quick','3. Validate Quick',
-               '4. Reset Preview','5. Reset Quick','6. Rebuild Quick'):
-  req(label in dataset_view,f'Quick workflow UI label missing: {label}')
+ for label in ('Validate Source Contract','Reconcile Existing Dataset','Execute Current','Execute Next','Generate Full','Validate Dataset','Reset Preview','Reset Dataset','Rebuild Dataset'):
+  req(label in dataset_view,f'Model-by-Model Control Center label missing: {label}')
  req('name="action_open_reset"' in dataset_view,'Reset Dataset action button missing')
  dataset_root=ET.parse(dataset_view_path).getroot()
  def button(label):
   return next((x for x in dataset_root.findall('.//button') if x.get('string')==label),None)
- for label in ('1. Source Compatibility','2. Generate Quick','3. Validate Quick'):
-  b=button(label); req(b is not None,f'Quick control button missing: {label}')
+ for label in ('Validate Source Contract','Reconcile Existing Dataset','Execute Current','Execute Next','Generate Full','Validate Dataset'):
+  b=button(label); req(b is not None,f'Model-by-Model control button missing: {label}')
   groups=set((b.get('groups') or '').split(','))
   req({'base.group_system','fleetone_demo.group_demo_manager'} <= groups,
       f'{label} must allow System Administrator or Demo Manager')
- for label in ('4. Reset Preview','5. Reset Quick','6. Rebuild Quick'):
-  b=button(label); req(b is not None,f'Quick destructive button missing: {label}')
+ for label in ('Reset Preview','Reset Dataset','Rebuild Dataset'):
+  b=button(label); req(b is not None,f'Destructive control button missing: {label}')
   req((b.get('groups') or '')=='fleetone_demo.group_demo_manager',
       f'{label} must remain explicit Demo Manager-only UI authority')
  dataset_py=(ROOT/'models/demo_dataset.py').read_text(encoding='utf-8-sig')
@@ -781,6 +1050,44 @@ def main():
  preview_view=(ROOT/'wizards/demo_reset_preview_views.xml').read_text(encoding='utf-8-sig')
  req('action_continue_to_confirmation' in preview_view,
      'Reset Preview continuation button missing')
+
+ # v28 final acceptance cannot be deadlocked by historical validation residue.
+ engine_v28=(ROOT/'models/demo_journey_engine.py').read_text(encoding='utf-8-sig')
+ validation_v28=(ROOT/'models/demo_validation_service.py').read_text(encoding='utf-8-sig')
+ req('self.with_context(_fleetone_demo_final_post_execution=True)' in engine_v28 and
+     'Previous final-validation evidence is retained for audit' in engine_v28,
+     'Final Validation retry/resumability contract missing')
+ req('def _check_journey_and_reporting_readiness(self, dataset, token):' in validation_v28 and
+     'JOURNEY-PREREQUISITES-PASS' in validation_v28 and
+     'REPORTING-L1-L8-ALL-PASS' in validation_v28 and
+     'REPORTING-POPULATION-SUMMARY' in validation_v28,
+     'Final L1-L8 revalidation contract missing')
+ req('_check_report_readiness(dataset, token)' not in validation_v28 and
+     '_check_kpi_readiness(dataset, token)' not in validation_v28 and
+     '_check_dashboard_readiness(dataset, token)' not in validation_v28,
+     'Legacy pending-only final validation placeholders remain active')
+ for token in ('REPORTING_GATE_CONTRACTS = {','REPORTING_EVIDENCE_PREFIX',
+               'def _ensure_reporting_run(self, dataset, report_code):',
+               'def _reporting_gate_runs(self, dataset, gate):',
+               'DEMO_DASHBOARD_TILE_CONTRACTS = (', 'dashboard_refresh_snapshot'):
+     req(token in producer_v317, f'Gate-specific Reporting/Dashboard closure missing: {token}')
+ req('date_to - timedelta(days=729)' in producer_v317 and '"compare_previous": True' in producer_v317,
+     '24-month deterministic Reporting owner-evidence contract missing')
+ req('"unit_overview", "driver_overview", "inventory", "tire"' in producer_v317 and
+     '"min_done": 7, "min_lines": 16, "min_source_models": 5, "min_categories": 5' in producer_v317,
+     'L5 analytical cross-domain reporting sufficiency contract missing')
+ req('"compliance", "vehicle_license", "driver_credential", "documents"' in producer_v317 and
+     '"insurance_policy", "contract", "violation", "alerts",\n                "unit_overview", "driver_overview",' in producer_v317 and
+     '"min_done": 7, "min_lines": 10' in producer_v317 and
+     '"min_exceptions": 1, "min_non_exceptions": 1' in producer_v317 and
+     '"min_source_models": 3, "min_categories": 3' in producer_v317,
+     'L7 compliance/audit cross-domain positive+exception evidence contract missing')
+ req('non_exception_lines = max(total_lines - exception_lines, 0)' in producer_v317 and
+     'non_exceptions=%s<%s' in producer_v317,
+     'L7 positive/non-exception evidence hard gate missing')
+ req('Run.search_count(domain)' not in producer_v317.split('def reporting_metrics(self, dataset, spec):',1)[1].split('def execute_reporting_gate',1)[0],
+     'Generic any-run Reporting sufficiency heuristic reintroduced')
+
  print('FLEETONE_DEMO_SOURCE_STATIC_VALIDATION')
  print(f'VERSION: {VERSION}')
  print('SOURCE_STATIC_VALIDATION: PASS')
@@ -792,6 +1099,7 @@ def main():
  print(f'OBJECT_BUTTONS: {object_buttons}')
  print('OFFICIAL_FLEETONE_DEPENDENCIES: 40/40 PASS')
  print('SUPPLEMENTAL_RECALL_OPTIONAL: PASS')
+ print('DEMO_EMAIL_SAFETY_CONTRACT: PASS')
  print('CORE247_DEPENDENCY: 0')
  print('LEGACY_SQL_CONSTRAINTS: 0')
  print('ARBITRARY_MODEL_DISPATCH: 0')
@@ -895,7 +1203,7 @@ def main():
  print('DESTRUCTIVE_LATCH_UI_REACHABILITY: PASS')
  print('DEMO_SAFETY_PARAMETER_WRITE_READBACK: PASS')
  print('DEMO_SAFETY_BACKEND_READBACK_FIELDS: PASS')
- print('SOURCE_COMPAT_EMPTY_FAILED_RECOVERY_GUARD: PASS')
+ print('SOURCE_COMPAT_READY_OWNERSHIP_GUARD: PASS')
  print('PERMANENT_BANNER_LIVE_STATUS_CLARITY: PASS')
  print('ODOO_RUNTIME: NOT_RUN')
  print('SOURCE_READY_FOR_ODOO_RUNTIME_TEST: YES')
@@ -903,10 +1211,5 @@ if __name__=='__main__':
  try:main()
  except Exception as e:
   print('FAIL:',e,file=sys.stderr);sys.exit(1)
-
-
-
-
-
 
 

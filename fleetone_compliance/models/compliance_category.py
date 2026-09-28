@@ -62,3 +62,4 @@ class FleetOneComplianceCategory(models.Model):
     def action_open_requirements(self):
         self.ensure_one()
         return {'type': 'ir.actions.act_window', 'name': _('Compliance Requirements'), 'res_model': 'fleetone.compliance.requirement', 'view_mode': 'list,form', 'domain': [('category_id', '=', self.id)], 'context': {'default_category_id': self.id}}
+

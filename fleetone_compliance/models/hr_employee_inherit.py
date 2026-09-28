@@ -143,3 +143,4 @@ class HrEmployee(models.Model):
                 "default_employee_id": self.id,
             },
         }
+

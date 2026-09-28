@@ -1,0 +1,25 @@
+
+FLEETONE_REPORTING_RUNTIME_L1_RELATION_INTEGRITY_CLOSURE
+VERSION: 19.0.2.0.1
+AUTHORITATIVE_COMPOSITE_SHA256: 6cc39a7f05e814c9cd6a255b9e8dffc0eb6655f38718e30a9f7113cfc8241f92
+GOVERNING_MODEL_BY_MODEL_SHA256: 1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b
+RUNTIME_LOG_SHA256: 53b61bd1f8024140b0a492b276ad5b4b0d8c583a3e7885395b3b19cdf7816dc3
+
+PROVEN_RUNTIME_FAILURE:
+- L1 Operational / Transaction owner Reporting line INSERT attempted driver_id=36.
+- fleetone_reporting_line.driver_id references fleetone.driver.
+- source Fuel ticket driver_id references hr.employee.
+- Raw numeric M2O projection crossed comodels and violated the fleetone_reporting_line_driver_id_fkey.
+- The same SQL error aborted the transaction; the old exception handler then could not persist Failed state and Demo saw InFailedSqlTransaction.
+
+CLOSURE:
+- normalized relation projection is comodel-aware;
+- hr.employee Driver evidence resolves via canonical fleetone.driver.employee_id and same-company scope;
+- Vehicle/Driver/Partner/Location adapter family audited;
+- normalized FK targets and company are validated before INSERT;
+- each Reporting Run payload is isolated in a database savepoint;
+- owner Failure evidence remains writable after rollback;
+- no FK, report type, KPI source, ACL, owner workflow, or L1-L8 scope is removed.
+
+WINDOWS_ODOO_RUNTIME_VALIDATED: NO
+

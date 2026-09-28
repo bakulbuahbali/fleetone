@@ -215,3 +215,4 @@
     <field name="search_view_id" ref="view_compliance_audit_search"/>
   </record>
 </odoo>
+

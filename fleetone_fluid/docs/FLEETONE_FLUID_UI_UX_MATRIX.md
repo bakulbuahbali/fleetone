@@ -1,3 +1,4 @@
+
 # FleetOne Fluid — UI/UX Matrix
 
 | Model / extension | List | Search | Form | Enterprise operations |
@@ -16,3 +17,4 @@
 | `res.config.settings` | n/a | n/a | inherited | Fluid Management policy block |
 
 Every independently browsed Fluid-owned persistent model has List/Form/Search coverage. Odoo 19 `<search><group>` containers are deliberately attribute-free.
+

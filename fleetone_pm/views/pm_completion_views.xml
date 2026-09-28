@@ -143,3 +143,4 @@
         <field name="search_view_id" ref="view_fleetone_pm_completion_search"/>
     </record>
 </odoo>
+

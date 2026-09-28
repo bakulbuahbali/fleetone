@@ -14,3 +14,4 @@ Recommended acceptance sequence:
 8. Upgrade the installed addon and repeat critical smoke to prove idempotence.
 
 If runtime produces a traceback, repair only the proven root cause and related defect class. Do not reopen architecture or weaken preservation/security to obtain a green install.
+

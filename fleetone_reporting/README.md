@@ -1,5 +1,33 @@
 # FleetOne Reporting — Odoo 19 Community
 
+## 19.0.2.0.3 — delegated Vehicle License expiry ordering closure
+
+Windows runtime proved that `fleetone.vehicle.license.expiry_date` is searchable through delegated inheritance but non-stored on the child model and therefore illegal in SQL `ORDER BY`. Reporting keeps expiry filtering and compliance semantics unchanged, searches the bounded child set using stored `unit_license_id, id`, then performs deterministic Python sorting on the already-fetched expiry values.
+
+The same Compliance/Expiry family was audited: Contract `date_end`, Insurance Policy `date_end`, Compliance Task `due_date`, and Alert `first_detected_at` remain stored owner fields and continue through guarded SQL ordering. Driver license/certification already use stored-ID ordering with expiry evaluation after search.
+
+# FleetOne Reporting — Odoo 19 Community
+
+## 19.0.2.0.2 — live-field SQL safety for Reporting and KPI
+
+Windows runtime evidence on L2 Exception & Control proved that `fleetone.vehicle.pm.schedule.next_due_date` is computed/non-stored and cannot be used in PostgreSQL ORDER BY. The fixed PM Due adapter orders by stored deterministic owner fields and evaluates live due evidence only after the bounded ORM search.
+
+All fixed Reporting source domains and ORDER BY expressions now pass explicit runtime searchability/storage guards. The 15-KPI family was audited at the same time; Tire Attention uses bounded live evaluation for non-stored `condition_state`, while PM Due/Contract/Insurance computed filters remain valid only where their owner fields expose explicit ORM search adapters.
+
+# FleetOne Reporting — 19.0.2.0.1 Runtime Closure
+
+Windows runtime evidence on 2026-09-27 proved that L1 Operational / Transaction failed while normalizing Fuel facts: `fleetone.fuel.ticket.driver_id` is `hr.employee`, but `fleetone.reporting.line.driver_id` is `fleetone.driver`. Numeric Many2one IDs are now never copied across comodels. Reporting resolves typed Vehicle/Driver/Partner/Location identities, bridges HR Employee to the canonical FleetOne Driver through `fleetone.driver.employee_id`, validates normalized relation targets/company before INSERT, and isolates each Reporting Run in a database savepoint so SQL/constraint failure evidence remains writable.
+
+All 33 fixed report adapters and 15 KPI sources remain in scope. No report/KPI definition, predecessor ownership, ACL, record rule, or source business workflow is reduced.
+
+Source authority:
+- latest technical composite SHA-256: `6cc39a7f05e814c9cd6a255b9e8dffc0eb6655f38718e30a9f7113cfc8241f92`
+- governing Model-by-Model SHA-256: `1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b`
+- Windows runtime log SHA-256: `53b61bd1f8024140b0a492b276ad5b4b0d8c583a3e7885395b3b19cdf7816dc3`
+- Windows runtime acceptance for 19.0.2.0.1: NOT YET CLAIMED
+
+# FleetOne Reporting — Odoo 19 Community
+
 `fleetone_reporting` is FleetOne addon **#36 of 40**: the governed enterprise reporting layer above operational, governance, alert, and commercial owners and below the dedicated `fleetone_dashboard` visualization layer.
 
 ## What this addon owns
@@ -35,3 +63,4 @@ The old design document mentioned a custom OWL/dashboard client action. The auth
 ## Runtime acceptance
 
 Static/source validation is not an Odoo registry test. Before production use, execute a real fresh install and upgrade on the target Odoo 19 CE database and run the prepared test suite. See `docs/FLEETONE_REPORTING_RUNTIME_TESTING.md`.
+

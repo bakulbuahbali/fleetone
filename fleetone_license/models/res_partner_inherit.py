@@ -34,3 +34,4 @@ class ResPartner(models.Model):
                 "default_vendor_id": self.id if self.is_license_cert_vendor else False,
             },
         }
+

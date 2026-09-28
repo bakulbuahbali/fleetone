@@ -1,3 +1,25 @@
+## 19.0.2.0.3 — Upgrade-Safe Foundation
+
+- Removed the whole-stack navigation reconciler from the module data load path.
+- Base upgrade no longer performs broad `ir.ui.menu` writes across installed FleetOne addons.
+- Canonical nine Home Menu roots remain defined in `fleetone_menus.xml` / `fleetone_navigation_contract.xml`; downstream addon menu ownership must be corrected explicitly in their own source.
+- This release does not and cannot clear a pre-existing Odoo module-operation lock in the database; that is runtime state and must be cleared before any upgrade attempt.
+
+## 19.0.2.0.2 — Home Menu Navigation Contract Correction
+
+- Corrected FleetOne navigation architecture: nine business domains are top-level Odoo Home Menu applications.
+- Removed the visible single `FleetOne` wrapper from the runtime hierarchy; legacy XMLID remains inactive for backward compatibility.
+- Reconciliation now reparents already-installed FleetOne addon menus directly to the appropriate domain root.
+- No individual FleetOne addon upgrade is required solely to obtain the corrected navigation hierarchy.
+- Added idempotent acceptance tests for nine top-level roots and legacy wrapper deactivation.
+
+
+## 19.0.2.0.1 — Whole-Stack Runtime Navigation Reconciliation
+
+- Executes the deterministic FleetOne navigation reconciler from the canonical navigation XML during module install/upgrade.
+- Reconciles all currently installed FleetOne addon menus from the existing `ir.model.data` XMLIDs; individual addon upgrades are not required just to obtain the canonical menu hierarchy.
+- Fixes legacy-container deactivation so `Configuration` and `Master Data` cannot remain visible after reconciliation.
+- Preserves idempotency and cycle-safety of the navigation contract.
 # Changelog
 
 ## 19.0.2.0.0

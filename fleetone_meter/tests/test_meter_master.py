@@ -88,3 +88,4 @@ class TestFleetOneMeterMaster(FleetOneMeterCase):
         secondary.with_user(self.meter_manager).action_set_primary()
         self.assertTrue(secondary.is_primary)
         self.assertFalse(original.is_primary)
+

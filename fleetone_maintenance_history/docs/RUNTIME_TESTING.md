@@ -30,3 +30,4 @@ within PostgreSQL's 63-byte identifier limit or declare a stable explicit short
 `relation` name. The Bulk Print Unit selector intentionally uses
 `fo_mh_bulk_vehicle_rel`. Any future long model/comodel pairing must be rejected
 by `scripts/validate_manifest.py` before Odoo activation.
+

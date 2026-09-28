@@ -67,3 +67,4 @@ class FleetOneTicklerRepairPackageWizard(models.TransientModel):
             "domain": [("id", "in", orders.ids)],
             "target": "current",
         }
+

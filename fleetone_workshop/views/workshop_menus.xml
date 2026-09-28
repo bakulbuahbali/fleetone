@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <menuitem id="menu_workshop_root" name="Workshop" parent="fleetone_base.menu_fleetone_root" sequence="230" groups="fleetone_workshop.group_fleetone_workshop_viewer"/>
+  <menuitem id="menu_workshop_root" name="Workshop" parent="fleetone_base.menu_fleetone_domain_maintenance" sequence="230" groups="fleetone_workshop.group_fleetone_workshop_viewer"/>
   <menuitem id="menu_workshop_operations" name="Operations" parent="menu_workshop_root" sequence="10"/>
   <menuitem id="menu_workshop_orders" name="Workshop Orders" parent="menu_workshop_operations" action="action_workshop_orders" sequence="10"/>
   <menuitem id="menu_workshop_assignments" name="Job Assignments" parent="menu_workshop_operations" action="action_workshop_assignments" sequence="20"/>
@@ -19,3 +19,4 @@
   <menuitem id="menu_workshop_qa_items" name="QA Checklist Items" parent="menu_workshop_configuration" action="action_workshop_qa_items" sequence="60"/>
   <menuitem id="menu_workshop_settings" name="Settings" parent="menu_workshop_configuration" action="fleetone_base.action_fleetone_settings" sequence="90"/>
 </odoo>
+

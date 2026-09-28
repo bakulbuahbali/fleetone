@@ -1,3 +1,4 @@
+
 # FleetOne Purchase — UI/UX Matrix Per Model
 
 | Model / extension | User-facing | Form | List | Search | Analysis | Enterprise actions |
@@ -14,3 +15,4 @@
 | `fleetone.purchase.access.mixin` | No | n/a | n/a | n/a | n/a | backend authorization API only |
 
 Search-view requirement applies to independently browsed persistent Purchase surfaces. Existing predecessor masters reuse their established search experience rather than duplicating it.
+

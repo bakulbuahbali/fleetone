@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 # Preserved from the active FleetOne Transfer baseline.
 # This is a compatibility bridge only. Inventory Transfer never changes Unit
@@ -102,3 +103,4 @@ class FleetoneTrackerHistory(models.Model):
                 raise ValidationError(
                     _("Transfer Document Model should use technical model format, for example 'fleetone.inventory.transfer'.")
                 )
+

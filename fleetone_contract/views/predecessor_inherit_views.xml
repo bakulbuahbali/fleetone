@@ -66,3 +66,4 @@
         <field name="arch" type="xml"><xpath expr="//field[@name='partner_id']" position="after"><field name="fleetone_contract_id" options="{'no_create': True}" groups="fleetone_contract.group_fleetone_contract_viewer"/></xpath></field>
     </record>
 </odoo>
+

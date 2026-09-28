@@ -7,3 +7,4 @@ Canonical identifiers: `fleetone.contract`, `fleetone.contract.line`,
 `contract_code`. Later Insurance, Compliance, Alerts, Reporting, Dashboard,
 Integration, Mobile and AI addons should reference these IDs instead of creating
 parallel Contract ownership.
+

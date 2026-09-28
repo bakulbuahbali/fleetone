@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 from odoo import api, models, _
 from odoo.exceptions import ValidationError
@@ -27,10 +29,5 @@ class FleetOneDemoProfileGenerator(models.AbstractModel):
                 "fleetone.demo.enterprise.profile"
             ].generate_enterprise_baseline(dataset, clock)
         raise ValidationError(_("Unsupported Dataset profile: %s") % dataset.profile)
-
-
-
-
-
 
 

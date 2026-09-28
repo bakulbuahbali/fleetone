@@ -13,3 +13,4 @@
 | stale `fleet.vehicle.cost` views | REWRITE_WITHOUT_LOSS | Original active XML IDs migrated to Service; Contract views added |
 | seeds/sequences/templates/cron | KEEP_AND_HARDEN | Original active XML IDs preserved |
 | settings view-only placeholders | COMPLETE | Real company/settings fields implemented |
+

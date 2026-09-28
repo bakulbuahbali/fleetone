@@ -306,3 +306,4 @@ class FleetOneVehicleTrackerDevice(models.Model):
         action["domain"] = [("device_id", "=", self.id)]
         action["context"] = {"default_device_id": self.id, "search_default_device_id": self.id}
         return action
+

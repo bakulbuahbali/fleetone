@@ -286,3 +286,4 @@ class FleetOneAlertEvent(models.Model):
     def action_print_alert(self):
         self.ensure_one(); require_alert_viewer(self.env)
         return self.env.ref("fleetone_alerts.action_report_alert_event").report_action(self)
+

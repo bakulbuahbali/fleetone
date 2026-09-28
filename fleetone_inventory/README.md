@@ -42,3 +42,4 @@ This addon reserves stable transaction types and stock/document extension points
 ## Runtime boundary
 
 Source/static validation does not prove Odoo runtime success. Install/upgrade and tagged Odoo tests must still run on the user's Windows Odoo 19 environment before the addon is frozen.
+

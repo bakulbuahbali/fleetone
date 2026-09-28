@@ -1,3 +1,4 @@
+
 # Changelog
 
 ## 19.0.2.0.0
@@ -16,3 +17,4 @@
 - Extended standard Odoo user/company/partner/vehicle views for preserved original security metadata.
 - Added compatibility aliases for historical FleetOne Security category XML IDs to canonical Base categories.
 - Added source validator, enterprise evidence matrices, and meaningful Odoo tests.
+

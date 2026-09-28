@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 from odoo import _, api, fields, models
@@ -102,3 +103,4 @@ class FleetOneDriverStatusHistory(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+

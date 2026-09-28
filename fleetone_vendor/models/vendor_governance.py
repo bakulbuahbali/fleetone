@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetOne Vendor enterprise governance and professional workflow helpers.
 
@@ -367,3 +368,4 @@ class FleetOneVendorHistoryCompanyGuard(models.Model):
         for rec in self:
             if rec.vendor_id and rec.vendor_id.company_id != rec.company_id:
                 raise ValidationError(_("Vendor History and vendor must belong to the same company."))
+

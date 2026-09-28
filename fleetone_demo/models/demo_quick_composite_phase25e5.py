@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 """Phase25E5 final Quick composite assembly inside the Phase7 DOMAIN_PAYLOAD."""
 from odoo import api, models, _
@@ -92,10 +94,5 @@ class FleetOneDemoQuickComposite(models.AbstractModel):
         e1=self._e1(dataset,clock,foundation);p=self._build_prerequisites(dataset,clock,e1)
         result=self.env["fleetone.demo.quick.transaction.generator"].generate_quick_transactions(dataset,clock,p)
         return {"foundation_id":foundation.id,"quick_transaction_groups":sorted(result)}
-
-
-
-
-
 
 

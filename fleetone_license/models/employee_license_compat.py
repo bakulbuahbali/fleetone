@@ -534,3 +534,4 @@ class FleetoneEmployeeLicense(models.Model):
             if hasattr(model, "_cron_schedule_expiry_activities"):
                 model._cron_schedule_expiry_activities()
         return True
+

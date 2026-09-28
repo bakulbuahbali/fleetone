@@ -49,3 +49,4 @@ Smart-button/navigation integration is added to Unit, FleetOne Driver, HR Employ
 This package is source/static validated for Windows install testing. Odoo runtime installation, upgrade, and Odoo tests are deliberately separate acceptance gates and are not claimed as executed here.
 
 See `docs/FLEETONE_DOCUMENTS_ENTERPRISE_DEVELOPMENT_GUARDRAIL.md` and `docs/RUNTIME_TESTING.md`.
+

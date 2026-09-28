@@ -1,0 +1,30 @@
+
+
+FLEETONE_DEMO_RUNTIME_RECALL_PM_REPAIR_CODE_CONTRACT
+VERSION: 19.0.3.0.25
+RUNTIME_SOURCE: odoo(20260924-104600).log
+DATASET: FODEMO/2026/00003
+ACTION: Execute Next 10
+RESULT: 2 PASS Journey(s), then domain.recall / Recall Campaign FAILED
+PROVEN_EXCEPTION:
+Demo Registry model drift for QUICK/MASTER/PM-REPAIR-CODE:
+expected fleetone.repair.code, found fleetone.pm.repair.code.
+
+AUTHORITATIVE_SOURCE_CONTRACT:
+- fleetone_pm owns model fleetone.pm.repair.code.
+- fleetone_recall.campaign.repair_code_id comodel is fleetone.pm.repair.code.
+- fleetone_demo Quick support master QUICK/MASTER/PM-REPAIR-CODE is fleetone.pm.repair.code.
+- There is no canonical fleetone.repair.code owner model in the supplied FleetOne source.
+
+V25_CLOSURE:
+- Recall resolves QUICK/MASTER/PM-REPAIR-CODE only as fleetone.pm.repair.code.
+- No global repair-code fallback.
+- DEMO Recall E001 must be unique and relationship-correct.
+- Existing identity drift reconciles only in Recall draft/ready state.
+- Owner-count validates the full Recall relationship contract.
+- Source Compatibility preflights Recall repair_code_id comodel + repair_order selection.
+- Journey Catalog remains 2026.09.21.MBM3.
+- Execute Next 10 semantics unchanged.
+WINDOWS_ODOO_RUNTIME_V25: NOT_RUN / NOT_CLAIMED
+
+

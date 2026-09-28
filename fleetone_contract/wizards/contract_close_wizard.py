@@ -18,3 +18,4 @@ class FleetOneContractCloseWizard(models.TransientModel):
         if not self.reason or not self.reason.strip():
             raise ValidationError(_("Reason is required."))
         return self.contract_id._close_contract(self.close_date, self.reason, cancel=self.action_type == "cancel")
+

@@ -1,3 +1,5 @@
+
+
 # Supplemental Maintenance Recall Readiness
 
 - `fleetone_recall` #25 remains canonical Recall owner.
@@ -6,10 +8,5 @@
 - Review/checkpoint evidence must use supplemental owner workflows.
 - Immutable checkpoint evidence is retained honestly; never bypassed for Reset.
 - If supplemental addon is absent, compatibility/readiness records an explicit optional GAP.
-
-
-
-
-
 
 

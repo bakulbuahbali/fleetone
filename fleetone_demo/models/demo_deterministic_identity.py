@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 """Deterministic Quick business identities.
 
@@ -170,3 +172,5 @@ class FleetOneDemoDeterministicIdentity(models.AbstractModel):
                     )
                 )
         return True
+
+

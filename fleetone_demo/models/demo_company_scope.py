@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 """Controlled multi-company scope for Demo generation and acceptance operations.
 

@@ -84,3 +84,4 @@
     <field name="search_view_id" ref="view_compliance_event_search"/>
   </record>
 </odoo>
+

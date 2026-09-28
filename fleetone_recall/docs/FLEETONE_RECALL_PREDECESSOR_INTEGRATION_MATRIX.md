@@ -28,3 +28,4 @@ The latest source was checked for the technical IDs and APIs consumed by Recall,
 - `fleetone.repair.job` fields used by generated Recall work
 
 `PREDECESSOR_CONTRACT_RECONCILIATION: PASS` for source/static scope.
+

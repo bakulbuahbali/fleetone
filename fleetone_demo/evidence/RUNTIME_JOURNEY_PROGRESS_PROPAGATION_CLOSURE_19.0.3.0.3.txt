@@ -1,0 +1,46 @@
+
+
+FLEETONE_DEMO_RUNTIME_JOURNEY_PROGRESS_PROPAGATION_CLOSURE
+VERSION: 19.0.3.0.3
+CATALOG_VERSION: 2026.09.21.MBM2
+RUNTIME_EVIDENCE_DATE: 2026-09-21
+AUTHORITATIVE_COMPOSITE: fleetone(20260921-003140).md
+AUTHORITATIVE_COMPOSITE_SHA256: 11e9c8c6f1cf224c9d8d417e2f7a9378ca3f04cd97ef7f1ffed973d3f73cd6ec
+GOVERNING_PROMPT: modelbymodel(6).md
+GOVERNING_PROMPT_SHA256: 1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b
+
+USER_RUNTIME_EVIDENCE
+- Validate Source Contract: PASS.
+- Reconcile Existing Dataset: HTTP 200.
+- Execute Current: HTTP 200; no server traceback in supplied log.
+- Control Center after Execute Current:
+  Sequence 10 Validate Source Contract = PASS / ADOPT / 1 of 1.
+  Sequence 20 Reusable Quick Foundation = PASS / ADOPT / 20 of 20.
+  Sequence 30 Quick Reset-Safe Masters = stale WAITING while Existing=23 and Expected=23.
+  Later visible Quick journeys also remained WAITING despite existing evidence counts.
+
+ROOT CONTRACT DEFECT
+- Successful execution validated Sequence 20 PASS but execute_key() returned without
+  propagating dependency-state reconstruction to downstream Journey rows.
+- The next Journey therefore remained stale WAITING until another explicit reconciliation
+  request, contrary to the governing post-execution requirement to determine/open the
+  next READY Journey in the same bounded execution flow.
+- created_count was persisted after _apply_reconciled_row(), so same-request ADOPTED vs
+  CREATED metrics could also lag by one reconciliation cycle.
+
+19.0.3.0.3 CLOSURE
+- Added shared _refresh_progress_chain().
+- Explicit Reconcile Existing Dataset and post-PASS execution reuse the same state
+  reconstruction path.
+- After PASS, all downstream Journey rows are re-evaluated in dependency order.
+- Existing valid legacy payload is ADOPTED/PASS.
+- First genuinely missing Journey becomes READY.
+- Later dependencies remain WAITING.
+- PARTIAL/BLOCKED/FAILED remain fail-closed.
+- created_count is persisted before post-execution validation.
+- No business-owner mutation is performed by progress propagation.
+- No sudo, ACL broadening, company enrollment, duplicate generation, or scope reduction.
+
+WINDOWS_ODOO_RUNTIME_FOR_19.0.3.0.3: NOT_RUN
+
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 {
     "name": "FleetOne Inventory Transfer",
@@ -29,3 +30,4 @@
         "views/transfer_menu.xml",
     ],
 }
+

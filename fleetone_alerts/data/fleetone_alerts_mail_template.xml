@@ -17,3 +17,4 @@
   </record>
   <record id="channel_email" model="fleetone.alert.channel"><field name="name">Email Notification</field><field name="code">EMAIL</field><field name="sequence">30</field><field name="channel_type">email</field><field name="send_email">1</field><field name="mail_template_id" ref="mail_template_alert_event"/></record>
 </data></odoo>
+

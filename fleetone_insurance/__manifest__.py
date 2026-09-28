@@ -53,3 +53,4 @@
         "report/insurance_report_templates.xml",
     ],
 }
+

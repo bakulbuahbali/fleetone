@@ -58,3 +58,4 @@ RUNTIME_EXECUTED: NO
 MOVE_READY: NOT_YET_CLAIMED
 
 The PASS markers above describe source/static hard-gate completion only. Actual Windows Odoo installation, registry load, view compilation and runtime tests remain separate evidence.
+

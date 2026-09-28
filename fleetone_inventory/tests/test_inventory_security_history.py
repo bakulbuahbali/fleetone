@@ -113,3 +113,4 @@ class TestFleetOneInventorySecurityHardening(FleetOneInventoryCase):
             "fleetone.purchase.order",
         ):
             self.assertFalse(self.env.registry.get(later_model))
+

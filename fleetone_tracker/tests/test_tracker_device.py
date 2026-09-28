@@ -118,3 +118,4 @@ class TestFleetOneTrackerDevice(FleetOneTrackerCase):
             "device_id": device.id, "vehicle_id": vehicle.id,
         })
         self.assertEqual(vehicle.fleetone_tracker_device_id, device)
+

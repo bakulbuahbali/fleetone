@@ -5,3 +5,4 @@
   <record id="view_fleetone_fuel_recovery_run_search" model="ir.ui.view"><field name="name">fleetone.fuel.recovery.run.search</field><field name="model">fleetone.fuel.recovery.run</field><field name="arch" type="xml"><search string="Fuel Recovery Runs"><field name="name"/><field name="vehicle_id"/><field name="run_by_id"/><group><filter name="group_vehicle" string="Unit" context="{'group_by':'vehicle_id'}"/><filter name="group_month" string="Month" context="{'group_by':'run_at:month'}"/></group></search></field></record>
   <record id="action_fleetone_fuel_recovery_run" model="ir.actions.act_window"><field name="name">Fuel Recovery Runs</field><field name="res_model">fleetone.fuel.recovery.run</field><field name="view_mode">list,form</field><field name="context">{'create': False}</field><field name="search_view_id" ref="view_fleetone_fuel_recovery_run_search"/></record>
 </odoo>
+

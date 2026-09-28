@@ -34,3 +34,4 @@ Every original file whose basename begins with digit `0` is a user backup/histor
 ## Runtime status
 
 The package includes deterministic source validation and Odoo transaction tests. Source/static PASS means **ready for Windows Odoo install testing**. It does not claim that the user's Odoo database has already installed, upgraded or executed the addon.
+

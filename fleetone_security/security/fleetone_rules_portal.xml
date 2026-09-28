@@ -8,3 +8,4 @@
         <record id="rule_portal_fleetone_security_audit_log" model="ir.rule"><field name="name">Portal - FleetOne Security Audit Log Deny</field><field name="model_id" ref="model_fleetone_security_audit_log"/><field name="domain_force">[('id','=',False)]</field><field name="groups" eval="[Command.link(ref('base.group_portal'))]"/></record>
     </data>
 </odoo>
+

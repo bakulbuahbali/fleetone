@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <!-- Tire ID itself deliberately reuses fleetone_base sequence code fleetone.tire.code. -->
+  <record id="seq_fleetone_tire_move" model="ir.sequence">
+    <field name="name">FleetOne Tire Movement</field>
+    <field name="code">fleetone.tire.move</field>
+    <field name="prefix">TMV/%(year)s/</field>
+    <field name="padding">6</field>
+  </record>
+  <record id="seq_fleetone_tire_flat" model="ir.sequence">
+    <field name="name">FleetOne Tire Flat</field>
+    <field name="code">fleetone.tire.flat</field>
+    <field name="prefix">TFL/%(year)s/</field>
+    <field name="padding">6</field>
+  </record>
+  <record id="seq_fleetone_tire_retread" model="ir.sequence">
+    <field name="name">FleetOne Tire Retread</field>
+    <field name="code">fleetone.tire.retread</field>
+    <field name="prefix">TRT/%(year)s/</field>
+    <field name="padding">6</field>
+  </record>
+  <record id="seq_fleetone_tire_inspection" model="ir.sequence">
+    <field name="name">FleetOne Tire Inspection</field>
+    <field name="code">fleetone.tire.inspection</field>
+    <field name="prefix">TIN/%(year)s/</field>
+    <field name="padding">6</field>
+  </record>
+</odoo>
+

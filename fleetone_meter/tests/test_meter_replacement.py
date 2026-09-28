@@ -109,3 +109,4 @@ class TestFleetOneMeterReplacement(FleetOneMeterCase):
     def test_36_pm_continuity_intent_is_recorded_without_pm_dependency(self):
         replacement = self._replace(self._primary_meter(self._new_vehicle("REPL-36")))
         self.assertTrue(replacement.carry_pm_schedules_requested)
+

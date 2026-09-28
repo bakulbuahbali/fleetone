@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -665,3 +666,4 @@ class FleetOneComponentRegistry(models.Model):
         """
         for rec in self:
             rec.write({"state": "scrapped", "vehicle_id": False})
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Security and audit controls for component-specific readings."""
 
@@ -86,3 +87,4 @@ class FleetOneComponentMeterEnterprise(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+

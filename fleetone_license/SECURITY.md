@@ -30,3 +30,4 @@ UI visibility is never the authorization boundary.
 
 Historical regulatory records are archived. Deletion is limited to draft
 records without evidence and requires Manager.
+

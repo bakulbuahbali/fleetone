@@ -1,3 +1,4 @@
+
 # FleetOne Component — Enterprise Development Guardrail
 
 ## Mission and permanent boundary
@@ -76,3 +77,4 @@ If Codex is later used for a proven runtime defect, it is limited to **maximum t
 ## HARD GATE 15 — ENTERPRISE COMPLETENESS MATRIX
 
 `docs/FLEETONE_COMPONENT_ENTERPRISE_COMPLETENESS_MATRIX.md` must separately report original preservation, FleetWise parity, model ownership, lifecycle/data integrity, UI/UX, security, tests, documentation, static validation and runtime. `SOURCE_STATIC_VALIDATION: PASS` can never be rewritten as `RUNTIME_VALIDATED: YES` without real Odoo evidence.
+

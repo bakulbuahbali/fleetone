@@ -1,0 +1,12 @@
+FLEETONE_DEMO_RUNTIME_L7_COMPLIANCE_DENSITY_CLOSURE
+VERSION: 19.0.3.0.33
+DATASET: FODEMO/2026/00003
+RUNTIME_V32_RESULT: L7 Compliance / Audit / Regulatory FAILED, after 0 PASS
+PROVEN_METRIC: current_lines=1<5
+ROOT CONTRACT: L7 acceptance composition was too narrow; Reporting owner no longer raised SQL/runtime exception.
+V33 L7 OWNER-DERIVED REPORTS: compliance, vehicle_license, driver_credential, documents, insurance_policy, contract, violation, alerts, unit_overview, driver_overview
+V33 THRESHOLDS: done>=7; current_lines>=10; exceptions>=1; non_exceptions>=1; source_models>=3; categories>=3
+SYNTHETIC_REPORTING_LINES: 0
+REPORTING_OWNER_REQUIRED: fleetone_reporting >= 19.0.2.0.3
+CATALOG: 2026.09.21.MBM3 unchanged
+WINDOWS_ODOO_RUNTIME_V33: NOT YET CLAIMED

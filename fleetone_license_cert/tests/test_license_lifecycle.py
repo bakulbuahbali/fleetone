@@ -63,3 +63,4 @@ class TestFleetOneLicenseLifecycle(FleetOneLicenseCertCommon):
         domain = self.license._domain_expiring_within(30)
         self.assertTrue(domain)
         self.assertIn(("expiry_date", "!=", False), domain)
+

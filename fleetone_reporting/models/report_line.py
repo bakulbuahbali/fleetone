@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError
@@ -87,3 +88,4 @@ class FleetoneReportingLine(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+

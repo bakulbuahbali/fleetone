@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Supplies issue history navigation from FleetOne Part."""
 
@@ -31,3 +32,4 @@ class FleetOnePart(models.Model):
             "domain": [("part_id", "=", self.id)],
             "context": {"create": False},
         }
+

@@ -1,3 +1,4 @@
+
 # Changelog
 
 ## 19.0.2.0.0
@@ -10,3 +11,4 @@
 - Completed professional Driver, Note, History, HR Employee, Contact, and Unit UI integration.
 - Added Driver User / Compliance Officer / Auditor / Manager security.
 - Added source validator, enterprise evidence documents, and meaningful Odoo test sources.
+

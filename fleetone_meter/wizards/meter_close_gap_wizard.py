@@ -33,3 +33,4 @@ class FleetOneMeterCloseGapWizard(models.TransientModel):
         if self.post_now:
             reading.action_post()
         return reading.action_open_record()
+

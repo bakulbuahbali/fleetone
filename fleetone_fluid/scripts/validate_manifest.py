@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 """Deterministic source/static guard for FleetOne Fluid #14.
 
@@ -453,3 +454,4 @@ print("WINDOWS_ODOO_INSTALL_VALIDATED: NO")
 print("ODOO_TESTS_EXECUTED: NO")
 print("SOURCE_STATIC_VALIDATION: PASS")
 print("SOURCE_READY_FOR_WINDOWS_INSTALL_TEST: YES")
+

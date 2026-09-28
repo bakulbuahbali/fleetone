@@ -1,3 +1,4 @@
+
 # FleetOne Vendor — Feature Preservation Matrix
 
 | Original active capability | Corrected decision | Evidence |
@@ -22,3 +23,4 @@
 | Empty `wizard_views.xml` | REPAIR_WITHOUT_LOSS | Original active empty/invalid XML file repaired and now owns the Vendor ZIP Locator wizard. |
 
 No runtime claim is made by this matrix.
+

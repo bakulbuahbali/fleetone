@@ -13,3 +13,4 @@
 | `res.partner` | native | native | inherited | Role administration and related License/Certification smart navigation. |
 | `res.config.settings` | n/a | n/a | inherited | Reminder, attachment-before-activation and activity scheduling settings. |
 | Renewal wizard | n/a | n/a | modal | New reference, validity dates, mandatory audit reason, Confirm Renewal. |
+

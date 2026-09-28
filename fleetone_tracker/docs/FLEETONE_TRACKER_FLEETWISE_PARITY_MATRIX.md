@@ -16,3 +16,4 @@
 
 FleetOne intentionally uses Odoo-native forms, search views, actions, record rules and chatter
 rather than reproducing the legacy desktop UI pixel-for-pixel.
+

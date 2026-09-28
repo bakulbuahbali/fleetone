@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 
 from odoo import _, api, fields, models
@@ -817,3 +816,4 @@ class FleetoneDocument(models.Model):
             "is_expiring_soon": self.is_expiring_soon,
             "valid_to": self.valid_to,
         }
+

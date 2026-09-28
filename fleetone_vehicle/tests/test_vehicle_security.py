@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 from odoo.tests.common import TransactionCase
@@ -80,5 +81,6 @@ class TestFleetOneVehicleSecurity(TransactionCase):
         })
         vehicle.with_user(self.fleetone_user).write({"license_plate": "UNMANAGED-2"})
         self.assertEqual(vehicle.license_plate, "UNMANAGED-2")
+
 
 

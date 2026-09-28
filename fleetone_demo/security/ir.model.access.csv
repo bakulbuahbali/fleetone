@@ -20,10 +20,8 @@ access_demo_log_system,Demo Log system,model_fleetone_demo_generation_log,base.g
 access_demo_validation_system,Demo Validation system,model_fleetone_demo_validation_line,base.group_system,1,0,1,0
 access_demo_foundation_system,Demo Foundation system,model_fleetone_demo_foundation,base.group_system,1,1,1,0
 access_demo_foundation_record_system,Demo Foundation Anchor system,model_fleetone_demo_foundation_record,base.group_system,1,1,1,0
-
-
-
-
-
+access_demo_journey_viewer,Demo Journey viewer,model_fleetone_demo_journey,fleetone_demo.group_demo_viewer,1,0,0,0
+access_demo_journey_manager,Demo Journey manager,model_fleetone_demo_journey,fleetone_demo.group_demo_manager,1,1,1,0
+access_demo_journey_system,Demo Journey system,model_fleetone_demo_journey,base.group_system,1,1,1,0
 
 

@@ -1,3 +1,5 @@
+
+
 # Side-Effect Safety Matrix
 
 | Domain | Safe demo behavior | Forbidden shortcut |
@@ -12,7 +14,5 @@
 |Dashboard|owner workspace refresh|direct metric snapshot insert|
 ## Demo Company outbound-enrichment firewall 19.0.1.0.19
 Owned Demo Company creation uses the standard demo-install context and, where the runtime field exists, marks enrichment complete. The demo engine does not disable global Partner Autocomplete and does not invoke a real enrichment transport merely to create demo evidence.
-
-
 
 

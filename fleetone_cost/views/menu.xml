@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
- <menuitem id="menu_fleetone_cost_root" name="Cost Management" parent="fleetone_base.menu_fleetone_root" sequence="30" groups="fleetone_cost.group_fleetone_cost_user"/>
+ <menuitem id="menu_fleetone_cost_root" name="Cost Management" parent="fleetone_base.menu_fleetone_domain_cost" sequence="30" groups="fleetone_cost.group_fleetone_cost_user"/>
  <menuitem id="menu_fleetone_cost_operations_root" name="Operations" parent="menu_fleetone_cost_root" sequence="10"/>
  <menuitem id="menu_fleetone_cost_service_costs" name="Service Costs" parent="menu_fleetone_cost_operations_root" action="action_fleet_vehicle_cost_fleetone" sequence="10"/>
  <menuitem id="menu_fleetone_cost_contract_costs" name="Contract Costs" parent="menu_fleetone_cost_operations_root" action="action_fleet_vehicle_contract_cost_fleetone" sequence="20"/>
@@ -12,3 +12,4 @@
  <menuitem id="menu_fleetone_cost_tags" name="Cost Tags" parent="menu_fleetone_cost_masterdata_root" action="action_fleetone_cost_tag" sequence="30" groups="fleetone_cost.group_fleetone_cost_manager"/>
  <menuitem id="menu_fleetone_cost_settings" name="Settings" parent="menu_fleetone_cost_root" action="action_fleetone_cost_settings" sequence="90" groups="fleetone_cost.group_fleetone_cost_admin"/>
 </odoo>
+

@@ -1,0 +1,12 @@
+
+
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 172:176 of 176
+ENTERPRISE_QUICK_CONTEXT_DATASET_BOOTSTRAP_LOSS: PASS — FAIL: Enterprise Quick-reuse context must use Dataset-aware Foundation bootstrap and Enterprise support-master resolution
+ENTERPRISE_SUPPORT_MASTER_CONTRACT_LOSS: PASS — FAIL: Enterprise Quick-reuse context must use Dataset-aware Foundation bootstrap and Enterprise support-master resolution
+ENTERPRISE_SHARED_GROUP_SLICE_LOSS: PASS — FAIL: Enterprise shared Quick aggregate domains must execute bounded domain slices instead of replaying whole aggregates
+ENTERPRISE_SUPPLIES_SLICE_LOSS: PASS — FAIL: Enterprise split-domain deterministic registry keys missing
+NEGATIVE_FAILURE_CLASSES_SLICE: 4
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+
+

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_fleetone_fluid_root" name="Fluids" parent="fleetone_base.menu_fleetone_root" sequence="37" groups="fleetone_fluid.group_fleetone_fluid_viewer"/>
+    <menuitem id="menu_fleetone_fluid_root" name="Fluid" parent="fleetone_base.menu_fleetone_domain_fluid" sequence="37" groups="fleetone_fluid.group_fleetone_fluid_viewer"/>
 
     <menuitem id="menu_fleetone_fluid_operations" name="Operations" parent="menu_fleetone_fluid_root" sequence="10" groups="fleetone_fluid.group_fleetone_fluid_user"/>
     <menuitem id="menu_fleetone_fluid_tickets" name="Fluid Tickets" parent="menu_fleetone_fluid_operations" action="action_fleetone_fluid_ticket" sequence="10"/>
@@ -17,3 +17,4 @@
     <menuitem id="menu_fleetone_fluid_types" name="Fluid Types" parent="menu_fleetone_fluid_configuration" action="action_fleetone_fluid_type" sequence="10"/>
     <menuitem id="menu_fleetone_fluid_settings" name="Settings" parent="menu_fleetone_fluid_configuration" action="fleetone_base.action_fleetone_settings" sequence="90"/>
 </odoo>
+

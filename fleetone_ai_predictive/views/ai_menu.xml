@@ -11,7 +11,7 @@
 <record id="action_ai_build_features_wizard" model="ir.actions.act_window"><field name="name">Build Features</field><field name="res_model">fleetone.ai.build.features.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>
 <record id="action_ai_score_now_wizard" model="ir.actions.act_window"><field name="name">Score Fleet Now</field><field name="res_model">fleetone.ai.score.now.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>
 <record id="action_ai_forecast_wizard" model="ir.actions.act_window"><field name="name">Generate Forecast</field><field name="res_model">fleetone.ai.forecast.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>
-<menuitem id="menu_ai_root" name="AI Predictive" parent="fleetone_base.menu_fleetone_root" sequence="95" groups="fleetone_ai_predictive.group_ai_viewer"/>
+<menuitem id="menu_ai_root" name="Predictive Analytics" parent="fleetone_base.menu_fleetone_domain_analytics" sequence="95" groups="fleetone_ai_predictive.group_ai_viewer"/>
 <menuitem id="menu_ai_predictions" name="Predictions" parent="menu_ai_root" action="action_ai_predictions" sequence="10"/>
 <menuitem id="menu_ai_operations" name="Operations" parent="menu_ai_root" sequence="20"/>
 <menuitem id="menu_ai_score_now" name="Score Fleet Now" parent="menu_ai_operations" action="action_ai_score_now_wizard" sequence="10" groups="fleetone_ai_predictive.group_ai_operator"/>

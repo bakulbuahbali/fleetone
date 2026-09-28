@@ -47,3 +47,4 @@
         "report/alert_report_templates.xml"
     ],
 }
+

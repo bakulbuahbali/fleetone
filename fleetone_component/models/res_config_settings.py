@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -228,3 +229,4 @@ class ResConfigSettings(models.TransientModel):
         super().set_values()
         # NOTE: Jangan menulis side-effect agresif di sini tanpa kebutuhan,
         # karena settings dapat dipanggil berulang & bisa memicu perilaku tak terduga.
+

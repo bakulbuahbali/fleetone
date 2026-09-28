@@ -1,3 +1,4 @@
+
 # Changelog
 
 ## 19.0.2.0.0
@@ -11,3 +12,4 @@
 - Added backend authorization, multi-company rules, Odoo tests, guardrail documents, and a deterministic static validator.
 - Hardened managed Unit history: direct unlink is blocked, archive requires terminal lifecycle, company reassignment is blocked, and key native Unit Master fields become FleetOne Manager-controlled after Unit ID assignment.
 - Legacy `_sql_constraints` are absent; Odoo 19 `models.Constraint` is used where this addon owns SQL invariants.
+

@@ -95,3 +95,4 @@
         <field name="domain">[('usage','=','internal')]</field>
     </record>
 </odoo>
+

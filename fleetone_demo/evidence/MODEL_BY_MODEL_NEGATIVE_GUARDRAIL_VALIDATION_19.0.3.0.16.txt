@@ -1,0 +1,55 @@
+
+
+FLEETONE_DEMO_MODEL_BY_MODEL_NEGATIVE_GUARDRAIL
+JOURNEY_STATE_LOSS: PASS — FAIL: Journey state machine drift
+LEGACY_CLASSIFICATION_LOSS: PASS — FAIL: Legacy classification vocabulary drift
+QUICK_JOURNEY_LOSS: PASS — FAIL: 'quick.purchase'
+QUICK_54_CARDINALITY_DRIFT: PASS — FAIL: Quick supporting-master cardinality drift
+SHARED_ENGINE_GENERATE_BYPASS: PASS — FAIL: Legacy Generate API is not retired into shared Journey Engine
+EXECUTE_NEXT_LOSS: PASS — FAIL: Shared Journey Engine method missing: execute_next
+ENTERPRISE_PRODUCER_WIRING_LOSS: PASS — FAIL: Implemented enterprise journey contract missing: handler="enterprise_domain:%s" % short
+COMPONENT_OWNER_LIFECYCLE_LOSS: PASS — FAIL: Owner lifecycle/API contract missing from enterprise producer: _action_install_component
+COMPONENT_PM_INTERVAL_CONTRACT_LOSS: PASS — FAIL: PM-enabled Kilometer Component Template requires pm_interval_km > 0
+COMPONENT_EVENT_SEQUENCE_CLOSURE_LOSS: PASS — FAIL: Component owner-sequence closure missing token: code="fleetone.component.event"
+RETAINED_INFRASTRUCTURE_DELETE_STRATEGY_DRIFT: PASS — FAIL: Demo Registry delete_strategy literal outside Selection contract: [('demo_enterprise_journey_producer.py', 251, 'RETAINED_INFRASTRUCTURE')]
+COMPONENT_SEQUENCE_PREFLIGHT_LOSS: PASS — FAIL: Component/custom owner producers must reconcile sequences before owner mutation
+CUSTOM_OWNER_SEQUENCE_PREFLIGHT_LOSS: PASS — FAIL: Component/custom owner producers must reconcile sequences before owner mutation
+OWNER_SEQUENCE_FORCE_COMPANY_CONTEXT_LOSS: PASS — FAIL: Custom owner runner must propagate force_company to nested owner APIs
+COMPONENT_OWNER_EXPLICIT_COMPANY_CONTEXT_LOSS: PASS — FAIL: Component lifecycle recordset must remain explicitly bound to Demo company after sudo
+MOBILE_OWNER_SEQUENCE_FAMILY_LOSS: PASS — FAIL: Custom owner sequence family missing source-proven code/prefix: DEMO/MOBDEV/%(year)s/
+CUSTOM_DOMAIN_DISPATCH_LOSS: PASS — FAIL: Custom bounded producer dispatch missing: "license_cert": runner._ensure_license_cert_evidence
+L8_REPORTING_LOSS: PASS — FAIL: L1-L8 reporting sufficiency registry drift
+QUICK_GROUP_DISPATCH_LOSS: PASS — FAIL: Quick E4 bounded group dispatcher missing
+ENTERPRISE_STAGE_DISPATCH_LOSS: PASS — FAIL: Enterprise stage dispatcher missing
+CONTROL_CENTER_RECONCILE_LOSS: PASS — FAIL: Control Center actions missing: ['action_reconcile_existing_dataset']
+JOURNEY_SECURITY_RULE_LOSS: PASS — FAIL: Journey multi-company record rule missing
+JOURNEY_ENGINE_PREFLIGHT_LOSS: PASS — FAIL: Source Compatibility self-preflight does not include Journey Engine progression contract
+JOURNEY_DATASET_SCOPE_LOSS: PASS — FAIL: Journey Dataset company-scope helper missing
+JOURNEY_SCOPE_SUDO_BYPASS: PASS — FAIL: Journey Engine must not sudo-bypass Dataset company security
+POST_PASS_PROGRESS_PROPAGATION_LOSS: PASS — FAIL: PASS Journey must immediately propagate downstream PASS/READY/WAITING state
+CREATED_METRIC_ORDERING_LOSS: PASS — FAIL: Created/Reconciled metrics must be persisted before post-execution Journey validation
+JOURNEY_LOG_SELECTION_LOSS: PASS — FAIL: Generation Journal canonical Journey operation type missing
+JOURNEY_LOG_NORMALIZATION_LOSS: PASS — FAIL: Journey operation must journal canonical operation_type + journey-specific step
+ENTERPRISE_BASELINE_PREFLIGHT_LOSS: PASS — FAIL: Enterprise stages 20-80 source-compatibility closure missing
+ENTERPRISE_COMPUTED_PARTNER_WRITE_REINTRODUCED: PASS — FAIL: Enterprise partner producer must not direct-write computed fleetone_is_fleet_partner
+ENTERPRISE_COMPANY_SAFE_EMAIL_LOSS: PASS — FAIL: Unsafe demo email literal(s): demo_enterprise_profile.py:office@nusantara-logistics.example.invalid
+FOUNDATION_COMPANY_SAFE_EMAIL_LOSS: PASS — FAIL: Unsafe demo email literal(s): demo_foundation_service.py:office@nusantara-logistics.example.invalid
+ENTERPRISE_FOUNDATION_CONTEXT_LOSS: PASS — FAIL: Enterprise reusable Foundation adoption/reconciliation context missing
+ENTERPRISE_FOUNDATION_SAME_RPC_SCOPE_REFRESH_LOSS: PASS — FAIL: Enterprise Foundation binding must refresh caller Dataset scope in the same Generate Full RPC
+ENTERPRISE_FOUNDATION_OVERLAP_LOSS: PASS — FAIL: Enterprise reusable Foundation overlap mapping missing: FND-HERO-A
+ENTERPRISE_UNPROVEN_COMPANY_GUARD_LOSS: PASS — FAIL: Enterprise unproven Company collision must fail closed
+LEGACY_FOUNDATION_COMPANY_RECONCILIATION_LOSS: PASS — FAIL: Runtime-proven retained Foundation Company email migration contract missing
+LEGACY_FOUNDATION_COMPANY_EXACT_GUARD_LOSS: PASS — FAIL: Legacy Company email reconciliation must remain exact-value gated and bounded
+JOURNEY_TRACEBACK_LOGGING_LOSS: PASS — FAIL: Journey failures must emit full traceback to odoo.log while remaining bounded
+ENTERPRISE_RESERVED_REGISTER_DEF_REINTRODUCED: PASS — FAIL: Odoo ORM reserved _register helper name forbidden: demo_enterprise_profile.py
+ENTERPRISE_RESERVED_REGISTER_CALL_REINTRODUCED: PASS — FAIL: Odoo ORM reserved self._register call forbidden: demo_enterprise_profile.py
+RECONCILED_METRIC_PROPAGATION_LOSS: PASS — FAIL: Shared Journey Engine does not propagate bounded reconciliation counts
+RECONCILED_ADOPT_SEPARATION_LOSS: PASS — FAIL: Journey reconciled/adopted metric separation contract missing
+JOURNEY_SUCCESS_FINAL_STATE_STALE_FAILED: PASS — FAIL: Successful Journey execution must project Dataset controller state to Generated
+STALE_CONTROLLER_FAILURE_REPAIR_LOSS: PASS — FAIL: Stale FAILED controller reconciliation repair contract missing
+ENTERPRISE_RESET_PROBE_MODEL_LOSS: PASS — FAIL: Enterprise reset-unsupported existence probe missing literal model: fleet.vehicle.model
+RESET_UNSUPPORTED_MUTATION_BLOCK_LOSS: PASS — FAIL: reset_unsupported must be probeable for identity but mutation-blocked
+NEGATIVE_FAILURE_CLASSES: 48
+MODEL_BY_MODEL_NEGATIVE_GUARDRAIL: PASS
+
+

@@ -1,0 +1,17 @@
+FLEETONE_REPORTING_RUNTIME_L7_COMPLIANCE_EXPIRY_OWNER_CLOSURE
+VERSION: 19.0.2.0.3
+RUNTIME_EVIDENCE: fleetone.vehicle.license.expiry_date rejected in SQL ORDER BY because delegated child field is live/non-stored.
+OWNER_CORRECTION:
+- expiry_date remains the bounded period filter and due-date semantic
+- SQL order uses stored child fields: unit_license_id, id
+- final expiry ordering uses _sort_live_date_records on the fetched bounded recordset
+SAME_FAMILY_AUDIT:
+- fleetone.contract.date_end: stored
+- fleetone.insurance.policy.date_end: stored
+- fleetone.compliance.task.due_date: stored
+- fleetone.alert.event.first_detected_at: stored
+- driver license/certification adapters already avoid expiry SQL ORDER BY
+SOURCE_STATIC: PASS
+PREDECESSOR_CURRENT_COMPOSITE: PASS
+NEGATIVE_GUARDRAIL: 49/49 PASS
+WINDOWS_RUNTIME_19.0.2.0.3: NOT YET CLAIMED

@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 """Phase25E4 exact Quick reset semantics with non-mutating semantic preflight.
 
@@ -316,6 +318,5 @@ class FleetOneDemoQuickTransactionReset(models.AbstractModel):
                 "reset_note": "Protected baseline child disappearance verified after parent cascade.",
             })
         return True
-
 
 

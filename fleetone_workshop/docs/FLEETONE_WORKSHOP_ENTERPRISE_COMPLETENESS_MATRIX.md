@@ -27,3 +27,4 @@
 | Browser UI render | NOT EXECUTED | user runtime required |
 
 Canonical source phase: **SOURCE_READY_FOR_RUNTIME**. Not FINAL/FROZEN solely from static checks.
+

@@ -201,3 +201,4 @@ class TestFleetOneTicklerCore(FleetOneTicklerCase):
         tickler = self._new_tickler(responsible_id=self.manager.id)
         self.assertEqual(tickler.responsible_id, self.manager)
 
+

@@ -1,0 +1,22 @@
+
+
+FLEETONE_DEMO_RUNTIME_REPAIR_WORKSHOP_OWNER_SCOPE
+VERSION: 19.0.3.0.24
+DATASET: FODEMO/2026/00003
+RUNTIME_LOG_SHA256: 03fbf3f4834a5f0d7abf40d7d1f84643e03d8bccc48ca27c3ec4dde22af2be4c
+GOVERNING_SHA256: 1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b
+COMPOSITE_SHA256: dc1df5d2f2dd8f0a3c3d037cf42585820aafddd14380c6c68d87607c1c047672
+RUNTIME_RESULT: Execute Next 10 reached Repair Orders after 5 PASS Journeys and failed inside fleetone.repair.order._validate_business_scope.
+PROVEN_ERROR: Inside Repair requires a Repair Location.
+CLOSURE:
+- canonical LOC-NLD-WS / NLD-WS resolver with company + active + location_type=workshop + is_workshop validation
+- DEMO-REPAIR-A001 create explicitly binds location_id=NLD-WS
+- existing deterministic Draft repair may boundedly reconcile only location drift through owner write; non-Draft drift blocks
+- Workshop consumes exact DEMO-REPAIR-A001 and DEMO-WS site on NLD-WS; no latest-company Repair selection
+- Maintenance History sync is bounded to DEMO-REPAIR-A001 only; no company-wide Repair synchronization
+- Repair/Workshop/Maintenance History owner metrics are deterministic aggregate-specific
+EXECUTE_NEXT_10: UNCHANGED / FAIL-CLOSED
+CATALOG: 2026.09.21.MBM3 UNCHANGED
+WINDOWS_ODOO_RUNTIME_V24: NOT_RUN / NOT_CLAIMED
+
+

@@ -8,3 +8,4 @@ CODEX_ROLE=bounded implementation worker only
 MAX_REPAIR_CYCLES=2
 FORBIDDEN=architecture redesign, feature deletion, ownership simplification, later-addon dependency, Core247 coupling, nested Codex, infinite retry, false runtime claims
 REQUIRED=consume exact failure evidence, repair root-cause family only, preserve Hard Gates 0-15, rerun deterministic source gates, stop after cycle 2 if still failing
+

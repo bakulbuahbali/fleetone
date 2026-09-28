@@ -7,3 +7,4 @@
 | Auditor | Read | Read | Read | Read immutable | None |
 | Manager | Managed CRUD | Managed CRUD | Manage | Read immutable | Activate/Hold/Resume/Expire/Renew/Close/Cancel |
 | Administrator | Manager + FleetOne Admin | same | same | same | same |
+

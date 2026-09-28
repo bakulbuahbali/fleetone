@@ -13,3 +13,4 @@
 - Deferred Transfer, Supplies and Purchase/Automated-PO execution to addons #16, #17 and #18.
 - Replaced legacy constraint patterns with Odoo 19 `models.Constraint` declarations where database backstops are appropriate.
 - Added enterprise security, views, reports, cron, documentation, static validator and tagged test source.
+

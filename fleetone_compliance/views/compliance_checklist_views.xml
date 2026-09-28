@@ -74,3 +74,4 @@
     <field name="search_view_id" ref="view_compliance_checklist_search"/>
   </record>
 </odoo>
+

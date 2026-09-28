@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Backend authorization guards for FleetOne Security.
 
@@ -190,3 +191,4 @@ class FleetVehicleFleetOneSecurityGuard(models.Model):
         if sensitive.intersection(vals) and not self.env.is_superuser():
             self.env.user._fleetone_require_security_manager()
         return super().write(vals)
+

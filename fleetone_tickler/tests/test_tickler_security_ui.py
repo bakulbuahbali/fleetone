@@ -109,3 +109,4 @@ class TestFleetOneTicklerSecurityUI(FleetOneTicklerCase):
             self.assertNotIn("<group expand=", arch)
             self.assertNotIn('string="Group By"', arch)
 
+

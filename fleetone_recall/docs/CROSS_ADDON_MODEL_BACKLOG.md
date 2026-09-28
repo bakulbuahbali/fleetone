@@ -12,3 +12,4 @@ Future one-way integrations reserved for later named owners:
 - `fleetone_ai_predictive` may consume Recall evidence as features.
 
 These are contracts, not executable references in addon #25.
+

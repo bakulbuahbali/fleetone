@@ -15,3 +15,4 @@
 
 Advanced views are used only where they support alert triage or operational analysis.
 Gantt/map/custom-JS dashboard components are deliberately not fabricated.
+

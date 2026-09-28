@@ -34,3 +34,4 @@
 - Corrected technician skill validation and multi-unit Bay capacity semantics.
 - Preserved the historical Workshop ACL XML ID on the real Workshop Order model with hardened permissions.
 - Added explicit Workshop feature-preservation matrix.
+

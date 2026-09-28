@@ -66,3 +66,4 @@ class TestAlertEventLifecycle(AlertsCase):
         event=self.make_event('14')
         self.assertEqual(event.action_open_rule()['res_model'],'fleetone.alert.rule')
         self.assertEqual(event.action_view_deliveries()['res_model'],'fleetone.alert.delivery')
+

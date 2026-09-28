@@ -49,3 +49,4 @@ class TestFleetOneVehicleCost(TransactionCase):
             "fleetone_cost_enable_large_cost_alert",
         ):
             self.assertIn(field_name, fields_map)
+

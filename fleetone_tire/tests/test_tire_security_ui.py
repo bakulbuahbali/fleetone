@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 from odoo.tests import tagged
@@ -121,3 +122,4 @@ class TestFleetOneTireSecurityUI(TransactionCase):
         self.assertEqual(action.res_model, "fleetone.tire")
         self.assertIn("pivot", action.view_mode)
         self.assertIn("graph", action.view_mode)
+

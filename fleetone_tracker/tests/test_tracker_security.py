@@ -109,3 +109,4 @@ class TestFleetOneTrackerSecurity(FleetOneTrackerCase):
             self.env["fleetone.vehicle.tracker.assignment"].create({
                 "device_id": device.id, "vehicle_id": vehicle.id,
             })
+

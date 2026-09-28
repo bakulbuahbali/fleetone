@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_demo_journey_search" model="ir.ui.view">
+    <field name="name">fleetone.demo.journey.search</field>
+    <field name="model">fleetone.demo.journey</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="journey_key"/>
+        <field name="journey_name"/>
+        <field name="owner_addon"/>
+        <field name="primary_model"/>
+        <field name="state"/>
+        <field name="classification"/>
+        <filter name="not_pass" string="Not PASS" domain="[('state','!=','pass')]"/>
+        <filter name="ready" string="READY" domain="[('state','=','ready')]"/>
+        <filter name="blocked" string="BLOCKED" domain="[('state','=','blocked')]"/>
+        <filter name="failed" string="FAILED" domain="[('state','=','failed')]"/>
+        <filter name="pending_producer" string="Pending Producer" domain="[('implementation_state','=','pending')]"/>
+        <group>
+          <filter name="group_dataset" string="Dataset" context="{'group_by':'dataset_id'}"/>
+          <filter name="group_state" string="State" context="{'group_by':'state'}"/>
+          <filter name="group_owner" string="Owner Addon" context="{'group_by':'owner_addon'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <record id="view_demo_journey_list" model="ir.ui.view">
+    <field name="name">fleetone.demo.journey.list</field>
+    <field name="model">fleetone.demo.journey</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0" decoration-success="state == 'pass'" decoration-danger="state in ['blocked','failed']" decoration-warning="state == 'partial'">
+        <field name="sequence"/>
+        <field name="journey_name"/>
+        <field name="primary_model" optional="show"/>
+        <field name="owner_addon" optional="hide"/>
+        <field name="implementation_state" widget="badge" optional="show"/>
+        <field name="state" widget="badge"/>
+        <field name="classification" widget="badge"/>
+        <field name="expected_count" string="Expected"/>
+        <field name="existing_count" string="Existing"/>
+        <field name="adopted_count" string="Adopted" optional="show"/>
+        <field name="created_count" string="Created" optional="show"/>
+        <field name="reconciled_count" string="Reconciled" optional="show"/>
+        <field name="invalid_count" string="Invalid" optional="show"/>
+        <field name="missing_count" string="Missing"/>
+        <field name="duplicate_count" string="Duplicate"/>
+        <field name="last_execution_at" optional="hide"/>
+        <field name="last_validation_at" optional="hide"/>
+        <button name="action_execute" type="object" string="Execute" class="btn-link" invisible="state in ['pass','waiting','running']" groups="base.group_system,fleetone_demo.group_demo_manager"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_demo_journey_form" model="ir.ui.view">
+    <field name="name">fleetone.demo.journey.form</field>
+    <field name="model">fleetone.demo.journey</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0">
+        <header>
+          <button name="action_reconcile" type="object" string="Reconcile Dataset" class="btn-secondary" groups="base.group_system,fleetone_demo.group_demo_manager"/>
+          <button name="action_execute" type="object" string="Execute This Journey" class="btn-primary" invisible="state in ['pass','waiting','running']" groups="base.group_system,fleetone_demo.group_demo_manager"/>
+          <field name="state" widget="statusbar" statusbar_visible="waiting,ready,running,partial,blocked,failed,pass"/>
+        </header>
+        <sheet>
+          <div class="oe_title">
+            <h1><field name="journey_name"/></h1>
+            <div><field name="journey_key" class="oe_inline"/> · #<field name="sequence" class="oe_inline"/></div>
+          </div>
+          <group>
+            <group string="Execution Contract">
+              <field name="dataset_id"/>
+              <field name="catalog_version"/>
+              <field name="owner_addon"/>
+              <field name="primary_model"/>
+              <field name="implementation_state" widget="badge"/>
+              <field name="classification" widget="badge"/>
+            </group>
+            <group string="Progress Evidence">
+              <field name="expected_count"/>
+              <field name="existing_count"/>
+              <field name="adopted_count"/>
+              <field name="created_count"/>
+              <field name="reconciled_count"/>
+              <field name="invalid_count"/>
+              <field name="missing_count"/>
+              <field name="duplicate_count"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Traceability &amp; Dependencies">
+              <group>
+                <field name="master_prompt_refs"/>
+                <field name="requirement_summary"/>
+                <field name="dependent_models"/>
+                <field name="prerequisite_keys"/>
+                <field name="business_key_contract"/>
+                <field name="company_scope_policy"/>
+              </group>
+            </page>
+            <page string="Runtime Policy">
+              <group>
+                <field name="generation_callable"/>
+                <field name="validation_callable"/>
+                <field name="reconciliation_callable"/>
+                <field name="reset_ownership"/>
+                <field name="workflow_policy"/>
+                <field name="idempotency_policy"/>
+              </group>
+            </page>
+            <page string="Last Execution / Validation">
+              <group>
+                <field name="last_execution_at"/>
+                <field name="last_validation_at"/>
+              </group>
+              <field name="last_message"/>
+            </page>
+            <page string="Failure Evidence">
+              <group>
+                <field name="last_error_model"/>
+                <field name="last_error_business_key"/>
+                <field name="last_error_operation"/>
+                <field name="last_error_company"/>
+                <field name="last_error_ou_branch"/>
+                <field name="last_error_dependency"/>
+                <field name="last_exception_class"/>
+                <field name="last_error_at"/>
+              </group>
+              <field name="last_exception_message"/>
+              <field name="last_error_traceback"/>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_demo_journeys" model="ir.actions.act_window">
+    <field name="name">Journey Registry</field>
+    <field name="res_model">fleetone.demo.journey</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('active_catalog','=',True)]</field>
+    <field name="context">{'search_default_not_pass': 1}</field>
+  </record>
+</odoo>
+
+

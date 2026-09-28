@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetOne Documents bridge for Fluid Ticket evidence."""
 
@@ -100,3 +101,4 @@ class MailActivityFluid(models.Model):
         selection_add=[("fluid", "Fluid")],
         ondelete={"fluid": "set null"},
     )
+

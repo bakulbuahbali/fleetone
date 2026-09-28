@@ -25,3 +25,4 @@
         <field name="groups" eval="[(4, ref('fleetone_meter.group_fleetone_meter_viewer')), (4, ref('fleetone_meter.group_fleetone_meter_user'))]"/>
     </record>
 </odoo>
+

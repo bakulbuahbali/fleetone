@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 from odoo import Command, fields
@@ -133,3 +134,4 @@ class TestFleetOneDriverMaster(TransactionCase):
         self.driver.action_activate()
         with self.assertRaises(UserError):
             self.driver.unlink()
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests.common import TransactionCase, tagged
@@ -182,4 +183,5 @@ class TestFleetOneSuppliesCore(TransactionCase):
         self.assertFalse(issue.line_ids.source_inventory_master_id)
         self.assertFalse(issue.line_ids.stock_move_id)
         self.assertEqual(issue.line_ids.actual_quantity, 0.0)
+
 

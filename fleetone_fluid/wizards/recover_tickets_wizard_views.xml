@@ -15,3 +15,4 @@
         <field name="name">Recover Fluid Tickets</field><field name="res_model">fleetone.fluid.recover.wizard</field><field name="view_mode">form</field><field name="target">new</field>
     </record>
 </odoo>
+

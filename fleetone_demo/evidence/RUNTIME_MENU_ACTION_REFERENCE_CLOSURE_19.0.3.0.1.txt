@@ -1,0 +1,16 @@
+
+
+FLEETONE_DEMO_RUNTIME_MENU_ACTION_REFERENCE_CLOSURE
+VERSION: 19.0.3.0.1
+RUNTIME_EVIDENCE: Odoo 19.0.20251214 upgrade failed at fleetone.demo.navigation.reconciler.reconcile with ValueError: Wrong value for ir.ui.menu.action: <integer id>.
+PROVEN_DEFECT_FAMILY: ir.ui.menu.action is a fields.Reference and cannot receive a bare integer action id.
+CORRECTION: navigation reconciler writes the resolved ir.actions.* record itself (`action`) instead of `action.id`.
+CANONICAL_ROOT_ACTION: fleetone_demo.action_demo_datasets (runtime/XML parity restored).
+FULL_CANONICAL_MENU_GRAPH_PARITY: 10/10 PASS by scripts/validate_n7_reconciliation.py.
+BARE_ACTION_ID_OCCURRENCES_IN_RUNTIME_RECONCILER: 0
+N7_NEGATIVE_REFERENCE_GUARD: PASS
+MODEL_BY_MODEL_ARCHITECTURE_CHANGED: NO
+QUICK_CARDINALITY_CHANGED: NO
+NATIVE_WINDOWS_ODOO_RUNTIME_AFTER_FIX: NOT_RUN
+
+

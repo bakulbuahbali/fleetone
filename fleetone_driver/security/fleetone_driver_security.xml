@@ -60,3 +60,4 @@
         <field name="groups" eval="[(4, ref('fleetone_driver.group_driver_user'))]"/>
     </record>
 </odoo>
+

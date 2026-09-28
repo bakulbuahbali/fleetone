@@ -30,3 +30,4 @@
         <field name="comment">Full FleetOne Security configuration. Odoo Settings administration remains a separate base.group_system privilege.</field>
     </record>
 </odoo>
+

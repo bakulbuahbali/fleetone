@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from lxml import etree
 
@@ -246,4 +247,5 @@ class TestFleetOneSuppliesSecurityUI(TransactionCase):
             "view_fleet_vehicle_form_inherit_supplies",
         ):
             self.assertTrue(self.env.ref(f"fleetone_supplies.{xmlid}"), xmlid)
+
 

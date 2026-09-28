@@ -39,3 +39,4 @@ class TestFleetOneCostCode(TransactionCase):
     def test_04_expense_alias_maps_base_account(self):
         field = self.env["fleetone.cost.code"]._fields["expense_account_id"]
         self.assertTrue(field.related)
+

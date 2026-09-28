@@ -1,3 +1,5 @@
+
+
 # Cross-Addon Scenario Matrix
 
 | Hero | Intended chain | Current build rule |
@@ -8,10 +10,5 @@
 |D Governance / Compliance|Unit/Driver → license/document/insurance/contract → compliance/alert|source expiry/state semantics|
 |E Recall|canonical Recall → unit lines → RO/Tickler → Workshop/History → progress|`fleetone_recall` remains canonical owner|
 |F AI Predictive|historical owner evidence → AI feature/scoring/explanation/forecast|AI owner service only; no private token import|
-
-
-
-
-
 
 

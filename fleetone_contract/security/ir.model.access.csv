@@ -15,3 +15,4 @@ access_contract_event_viewer,contract.event.viewer,model_fleetone_contract_event
 access_contract_close_wizard,contract.close.wizard,model_fleetone_contract_close_wizard,group_fleetone_contract_manager,1,1,1,1
 access_contract_renew_wizard,contract.renew.wizard,model_fleetone_contract_renew_wizard,group_fleetone_contract_manager,1,1,1,1
 access_contract_mass_assign_wizard,contract.mass.assign.wizard,model_fleetone_contract_mass_assign_wizard,group_fleetone_contract_manager,1,1,1,1
+

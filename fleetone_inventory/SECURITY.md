@@ -22,3 +22,4 @@ UI `groups`, readonly and invisible expressions are not authorization. Python me
 - company record rules for all FleetOne-owned persistent transaction models.
 
 Private module-level Python object tokens are used only as in-process capabilities for controlled writes. A normal RPC client cannot serialize or reproduce those objects.
+

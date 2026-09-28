@@ -66,3 +66,4 @@ class FleetOneMaintenanceHistoryBulkPrintWizard(models.TransientModel):
             else "fleetone_maintenance_history.action_report_maintenance_history_detail"
         )
         return self.env.ref(report_xmlid).report_action(histories)
+

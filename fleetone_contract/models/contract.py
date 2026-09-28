@@ -693,3 +693,4 @@ class FleetOneContract(models.Model):
             contract._set_state("expired", {"closed_at": fields.Datetime.now()})
             contract._create_event("expired", _("Contract automatically marked Expired by notice review."))
         return True
+

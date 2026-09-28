@@ -14,3 +14,4 @@ Required Windows acceptance:
 8. Perform first upgrade and repeated upgrade/idempotency validation.
 
 If runtime fails, use the **first real traceback** as evidence. Repair only that root-cause family; do not redesign the addon or weaken tests/security to obtain PASS.
+

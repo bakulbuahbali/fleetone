@@ -41,3 +41,4 @@
         "views/workshop_menus.xml",
     ],
 }
+

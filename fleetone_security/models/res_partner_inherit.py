@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 # Copyright (C) FleetOne
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0.en.html)
@@ -397,3 +398,4 @@ class ResPartner(models.Model):
             "portal_allowed": self.fleetone_portal_access_allowed,
             "portal_required": self.fleetone_portal_access_required,
         }
+

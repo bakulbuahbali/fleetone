@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="view_fleetone_fuel_ticket_form_inherit_tire" model="ir.ui.view">
+    <field name="name">fleetone.fuel.ticket.form.inherit.fleetone.tire</field>
+    <field name="model">fleetone.fuel.ticket</field>
+    <field name="inherit_id" ref="fleetone_fuel.view_fleetone_fuel_ticket_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_view_fleetone_mounted_tires" type="object" class="oe_stat_button" icon="fa-circle-o" groups="fleetone_tire.group_fleetone_tire_viewer" invisible="fleetone_mounted_tire_count == 0">
+          <field name="fleetone_mounted_tire_count" widget="statinfo" string="Mounted Tires"/>
+        </button>
+      </xpath>
+    </field>
+  </record>
+</odoo>
+

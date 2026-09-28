@@ -96,3 +96,4 @@ class FleetOnePMCompletion(models.Model):
             raise UserError(_("The source document no longer exists or is outside your access scope."))
         record.check_access("read")
         return {"type": "ir.actions.act_window", "res_model": self.source_model, "res_id": record.id, "view_mode": "form"}
+

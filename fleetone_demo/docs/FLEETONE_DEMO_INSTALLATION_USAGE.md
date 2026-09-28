@@ -1,3 +1,5 @@
+
+
 # Installation & Usage Guide
 
 1. Install official FleetOne #1–#40 in dependency order.
@@ -8,10 +10,5 @@
 6. In FleetOne Settings explicitly enable Demo Generation; enable destructive actions only on a disposable/demo database when Reset/Rebuild is intended.
 7. Open the dedicated **FleetOne Demo** application (or **FleetOne Demo -> Demo Datasets**), create/open a Dataset, choose profile/reference date/seed, run Source Preflight, Generate, Validate.
 8. Use Reset Preview before Reset/Rebuild. Never use this addon against production data.
-
-
-
-
-
 
 

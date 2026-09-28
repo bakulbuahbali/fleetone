@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Company-level FleetOne Fluid policy."""
 
@@ -79,3 +80,4 @@ class ResCompanyFluid(models.Model):
                     raise ValidationError(_("Default Fluid Cost Code must belong to the company/shared scope."))
             if company.fleetone_fluid_stale_review_days < 0:
                 raise ValidationError(_("Pending Review Days cannot be negative."))
+

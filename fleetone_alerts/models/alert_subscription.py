@@ -83,3 +83,4 @@ class FleetOneAlertSubscription(models.Model):
     def action_open_user(self):
         self.ensure_one(); require_alert_viewer(self.env)
         return source_action("res.users", self.user_id.id, _("Subscribed User"))
+

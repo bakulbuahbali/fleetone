@@ -82,3 +82,4 @@ class FleetOneMaintenanceHistorySavedFilter(models.Model):
         action["domain"] = self._history_domain()
         action["name"] = _("Maintenance History - %s") % self.name
         return action
+

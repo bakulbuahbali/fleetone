@@ -112,3 +112,4 @@ class TestFleetOneMeterIntegrationSecurity(FleetOneMeterCase):
         self.assertTrue(history.meter_reading_id)
         self.assertEqual(history.meter_reading_id.source, "tracker")
         self.assertEqual(history.meter_reading_id.state, "draft")
+

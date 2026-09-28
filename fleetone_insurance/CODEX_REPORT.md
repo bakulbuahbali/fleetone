@@ -99,3 +99,4 @@ Source/static evidence is not a Windows Odoo runtime claim. A clean install,
 upgrade/idempotency run, security/role smoke, workflow smoke, cron execution,
 QWeb render and the prepared post-install tests still have to be executed in the
 user's actual Odoo 19 environment before `MOVE_READY` can be claimed.
+

@@ -18,3 +18,4 @@ from . import repair_order_inherit
 from . import tool_kit_inherit
 from . import tool_assignment_inherit
 from . import purchase_order_inherit
+

@@ -62,3 +62,4 @@ python3 scripts/validate_manifest.py
 
 Static PASS means only that the source package passed deterministic source
 gates. Real Windows Odoo 19 install/upgrade/test status remains separate.
+

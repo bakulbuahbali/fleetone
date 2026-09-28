@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 
 from odoo import _, api, fields, models
@@ -315,3 +314,4 @@ class HrEmployee(models.Model):
             "context": self._fleetone_prepare_document_context(),
             "target": "current",
         }
+

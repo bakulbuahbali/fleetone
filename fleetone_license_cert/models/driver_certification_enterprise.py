@@ -140,3 +140,4 @@ class FleetOneDriverCertificationEnterprise(models.Model):
         self._lc_internal().write({"result_status": "fail", "state": "suspended"})
         self._lc_post_lifecycle_message(_("Certification marked Failed and Suspended."))
         return True
+

@@ -1,0 +1,15 @@
+
+FLEETONE_DEMO_RUNTIME_L7_COMPLIANCE_OWNER_CLOSURE
+VERSION: 19.0.3.0.32
+OWNER_ADDON_REQUIRED: fleetone_reporting >= 19.0.2.0.3
+SOURCE_COMPATIBILITY_REQUIRES:
+- fleetone.reporting.run._assert_domain_sql_safe
+- fleetone.reporting.run._assert_order_sql_safe
+- fleetone.reporting.run._sort_live_date_records
+- fleetone.reporting.kpi._assert_kpi_domain_sql_safe
+- fleetone.reporting.kpi._count_live
+JOURNEY_CATALOG: 2026.09.21.MBM3
+JOURNEY_COUNT: 51
+DATASET_RESET_REQUIRED: NO
+DATASET_RECREATE_REQUIRED: NO
+WINDOWS_RUNTIME_19.0.3.0.32: NOT YET CLAIMED

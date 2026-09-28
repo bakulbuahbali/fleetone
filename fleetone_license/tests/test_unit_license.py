@@ -62,3 +62,4 @@ class TestFleetOneUnitLicense(FleetOneLicenseCommon):
     def test_10_unit_document_company_follows_vehicle(self):
         self.assertEqual(self.vehicle_license.company_id, self.vehicle.company_id)
         self.assertEqual(self.permit.company_id, self.vehicle.company_id)
+

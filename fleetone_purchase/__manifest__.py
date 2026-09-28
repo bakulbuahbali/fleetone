@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 {
     "name": "FleetOne Purchase",
@@ -45,3 +46,4 @@
         "demo/demo.xml",
     ],
 }
+

@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 from __future__ import annotations
 
@@ -10,7 +11,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "19.0.2.0.0"
+VERSION = "19.0.2.0.3"
 ORDER = [
     "fleetone_base", "fleetone_security", "fleetone_vendor", "fleetone_cost",
     "fleetone_vehicle", "fleetone_component", "fleetone_driver", "fleetone_license_cert",
@@ -352,6 +353,69 @@ def main():
     if "_logger.exception" not in run_text:
         fail("Unexpected Reporting execution failure is not fail-closed")
 
+    common_text = (ROOT / "models" / "common.py").read_text(encoding="utf-8-sig")
+    adapter_text = "\n".join(
+        (ROOT / "models" / name).read_text(encoding="utf-8-sig")
+        for name in ("report_adapters_assets.py", "report_adapters_operations.py", "report_adapters_governance.py")
+    )
+    if "def fleetone_driver_id(record, company=False):" not in common_text:
+        fail("Typed FleetOne Driver projection resolver is missing")
+    if 'm2o_id_if_model(record, ["driver_id", "fleetone_driver_id"], "fleetone.driver")' not in common_text:
+        fail("Direct FleetOne Driver comodel guard is missing")
+    if 'm2o_id_if_model(record, ["driver_id", "employee_id"], "hr.employee")' not in common_text:
+        fail("HR Employee -> FleetOne Driver bridge is missing")
+    if '[("employee_id", "=", employee_id)]' not in common_text:
+        fail("FleetOne Driver employee identity bridge is missing")
+    if "first_m2o_id(" in run_text or "first_m2o_id(" in adapter_text:
+        fail("Normalized Reporting FKs must not use untyped numeric M2O projection")
+    if 'getattr(vehicle_field, "comodel_name", None) == "fleet.vehicle"' not in run_text:
+        fail("Vehicle filter comodel guard is missing")
+    if 'driver_comodel == "fleetone.driver"' not in run_text or 'driver_comodel == "hr.employee"' not in run_text:
+        fail("Driver filter comodel bridge is missing")
+    if "def _assert_line_relation_targets(self, rows):" not in run_text:
+        fail("Reporting relation pre-insert target validation is missing")
+    if "def _assert_domain_sql_safe(self, model, domain):" not in run_text:
+        fail("Reporting SQL-domain searchability guard is missing")
+    if "def _assert_order_sql_safe(self, model, order):" not in run_text:
+        fail("Reporting SQL ORDER BY stored-field guard is missing")
+    if 'if not field.store and not getattr(field, "search", None):' not in run_text:
+        fail("Reporting SQL-domain guard must allow only stored/search-adapted fields")
+    if 'if not field.store:' not in method_source(ROOT / "models" / "report_run.py", "_assert_order_sql_safe"):
+        fail("Reporting SQL ORDER BY guard must reject live/non-stored fields")
+    operations_text = (ROOT / "models" / "report_adapters_operations.py").read_text(encoding="utf-8-sig")
+    if 'order="next_due_date, id"' in operations_text:
+        fail("PM Due adapter must not SQL-order by live/non-stored next_due_date")
+    if 'order="vehicle_id, service_level, repair_code, id"' not in operations_text:
+        fail("PM Due adapter stored deterministic order contract is missing")
+    if "def _sort_live_date_records(self, records, field_name):" not in run_text:
+        fail("Reporting bounded live/delegated date sort helper is missing")
+    if 'order="expiry_date, id"' in operations_text:
+        fail("Vehicle License adapter must not SQL-order by delegated/live expiry_date")
+    if 'order="unit_license_id, id"' not in operations_text:
+        fail("Vehicle License adapter stored child order contract is missing")
+    if 'self._sort_live_date_records(records, "expiry_date")' not in operations_text:
+        fail("Vehicle License adapter must sort delegated expiry_date after bounded search")
+    if '"fleetone.vehicle.license",\n            date_field="expiry_date",\n            order="unit_license_id, id",' not in operations_text:
+        fail("Vehicle License bounded expiry search contract is missing")
+    kpi_text = (ROOT / "models" / "kpi.py").read_text(encoding="utf-8-sig")
+    if "def _assert_kpi_domain_sql_safe(self, model, domain):" not in kpi_text:
+        fail("KPI SQL-domain searchability guard is missing")
+    if "def _count_live(self, model_name, company, predicate, domain=None):" not in kpi_text:
+        fail("KPI bounded live-evaluation helper is missing")
+    if 'lambda record: record.condition_state in {"warning", "replace", "critical", "unsafe"}' not in kpi_text:
+        fail("Tire attention KPI must evaluate live condition_state on bounded records")
+    if '_count("fleetone.tire", company, [("condition_state"' in kpi_text:
+        fail("Tire attention KPI must not send live condition_state to SQL")
+    if '"driver_id": "fleetone.driver"' not in run_text or '"vehicle_id": "fleet.vehicle"' not in run_text:
+        fail("Reporting normalized relation target model map is missing")
+    if 'target.company_id != self.company_id' not in run_text:
+        fail("Reporting normalized relation company-scope guard is missing")
+    execute_source = method_source(ROOT / "models" / "report_run.py", "action_execute")
+    if "with self.env.cr.savepoint():" not in execute_source:
+        fail("Reporting execution must isolate SQL/constraint failures in a savepoint")
+    if "record._assert_line_relation_targets(rows)" not in execute_source:
+        fail("Reporting execution must prevalidate normalized FK targets before line create")
+
     view_coverage = defaultdict(set)
     xml_ids = []
     object_buttons = 0
@@ -457,6 +521,15 @@ def main():
     print("ARBITRARY_DYNAMIC_REPORT_EXECUTION: FORBIDDEN/PASS")
     print("SOURCE_DRILLDOWN_PRESERVES_SOURCE_ACL: PASS")
     print("REPORT_RUN_CREATE_EVIDENCE_GUARD: PASS")
+    print("NORMALIZED_RELATION_COMODEL_SAFETY: PASS")
+    print("HR_EMPLOYEE_TO_FLEETONE_DRIVER_BRIDGE: PASS")
+    print("REPORT_RELATION_PREINSERT_TARGET_VALIDATION: PASS")
+    print("REPORT_EXECUTION_SAVEPOINT_RECOVERY: PASS")
+    print("REPORT_SOURCE_DOMAIN_SEARCHABILITY_GUARD: PASS")
+    print("REPORT_SOURCE_ORDER_STORED_FIELD_GUARD: PASS")
+    print("PM_DUE_NONSTORED_ORDER_CLOSURE: PASS")
+    print("KPI_DOMAIN_SEARCHABILITY_GUARD: PASS")
+    print("TIRE_KPI_BOUNDED_LIVE_EVALUATION: PASS")
     print("REPORT_CATALOG_LIFECYCLE_BACKEND_GUARD: PASS")
     print("REPORT_SCHEDULE_LIFECYCLE_BACKEND_GUARD: PASS")
     print("KPI_SNAPSHOT_IDEMPOTENCY_AND_IMMUTABILITY: PASS")
@@ -477,3 +550,4 @@ if __name__ == "__main__":
     except Fail as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         raise SystemExit(1)
+

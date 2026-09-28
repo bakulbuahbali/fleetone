@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, ValidationError
@@ -52,3 +53,4 @@ class FleetOneTireManufacturer(models.Model):
     def action_view_tires(self):
         self.ensure_one()
         return {"type": "ir.actions.act_window", "name": _("Tires"), "res_model": "fleetone.tire", "view_mode": "list,form", "domain": [("manufacturer_id", "=", self.id)]}
+

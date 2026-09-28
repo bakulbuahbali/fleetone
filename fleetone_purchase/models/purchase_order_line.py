@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetOne Part semantics on standard Odoo Purchase Order lines."""
 
@@ -269,3 +270,4 @@ class PurchaseOrderLine(models.Model):
             "res_id": seller.id,
             "view_mode": "form",
         }
+

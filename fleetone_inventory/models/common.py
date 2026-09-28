@@ -207,3 +207,4 @@ class FleetOneInventoryDocumentMixin(models.AbstractModel):
         return self.with_context(
             _fleetone_inventory_state_write_token=_STATE_WRITE_TOKEN
         ).write(values)
+

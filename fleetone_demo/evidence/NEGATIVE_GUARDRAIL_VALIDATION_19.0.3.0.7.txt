@@ -1,0 +1,110 @@
+
+
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+VERSION: 19.0.3.0.7
+LEGACY_NEGATIVE_BASELINE_FROM_19.0.3.0.6: 172/172 PASS
+LEGACY_DIRECTLY_AFFECTED_SLICES_RERUN: 21/21 PASS
+MODEL_BY_MODEL_NEGATIVE_FAILURE_CLASSES: 31/31 PASS
+N7_NEGATIVE_FAILURE_CLASSES: 5/5 PASS
+NEW_RETAINED_FOUNDATION_EMAIL_RECONCILIATION_FAILURE_CLASSES: 4/4 PASS
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+NOTE: 19.0.3.0.7 changes only the retained Foundation Company semantic-migration path plus shared Journey reconciliation metrics. The directly affected legacy mutation slices were re-run; the complete 172/172 legacy baseline remains the packaged 19.0.3.0.6 evidence.
+
+MODEL_BY_MODEL_NEGATIVE_DETAIL
+FLEETONE_DEMO_MODEL_BY_MODEL_NEGATIVE_GUARDRAIL
+JOURNEY_STATE_LOSS: PASS — FAIL: Journey state machine drift
+LEGACY_CLASSIFICATION_LOSS: PASS — FAIL: Legacy classification vocabulary drift
+QUICK_JOURNEY_LOSS: PASS — FAIL: 'quick.purchase'
+QUICK_54_CARDINALITY_DRIFT: PASS — FAIL: Quick supporting-master cardinality drift
+SHARED_ENGINE_GENERATE_BYPASS: PASS — FAIL: Legacy Generate API is not retired into shared Journey Engine
+EXECUTE_NEXT_LOSS: PASS — FAIL: Shared Journey Engine method missing: execute_next
+PENDING_FAIL_CLOSED_LOSS: PASS — FAIL: Both enterprise domain and L1-L8 reporting pending loops must fail closed
+L8_REPORTING_LOSS: PASS — FAIL: L1-L8 reporting sufficiency registry drift
+QUICK_GROUP_DISPATCH_LOSS: PASS — FAIL: Quick E4 bounded group dispatcher missing
+ENTERPRISE_STAGE_DISPATCH_LOSS: PASS — FAIL: Enterprise stage dispatcher missing
+CONTROL_CENTER_RECONCILE_LOSS: PASS — FAIL: Control Center actions missing: ['action_reconcile_existing_dataset']
+JOURNEY_SECURITY_RULE_LOSS: PASS — FAIL: Journey multi-company record rule missing
+JOURNEY_ENGINE_PREFLIGHT_LOSS: PASS — FAIL: Source Compatibility self-preflight does not include Journey Engine progression contract
+JOURNEY_DATASET_SCOPE_LOSS: PASS — FAIL: Journey Dataset company-scope helper missing
+JOURNEY_SCOPE_SUDO_BYPASS: PASS — FAIL: Journey Engine must not sudo-bypass Dataset company security
+POST_PASS_PROGRESS_PROPAGATION_LOSS: PASS — FAIL: PASS Journey must immediately propagate downstream PASS/READY/WAITING state
+CREATED_METRIC_ORDERING_LOSS: PASS — FAIL: Created/Reconciled metrics must be persisted before post-execution Journey validation
+JOURNEY_LOG_SELECTION_LOSS: PASS — FAIL: Generation Journal canonical Journey operation type missing
+JOURNEY_LOG_NORMALIZATION_LOSS: PASS — FAIL: Journey operation must journal canonical operation_type + journey-specific step
+ENTERPRISE_BASELINE_PREFLIGHT_LOSS: PASS — FAIL: Enterprise stages 20-80 source-compatibility closure missing
+ENTERPRISE_COMPUTED_PARTNER_WRITE_REINTRODUCED: PASS — FAIL: Enterprise partner producer must not direct-write computed fleetone_is_fleet_partner
+ENTERPRISE_COMPANY_SAFE_EMAIL_LOSS: PASS — FAIL: Unsafe demo email literal(s): demo_enterprise_profile.py:office@nusantara-logistics.example.invalid
+FOUNDATION_COMPANY_SAFE_EMAIL_LOSS: PASS — FAIL: Unsafe demo email literal(s): demo_foundation_service.py:office@nusantara-logistics.example.invalid
+ENTERPRISE_FOUNDATION_CONTEXT_LOSS: PASS — FAIL: Enterprise reusable Foundation adoption/reconciliation context missing
+ENTERPRISE_FOUNDATION_SAME_RPC_SCOPE_REFRESH_LOSS: PASS — FAIL: Enterprise Foundation binding must refresh caller Dataset scope in the same Generate Full RPC
+ENTERPRISE_FOUNDATION_OVERLAP_LOSS: PASS — FAIL: Enterprise reusable Foundation overlap mapping missing: FND-HERO-A
+ENTERPRISE_UNPROVEN_COMPANY_GUARD_LOSS: PASS — FAIL: Enterprise unproven Company collision must fail closed
+LEGACY_FOUNDATION_COMPANY_RECONCILIATION_LOSS: PASS — FAIL: Runtime-proven retained Foundation Company email migration contract missing
+LEGACY_FOUNDATION_COMPANY_EXACT_GUARD_LOSS: PASS — FAIL: Legacy Company email reconciliation must be exact-value gated and bounded
+RECONCILED_METRIC_PROPAGATION_LOSS: PASS — FAIL: Shared Journey Engine does not propagate bounded reconciliation counts
+RECONCILED_ADOPT_SEPARATION_LOSS: PASS — FAIL: Journey reconciled/adopted metric separation contract missing
+NEGATIVE_FAILURE_CLASSES: 31
+MODEL_BY_MODEL_NEGATIVE_GUARDRAIL: PASS
+
+N7_NEGATIVE_DETAIL
+N7_NEGATIVE_LEGACY_CONFIGURATION_PARENT: REJECTED/PASS
+N7_NEGATIVE_RECONCILER_LOSS: REJECTED/PASS
+N7_NEGATIVE_SECOND_ROOT_REINTRODUCED: REJECTED/PASS
+N7_NEGATIVE_LEGACY_RECOVERY_RETIREMENT_LOSS: REJECTED/PASS
+N7_NEGATIVE_MENU_ACTION_INTEGER_REFERENCE: REJECTED/PASS
+N7_NEGATIVE_GUARDRAIL_VALIDATION: PASS (5/5)
+
+AFFECTED_LEGACY_SLICES
+SLICE:1:4
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 1:4 of 172
+CORE247_DEPENDENCY: PASS — FAIL: Core247 dependency forbidden
+OFFICIAL_40_LOSS: PASS — FAIL: Manifest must consume all official FleetOne #1-#40
+SUPPLEMENTAL_HARD_DEPENDENCY: PASS — FAIL: Supplemental maintenance recall must remain optional
+NEGATIVE_FAILURE_CLASSES_SLICE: 3
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+SLICE:10:16
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 10:16 of 172
+FOUNDATION_BOOTSTRAP_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_foundation_service.py :: def bootstrap_for_quick
+FOUNDATION_BINDING_LOSS: PASS — FAIL: Frozen/final contract missing: models/demo_foundation_service.py :: def assert_dataset_binding
+FOUNDATION_STOCK_WAREHOUSE_BOOTSTRAP_LOSS: PASS — FAIL: Reusable Foundation Stock warehouse bootstrap contract missing
+FOUNDATION_STOCK_WAREHOUSE_OWNER_API_LOSS: PASS — FAIL: Foundation must create Stock warehouse through standard owner API
+FOUNDATION_STOCK_WAREHOUSE_ANCHOR_LOSS: PASS — FAIL: Reusable Foundation Stock warehouse anchor missing
+FOUNDATION_STOCK_WAREHOUSE_VALIDATION_LOSS: PASS — FAIL: Foundation Stock warehouse validation contract missing
+NEGATIVE_FAILURE_CLASSES_SLICE: 6
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+SLICE:42:47
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 42:47 of 172
+QUICK_FUEL_COMPANY_METER_POLICY_DRIFT: PASS — FAIL: Reusable Quick Foundation must explicitly disable the Demo Company Fuel meter requirement
+SOURCE_COMPAT_FUEL_COMPANY_POLICY_FIELD_LOSS: PASS — FAIL: Source Compatibility must preflight the Demo Company Fuel meter-policy field
+SOURCE_COMPAT_FUEL_EXTERNAL_VENDOR_SELECTION_LOSS: PASS — FAIL: Source Compatibility must verify external_vendor remains a valid Fuel Ticket source_kind
+QUICK_FLUID_TYPE_METER_POLICY_DRIFT: PASS — FAIL: Quick Fluid Type must explicitly use the external/no-meter smoke contract
+QUICK_FLUID_COMPANY_METER_POLICY_DRIFT: PASS — FAIL: Reusable Quick Foundation must explicitly disable the Demo Company Fluid meter requirement
+NEGATIVE_FAILURE_CLASSES_SLICE: 5
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+SLICE:96:97
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 96:97 of 172
+DEMO_APPLICATION_ENTRY_LOSS: PASS — FAIL: fleetone_demo must be an explicit dedicated Odoo application/control-plane entry
+NEGATIVE_FAILURE_CLASSES_SLICE: 1
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+SLICE:120:121
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 120:121 of 172
+ENTERPRISE_COMPANY_SCOPE_PROPAGATION_LOSS: PASS — FAIL: Enterprise profile must continue company-bound generation in controlled Demo-company scope
+NEGATIVE_FAILURE_CLASSES_SLICE: 1
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+SLICE:156:161
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 156:161 of 172
+QUICK_WORKSHOP_FOUNDATION_ANCHOR_LOSS: PASS — FAIL: Quick Workshop reusable Foundation anchor contract missing
+QUICK_WORKSHOP_LOCATION_OWNED_REINTRODUCED: PASS — FAIL: Quick Workshop Site must consume the reusable Foundation Workshop Location
+QUICK_WORKSHOP_RESET_ADAPTER_REINTRODUCED: PASS — FAIL: Non-deletable FleetOne Location must not have a Quick direct-unlink adapter
+QUICK_WORKSHOP_ACCEPTANCE_SLOT_REINTRODUCED: PASS — FAIL: Non-deletable FleetOne Location must not be reintroduced into the Quick owned acceptance map
+V29_WORKSHOP_REGISTRY_MIGRATION_LOSS: PASS — FAIL: v29 Workshop ownership-truth migration contract missing
+NEGATIVE_FAILURE_CLASSES_SLICE: 5
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+
+

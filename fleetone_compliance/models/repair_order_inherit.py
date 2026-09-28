@@ -20,3 +20,4 @@ class FleetOneRepairOrder(models.Model):
         self.ensure_one()
         require_compliance_officer(self.env)
         return {'type': 'ir.actions.act_window', 'name': _('Report Compliance Incident'), 'res_model': 'fleetone.compliance.incident', 'view_mode': 'form', 'target': 'current', 'context': {'default_company_id': self.company_id.id, 'default_repair_order_id': self.id, 'default_vehicle_id': self.vehicle_id.id if self.vehicle_id else False, 'default_title': _('Repair compliance incident — %s') % self.display_name}}
+

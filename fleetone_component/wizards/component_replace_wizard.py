@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 from odoo import fields, models, _
@@ -36,3 +37,4 @@ class FleetOneComponentReplaceWizard(models.TransientModel):
             self.note,
         )
         return {"type": "ir.actions.act_window_close"}
+

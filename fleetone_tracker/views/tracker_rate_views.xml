@@ -119,3 +119,4 @@
         <field name="search_view_id" ref="view_fleetone_tracker_rate_search"/>
     </record>
 </odoo>
+

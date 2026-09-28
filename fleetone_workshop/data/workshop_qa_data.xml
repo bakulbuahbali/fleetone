@@ -6,3 +6,4 @@
   <record id="qa_item_function_test" model="fleetone.workshop.qa.item"><field name="sequence">40</field><field name="code">FUNC</field><field name="name">Functional Test</field><field name="mandatory">True</field><field name="allow_na">True</field><field name="instructions">Perform an appropriate functional or road test where applicable.</field></record>
   <record id="qa_item_housekeeping" model="fleetone.workshop.qa.item"><field name="sequence">50</field><field name="code">CLEAN</field><field name="name">Unit / Bay Housekeeping</field><field name="mandatory">False</field><field name="allow_na">True</field><field name="instructions">Confirm the unit and work area are left in an acceptable condition.</field></record>
 </data></odoo>
+

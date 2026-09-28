@@ -1,6 +1,8 @@
+
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 import sys
@@ -93,10 +95,32 @@ cases = [
     ('REPORT_LIFECYCLE_BACKEND_GUARD_LOSS', lambda d: replace(d / 'models' / 'report_catalog.py', 'Report lifecycle can only be changed through the governed lifecycle actions.', 'Report lifecycle backend guard removed.')),
     ('SCHEDULE_LIFECYCLE_BACKEND_GUARD_LOSS', lambda d: replace(d / 'models' / 'report_schedule.py', 'Schedule lifecycle/evidence fields can only be changed through governed actions.', 'Schedule lifecycle guard removed.')),
     ('RUN_CREATE_EVIDENCE_GUARD_LOSS', lambda d: replace(d / 'models' / 'report_run.py', 'Reporting execution evidence cannot be supplied during ordinary record creation.', 'Reporting create evidence guard removed.')),
+    ('RELATION_TYPED_DRIVER_RESOLVER_LOSS', lambda d: replace(d / 'models' / 'common.py', 'def fleetone_driver_id(record, company=False):', 'def fleetone_driver_id_removed(record, company=False):')),
+    ('RELATION_HR_EMPLOYEE_BRIDGE_LOSS', lambda d: replace(d / 'models' / 'common.py', 'm2o_id_if_model(record, ["driver_id", "employee_id"], "hr.employee")', 'False')),
+    ('RELATION_UNTYPED_M2O_REINTRODUCED', lambda d: replace(d / 'models' / 'report_run.py', 'vehicle_id = vehicle_id or fleet_vehicle_id(record)', 'vehicle_id = vehicle_id or first_m2o_id(record, ["vehicle_id"])')),
+    ('SOURCE_FILTER_COMODEL_GUARD_LOSS', lambda d: replace(d / 'models' / 'report_run.py', 'driver_comodel == "hr.employee"', 'driver_comodel == "removed.hr.employee"')),
+    ('RELATION_COMPANY_SCOPE_GUARD_LOSS', lambda d: replace(d / 'models' / 'report_run.py', 'target.company_id != self.company_id', 'False')),
+ ('RELATION_PREINSERT_VALIDATION_LOSS', lambda d: replace(d / 'models' / 'report_run.py', 'record._assert_line_relation_targets(rows)', '# relation validation removed')),
+    ('REPORT_EXECUTION_SAVEPOINT_LOSS', lambda d: replace(d / 'models' / 'report_run.py', 'with self.env.cr.savepoint():', 'if True:')),
+    ('REPORT_DOMAIN_SEARCHABILITY_GUARD_LOSS', lambda d: replace(d / 'models' / 'report_run.py', 'def _assert_domain_sql_safe(self, model, domain):', 'def _assert_domain_sql_safe_removed(self, model, domain):')),
+    ('REPORT_ORDER_SEARCHABILITY_GUARD_LOSS', lambda d: replace(d / 'models' / 'report_run.py', 'def _assert_order_sql_safe(self, model, order):', 'def _assert_order_sql_safe_removed(self, model, order):')),
+    ('PM_DUE_NONSTORED_ORDER_REINTRODUCED', lambda d: replace(d / 'models' / 'report_adapters_operations.py', 'order="vehicle_id, service_level, repair_code, id"', 'order="next_due_date, id"')),
+    ('REPORT_LIVE_DATE_SORT_HELPER_LOSS', lambda d: replace(d / 'models' / 'report_run.py', 'def _sort_live_date_records(self, records, field_name):', 'def _sort_live_date_records_removed(self, records, field_name):')),
+    ('VEHICLE_LICENSE_NONSTORED_ORDER_REINTRODUCED', lambda d: replace(d / 'models' / 'report_adapters_operations.py', 'order="unit_license_id, id"', 'order="expiry_date, id"')),
+    ('VEHICLE_LICENSE_LIVE_SORT_LOSS', lambda d: replace(d / 'models' / 'report_adapters_operations.py', 'records = self._sort_live_date_records(records, "expiry_date")', '# delegated expiry live sort removed')),
+    ('VEHICLE_LICENSE_EXPIRY_PERIOD_LOSS', lambda d: replace(d / 'models' / 'report_adapters_operations.py', 'date_field="expiry_date",', 'date_field=False,')),
+    ('KPI_DOMAIN_SEARCHABILITY_GUARD_LOSS', lambda d: replace(d / 'models' / 'kpi.py', 'def _assert_kpi_domain_sql_safe(self, model, domain):', 'def _assert_kpi_domain_sql_safe_removed(self, model, domain):')),
+    ('TIRE_KPI_LIVE_EVALUATION_LOSS', lambda d: replace(d / 'models' / 'kpi.py', 'count = self._count_live(\n                "fleetone.tire",\n                company,\n                lambda record: record.condition_state in {"warning", "replace", "critical", "unsafe"},\n            )', 'count = self._count("fleetone.tire", company, [("condition_state", "in", ["warning", "replace", "critical", "unsafe"])])')),
 ]
 
+start = int(os.environ.get('FLEETONE_REPORTING_NEGATIVE_START', '0'))
+end = int(os.environ.get('FLEETONE_REPORTING_NEGATIVE_END', str(len(cases))))
+start = max(0, min(start, len(cases)))
+end = max(start, min(end, len(cases)))
 print('FLEETONE_REPORTING_NEGATIVE_GUARDRAIL_VALIDATION')
-for name, mutate in cases:
+print(f'NEGATIVE_SLICE: {start}:{end} of {len(cases)}')
+for name, mutate in cases[start:end]:
     run_case(name, mutate)
-print(f'NEGATIVE_FAILURE_CLASSES: {len(cases)}')
+print(f'NEGATIVE_FAILURE_CLASSES_SLICE: {end-start}')
 print('NEGATIVE_GUARDRAIL_VALIDATION: PASS')
+

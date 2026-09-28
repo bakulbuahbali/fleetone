@@ -20,3 +20,4 @@ class ResConfigSettings(models.TransientModel):
         config_parameter="fleetone_license_cert.schedule_activities",
         default=True,
     )
+

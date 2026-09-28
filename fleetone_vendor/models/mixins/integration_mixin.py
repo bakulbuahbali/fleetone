@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 import json
 import hashlib
@@ -311,3 +312,4 @@ class FleetOneIntegrationMixin(models.AbstractModel):
             }
         )
         return True
+

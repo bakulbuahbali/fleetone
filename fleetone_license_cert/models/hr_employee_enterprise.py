@@ -57,3 +57,4 @@ class HrEmployeeLicenseCertEnterprise(models.Model):
             context["default_driver_id"] = self.fleetone_driver_id.id
         action["context"] = context
         return action
+

@@ -16,3 +16,4 @@ from . import hr_employee_inherit
 from . import hr_employee_enterprise
 from . import res_partner_inherit
 from . import res_config_settings
+

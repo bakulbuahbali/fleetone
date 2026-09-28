@@ -68,3 +68,4 @@ The corrected addon preserves the meaningful identity/summary, keeps compatibili
 - post-install backfill in bounded 250-record batches for pre-existing Repair Orders
 - six-hour bounded reconciliation cron for missing and recently changed Repair/Workshop evidence
 - synchronous source hooks on Repair header, Job, Labor, Part, Workshop Order, Assignment, Time Entry, and QA changes
+

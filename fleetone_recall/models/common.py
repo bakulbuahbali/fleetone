@@ -25,3 +25,4 @@ def require_recall_manager(env):
 
 def is_internal_recall_operation(env):
     return env.context.get("_fleetone_recall_internal_token") is _RECALL_INTERNAL_TOKEN
+

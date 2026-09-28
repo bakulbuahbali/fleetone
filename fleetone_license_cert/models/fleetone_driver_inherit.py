@@ -249,3 +249,4 @@ class FleetOneDriver(models.Model):
 
     def action_view_driver_training(self):
         return self._license_cert_action("fleetone.driver.training", _("Driver Training"))
+

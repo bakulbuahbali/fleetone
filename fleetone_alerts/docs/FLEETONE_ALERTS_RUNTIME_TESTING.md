@@ -18,3 +18,4 @@ If runtime fails, consume the earliest exact traceback and fix only the proven
 Alerts-owned root-cause family. Preserve all previous architecture/security/preservation
 gates. Codex, if used, is limited to two bounded correction cycles per failure family.
 Do not patch predecessor addons or Odoo core without direct source/runtime evidence.
+

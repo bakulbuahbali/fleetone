@@ -30,3 +30,4 @@
 | Windows Odoo activation | SOURCE_READY_FOR_RUNTIME | WINDOWS_ODOO_INSTALL_VALIDATED: NO |
 | Upgrade/idempotence | PREPARED | NOT RUN |
 | Production/Frozen/Move-ready | NOT CLAIMED | NOT CLAIMED |
+

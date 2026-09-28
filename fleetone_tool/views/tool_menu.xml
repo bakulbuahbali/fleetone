@@ -2,8 +2,8 @@
 <odoo>
     <!-- #31 lives beneath #30 Tool Inventory so operators see one coherent Tool workspace. -->
     <menuitem id="menu_tool_custody_root"
-              name="Tool Custody"
-              parent="fleetone_tool_inventory.menu_tool_inventory_root"
+              name="Tools"
+              parent="fleetone_base.menu_fleetone_domain_tools"
               sequence="20"
               groups="fleetone_tool.group_fleetone_tool_viewer"/>
 

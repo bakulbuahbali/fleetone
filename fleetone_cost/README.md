@@ -7,3 +7,4 @@ Authoritative source is the current active FleetOne export; every basename start
 Enterprise UI includes professional Cost Code/Dimension/Tag masters, Service and Contract cost screens, Cost Analytics list/form/search/pivot/graph, Cost Code smart buttons, Source Records smart button, Generate Internal Reference, explicit Large Cost Alert, Recompute, Lock/Unlock, and a manual recompute wizard. Native Odoo Fleet statusbars are reused. No fake One2many child model was invented merely to add a row button.
 
 Runtime status is separate: this source must still be installed/upgraded on Windows Odoo 19.
+

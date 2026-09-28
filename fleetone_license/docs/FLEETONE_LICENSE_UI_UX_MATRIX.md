@@ -14,3 +14,4 @@
 | `res.config.settings` | N/A | inherited settings app | N/A | operational settings + administration buttons |
 
 Search domains only use stored or SQL-view columns.
+

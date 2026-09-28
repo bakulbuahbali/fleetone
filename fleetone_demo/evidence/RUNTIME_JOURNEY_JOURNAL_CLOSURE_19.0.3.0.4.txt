@@ -1,0 +1,34 @@
+
+
+FLEETONE_DEMO_RUNTIME_JOURNEY_JOURNAL_CLOSURE
+VERSION: 19.0.3.0.4
+CATALOG: 2026.09.21.MBM2
+
+USER_RUNTIME_EVIDENCE — 2026-09-21
+- Quick Validate Dataset: all visible validation results PASS.
+- Quick Generate Full idempotency path: all 15 active journeys validated PASS through the shared execution engine.
+- Full Enterprise Source Compatibility: PASS.
+- Full Enterprise Reconcile Existing Dataset: 2/51 PASS; Demo Company READY.
+- Full Enterprise Execute Current: FAILED before Demo Company payload with:
+  Wrong value for fleetone.demo.generation.log.operation_type: 'journey:enterprise.company'
+
+ROOT CONTRACT FAMILY
+Generation Journal operation_type is a finite Selection, while Model-by-Model execution
+uses dynamic journey identities. The runtime had incorrectly written the dynamic identity
+directly into the Selection before entering the payload savepoint.
+
+19.0.3.0.4 CLOSURE
+- Canonical Generation Journal operation_type adds: journey.
+- Dynamic journey:<key> remains the exact Dataset execution identity.
+- Generation Journal stores operation_type=journey and step=JOURNEY/<key>.
+- Failure evidence uses the same exact JOURNEY/<key> step.
+- Empty/unsupported operation identities fail closed.
+- Full/Sales/Training stages 20-80 now have a profile-scoped source preflight covering
+  consumed models, fields, relations, selections and canonical XML IDs.
+- Enterprise partner generation no longer direct-writes the computed
+  res.partner.fleetone_is_fleet_partner field; source role flags remain authoritative.
+- Journey catalog remains 2026.09.21.MBM2 so existing 2/51 Full progress is preserved.
+
+WINDOWS_ODOO_RUNTIME_FOR_19.0.3.0.4: NOT_RUN
+
+

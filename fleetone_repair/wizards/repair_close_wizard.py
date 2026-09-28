@@ -29,3 +29,4 @@ class FleetOneRepairCloseWizard(models.TransientModel):
             raise ValidationError(_("Meter values cannot be negative."))
         self.repair_order_id._close_from_wizard(self)
         return {"type":"ir.actions.act_window_close"}
+

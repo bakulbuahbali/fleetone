@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 """Deterministic source/static guard for FleetOne Transfer #16.
 
@@ -185,3 +186,4 @@ print("LATER_ADDON_DEPENDENCY_GATE: PASS")
 print("SOURCE_STATIC_VALIDATION: PASS")
 print("RUNTIME_EXECUTED: NO")
 print("SOURCE_READY_FOR_WINDOWS_INSTALL_TEST: YES")
+

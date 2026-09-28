@@ -1,3 +1,4 @@
+
 # FleetOne Tire — UI/UX Matrix Per Model
 
 | Model / extension | Form | List | Search | Other | Enterprise actions |
@@ -18,3 +19,4 @@
 | Move/Scrap/Purchase/Bulk Inspection wizards | modal | n/a | n/a | One2many bulk lines | explicit confirm/cancel; context-sensitive warnings |
 
 All eight independently browsed Tire persistent models have dedicated Odoo 19 Search and List views. Simple master codes do not receive decorative fake statusbars because they do not have a real workflow.
+

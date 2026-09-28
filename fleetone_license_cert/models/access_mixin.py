@@ -40,3 +40,4 @@ class FleetOneLicenseCertAccessMixin(models.AbstractModel):
     def _lc_internal(self):
         """Return this recordset with the module-private lifecycle capability."""
         return self.with_context(**{_LIFECYCLE_CONTEXT_KEY: _LIFECYCLE_TOKEN})
+

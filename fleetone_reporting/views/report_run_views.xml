@@ -122,3 +122,4 @@
     <field name="view_mode">list,form,pivot,graph</field><field name="search_view_id" ref="view_reporting_run_search"/>
   </record>
 </odoo>
+

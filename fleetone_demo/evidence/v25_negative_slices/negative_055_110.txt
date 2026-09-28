@@ -1,0 +1,63 @@
+
+
+FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
+NEGATIVE_SLICE: 55:110 of 201
+QUICK_SUPPLIES_FALLBACK_SEARCH_LOSS: PASS — FAIL: Quick Supplies resolver must provide active Inventory/Loss fallback search
+SOURCE_COMPAT_SUPPLIES_LOCATION_FIELD_LOSS: PASS — FAIL: Source Compatibility must preflight Stock Location semantic fields for Quick Supplies
+SOURCE_COMPAT_SUPPLIES_COMPANY_FIELD_LOSS: PASS — FAIL: Source Compatibility must preflight FleetOne Supplies company consumption-location field
+SOURCE_COMPAT_SUPPLIES_OPTIONAL_XMLID_HARD_GATE_REINTRODUCED: PASS — FAIL: Source Compatibility must not hard-require optional stock.stock_location_inventory
+QUICK_PURCHASE_LEGACY_UOM_FIELD_REINTRODUCED: PASS — FAIL: Quick Purchase line must use Odoo 19 purchase.order.line.product_uom_id
+QUICK_TIRE_MUTABLE_SEQUENCE_REINTRODUCED: PASS — FAIL: Quick Tire payload must not depend on mutable fleetone.tire.code sequence
+QUICK_FUEL_DETERMINISTIC_IDENTITY_LOSS: PASS — FAIL: Quick Fuel Ticket must provide deterministic identity and avoid mutable production sequence dependency
+E4_BUCKET_FIELD_CLOSURE_LOSS: PASS — FAIL: E4 complete Quick bucket model/field closure contract missing
+E4_DETERMINISTIC_IDENTITY_GATE_LOSS: PASS — FAIL: E4 deterministic identity contract missing
+E4_UNKNOWN_FIELD_GATE_LOSS: PASS — FAIL: E4 must reject unknown Quick payload fields before record creation
+SOURCE_COMPAT_QUICK_CLOSURE_LOSS: PASS — FAIL: Source Compatibility must consume the complete E4 Quick source-contract closure
+SOURCE_COMPAT_PURCHASE_UOM_FIELD_LOSS: PASS — FAIL: Source Compatibility must preflight exact Odoo 19 Purchase Order Line field contract
+QUICK_USER_RELATION_SEMANTIC_MAP_LOSS: PASS — FAIL: Quick user relationship semantic contract map missing
+QUICK_USER_IMPLIED_ROLE_CHECK_LOSS: PASS — FAIL: Quick user role semantics must honor implied Odoo groups
+QUICK_PM_HIDDEN_RESPONSIBLE_DEFAULT_REINTRODUCED: PASS — FAIL: Quick PM must explicitly disable hidden responsible-user default dependence
+SOURCE_COMPAT_READY_OWNERSHIP_LOSS: PASS — FAIL: Source Compatibility must not mutate Dataset lifecycle/readiness state; Ready is owned by Validate Dataset
+SOURCE_COMPAT_TICKLER_ROLE_VERSION_GATE_LOSS: PASS — FAIL: Source Compatibility must require Tickler 19.0.2.0.3 owner-delete ACL closure
+QUICK_PROTECTED_CHILD_RELATION_CLOSURE_LOSS: PASS — FAIL: Quick protected-child relation family must remain exact 6/6
+QUICK_PROTECTED_CHILD_SOURCE_PREFLIGHT_LOSS: PASS — FAIL: Protected-child source/ACL contract missing or not narrow
+QUICK_RESET_PARENT_UNLINK_ACCESS_PREFLIGHT_LOSS: PASS — FAIL: Fixed-adapter current-user unlink access probes missing
+QUICK_TICKLER_CHILD_UNLINK_ACCESS_PREFLIGHT_LOSS: PASS — FAIL: Tickler owner explicit child ORM-unlink ACL preflight missing
+SOURCE_COMPAT_PROTECTED_CHILD_DELETE_ACCESS_CLOSURE_LOSS: PASS — FAIL: Source Compatibility must consume the full protected-child source/ACL closure
+DETERMINISTIC_IDENTITY_SERVICE_IMPORT_LOSS: PASS — FAIL: Model modules not imported by models/__init__.py: ['demo_deterministic_identity']
+DETERMINISTIC_IDENTITY_SERVICE_MODEL_LOSS: PASS — FAIL: fleetone.demo.deterministic.identity AbstractModel contract missing
+QUICK_TRANSFER_DETERMINISTIC_IDENTITY_LOSS: PASS — FAIL: Quick Inventory Transfer must provide deterministic identity and avoid mutable production sequence dependency
+QUICK_SUPPLIES_DETERMINISTIC_IDENTITY_LOSS: PASS — FAIL: Quick Supplies Transaction must provide deterministic identity and avoid mutable production sequence dependency
+QUICK_PURCHASE_ORDER_DETERMINISTIC_IDENTITY_LOSS: PASS — FAIL: Quick Purchase Order must provide deterministic identity and avoid mutable production sequence dependency
+QUICK_DETERMINISTIC_EXACT_VALUE_DRIFT: PASS — FAIL: Quick deterministic identity exact 11-bucket contract drift
+QUICK_INHERITED_SEQUENCE_HOOK_CONTRACT_DRIFT: PASS — FAIL: Transfer/Supplies inherited Inventory-document sequence-hook contract drift
+E4_DETERMINISTIC_EXACT_GATE_LOSS: PASS — FAIL: E4 must run the exact deterministic identity gate before owner creation
+SOURCE_COMPAT_DETERMINISTIC_IDENTITY_SERVICE_LOSS: PASS — FAIL: Source Compatibility internal deterministic/acceptance service closure missing
+ODOO19_TREE: PASS — FAIL: mismatched tag: line 35, column 8
+ODOO19_RES_GROUP_CATEGORY_ID: PASS — FAIL: Odoo19 res.groups category_id forbidden: group_demo_viewer
+PREDECESSOR_ROLE_ESCALATION: PASS — FAIL: Phase22 forbids Demo Manager predecessor-role escalation: fleetone_tool.group_fleetone_tool_manager
+GENERATION_LATCH_LOSS: PASS — FAIL: Safety parameter missing: fleetone_demo.allow_generation
+DESTRUCTIVE_LATCH_LOSS: PASS — FAIL: Safety parameter missing: fleetone_demo.allow_destructive_actions
+ODOO19_IR_UI_MENU_LEGACY_GROUPS_ID: PASS — FAIL: Odoo 19 ir.ui.menu invalid groups_id field: views/demo_menu.xml#menu_fleetone_demo
+ODOO19_IR_UI_MENU_RUNTIME_TEST_FIELD_DRIFT: PASS — FAIL: Prepared Odoo menu runtime test must use ir.ui.menu.group_ids
+DEMO_MENU_SYSTEM_DISCOVERABILITY_LOSS: PASS — FAIL: FleetOne Demo root must be discoverable by System Administrator and Demo Viewer
+DEMO_MENU_ANCESTOR_INDEPENDENCE_LOSS: PASS — FAIL: FleetOne Demo root must be deterministically attached to canonical Administration & Integration
+DEMO_MENU_ROOT_ACTION_LOSS: PASS — FAIL: FleetOne Demo root must open the Demo Datasets Control Center
+DEMO_APPLICATION_ENTRY_LOSS: PASS — FAIL: fleetone_demo must be an explicit dedicated Odoo application/control-plane entry
+QUICK_RESET_ACTION_LOSS: PASS — FAIL: Dataset Reset action method missing
+QUICK_WORKFLOW_LABEL_LOSS: PASS — FAIL: Model-by-Model Control Center label missing: Reset Dataset
+DESTRUCTIVE_UI_AUTHORITY_BROADENED: PASS — FAIL: Reset Preview must remain explicit Demo Manager-only UI authority
+FLEETONE_SETTINGS_CANONICAL_APP_ANCHOR_LOSS: PASS — FAIL: Demo Safety must be inserted inside canonical FleetOne Settings app
+DEMO_SETTINGS_SIBLING_APP_REINTRODUCED: PASS — FAIL: Sibling Demo Dataset Settings app is forbidden; use canonical FleetOne app
+DEMO_SAFETY_SYSTEM_ADMIN_SCOPE_LOSS: PASS — FAIL: Demo Safety Settings block must remain System Administrator-only
+GENERATION_LATCH_UI_FIELD_LOSS: PASS — FAIL: Demo Safety UI must expose both generation and destructive safety latches
+GENERATION_LATCH_EXPLICIT_WRITEBACK_LOSS: PASS — FAIL: Settings must explicitly persist the Demo Generation latch
+GENERATION_LATCH_READBACK_VERIFY_LOSS: PASS — FAIL: Settings must verify Demo Generation latch backend readback
+DEMO_SAFETY_BACKEND_READBACK_METHOD_LOSS: PASS — FAIL: Demo safety backend readback methods missing
+SOURCE_COMPAT_EMPTY_FAILED_RECOVERY_LOSS: PASS — FAIL: Source Compatibility must not mutate Dataset lifecycle/readiness state; Ready is owned by Validate Dataset
+PERMANENT_BANNER_CLARITY_LOSS: PASS — FAIL: Permanent safety banner must be explicitly distinguished from live failure status
+DEMO_CLOCK_IMPORT_LOSS: PASS — FAIL: Model modules not imported by models/__init__.py: ['demo_clock']
+NEGATIVE_FAILURE_CLASSES_SLICE: 55
+NEGATIVE_GUARDRAIL_VALIDATION: PASS
+
+

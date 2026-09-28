@@ -31,3 +31,4 @@ When `fleetone_license` is rebuilt:
 ## Static evidence
 
 `scripts/license_type_handoff_from_addon_9.json` is generated from the active old addon #9 source and is checked by the final source validator.
+

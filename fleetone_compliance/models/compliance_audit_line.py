@@ -131,3 +131,4 @@ class FleetOneComplianceAuditLine(models.Model):
         if not self.violation_id:
             return False
         return {'type': 'ir.actions.act_window', 'name': _('Compliance Finding'), 'res_model': 'fleetone.compliance.violation', 'res_id': self.violation_id.id, 'view_mode': 'form', 'target': 'current'}
+

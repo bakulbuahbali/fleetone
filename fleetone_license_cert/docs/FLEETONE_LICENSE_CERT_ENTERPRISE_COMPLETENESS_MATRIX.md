@@ -33,3 +33,4 @@
 ## Runtime repair status — 2026-08-14
 
 Real Windows Odoo 19 install evidence exposed an unsearchable non-stored computed Driver compliance field in the inherited search view. Version `19.0.2.0.1` adds explicit ORM search methods for the aggregate compliance Selection and downstream operational-compliance Boolean. Source/static validation is PASS after the repair; Windows install/upgrade remains PENDING until the user retests this package.
+

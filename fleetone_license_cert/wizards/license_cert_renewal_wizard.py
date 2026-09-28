@@ -58,3 +58,4 @@ class FleetOneLicenseCertRenewalWizard(models.TransientModel):
             reason=self.reason.strip(),
         )
         return {"type": "ir.actions.act_window_close"}
+

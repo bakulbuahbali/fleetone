@@ -21,3 +21,4 @@
 | Repair part consumption | DEFER_WITH_CONTRACT | #22 `fleetone_repair`. |
 
 `fleet.vehicle` remains the sole Unit master. `fleetone.vehicle.master` is never recreated.
+

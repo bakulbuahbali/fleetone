@@ -51,3 +51,4 @@ class TestFleetOneCostAnalytics(TransactionCase):
             Analytics._vendor_field(self.env["fleet.vehicle.log.contract"]),
             "insurer_id",
         )
+

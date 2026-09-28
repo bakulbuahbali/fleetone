@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 # Copyright (C) FleetOne
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0.en.html)
@@ -456,3 +457,4 @@ class FleetVehicleLogContract(models.Model):
                 )
 
         return res
+

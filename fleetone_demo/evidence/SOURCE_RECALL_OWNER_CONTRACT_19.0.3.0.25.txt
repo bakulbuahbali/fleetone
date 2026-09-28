@@ -1,0 +1,29 @@
+
+
+FLEETONE_DEMO_SOURCE_RECALL_OWNER_CONTRACT
+VERSION: 19.0.3.0.25
+AUTHORITATIVE_COMPOSITE: fleetone(20260924-105140).md
+COMPOSITE_SHA256: 1340bde2c39962ea0501324c92121e942dfeee2ba17767946e8a6e6efd93db6b
+
+PROVEN OWNER CONTRACT:
+fleetone_pm/models/pm_repair_code.py
+  _name = "fleetone.pm.repair.code"
+
+fleetone_recall/models/recall_campaign.py
+  repair_code_id = fields.Many2one(
+      "fleetone.pm.repair.code",
+      ...
+  )
+
+fleetone_demo/models/demo_master_generator_phase24b.py
+  ("QUICK/MASTER/PM-REPAIR-CODE", "fleetone.pm.repair.code", "quick.pm.repair.code")
+
+V25 SOURCE COMPATIBILITY:
+  ("fleetone.recall.campaign","repair_code_id"):"fleetone.pm.repair.code"
+  action_type must include "repair_order"
+
+CONCLUSION:
+The prior Demo request for fleetone.repair.code was implementation drift.
+Canonical PM/Repair/Recall work-code owner is fleetone.pm.repair.code.
+
+

@@ -36,3 +36,4 @@ class ResConfigSettings(models.TransientModel):
             "type": "success",
             "sticky": False,
         }}
+

@@ -1,3 +1,4 @@
+
 # FleetOne Supplies — Security Contract
 
 FleetOne Supplies owns a dedicated privilege and role hierarchy so that possession of generic Inventory rights does not automatically authorize employee supplies issues.
@@ -12,3 +13,4 @@ Multi-company rules restrict `fleetone.supplies.tx` and `.line` to `company_ids`
 Backend protections reject direct RPC/import mutation of workflow state, document sequence, posting audit, Stock links and line posting evidence. Stock Picking/Move links require an in-process module-private object capability; the object cannot be serialized by normal RPC callers. Posted Inventory Transaction rows are immutable in `fleetone_inventory`.
 
 No production Supplies model uses broad `sudo()`. No public controller is shipped. UI `groups`, `readonly` and `invisible` attributes improve usability but never replace ACL, record-rule or backend action authorization.
+

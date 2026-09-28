@@ -39,3 +39,4 @@ authority at the backend.
 No arbitrary `safe_eval`, Python expression, model name, textual domain or server-action
 payload is accepted from Alert Rule configuration. Source type is a fixed selection and
 maps to a fixed model/adapter in source code.
+

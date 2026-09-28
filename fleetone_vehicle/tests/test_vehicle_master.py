@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 from odoo.tests.common import TransactionCase
@@ -122,4 +123,5 @@ class TestFleetOneVehicleMaster(TransactionCase):
         other_company = self.env["res.company"].create({"name": "FleetOne Vehicle Other Company"})
         with self.assertRaises(UserError):
             vehicle.write({"company_id": other_company.id})
+
 

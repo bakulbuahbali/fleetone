@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Single runtime execution point for the whole FleetOne navigation
+        contract. Odoo loads this during installation AND module upgrade.
+        It scans existing ir.model.data XMLIDs across installed FleetOne
+        addons, so those addons do not need individual upgrades merely to
+        obtain the canonical navigation hierarchy.
+    -->
+    <function model="fleetone.navigation.contract" name="reconcile"/>
+</odoo>

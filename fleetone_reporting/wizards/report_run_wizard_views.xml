@@ -13,3 +13,4 @@
   </record>
   <record id="action_reporting_run_wizard" model="ir.actions.act_window"><field name="name">Run Report</field><field name="res_model">fleetone.reporting.run.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>
 </odoo>
+

@@ -79,3 +79,4 @@ class ProductProduct(models.Model):
             "domain": [("product_id", "=", self.id)],
             "context": {"default_product_id": self.id},
         }
+

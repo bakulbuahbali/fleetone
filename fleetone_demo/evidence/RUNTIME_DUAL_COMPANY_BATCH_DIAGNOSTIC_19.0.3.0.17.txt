@@ -1,0 +1,25 @@
+
+
+FLEETONE_DEMO_RUNTIME_CONTRACT_CLOSURE
+VERSION: 19.0.3.0.17
+CATALOG: 2026.09.21.MBM3 (preserved)
+
+RUNTIME_EVIDENCE
+- Components & Warranty reached fleetone.demo.registry.service.register_exact().
+- fleetone.demo.record.create() was denied by record rule: Demo Registry allowed control companies.
+- The Enterprise producer had narrowed allowed_company_ids to Demo Company only.
+
+CORRECTION
+- Demo Company remains env.company for owner semantics and sequence lookup.
+- allowed_company_ids now retains the authoritative Dataset dual scope: Demo Company + control company.
+- No ACL/rule widening and no sudo business mutation.
+
+EXECUTION ACCELERATOR
+- Execute Next 10 = max 10 repeated calls through shared execute_key().
+- Stop immediately on first non-PASS Journey.
+- Downloadable JSON diagnostic includes attempted Journey metrics and structured error traceback.
+
+RUNTIME STATUS
+- Windows Odoo runtime after this source correction: NOT YET VALIDATED.
+
+

@@ -20,3 +20,4 @@
 | Production readiness | PENDING | NOT CLAIMED |
 
 Source completeness means ready for controlled Windows Odoo install testing, not production-ready.
+

@@ -301,3 +301,4 @@ class FleetoneVehicleLicense(models.Model):
                 ("vehicle_id", operator, name),
             ] + domain
         return super().name_search(name=name, domain=domain, operator=operator, limit=limit)
+

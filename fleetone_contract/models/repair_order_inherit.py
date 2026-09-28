@@ -44,3 +44,4 @@ class FleetOneRepairOrder(models.Model):
             if order.contract_id:
                 order.contract_id._validate_resource(vehicle=order.vehicle_id)
         return super().action_start_work()
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetWise Tire Retread cost and tread-renewal history."""
 
@@ -136,4 +137,5 @@ class FleetOneTireRetread(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+
 

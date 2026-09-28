@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Odoo Stock evidence links owned by FleetOne Inventory Transfer.
 
@@ -91,3 +92,4 @@ class StockMove(models.Model):
         if protected.intersection(vals) and not trusted:
             raise AccessError(_("FleetOne Transfer move links are workflow-controlled."))
         return super().write(vals)
+

@@ -58,3 +58,4 @@
 - prepared Odoo post-install tests.
 
 Final numeric source inventory is recorded in `SOURCE_STATIC_VALIDATION.txt` at packaging.
+

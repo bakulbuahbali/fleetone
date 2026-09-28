@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_fleetone_inventory_transfer" name="Inventory Transfers" parent="fleetone_inventory.menu_fleetone_inventory_operations" action="action_fleetone_inventory_transfer" sequence="25" groups="fleetone_inventory.group_fleetone_inventory_user"/>
-    <menuitem id="menu_fleetone_inventory_transfer_lines" name="Transfer Lines" parent="fleetone_inventory.menu_fleetone_inventory_analysis" action="action_fleetone_inventory_transfer_lines" sequence="25" groups="fleetone_inventory.group_fleetone_inventory_viewer"/>
+  <menuitem id="menu_fleetone_transfers" name="Transfers" parent="fleetone_base.menu_fleetone_domain_tools" sequence="40"/>
+    <menuitem id="menu_fleetone_inventory_transfer" name="Inventory Transfers" parent="menu_fleetone_transfers" action="action_fleetone_inventory_transfer" sequence="25" groups="fleetone_inventory.group_fleetone_inventory_user"/>
+    <menuitem id="menu_fleetone_inventory_transfer_lines" name="Transfer Lines" parent="menu_fleetone_transfers" action="action_fleetone_inventory_transfer_lines" sequence="25" groups="fleetone_inventory.group_fleetone_inventory_viewer"/>
 </odoo>
+

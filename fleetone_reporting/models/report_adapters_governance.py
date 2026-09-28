@@ -1,9 +1,10 @@
+
 # -*- coding: utf-8 -*-
 """Fixed commercial, insurance, compliance, tracker, and alert adapters."""
 
 from odoo import models
 
-from .common import field_value, first_m2o_id, first_text, as_float
+from .common import field_value, first_text, as_float, fleet_vehicle_id, fleetone_driver_id, business_partner_id
 
 
 class FleetoneReportingRunGovernance(models.Model):
@@ -63,7 +64,7 @@ class FleetoneReportingRunGovernance(models.Model):
                 quantity=field_value(record, "active_vehicle_count", 0),
                 severity="warning" if expiring or state in {"on_hold", "expired"} else "info",
                 is_exception=expiring or state in {"on_hold", "expired", "cancelled"},
-                partner_id=first_m2o_id(record, ["partner_id"]),
+                partner_id=business_partner_id(record),
             ))
         return rows
 
@@ -188,8 +189,9 @@ class FleetoneReportingRunGovernance(models.Model):
                 hours=field_value(record, "age_hours", 0.0),
                 is_exception=state in {"open", "acknowledged"} or bool(field_value(record, "is_overdue", False)),
                 text_value=field_value(record, "title", False),
-                vehicle_id=first_m2o_id(record, ["vehicle_id"]),
-                driver_id=first_m2o_id(record, ["driver_id"]),
-                partner_id=first_m2o_id(record, ["partner_id"]),
+                vehicle_id=fleet_vehicle_id(record),
+                driver_id=fleetone_driver_id(record, self.company_id),
+                partner_id=business_partner_id(record),
             ))
         return rows
+

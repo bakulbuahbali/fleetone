@@ -1,3 +1,4 @@
+
 # FleetOne Purchase — Feature Preservation Matrix
 
 | Original active intent / artifact | Decision | Corrected result |
@@ -18,3 +19,4 @@
 | Legacy `_sql_constraints` | REWRITE | Odoo 19 `models.Constraint`; zero legacy blocks in corrected source. |
 
 `ORIGINAL_ACTIVE_FEATURE_LOSS: NONE` is a source-preservation conclusion; it is not a runtime claim.
+

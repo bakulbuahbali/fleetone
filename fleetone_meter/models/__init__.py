@@ -12,3 +12,4 @@ from . import transfer_unit_wizard_inherit
 from . import document_inherit
 from . import res_company
 from . import res_config_settings
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import fields, models, _
 from odoo.exceptions import AccessError
@@ -22,3 +23,4 @@ class FleetoneReportingKpiRefreshWizard(models.TransientModel):
         action = self.env.ref("fleetone_reporting.action_reporting_kpi_snapshot").read()[0]
         action["domain"] = [("id", "in", snapshots.ids)]
         return action
+

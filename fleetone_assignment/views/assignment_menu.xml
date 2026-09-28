@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <menuitem id="menu_fleetone_assignment_root"
-              name="Assignments"
-              parent="fleetone_base.menu_fleetone_root"
+              name="Assignment"
+              parent="fleetone_base.menu_fleetone_domain_operations"
               sequence="260"
               groups="fleetone_assignment.group_fleetone_assignment_viewer"/>
 

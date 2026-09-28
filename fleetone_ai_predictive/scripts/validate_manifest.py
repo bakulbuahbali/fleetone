@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import ast, csv, re, sys, xml.etree.ElementTree as ET
-ROOT=Path(__file__).resolve().parents[1]; VERSION='19.0.2.0.2'
+ROOT=Path(__file__).resolve().parents[1]; VERSION='19.0.2.0.3'
 OWNED={'fleetone.ai.feature.snapshot','fleetone.ai.dataset','fleetone.ai.model.profile','fleetone.ai.training.run','fleetone.ai.scoring.run','fleetone.ai.prediction','fleetone.ai.forecast','fleetone.ai.monitoring','fleetone.ai.explanation'}
 TRANS={'fleetone.ai.build.features.wizard','fleetone.ai.train.model.wizard','fleetone.ai.score.now.wizard','fleetone.ai.forecast.wizard'}
 BRIDGE_KEYS={'tracker_unit_id','vehicle_id','company_id','status','history_count','tool_assignment_count','current_duration_hours','current_duration_days','current_earned_amount'}
@@ -175,6 +175,16 @@ def main():
     view_field_count, owned_button_count, search_domain_count = _validate_owned_view_contracts(
         xml, field_map, relation_map, method_map
     )
+    service=(ROOT/'models/ai_service.py').read_text(encoding='utf-8')
+    req('def _feature_assert_searchable_domain' in service,'AI feature SQL-searchability guard missing')
+    req('if not field.store and not getattr(field, "search", None):' in service,'AI feature live-field SQL guard missing')
+    req('def _feature_count_live' in service,'AI bounded live feature evaluator missing')
+    req('live_count("fleetone.tire",base,lambda record: record.condition_state == "warning")' in service,'Tire warning feature must use bounded live evaluation')
+    req('live_count("fleetone.tire",base,lambda record: record.condition_state == "replace")' in service,'Tire replacement feature must use bounded live evaluation')
+    req('live_count("fleetone.trip",base,lambda record: bool(record.is_overdue))' in service,'Trip overdue feature must use bounded live evaluation')
+    req('count("fleetone.tire",base+[("condition_state"' not in service,'Non-stored Tire condition_state SQL regression')
+    req('count("fleetone.trip",base+[("is_overdue"' not in service,'Non-stored Trip is_overdue SQL regression')
+    req('Snapshot.search([(' in service and '("feature_hash", "=", digest)' in service,'AI immutable Feature Snapshot hash reuse contract missing')
     bridge=(ROOT/'models/tracker_unit_inherit.py').read_text();req('def _prepare_ai_predictive_bridge_payload' in bridge,'Original AI bridge method missing');req(all(f'"{k}"' in bridge for k in BRIDGE_KEYS),f'AI bridge payload key loss');req('access_fleetone_ai_predictive_fleetone_ai_predictive' in (ROOT/'security/ir.model.access.csv').read_text(),'Historical ACL ID missing')
     security_root=ET.parse(ROOT/'security/fleetone_ai_security.xml').getroot()
     security_records={rec.get('id'):rec for rec in security_root.findall('.//record')}

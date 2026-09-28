@@ -1,0 +1,23 @@
+
+
+FLEETONE_DEMO_RUNTIME_CLOSURE
+VERSION: 19.0.3.0.23
+JOURNEY_CATALOG: 2026.09.21.MBM3
+RUNTIME_ANCHOR: 2026-09-24 08:29:53
+FAILED_JOURNEY: domain.tire / Tire Lifecycle
+RUNTIME_EXCEPTION: duplicate key value violates unique constraint fleetone_tire_tire_id_company_unique; (tire_id, company_id)=(NLDQTIRE000001, 21) already exists.
+ROOT_CONTRACT: one-to-one Enterprise -> Quick group reuse entered owner create before exact legacy group adoption.
+V23_RESOLUTION: Inventory/Purchase/Tire/PM/Tickler/Assignment/Trip require exact current-Dataset Quick-group evidence; otherwise resolve one complete canonical active Quick owner in the same Demo Company, validate source-Dataset payload + registry/provenance/baseline workflow, then register reference_only before create.
+PRECREATE_COLLISION_GUARD: deterministic/composite owner identity collision blocks before SQL mutation when no canonical reusable owner is proven.
+TIRE_BASELINE: QUICK/TIRE/01..04 must validate together; state=inventory, unmounted, no immutable Tire lifecycle evidence.
+GENERIC_OWNER_HEURISTIC_BYPASS: FORBIDDEN for one-to-one Quick-group domains.
+FOREIGN_OWNER_MUTATION_OR_TRANSFER: FORBIDDEN.
+PARTIAL_OR_AMBIGUOUS_GROUP: BLOCK.
+EXECUTE_NEXT_10: PRESERVED / SHARED execute_key / STOP-ON-FIRST-NON-PASS
+WINDOWS_ODOO_RUNTIME_V23: NOT_RUN_NOT_CLAIMED
+
+AUTHORITATIVE_COMPOSITE_SHA256: 0f359151018fa14b5da4765ed6adc7c291c4f810cabbd80f9a8427ceaaf9c786
+GOVERNING_MODEL_BY_MODEL_SHA256: 1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b
+RUNTIME_LOG_SHA256: 69c707afc592390321f22eeaaa286a6c6eb056aa1ad2957cab8c7958fa64325e
+
+

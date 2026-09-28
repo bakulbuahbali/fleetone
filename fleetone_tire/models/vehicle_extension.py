@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import fields, models, _
 
@@ -46,3 +47,4 @@ class FleetVehicle(models.Model):
             "target": "new",
             "context": {"default_vehicle_id": self.id, "default_company_id": self.company_id.id},
         }
+
