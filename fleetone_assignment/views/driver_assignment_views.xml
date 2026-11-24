@@ -50,9 +50,9 @@
                 <field name="start_hour_meter" optional="hide"/>
                 <field name="stop_hour_meter" optional="hide"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
-                <button name="action_open_assignment" type="object" string="Assignment" icon="fa-external-link" invisible="not assignment_id"/>
-                <button name="action_open_vehicle" type="object" string="Unit" icon="fa-truck"/>
-                <button name="action_open_driver" type="object" string="Driver" icon="fa-user"/>
+                <button name="action_open_assignment" type="object" string="Assignment" icon="fa-external-link" invisible="not assignment_id" title="Assignment"/>
+                <button name="action_open_vehicle" type="object" string="Unit" icon="fa-truck" title="Unit"/>
+                <button name="action_open_driver" type="object" string="Driver" icon="fa-user" title="Driver"/>
             </list>
         </field>
     </record>
@@ -77,13 +77,13 @@
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_open_assignment" type="object" class="oe_stat_button" icon="fa-exchange"
-                                invisible="not assignment_id">
+                                invisible="not assignment_id" title="Exchange">
                             <div class="o_stat_info"><span class="o_stat_text">Assignment</span></div>
                         </button>
-                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck">
+                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck" title="Vehicle">
                             <div class="o_stat_info"><span class="o_stat_text">Unit</span></div>
                         </button>
-                        <button name="action_open_driver" type="object" class="oe_stat_button" icon="fa-user">
+                        <button name="action_open_driver" type="object" class="oe_stat_button" icon="fa-user" title="Employee">
                             <div class="o_stat_info"><span class="o_stat_text">Driver</span></div>
                         </button>
                     </div>

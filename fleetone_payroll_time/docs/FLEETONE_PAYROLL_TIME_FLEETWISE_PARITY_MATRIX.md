@@ -14,3 +14,4 @@
 | Workshop/Trip/Assignment context | Informational reconciliation only; never double-counted as Repair Hours | OWNER-SAFE ENHANCEMENT |
 
 FleetOne adapts FleetWise business intent to Odoo-native security, company scoping, chatter, record rules, analytics, and report actions rather than copying the legacy desktop screen pixel-for-pixel.
+

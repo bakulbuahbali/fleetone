@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Small authorization and internal-operation helpers for Assignment."""
 

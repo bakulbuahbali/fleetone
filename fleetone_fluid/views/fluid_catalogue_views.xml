@@ -1,0 +1,369 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="view_fluid_category_list" model="ir.ui.view">
+    <field name="name">fleetone.fluid.category.list</field>
+    <field name="model">fleetone.fluid.category</field>
+    <field name="arch" type="xml">
+      <list string="Fluid Category">
+        <field name="code"/>
+        <field name="name"/>
+        <field name="company_id"/>
+        <field name="active"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_fluid_category_form" model="ir.ui.view">
+    <field name="name">fleetone.fluid.category.form</field>
+    <field name="model">fleetone.fluid.category</field>
+    <field name="arch" type="xml">
+      <form string="Fluid Category">
+        <sheet>
+          <group string="Classification">
+            <field name="code"/>
+            <field name="name"/>
+            <field name="company_id"/>
+            <field name="active"/>
+          </group>
+          <group string="Notes">
+            <field name="notes"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_fluid_category_search" model="ir.ui.view">
+    <field name="name">fleetone.fluid.category.search</field>
+    <field name="model">fleetone.fluid.category</field>
+    <field name="arch" type="xml">
+      <search string="Search Fluid Category">
+        <field name="code"/>
+        <field name="name"/>
+        <filter name="archived" string="Archived" domain="[('active','=',False)]"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_fluid_category" model="ir.actions.act_window">
+    <field name="name">Fluid Categories</field>
+    <field name="res_model">fleetone.fluid.category</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_fluid_category_search"/>
+  </record>
+  <menuitem id="menu_fluid_category" name="Fluid Categories" parent="menu_fleetone_fluid_configuration" action="action_fluid_category" sequence="5" groups="fleetone_fluid.group_fleetone_fluid_manager"/>
+  <record id="view_fluid_specification_list" model="ir.ui.view">
+    <field name="name">fleetone.fluid.specification.list</field>
+    <field name="model">fleetone.fluid.specification</field>
+    <field name="arch" type="xml">
+      <list string="Fluid Specification">
+        <field name="code"/>
+        <field name="name"/>
+        <field name="fluid_type_id"/>
+        <field name="viscosity"/>
+        <field name="api_classification"/>
+        <field name="company_id"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_fluid_specification_form" model="ir.ui.view">
+    <field name="name">fleetone.fluid.specification.form</field>
+    <field name="model">fleetone.fluid.specification</field>
+    <field name="arch" type="xml">
+      <form string="Fluid Specification">
+        <sheet>
+          <group string="Identity">
+            <field name="code"/>
+            <field name="name"/>
+            <field name="company_id"/>
+            <field name="active"/>
+            <field name="fluid_type_id"/>
+          </group>
+          <group string="Technical Specification">
+            <field name="viscosity"/>
+            <field name="api_classification"/>
+            <field name="acea_classification"/>
+            <field name="iso_grade"/>
+            <field name="oem_approval"/>
+            <field name="technical_reference"/>
+            <field name="effective_date"/>
+          </group>
+          <group string="Notes">
+            <field name="notes"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_fluid_specification_search" model="ir.ui.view">
+    <field name="name">fleetone.fluid.specification.search</field>
+    <field name="model">fleetone.fluid.specification</field>
+    <field name="arch" type="xml">
+      <search string="Search Fluid Specification">
+        <field name="code"/>
+        <field name="name"/>
+        <field name="fluid_type_id"/>
+        <filter name="archived" string="Archived" domain="[('active','=',False)]"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_fluid_specification" model="ir.actions.act_window">
+    <field name="name">Fluid Specifications</field>
+    <field name="res_model">fleetone.fluid.specification</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_fluid_specification_search"/>
+  </record>
+  <menuitem id="menu_fluid_specification" name="Fluid Specifications" parent="menu_fleetone_fluid_configuration" action="action_fluid_specification" sequence="20" groups="fleetone_fluid.group_fleetone_fluid_manager"/>
+  <record id="view_fluid_product_list" model="ir.ui.view">
+    <field name="name">fleetone.fluid.product.list</field>
+    <field name="model">fleetone.fluid.product</field>
+    <field name="arch" type="xml">
+      <list string="Fluid Product">
+        <field name="code"/>
+        <field name="name"/>
+        <field name="fluid_type_id"/>
+        <field name="brand"/>
+        <field name="uom_id"/>
+        <field name="part_id"/>
+        <field name="approved"/>
+        <field name="company_id"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_fluid_product_form" model="ir.ui.view">
+    <field name="name">fleetone.fluid.product.form</field>
+    <field name="model">fleetone.fluid.product</field>
+    <field name="arch" type="xml">
+      <form string="Fluid Product">
+        <sheet>
+          <group string="Identity">
+            <field name="code"/>
+            <field name="name"/>
+            <field name="company_id"/>
+            <field name="active"/>
+            <field name="fluid_type_id"/>
+            <field name="brand"/>
+            <field name="supplier_id"/>
+          </group>
+          <group string="Approval / Procurement">
+            <field name="specification_ids" widget="many2many_tags" domain="[('fluid_type_id','=',fluid_type_id)]"/>
+            <field name="approval_reference"/>
+            <field name="approved"/>
+            <field name="uom_id"/>
+            <field name="pack_quantity"/>
+            <field name="part_id"/>
+          </group>
+          <group string="Notes">
+            <field name="notes"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_fluid_product_search" model="ir.ui.view">
+    <field name="name">fleetone.fluid.product.search</field>
+    <field name="model">fleetone.fluid.product</field>
+    <field name="arch" type="xml">
+      <search string="Search Fluid Product">
+        <field name="code"/>
+        <field name="name"/>
+        <field name="fluid_type_id"/>
+        <filter name="archived" string="Archived" domain="[('active','=',False)]"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_fluid_product" model="ir.actions.act_window">
+    <field name="name">Fluid Products</field>
+    <field name="res_model">fleetone.fluid.product</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_fluid_product_search"/>
+  </record>
+  <menuitem id="menu_fluid_product" name="Fluid Products" parent="menu_fleetone_fluid_configuration" action="action_fluid_product" sequence="30" groups="fleetone_fluid.group_fleetone_fluid_manager"/>
+  <record id="view_fluid_requirement_list" model="ir.ui.view">
+    <field name="name">fleetone.fluid.requirement.list</field>
+    <field name="model">fleetone.fluid.requirement</field>
+    <field name="arch" type="xml">
+      <list string="Fluid Requirement" decoration-danger="status in ('due','overdue')" decoration-warning="status in ('upcoming','due_soon','data_review','no_baseline')">
+        <field name="code"/>
+        <field name="name"/>
+        <field name="current_vehicle_id"/>
+        <field name="component_id"/>
+        <field name="service_point"/>
+        <field name="fluid_type_id"/>
+        <field name="specification_id"/>
+        <field name="capacity"/>
+        <field name="uom_id"/>
+        <field name="status" widget="badge"/>
+        <field name="next_due_date"/>
+        <field name="remaining_km"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_fluid_requirement_form" model="ir.ui.view">
+    <field name="name">fleetone.fluid.requirement.form</field>
+    <field name="model">fleetone.fluid.requirement</field>
+    <field name="arch" type="xml">
+      <form string="Fluid Requirement">
+        <header>
+          <button name="action_new_ticket" type="object" string="New Fluid Service" class="btn-primary" groups="fleetone_fluid.group_fleetone_fluid_user"/>
+          <button name="action_history" type="object" string="Service / Consumption History"/>
+        </header>
+        <sheet>
+          <group string="Identity">
+            <field name="code"/>
+            <field name="name"/>
+            <field name="company_id"/>
+            <field name="active"/>
+            <field name="target_scope"/>
+            <field name="vehicle_id" invisible="target_scope != 'vehicle'" required="target_scope == 'vehicle'"/>
+            <field name="component_id" invisible="target_scope != 'component'" required="target_scope == 'component'"/>
+            <field name="current_vehicle_id" readonly="1"/>
+            <field name="service_point"/>
+          </group>
+          <group string="Required Fluid">
+            <field name="fluid_type_id"/>
+            <field name="specification_id" domain="[('fluid_type_id','=',fluid_type_id), ('active','=',True)]"/>
+            <field name="preferred_product_id" domain="[('fluid_type_id','=',fluid_type_id), ('approved','=',True), ('active','=',True), ('specification_ids','in',[specification_id])]"/>
+            <field name="uom_id"/>
+            <field name="capacity"/>
+            <field name="minimum_level"/>
+            <field name="maximum_level"/>
+            <field name="quantity_tolerance"/>
+          </group>
+          <group string="Replacement Policy">
+            <field name="replenishment_only"/>
+            <field name="interval_km"/>
+            <field name="interval_hours"/>
+            <field name="interval_months"/>
+            <field name="interval_days"/>
+            <field name="service_timezone"/><field name="operating_policy"/>
+          </group>
+          <group string="Attention Thresholds">
+            <field name="upcoming_km"/>
+            <field name="upcoming_hours"/>
+            <field name="upcoming_days"/>
+            <field name="due_soon_km"/>
+            <field name="due_soon_hours"/>
+            <field name="due_soon_days"/>
+          </group>
+          <group string="Current Projection">
+            <field name="status" readonly="1"/>
+            <field name="last_replacement_id" readonly="1"/>
+            <field name="next_due_km" readonly="1"/>
+            <field name="next_due_hours" readonly="1"/>
+            <field name="next_due_date" readonly="1"/>
+            <field name="remaining_km" readonly="1"/>
+            <field name="remaining_hours" readonly="1"/>
+          </group>
+          <group string="Notes">
+            <field name="notes"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_fluid_requirement_search" model="ir.ui.view">
+    <field name="name">fleetone.fluid.requirement.search</field>
+    <field name="model">fleetone.fluid.requirement</field>
+    <field name="arch" type="xml">
+      <search string="Search Fluid Requirement">
+        <field name="code"/>
+        <field name="name"/>
+        <field name="fluid_type_id"/>
+        <field name="component_id"/>
+        <field name="vehicle_id"/>
+        <filter name="needs_service" string="Due / Overdue" domain="[('status','in',['due','overdue'])]"/>
+        <filter name="upcoming" string="Upcoming / Due Soon" domain="[('status','in',['upcoming','due_soon'])]"/>
+        <filter name="review" string="Baseline / Meter Review" domain="[('status','in',['no_baseline','data_review'])]"/>
+        <filter name="archived" string="Archived" domain="[('active','=',False)]"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_fluid_requirement" model="ir.actions.act_window">
+    <field name="name">Fluid Requirements</field>
+    <field name="res_model">fleetone.fluid.requirement</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_fluid_requirement_search"/>
+  </record>
+  <menuitem id="menu_fluid_requirements" name="Fluid Requirements" parent="menu_fleetone_fluid_root" action="action_fluid_requirement" sequence="15" groups="fleetone_fluid.group_fleetone_fluid_viewer"/>
+  <record id="view_fluid_type_catalogue_form" model="ir.ui.view">
+    <field name="name">view_fluid_type_catalogue_form</field>
+    <field name="model">fleetone.fluid.type</field>
+    <field name="inherit_id" ref="view_fleetone_fluid_type_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='category']" position="before">
+        <field name="category_id"/>
+        <field name="require_catalogue"/>
+      </xpath>
+      <xpath expr="//field[@name='category']" position="attributes">
+        <attribute name="string">Legacy Type Class</attribute>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_fluid_type_catalogue_list" model="ir.ui.view">
+    <field name="name">view_fluid_type_catalogue_list</field>
+    <field name="model">fleetone.fluid.type</field>
+    <field name="inherit_id" ref="view_fleetone_fluid_type_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='category']" position="before">
+        <field name="category_id"/>
+      </xpath>
+    <xpath expr="//field[@name='category']" position="attributes"><attribute name="string">Legacy Type Class</attribute></xpath></field>
+  </record>
+  <record id="view_fluid_service_form" model="ir.ui.view">
+    <field name="name">view_fluid_service_form</field>
+    <field name="model">fleetone.fluid.ticket</field>
+    <field name="inherit_id" ref="view_fleetone_fluid_ticket_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//notebook" position="inside">
+        <page string="Fluid Requirement / Service" name="fluid_service_policy">
+          <group>
+            <field name="requirement_id" readonly="state != 'draft'"/>
+            <field name="fluid_product_id" readonly="state != 'draft'"/>
+            <field name="service_kind" readonly="state != 'draft'"/>
+            <field name="work_reference" readonly="state != 'draft'"/>
+            <field name="workshop_partner_id" readonly="state != 'draft'"/>
+            <field name="technician_name" readonly="state != 'draft'"/>
+            <field name="quantity_exception_reason" readonly="state != 'draft'"/>
+            <field name="hour_meter_id" readonly="state != 'draft'"/>
+            <field name="hour_reading_value" readonly="state != 'draft'"/>
+          </group>
+          <group string="Frozen Posted Evidence">
+            <field name="service_date" readonly="1"/>
+            <field name="service_km" readonly="1"/>
+            <field name="service_hours" readonly="1"/>
+            <field name="next_service_km" readonly="1"/>
+            <field name="next_service_hours" readonly="1"/>
+            <field name="next_service_date" readonly="1"/>
+            <field name="hour_reading_id" readonly="1"/>
+            <field name="applied_summary" readonly="1"/><field name="policy_snapshot" readonly="1"/>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_fluid_service_list" model="ir.ui.view">
+    <field name="name">view_fluid_service_list</field>
+    <field name="model">fleetone.fluid.ticket</field>
+    <field name="inherit_id" ref="view_fleetone_fluid_ticket_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='fluid_type_id']" position="after">
+        <field name="requirement_id" optional="show"/>
+        <field name="fluid_product_id" optional="show"/>
+        <field name="service_kind" optional="show"/>
+        <field name="next_service_date" optional="show"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_fluid_service_search" model="ir.ui.view">
+    <field name="name">view_fluid_service_search</field>
+    <field name="model">fleetone.fluid.ticket</field>
+    <field name="inherit_id" ref="view_fleetone_fluid_ticket_search"/>
+    <field name="arch" type="xml">
+      <xpath expr="//search" position="inside">
+        <field name="requirement_id"/>
+        <field name="fluid_product_id"/>
+        <field name="service_kind"/>
+        <filter name="replacements" string="Replacement / Initial Fill" domain="[('service_kind','in',['replacement','initial_fill'])]"/>
+        <filter name="topups" string="Top-up / Consumption" domain="[('service_kind','=','top_up')]"/>
+      </xpath>
+    <xpath expr="//filter[@name='group_category']" position="before"><filter name="group_fluid_family" string="Fluid Category" context="{'group_by':'catalogue_category_id'}"/></xpath><xpath expr="//filter[@name='group_category']" position="attributes"><attribute name="string">Legacy Type Class</attribute></xpath></field>
+  </record>
+<record id="view_fluid_type_catalogue_search" model="ir.ui.view"><field name="name">fluid.type.catalogue.search</field><field name="model">fleetone.fluid.type</field><field name="inherit_id" ref="view_fleetone_fluid_type_search"/><field name="arch" type="xml"><xpath expr="//search" position="inside"><field name="category_id"/></xpath><xpath expr="//filter[@name='group_category']" position="before"><filter name="group_fluid_family" string="Fluid Category" context="{'group_by':'category_id'}"/></xpath><xpath expr="//filter[@name='group_category']" position="attributes"><attribute name="string">Legacy Type Class</attribute></xpath></field></record></odoo>

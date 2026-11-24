@@ -17,4 +17,3 @@ class TestWorkshopStructure(TransactionCase):
     def test_10_assignment_links_repair_job(self): self.assertEqual(self.env["fleetone.workshop.assignment"]._fields["repair_job_id"].comodel_name, "fleetone.repair.job")
     def test_11_time_links_repair_labor(self): self.assertEqual(self.env["fleetone.workshop.time.entry"]._fields["repair_labor_id"].comodel_name, "fleetone.repair.labor")
     def test_12_part_line_links_repair_part(self): self.assertEqual(self.env["fleetone.workshop.part.request.line"]._fields["repair_part_id"].comodel_name, "fleetone.repair.part")
-

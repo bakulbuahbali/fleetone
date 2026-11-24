@@ -52,9 +52,9 @@
                 <field name="estimated_hours" optional="hide"/>
                 <field name="estimated_amount" optional="hide"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
-                <button name="action_open_vehicle" type="object" string="Unit" icon="fa-truck"/>
-                <button name="action_open_driver" type="object" string="Driver" icon="fa-user"/>
-                <button name="action_reassign" type="object" string="Reassign" icon="fa-random" invisible="state != 'active'" groups="fleetone_assignment.group_fleetone_assignment_manager"/>
+                <button name="action_open_vehicle" type="object" string="Unit" icon="fa-truck" title="Unit"/>
+                <button name="action_open_driver" type="object" string="Driver" icon="fa-user" title="Driver"/>
+                <button name="action_reassign" type="object" string="Reassign" icon="fa-random" invisible="state != 'active'" groups="fleetone_assignment.group_fleetone_assignment_manager" title="Reassign"/>
             </list>
         </field>
     </record>

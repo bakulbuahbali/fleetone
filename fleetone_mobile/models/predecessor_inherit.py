@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Read-only Mobile evidence navigation on predecessor-owned operational models."""
 
@@ -112,3 +113,4 @@ class FleetOneAlertEvent(models.Model):
     def action_open_fleetone_mobile_sync(self):
         self.ensure_one()
         return _sync_action(self)
+

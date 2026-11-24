@@ -1,3 +1,4 @@
+
 # FleetOne Mobile — Enterprise Development Guardrail
 
 This document is a hard gate. Syntax or test PASS cannot override preservation,
@@ -106,3 +107,4 @@ runtime acceptance. `SOURCE_STATIC_VALIDATION: PASS` never means runtime PASS.
 ### Odoo 19 resource API hard gate
 
 Controller code must not import or call `odoo.modules.module.get_module_resource`. Odoo 19 addon-resource reads use `odoo.tools.file_open`/`file_path`; reintroducing the removed API is a source-gate failure.
+

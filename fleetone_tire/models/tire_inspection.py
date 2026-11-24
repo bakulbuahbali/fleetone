@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """Tire tread/condition inspection with controlled master snapshot update."""
 
@@ -81,6 +80,8 @@ class FleetOneTireInspection(models.Model):
             if rec.state != "draft":
                 raise UserError(_("Only Draft Tire Inspections can be posted."))
             rec._check_scope()
+            if rec.tire_id.state == "scrapped":
+                raise UserError(_("A scrapped Tire cannot receive new service events."))
             rec.tire_id.write({"current_tread_depth": rec.tread_depth})
             rec.with_context(_fleetone_tire_event_post_token=_TIRE_EVENT_POST_TOKEN).write({
                 "state": "posted", "vehicle_id": rec.tire_id.vehicle_id.id or False,

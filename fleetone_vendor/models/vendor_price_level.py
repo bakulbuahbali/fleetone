@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -139,7 +138,7 @@ class FleetoneVendorPriceLevel(models.Model):
     )
 
     parts_markup_pct = fields.Float(
-        string="Parts Markup (%)",
+        string="Parts Markup Compatibility (%)",
         default=0.0,
         tracking=True,
         digits=(16, 4),

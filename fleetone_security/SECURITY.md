@@ -1,4 +1,3 @@
-
 # FleetOne Security — Security Model
 
 FleetOne Security uses defense in depth. UI visibility is convenience; ACLs, record rules, method-level authorization, company scoping, and privilege-escalation checks are the security boundaries.

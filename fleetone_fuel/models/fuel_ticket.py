@@ -1,4 +1,6 @@
 
+
+
 # -*- coding: utf-8 -*-
 """FleetOne Fuel Ticket lifecycle, meter evidence, MPG/GPH and tank issue posting."""
 
@@ -33,7 +35,7 @@ class FleetOneFuelTicket(models.Model):
     ], required=True, default="manual", index=True, tracking=True)
     external_reference = fields.Char(index=True, tracking=True)
     import_batch_id = fields.Many2one("fleetone.fuel.import.batch", readonly=True, copy=False, ondelete="set null", index=True)
-    responsible_user_id = fields.Many2one("res.users", default=lambda self: self.env.user, tracking=True, domain="[('share', '=', False)]")
+    responsible_user_id = fields.Many2one("res.users", default=lambda self: self.env.user, tracking=True, domain="[('share', '=', False)]", string='Fuel Ticket Owner')
 
     vehicle_id = fields.Many2one(
         "fleet.vehicle", string="Unit", required=True, ondelete="restrict", index=True, tracking=True, check_company=True,
@@ -312,14 +314,35 @@ class FleetOneFuelTicket(models.Model):
     def _effective_range(self, mode):
         self.ensure_one()
         Param = self.env["ir.config_parameter"].sudo()
+        model = self.vehicle_id.model_id
         if mode == "mpg":
             enabled = Param.get_param("fleetone_base.validate_mpg_range", "True") in {"True", "1", True}
-            low = self.vehicle_id.fleetone_expected_mpg_min or self.fuel_type_id.mpg_min or float(Param.get_param("fleetone_base.mpg_min", 0.0) or 0.0)
-            high = self.vehicle_id.fleetone_expected_mpg_max or self.fuel_type_id.mpg_max or float(Param.get_param("fleetone_base.mpg_max", 0.0) or 0.0)
+            low = (
+                self.vehicle_id.fleetone_expected_mpg_min
+                or model.fleetone_expected_mpg_min
+                or self.fuel_type_id.mpg_min
+                or float(Param.get_param("fleetone_base.mpg_min", 0.0) or 0.0)
+            )
+            high = (
+                self.vehicle_id.fleetone_expected_mpg_max
+                or model.fleetone_expected_mpg_max
+                or self.fuel_type_id.mpg_max
+                or float(Param.get_param("fleetone_base.mpg_max", 0.0) or 0.0)
+            )
         elif mode == "gph":
             enabled = Param.get_param("fleetone_base.validate_gph_range", "False") in {"True", "1", True}
-            low = self.fuel_type_id.gph_min or float(Param.get_param("fleetone_base.gph_min", 0.0) or 0.0)
-            high = self.fuel_type_id.gph_max or float(Param.get_param("fleetone_base.gph_max", 0.0) or 0.0)
+            low = (
+                self.vehicle_id.fleetone_expected_gph_min
+                or model.fleetone_expected_gph_min
+                or self.fuel_type_id.gph_min
+                or float(Param.get_param("fleetone_base.gph_min", 0.0) or 0.0)
+            )
+            high = (
+                self.vehicle_id.fleetone_expected_gph_max
+                or model.fleetone_expected_gph_max
+                or self.fuel_type_id.gph_max
+                or float(Param.get_param("fleetone_base.gph_max", 0.0) or 0.0)
+            )
         else:
             return False, 0.0, 0.0
         return enabled, low, high
@@ -653,4 +676,3 @@ class FleetOneFuelTicket(models.Model):
     def action_print_ticket(self):
         self.ensure_one()
         return self.env.ref("fleetone_fuel.action_report_fleetone_fuel_ticket").report_action(self)
-

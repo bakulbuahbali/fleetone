@@ -181,7 +181,7 @@ def python_inventory():
 def main():
     # Project identity / package cleanliness.
     manifest = parse_manifest()
-    if manifest.get("version") != "19.0.2.0.0":
+    if manifest.get("version") != "19.0.2.2.0":
         fail(f"Unexpected version {manifest.get('version')}")
     if manifest.get("license") != "LGPL-3" or manifest.get("installable") is not True:
         fail("Manifest license/installable contract invalid")

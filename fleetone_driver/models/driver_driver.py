@@ -1,4 +1,5 @@
 
+
 # -*- coding: utf-8 -*-
 # Part of FleetOne (Odoo 19 CE). See LICENSE file for full copyright and licensing details.
 
@@ -120,13 +121,13 @@ class FleetOneDriver(models.Model):
     # Role / mechanic
     # -------------------------------------------------------------------------
     is_driver = fields.Boolean(
-        string="Is Driver",
+        string="Berperan sebagai Driver",
         default=True,
         tracking=True,
         help="The employee may be assigned to a FleetOne Unit when operationally eligible.",
     )
     is_mechanic = fields.Boolean(
-        string="Is Mechanic",
+        string="Berperan sebagai Mekanik",
         default=False,
         tracking=True,
         help="The employee may be selected as a mechanic by downstream Repair workflows.",
@@ -652,4 +653,6 @@ class FleetOneDriver(models.Model):
                 "sticky": False,
             },
         }
+
+
 

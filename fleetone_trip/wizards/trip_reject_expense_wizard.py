@@ -1,3 +1,7 @@
+
+
+
+
 # -*- coding: utf-8 -*-
 
 from odoo import fields, models, _
@@ -21,3 +25,7 @@ class FleetOneTripRejectExpenseWizard(models.TransientModel):
         expense.with_context(**internal_context()).write({"state": "rejected", "rejection_reason": self.reason.strip(), "approved_by_id": self.env.user.id, "approved_at": fields.Datetime.now()})
         expense.trip_id._create_event("expense", _("Trip expense rejected: %s") % expense.display_name, reason=self.reason.strip(), expense=expense)
         return {"type": "ir.actions.act_window_close"}
+
+
+
+

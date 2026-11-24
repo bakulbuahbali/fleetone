@@ -1,4 +1,3 @@
-
 # FleetOne Vendor — UI/UX Matrix Per Model
 
 | Model | Form | List | Search | Advanced workflow / buttons |

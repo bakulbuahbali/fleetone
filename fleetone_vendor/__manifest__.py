@@ -1,10 +1,9 @@
-
 # -*- coding: utf-8 -*-
 {
     "name": "FleetOne Vendor",
     "summary": "Enterprise vendor directory, commercial references, contracts, coverage, ratings, and vendor history.",
     "description": "file:README.md",
-    "version": "19.0.2.0.1",
+    "version": "19.0.2.1.0",
     "category": "Operations/Fleet",
     "author": "FleetOne",
     "license": "LGPL-3",

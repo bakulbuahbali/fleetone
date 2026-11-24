@@ -1,4 +1,15 @@
+## 19.0.2.1.0 — 2026-10-13
+
+Batch correction menggunakan export 20261012-224018. Detail perubahan ada dalam README_BATCH_ID.md pada root paket.
+
 # Changelog
+
+## 19.0.2.0.2 — 2026-10-12 — Runtime Cleanliness R1
+
+release validation metadata; release version; tracking/mail.thread; unique field labels; view accessibility/xpath.
+
+Consolidated source correction. Database, browser UI and business UAT acceptance remain pending on the target Windows instance. See the suite README_UPGRADE_ID.md and VALIDATION_REPORT_ID.md.
+
 
 ## 19.0.2.0.1
 

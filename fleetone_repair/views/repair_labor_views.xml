@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
   <record id="view_repair_labor_search" model="ir.ui.view">
     <field name="name">fleetone.repair.labor.search</field><field name="model">fleetone.repair.labor</field>
@@ -11,9 +11,10 @@
     </search></field>
   </record>
   <record id="view_repair_labor_list" model="ir.ui.view"><field name="name">fleetone.repair.labor.list</field><field name="model">fleetone.repair.labor</field><field name="arch" type="xml"><list>
-    <field name="work_date"/><field name="repair_order_id"/><field name="job_id"/><field name="work_type"/><field name="mechanic_id" optional="show"/><field name="vendor_id" optional="show"/><field name="hours" sum="Hours"/><field name="rate"/><field name="amount" sum="Cost"/><button name="action_open_job" type="object" string="Job" icon="fa-external-link"/>
+    <field name="work_date"/><field name="repair_order_id"/><field name="job_id"/><field name="work_type"/><field name="amount_mode" optional="hide"/><field name="fixed_amount" optional="hide"/><field name="mechanic_id" optional="show"/><field name="vendor_id" optional="show"/><field name="hours" sum="Hours"/><field name="rate"/><field name="amount" sum="Cost"/><button name="action_open_job" type="object" string="Job" icon="fa-external-link" title="Job"/>
   </list></field></record>
-  <record id="view_repair_labor_form" model="ir.ui.view"><field name="name">fleetone.repair.labor.form</field><field name="model">fleetone.repair.labor</field><field name="arch" type="xml"><form string="Repair Labor / Vendor Cost"><sheet><group><field name="repair_order_id"/><field name="job_id"/><field name="work_type"/><field name="mechanic_id" invisible="work_type != 'employee'" required="work_type == 'employee'"/><field name="vendor_id" invisible="work_type != 'vendor'" required="work_type == 'vendor'"/><field name="work_date"/><field name="hours"/><field name="rate"/><field name="amount" readonly="1"/><field name="vendor_reference"/><field name="note"/></group></sheet></form></field></record>
+  <record id="view_repair_labor_form" model="ir.ui.view"><field name="name">fleetone.repair.labor.form</field><field name="model">fleetone.repair.labor</field><field name="arch" type="xml"><form string="Repair Labor / Vendor Cost"><sheet><group><field name="repair_order_id"/><field name="job_id"/><field name="work_type"/><field name="amount_mode"/><field name="fixed_amount"/><field name="mechanic_id" invisible="work_type != 'employee'" required="work_type == 'employee'"/><field name="vendor_id" invisible="work_type != 'vendor'" required="work_type == 'vendor'"/><field name="work_date"/><field name="hours"/><field name="rate"/><field name="amount" readonly="1"/><field name="vendor_reference"/><field name="note"/></group></sheet></form></field></record>
   <record id="action_repair_labor" model="ir.actions.act_window"><field name="name">Labor / Vendor Costs</field><field name="res_model">fleetone.repair.labor</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_repair_labor_search"/></record>
 </odoo>
+
 

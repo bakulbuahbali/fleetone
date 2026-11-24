@@ -54,4 +54,3 @@ Source inventory at packaging stage:
 - Digit-prefixed backup files in corrected package: **0**.
 
 **ORIGINAL_ACTIVE_FEATURE_LOSS: NONE** is a source/static preservation result. Runtime behavior remains to be proven on Windows Odoo.
-

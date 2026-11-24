@@ -1,4 +1,11 @@
 
+## 19.0.2.0.1 — 2026-10-12 — Runtime Cleanliness R1
+
+release validation metadata; release version; view accessibility/xpath.
+
+Consolidated source correction. Database, browser UI and business UAT acceptance remain pending on the target Windows instance. See the suite README_UPGRADE_ID.md and VALIDATION_REPORT_ID.md.
+
+
 # Changelog
 
 ## 19.0.2.0.0
@@ -11,4 +18,3 @@
 - Replaced the unsafe legacy ACL contract and added multi-company rules.
 - Uses Odoo 19 `models.Constraint`; no legacy `_sql_constraints` remain.
 - Added Enterprise Development Guardrail, structural/preservation evidence, static validator, and post-install tests.
-

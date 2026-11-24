@@ -1,5 +1,3 @@
-
-
 FLEETONE_DEMO_RUNTIME_ALERTS_EXACT_SOURCE_CLOSURE
 VERSION: 19.0.3.0.26
 RUNTIME_LOG: odoo.log
@@ -14,5 +12,3 @@ CLOSURE:
 - semantic validation: dedupe key + severity + due date + open/acknowledged state
 - broad action_run_now scan forbidden in Demo producer
 WINDOWS_RUNTIME_V26: NOT RUN / NOT CLAIMED
-
-

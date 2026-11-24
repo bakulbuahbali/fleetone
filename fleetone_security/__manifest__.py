@@ -1,10 +1,9 @@
-
 # -*- coding: utf-8 -*-
 {
     "name": "FleetOne Security",
     "summary": "Enterprise roles, access reviews, audit, and security policy foundation for FleetOne.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.1.0",
     "category": "Operations/Fleet",
     "author": "FleetOne",
     "license": "LGPL-3",

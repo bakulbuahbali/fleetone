@@ -9,13 +9,13 @@
                 <button name="action_view_fleetone_documents" type="object"
                         class="oe_stat_button" icon="fa-files-o"
                         groups="fleetone_documents.group_document_user"
-                        invisible="fleetone_document_count == 0 and not fleetone_is_fleet_partner">
+                        invisible="fleetone_document_count == 0 and not fleetone_is_fleet_partner" title="Files o">
                     <field name="fleetone_document_count" widget="statinfo" string="Documents"/>
                 </button>
                 <button name="action_view_fleetone_document_issues" type="object"
                         class="oe_stat_button" icon="fa-exclamation-triangle"
                         groups="fleetone_documents.group_document_user"
-                        invisible="fleetone_document_issue_count == 0">
+                        invisible="fleetone_document_issue_count == 0" title="Exclamation triangle">
                     <field name="fleetone_document_issue_count" widget="statinfo" string="Doc Issues"/>
                 </button>
             </xpath>

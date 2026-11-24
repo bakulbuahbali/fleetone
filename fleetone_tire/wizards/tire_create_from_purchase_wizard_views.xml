@@ -16,10 +16,14 @@
           </group>
           <group string="Serialized Tire Defaults">
             <field name="quantity_to_create"/>
+            <field name="tire_product_id" options="{'no_create': True}"/>
             <field name="definition_id" options="{'no_create': True}"/>
             <field name="manufacturer_id" options="{'no_create': True}"/>
             <field name="location_id" options="{'no_create': True}"/>
             <field name="purchase_date"/>
+            <field name="manufacturer_serials"/>
+            <field name="dot_code"/><field name="manufacturing_week"/><field name="manufacturing_year"/>
+            <field name="warranty_start"/><field name="warranty_end"/>
           </group>
         </group>
         <div class="alert alert-info" role="alert">This action creates serialized Tire lifecycle records only. It never receives goods again and never writes Odoo Stock quantity.</div>

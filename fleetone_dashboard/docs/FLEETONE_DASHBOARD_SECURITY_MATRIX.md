@@ -11,3 +11,4 @@
 Dashboard Viewer explicitly implies Reporting Viewer and Alerts Viewer. Aggregate RPC may
 use bounded sudo only after validating the selected company. Returned drill-down actions
 never sudo. Snapshot/Refresh/Tracker bridge evidence has backend write protection.
+

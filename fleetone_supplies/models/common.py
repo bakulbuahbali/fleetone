@@ -31,4 +31,3 @@ class FleetOneSuppliesAccessMixin(models.AbstractModel):
         if not self.env.user.has_group("fleetone_supplies.group_fleetone_supplies_manager"):
             raise AccessError(_("FleetOne Supplies Manager access is required."))
         return True
-

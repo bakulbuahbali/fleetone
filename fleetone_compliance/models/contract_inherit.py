@@ -15,4 +15,3 @@ class FleetOneContract(models.Model):
         self.ensure_one()
         require_compliance_viewer(self.env)
         return {'type': 'ir.actions.act_window', 'name': _('Contract Compliance Tasks'), 'res_model': 'fleetone.compliance.task', 'view_mode': 'list,kanban,form,calendar', 'domain': [('contract_id', '=', self.id)], 'context': {'default_company_id': self.company_id.id, 'default_contract_id': self.id}}
-

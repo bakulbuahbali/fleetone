@@ -1,0 +1,1446 @@
+[
+  {
+    "code": "FO-RMD-001",
+    "source_model": "fleetone.driver.license",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "expiry_date": "source",
+      "renewal_due_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-002",
+    "source_model": "fleetone.driver.certification",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "expiry_date": "source",
+      "renewal_due_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-003",
+    "source_model": "fleetone.driver.medical",
+    "kind": "medical",
+    "fields": {
+      "company_id": "source",
+      "expiry_date": "source",
+      "result_state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-004",
+    "source_model": "fleetone.driver.training",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "state": "source",
+      "valid_until": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-005",
+    "source_model": "fleetone.unit.license",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "expiry_date": "source",
+      "renewal_due_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-006",
+    "source_model": "fleetone.unit.license",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "expiry_date": "source",
+      "renewal_due_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-007",
+    "source_model": "fleetone.unit.license",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "expiry_date": "source",
+      "renewal_due_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-008",
+    "source_model": "fleetone.unit.license",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "expiry_date": "source",
+      "renewal_due_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-009",
+    "source_model": "fleetone.employee.license",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "expiry_date": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-010",
+    "source_model": "fleetone.document",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "is_latest_version": "source",
+      "review_date": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-011",
+    "source_model": "fleetone.document",
+    "kind": "date",
+    "fields": {
+      "can_expire": "source",
+      "company_id": "source",
+      "is_latest_version": "source",
+      "valid_to": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-012",
+    "source_model": "fleetone.document",
+    "kind": "condition",
+    "fields": {
+      "company_id": "source",
+      "has_attachments": "source",
+      "is_mandatory": "source",
+      "needs_attention": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-013",
+    "source_model": "fleetone.fluid.requirement",
+    "kind": "status",
+    "fields": {
+      "company_id": "source",
+      "current_vehicle_id": "source",
+      "last_replacement_id": "source",
+      "next_due_date": "source",
+      "next_due_hours": "source",
+      "next_due_km": "source",
+      "remaining_hours": "source",
+      "remaining_km": "source",
+      "service_point": "source",
+      "status": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-014",
+    "source_model": "fleetone.fluid.requirement",
+    "kind": "status",
+    "fields": {
+      "company_id": "source",
+      "current_vehicle_id": "source",
+      "last_replacement_id": "source",
+      "next_due_date": "source",
+      "next_due_hours": "source",
+      "next_due_km": "source",
+      "remaining_hours": "source",
+      "remaining_km": "source",
+      "service_point": "source",
+      "status": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-015",
+    "source_model": "fleetone.fluid.requirement",
+    "kind": "status",
+    "fields": {
+      "company_id": "source",
+      "current_vehicle_id": "source",
+      "last_replacement_id": "source",
+      "next_due_date": "source",
+      "next_due_hours": "source",
+      "next_due_km": "source",
+      "remaining_hours": "source",
+      "remaining_km": "source",
+      "service_point": "source",
+      "status": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-016",
+    "source_model": "fleetone.fluid.requirement",
+    "kind": "status",
+    "fields": {
+      "company_id": "source",
+      "current_vehicle_id": "source",
+      "last_replacement_id": "source",
+      "next_due_date": "source",
+      "next_due_hours": "source",
+      "next_due_km": "source",
+      "remaining_hours": "source",
+      "remaining_km": "source",
+      "service_point": "source",
+      "status": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-017",
+    "source_model": "fleetone.fluid.requirement",
+    "kind": "status",
+    "fields": {
+      "company_id": "source",
+      "current_vehicle_id": "source",
+      "last_replacement_id": "source",
+      "next_due_date": "source",
+      "next_due_hours": "source",
+      "next_due_km": "source",
+      "remaining_hours": "source",
+      "remaining_km": "source",
+      "service_point": "source",
+      "status": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-018",
+    "source_model": "fleetone.fluid.requirement",
+    "kind": "status",
+    "fields": {
+      "company_id": "source",
+      "current_vehicle_id": "source",
+      "last_replacement_id": "source",
+      "next_due_date": "source",
+      "next_due_hours": "source",
+      "next_due_km": "source",
+      "remaining_hours": "source",
+      "remaining_km": "source",
+      "service_point": "source",
+      "status": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-019",
+    "source_model": "fleetone.fluid.requirement",
+    "kind": "status",
+    "fields": {
+      "company_id": "source",
+      "current_vehicle_id": "source",
+      "last_replacement_id": "source",
+      "next_due_date": "source",
+      "next_due_hours": "source",
+      "next_due_km": "source",
+      "remaining_hours": "source",
+      "remaining_km": "source",
+      "service_point": "source",
+      "status": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-020",
+    "source_model": "fleetone.fluid.requirement",
+    "kind": "status",
+    "fields": {
+      "company_id": "source",
+      "current_vehicle_id": "source",
+      "last_replacement_id": "source",
+      "next_due_date": "source",
+      "next_due_hours": "source",
+      "next_due_km": "source",
+      "remaining_hours": "source",
+      "remaining_km": "source",
+      "service_point": "source",
+      "status": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-021",
+    "source_model": "fleetone.fluid.requirement",
+    "kind": "status",
+    "fields": {
+      "company_id": "source",
+      "current_vehicle_id": "source",
+      "last_replacement_id": "source",
+      "next_due_date": "source",
+      "next_due_hours": "source",
+      "next_due_km": "source",
+      "remaining_hours": "source",
+      "remaining_km": "source",
+      "service_point": "source",
+      "status": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-022",
+    "source_model": "fleetone.fluid.ticket",
+    "kind": "condition",
+    "fields": {
+      "company_id": "source",
+      "validation_state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-023",
+    "source_model": "fleetone.fluid.ticket",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "state": "source",
+      "transaction_date": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-024",
+    "source_model": "fleetone.fluid.requirement",
+    "kind": "condition",
+    "fields": {
+      "company_id": "source",
+      "current_vehicle_id": "source",
+      "status": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-025",
+    "source_model": "fleetone.fuel.ticket",
+    "kind": "condition",
+    "fields": {
+      "anomaly": "source",
+      "company_id": "source",
+      "validation_state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-026",
+    "source_model": "fleetone.fuel.ticket",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "state": "source",
+      "transaction_date": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-027",
+    "source_model": "fleetone.fuel.tank.receipt",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "receipt_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-028",
+    "source_model": "fleetone.fuel.import.line",
+    "kind": "condition",
+    "fields": {
+      "company_id": "source",
+      "status": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-029",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "kind": "status",
+    "fields": {
+      "company_id": "source",
+      "current_hours": "source",
+      "current_miles": "source",
+      "due_status": "source",
+      "next_due_date": "source",
+      "next_due_fuel": "source",
+      "next_due_hours": "source",
+      "next_due_miles": "source",
+      "next_due_other": "source",
+      "service_distance_uom": "source",
+      "state": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-030",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "kind": "status",
+    "fields": {
+      "company_id": "source",
+      "current_hours": "source",
+      "current_miles": "source",
+      "due_status": "source",
+      "next_due_date": "source",
+      "next_due_fuel": "source",
+      "next_due_hours": "source",
+      "next_due_miles": "source",
+      "next_due_other": "source",
+      "service_distance_uom": "source",
+      "state": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-031",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "kind": "status",
+    "fields": {
+      "company_id": "source",
+      "current_hours": "source",
+      "current_miles": "source",
+      "due_status": "source",
+      "next_due_date": "source",
+      "next_due_fuel": "source",
+      "next_due_hours": "source",
+      "next_due_miles": "source",
+      "next_due_other": "source",
+      "service_distance_uom": "source",
+      "state": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-032",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "kind": "status",
+    "fields": {
+      "company_id": "source",
+      "current_hours": "source",
+      "current_miles": "source",
+      "due_status": "source",
+      "next_due_date": "source",
+      "next_due_fuel": "source",
+      "next_due_hours": "source",
+      "next_due_miles": "source",
+      "next_due_other": "source",
+      "service_distance_uom": "source",
+      "state": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-033",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "kind": "status",
+    "fields": {
+      "company_id": "source",
+      "current_hours": "source",
+      "current_miles": "source",
+      "due_status": "source",
+      "next_due_date": "source",
+      "next_due_fuel": "source",
+      "next_due_hours": "source",
+      "next_due_miles": "source",
+      "next_due_other": "source",
+      "service_distance_uom": "source",
+      "state": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-034",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "kind": "status",
+    "fields": {
+      "company_id": "source",
+      "current_hours": "source",
+      "current_miles": "source",
+      "due_status": "source",
+      "next_due_date": "source",
+      "next_due_fuel": "source",
+      "next_due_hours": "source",
+      "next_due_miles": "source",
+      "next_due_other": "source",
+      "service_distance_uom": "source",
+      "state": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-035",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "kind": "status",
+    "fields": {
+      "company_id": "source",
+      "current_hours": "source",
+      "current_miles": "source",
+      "due_status": "source",
+      "next_due_date": "source",
+      "next_due_fuel": "source",
+      "next_due_hours": "source",
+      "next_due_miles": "source",
+      "next_due_other": "source",
+      "service_distance_uom": "source",
+      "state": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-036",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "kind": "condition",
+    "fields": {
+      "company_id": "source",
+      "data_quality_state": "source",
+      "history_confirmed": "source",
+      "state": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-037",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "kind": "condition",
+    "fields": {
+      "company_id": "source",
+      "due_status": "source",
+      "repair_order_count": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-038",
+    "source_model": "fleetone.component.policy",
+    "kind": "status",
+    "fields": {
+      "company_id": "source",
+      "due_date": "source",
+      "due_state": "source",
+      "last_service_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-039",
+    "source_model": "fleetone.component.registry",
+    "kind": "component_warranty",
+    "fields": {
+      "company_id": "source",
+      "state": "source",
+      "usage_hours": "source",
+      "usage_km": "source",
+      "usage_review": "source",
+      "warranty_baseline_set": "source",
+      "warranty_end_date": "source",
+      "warranty_limit_hours": "source",
+      "warranty_limit_km": "source",
+      "warranty_usage_baseline_hours": "source",
+      "warranty_usage_baseline_km": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-040",
+    "source_model": "fleetone.component.service",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "ended_at": "source",
+      "started_at": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-041",
+    "source_model": "fleetone.component.service",
+    "kind": "condition",
+    "fields": {
+      "company_id": "source",
+      "state": "source",
+      "warranty_assessment": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-042",
+    "source_model": "fleetone.component.registry",
+    "kind": "condition",
+    "fields": {
+      "company_id": "source",
+      "cost_review": "source",
+      "usage_review": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-043",
+    "source_model": "fleetone.component.registry",
+    "kind": "condition",
+    "fields": {
+      "company_id": "source",
+      "state": "source",
+      "tracking_ready": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-044",
+    "source_model": "fleet.vehicle",
+    "kind": "vehicle_warranty",
+    "fields": {
+      "company_id": "runtime",
+      "fleetone_extended_warranty_end": "source",
+      "fleetone_extended_warranty_hour_limit": "source",
+      "fleetone_extended_warranty_odometer_limit": "source",
+      "fleetone_hour_meter": "source",
+      "fleetone_standard_warranty_end": "source",
+      "fleetone_standard_warranty_hour_limit": "source",
+      "fleetone_standard_warranty_odometer_limit": "source",
+      "fleetone_vehicle_lifecycle_state": "source",
+      "odometer": "runtime",
+      "odometer_unit": "runtime"
+    }
+  },
+  {
+    "code": "FO-RMD-045",
+    "source_model": "fleetone.tire",
+    "kind": "tread",
+    "fields": {
+      "company_id": "source",
+      "current_tread_depth": "source",
+      "minimum_tread_depth": "source",
+      "state": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-046",
+    "source_model": "fleetone.tire",
+    "kind": "tire_distance",
+    "fields": {
+      "anticipated_distance": "source",
+      "company_id": "source",
+      "distance_remaining_estimate": "source",
+      "state": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-047",
+    "source_model": "fleetone.tire",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "create_date": "source",
+      "last_inspection_date": "source",
+      "state": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-048",
+    "source_model": "fleetone.tire.inspection",
+    "kind": "condition",
+    "fields": {
+      "company_id": "source",
+      "condition": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-049",
+    "source_model": "fleetone.tire",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "custody_status": "source",
+      "last_move_date": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-050",
+    "source_model": "fleetone.tire",
+    "kind": "condition",
+    "fields": {
+      "company_id": "source",
+      "retread_count": "source",
+      "tire_product_id": "source",
+      "tire_product_id.maximum_retread_count": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-051",
+    "source_model": "fleetone.tire",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "state": "source",
+      "vehicle_id": "source",
+      "warranty_end": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-052",
+    "source_model": "fleetone.tire",
+    "kind": "tire_calendar",
+    "fields": {
+      "company_id": "source",
+      "manufacturing_week": "source",
+      "manufacturing_year": "source",
+      "state": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-053",
+    "source_model": "fleetone.repair.order",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "scheduled_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-054",
+    "source_model": "fleetone.repair.order",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "estimated_completion_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-055",
+    "source_model": "fleetone.repair.order",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "state": "source",
+      "write_date": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-056",
+    "source_model": "fleetone.workshop.order",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "promised_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-057",
+    "source_model": "fleetone.workshop.order",
+    "kind": "condition",
+    "fields": {
+      "company_id": "source",
+      "qa_passed": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-058",
+    "source_model": "fleetone.vehicle.tickler",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "due_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-059",
+    "source_model": "fleetone.recall.unit.line",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "planned_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-060",
+    "source_model": "fleetone.recall.campaign",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "maintenance_next_review_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-061",
+    "source_model": "fleetone.trip",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "planned_start": "source",
+      "state": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-062",
+    "source_model": "fleetone.trip",
+    "kind": "stale",
+    "fields": {
+      "checkin_checkpoint_id": "source",
+      "company_id": "source",
+      "planned_end": "source",
+      "state": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-063",
+    "source_model": "fleetone.trip",
+    "kind": "stale",
+    "fields": {
+      "checkout_checkpoint_id.checkpoint_datetime": "source",
+      "company_id": "source",
+      "operational_phase": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-064",
+    "source_model": "fleetone.trip",
+    "kind": "stale",
+    "fields": {
+      "checkin_checkpoint_id.checkpoint_datetime": "source",
+      "company_id": "source",
+      "operational_phase": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-065",
+    "source_model": "fleetone.trip.stop",
+    "kind": "trip_stop",
+    "fields": {
+      "actual_arrival": "source",
+      "actual_departure": "source",
+      "company_id": "source",
+      "planned_arrival": "source",
+      "planned_departure": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-066",
+    "source_model": "fleetone.trip",
+    "kind": "condition",
+    "fields": {
+      "company_id": "source",
+      "manifest_completion_percent": "source",
+      "planned_end": "source",
+      "state": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-067",
+    "source_model": "fleetone.trip",
+    "kind": "trip_inspection",
+    "fields": {
+      "company_id": "source",
+      "inspection_ids": "source",
+      "operational_phase": "source",
+      "require_posttrip_inspection": "source",
+      "require_pretrip_inspection": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-068",
+    "source_model": "fleetone.trip.expense",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "expense_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-069",
+    "source_model": "fleetone.assignment",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "sla_deadline": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-070",
+    "source_model": "fleetone.trip",
+    "kind": "trip_readiness",
+    "fields": {
+      "company_id": "source",
+      "driver_id.license_cert_operationally_compliant": "source",
+      "driver_id.operational_eligible": "source",
+      "planned_start": "source",
+      "state": "source",
+      "vehicle_id.fleetone_vehicle_lifecycle_state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-071",
+    "source_model": "fleetone.insurance.policy",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "date_end": "source",
+      "renewal_notice_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-072",
+    "source_model": "fleetone.insurance.policy.coverage",
+    "kind": "date",
+    "fields": {
+      "active": "source",
+      "company_id": "source",
+      "expiry_date": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-073",
+    "source_model": "fleetone.insurance.premium",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "due_date": "source",
+      "paid": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-074",
+    "source_model": "fleetone.insurance.claim",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "state": "source",
+      "write_date": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-075",
+    "source_model": "fleetone.contract",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "date_end": "source",
+      "notice_date": "source",
+      "renewal_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-076",
+    "source_model": "fleetone.vendor.contract",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "date_end": "source",
+      "renewal_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-077",
+    "source_model": "fleet.vehicle.log.contract",
+    "kind": "date",
+    "fields": {
+      "company_id": "runtime",
+      "expiration_date": "runtime",
+      "state": "runtime"
+    }
+  },
+  {
+    "code": "FO-RMD-078",
+    "source_model": "fleetone.driver.violation",
+    "kind": "date",
+    "fields": {
+      "balance_amount": "source",
+      "company_id": "source",
+      "fine_due_date": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-079",
+    "source_model": "fleetone.driver.violation",
+    "kind": "date",
+    "fields": {
+      "appeal_deadline": "source",
+      "company_id": "source",
+      "is_appeal_window_open": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-080",
+    "source_model": "fleetone.inventory.master",
+    "kind": "condition",
+    "fields": {
+      "company_id": "source",
+      "is_low_stock": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-081",
+    "source_model": "fleetone.fuel.tank",
+    "kind": "status",
+    "fields": {
+      "company_id": "source",
+      "level_status": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-082",
+    "source_model": "purchase.order",
+    "kind": "stale",
+    "fields": {
+      "company_id": "runtime",
+      "date_order": "runtime",
+      "state": "runtime"
+    }
+  },
+  {
+    "code": "FO-RMD-083",
+    "source_model": "purchase.order.line",
+    "kind": "purchase_receipt",
+    "fields": {
+      "company_id": "runtime",
+      "date_planned": "runtime",
+      "fleetone_remaining_qty": "source",
+      "order_id.company_id": "runtime",
+      "order_id.state": "runtime",
+      "product_qty": "runtime",
+      "qty_received": "runtime"
+    }
+  },
+  {
+    "code": "FO-RMD-084",
+    "source_model": "fleetone.inventory.transfer",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "create_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-085",
+    "source_model": "fleetone.supplies.tx",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "create_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-086",
+    "source_model": "fleetone.inventory.master",
+    "kind": "price_variance",
+    "fields": {
+      "average_cost": "source",
+      "company_id": "source",
+      "unit_cost": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-087",
+    "source_model": "fleetone.tool.inventory",
+    "kind": "date",
+    "fields": {
+      "calibration_due_date": "source",
+      "company_id": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-088",
+    "source_model": "fleetone.tool.inventory",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "maintenance_due_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-089",
+    "source_model": "fleetone.tool.inventory",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "next_inspection_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-090",
+    "source_model": "fleetone.tool.assignment.line",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "expected_return_datetime": "source",
+      "return_datetime": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-091",
+    "source_model": "fleetone.tool.kit",
+    "kind": "kit_readiness",
+    "fields": {
+      "company_id": "source",
+      "expiration_date": "source",
+      "kit_readiness_state": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-092",
+    "source_model": "fleetone.tool.inventory",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "state": "source",
+      "warranty_expiry_date": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-093",
+    "source_model": "fleetone.compliance.task",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "due_date": "source",
+      "next_review_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-094",
+    "source_model": "fleetone.compliance.violation",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "due_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-095",
+    "source_model": "fleetone.compliance.audit",
+    "kind": "date",
+    "fields": {
+      "actual_start": "source",
+      "company_id": "source",
+      "planned_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-096",
+    "source_model": "fleetone.compliance.certification",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "date_end": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-097",
+    "source_model": "fleetone.compliance.incident",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "incident_datetime": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-098",
+    "source_model": "fleetone.payroll.period",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "date_end": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-099",
+    "source_model": "fleetone.payroll.period",
+    "kind": "condition",
+    "fields": {
+      "company_id": "source",
+      "date_end": "source",
+      "state": "source",
+      "unaccounted_hours": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-100",
+    "source_model": "fleetone.vehicle.meter",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "create_date": "source",
+      "current_date": "source",
+      "is_primary": "source",
+      "state": "source",
+      "vehicle_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-101",
+    "source_model": "fleetone.vehicle.meter.line",
+    "kind": "condition",
+    "fields": {
+      "company_id": "source",
+      "validation_state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-102",
+    "source_model": "fleetone.vehicle.tracker.device",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "create_date": "source",
+      "current_vehicle_id": "source",
+      "last_ping_datetime": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-103",
+    "source_model": "fleetone.vehicle.tracker.device",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "state": "source",
+      "warranty_end_date": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-104",
+    "source_model": "fleetone.integration.event",
+    "kind": "condition",
+    "fields": {
+      "company_id": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-105",
+    "source_model": "fleetone.mobile.sync",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "queued_at": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-106",
+    "source_model": "fleetone.reporting.schedule",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "next_run_date": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-107",
+    "source_model": "fleetone.alert.rule",
+    "kind": "legacy_health",
+    "fields": {
+      "active": "source",
+      "company_id": "source",
+      "last_run_at": "source",
+      "last_run_state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-108",
+    "source_model": "fleetone.tracker.history",
+    "kind": "status",
+    "fields": {
+      "alert_candidate_state": "source",
+      "company_id": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-109",
+    "source_model": "alertone.alert.rule",
+    "kind": "system_health",
+    "fields": {
+      "active": "source",
+      "company_id": "source",
+      "evaluation_interval_minutes": "source",
+      "next_evaluation_at": "source",
+      "trigger_type": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-110",
+    "source_model": "BELUM_ADA",
+    "kind": "source_gap",
+    "fields": {}
+  },
+  {
+    "code": "FO-RMD-111",
+    "source_model": "account.move",
+    "kind": "date",
+    "fields": {
+      "amount_residual": "runtime",
+      "company_id": "runtime",
+      "invoice_date_due": "runtime",
+      "move_type": "runtime",
+      "state": "runtime"
+    }
+  },
+  {
+    "code": "FO-RMD-112",
+    "source_model": "account.move",
+    "kind": "date",
+    "fields": {
+      "amount_residual": "runtime",
+      "company_id": "runtime",
+      "invoice_date_due": "runtime",
+      "move_type": "runtime",
+      "state": "runtime"
+    }
+  },
+  {
+    "code": "FO-RMD-113",
+    "source_model": "BELUM_ADA",
+    "kind": "source_gap",
+    "fields": {}
+  },
+  {
+    "code": "FO-RMD-114",
+    "source_model": "stock.lot",
+    "kind": "date",
+    "fields": {
+      "company_id": "runtime",
+      "expiration_date": "runtime"
+    }
+  },
+  {
+    "code": "FO-RMD-115",
+    "source_model": "BELUM_ADA",
+    "kind": "source_gap",
+    "fields": {}
+  },
+  {
+    "code": "FO-RMD-116",
+    "source_model": "BELUM_ADA",
+    "kind": "source_gap",
+    "fields": {}
+  },
+  {
+    "code": "FO-RMD-117",
+    "source_model": "fleetone.inspection.task",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "due_at": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-118",
+    "source_model": "fleetone.vehicle.tickler",
+    "kind": "condition",
+    "fields": {
+      "company_id": "source",
+      "di_critical": "source",
+      "di_finding": "source",
+      "di_status": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-119",
+    "source_model": "fleetone.vehicle.tickler",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "di_finding": "source",
+      "di_status": "source",
+      "write_date": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-120",
+    "source_model": "fleetone.vehicle.tickler",
+    "kind": "date",
+    "fields": {
+      "company_id": "source",
+      "di_defer_until": "source",
+      "di_finding": "source",
+      "di_status": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-121",
+    "source_model": "fleetone.trip.inspection",
+    "kind": "stale",
+    "fields": {
+      "company_id": "source",
+      "inspection_datetime": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-122",
+    "source_model": "fleetone.trip.inspection",
+    "kind": "inspection_followup",
+    "fields": {
+      "company_id": "source",
+      "line_ids": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-123",
+    "source_model": "fleetone.inspection.plan",
+    "kind": "stale",
+    "fields": {
+      "active": "source",
+      "company_id": "source",
+      "next_due": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-124",
+    "source_model": "alertone.delivery",
+    "kind": "delivery_health",
+    "fields": {
+      "alert_id.company_id": "source",
+      "alert_id.delivery_ids": "source",
+      "alert_id.rule_id.fleetone_bridge_binding_id.code": "source",
+      "alert_id.source_application": "source",
+      "attempted_at": "source",
+      "channel_id": "source",
+      "partner_id": "source",
+      "state": "source"
+    }
+  },
+  {
+    "code": "FO-RMD-125",
+    "source_model": "fleetone.alertone.binding",
+    "kind": "stale",
+    "fields": {
+      "activated_at": "source",
+      "code": "source",
+      "company_id": "source",
+      "last_success_at": "source",
+      "state": "source"
+    }
+  }
+]

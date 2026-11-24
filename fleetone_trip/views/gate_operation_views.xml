@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="view_gate_operation_wizard" model="ir.ui.view">
+    <field name="name">view.gate.operation.wizard</field>
+    <field name="model">fleetone.trip.gate.operation.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Gate Check Out / Check In">
+        <group>
+          <field name="operation" readonly="1"/>
+          <field name="company_id" groups="base.group_multi_company"/>
+          <field name="vehicle_id" options="{'no_create': True, 'no_create_edit': True}"/>
+          <field name="trip_id" options="{'no_create': True, 'no_create_edit': True}"/>
+          <field name="candidate_note" readonly="1" invisible="not candidate_note"/>
+        </group>
+        <group string="Ringkasan Perjalanan">
+          <field name="driver_id" readonly="1"/>
+          <field name="destination_location_id" readonly="1"/>
+          <field name="departure_datetime" readonly="1"/>
+          <field name="departure_odometer" readonly="1"/>
+        <field name="trip_phase" readonly="1"/></group>
+        <group string="Input Petugas">
+          <field name="event_datetime"/>
+          <field name="odometer"/>
+          <field name="capture_hours" readonly="operation == 'in'"/>
+          <field name="hour_meter" invisible="not capture_hours"/>
+          <field name="location_id" invisible="operation != 'in'" required="operation == 'in'"/>
+          <field name="inspection_id" invisible="operation != 'out'"/>
+        </group>
+        <field name="note"/>
+        <footer>
+          <button name="action_confirm" type="object" string="Konfirmasi Gate" class="btn-primary" invisible="operation == 'out' and trip_phase not in ('assigned', False)"/>
+          <button name="action_mark_in_transit" type="object" string="Tandai In Transit" invisible="trip_phase != 'checked_out'"/>
+          <button string="Batal" special="cancel"/>
+        </footer>
+      <field name="company_id" invisible="1"/></form>
+    </field>
+  </record>
+  <record id="action_gate_out" model="ir.actions.act_window">
+    <field name="name">Gate Check Out</field>
+    <field name="res_model">fleetone.trip.gate.operation.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_gate_operation_wizard"/>
+    <field name="target">new</field>
+    <field name="context">{'default_operation': 'out'}</field>
+  </record>
+  <menuitem id="menu_gate_out" name="Gate Check Out" parent="menu_trip_operations" action="action_gate_out" sequence="6" groups="group_fleetone_gate_officer,group_fleetone_trip_user"/>
+  <record id="action_gate_in" model="ir.actions.act_window">
+    <field name="name">Gate Check In</field>
+    <field name="res_model">fleetone.trip.gate.operation.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_gate_operation_wizard"/>
+    <field name="target">new</field>
+    <field name="context">{'default_operation': 'in'}</field>
+  </record>
+  <menuitem id="menu_gate_in" name="Gate Check In" parent="menu_trip_operations" action="action_gate_in" sequence="7" groups="group_fleetone_gate_officer,group_fleetone_trip_user"/>
+</odoo>
+
+
+

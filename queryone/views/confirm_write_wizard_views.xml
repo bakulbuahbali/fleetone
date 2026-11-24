@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_queryone_confirm_write_wizard_form" model="ir.ui.view">
+        <field name="name">queryone.confirm.write.wizard.form</field><field name="model">queryone.confirm.write.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Confirm QueryOne Execution">
+                <sheet>
+                    <field name="execute_wizard_id" invisible="1" force_save="1"/><div class="alert alert-warning" role="alert"><strong>Database write confirmation.</strong> QueryOne will re-check server-side security and policy after this dialog.</div>
+                    <field name="summary" nolabel="1" readonly="1"/>
+                    <group><field name="database_name" readonly="1"/><field name="environment_type" readonly="1"/></group>
+                    <field name="acknowledged"/>
+                    <field name="confirmation_text" invisible="not requires_phrase" placeholder="EXECUTE"/>
+                    <field name="requires_phrase" invisible="1"/>
+                </sheet>
+                <footer><button name="action_confirm" type="object" string="Execute" class="btn-danger"/><button string="Cancel" special="cancel"/></footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -21,7 +21,7 @@
     <button name="action_generate_internal_reference" type="object" string="Generate Internal Ref" class="btn-secondary" invisible="internal_reference" groups="fleetone_cost.group_fleetone_cost_user"/>
     <button name="action_send_large_cost_alert" type="object" string="Send Large Cost Alert" class="btn-secondary" invisible="not is_large_cost" groups="fleetone_cost.group_fleetone_cost_manager"/>
    </xpath>
-   <xpath expr="//sheet" position="inside"><group string="FleetOne Cost Control"><group><field name="cost_code_id"/><field name="department_id"/><field name="location_id"/></group><group><field name="internal_reference"/><field name="is_large_cost" readonly="1"/><field name="large_cost_threshold" readonly="1"/><field name="approval_required" readonly="1"/></group><field name="note_internal"/></group><button name="action_open_cost_analytics" type="object" string="Open Cost Analytics" icon="fa-bar-chart" groups="fleetone_cost.group_fleetone_cost_user"/></xpath>
+   <xpath expr="//sheet" position="inside"><group string="FleetOne Cost Control"><group><field name="cost_code_id"/><field name="department_id"/><field name="location_id"/></group><group><field name="internal_reference"/><field name="is_large_cost" readonly="1"/><field name="large_cost_threshold" readonly="1"/><field name="approval_required" readonly="1"/></group><field name="note_internal"/></group><button name="action_open_cost_analytics" type="object" string="Open Cost Analytics" icon="fa-bar-chart" groups="fleetone_cost.group_fleetone_cost_user" title="Open Cost Analytics"/></xpath>
   </field>
  </record>
 
@@ -41,7 +41,7 @@
   <field name="name">fleet.vehicle.log.contract.form.fleetone.cost</field><field name="model">fleet.vehicle.log.contract</field><field name="inherit_id" ref="fleet.fleet_vehicle_log_contract_view_form"/>
   <field name="arch" type="xml">
    <xpath expr="//header" position="inside"><button name="action_generate_internal_reference" type="object" string="Generate Internal Ref" class="btn-secondary" invisible="internal_reference" groups="fleetone_cost.group_fleetone_cost_user"/><button name="action_send_large_cost_alert" type="object" string="Send Large Cost Alert" class="btn-secondary" invisible="not is_large_cost" groups="fleetone_cost.group_fleetone_cost_manager"/></xpath>
-   <xpath expr="//sheet" position="inside"><group string="FleetOne Cost Control"><group><field name="cost_code_id"/><field name="department_id"/><field name="location_id"/></group><group><field name="internal_reference"/><field name="is_large_cost" readonly="1"/><field name="large_cost_threshold" readonly="1"/><field name="approval_required" readonly="1"/></group><field name="note_internal"/></group><button name="action_open_cost_analytics" type="object" string="Open Cost Analytics" icon="fa-bar-chart" groups="fleetone_cost.group_fleetone_cost_user"/></xpath>
+   <xpath expr="//sheet" position="inside"><group string="FleetOne Cost Control"><group><field name="cost_code_id"/><field name="department_id"/><field name="location_id"/></group><group><field name="internal_reference"/><field name="is_large_cost" readonly="1"/><field name="large_cost_threshold" readonly="1"/><field name="approval_required" readonly="1"/></group><field name="note_internal"/></group><button name="action_open_cost_analytics" type="object" string="Open Cost Analytics" icon="fa-bar-chart" groups="fleetone_cost.group_fleetone_cost_user" title="Open Cost Analytics"/></xpath>
   </field>
  </record>
 

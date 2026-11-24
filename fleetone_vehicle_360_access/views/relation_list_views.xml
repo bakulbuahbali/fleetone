@@ -1,0 +1,299 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="view_access_component_registry_ids_list" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_access_component_registry_ids_list</field>
+    <field name="model">fleetone.component.registry</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml"><list create="0" edit="0" delete="0" limit="40">
+                            <field name="name"/>
+                            <field name="template_id"/>
+                            <field name="serial_no"/>
+                            <field name="category_id"/>
+                            <field name="state" widget="badge"/>
+                            <field name="warranty_status" widget="badge" optional="show"/>
+                            <button name="action_open_registry" type="object" string="Open" icon="fa-external-link" title="Open"/>
+                        </list>
+                    </field>
+  </record>
+  <record id="view_access_component_event_ids_list" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_access_component_event_ids_list</field>
+    <field name="model">fleetone.component.event</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml"><list string="Component Events" default_order="event_date desc, id desc" limit="40" create="0" edit="0" delete="0">
+                    <field name="name"/>
+                    <field name="event_date"/>
+                    <field name="event_type"/>
+                    <field name="template_id"/>
+                    <field name="registry_id"/>
+                    <field name="vehicle_id"/>
+                    <field name="description"/>
+                    <field name="currency_id" column_invisible="1"/>
+                    <field name="total_cost" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                    <field name="company_id"/>
+                    <field name="user_id"/>
+                    <field name="active" optional="hide"/>
+                </list>
+            </field>
+  </record>
+  <record id="view_access_component_meter_ids_list" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_access_component_meter_ids_list</field>
+    <field name="model">fleetone.component.meter</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml"><list string="Component Meter Readings" default_order="reading_date desc, id desc" limit="40" create="0" edit="0" delete="0">
+                    <field name="name"/>
+                    <field name="reading_date"/>
+                    <field name="registry_id"/>
+                    <field name="template_id"/>
+                    <field name="vehicle_id"/>
+                    <field name="meter_type"/>
+                    <field name="unit"/>
+                    <field name="value"/>
+                    <field name="previous_value" optional="hide"/>
+                    <field name="delta_value"/>
+                    <field name="source"/>
+                    <field name="state"/>
+                    <field name="user_id" optional="hide"/>
+                    <field name="active" optional="hide"/>
+                </list>
+            </field>
+  </record>
+  <record id="view_access_component_attachment_ids_list" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_access_component_attachment_ids_list</field>
+    <field name="model">fleetone.component.attachment</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml"><list string="Component Attachments" default_order="document_date desc, id desc" limit="40" create="0" edit="0" delete="0">
+                    <field name="name"/>
+                    <field name="document_type"/>
+                    <field name="document_date"/>
+                    <field name="reference"/>
+                    <field name="registry_id"/>
+                    <field name="template_id"/>
+                    <field name="event_id"/>
+                    <field name="vehicle_id"/>
+                    <field name="partner_id"/>
+                    <field name="file_name"/>
+                    <field name="mimetype" optional="hide"/>
+                    <field name="is_public" optional="hide"/>
+                    <field name="active" optional="hide"/>
+                </list>
+            </field>
+  </record>
+  <record id="view_access_fleetone_document_ids_list" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_access_fleetone_document_ids_list</field>
+    <field name="model">fleetone.document</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml"><list create="0" edit="0" delete="0" decoration-danger="expiry_status == 'expired' or compliance_state == 'non_compliant'" decoration-warning="expiry_status == 'expiring'" limit="40">
+                            <field name="doc_no"/>
+                            <field name="name"/>
+                            <field name="doc_type_id"/>
+                            <field name="valid_to"/>
+                            <field name="expiry_status" widget="badge"/>
+                            <field name="compliance_state" widget="badge"/>
+                            <field name="state" widget="badge"/>
+                            <button name="action_open_latest_attachment" type="object" string="Open File" icon="fa-paperclip" invisible="not latest_attachment_id" title="Open File"/>
+                        <field name="latest_attachment_id" column_invisible="True"/></list>
+                    </field>
+  </record>
+  <record id="view_access_fleetone_fluid_ticket_ids_list" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_access_fleetone_fluid_ticket_ids_list</field>
+    <field name="model">fleetone.fluid.ticket</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml"><list create="0" edit="0" delete="0" decoration-warning="validation_state == 'warning'" decoration-danger="state == 'voided'" limit="40">
+                            <field name="transaction_date"/><field name="name"/><field name="fluid_type_id"/><field name="component_id" optional="hide"/><field name="quantity"/><field name="uom_id"/><field name="meter_reading_value" optional="show"/><field name="total_cost" optional="show"/><field name="validation_state" widget="badge"/><field name="state" widget="badge"/>
+                            <button name="action_open_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
+                        </list>
+                    </field>
+  </record>
+  <record id="view_access_fleetone_fuel_ticket_ids_list" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_access_fleetone_fuel_ticket_ids_list</field>
+    <field name="model">fleetone.fuel.ticket</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0" decoration-warning="anomaly" decoration-danger="state == 'voided'" limit="40">
+        <field name="transaction_date"/>
+        <field name="name"/>
+        <field name="fuel_type_id"/>
+        <field name="tank_id"/>
+        <field name="quantity"/>
+        <field name="meter_reading_value"/>
+        <field name="mpg" optional="show"/>
+        <field name="gph" optional="show"/>
+        <field name="total_cost"/>
+        <field name="validation_state" widget="badge"/>
+        <field name="state" widget="badge"/>
+        <button name="action_open_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_access_fleetone_license_ids_list" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_access_fleetone_license_ids_list</field>
+    <field name="model">fleetone.unit.license</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml"><list string="Unit License &amp; Permit Register" create="0" edit="0" delete="0" decoration-danger="is_expired or missing_attachment" decoration-warning="is_expiring_soon and not is_expired" decoration-muted="not active" limit="40">
+                <field name="code"/>
+                <field name="vehicle_id"/>
+                <field name="document_type" widget="badge"/>
+                <field name="type_code" optional="show"/>
+                <field name="type_name"/>
+                <field name="license_number"/>
+                <field name="status" widget="badge"/>
+                <field name="expiry_date"/>
+                <field name="days_to_expiry" optional="show"/>
+                <field name="compliance_level" widget="badge" optional="show"/>
+                <field name="priority" widget="badge" optional="show"/>
+                <field name="responsible_user_id" optional="hide"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <button name="action_open_specialized_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
+            </list>
+        </field>
+  </record>
+  <record id="view_access_vehicle_license_ids_list" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_access_vehicle_license_ids_list</field>
+    <field name="model">fleetone.vehicle.license</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml"><list create="0" edit="0" delete="0" decoration-danger="compliance_status == 'non_compliant'" decoration-warning="compliance_status == 'warning'" limit="40">
+                                    <field name="code"/>
+                                    <field name="license_type_id"/>
+                                    <field name="registration_number"/>
+                                    <field name="expiry_date"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="compliance_status" widget="badge"/>
+                                    <button name="action_open_master_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
+                                </list>
+                            </field>
+  </record>
+  <record id="view_access_permit_ids_list" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_access_permit_ids_list</field>
+    <field name="model">fleetone.permit</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml"><list create="0" edit="0" delete="0" decoration-danger="compliance_status == 'non_compliant'" decoration-warning="compliance_status == 'warning'" limit="40">
+                                    <field name="code"/>
+                                    <field name="permit_type_id"/>
+                                    <field name="permit_number"/>
+                                    <field name="expiry_date"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="compliance_status" widget="badge"/>
+                                    <button name="action_open_master_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
+                                </list>
+                            </field>
+  </record>
+  <record id="view_access_fleetone_maintenance_history_ids_list" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_access_fleetone_maintenance_history_ids_list</field>
+    <field name="model">fleetone.maintenance.history</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml"><list create="0" edit="0" delete="0" decoration-success="repair_state == 'closed'" decoration-danger="repair_state == 'cancelled'" decoration-warning="repair_state in ['waiting_parts','waiting_vendor']" default_order="scheduled_datetime desc" limit="40">
+        <field name="name"/>
+        <field name="vehicle_id"/>
+        <field name="unit_id_snapshot" optional="hide"/>
+        <field name="current_unit_id" optional="hide" readonly="1"/><field name="repair_state" widget="badge"/>
+        <field name="repair_type" optional="show"/>
+        <field name="scheduled_datetime"/>
+        <field name="completed_datetime" optional="show"/>
+        <field name="vendor_id" optional="show"/>
+        <field name="workshop_state" widget="badge" optional="show"/>
+        <field name="odometer_snapshot" optional="show"/>
+        <field name="labor_total" sum="Labor" optional="hide"/>
+        <field name="part_total" sum="Parts" optional="hide"/>
+        <field name="total_amount" sum="Total Cost"/>
+        <field name="currency_id" column_invisible="True"/>
+        <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+        <button name="action_open_repair_order" type="object" string="RO" icon="fa-external-link" title="RO"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_access_fleetone_meter_ids_list" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_access_fleetone_meter_ids_list</field>
+    <field name="model">fleetone.vehicle.meter</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml"><list create="0" delete="0" default_order="sequence, id" decoration-success="state == 'active' and is_primary" decoration-muted="state in ('replaced','retired')" limit="40" edit="0">
+                            <field name="sequence" widget="handle" optional="hide"/>
+                            <field name="name"/>
+                            <field name="meter_type" widget="badge"/>
+                            <field name="uom"/>
+                            <field name="current_value"/>
+                            <field name="current_effective_value" optional="show"/>
+                            <field name="is_primary"/>
+                            <field name="state" widget="badge"/>
+                            <button name="action_record_reading" type="object" string="Read" icon="fa-plus-circle" invisible="state != 'active'" groups="fleetone_meter.group_fleetone_meter_user" title="Read"/>
+                            <button name="action_open_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
+                        </list>
+                    </field>
+  </record>
+  <record id="view_access_fleetone_recall_line_ids_list" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_access_fleetone_recall_line_ids_list</field>
+    <field name="model">fleetone.recall.unit.line</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml"><list limit="40" create="0" edit="0" delete="0">
+              <field name="campaign_id"/>
+              <field name="planned_date"/>
+              <field name="action_type"/>
+              <field name="generated_reference"/>
+              <field name="generated_ro_id" column_invisible="True"/>
+              <field name="generated_tickler_id" column_invisible="True"/>
+              <field name="state"/>
+              <button name="action_open_generated" type="object" string="Open Action" icon="fa-external-link" invisible="not generated_ro_id and not generated_tickler_id" title="Open Action"/>
+            </list>
+          </field>
+  </record>
+  <record id="view_access_fleetone_tickler_ids_list" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_access_fleetone_tickler_ids_list</field>
+    <field name="model">fleetone.vehicle.tickler</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml"><list create="0" delete="0" edit="0" decoration-danger="status in ['overdue','escalated']" decoration-warning="status == 'due'" limit="40">
+                            <field name="state" column_invisible="True"/><field name="code"/><field name="name"/><field name="repair_code_id"/><field name="due_date"/><field name="severity" widget="badge"/><field name="status" widget="badge"/><field name="responsible_id"/><button name="action_done" type="object" string="Resolve" icon="fa-check" groups="fleetone_tickler.group_fleetone_tickler_user" invisible="state not in ['draft','open']" title="Resolve"/>
+                        </list>
+                    </field>
+  </record>
+  <record id="view_access_fleetone_tire_ids_list" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_access_fleetone_tire_ids_list</field>
+    <field name="model">fleetone.tire</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml"><list create="0" delete="0" decoration-warning="condition_state == 'warning'" decoration-danger="condition_state == 'replace'" limit="40" edit="0">
+            <field name="tire_id"/>
+            <field name="location_id"/>
+            <field name="definition_id"/>
+            <field name="manufacturer_id" optional="show"/>
+            <field name="actual_distance" optional="show"/>
+            <field name="distance_uom" optional="hide"/>
+            <field name="current_tread_depth" optional="show"/>
+            <field name="tread_uom" optional="hide"/>
+            <field name="estimated_remaining_life_percent" widget="progressbar" optional="show"/>
+            <field name="condition_state" widget="badge"/>
+            <button name="action_open_record" type="object" icon="fa-external-link" title="Open Tire"/>
+            <button name="action_record_inspection" type="object" icon="fa-search" title="Inspect Tire" groups="fleetone_tire.group_fleetone_tire_user"/>
+            <button name="action_open_move_wizard" type="object" icon="fa-exchange" title="Move / Rotate Tire" groups="fleetone_tire.group_fleetone_tire_user"/>
+          </list>
+        </field>
+  </record>
+  <record id="view_access_fleetone_tracker_assignment_ids_list" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_access_fleetone_tracker_assignment_ids_list</field>
+    <field name="model">fleetone.vehicle.tracker.assignment</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml"><list create="0" edit="0" delete="0" default_order="date_start desc" limit="40">
+                            <field name="device_id"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="reason"/>
+                            <field name="is_active_assignment"/>
+                            <button name="action_open_device" type="object" string="Device" icon="fa-external-link" title="Device"/>
+                            <button name="action_remove" type="object" string="Remove" invisible="not is_active_assignment" groups="fleetone_tracker.group_fleetone_tracker_manager"/>
+                        </list>
+                    </field>
+  </record>
+  <record id="view_access_fleetone_picture_ids_list" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_access_fleetone_picture_ids_list</field>
+    <field name="model">fleetone.vehicle.picture</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml">
+      <list limit="40">
+        <field name="picture_code" readonly="1"/>
+        <field name="name"/>
+        <field name="picture_type"/>
+        <field name="date_taken"/>
+        <field name="taken_by_id"/>
+        <button name="action_open_picture" type="object" string="Open" icon="fa-external-link" title="Open"/>
+      </list>
+    </field>
+  </record>
+</odoo>
+

@@ -21,3 +21,4 @@
 | XLSX optional | DEFER_WITH_CONTRACT | Native CSV is implemented without external dependencies; XLSX remains optional for a future dedicated exporter |
 | Dashboard client action/OWL | MOVE_TO_NAMED_OWNER | #37 `fleetone_dashboard`; #36 publishes stable facts/KPI snapshots and native graph/pivot surfaces |
 
+

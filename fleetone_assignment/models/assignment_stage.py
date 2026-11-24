@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Configurable display stages mirroring the controlled Assignment workflow."""
 

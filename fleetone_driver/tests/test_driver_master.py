@@ -1,4 +1,5 @@
 
+
 # -*- coding: utf-8 -*-
 
 from odoo import Command, fields
@@ -125,7 +126,7 @@ class TestFleetOneDriverMaster(TransactionCase):
         normal_user = self.env["res.users"].create({
             "name": "Driver Read User",
             "login": "driver_read_user_test",
-            "groups_id": [Command.set([self.env.ref("fleetone_driver.group_driver_user").id])],
+            "group_ids": [Command.set([self.env.ref("fleetone_driver.group_driver_user").id])],
         })
         with self.assertRaises(AccessError):
             history.with_user(normal_user).write({"reason": "tamper"})
@@ -134,4 +135,6 @@ class TestFleetOneDriverMaster(TransactionCase):
         self.driver.action_activate()
         with self.assertRaises(UserError):
             self.driver.unlink()
+
+
 

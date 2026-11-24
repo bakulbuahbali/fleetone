@@ -45,7 +45,7 @@
             <form string="Inventory Bin / Shelf">
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_parts" type="object" class="oe_stat_button" icon="fa-cubes">
+                        <button name="action_view_parts" type="object" class="oe_stat_button" icon="fa-cubes" title="Cubes">
                             <field name="inventory_master_count" widget="statinfo" string="Parts"/>
                         </button>
                     </div>

@@ -55,3 +55,4 @@ class TestDashboardBridge(DashboardCase):
 
     def test_tracker_bridge_variance_extension(self):
         self.assertIn("total_revenue_variance_amount", self.Bridge._fields)
+

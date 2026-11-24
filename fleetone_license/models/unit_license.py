@@ -27,6 +27,7 @@ class FleetoneUnitLicense(models.Model):
         store=True,
         readonly=True,
         index=True,
+        default=None,
     )
 
     currency_id = fields.Many2one(
@@ -51,7 +52,7 @@ class FleetoneUnitLicense(models.Model):
     )
     responsible_user_id = fields.Many2one(
         comodel_name="res.users",
-        string="Responsible User",
+        string='Vehicle License Owner',
         default=lambda self: self.env.user,
         tracking=True,
         help="User responsible for maintaining and renewing this document.",
@@ -258,7 +259,7 @@ class FleetoneUnitLicense(models.Model):
     )
 
     attachment_count = fields.Integer(
-        string="Attachment Count",
+        string='Linked Document Attachments',
         compute="_compute_attachment_count",
         help="Number of attachments linked to this document.",
     )

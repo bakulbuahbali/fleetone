@@ -64,13 +64,13 @@
                     <field name="active" invisible="1"/>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_tool_assignments" type="object" class="oe_stat_button" icon="fa-exchange" groups="fleetone_tool.group_fleetone_tool_viewer">
+                        <button name="action_open_tool_assignments" type="object" class="oe_stat_button" icon="fa-exchange" groups="fleetone_tool.group_fleetone_tool_viewer" title="Exchange">
                             <field name="tool_assignment_count" widget="statinfo" string="Assignments"/>
                         </button>
-                        <button name="action_open_employee" type="object" class="oe_stat_button" icon="fa-user" invisible="not employee_id">
+                        <button name="action_open_employee" type="object" class="oe_stat_button" icon="fa-user" invisible="not employee_id" title="Employee">
                             <div class="o_stat_info"><span class="o_stat_text">Employee</span></div>
                         </button>
-                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck" invisible="not vehicle_id">
+                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck" invisible="not vehicle_id" title="Vehicle">
                             <div class="o_stat_info"><span class="o_stat_text">Unit</span></div>
                         </button>
                     </div>
@@ -97,8 +97,8 @@
                         </group>
                     </group>
                     <div class="mb-3">
-                        <button name="action_issue_kit" type="object" string="Issue This Kit" class="btn btn-secondary" icon="fa-share-square-o" groups="fleetone_tool.group_fleetone_tool_user" invisible="state != 'active'"/>
-                        <button name="action_open_tool_assignments" type="object" string="Review Assignment History" class="btn btn-secondary" icon="fa-history"/>
+                        <button name="action_issue_kit" type="object" string="Issue This Kit" class="btn btn-secondary" icon="fa-share-square-o" groups="fleetone_tool.group_fleetone_tool_user" invisible="state != 'active'" title="Issue This Kit"/>
+                        <button name="action_open_tool_assignments" type="object" string="Review Assignment History" class="btn btn-secondary" icon="fa-history" title="Review Assignment History"/>
                     </div>
                     <notebook>
                         <page string="Kit Requirements">
@@ -112,7 +112,7 @@
                                     <field name="minimum_quantity"/>
                                     <field name="is_mandatory"/>
                                     <field name="active" optional="hide"/>
-                                    <button name="action_open_tool" type="object" string="Open Tool" icon="fa-external-link" invisible="not tool_inventory_id"/>
+                                    <button name="action_open_tool" type="object" string="Open Tool" icon="fa-external-link" invisible="not tool_inventory_id" title="Open Tool"/>
                                 </list>
                             </field>
                             <group>

@@ -243,4 +243,3 @@ class FleetOneInsurancePolicyEndorseWizard(models.TransientModel):
             }
         )
         return {"type": "ir.actions.act_window", "name": _("Insurance Endorsement"), "res_model": "fleetone.insurance.endorsement", "res_id": endorsement.id, "view_mode": "form", "target": "current"}
-

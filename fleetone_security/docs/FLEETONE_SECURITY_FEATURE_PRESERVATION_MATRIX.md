@@ -1,4 +1,3 @@
-
 # FleetOne Security — Feature Preservation Matrix
 
 | Original capability | Corrected status | Evidence / treatment |

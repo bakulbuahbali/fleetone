@@ -872,4 +872,3 @@ class PurchaseOrder(models.Model):
     def action_print_fleetone_purchase(self):
         self.ensure_one()
         return self.env.ref("fleetone_purchase.action_report_fleetone_purchase_order").report_action(self)
-

@@ -1,3 +1,2 @@
-
 # No external Python dependency. Odoo 19 Community provides all runtime requirements.
 

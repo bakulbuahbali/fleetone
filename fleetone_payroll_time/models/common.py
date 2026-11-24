@@ -31,3 +31,4 @@ def has_internal_token(env):
 def internal(recordset):
     """Return the same recordset with the unforgeable process-local owner token."""
     return recordset.with_context(_fleetone_payroll_internal_token=_PAYROLL_INTERNAL_TOKEN)
+

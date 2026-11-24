@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <record id="view_tire_data_run_list" model="ir.ui.view">
+    <field name="name">fleetone.tire.data.run.list</field>
+    <field name="model">fleetone.tire.data.run</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/><field name="company_id"/><field name="reference_date"/>
+        <field name="state" widget="badge"/><field name="product_count"/><field name="asset_count"/><field name="completed_at"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_tire_data_run_form" model="ir.ui.view">
+    <field name="name">fleetone.tire.data.run.form</field>
+    <field name="model">fleetone.tire.data.run</field>
+    <field name="arch" type="xml">
+      <form string="Paket Data Ban">
+        <header>
+          <button name="action_generate" type="object" string="Isi Data Ban" class="btn-primary" invisible="state == 'done'"/>
+          <button name="action_assets" type="object" string="Lihat Aset Ban" invisible="state != 'done'"/>
+          <button name="action_products" type="object" string="Lihat Produk" invisible="state != 'done'"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="oe_title"><h1><field name="name" readonly="state == 'done'"/></h1></div>
+          <group>
+            <group>
+              <field name="company_id" readonly="state == 'done'"/>
+              <field name="reference_date" readonly="state == 'done'"/>
+              <field name="currency_id" invisible="1"/>
+              <field name="heavy_truck_unit_cost" readonly="state == 'done'"/>
+              <field name="vehicle_id" readonly="state == 'done'" options="{'no_create': True}"/>
+            </group>
+            <group>
+              <field name="pack_key"/><field name="product_count"/><field name="asset_count"/><field name="completed_at"/>
+            </group>
+          </group>
+          <div class="alert alert-info" role="alert">
+            Mengisi 36 produk dan 288 aset beserta master, lokasi, repair, retread, inspeksi, dan satu scrap.
+            Unit opsional hanya untuk kendaraan latihan dengan axle 2 roda ganda, tanpa ban Mounted, dan odometer sah.
+            Kosongkan Unit untuk membuat data gudang/vendor tanpa pemasangan. Tidak ada perubahan stok atau odometer.
+          </div>
+          <group string="Ringkasan Hasil" invisible="state != 'done'"><field name="result_summary" nolabel="1"/></group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_tire_data_run" model="ir.actions.act_window">
+    <field name="name">Paket Data Ban</field><field name="res_model">fleetone.tire.data.run</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_tire_data_run" name="Paket Data Ban" parent="fleetone_tire.menu_fleetone_tire_root"
+            action="action_tire_data_run" sequence="90" groups="fleetone_tire.group_fleetone_tire_manager"/>
+</odoo>

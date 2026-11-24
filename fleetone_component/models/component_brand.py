@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -30,7 +29,7 @@ class FleetOneComponentBrand(models.Model):
     name = fields.Char(
         string="Brand Name",
         required=True,
-        index=True,
+        index="trigram",
         tracking=True,
         translate=True,
         help="Nama brand/pabrikan komponen. Contoh: Cummins, Allison, ZF, Bridgestone, Bosch, dll.",
@@ -252,4 +251,7 @@ class FleetOneComponentBrand(models.Model):
             "context": {"search_default_brand_id": self.id},
             "target": "current",
         }
+
+
+
 

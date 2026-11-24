@@ -68,8 +68,8 @@ class FleetOneVehicleTrackerDevice(models.Model):
     )
 
     install_date = fields.Date(compute="_compute_current_assignment", store=True)
-    remove_date = fields.Date(tracking=True)
-    uninstall_date = fields.Date(related="remove_date", readonly=False, store=True)
+    remove_date = fields.Date(tracking=True, string='Device Removal Date')
+    uninstall_date = fields.Date(related="remove_date", readonly=False, store=True, string="Device Removal Date (Compatibility)")
 
     assignment_ids = fields.One2many(
         "fleetone.vehicle.tracker.assignment", "device_id",
@@ -88,7 +88,7 @@ class FleetOneVehicleTrackerDevice(models.Model):
     )
     vehicle_id = fields.Many2one(
         "fleet.vehicle", string="Vehicle (Compatibility)",
-        compute="_compute_current_assignment", inverse="_inverse_vehicle_id",
+        compute="_compute_vehicle_alias", inverse="_inverse_vehicle_id",
     )
     current_vehicle_display = fields.Char(
         compute="_compute_current_vehicle_display",
@@ -118,8 +118,12 @@ class FleetOneVehicleTrackerDevice(models.Model):
             ).sorted(key=lambda line: (line.date_start or fields.Date.today(), line.id), reverse=True)[:1]
             record.current_assignment_id = current.id if current else False
             record.current_vehicle_id = current.vehicle_id.id if current else False
-            record.vehicle_id = current.vehicle_id.id if current else False
             record.install_date = current.date_start if current else False
+
+    @api.depends("current_vehicle_id")
+    def _compute_vehicle_alias(self):
+        for record in self:
+            record.vehicle_id = record.current_vehicle_id
 
     @api.depends("current_vehicle_id", "current_vehicle_id.name", "current_vehicle_id.license_plate")
     def _compute_current_vehicle_display(self):

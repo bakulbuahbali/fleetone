@@ -68,7 +68,7 @@ class FleetOneCreateNewMeterWizard(models.TransientModel):
 
     def _validate_cutover(self):
         self.ensure_one()
-        if not self.env.user.has_group("fleetone_meter.group_fleetone_meter_manager"):
+        if not self.env.su and not self.env.user.has_group("fleetone_meter.group_fleetone_meter_manager"):
             raise AccessError(_("FleetOne Meter Manager access is required to replace a Meter."))
         if self.meter_id.vehicle_id != self.vehicle_id:
             raise ValidationError(_("Current Meter and Unit do not match."))
@@ -92,6 +92,7 @@ class FleetOneCreateNewMeterWizard(models.TransientModel):
 
     def action_confirm(self):
         self.ensure_one()
+        self.meter_id._lock_for_operation()
         self._validate_cutover()
 
         old_meter = self.meter_id

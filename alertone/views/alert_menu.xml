@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_alertone_root" name="AlertOne" sequence="55" groups="alertone.group_alertone_user"/>
+
+    <menuitem id="menu_alertone_dashboard" name="Dashboard" parent="menu_alertone_root" action="action_alertone_dashboard_server" sequence="5"/>
+    <menuitem id="menu_alertone_my_alerts" name="My Alerts" parent="menu_alertone_root" action="action_alertone_my_alerts" sequence="10"/>
+    <menuitem id="menu_alertone_active_alerts" name="Active Alerts" parent="menu_alertone_root" action="action_alertone_active_alerts" sequence="20"/>
+    <menuitem id="menu_alertone_critical_alerts" name="Critical Alerts" parent="menu_alertone_root" action="action_alertone_critical_alerts" sequence="30"/>
+    <menuitem id="menu_alertone_overdue_alerts" name="Overdue Alerts" parent="menu_alertone_root" action="action_alertone_overdue_alerts" sequence="35"/>
+    <menuitem id="menu_alertone_acknowledged_alerts" name="Acknowledged" parent="menu_alertone_root" action="action_alertone_acknowledged_alerts" sequence="40"/>
+    <menuitem id="menu_alertone_snoozed_alerts" name="Snoozed" parent="menu_alertone_root" action="action_alertone_snoozed_alerts" sequence="45"/>
+    <menuitem id="menu_alertone_escalated_alerts" name="Escalated" parent="menu_alertone_root" action="action_alertone_escalated_alerts" sequence="50"/>
+    <menuitem id="menu_alertone_resolved_alerts" name="Resolved" parent="menu_alertone_root" action="action_alertone_resolved_alerts" sequence="55"/>
+    <menuitem id="menu_alertone_all_alerts" name="All Alerts" parent="menu_alertone_root" action="action_alertone_alerts" sequence="60"/>
+
+    <menuitem id="menu_alertone_reporting_root" name="Reporting" parent="menu_alertone_root" sequence="80" groups="alertone.group_alertone_manager"/>
+    <menuitem id="menu_alertone_analysis" name="Alert Analysis" parent="menu_alertone_reporting_root" action="action_alertone_analysis" sequence="10"/>
+    <menuitem id="menu_alertone_history" name="Alert History" parent="menu_alertone_reporting_root" action="action_alertone_history" sequence="20"/>
+    <menuitem id="menu_alertone_deliveries" name="Notification Deliveries" parent="menu_alertone_reporting_root" action="action_alertone_deliveries" sequence="30"/>
+
+    <menuitem id="menu_alertone_config_root" name="Configuration" parent="menu_alertone_root" sequence="90" groups="alertone.group_alertone_admin"/>
+    <menuitem id="menu_alertone_rules" name="Alert Rules" parent="menu_alertone_config_root" action="action_alertone_rules" sequence="10"/>
+    <menuitem id="menu_alertone_recipient_groups" name="Recipient Groups" parent="menu_alertone_config_root" action="action_alertone_recipient_groups" sequence="20"/>
+    <menuitem id="menu_alertone_teams" name="Teams" parent="menu_alertone_config_root" action="action_alertone_teams" sequence="30"/>
+    <menuitem id="menu_alertone_types" name="Alert Types" parent="menu_alertone_config_root" action="action_alertone_types" sequence="40"/>
+    <menuitem id="menu_alertone_severity" name="Severity" parent="menu_alertone_config_root" action="action_alertone_severity" sequence="50"/>
+    <menuitem id="menu_alertone_channels" name="Notification Channels" parent="menu_alertone_config_root" action="action_alertone_channels" sequence="60"/>
+    <menuitem id="menu_alertone_test_lab" name="System Test Lab" parent="menu_alertone_config_root" action="action_alertone_test_lab" sequence="5" groups="alertone.group_alertone_admin"/>
+    <menuitem id="menu_alertone_test_results" name="System Test Results" parent="menu_alertone_config_root" action="action_alertone_test_results" sequence="6" groups="alertone.group_alertone_admin"/>
+    <menuitem id="menu_alertone_settings" name="Settings" parent="menu_alertone_config_root" action="action_alertone_settings" sequence="70" groups="base.group_system"/>
+</odoo>

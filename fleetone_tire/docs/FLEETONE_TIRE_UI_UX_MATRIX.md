@@ -1,4 +1,3 @@
-
 # FleetOne Tire — UI/UX Matrix Per Model
 
 | Model / extension | Form | List | Search | Other | Enterprise actions |

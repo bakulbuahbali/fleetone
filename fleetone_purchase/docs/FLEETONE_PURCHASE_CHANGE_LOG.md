@@ -18,4 +18,3 @@
 - Added backend role boundary for managed-PO conversion/commercial edits and draft-line mutation.
 - Seeded receipt/WAC cost from Odoo discounted purchase unit price and Automated PO estimates from discounted SupplierInfo.
 - Made issued evidence side effects idempotent.
-

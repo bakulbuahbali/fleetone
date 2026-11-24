@@ -1,5 +1,3 @@
-
-
 # FleetOne Demo — Journey Traceability Matrix
 
 Version: `19.0.3.0.4` / catalog `2026.09.21.MBM2`
@@ -39,5 +37,3 @@ The active enterprise catalog retains explicit requirements for Component, Drive
 ## Reporting acceptance
 
 The registry includes explicit hard gates for L1 Operational, L2 Exception & Control, L3 Management, L4 KPI, L5 Analytical, L6 Executive, L7 Compliance/Audit and L8 Stakeholder reporting sufficiency. No level passes merely because one token record exists.
-
-

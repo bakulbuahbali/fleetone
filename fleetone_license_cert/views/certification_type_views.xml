@@ -16,7 +16,7 @@
                 <field name="default_reminder_days" optional="show"/>
                 <field name="driver_certification_count" optional="show"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
-                <button name="action_view_driver_certifications" type="object" string="Records" icon="fa-certificate"/>
+                <button name="action_view_driver_certifications" type="object" string="Records" icon="fa-certificate" title="Records"/>
             </list>
         </field>
     </record>
@@ -53,7 +53,7 @@
                 <sheet>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_driver_certifications" type="object" class="oe_stat_button" icon="fa-certificate">
+                        <button name="action_view_driver_certifications" type="object" class="oe_stat_button" icon="fa-certificate" title="Certificate">
                             <field name="driver_certification_count" widget="statinfo" string="Certifications"/>
                         </button>
                     </div>

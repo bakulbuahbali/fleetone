@@ -470,10 +470,35 @@ class FleetOneAlertRule(models.Model):
             sev="critical" if record.compliance_state == "non_compliant" else self.default_severity
             payload={"title":_("Document attention: %s") % self._record_ref(record),"severity":sev,"message":_("Document compliance state is %s.") % (record.compliance_state or _("attention"))}
         elif t == "pm_schedule":
-            status=record.due_status
-            if status not in ("due_soon","due","overdue") and record.data_quality_state != "attention": return False
+            status=record.service_attention if getattr(record, "service_policy_enabled", False) else record.due_status
+            if status not in ("upcoming","due_soon","due","overdue") and record.data_quality_state != "attention": return False
             sev="critical" if status == "overdue" else ("warning" if status == "due" else self.default_severity)
             payload={"title":_("PM %(status)s: %(ref)s",status=status or _("attention"),ref=self._record_ref(record)),"severity":sev,"due_date":record.next_due_date,"message":record.data_quality_note or _("Preventive Maintenance schedule requires attention.")}
+            if getattr(record, 'service_policy_enabled', False):
+                meter = record._find_current_meter('odometer')
+                distance_uom = record._service_distance_uom()
+                payload['title'] = '%s — %s %s' % (record.vehicle_id.display_name,
+                    record.service_medium or record.repair_code, 'DATA QUALITY REVIEW' if status in ('normal', 'not_due') and record.data_quality_state == 'attention' else status.upper().replace('_', ' '))
+                payload['message'] = (
+                    'Current: %s %s; Due: %s %s; Remaining: %s %s. '
+                    'Hours current/due: %s / %s. Date due: %s. '
+                    'Last service: %s. Product: %s. Expected quantity: %s %s.' % (
+                    record.current_miles, distance_uom, record.next_due_miles, distance_uom,
+                    record.next_due_miles - record.current_miles, distance_uom,
+                    record.current_hours, record.next_due_hours, record.next_due_date or '-',
+                    record.last_service_date or '-', record.service_product_id.display_name,
+                    record.expected_service_quantity, record.service_uom_id.display_name))
+                if 'fleetone.repair.service.record' in record.env.registry.models:
+                    last = record.env['fleetone.repair.service.record'].search([
+                        ('pm_schedule_id', '=', record.id), ('company_id', '=', record.company_id.id)],
+                        order='service_datetime desc, revision desc, id desc', limit=1)
+                    if last:
+                        payload['message'] += ' Last applied product: %s. Last quantity: %s %s. Last job cost: %s %s. Source: %s.' % (
+                            last.product_name, last.actual_quantity, last.uom_id.display_name, last.total_cost,
+                            last.currency_id.name, last.reference)
+                if record.data_quality_note:
+                    payload['message'] += ' Data quality: ' + record.data_quality_note
+
         elif t == "tickler":
             status=record.status
             if status not in ("warning","due","overdue","escalated"): return False
@@ -679,4 +704,3 @@ class FleetOneAlertRule(models.Model):
     def action_view_executions(self):
         self.ensure_one(); require_alert_viewer(self.env)
         return {"type":"ir.actions.act_window","name":_("Rule Executions"),"res_model":"fleetone.alert.execution","view_mode":"list,form,pivot,graph","domain":[("rule_id","=",self.id)]}
-

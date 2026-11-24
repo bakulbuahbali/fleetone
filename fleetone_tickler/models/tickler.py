@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Unit Tickler transaction and lifecycle.
 
@@ -10,7 +11,7 @@ from datetime import timedelta
 
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.osv import expression
+from odoo.fields import Domain
 
 from .common import (
     _TICKLER_INTERNAL_TOKEN,
@@ -263,7 +264,7 @@ class FleetOneVehicleTickler(models.Model):
             ],
         }
         domains = [by_value[item] for item in values if item in by_value]
-        positive = expression.OR(domains) if domains else [("id", "=", 0)]
+        positive = list(Domain.OR(domains)) if domains else [("id", "=", 0)]
         return (["!"] + positive) if operator in ("!=", "not in") else positive
 
     def _search_status(self, operator, value):

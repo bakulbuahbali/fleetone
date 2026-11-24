@@ -47,9 +47,9 @@ class FleetOnePart(models.Model):
     name = fields.Char(
         string="Part Description",
         related="product_id.name",
-        store=True,
+        store=False,
         readonly=False,
-        index=True,
+        index=False,
     )
     barcode = fields.Char(related="product_id.barcode", store=True, readonly=False)
     uom_id = fields.Many2one("uom.uom", related="product_id.uom_id", store=True)
@@ -96,6 +96,31 @@ class FleetOnePart(models.Model):
     manufacturer_part_number = fields.Char(index=True, tracking=True)
     alternate_part_number = fields.Char(index=True, tracking=True)
     notes = fields.Text()
+
+    warranty_days = fields.Integer(
+        string="Warranty Days",
+        default=0,
+        tracking=True,
+        help="Maximum calendar days covered after installation/replacement. Zero disables this limit.",
+    )
+    warranty_distance = fields.Float(
+        string="Warranty Distance",
+        default=0.0,
+        digits=(16, 2),
+        tracking=True,
+        help="Maximum odometer/distance units covered after installation. Zero disables this limit.",
+    )
+    warranty_hours = fields.Float(
+        string="Warranty Hours",
+        default=0.0,
+        digits=(16, 2),
+        tracking=True,
+        help="Maximum operating hours covered after installation. Zero disables this limit.",
+    )
+    warranty_note = fields.Text(
+        string="Warranty Guidance",
+        help="Supplier/manufacturer warranty notes used by Repair when evaluating replacement warnings.",
+    )
 
     inventory_master_ids = fields.One2many(
         "fleetone.inventory.master", "part_id", string="Inventory Locations"
@@ -148,9 +173,11 @@ class FleetOnePart(models.Model):
         self._check_part_contract()
         return res
 
-    @api.constrains("product_id", "company_id", "preferred_vendor_id", "vendor_ids", "component_template_id")
+    @api.constrains("product_id", "company_id", "preferred_vendor_id", "vendor_ids", "component_template_id", "warranty_days", "warranty_distance", "warranty_hours")
     def _check_part_contract(self):
         for rec in self:
+            if rec.warranty_days < 0 or rec.warranty_distance < 0 or rec.warranty_hours < 0:
+                raise ValidationError(_("Part warranty limits cannot be negative."))
             if not rec.product_id.active:
                 raise ValidationError(_("A FleetOne Part requires an active Odoo Product."))
             if not rec.product_id.is_storable:

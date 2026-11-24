@@ -3,7 +3,7 @@
     "name": "FleetOne - Vehicle License & Permit",
     "summary": "Enterprise vehicle licensing, registration, permits, renewal and compliance for FleetOne.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.2.0",
     "category": "Operations/Fleet",
     "author": "FleetOne Project",
     "license": "LGPL-3",
@@ -39,6 +39,8 @@
         "views/res_config_settings_views.xml",
         "wizards/renewal_wizard_views.xml",
         "views/menus.xml",
+        "wizards/unit_expiry_report_views.xml",
+        "report/unit_expiry_report.xml",
     ],
     "demo": [
         "demo/demo.xml",

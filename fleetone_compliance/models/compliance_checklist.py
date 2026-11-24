@@ -39,4 +39,3 @@ class FleetOneComplianceChecklist(models.Model):
     def action_open_requirement(self):
         self.ensure_one()
         return {'type': 'ir.actions.act_window', 'name': _('Compliance Requirement'), 'res_model': 'fleetone.compliance.requirement', 'res_id': self.requirement_id.id, 'view_mode': 'form', 'target': 'current'}
-

@@ -62,10 +62,10 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck">
+                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck" title="Vehicle">
                             <div class="o_stat_info"><span class="o_stat_text">Vehicle</span></div>
                         </button>
-                        <button name="action_open_history" type="object" class="oe_stat_button" icon="fa-history">
+                        <button name="action_open_history" type="object" class="oe_stat_button" icon="fa-history" title="History">
                             <field name="history_count" widget="statinfo" string="History"/>
                         </button>
                     </div>
@@ -136,7 +136,7 @@
                                     <field name="location_id"/>
                                     <field name="state"/>
                                     <field name="should_have_earned" optional="show"/>
-                                    <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+                                    <button name="action_open_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
                                 </list>
                             </field>
                         </page>

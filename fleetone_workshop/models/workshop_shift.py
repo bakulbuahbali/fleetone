@@ -61,4 +61,3 @@ class FleetOneWorkshopShift(models.Model):
                 raise ValidationError(_("Shift start/end must form a valid same-day time range."))
             if rec.break_hours < 0 or rec.break_hours >= rec.end_hour - rec.start_hour:
                 raise ValidationError(_("Shift break hours must be non-negative and shorter than the shift."))
-

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Human-readable Contract Type master."""
 

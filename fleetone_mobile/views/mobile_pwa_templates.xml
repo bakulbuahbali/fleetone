@@ -19,7 +19,7 @@
           </div>
         </div>
 
-        <div id="fo-mobile-status" class="alert alert-info">FleetOne Mobile is ready.</div>
+        <div id="fo-mobile-status" class="alert alert-info" role="status">FleetOne Mobile is ready.</div>
 
         <section class="card mb-3">
           <div class="card-body">
@@ -32,6 +32,19 @@
           </div>
         </section>
 
+        <section id="fo-di-app" class="card mb-3"><div class="card-body">
+          <h3>Digital Inspections</h3><p data-status="" role="status"/>
+          <label>Company<select data-company="" class="form-select"/></label>
+          <label>Trip<select data-trip="" class="form-select"/></label>
+          <label>Jenis<select data-type="" class="form-select"><option value="pretrip">Sebelum Berangkat</option><option value="posttrip">Setelah Kembali</option></select></label>
+          <button data-load="" type="button" class="btn btn-primary m-2">Muat Checklist</button>
+          <div data-lines=""/>
+          <label><input type="checkbox" data-confirm=""/> Saya memastikan hasil ini sesuai kondisi kendaraan.</label>
+          <div><button data-save="" type="button" class="btn btn-primary m-2">Simpan ke Antrean</button>
+          <button data-sync="" type="button" class="btn btn-success m-2">Kirim Antrean</button>
+          <button data-clear="" type="button" class="btn btn-outline-danger m-2">Hapus Antrean Lokal</button></div>
+          <p class="small">Muat checklist saat online. Setelah dimuat, isi dan simpan meskipun koneksi terputus. Jangan menutup halaman sebelum menyimpan. Kirim ulang memakai user dan company yang sama.</p>
+        </div></section>
         <div class="row g-3">
           <div class="col-lg-6"><section class="card h-100"><div class="card-body"><h5>Assignments</h5><div id="fo-mobile-assignments"/></div></section></div>
           <div class="col-lg-6"><section class="card h-100"><div class="card-body"><h5>Trips</h5><div id="fo-mobile-trips"/></div></section></div>
@@ -41,6 +54,8 @@
         </div>
       </main>
       <script type="module" src="/fleetone_mobile/static/src/js/mobile_app.js"></script>
+      <script type="module" src="/fleetone_mobile/static/src/js/inspection_app.js"></script>
     </t>
   </template>
 </odoo>
+

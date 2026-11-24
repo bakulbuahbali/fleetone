@@ -1,5 +1,3 @@
-
-
 FLEETONE_DEMO_RUNTIME_JOURNEY_PROGRESS_PROPAGATION_CLOSURE
 VERSION: 19.0.3.0.3
 CATALOG_VERSION: 2026.09.21.MBM2
@@ -42,5 +40,3 @@ ROOT CONTRACT DEFECT
 - No sudo, ACL broadening, company enrollment, duplicate generation, or scope reduction.
 
 WINDOWS_ODOO_RUNTIME_FOR_19.0.3.0.3: NOT_RUN
-
-

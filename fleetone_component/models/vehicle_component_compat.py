@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """Compatibility owner for Unit Component contracts moved out of fleetone_vehicle.
 
@@ -21,7 +20,7 @@ class FleetOneVehicleComponentType(models.Model):
     code = fields.Char(required=True, index=True)
     company_id = fields.Many2one("res.company", default=lambda self: self.env.company, index=True)
     description = fields.Text()
-    name = fields.Char(required=True, index=True)
+    name = fields.Char(required=True, index=True, string='Component Reference')
     sequence = fields.Integer(default=10)
     template_id = fields.Many2one(
         "fleetone.component.template",
@@ -101,7 +100,7 @@ class FleetOneVehicleComponent(models.Model):
     internal_ref = fields.Char(related="registry_id.name", store=True, readonly=True)
     manufacturer = fields.Char(compute="_compute_legacy_labels", store=True)
     model = fields.Char(compute="_compute_legacy_labels", store=True)
-    name = fields.Char(related="registry_id.display_name_full", store=True, readonly=True)
+    name = fields.Char(related="registry_id.display_name_full", store=True, readonly=True, string='Component Reference')
     note = fields.Text()
     remove_date = fields.Date(related="registry_id.remove_date", store=True, readonly=True)
     remove_meter_id = fields.Many2one("fleet.vehicle.odometer", string="Remove Meter Reference", ondelete="set null")
@@ -213,4 +212,7 @@ class FleetOneVehicleComponent(models.Model):
     def _compute_company_id(self):
         # Compatibility method name retained; company is a stored related field.
         return True
+
+
+
 

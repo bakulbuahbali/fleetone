@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Deterministic reconciliation of historical FleetOne Demo navigation."""
 from odoo import api, models
@@ -106,5 +104,3 @@ class FleetOneDemoNavigationReconciler(models.AbstractModel):
             "legacy_menus_retired": retired,
             "reconciliation": "deterministic",
         }
-
-

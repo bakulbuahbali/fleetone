@@ -27,3 +27,4 @@ class TestReportingGuardrails(ReportingCase):
     def test_14_line_report_is_related(self): self.assertEqual(self.Line._fields["report_id"].related, "run_id.report_id")
     def test_15_line_report_type_is_related(self): self.assertEqual(self.Line._fields["report_type"].related, "run_id.report_type")
 
+

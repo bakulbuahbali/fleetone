@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Tickler-specific defaults; shared Base warning buffer remains Base-owned."""
 

@@ -81,7 +81,7 @@ class FleetoneLicenseMixin(models.AbstractModel):
         help="Compatibility status mapped from the canonical lifecycle and expiry status.",
     )
     is_expiring_soon = fields.Boolean(
-        string="Expiring Soon",
+        string='Expiry Reminder Due',
         related="is_expiring",
         store=True,
         readonly=True,

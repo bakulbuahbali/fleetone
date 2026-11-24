@@ -1,4 +1,3 @@
-
 # FleetOne Vendor — Full Structural Inventory
 
 ## Baseline and corrected counts

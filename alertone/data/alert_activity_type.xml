@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="mail_activity_type_alert_followup" model="mail.activity.type">
+            <field name="name">AlertOne Follow-up</field>
+            <field name="summary">Follow up AlertOne alert</field>
+            <field name="icon">fa-bell</field>
+            <field name="sequence">15</field>
+            <field name="decoration_type">warning</field>
+            <field name="res_model">alertone.alert</field>
+        </record>
+    </data>
+</odoo>

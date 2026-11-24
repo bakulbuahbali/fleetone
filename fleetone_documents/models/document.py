@@ -39,7 +39,7 @@ class FleetoneDocument(models.Model):
 
     responsible_id = fields.Many2one(
         comodel_name="res.users",
-        string="Responsible User",
+        string='Document Owner',
         default=lambda self: self.env.user,
         index=True,
         tracking=True,
@@ -182,7 +182,7 @@ class FleetoneDocument(models.Model):
     )
 
     attachment_count = fields.Integer(
-        string="Attachment Count",
+        string='Linked Document Attachments',
         compute="_compute_line_statistics",
         store=False,
         help="Number of linked attachments/files.",

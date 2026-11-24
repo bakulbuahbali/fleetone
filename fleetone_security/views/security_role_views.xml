@@ -32,7 +32,7 @@
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_view_assigned_users" type="object" class="oe_stat_button"
-                                icon="fa-users" groups="fleetone_security.group_fleetone_security_auditor">
+                                icon="fa-users" groups="fleetone_security.group_fleetone_security_auditor" title="Users">
                             <field name="user_count" widget="statinfo" string="Assigned Users"/>
                         </button>
                     </div>

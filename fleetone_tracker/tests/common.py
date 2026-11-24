@@ -64,7 +64,7 @@ class FleetOneTrackerCase(TransactionCase):
         group = self.env.ref(group_xmlid)
         return self.env["res.users"].create({
             "name": "Tracker %s" % suffix,
-            "login": "tracker.%s@example.invalid" % suffix.lower().replace(" ", "."),
+            "login": "tracker.%s@example.test" % suffix.lower().replace(" ", "."),
             "company_id": self.env.company.id,
             "company_ids": [Command.set(self.env.company.ids)],
             "group_ids": [Command.set([group.id])],

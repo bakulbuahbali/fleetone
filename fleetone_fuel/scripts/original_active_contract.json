@@ -1,4 +1,6 @@
 
+
+
 {
   "project": "FleetOne",
   "addon": "fleetone_fuel",
@@ -10,4 +12,3 @@
   "legacy_acl_xmlid": "access_fleetone_fuel_fleetone_fuel",
   "preservation_rule": "Valid active intent must be implemented/hardened or explicitly assigned to its named owner."
 }
-

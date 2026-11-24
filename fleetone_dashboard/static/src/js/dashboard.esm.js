@@ -113,9 +113,18 @@ export class FleetOneEnterpriseDashboard extends Component {
         return Math.round(value).toLocaleString();
     }
 
+    sparkbarStyle(point) {
+        // Keep numeric conversion in JavaScript: Owl resolves Number in XML as ctx.Number.
+        const numeric = Number(point?.value || 0);
+        const value = Number.isFinite(numeric) ? numeric : 0;
+        const height = Math.max(4, Math.min(30, Math.abs(value) % 30 + 4));
+        return `height:${height}px`;
+    }
+
     tileClass(tile) {
         return `o_fleetone_kpi_card o_fleetone_kpi_${tile.status || "neutral"}`;
     }
 }
 
 registry.category("actions").add("fleetone_dashboard.enterprise_dashboard", FleetOneEnterpriseDashboard);
+

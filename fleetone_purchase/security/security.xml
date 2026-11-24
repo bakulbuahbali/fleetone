@@ -73,4 +73,3 @@
         <field name="groups" eval="[(4, ref('fleetone_purchase.group_fleetone_purchase_viewer'))]"/>
     </record>
 </odoo>
-

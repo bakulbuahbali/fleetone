@@ -51,22 +51,23 @@
              ========================================================= -->
 
         <record id="fleetone_vendor_demo_alpha" model="fleetone.vendor">
-            <field name="name">VND-DEMO-ALPHA</field>
+            <field name="code">VND-DEMO-ALPHA</field>
+            <field name="is_outside_repair_vendor">1</field>
             <field name="partner_id" ref="partner_vendor_demo_alpha"/>
             <field name="active">1</field>
-            <!-- company_id optional: keep empty for multi-company safe -->
+            <!-- Company defaults to the installing company. -->
             <field name="notes">Demo vendor untuk layanan bengkel dan perawatan rutin.</field>
         </record>
 
         <record id="fleetone_vendor_demo_bravo" model="fleetone.vendor">
-            <field name="name">VND-DEMO-BRAVO</field>
+            <field name="code">VND-DEMO-BRAVO</field>
             <field name="partner_id" ref="partner_vendor_demo_bravo"/>
             <field name="active">1</field>
             <field name="notes">Demo vendor untuk pengadaan sparepart dan consumables.</field>
         </record>
 
         <record id="fleetone_vendor_demo_charlie" model="fleetone.vendor">
-            <field name="name">VND-DEMO-CHARLIE</field>
+            <field name="code">VND-DEMO-CHARLIE</field>
             <field name="partner_id" ref="partner_vendor_demo_charlie"/>
             <field name="active">1</field>
             <field name="notes">Demo vendor untuk layanan towing dan roadside assistance.</field>

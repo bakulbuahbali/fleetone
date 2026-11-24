@@ -21,4 +21,3 @@
 | Digit-prefixed files | REJECT | User-declared backups; excluded and validator-enforced. |
 | Legacy `_sql_constraints` | REWRITE | Odoo 19 `models.Constraint` + Python shared-scope checks. |
 | Reporting/dashboard/integration/mobile/AI | DEFER_WITH_CONTRACT | #36–#40 consume Alerts; no reverse dependency. |
-

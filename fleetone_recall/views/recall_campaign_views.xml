@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
   <record id="view_fleetone_recall_campaign_search" model="ir.ui.view">
     <field name="name">fleetone.recall.campaign.search</field>
@@ -44,10 +44,7 @@
     <field name="name">fleetone.recall.campaign.list</field>
     <field name="model">fleetone.recall.campaign</field>
     <field name="arch" type="xml">
-      <list string="Recall Campaigns"
-            decoration-danger="is_overdue"
-            decoration-muted="state == 'cancelled'"
-            decoration-success="state == 'closed'">
+      <list string="Recall Campaigns" decoration-danger="is_overdue" decoration-muted="state == 'cancelled'" decoration-success="state == 'closed'">
         <field name="name"/>
         <field name="subject"/>
         <field name="manufacturer_id"/>
@@ -111,40 +108,29 @@
     <field name="arch" type="xml">
       <form string="Recall Campaign">
         <header>
-          <button name="action_select_units" type="object" string="Select Units" class="btn-primary"
-                  groups="fleetone_recall.group_fleetone_recall_user" invisible="state != 'draft'"/>
-          <button name="action_mark_ready" type="object" string="Mark Ready" class="btn-primary"
-                  groups="fleetone_recall.group_fleetone_recall_user" invisible="state != 'draft'"/>
-          <button name="action_back_to_draft" type="object" string="Back to Draft"
-                  groups="fleetone_recall.group_fleetone_recall_manager" invisible="state != 'ready'"/>
-          <button name="action_generate_actions" type="object" string="Generate Actions" class="btn-primary"
-                  groups="fleetone_recall.group_fleetone_recall_user" invisible="state not in ['ready','active']"/>
-          <button name="action_sync_progress" type="object" string="Sync Progress"
-                  groups="fleetone_recall.group_fleetone_recall_viewer" invisible="state in ['draft','closed','cancelled']"/>
-          <button name="action_open_close_wizard" type="object" string="Close / Cancel"
-                  groups="fleetone_recall.group_fleetone_recall_manager" invisible="state in ['closed','cancelled']"/>
+          <button name="action_select_units" type="object" string="Select Units" class="btn-primary" groups="fleetone_recall.group_fleetone_recall_user" invisible="state != 'draft'"/>
+          <button name="action_mark_ready" type="object" string="Mark Ready" class="btn-primary" groups="fleetone_recall.group_fleetone_recall_user" invisible="state != 'draft'"/>
+          <button name="action_back_to_draft" type="object" string="Back to Draft" groups="fleetone_recall.group_fleetone_recall_manager" invisible="state != 'ready'"/>
+          <button name="action_generate_actions" type="object" string="Generate Actions" class="btn-primary" groups="fleetone_recall.group_fleetone_recall_user" invisible="state not in ['ready','active']"/>
+          <button name="action_sync_progress" type="object" string="Sync Progress" groups="fleetone_recall.group_fleetone_recall_viewer" invisible="state in ['draft','closed','cancelled']"/>
+          <button name="action_open_close_wizard" type="object" string="Close / Cancel" groups="fleetone_recall.group_fleetone_recall_manager" invisible="state in ['closed','cancelled']"/>
           <field name="state" widget="statusbar" statusbar_visible="draft,ready,active,ready_to_close,closed,cancelled"/>
         </header>
         <sheet>
           <div class="oe_button_box" name="button_box">
-            <button name="action_view_units" type="object" class="oe_stat_button" icon="fa-truck"
-                    groups="fleetone_recall.group_fleetone_recall_viewer">
+            <button name="action_view_units" type="object" class="oe_stat_button" icon="fa-truck" groups="fleetone_recall.group_fleetone_recall_viewer" title="Vehicle">
               <field name="unit_count" widget="statinfo" string="Units"/>
             </button>
-            <button name="action_view_repair_orders" type="object" class="oe_stat_button" icon="fa-wrench"
-                    groups="fleetone_recall.group_fleetone_recall_viewer" invisible="action_type != 'repair_order'">
+            <button name="action_view_repair_orders" type="object" class="oe_stat_button" icon="fa-wrench" groups="fleetone_recall.group_fleetone_recall_viewer" invisible="action_type != 'repair_order'" title="Repair">
               <field name="repair_order_count" widget="statinfo" string="Repair Orders"/>
             </button>
-            <button name="action_view_ticklers" type="object" class="oe_stat_button" icon="fa-thumb-tack"
-                    groups="fleetone_recall.group_fleetone_recall_viewer" invisible="action_type != 'tickler'">
+            <button name="action_view_ticklers" type="object" class="oe_stat_button" icon="fa-thumb-tack" groups="fleetone_recall.group_fleetone_recall_viewer" invisible="action_type != 'tickler'" title="Thumb tack">
               <field name="tickler_count" widget="statinfo" string="Ticklers"/>
             </button>
-            <button name="action_view_history" type="object" class="oe_stat_button" icon="fa-history"
-                    groups="fleetone_recall.group_fleetone_recall_viewer">
+            <button name="action_view_history" type="object" class="oe_stat_button" icon="fa-history" groups="fleetone_recall.group_fleetone_recall_viewer" title="History">
               <field name="history_count" widget="statinfo" string="History"/>
             </button>
-            <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-shield"
-                    groups="fleetone_recall.group_fleetone_recall_viewer">
+            <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-shield" groups="fleetone_recall.group_fleetone_recall_viewer" title="Shield">
               <field name="event_count" widget="statinfo" string="Audit Events"/>
             </button>
           </div>
@@ -195,16 +181,11 @@
           <notebook>
             <page string="Recall Units" name="units">
               <div class="mb-2">
-                <button name="action_select_units" type="object" string="Select More Units" class="btn-secondary"
-                        groups="fleetone_recall.group_fleetone_recall_user" invisible="state != 'draft'"/>
-                <button name="action_generate_actions" type="object" string="Generate Pending Actions" class="btn-primary"
-                        groups="fleetone_recall.group_fleetone_recall_user" invisible="state not in ['ready','active']"/>
+                <button name="action_select_units" type="object" string="Select More Units" class="btn-secondary" groups="fleetone_recall.group_fleetone_recall_user" invisible="state != 'draft'"/>
+                <button name="action_generate_actions" type="object" string="Generate Pending Actions" class="btn-primary" groups="fleetone_recall.group_fleetone_recall_user" invisible="state not in ['ready','active']"/>
               </div>
               <field name="unit_line_ids" context="{'default_campaign_id': id}">
-                <list string="Recall Units"
-                      decoration-danger="is_overdue"
-                      decoration-success="state == 'completed'"
-                      decoration-muted="state in ['skipped','cancelled']">
+                <list string="Recall Units" decoration-danger="is_overdue" decoration-success="state == 'completed'" decoration-muted="state in ['skipped','cancelled']">
                   <field name="unit_id_snapshot" string="Unit ID"/>
                   <field name="license_plate_snapshot" optional="show"/>
                   <field name="model_snapshot" optional="show"/>
@@ -215,17 +196,14 @@
                   <field name="generated_reference"/>
                   <field name="state"/>
                   <field name="is_overdue" column_invisible="True"/>
-                  <button name="action_generate_action" type="object" string="Generate" icon="fa-cogs"
-                          groups="fleetone_recall.group_fleetone_recall_user" invisible="state != 'pending'"/>
-                  <button name="action_open_generated" type="object" string="Open Action" icon="fa-external-link"
-                          groups="fleetone_recall.group_fleetone_recall_viewer" invisible="state not in ['action_created','completed']"/>
-                  <button name="action_open_skip_wizard" type="object" string="Skip" icon="fa-forward"
-                          groups="fleetone_recall.group_fleetone_recall_manager" invisible="state != 'pending'"/>
+                  <button name="action_generate_action" type="object" string="Generate" icon="fa-cogs" groups="fleetone_recall.group_fleetone_recall_user" invisible="state != 'pending'" title="Generate"/>
+                  <button name="action_open_generated" type="object" string="Open Action" icon="fa-external-link" groups="fleetone_recall.group_fleetone_recall_viewer" invisible="state not in ['action_created','completed']" title="Open Action"/>
+                  <button name="action_open_skip_wizard" type="object" string="Skip" icon="fa-forward" groups="fleetone_recall.group_fleetone_recall_manager" invisible="state != 'pending'" title="Skip"/>
                 </list>
               </field>
             </page>
             <page string="Instructions" name="instructions">
-              <field name="instructions" placeholder="Detailed recall repair/follow-up instructions..."/>
+              <field name="instructions" placeholder="Detailed recall repair/follow-up instructions..." readonly="generation_sealed or state in ('closed','cancelled')"/>
             </page>
             <page string="Control &amp; Closure" name="closure">
               <group>
@@ -233,10 +211,8 @@
                 <field name="cancel_reason" readonly="1"/>
               </group>
               <div class="mt-2">
-                <button name="action_print_brief" type="object" string="Print Recall Brief" class="btn-secondary"
-                        groups="fleetone_recall.group_fleetone_recall_viewer"/>
-                <button name="action_print_progress" type="object" string="Print Progress Report" class="btn-secondary"
-                        groups="fleetone_recall.group_fleetone_recall_viewer"/>
+                <button name="action_print_brief" type="object" string="Print Recall Brief" class="btn-secondary" groups="fleetone_recall.group_fleetone_recall_viewer"/>
+                <button name="action_print_progress" type="object" string="Print Progress Report" class="btn-secondary" groups="fleetone_recall.group_fleetone_recall_viewer"/>
               </div>
             </page>
             <page string="Audit Trail" name="audit">
@@ -250,13 +226,12 @@
                   <field name="source_reference" optional="show"/>
                   <field name="source_model" column_invisible="True"/>
                   <field name="source_res_id" column_invisible="True"/>
-                  <button name="action_open_source" type="object" string="Source" icon="fa-external-link"
-                          invisible="not source_model or not source_res_id"/>
+                  <button name="action_open_source" type="object" string="Source" icon="fa-external-link" invisible="not source_model or not source_res_id" title="Source"/>
                 </list>
               </field>
             </page>
           </notebook>
-        </sheet>
+        <group string="Scope Seal"><field name="generation_sealed"/><field name="generation_sealed_at"/></group></sheet>
         <chatter/>
       </form>
     </field>
@@ -277,4 +252,3 @@
     <field name="search_view_id" ref="view_fleetone_recall_campaign_search"/>
   </record>
 </odoo>
-

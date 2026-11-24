@@ -18,3 +18,4 @@
 | Commented tutorial controller/demo/templates | REJECT_WITH_REASON | No active FleetOne business capability. |
 | Digit-prefixed basenames | REJECT | User-declared backup files. |
 | Integration/Mobile/AI | DEFER_WITH_CONTRACT | #38–#40 consume Dashboard/Reporting facts; no reverse dependency. |
+

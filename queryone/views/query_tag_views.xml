@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_queryone_tag_list" model="ir.ui.view">
+        <field name="name">queryone.query.tag.list</field>
+        <field name="model">queryone.query.tag</field>
+        <field name="arch" type="xml">
+            <list string="Query Tags">
+                <field name="name"/><field name="color" widget="color_picker" optional="show"/><field name="active" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_queryone_tag_form" model="ir.ui.view">
+        <field name="name">queryone.query.tag.form</field>
+        <field name="model">queryone.query.tag</field>
+        <field name="arch" type="xml">
+            <form string="Query Tag"><sheet><group><field name="name"/><field name="color" widget="color_picker"/><field name="active"/></group></sheet></form>
+        </field>
+    </record>
+    <record id="view_queryone_tag_search" model="ir.ui.view">
+        <field name="name">queryone.query.tag.search</field><field name="model">queryone.query.tag</field>
+        <field name="arch" type="xml"><search string="Search Query Tags"><field name="name"/><filter string="Active" name="active" domain="[('active','=',True)]"/></search></field>
+    </record>
+    <record id="action_queryone_tag" model="ir.actions.act_window">
+        <field name="name">Query Tags</field><field name="res_model">queryone.query.tag</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_queryone_tag_search"/>
+    </record>
+</odoo>

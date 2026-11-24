@@ -22,3 +22,4 @@ class FleetVehicle(models.Model):
         action["context"] = {"default_vehicle_ids": [(6, 0, [self.id])]}
         return action
 
+

@@ -1,5 +1,3 @@
-
-
 FLEETONE_DEMO_V23_TO_V24_BYTE_PRESERVATION
 FROM: 19.0.1.0.23
 TO: 19.0.1.0.24
@@ -27,5 +25,3 @@ views/demo_menu.xml: groups_id -> group_ids
 __manifest__.py: version 19.0.1.0.24
 PREPARED TEST / VALIDATOR / DOC / EVIDENCE updated for the same Odoo 19 menu-field contract.
 PREDECESSOR_ADDONS_MUTATED: 0
-
-

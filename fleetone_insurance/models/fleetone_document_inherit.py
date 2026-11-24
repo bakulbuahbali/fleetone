@@ -48,4 +48,3 @@ class FleetOneDocument(models.Model):
         if not self.insurance_claim_id:
             return False
         return {"type": "ir.actions.act_window", "name": _("Insurance Claim"), "res_model": "fleetone.insurance.claim", "res_id": self.insurance_claim_id.id, "view_mode": "form", "target": "current"}
-

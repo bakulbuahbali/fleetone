@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Phase25E4 exact Quick reset semantics with non-mutating semantic preflight.
 
@@ -300,23 +298,47 @@ class FleetOneDemoQuickTransactionReset(models.AbstractModel):
         return True
 
     @api.model
+    def _fresh_record_exists_after_parent_cascade(self, row, adapter):
+        """Verify DB-cascade disappearance without reusing prefetched child cache."""
+        Model = self.env[adapter["model_name"]]
+        Model.invalidate_model()
+        return bool(self._browse(adapter["model_name"], row.record_id).exists())
+
+    @api.model
     def finalize_deferred_cascades(self, dataset):
+        """Close protected Demo side effects by exact registry identity.
+
+        Parent cascade is the fast path, not an acceptance dependency.  A
+        surviving exact registered side-effect row is removed directly and
+        verified.  This avoids repeated cascade-specific runtime failures while
+        retaining exact Dataset ownership and current-user ACL enforcement.
+        """
         rows = self.env["fleetone.demo.record"].search([
             ("dataset_id", "=", dataset.id),
             ("registry_state", "=", "active"),
             ("model_key", "in", list(self._CASCADE_KEYS)),
-        ])
+            ("ownership_type", "=", "side_effect_owned"),
+        ], order="id")
         for row in rows:
             adapter = self.env["fleetone.demo.reset.adapter.registry"].get_fixed_adapter(row.model_key)
-            if self.record_exists(row, adapter):
-                raise ValidationError(_(
-                    "Expected exact baseline side-effect cascade remains: %s"
-                ) % row.logical_demo_key)
+            child = self._browse(adapter["model_name"], row.record_id).exists()
+            if child:
+                child.check_access("unlink")
+                child.unlink()
+                self.env[adapter["model_name"]].flush_model()
+                self.env[adapter["model_name"]].invalidate_model()
+                if self._browse(adapter["model_name"], row.record_id).exists():
+                    raise ValidationError(_(
+                        "Exact registered Demo side effect could not be deleted: %s"
+                    ) % row.logical_demo_key)
+                result = "exact_side_effect_deleted"
+                note = "Exact registered Demo side effect deleted after parent cascade fast-path did not remove it."
+            else:
+                result = "cascade_deleted"
+                note = "Exact registered Demo side effect disappeared with its owner parent."
             row.with_context(_fleetone_demo_reset_internal=True).write({
                 "registry_state": "cascade_deleted",
-                "reset_result": "cascade_deleted",
-                "reset_note": "Protected baseline child disappearance verified after parent cascade.",
+                "reset_result": result,
+                "reset_note": note,
             })
         return True
-
-

@@ -1,4 +1,5 @@
 
+
 # -*- coding: utf-8 -*-
 
 from odoo import _, api, fields, models
@@ -29,8 +30,7 @@ class FleetOneDriverNote(models.Model):
         default=fields.Datetime.now,
         required=True,
         index=True,
-        tracking=False,
-    )
+        )
     note_type = fields.Selection(
         [
             ("general", "General"),
@@ -95,4 +95,6 @@ class FleetOneDriverNote(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+
+
 

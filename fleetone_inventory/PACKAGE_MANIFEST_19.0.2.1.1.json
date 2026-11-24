@@ -1,0 +1,35 @@
+{
+  "addon": "fleetone_inventory",
+  "version": "19.0.2.1.1",
+  "source": "fleetone(20261006-234103).md",
+  "files_extracted": 59,
+  "xml_prefixes_normalized": [
+    "data/inventory_cron.xml",
+    "data/inventory_sequences.xml",
+    "report/inventory_reports.xml",
+    "security/inventory_record_rules.xml",
+    "security/inventory_security.xml",
+    "views/fleet_vehicle_inventory_views.xml",
+    "views/inventory_adjustment_views.xml",
+    "views/inventory_bin_views.xml",
+    "views/inventory_master_views.xml",
+    "views/inventory_menu.xml",
+    "views/inventory_quick_receive_views.xml",
+    "views/inventory_return_views.xml",
+    "views/inventory_transaction_views.xml",
+    "views/part_views.xml",
+    "views/res_config_settings_views.xml",
+    "views/stock_bridge_views.xml"
+  ],
+  "csv_prefixes_normalized": [
+    "security/ir.model.access.csv"
+  ],
+  "acl_schema_rebuilt": false,
+  "python_files_checked": 24,
+  "xml_files_checked": 16,
+  "csv_files_checked": 1,
+  "part_warranty_contract": "PRESERVED",
+  "source_static_validation": "PASS",
+  "windows_odoo_upgrade": "NOT_YET_CLAIMED"
+}
+

@@ -36,7 +36,7 @@
                 <field name="old_lifetime_value" optional="show"/>
                 <field name="state" widget="badge"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
-                <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+                <button name="action_open_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
             </list>
         </field>
     </record>
@@ -51,14 +51,14 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_old_meter" type="object" class="oe_stat_button" icon="fa-history">
+                        <button name="action_open_old_meter" type="object" class="oe_stat_button" icon="fa-history" title="History">
                             <div class="o_stat_info"><span class="o_stat_text">Old Meter</span></div>
                         </button>
-                        <button name="action_open_new_meter" type="object" class="oe_stat_button" icon="fa-tachometer">
+                        <button name="action_open_new_meter" type="object" class="oe_stat_button" icon="fa-tachometer" title="Tachometer">
                             <div class="o_stat_info"><span class="o_stat_text">New Meter</span></div>
                         </button>
                         <button name="action_open_documents" type="object" class="oe_stat_button" icon="fa-paperclip"
-                                groups="fleetone_documents.group_document_user">
+                                groups="fleetone_documents.group_document_user" title="Paperclip">
                             <field name="document_count" widget="statinfo" string="Documents"/>
                         </button>
                     </div>

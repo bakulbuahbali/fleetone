@@ -1,3 +1,4 @@
+
 # FleetOne Tickler — Odoo 19 Community
 
 `fleetone_tickler` owns FleetOne's non-essential Unit maintenance findings. It restores the Tickler contracts previously registered for movement out of the Vehicle foundation, implements the FleetWise Unit Tickler and Due Tickler concepts, and stops before the later corrective-repair transaction boundary.
@@ -24,3 +25,8 @@ The package includes deterministic source validation and 39 Odoo runtime test me
 
 
 
+
+
+## Digital Inspections 19.0.3.0.0
+
+This full addon is included in the seven-addon Digital Inspections batch. Read README_UPGRADE_ID.md, MANUAL_DIGITAL_INSPECTIONS_ID.md and UAT_DIGITAL_INSPECTIONS_ID.md in the package root. AlertOne integration is deferred. Runtime acceptance on the target Odoo 19 database is required.

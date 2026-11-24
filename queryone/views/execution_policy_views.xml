@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_queryone_policy_list" model="ir.ui.view">
+        <field name="name">queryone.execution.policy.list</field><field name="model">queryone.execution.policy</field>
+        <field name="arch" type="xml"><list string="Execution Policies" decoration-success="enabled" decoration-muted="not enabled"><field name="environment_type"/><field name="execution_mode"/><field name="operation_type"/><field name="enabled"/><field name="required_group_xmlid"/><field name="require_approval" optional="show"/><field name="require_confirmation" optional="show"/><field name="max_rows"/><field name="timeout_ms" optional="show"/><field name="lock_timeout_ms" optional="show"/></list></field>
+    </record>
+    <record id="view_queryone_policy_form" model="ir.ui.view">
+        <field name="name">queryone.execution.policy.form</field><field name="model">queryone.execution.policy</field>
+        <field name="arch" type="xml"><form string="Execution Policy"><sheet><div class="oe_title"><h1><field name="name"/></h1></div><group><group><field name="active"/><field name="environment_type"/><field name="execution_mode"/><field name="operation_type"/><field name="enabled"/></group><group><field name="required_group_xmlid"/><field name="require_approval"/><field name="require_confirmation"/><field name="max_rows"/><field name="timeout_ms"/><field name="lock_timeout_ms"/></group></group><group string="Administration Note"><field name="note" nolabel="1"/></group></sheet></form></field>
+    </record>
+    <record id="view_queryone_policy_search" model="ir.ui.view">
+        <field name="name">queryone.execution.policy.search</field><field name="model">queryone.execution.policy</field>
+        <field name="arch" type="xml"><search string="Search Execution Policies"><field name="name"/><filter string="Enabled" name="enabled" domain="[('enabled','=',True)]"/><filter string="Production" name="production" domain="[('environment_type','=','production')]"/><group><filter string="Environment" name="group_env" context="{'group_by':'environment_type'}"/><filter string="Mode" name="group_mode" context="{'group_by':'execution_mode'}"/><filter string="Operation" name="group_op" context="{'group_by':'operation_type'}"/></group></search></field>
+    </record>
+    <record id="action_queryone_policy" model="ir.actions.act_window"><field name="name">Execution Policies</field><field name="res_model">queryone.execution.policy</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_queryone_policy_search"/></record>
+</odoo>

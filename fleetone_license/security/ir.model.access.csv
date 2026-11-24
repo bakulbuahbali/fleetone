@@ -17,3 +17,4 @@ access_permit_type_manager,fleetone.permit.type manager,model_fleetone_permit_ty
 access_employee_license_compat_user,fleetone.employee.license compatibility,model_fleetone_employee_license,fleetone_license.group_vehicle_license_user,1,0,0,0
 access_vehicle_document_renewal_wizard,fleetone.vehicle.document.renewal.wizard,model_fleetone_vehicle_document_renewal_wizard,fleetone_license.group_vehicle_license_officer,1,1,1,1
 
+access_unit_expiry_report,Unit Expiration Report,model_fleetone_unit_expiry_report,fleetone_license.group_vehicle_license_user,1,1,1,1

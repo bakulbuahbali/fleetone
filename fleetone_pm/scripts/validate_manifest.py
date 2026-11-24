@@ -54,7 +54,7 @@ except Exception as exc:
     ERRORS.append(f"manifest parse failed: {exc}")
 
 require(manifest.get("name") == "FleetOne Preventive Maintenance", "unexpected addon name")
-require(manifest.get("version") == "19.0.2.0.3", "unexpected addon version")
+require(manifest.get("version") == "19.0.2.4.0", "unexpected addon version")
 require(manifest.get("license") == "LGPL-3", "license must be LGPL-3")
 require(manifest.get("installable") is True, "addon must be installable")
 require(manifest.get("application") is False, "addon #20 is not a root application")
@@ -62,7 +62,7 @@ require(manifest.get("auto_install") is False, "auto_install must be false")
 
 depends = manifest.get("depends", [])
 required_deps = {
-    "base", "mail", "web", "fleet", "uom",
+    "base", "mail", "web", "fleet", "uom", "product",
     "fleetone_base", "fleetone_vehicle", "fleetone_component",
     "fleetone_tracker", "fleetone_meter", "fleetone_fuel",
 }
@@ -99,6 +99,7 @@ expected_data = [
     "report/pm_report_templates.xml",
     "report/pm_reports.xml",
     "views/pm_menus.xml",
+    "views/service_policy_views.xml",
 ]
 require(manifest.get("data") == expected_data, "manifest data load order drift")
 for rel in expected_data:
@@ -518,4 +519,3 @@ if ERRORS:
         print("-", error)
     sys.exit(1)
 print("ERRORS: None")
-

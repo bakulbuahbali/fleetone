@@ -1,10 +1,9 @@
-
 # -*- coding: utf-8 -*-
 {
     "name": "FleetOne Fluid Management",
     "summary": "Enterprise non-fuel fluid consumption, stock issue, meter evidence, validation and recovery for FleetOne.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.3.0",
     "category": "Operations/Fleet",
     "author": "FleetOne",
     "license": "LGPL-3",
@@ -32,6 +31,7 @@
         "security/ir.model.access.csv",
         "security/fluid_record_rules.xml",
         "data/fluid_sequence.xml",
+        "data/fluid_category_data.xml",
         "data/fluid_type_data.xml",
         "data/mail_activity_type.xml",
         "data/fluid_cron.xml",
@@ -48,6 +48,8 @@
         "views/res_config_settings_views.xml",
         "report/fluid_ticket_report.xml",
         "views/fluid_menu.xml",
+        "views/fluid_catalogue_views.xml",
     ],
 }
+
 

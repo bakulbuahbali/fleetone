@@ -1,0 +1,80 @@
+"""Explicit source contracts for the few policies needing more than scalar tests."""
+
+SPECIAL_FIELDS = {
+    "component_warranty": [
+        "warranty_end_date",
+        "warranty_limit_km",
+        "warranty_limit_hours",
+        "usage_km",
+        "usage_hours",
+        "state",
+        "usage_review",
+        "warranty_usage_baseline_km",
+        "warranty_usage_baseline_hours",
+        "warranty_baseline_set",
+    ],
+    "vehicle_warranty": [
+        "fleetone_standard_warranty_end",
+        "fleetone_extended_warranty_end",
+        "fleetone_standard_warranty_odometer_limit",
+        "fleetone_extended_warranty_odometer_limit",
+        "odometer",
+        "odometer_unit",
+        "fleetone_vehicle_lifecycle_state",
+        "fleetone_hour_meter",
+        "fleetone_standard_warranty_hour_limit",
+        "fleetone_extended_warranty_hour_limit",
+    ],
+    "tread": ["state", "current_tread_depth", "minimum_tread_depth"],
+    "tire_distance": ["state", "anticipated_distance", "distance_remaining_estimate"],
+    "tire_calendar": ["state", "manufacturing_week", "manufacturing_year"],
+    "trip_stop": [
+        "state",
+        "planned_arrival",
+        "planned_departure",
+        "actual_arrival",
+        "actual_departure",
+    ],
+    "trip_inspection": [
+        "state",
+        "require_pretrip_inspection",
+        "require_posttrip_inspection",
+        "inspection_ids",
+        "operational_phase",
+    ],
+    "trip_readiness": [
+        "state",
+        "planned_start",
+        "vehicle_id.fleetone_vehicle_lifecycle_state",
+        "driver_id.operational_eligible",
+        "driver_id.license_cert_operationally_compliant",
+    ],
+    "purchase_receipt": [
+        "date_planned",
+        "product_qty",
+        "qty_received",
+        "fleetone_remaining_qty",
+        "order_id.state",
+        "order_id.company_id",
+    ],
+    "price_variance": ["unit_cost", "average_cost"],
+    "inspection_followup": ["state", "line_ids"],
+    "system_health": [
+        "active",
+        "trigger_type",
+        "next_evaluation_at",
+        "evaluation_interval_minutes",
+    ],
+}
+
+SPECIAL_FIELDS.update(
+    medical=["expiry_date", "result_state"],
+    kit_readiness=["state", "expiration_date", "kit_readiness_state"],
+    legacy_health=["active", "last_run_at", "last_run_state"],
+    delivery_health=[
+        "alert_id.delivery_ids",
+        "channel_id",
+        "partner_id",
+        "attempted_at",
+    ],
+)

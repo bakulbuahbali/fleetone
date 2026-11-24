@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Exact-registry Reset engine with fresh-preview confirmation."""
 from odoo import api, fields, models, _
@@ -77,7 +75,7 @@ class FleetOneDemoResetService(models.AbstractModel):
         lines = preview.line_ids.sorted(lambda line: (-line.priority, line.id))
         for line in lines:
             row = line.registry_row_id
-            if line.planned_action in ("reference_only", "already_reset"):
+            if line.planned_action in ("reference_only", "already_reset", "preserve_owned_master"):
                 continue
             if line.planned_action == "retain":
                 row.with_context(_fleetone_demo_reset_internal=True).write({
@@ -127,25 +125,61 @@ class FleetOneDemoResetService(models.AbstractModel):
             lambda row:
             row.registry_state == "active"
             and row.ownership_type in ("created_owned", "side_effect_owned")
+            and (dataset.profile == "quick" or row.delete_strategy != "RESET_UNSUPPORTED")
         )
+        # Non-Quick retained infrastructure (currently exact Demo-company owner
+        # sequences) and preserved RESET_UNSUPPORTED master-spine rows are legal
+        # reset anchors.  They are deliberately not treated as dirty payload.
         retained = rows.filtered(lambda row: row.registry_state == "retained")
         blocked = rows.filtered(lambda row: row.registry_state == "reset_blocked")
+        preserved = rows.filtered(
+            lambda row: dataset.profile != "quick"
+            and row.registry_state == "active"
+            and row.ownership_type in ("created_owned", "side_effect_owned")
+            and row.delete_strategy == "RESET_UNSUPPORTED"
+        )
+        adapters = service.env["fleetone.demo.reset.adapter.registry"]
+        preserved_missing = preserved.filtered(
+            lambda row: not adapters.get_fixed_adapter(row.model_key)
+            or not adapters._fleetone_demo_phase25_rebind_probe(row)
+        )
+        retained_invalid = retained.filtered(
+            lambda row: dataset.profile == "quick"
+            or row.ownership_type != "retained_immutable"
+            or row.model_name != "ir.sequence"
+            or not service.env["ir.sequence"].browse(row.record_id).exists()
+        )
         deleted_refs = rows.filtered(
             lambda row:
             row.ownership_type == "reference_only"
             and row.registry_state != "active"
         )
+        terminal_deleted = rows.filtered(
+            lambda row:
+            row.ownership_type in ("created_owned", "side_effect_owned")
+            and row.registry_state in ("reset_deleted", "cascade_deleted")
+        )
+        terminal_still_present = terminal_deleted.filtered(
+            lambda row: not adapters.get_fixed_adapter(row.model_key)
+            or adapters._fleetone_demo_phase25_rebind_probe(row)
+        )
 
         if dataset.profile == "quick":
             service.env["fleetone.demo.foundation.service"].assert_dataset_binding(dataset)
 
-        clean = not active_owned and not retained and not blocked and not deleted_refs
+        clean = (
+            not active_owned and not blocked and not deleted_refs
+            and not preserved_missing and not retained_invalid
+            and not terminal_still_present
+        )
         return {
             "clean": bool(clean),
             "active_owned": len(active_owned),
             "retained": len(retained),
+            "preserved_master": len(preserved),
+            "preserved_missing": len(preserved_missing),
+            "retained_invalid": len(retained_invalid),
             "blocked": len(blocked),
             "reference_deleted": len(deleted_refs),
+            "terminal_still_present": len(terminal_still_present),
         }
-
-

@@ -1,4 +1,3 @@
-
 # FleetOne Fluid — Enterprise Development Guardrail
 
 This document is a **hard gate**, not advisory guidance, for `fleetone_fluid` (#14) on Odoo 19 Community. Hard Gate 11 is intentionally absent because the user's canonical list omits it.
@@ -71,4 +70,5 @@ If an actual runtime traceback later proves an addon-owned defect, Codex—if ex
 ## HARD GATE 15 — ENTERPRISE COMPLETENESS MATRIX
 
 `FLEETONE_FLUID_ENTERPRISE_COMPLETENESS_MATRIX.md` tracks source/static, test-source, real Odoo runtime, upgrade and production acceptance separately. Source PASS can never manufacture Runtime PASS.
+
 

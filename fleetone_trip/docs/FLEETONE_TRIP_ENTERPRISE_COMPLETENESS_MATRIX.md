@@ -1,3 +1,7 @@
+
+
+
+
 # FleetOne Trip — Enterprise Completeness Matrix
 
 | Capability | Source result | Runtime |
@@ -26,3 +30,7 @@
 | Windows Odoo install/upgrade | Source ready | NOT VALIDATED |
 
 Source/static PASS is not runtime PASS and is not a MOVE_READY claim.
+
+
+
+

@@ -51,4 +51,3 @@ Observed Windows activation failure after Cycle 1 (`19.0.2.0.1`):
 The next Windows activation attempt must prove the Workshop Order search view loads and
 installation continues beyond this point. Under Hard Gate 14, one bounded runtime repair
 cycle remains if a new, distinct defect is proven.
-

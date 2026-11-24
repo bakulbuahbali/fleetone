@@ -13,4 +13,3 @@
     <field name="prefix">WES/%(year)s/</field><field name="padding">6</field><field name="company_id" eval="False"/>
   </record>
 </data></odoo>
-

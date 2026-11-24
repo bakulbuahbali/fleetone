@@ -65,16 +65,16 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_picking" type="object" class="oe_stat_button" icon="fa-exchange" invisible="not picking_id">
+                        <button name="action_open_picking" type="object" class="oe_stat_button" icon="fa-exchange" invisible="not picking_id" title="Exchange">
                             <div class="o_stat_info"><span class="o_stat_text">Odoo Transfer</span></div>
                         </button>
-                        <button name="action_view_transactions" type="object" class="oe_stat_button" icon="fa-history" invisible="transaction_count == 0">
+                        <button name="action_view_transactions" type="object" class="oe_stat_button" icon="fa-history" invisible="transaction_count == 0" title="History">
                             <field name="transaction_count" widget="statinfo" string="Transactions"/>
                         </button>
-                        <button name="action_view_source_inventory" type="object" class="oe_stat_button" icon="fa-cubes" invisible="not source_location_id">
+                        <button name="action_view_source_inventory" type="object" class="oe_stat_button" icon="fa-cubes" invisible="not source_location_id" title="Cubes">
                             <field name="source_inventory_count" widget="statinfo" string="Source Stock"/>
                         </button>
-                        <button name="action_view_destination_inventory" type="object" class="oe_stat_button" icon="fa-cubes" invisible="not destination_location_id">
+                        <button name="action_view_destination_inventory" type="object" class="oe_stat_button" icon="fa-cubes" invisible="not destination_location_id" title="Cubes">
                             <field name="destination_inventory_count" widget="statinfo" string="Destination Stock"/>
                         </button>
                     </div>
@@ -163,8 +163,8 @@
                     </notebook>
 
                     <div class="mt16 d-flex gap-2" invisible="state != 'posted'">
-                        <button name="action_duplicate_as_draft" type="object" string="Create Similar Transfer" class="btn-secondary" icon="fa-copy" groups="fleetone_inventory.group_fleetone_inventory_user"/>
-                        <button name="%(action_report_fleetone_inventory_transfer)d" type="action" string="Print Transfer Evidence" class="btn-secondary" icon="fa-print"/>
+                        <button name="action_duplicate_as_draft" type="object" string="Create Similar Transfer" class="btn-secondary" icon="fa-copy" groups="fleetone_inventory.group_fleetone_inventory_user" title="Create Similar Transfer"/>
+                        <button name="%(action_report_fleetone_inventory_transfer)d" type="action" string="Print Transfer Evidence" class="btn-secondary" icon="fa-print" title="Print Transfer Evidence"/>
                     </div>
                 </sheet>
                 <chatter/>
@@ -225,4 +225,3 @@
         <field name="context">{'create': False}</field>
     </record>
 </odoo>
-

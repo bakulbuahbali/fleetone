@@ -1,3 +1,7 @@
+
+
+
+
 # -*- coding: utf-8 -*-
 """Trip consumer links on Assignment-owned operational records."""
 
@@ -32,3 +36,7 @@ class FleetOneAssignmentLine(models.Model):
     def action_open_trips(self):
         self.ensure_one()
         return {"type": "ir.actions.act_window", "name": _("Assignment Line Trips"), "res_model": "fleetone.trip", "view_mode": "list,form", "domain": [("assignment_line_id", "=", self.id)], "context": {"default_assignment_id": self.assignment_id.id, "default_assignment_line_id": self.id}}
+
+
+
+

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Contract evidence on Trip execution without moving Trip ownership."""
 

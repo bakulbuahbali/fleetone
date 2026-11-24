@@ -19,4 +19,3 @@
   <menuitem id="menu_workshop_qa_items" name="QA Checklist Items" parent="menu_workshop_configuration" action="action_workshop_qa_items" sequence="60"/>
   <menuitem id="menu_workshop_settings" name="Settings" parent="menu_workshop_configuration" action="fleetone_base.action_fleetone_settings" sequence="90"/>
 </odoo>
-

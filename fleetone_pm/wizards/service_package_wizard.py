@@ -42,7 +42,7 @@ class FleetOnePMServicePackageWizardLine(models.TransientModel):
 
     wizard_id = fields.Many2one("fleetone.pm.service.package.wizard", required=True, ondelete="cascade")
     schedule_id = fields.Many2one("fleetone.vehicle.pm.schedule", required=True, ondelete="cascade")
-    repair_code = fields.Char(related="schedule_id.repair_code", readonly=True)
+    repair_code = fields.Char(related="schedule_id.repair_code", readonly=True, string='Repair Code Text')
     repair_code_id = fields.Many2one(related="schedule_id.repair_code_id", readonly=True)
     service_level = fields.Integer(related="schedule_id.service_level", readonly=True)
     due_status = fields.Selection(related="schedule_id.due_status", readonly=True)
@@ -52,4 +52,3 @@ class FleetOnePMServicePackageWizardLine(models.TransientModel):
     def action_open_schedule(self):
         self.ensure_one(); require_pm_viewer(self.env)
         return {"type": "ir.actions.act_window", "res_model": "fleetone.vehicle.pm.schedule", "res_id": self.schedule_id.id, "view_mode": "form", "target": "current"}
-

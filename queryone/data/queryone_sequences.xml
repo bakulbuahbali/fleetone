@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_queryone_query" model="ir.sequence">
+        <field name="name">QueryOne Query</field>
+        <field name="code">queryone.query</field>
+        <field name="prefix">QRY-</field>
+        <field name="padding">6</field>
+    </record>
+    <record id="seq_queryone_execution" model="ir.sequence">
+        <field name="name">QueryOne Execution</field>
+        <field name="code">queryone.execution</field>
+        <field name="prefix">QEX-</field>
+        <field name="padding">6</field>
+    </record>
+    <record id="seq_queryone_scenario" model="ir.sequence">
+        <field name="name">QueryOne Scenario</field>
+        <field name="code">queryone.scenario</field>
+        <field name="prefix">QSC-</field>
+        <field name="padding">6</field>
+    </record>
+    <record id="seq_queryone_scenario_run" model="ir.sequence">
+        <field name="name">QueryOne Scenario Run</field>
+        <field name="code">queryone.scenario.run</field>
+        <field name="prefix">QRUN-</field>
+        <field name="padding">6</field>
+    </record>
+</odoo>

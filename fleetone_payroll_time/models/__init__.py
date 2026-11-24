@@ -15,3 +15,4 @@ from . import assignment_inherit
 from . import trip_inherit
 from . import tracker_unit_inherit
 from . import training_inherit
+

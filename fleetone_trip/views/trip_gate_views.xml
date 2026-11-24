@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+ <record id="view_trip_gate_form" model="ir.ui.view">
+  <field name="name">fleetone.trip.gate.form</field><field name="model">fleetone.trip</field>
+  <field name="inherit_id" ref="view_trip_form"/>
+  <field name="arch" type="xml">
+   <xpath expr="//header/field[@name='state']" position="attributes"><attribute name="invisible">gate_control_enabled</attribute></xpath>
+   <xpath expr="//header" position="inside">
+    <field name="gate_control_enabled" invisible="1"/>
+    <field name="operational_phase" widget="statusbar" statusbar_visible="draft,assigned,checked_out,in_transit,checked_in,completed" invisible="not gate_control_enabled"/>
+    <button name="action_mark_in_transit" type="object" string="Mark In Transit" class="btn-primary" invisible="not gate_control_enabled or operational_phase != 'checked_out'" groups="fleetone_trip.group_fleetone_trip_user"/>
+    <button name="action_review_complete" type="object" string="Review &amp; Complete" class="btn-primary" invisible="not gate_control_enabled or operational_phase != 'checked_in'" groups="fleetone_trip.group_fleetone_trip_manager"/>
+   </xpath>
+   <xpath expr="//header/button[@name='action_plan']" position="attributes"><attribute name="string">Assign / Plan Trip</attribute></xpath>
+   <xpath expr="//header/button[@name='action_open_start_wizard']" position="attributes"><attribute name="string">Check Out / Start</attribute></xpath>
+   <xpath expr="//header/button[@name='action_open_end_wizard']" position="attributes"><attribute name="string">Check In / Complete</attribute><attribute name="invisible">state != 'en_route' or (gate_control_enabled and operational_phase != 'in_transit')</attribute></xpath>
+   <xpath expr="//notebook" position="inside">
+    <page string="FleetCard / Gate Control">
+     <group><group><field name="gate_control_enabled" readonly="state != 'draft'"/><field name="trip_mode" readonly="state not in ('draft','planned')"/><field name="return_location_id" readonly="state not in ('draft','planned')"/><field name="operational_phase"/><field name="checkout_location_id"/><field name="checkin_location_id"/></group>
+      <group><field name="transit_started_at"/><field name="transit_started_by_id"/><field name="checkout_checkpoint_id"/><field name="checkin_checkpoint_id"/><field name="finalized_at"/></group></group>
+     <button name="action_open_gate_location_wizard" type="object" string="Authorize Check-in Location" groups="fleetone_trip.group_fleetone_trip_manager" invisible="not gate_control_enabled or operational_phase not in ('assigned','checked_out','in_transit')"/>
+     <button name="action_open_gate_readings" type="object" string="Gate Meter Evidence" icon="fa-tachometer"/>
+     <field name="checkpoint_ids" readonly="1"><list create="0" edit="0" delete="0"><field name="checkpoint_type"/><field name="checkpoint_datetime"/><field name="location_id"/><field name="odometer"/><field name="distance_uom"/><field name="capture_hours"/><field name="hour_meter" optional="hide"/><field name="user_id"/><field name="reference"/></list></field>
+    </page>
+   </xpath>
+  </field>
+ </record>
+ <record id="view_trip_gate_start_wizard" model="ir.ui.view"><field name="name">fleetone.trip.gate.start.wizard</field><field name="model">fleetone.trip.start.wizard</field><field name="inherit_id" ref="view_trip_start_wizard_form"/><field name="arch" type="xml">
+  <xpath expr="//field[@name='start_odometer']" position="attributes"><attribute name="string">Checkout Lifetime Odometer (Unit UoM)</attribute></xpath>
+  <xpath expr="//field[@name='start_hour_meter']" position="before"><field name="gate_control_enabled" invisible="1"/><field name="capture_hours" invisible="not gate_control_enabled"/></xpath>
+  <xpath expr="//field[@name='start_hour_meter']" position="attributes"><attribute name="invisible">gate_control_enabled and not capture_hours</attribute></xpath>
+  <xpath expr="//footer/button[@name='action_confirm']" position="attributes"><attribute name="string">Confirm Checkout / Start</attribute></xpath>
+ </field></record>
+ <record id="view_trip_gate_end_wizard" model="ir.ui.view"><field name="name">fleetone.trip.gate.end.wizard</field><field name="model">fleetone.trip.end.wizard</field><field name="inherit_id" ref="view_trip_end_wizard_form"/><field name="arch" type="xml">
+  <xpath expr="//field[@name='end_odometer']" position="attributes"><attribute name="string">Check-in Lifetime Odometer (Unit UoM)</attribute></xpath>
+  <xpath expr="//field[@name='end_hour_meter']" position="before"><field name="gate_checkin_only" invisible="1"/><field name="capture_hours" invisible="not gate_checkin_only" readonly="gate_checkin_only"/><field name="checkin_location_id" invisible="not gate_checkin_only" required="gate_checkin_only"/></xpath>
+  <xpath expr="//field[@name='end_hour_meter']" position="attributes"><attribute name="invisible">gate_checkin_only and not capture_hours</attribute></xpath>
+  <xpath expr="//footer/button[@name='action_confirm']" position="attributes"><attribute name="string">Confirm Check-in / Complete</attribute></xpath>
+ </field></record>
+ <record id="view_trip_checkpoint_list" model="ir.ui.view"><field name="name">fleetone.trip.checkpoint.list</field><field name="model">fleetone.trip.checkpoint</field><field name="arch" type="xml"><list create="0" edit="0" delete="0"><field name="reference"/><field name="trip_id"/><field name="checkpoint_type"/><field name="checkpoint_datetime"/><field name="location_id"/><field name="vehicle_id"/><field name="odometer"/><field name="distance_uom"/><field name="user_id"/></list></field></record>
+ <record id="view_trip_checkpoint_form" model="ir.ui.view"><field name="name">fleetone.trip.checkpoint.form</field><field name="model">fleetone.trip.checkpoint</field><field name="arch" type="xml"><form create="0" edit="0" delete="0"><sheet><group><field name="reference"/><field name="trip_id"/><field name="company_id"/><field name="vehicle_id"/><field name="checkpoint_type"/><field name="checkpoint_datetime"/><field name="location_id"/><field name="odometer"/><field name="distance_uom"/><field name="capture_hours"/><field name="hour_meter"/><field name="user_id"/></group><field name="note"/><field name="meter_reading_ids" readonly="1"/><button name="action_open_trip" type="object" string="Open Trip"/></sheet></form></field></record>
+ <record id="rule_trip_checkpoint_company" model="ir.rule"><field name="name">Trip Checkpoint - allowed companies</field><field name="model_id" ref="model_fleetone_trip_checkpoint"/><field name="groups" eval="[Command.link(ref('group_fleetone_trip_viewer'))]"/><field name="domain_force">[('company_id','in',company_ids)]</field></record>
+ <record id="view_vehicle_form_fleetcard" model="ir.ui.view"><field name="name">fleet.vehicle.trip.fleetcard</field><field name="model">fleet.vehicle</field><field name="inherit_id" ref="fleetone_vehicle.fleet_vehicle_view_form_inherit_fleetone_vehicle"/><field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_fleetcard" type="object" class="oe_stat_button" icon="fa-id-card" groups="fleetone_trip.group_fleetone_trip_viewer"><div class="o_stat_info"><span class="o_stat_text">FleetCard</span></div></button></xpath></field></record>
+ <record id="view_trip_gate_location_wizard" model="ir.ui.view"><field name="name">fleetone.trip.gate.location.wizard</field><field name="model">fleetone.trip.gate.location.wizard</field><field name="arch" type="xml"><form string="Authorize Check-in Location"><group><field name="trip_id"/><field name="company_id" invisible="1"/><field name="location_id"/><field name="reason"/></group><footer><button name="action_confirm" type="object" string="Authorize" class="btn-primary"/><button string="Cancel" special="cancel"/></footer></form></field></record>
+</odoo>
+
+
+
+

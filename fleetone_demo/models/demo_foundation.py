@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError
@@ -96,5 +94,3 @@ class FleetOneDemoFoundationRecord(models.Model):
 
     def unlink(self):
         raise AccessError(_("Foundation anchor evidence is retained."))
-
-

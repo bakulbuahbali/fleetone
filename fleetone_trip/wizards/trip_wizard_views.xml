@@ -9,3 +9,7 @@
   <record id="view_trip_skip_stop_wizard_form" model="ir.ui.view"><field name="name">fleetone.trip.skip.stop.wizard.form</field><field name="model">fleetone.trip.skip.stop.wizard</field><field name="arch" type="xml"><form string="Skip Stop"><group><field name="stop_id"/><field name="reason" placeholder="Required reason for skipping this stop..."/></group><footer><button name="action_confirm" type="object" string="Skip Stop" class="btn-warning"/><button string="Back" special="cancel"/></footer></form></field></record>
   <record id="view_trip_reject_expense_wizard_form" model="ir.ui.view"><field name="name">fleetone.trip.reject.expense.wizard.form</field><field name="model">fleetone.trip.reject.expense.wizard</field><field name="arch" type="xml"><form string="Reject Trip Expense"><group><field name="expense_id"/><field name="reason" placeholder="Required rejection reason..."/></group><footer><button name="action_confirm" type="object" string="Reject Expense" class="btn-danger"/><button string="Back" special="cancel"/></footer></form></field></record>
 </odoo>
+
+
+
+

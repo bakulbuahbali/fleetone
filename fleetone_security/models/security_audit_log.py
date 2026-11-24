@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # Copyright (C) FleetOne
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0.en.html)
@@ -358,7 +357,8 @@ class FleetOneSecurityAuditLog(models.Model):
         }
 
         try:
-            return self.sudo().with_context(fleetone_security_audit_internal=True).create(vals)
+            with self.env.cr.savepoint():
+                return self.sudo().with_context(fleetone_security_audit_internal=True).create(vals)
         except Exception as e:
             # Jangan sampai sistem mati hanya karena logging
             _logger.error("Failed to create FleetOne security audit log: %s", e)
@@ -405,6 +405,7 @@ class FleetOneSecurityAuditMixin(models.AbstractModel):
         event_type="other",
         severity="info",
         actor=None,
+        target=None,
         source=None,
         summary=None,
         details=None,
@@ -433,6 +434,7 @@ class FleetOneSecurityAuditMixin(models.AbstractModel):
                 event_type=event_type,
                 severity=severity,
                 actor=actor,
+                target=target,
                 source=source,
                 summary=summary,
                 details=details,
@@ -449,7 +451,7 @@ class FleetOneSecurityAuditMixin(models.AbstractModel):
                 event_type=event_type,
                 severity=severity,
                 actor=actor,
-                target=rec,
+                target=target if target is not None else rec,
                 source=source,
                 summary=summary,
                 details=details,

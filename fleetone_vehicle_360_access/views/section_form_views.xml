@@ -1,0 +1,655 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="view_section_components" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_section_components</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml">
+      <form string="Komponen" create="0" delete="0">
+        <sheet>
+          <div class="oe_button_box" name="button_box"><button name="action_view_installed_components" type="object" class="oe_stat_button" icon="fa-cube" groups="fleetone_component.group_fleetone_component_user" title="Cube">
+                    <field name="component_installed_count" widget="statinfo" string="Installed Components"/>
+                </button>
+                <button name="action_view_all_related_components" type="object" class="oe_stat_button" icon="fa-cubes" groups="fleetone_component.group_fleetone_component_user" title="Cubes">
+                    <field name="component_total_count" widget="statinfo" string="All Components"/>
+                </button>
+                <button name="action_view_component_events" type="object" class="oe_stat_button" icon="fa-history" groups="fleetone_component.group_fleetone_component_user" title="History">
+                    <field name="component_event_count" widget="statinfo" string="Component Events"/>
+                </button>
+                <button name="action_view_component_meters" type="object" class="oe_stat_button" icon="fa-tachometer" groups="fleetone_component.group_fleetone_component_user" title="Tachometer">
+                    <field name="component_meter_count" widget="statinfo" string="Readings"/>
+                </button>
+                <button name="action_view_component_attachments" type="object" class="oe_stat_button" icon="fa-paperclip" groups="fleetone_component.group_fleetone_component_user" title="Paperclip">
+                    <field name="component_attachment_count" widget="statinfo" string="Component Files"/>
+                </button>
+            </div>
+          <group>
+            <field name="fleetone_unit_id" readonly="1"/>
+            <field name="license_plate" readonly="1"/>
+          </group>
+          <field name="company_id" invisible="1"/>
+          <field name="id" invisible="1"/>
+          <notebook><page name="components" string="Components" groups="fleetone_component.group_fleetone_component_user">
+                    <group>
+                        <group string="Primary Components (Derived)">
+                            <field name="engine_component_id" options="{'no_create': True}"/>
+                            <field name="transmission_component_id" options="{'no_create': True}"/>
+                            <field name="battery_component_id" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Component Summary">
+                            <field name="component_installed_count"/>
+                            <field name="component_total_count"/>
+                            <field name="component_event_count"/>
+                            <field name="component_meter_count"/>
+                            <field name="component_attachment_count"/>
+                        </group>
+                    </group>
+                    <separator string="Currently Installed"/>
+                    <field name="component_registry_ids" readonly="1">
+                        <list create="0" edit="0" delete="0">
+                            <field name="name"/>
+                            <field name="template_id"/>
+                            <field name="serial_no"/>
+                            <field name="category_id"/>
+                            <field name="state" widget="badge"/>
+                            <field name="warranty_status" widget="badge" optional="show"/>
+                            <button name="action_open_registry" type="object" string="Open" icon="fa-external-link" title="Open"/>
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_section_documents" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_section_documents</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml">
+      <form string="Dokumen Kendaraan" create="0" delete="0">
+        <sheet>
+          <div class="oe_button_box" name="button_box"><button name="action_view_fleetone_documents" type="object" class="oe_stat_button" icon="fa-files-o" groups="fleetone_documents.group_document_user" title="Files o">
+                    <field name="fleetone_document_count" widget="statinfo" string="Documents"/>
+                </button>
+                <button name="action_view_fleetone_document_issues" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" invisible="not fleetone_document_has_issues" groups="fleetone_documents.group_document_user" title="Exclamation triangle">
+                    <field name="fleetone_document_non_compliant_count" widget="statinfo" string="Doc Issues"/>
+                </button>
+            </div>
+          <group>
+            <field name="fleetone_unit_id" readonly="1"/>
+            <field name="license_plate" readonly="1"/>
+          </group>
+          <field name="company_id" invisible="1"/>
+          <field name="id" invisible="1"/>
+          <notebook><page name="fleetone_documents" string="Documents" groups="fleetone_documents.group_document_user">
+                    <group>
+                        <group string="Document Compliance">
+                            <field name="fleetone_document_active_count" readonly="1"/>
+                            <field name="fleetone_document_expiring_count" readonly="1"/>
+                            <field name="fleetone_document_expired_count" readonly="1"/>
+                            <field name="fleetone_document_non_compliant_count" readonly="1"/>
+                        </group>
+                        <group string="Document Dates">
+                            <field name="fleetone_document_last_expiry_date" readonly="1"/>
+                            <field name="fleetone_document_last_review_date" readonly="1"/>
+                            <button name="action_create_fleetone_document" type="object" string="New Document" class="btn-primary"/>
+                            <button name="action_view_fleetone_document_issues" type="object" string="Review Issues" class="btn-secondary"/>
+                        </group>
+                    </group>
+                    <field name="fleetone_document_ids" readonly="1">
+                        <list create="0" edit="0" delete="0" decoration-danger="expiry_status == 'expired' or compliance_state == 'non_compliant'" decoration-warning="expiry_status == 'expiring'">
+                            <field name="doc_no"/>
+                            <field name="name"/>
+                            <field name="doc_type_id"/>
+                            <field name="valid_to"/>
+                            <field name="expiry_status" widget="badge"/>
+                            <field name="compliance_state" widget="badge"/>
+                            <field name="state" widget="badge"/>
+                            <button name="action_open_latest_attachment" type="object" string="Open File" icon="fa-paperclip" invisible="not latest_attachment_id" title="Open File"/>
+                        <field name="latest_attachment_id" column_invisible="True"/></list>
+                    </field>
+                </page>
+            </notebook>
+          <field name="fleetone_document_has_issues" invisible="1"/>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_section_fluid" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_section_fluid</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml">
+      <form string="Fluid" create="0" delete="0">
+        <sheet>
+          <div class="oe_button_box" name="button_box"><button name="action_view_fleetone_fluid_tickets" type="object" class="oe_stat_button" icon="fa-tint" groups="fleetone_fluid.group_fleetone_fluid_viewer" title="Tint">
+                    <field name="fleetone_fluid_ticket_count" widget="statinfo" string="Fluid Tickets"/>
+                </button>
+                <button name="action_view_fleetone_fluid_attention" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" invisible="not fleetone_fluid_attention_count" groups="fleetone_fluid.group_fleetone_fluid_viewer" title="Exclamation triangle">
+                    <field name="fleetone_fluid_attention_count" widget="statinfo" string="Fluid Issues"/>
+                </button>
+            </div>
+          <group>
+            <field name="fleetone_unit_id" readonly="1"/>
+            <field name="license_plate" readonly="1"/>
+          </group>
+          <field name="company_id" invisible="1"/>
+          <field name="id" invisible="1"/>
+          <notebook><page string="Fluid History" name="fleetone_fluid_history" groups="fleetone_fluid.group_fleetone_fluid_viewer">
+                    <group><field name="fleetone_last_fluid_ticket_date" readonly="1"/></group>
+                    <div class="d-flex gap-2 mb-3">
+                        <button name="action_view_fleetone_fluid_tickets" type="object" string="Open Fluid Register" class="btn-secondary"/>
+                    </div>
+                    <field name="fleetone_fluid_ticket_ids" readonly="1">
+                        <list create="0" edit="0" delete="0" decoration-warning="validation_state == 'warning'" decoration-danger="state == 'voided'">
+                            <field name="transaction_date"/><field name="name"/><field name="fluid_type_id"/><field name="component_id" optional="hide"/><field name="quantity"/><field name="uom_id"/><field name="meter_reading_value" optional="show"/><field name="total_cost" optional="show"/><field name="validation_state" widget="badge"/><field name="state" widget="badge"/>
+                            <button name="action_open_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_section_fuel" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_section_fuel</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml">
+      <form string="Fuel" create="0" delete="0">
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_view_fleetone_fuel_tickets" type="object" class="oe_stat_button" icon="fa-fire" groups="fleetone_fuel.group_fleetone_fuel_viewer" title="Fire">
+              <field name="fleetone_fuel_ticket_count" widget="statinfo" string="Fuel Tickets"/>
+            </button>
+            <button name="action_view_fleetone_fuel_anomalies" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" invisible="not fleetone_fuel_anomaly_count" groups="fleetone_fuel.group_fleetone_fuel_viewer" title="Exclamation triangle">
+              <field name="fleetone_fuel_anomaly_count" widget="statinfo" string="Fuel Alerts"/>
+            </button>
+          </div>
+          <group>
+            <field name="fleetone_unit_id" readonly="1"/>
+            <field name="license_plate" readonly="1"/>
+          </group>
+          <field name="company_id" invisible="1"/>
+          <field name="id" invisible="1"/>
+          <notebook>
+            <page string="Fuel History" name="fleetone_fuel_history" groups="fleetone_fuel.group_fleetone_fuel_viewer">
+              <group>
+                <group>
+                  <field name="fleetone_tank_capacity"/>
+                  <field name="fleetone_expected_mpg_min"/>
+                  <field name="fleetone_expected_mpg_max"/>
+                </group>
+                <group>
+                  <field name="fleetone_last_fuel_date" readonly="1"/>
+                  <field name="fleetone_last_fuel_quantity" readonly="1"/>
+                  <field name="fleetone_last_mpg" readonly="1"/>
+                  <field name="fleetone_last_gph" readonly="1"/>
+                  <field name="fleetone_last_fuel_cost" readonly="1"/>
+                </group>
+              </group>
+              <div class="d-flex gap-2 mb-3">
+                <button name="action_view_fleetone_fuel_tickets" type="object" string="Open Fuel Register" class="btn-secondary"/>
+                <button name="action_view_fleetone_fuel_anomalies" type="object" string="Review Fuel Anomalies" class="btn-secondary"/>
+              </div>
+              <field name="fleetone_fuel_ticket_ids" readonly="1">
+                <list create="0" edit="0" delete="0" decoration-warning="anomaly" decoration-danger="state == 'voided'">
+                  <field name="transaction_date"/>
+                  <field name="name"/>
+                  <field name="fuel_type_id"/>
+                  <field name="tank_id"/>
+                  <field name="quantity"/>
+                  <field name="meter_reading_value"/>
+                  <field name="mpg" optional="show"/>
+                  <field name="gph" optional="show"/>
+                  <field name="total_cost"/>
+                  <field name="validation_state" widget="badge"/>
+                  <field name="state" widget="badge"/>
+                  <button name="action_open_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
+                </list>
+              </field>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_section_licenses" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_section_licenses</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml">
+      <form string="Lisensi dan Permit" create="0" delete="0">
+        <sheet>
+          <div class="oe_button_box" name="button_box"><button name="action_view_vehicle_licenses" type="object" class="oe_stat_button" icon="fa-id-card" groups="fleetone_license.group_vehicle_license_user" title="Id card">
+                    <field name="vehicle_license_count" widget="statinfo" string="Licenses"/>
+                </button>
+                <button name="action_view_permits" type="object" class="oe_stat_button" icon="fa-file-text-o" groups="fleetone_license.group_vehicle_license_user" title="File text o">
+                    <field name="permit_count" widget="statinfo" string="Permits"/>
+                </button>
+            </div>
+          <group>
+            <field name="fleetone_unit_id" readonly="1"/>
+            <field name="license_plate" readonly="1"/>
+          </group>
+          <field name="company_id" invisible="1"/>
+          <field name="id" invisible="1"/>
+          <notebook><page string="Licenses &amp; Permits" name="fleetone_vehicle_license_permit" groups="fleetone_license.group_vehicle_license_user">
+                    <group>
+                        <group string="Compliance Summary">
+                            <field name="fleetone_license_cert_status" widget="badge" readonly="1"/>
+                            <field name="is_vehicle_document_compliant" readonly="1"/>
+                            <field name="fleetone_license_cert_note" readonly="1"/>
+                            <field name="total_license_cert_count" readonly="1"/>
+                        </group>
+                        <group string="Expiry Exposure">
+                            <field name="expired_vehicle_license_count" readonly="1"/>
+                            <field name="expiring_vehicle_license_count" readonly="1"/>
+                            <field name="expired_permit_count" readonly="1"/>
+                            <field name="expiring_permit_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <div class="d-flex gap-2 my-2" groups="fleetone_license.group_vehicle_license_officer">
+                        <button name="action_create_vehicle_license" type="object" string="New Vehicle License" class="btn-primary"/>
+                        <button name="action_create_permit" type="object" string="New Permit" class="btn-secondary"/>
+                        <button name="action_sync_fleetone_vehicle_document_defaults" type="object" string="Refresh Compliance" class="btn-secondary"/>
+                    </div>
+                    <notebook>
+                        <page string="Vehicle Licenses">
+                            <field name="vehicle_license_ids" readonly="1">
+                                <list create="0" edit="0" delete="0" decoration-danger="compliance_status == 'non_compliant'" decoration-warning="compliance_status == 'warning'">
+                                    <field name="code"/>
+                                    <field name="license_type_id"/>
+                                    <field name="registration_number"/>
+                                    <field name="expiry_date"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="compliance_status" widget="badge"/>
+                                    <button name="action_open_master_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Permits">
+                            <field name="permit_ids" readonly="1">
+                                <list create="0" edit="0" delete="0" decoration-danger="compliance_status == 'non_compliant'" decoration-warning="compliance_status == 'warning'">
+                                    <field name="code"/>
+                                    <field name="permit_type_id"/>
+                                    <field name="permit_number"/>
+                                    <field name="expiry_date"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="compliance_status" widget="badge"/>
+                                    <button name="action_open_master_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </page>
+            </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_section_meters" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_section_meters</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml">
+      <form string="Meter Kendaraan" create="0" delete="0">
+        <sheet>
+          <div class="oe_button_box" name="button_box"><button name="action_view_fleetone_meters" type="object" class="oe_stat_button" icon="fa-tachometer" groups="fleetone_meter.group_fleetone_meter_user" title="Tachometer">
+                    <field name="fleetone_meter_count" widget="statinfo" string="Meters"/>
+                </button>
+                <button name="action_view_fleetone_meter_readings" type="object" class="oe_stat_button" icon="fa-list-ol" groups="fleetone_meter.group_fleetone_meter_user" title="List ol">
+                    <field name="fleetone_meter_reading_count" widget="statinfo" string="Readings"/>
+                </button>
+                <button name="action_view_fleetone_meter_replacements" type="object" class="oe_stat_button" icon="fa-exchange" groups="fleetone_meter.group_fleetone_meter_manager" title="Exchange">
+                    <field name="fleetone_meter_replacement_count" widget="statinfo" string="Meter Changes"/>
+                </button>
+            </div>
+          <group>
+            <field name="fleetone_unit_id" readonly="1"/>
+            <field name="license_plate" readonly="1"/>
+          </group>
+          <field name="company_id" invisible="1"/>
+          <field name="id" invisible="1"/>
+          <notebook><page name="fleetone_meter" string="Meters" groups="fleetone_meter.group_fleetone_meter_user">
+                    <group>
+                        <group string="Primary Meter">
+                            <field name="fleetone_primary_meter_id" readonly="1"/>
+                            <field name="fleetone_primary_meter_type_live" readonly="1"/>
+                            <field name="fleetone_primary_meter_value" readonly="1"/>
+                            <field name="fleetone_primary_lifetime_value" readonly="1"/>
+                            <field name="fleetone_primary_meter_date" readonly="1"/>
+                        </group>
+                        <group string="Actions">
+                            <button name="action_record_primary_meter_reading" type="object" string="Record Primary Reading" class="btn-primary" invisible="not fleetone_primary_meter_id" groups="fleetone_meter.group_fleetone_meter_user"/>
+                            <button name="action_replace_primary_meter" type="object" string="Create New Meter" invisible="not fleetone_primary_meter_id" groups="fleetone_meter.group_fleetone_meter_manager"/>
+                            <button name="action_create_primary_meter" type="object" string="Create Primary Meter" invisible="fleetone_primary_meter_id" groups="fleetone_meter.group_fleetone_meter_manager"/>
+                        </group>
+                    </group>
+                    <field name="fleetone_meter_ids" readonly="1">
+                        <list create="false" delete="false" default_order="sequence, id" decoration-success="state == 'active' and is_primary" decoration-muted="state in ('replaced','retired')">
+                            <field name="sequence" widget="handle" optional="hide"/>
+                            <field name="name"/>
+                            <field name="meter_type" widget="badge"/>
+                            <field name="uom"/>
+                            <field name="current_value"/>
+                            <field name="current_effective_value" optional="show"/>
+                            <field name="is_primary"/>
+                            <field name="state" widget="badge"/>
+                            <button name="action_record_reading" type="object" string="Read" icon="fa-plus-circle" invisible="state != 'active'" groups="fleetone_meter.group_fleetone_meter_user" title="Read"/>
+                            <button name="action_open_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_section_recalls" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_section_recalls</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml">
+      <form string="Recall" create="0" delete="0">
+        <sheet>
+          <div class="oe_button_box" name="button_box"><button name="action_view_fleetone_recalls" type="object" class="oe_stat_button" icon="fa-bullhorn" groups="fleetone_recall.group_fleetone_recall_viewer" title="Bullhorn">
+          <field name="fleetone_recall_count" widget="statinfo" string="Recalls"/>
+        </button>
+        <button name="action_view_fleetone_open_recalls" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" groups="fleetone_recall.group_fleetone_recall_viewer" invisible="fleetone_open_recall_count == 0" title="Exclamation triangle">
+          <field name="fleetone_open_recall_count" widget="statinfo" string="Open Recalls"/>
+        </button>
+      </div>
+          <group>
+            <field name="fleetone_unit_id" readonly="1"/>
+            <field name="license_plate" readonly="1"/>
+          </group>
+          <field name="company_id" invisible="1"/>
+          <field name="id" invisible="1"/>
+          <notebook><page string="Recall Summary" name="fleetone_recall_summary" groups="fleetone_recall.group_fleetone_recall_viewer">
+          <group>
+            <group>
+              <field name="fleetone_last_recall_campaign_id" readonly="1"/>
+              <field name="fleetone_recall_count" readonly="1"/>
+              <field name="fleetone_open_recall_count" readonly="1"/>
+            </group>
+          </group>
+          <field name="fleetone_recall_line_ids" readonly="1">
+            <list>
+              <field name="campaign_id"/>
+              <field name="planned_date"/>
+              <field name="action_type"/>
+              <field name="generated_reference"/>
+              <field name="generated_ro_id" column_invisible="True"/>
+              <field name="generated_tickler_id" column_invisible="True"/>
+              <field name="state"/>
+              <button name="action_open_generated" type="object" string="Open Action" icon="fa-external-link" invisible="not generated_ro_id and not generated_tickler_id" title="Open Action"/>
+            </list>
+          </field>
+        </page>
+      </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_section_trackers" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_section_trackers</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml">
+      <form string="Tracker" create="0" delete="0">
+        <sheet>
+          <div class="oe_button_box" name="button_box"><button name="action_open_tracker_unit" type="object" class="oe_stat_button" icon="fa-map-marker" groups="fleetone_tracker.group_fleetone_tracker_user" invisible="not tracker_unit_id" title="Location">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field name="tracker_status"/></span>
+                        <span class="o_stat_text">Tracker</span>
+                    </div>
+                </button>
+                <button name="action_open_tracker_history" type="object" class="oe_stat_button" icon="fa-history" groups="fleetone_tracker.group_fleetone_tracker_user" title="History">
+                    <field name="tracker_history_count" widget="statinfo" string="Location History"/>
+                </button>
+                <button name="action_open_tracker_device_assignments" type="object" class="oe_stat_button" icon="fa-link" groups="fleetone_tracker.group_fleetone_tracker_user" title="Link">
+                    <field name="fleetone_tracker_device_assignment_count" widget="statinfo" string="Device History"/>
+                </button>
+                <button name="action_open_current_tracker_device" type="object" class="oe_stat_button" icon="fa-crosshairs" groups="fleetone_tracker.group_fleetone_tracker_user" invisible="not fleetone_tracker_device_id" title="Crosshairs">
+                    <div class="o_stat_info"><span class="o_stat_text">GPS Device</span></div>
+                </button>
+            </div>
+          <group>
+            <field name="fleetone_unit_id" readonly="1"/>
+            <field name="license_plate" readonly="1"/>
+          </group>
+          <field name="company_id" invisible="1"/>
+          <field name="id" invisible="1"/>
+          <notebook><page name="fleetone_tracker" string="Tracker" groups="fleetone_tracker.group_fleetone_tracker_user">
+                    <group>
+                        <group string="Location Tracker">
+                            <field name="tracker_enabled"/>
+                            <field name="tracker_unit_id" readonly="1"/>
+                            <field name="current_tracker_location_id" readonly="1"/>
+                            <field name="current_tracker_location_code" readonly="1"/>
+                            <field name="current_tracker_location_name" readonly="1"/>
+                            <field name="tracker_status" readonly="1"/>
+                        </group>
+                        <group string="Current Stay">
+                            <field name="tracker_last_start_datetime" readonly="1"/>
+                            <field name="tracker_last_end_datetime" readonly="1"/>
+                            <field name="tracker_should_have_earned" readonly="1"/>
+                            <button name="action_open_tracker_transfer_wizard" type="object" string="Transfer Unit" class="btn-primary" invisible="not tracker_enabled" groups="fleetone_tracker.group_fleetone_tracker_user"/>
+                        </group>
+                    </group>
+
+                    <group string="GPS / Telematics Device">
+                        <group>
+                            <field name="fleetone_tracker_device_id" groups="fleetone_tracker.group_fleetone_tracker_manager"/>
+                            <field name="fleetone_tracker_last_ping_datetime" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="fleetone_tracker_last_location_text" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <field name="fleetone_tracker_assignment_ids" readonly="1">
+                        <list create="false" edit="false" delete="false" default_order="date_start desc">
+                            <field name="device_id"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="reason"/>
+                            <field name="is_active_assignment"/>
+                            <button name="action_open_device" type="object" string="Device" icon="fa-external-link" title="Device"/>
+                            <button name="action_remove" type="object" string="Remove" invisible="not is_active_assignment" groups="fleetone_tracker.group_fleetone_tracker_manager"/>
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+          <field name="fleetone_tracker_device_id" invisible="1" groups="fleetone_tracker.group_fleetone_tracker_user"/>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_section_pictures" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_section_pictures</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml">
+      <form string="Foto Kendaraan" create="0" delete="0">
+        <sheet>
+          <div class="oe_button_box" name="button_box"><button name="action_fleetone_open_pictures" type="object" class="oe_stat_button" icon="fa-camera" groups="fleetone_base.group_fleetone_user" title="Camera"><field name="fleetone_picture_count" widget="statinfo" string="Pictures"/></button>
+                </div>
+          <group>
+            <field name="fleetone_unit_id" readonly="1"/>
+            <field name="license_plate" readonly="1"/>
+          </group>
+          <field name="company_id" invisible="1"/>
+          <field name="id" invisible="1"/>
+          <notebook><page string="Unit Pictures" name="fleetone_vehicle_pictures" groups="fleetone_base.group_fleetone_user"><field name="fleetone_picture_ids" context="{'default_vehicle_id': id}"><list><field name="picture_code" readonly="1"/><field name="name"/><field name="picture_type"/><field name="date_taken"/><field name="taken_by_id"/><button name="action_open_picture" type="object" string="Open" icon="fa-external-link" title="Open"/></list></field></page>
+            </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_section_tires" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_section_tires</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml">
+      <form string="Ban Terpasang" create="0" delete="0">
+        <sheet>
+          <div class="oe_button_box" name="button_box"><button name="action_view_fleetone_mounted_tires" type="object" class="oe_stat_button" icon="fa-circle-o" groups="fleetone_tire.group_fleetone_tire_viewer" title="Circle o">
+          <field name="fleetone_mounted_tire_count" widget="statinfo" string="Mounted Tires"/>
+        </button>
+        <button name="action_view_fleetone_tire_history" type="object" class="oe_stat_button" icon="fa-history" groups="fleetone_tire.group_fleetone_tire_viewer" invisible="fleetone_tire_history_count == 0" title="History">
+          <field name="fleetone_tire_history_count" widget="statinfo" string="Tire Moves"/>
+        </button>
+      </div>
+          <group>
+            <field name="fleetone_unit_id" readonly="1"/>
+            <field name="license_plate" readonly="1"/>
+          </group>
+          <field name="company_id" invisible="1"/>
+          <field name="id" invisible="1"/>
+          <notebook>
+            <page string="Ban Terpasang" groups="fleetone_tire.group_fleetone_tire_viewer"><separator string="Current Mounted Tire Registry"/>
+        <div class="d-flex gap-2 mb-2" groups="fleetone_tire.group_fleetone_tire_user">
+          <button name="action_open_fleetone_bulk_tire_inspection" type="object" string="Bulk Tire Inspection" class="btn-secondary" icon="fa-search" title="Bulk Tire Inspection"/>
+        </div>
+        <field name="fleetone_tire_ids" readonly="1" groups="fleetone_tire.group_fleetone_tire_viewer">
+          <list create="0" delete="0" decoration-warning="condition_state == 'warning'" decoration-danger="condition_state == 'replace'">
+            <field name="tire_id"/>
+            <field name="location_id"/>
+            <field name="definition_id"/>
+            <field name="manufacturer_id" optional="show"/>
+            <field name="actual_distance" optional="show"/>
+            <field name="distance_uom" optional="hide"/>
+            <field name="current_tread_depth" optional="show"/>
+            <field name="tread_uom" optional="hide"/>
+            <field name="estimated_remaining_life_percent" widget="progressbar" optional="show"/>
+            <field name="condition_state" widget="badge"/>
+            <button name="action_open_record" type="object" icon="fa-external-link" title="Open Tire"/>
+            <button name="action_record_inspection" type="object" icon="fa-search" title="Inspect Tire" groups="fleetone_tire.group_fleetone_tire_user"/>
+            <button name="action_open_move_wizard" type="object" icon="fa-exchange" title="Move / Rotate Tire" groups="fleetone_tire.group_fleetone_tire_user"/>
+          </list>
+        </field>
+      </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_section_maintenance" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_section_maintenance</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml">
+      <form string="Riwayat Maintenance" create="0" delete="0">
+        <sheet>
+          <div class="oe_button_box" name="button_box"><button name="action_view_fleetone_maintenance_history" type="object" class="oe_stat_button" icon="fa-book" groups="fleetone_maintenance_history.group_fleetone_mh_viewer" title="Book">
+          <field name="fleetone_maintenance_history_count" widget="statinfo" string="Maintenance History"/>
+        </button>
+      </div>
+          <group>
+            <field name="fleetone_unit_id" readonly="1"/>
+            <field name="license_plate" readonly="1"/>
+          </group>
+          <field name="company_id" invisible="1"/>
+          <field name="id" invisible="1"/>
+          <notebook>
+            <page string="Riwayat Maintenance" groups="fleetone_maintenance_history.group_fleetone_mh_viewer"><group string="Maintenance Lifetime" groups="fleetone_maintenance_history.group_fleetone_mh_viewer">
+          <field name="fleetone_maintenance_total_cost" readonly="1"/>
+          <field name="fleetone_maintenance_history_count" readonly="1"/>
+        </group>
+      </page>
+          </notebook>
+          <field name="fleetone_currency_id" invisible="1"/>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_section_ticklers" model="ir.ui.view">
+    <field name="name">fleetone_vehicle_360_access.view_section_ticklers</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="priority">9999</field>
+    <field name="arch" type="xml">
+      <form string="Temuan / Tickler" create="0" delete="0">
+        <sheet>
+          <div class="oe_button_box" name="button_box"><button name="action_open_ticklers" type="object" class="oe_stat_button" icon="fa-thumb-tack" groups="fleetone_tickler.group_fleetone_tickler_viewer" title="Thumb tack"><field name="fleetone_tickler_open_count" widget="statinfo" string="Open Ticklers"/></button>
+                <button name="action_open_due_ticklers" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" groups="fleetone_tickler.group_fleetone_tickler_viewer" title="Exclamation triangle"><field name="fleetone_tickler_due_count" widget="statinfo" string="Due Ticklers"/></button>
+            </div>
+          <group>
+            <field name="fleetone_unit_id" readonly="1"/>
+            <field name="license_plate" readonly="1"/>
+          </group>
+          <field name="company_id" invisible="1"/>
+          <field name="id" invisible="1"/>
+          <notebook><page string="Ticklers" name="fleetone_ticklers" groups="fleetone_tickler.group_fleetone_tickler_viewer">
+                    <div class="mb-3"><button name="action_report_tickler_finding" type="object" string="Report Finding" class="btn btn-primary" groups="fleetone_tickler.group_fleetone_tickler_user"/><button name="action_open_due_ticklers" type="object" string="Open Due Ticklers" class="btn btn-secondary ms-1"/></div>
+                    <field name="fleetone_tickler_ids" context="{'default_vehicle_id': id, 'default_company_id': company_id}" readonly="1">
+                        <list create="0" delete="0" edit="0" decoration-danger="status in ['overdue','escalated']" decoration-warning="status == 'due'">
+                            <field name="state" column_invisible="True"/><field name="code"/><field name="name"/><field name="repair_code_id"/><field name="due_date"/><field name="severity" widget="badge"/><field name="status" widget="badge"/><field name="responsible_id"/><button name="action_done" type="object" string="Resolve" icon="fa-check" groups="fleetone_tickler.group_fleetone_tickler_user" invisible="state not in ['draft','open']" title="Resolve"/>
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+<record id="view_vehicle_360_navigation_form" model="ir.ui.view"><field name="name">fleet.vehicle.360.navigation.form</field><field name="model">fleet.vehicle</field><field name="priority">9999</field><field name="arch" type="xml"><form string="Vehicle 360" create="0" delete="0" edit="0"><sheet><h1>Vehicle 360</h1><group><field name="fleetone_unit_id" readonly="1"/><field name="license_plate" readonly="1"/></group><field name="id" invisible="1"/><div class="alert alert-info" role="status">Pilih daftar atau Ringkasan &amp; Tindakan. Data detail dimuat ketika tombol dipilih.</div><group invisible="not id">
+            <group string="Komponen" groups="fleetone_component.group_fleetone_component_user">
+              <button name="action_360_component_registry_ids" type="object" string="Komponen Terpasang" groups="fleetone_component.group_fleetone_component_user" icon="fa-list" class="btn btn-secondary"/>
+              <button name="action_360_component_event_ids" type="object" string="Riwayat Event Komponen" groups="fleetone_component.group_fleetone_component_user" icon="fa-list" class="btn btn-secondary"/>
+              <button name="action_360_component_meter_ids" type="object" string="Pembacaan Meter Komponen" groups="fleetone_component.group_fleetone_component_user" icon="fa-list" class="btn btn-secondary"/>
+              <button name="action_360_component_attachment_ids" type="object" string="Lampiran Komponen" groups="fleetone_component.group_fleetone_component_user" icon="fa-list" class="btn btn-secondary"/>
+              <button name="action_360_section_components" type="object" string="Ringkasan &amp; Tindakan — Komponen" groups="fleetone_component.group_fleetone_component_user" icon="fa-external-link" class="btn btn-link"/>
+            </group>
+            <group string="Dokumen Kendaraan" groups="fleetone_documents.group_document_user">
+              <button name="action_360_fleetone_document_ids" type="object" string="Dokumen Kendaraan" groups="fleetone_documents.group_document_user" icon="fa-list" class="btn btn-secondary"/>
+              <button name="action_360_section_documents" type="object" string="Ringkasan &amp; Tindakan — Dokumen Kendaraan" groups="fleetone_documents.group_document_user" icon="fa-external-link" class="btn btn-link"/>
+            </group>
+            <group string="Fluid" groups="fleetone_fluid.group_fleetone_fluid_viewer">
+              <button name="action_360_fleetone_fluid_ticket_ids" type="object" string="Riwayat Fluid" groups="fleetone_fluid.group_fleetone_fluid_viewer" icon="fa-list" class="btn btn-secondary"/>
+              <button name="action_360_section_fluid" type="object" string="Ringkasan &amp; Tindakan — Fluid" groups="fleetone_fluid.group_fleetone_fluid_viewer" icon="fa-external-link" class="btn btn-link"/>
+            </group>
+            <group string="Fuel" groups="fleetone_fuel.group_fleetone_fuel_viewer">
+              <button name="action_360_fleetone_fuel_ticket_ids" type="object" string="Riwayat Fuel" groups="fleetone_fuel.group_fleetone_fuel_viewer" icon="fa-list" class="btn btn-secondary"/>
+              <button name="action_360_section_fuel" type="object" string="Ringkasan &amp; Tindakan — Fuel" groups="fleetone_fuel.group_fleetone_fuel_viewer" icon="fa-external-link" class="btn btn-link"/>
+            </group>
+            <group string="Lisensi dan Permit" groups="fleetone_license.group_vehicle_license_user">
+              <button name="action_360_fleetone_license_ids" type="object" string="Register Lisensi / Permit" groups="fleetone_license.group_vehicle_license_user" icon="fa-list" class="btn btn-secondary"/>
+              <button name="action_360_vehicle_license_ids" type="object" string="Lisensi Kendaraan" groups="fleetone_license.group_vehicle_license_user" icon="fa-list" class="btn btn-secondary"/>
+              <button name="action_360_permit_ids" type="object" string="Permit Kendaraan" groups="fleetone_license.group_vehicle_license_user" icon="fa-list" class="btn btn-secondary"/>
+              <button name="action_360_section_licenses" type="object" string="Ringkasan &amp; Tindakan — Lisensi dan Permit" groups="fleetone_license.group_vehicle_license_user" icon="fa-external-link" class="btn btn-link"/>
+            </group>
+            <group string="Meter Kendaraan" groups="fleetone_meter.group_fleetone_meter_user">
+              <button name="action_360_fleetone_meter_ids" type="object" string="Meter Kendaraan" groups="fleetone_meter.group_fleetone_meter_user" icon="fa-list" class="btn btn-secondary"/>
+              <button name="action_360_section_meters" type="object" string="Ringkasan &amp; Tindakan — Meter Kendaraan" groups="fleetone_meter.group_fleetone_meter_user" icon="fa-external-link" class="btn btn-link"/>
+            </group>
+            <group string="Recall" groups="fleetone_recall.group_fleetone_recall_viewer">
+              <button name="action_360_fleetone_recall_line_ids" type="object" string="Riwayat Recall" groups="fleetone_recall.group_fleetone_recall_viewer" icon="fa-list" class="btn btn-secondary"/>
+              <button name="action_360_section_recalls" type="object" string="Ringkasan &amp; Tindakan — Recall" groups="fleetone_recall.group_fleetone_recall_viewer" icon="fa-external-link" class="btn btn-link"/>
+            </group>
+            <group string="Tracker" groups="fleetone_tracker.group_fleetone_tracker_user">
+              <button name="action_360_fleetone_tracker_assignment_ids" type="object" string="Assignment Tracker" groups="fleetone_tracker.group_fleetone_tracker_user" icon="fa-list" class="btn btn-secondary"/>
+              <button name="action_360_section_trackers" type="object" string="Ringkasan &amp; Tindakan — Tracker" groups="fleetone_tracker.group_fleetone_tracker_user" icon="fa-external-link" class="btn btn-link"/>
+            </group>
+            <group string="Foto Kendaraan" groups="fleetone_base.group_fleetone_user">
+              <button name="action_360_fleetone_picture_ids" type="object" string="Foto Kendaraan" groups="fleetone_base.group_fleetone_user" icon="fa-list" class="btn btn-secondary"/>
+              <button name="action_360_section_pictures" type="object" string="Ringkasan &amp; Tindakan — Foto Kendaraan" groups="fleetone_base.group_fleetone_user" icon="fa-external-link" class="btn btn-link"/>
+            </group>
+            <group string="Ban Terpasang" groups="fleetone_tire.group_fleetone_tire_viewer">
+              <button name="action_360_fleetone_tire_ids" type="object" string="Ban Terpasang" groups="fleetone_tire.group_fleetone_tire_viewer" icon="fa-list" class="btn btn-secondary"/>
+              <button name="action_360_section_tires" type="object" string="Ringkasan &amp; Tindakan — Ban Terpasang" groups="fleetone_tire.group_fleetone_tire_viewer" icon="fa-external-link" class="btn btn-link"/>
+            </group>
+            <group string="Riwayat Maintenance" groups="fleetone_maintenance_history.group_fleetone_mh_viewer">
+              <button name="action_360_fleetone_maintenance_history_ids" type="object" string="Riwayat Maintenance" groups="fleetone_maintenance_history.group_fleetone_mh_viewer" icon="fa-list" class="btn btn-secondary"/>
+              <button name="action_360_section_maintenance" type="object" string="Ringkasan &amp; Tindakan — Riwayat Maintenance" groups="fleetone_maintenance_history.group_fleetone_mh_viewer" icon="fa-external-link" class="btn btn-link"/>
+            </group>
+            <group string="Temuan / Tickler" groups="fleetone_tickler.group_fleetone_tickler_viewer">
+              <button name="action_360_fleetone_tickler_ids" type="object" string="Temuan / Tickler" groups="fleetone_tickler.group_fleetone_tickler_viewer" icon="fa-list" class="btn btn-secondary"/>
+              <button name="action_360_section_ticklers" type="object" string="Ringkasan &amp; Tindakan — Temuan / Tickler" groups="fleetone_tickler.group_fleetone_tickler_viewer" icon="fa-external-link" class="btn btn-link"/>
+            </group>
+          </group>
+        </sheet></form></field></record></odoo>
+

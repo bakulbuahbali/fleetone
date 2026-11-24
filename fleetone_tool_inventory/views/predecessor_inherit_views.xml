@@ -2,14 +2,14 @@
 <odoo>
     <record id="view_employee_form_inherit_tool_inventory" model="ir.ui.view">
         <field name="name">hr.employee.form.tool.inventory</field><field name="model">hr.employee</field><field name="inherit_id" ref="hr.view_employee_form"/>
-        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_tool_inventory" type="object" class="oe_stat_button" icon="fa-wrench" groups="fleetone_tool_inventory.group_tool_inventory_viewer"><field name="tool_inventory_count" widget="statinfo" string="Tools"/></button></xpath></field>
+        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_tool_inventory" type="object" class="oe_stat_button" icon="fa-wrench" groups="fleetone_tool_inventory.group_tool_inventory_viewer" title="Repair"><field name="tool_inventory_count" widget="statinfo" string="Tools"/></button></xpath></field>
     </record>
     <record id="view_vehicle_form_inherit_tool_inventory" model="ir.ui.view">
         <field name="name">fleet.vehicle.form.tool.inventory</field><field name="model">fleet.vehicle</field><field name="inherit_id" ref="fleetone_vehicle.fleet_vehicle_view_form_inherit_fleetone_vehicle"/>
-        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_fleetone_tool_inventory" type="object" class="oe_stat_button" icon="fa-wrench" groups="fleetone_tool_inventory.group_tool_inventory_viewer"><field name="fleetone_tool_inventory_count" widget="statinfo" string="Tools"/></button></xpath></field>
+        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_fleetone_tool_inventory" type="object" class="oe_stat_button" icon="fa-wrench" groups="fleetone_tool_inventory.group_tool_inventory_viewer" title="Repair"><field name="fleetone_tool_inventory_count" widget="statinfo" string="Tools"/></button></xpath></field>
     </record>
     <record id="view_tracker_unit_form_inherit_tool_inventory" model="ir.ui.view">
         <field name="name">fleetone.tracker.unit.form.tool.inventory</field><field name="model">fleetone.tracker.unit</field><field name="inherit_id" ref="fleetone_tracker.view_fleetone_tracker_unit_form"/>
-        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_tool_inventory" type="object" class="oe_stat_button" icon="fa-wrench" groups="fleetone_tool_inventory.group_tool_inventory_viewer"><field name="tool_inventory_count" widget="statinfo" string="Tools"/></button></xpath></field>
+        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_tool_inventory" type="object" class="oe_stat_button" icon="fa-wrench" groups="fleetone_tool_inventory.group_tool_inventory_viewer" title="Repair"><field name="tool_inventory_count" widget="statinfo" string="Tools"/></button></xpath></field>
     </record>
 </odoo>

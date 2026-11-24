@@ -5,6 +5,8 @@ The canonical Unit remains ``fleet.vehicle``. This model represents a physical
 or logical meter installed on that Unit and owns no vehicle identity of its own.
 """
 
+import math
+
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
 
@@ -166,12 +168,12 @@ class FleetOneVehicleMeter(models.Model):
     # Security helpers
     # -------------------------------------------------------------------------
     def _require_meter_user(self):
-        if not self.env.user.has_group("fleetone_meter.group_fleetone_meter_user"):
+        if not self.env.su and not self.env.user.has_group("fleetone_meter.group_fleetone_meter_user"):
             raise AccessError(_("FleetOne Meter User access is required."))
         return True
 
     def _require_meter_manager(self):
-        if not self.env.user.has_group("fleetone_meter.group_fleetone_meter_manager"):
+        if not self.env.su and not self.env.user.has_group("fleetone_meter.group_fleetone_meter_manager"):
             raise AccessError(_("FleetOne Meter Manager access is required."))
         return True
 
@@ -243,6 +245,11 @@ class FleetOneVehicleMeter(models.Model):
         comparisons into the authoritative Reading evidence domain. Unsupported
         arbitrary thresholds are delegated back to the ORM via ``NotImplemented``.
         """
+        if operator in ("in", "not in"):
+            if not isinstance(value, (list, tuple)) or len(value) != 1:
+                return NotImplemented
+            value = value[0]
+            operator = "=" if operator == "in" else "!="
         try:
             threshold = float(value)
         except (TypeError, ValueError):
@@ -290,10 +297,24 @@ class FleetOneVehicleMeter(models.Model):
             if duplicate:
                 raise ValidationError(_("Only one active primary meter is allowed per Unit."))
 
+    @api.onchange("meter_type", "vehicle_id")
+    def _onchange_meter_type_uom(self):
+        for meter in self:
+            if meter.vehicle_id:
+                meter.uom = self._default_uom_for_vehicle(meter.vehicle_id, meter.meter_type)
+            meter.sync_to_fleet_odometer = meter.meter_type == "odometer"
+
+    @api.constrains("meter_type", "uom")
+    def _check_meter_uom(self):
+        allowed = {"odometer": {"kilometers", "miles"}, "hours": {"hours"}, "cycles": {"cycles"}}
+        for meter in self:
+            if meter.meter_type in allowed and meter.uom not in allowed[meter.meter_type]:
+                raise ValidationError(_("Meter Type and Unit of Measure are inconsistent."))
+
     @api.constrains("reading_offset")
     def _check_offset_finite(self):
         for meter in self:
-            if meter.reading_offset != meter.reading_offset:  # NaN guard
+            if not math.isfinite(meter.reading_offset):
                 raise ValidationError(_("Continuity Offset must be a finite number."))
 
     @api.model_create_multi
@@ -305,12 +326,20 @@ class FleetOneVehicleMeter(models.Model):
         normalized = []
         for source_vals in vals_list:
             vals = dict(source_vals)
+            meter_type = vals.get("meter_type", "odometer")
+            vehicle = self.env["fleet.vehicle"].browse(vals.get("vehicle_id"))
+            if "uom" not in vals and vehicle:
+                vals["uom"] = self._default_uom_for_vehicle(vehicle, meter_type)
+            if "sync_to_fleet_odometer" not in vals:
+                vals["sync_to_fleet_odometer"] = meter_type == "odometer"
             if vals.get("name"):
                 vals["name"] = vals["name"].strip()
             if vals.get("device_serial"):
                 vals["device_serial"] = vals["device_serial"].strip().upper()
             normalized.append(vals)
 
+        for vehicle_id in sorted({v["vehicle_id"] for v in normalized if v.get("vehicle_id")}):
+            self.env.cr.execute("SELECT pg_advisory_xact_lock(hashtext(%s), %s)", ("fleetone.meter.unit", vehicle_id))
         records = super().create(normalized)
         records._check_vehicle_company_access()
         records._sync_vehicle_summary()
@@ -364,6 +393,15 @@ class FleetOneVehicleMeter(models.Model):
     # -------------------------------------------------------------------------
     # Source-of-truth helpers
     # -------------------------------------------------------------------------
+    def _lock_for_operation(self):
+        self.check_access("read")
+        self.flush_recordset()
+        for vehicle_id in sorted(set(self.mapped("vehicle_id").ids)):
+            self.env.cr.execute("SELECT pg_advisory_xact_lock(hashtext(%s), %s)",
+                                ("fleetone.meter.unit", vehicle_id))
+        self.invalidate_recordset()
+        return True
+
     def _get_last_posted_line(self):
         self.ensure_one()
         return self.env["fleetone.vehicle.meter.line"].search(
@@ -380,8 +418,12 @@ class FleetOneVehicleMeter(models.Model):
         is synchronized instead of the raw device value.
         """
         self.ensure_one()
+        value = reading.effective_value
+        unit_uom = self.vehicle_id.odometer_unit or "kilometers"
+        if self.uom != unit_uom:
+            value = value * 1.609344 if self.uom == "miles" else value / 1.609344
         return {
-            "value": reading.effective_value,
+            "value": value,
             "date": fields.Datetime.to_datetime(reading.date).date(),
             "vehicle_id": self.vehicle_id.id,
             "driver_id": self.vehicle_id.driver_id.id or False,
@@ -390,26 +432,32 @@ class FleetOneVehicleMeter(models.Model):
         }
 
     def _sync_vehicle_summary(self):
-        """Maintain narrow Base-owned summary fields from the active primary meter."""
-        for meter in self.filtered(lambda rec: rec.vehicle_id and rec.is_primary):
-            vehicle = meter.vehicle_id
-            meter_type = meter.meter_type
-            vals = {
-                "fleetone_primary_meter_type": (
-                    "odometer" if meter_type == "odometer"
-                    else "hours" if meter_type == "hours"
-                    else "other"
-                )
-            }
-            if meter_type == "hours":
-                vals["fleetone_hour_meter"] = meter.current_value
-            elif meter_type in ("cycles", "other"):
-                vals["fleetone_other_meter"] = meter.current_value
+        """Publish active meter lifetime values, including non-primary hours.
 
-            # Vehicle owns these summary fields and intentionally protects them.
-            # Reuse Vehicle's unforgeable internal-write capability rather than
-            # bypassing its backend policy with a broad sudo write.
-            vehicle._fleetone_vehicle_internal_write(vals)
+        The primary designation remains one per Unit. A secondary hour/cycle
+        meter still updates its own Unit dimension; physical values stay on the
+        meter itself. Multiple meters of a dimension use primary first, then
+        the latest posted evidence, then id as a deterministic tie-breaker.
+        """
+        for vehicle in self.mapped("vehicle_id"):
+            meters = self.search([("vehicle_id", "=", vehicle.id),
+                                  ("active", "=", True), ("state", "=", "active")])
+            values = {}
+            primary = meters.filtered("is_primary")[:1]
+            if primary:
+                values["fleetone_primary_meter_type"] = (
+                    primary.meter_type if primary.meter_type in ("odometer", "hours") else "other")
+            for types, field_name in ((("hours",), "fleetone_hour_meter"),
+                                      (("cycles", "other"), "fleetone_other_meter")):
+                choices = meters.filtered(lambda item: item.meter_type in types)
+                with_readings = choices.filtered(lambda item: bool(item.last_line_id))
+                if with_readings:
+                    chosen = with_readings.sorted(
+                        lambda item: (bool(item.is_primary), fields.Datetime.to_string(item.current_date) or "", item.id),
+                        reverse=True)[:1]
+                    values[field_name] = chosen.current_effective_value
+            if values:
+                vehicle._fleetone_vehicle_internal_write(values)
         return True
 
     @api.model
@@ -474,7 +522,11 @@ class FleetOneVehicleMeter(models.Model):
     @api.model
     def action_sync_missing_from_vehicle_master(self):
         """Create missing primary Meter Masters for existing FleetOne-managed Units."""
-        vehicles = self.env["fleet.vehicle"].sudo().search([("fleetone_unit_id", "!=", False)])
+        self._require_meter_manager()
+        domain = [("fleetone_unit_id", "!=", False)]
+        if not self.env.su:
+            domain.append(("company_id", "in", self.env.companies.ids))
+        vehicles = self.env["fleet.vehicle"].search(domain)
         created = self.browse()
         for vehicle in vehicles:
             had_meter = bool(self.sudo().search_count([("vehicle_id", "=", vehicle.id)]))
@@ -488,6 +540,8 @@ class FleetOneVehicleMeter(models.Model):
     # -------------------------------------------------------------------------
     def action_set_primary(self):
         self._require_meter_manager()
+        self.check_access("write")
+        self._lock_for_operation()
         for meter in self:
             if meter.state != "active" or not meter.active:
                 raise UserError(_("Only an active Meter can become the primary Meter."))
@@ -504,6 +558,8 @@ class FleetOneVehicleMeter(models.Model):
 
     def action_retire(self):
         self._require_meter_manager()
+        self.check_access("write")
+        self._lock_for_operation()
         for meter in self:
             if meter.state == "replaced":
                 raise UserError(_("A replaced Meter is already closed by replacement evidence."))
@@ -519,6 +575,8 @@ class FleetOneVehicleMeter(models.Model):
 
     def action_reactivate(self):
         self._require_meter_manager()
+        self.check_access("write")
+        self._lock_for_operation()
         for meter in self:
             if meter.state == "replaced":
                 raise UserError(_("A replaced Meter cannot be reactivated."))
@@ -645,35 +703,60 @@ class FleetOneVehicleMeter(models.Model):
     # -------------------------------------------------------------------------
     @api.model
     def create_reading_from_source(
-        self,
-        vehicle,
-        value,
-        reading_date=None,
-        source="api",
-        reference=None,
-        post=False,
+        self, vehicle, value, reading_date=None, source="api", reference=None,
+        post=False, meter=None, source_model=None, source_res_id=None,
     ):
-        """Stable service hook for later Fluid/Fuel/PM/Repair/Trip addons.
+        """Record the explicit meter, or the primary meter for legacy callers.
 
-        Later addons should call this method instead of writing Unit summary fields.
+        Supplying source_model + source_res_id gives one evidence row per
+        source document / selected meter. Repeated calls reuse the same evidence;
+        changed values require a new correction identity.
         """
-        meter = self.search([
-            ("vehicle_id", "=", vehicle.id),
-            ("is_primary", "=", True),
-            ("state", "=", "active"),
-            ("active", "=", True),
-        ], limit=1)
+        self._require_meter_user()
+        vehicle.ensure_one()
+        vehicle.check_access("read")
+        if not self.env.su and vehicle.company_id not in self.env.companies:
+            raise AccessError(_("Meter source Unit is outside your allowed companies."))
+        if meter is None:
+            meter = self.search([("vehicle_id", "=", vehicle.id), ("is_primary", "=", True),
+                                 ("state", "=", "active"), ("active", "=", True)], limit=1)
+        else:
+            meter = self.browse(meter) if isinstance(meter, int) else meter
         if not meter:
-            raise UserError(_("The Unit has no active primary Meter."))
-
-        reading = self.env["fleetone.vehicle.meter.line"].create({
-            "meter_id": meter.id,
-            "date": reading_date or fields.Datetime.now(),
-            "value": value,
-            "source": source,
-            "reference": reference,
-        })
+            raise UserError(_("The Unit has no selected active Meter."))
+        meter.ensure_one()
+        meter.check_access("read")
+        if meter.vehicle_id != vehicle or not meter.active or meter.state != "active":
+            raise ValidationError(_("Selected Meter must be active and belong to the source Unit."))
+        if bool(source_model) != bool(source_res_id):
+            raise ValidationError(_("Provide both source model and source record identity."))
+        meter._lock_for_operation()
+        Line = self.env["fleetone.vehicle.meter.line"]
+        if source_model:
+            if source_model not in self.env.registry.models:
+                raise ValidationError(_("Source model is not available."))
+            document = self.env[source_model].browse(source_res_id).exists()
+            if not document:
+                raise ValidationError(_("Source record does not exist."))
+            document.check_access("read")
+            if "company_id" in document._fields and document.company_id and document.company_id != vehicle.company_id:
+                raise ValidationError(_("Meter source document belongs to another company."))
+            if "vehicle_id" in document._fields and document.vehicle_id and document.vehicle_id != vehicle:
+                raise ValidationError(_("Meter source document belongs to another Unit."))
+            existing = Line.search([("meter_id", "=", meter.id),
+                                    ("source_model", "=", source_model), ("source_res_id", "=", source_res_id)], limit=1)
+            if existing:
+                if (existing.value != value or existing.source != source
+                    or (reading_date and existing.date != fields.Datetime.to_datetime(reading_date))):
+                    raise ValidationError(_("Source meter evidence already exists with different values. Create a correction event."))
+                if existing.state == "void":
+                    raise UserError(_("Voided source evidence cannot be reposted."))
+                if post and existing.state == "draft":
+                    existing.action_post()
+                return existing
+        reading = Line.create({"meter_id": meter.id, "date": reading_date or fields.Datetime.now(),
+                               "value": value, "source": source, "reference": reference,
+                               "source_model": source_model or False, "source_res_id": source_res_id or False})
         if post:
             reading.action_post()
         return reading
-

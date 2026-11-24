@@ -1,4 +1,6 @@
 
+
+
 # -*- coding: utf-8 -*-
 """Immutable evidence for FleetWise-style Recover Fuel Tickets."""
 
@@ -51,4 +53,3 @@ class FleetOneFuelRecoveryRun(models.Model):
         if self.date_to:
             domain.append(("transaction_date", "<=", self.date_to))
         return {"type": "ir.actions.act_window", "name": _("Recovered Fuel Tickets"), "res_model": "fleetone.fuel.ticket", "view_mode": "list,form", "domain": domain}
-

@@ -184,4 +184,3 @@ class TestFleetOneSuppliesCore(TransactionCase):
         self.assertFalse(issue.line_ids.stock_move_id)
         self.assertEqual(issue.line_ids.actual_quantity, 0.0)
 
-

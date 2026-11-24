@@ -11,4 +11,3 @@
         <field name="print_report_name">'Inventory Transfer - %s' % (object.name)</field>
     </record>
 </odoo>
-

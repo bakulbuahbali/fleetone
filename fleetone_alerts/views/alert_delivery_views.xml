@@ -42,7 +42,7 @@
       <form string="Alert Delivery" create="false" edit="false" delete="false">
         <sheet>
           <div class="oe_button_box" name="button_box">
-            <button name="action_open_event" type="object" class="oe_stat_button" icon="fa-bell">
+            <button name="action_open_event" type="object" class="oe_stat_button" icon="fa-bell" title="Bell">
               <div class="o_stat_info">
                 <span class="o_stat_text">Alert</span>
               </div>
@@ -78,4 +78,3 @@
     <field name="search_view_id" ref="view_alert_delivery_search" />
   </record>
 </odoo>
-

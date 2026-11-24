@@ -21,6 +21,10 @@ class FleetoneReportingLine(models.Model):
     source_model = fields.Char(required=True, index=True)
     source_res_id = fields.Integer(required=True, index=True)
     source_reference = fields.Char(index=True)
+    repair_code_id = fields.Many2one("fleetone.pm.repair.code", readonly=True, ondelete="restrict", index=True)
+    assembly_code_id = fields.Many2one("fleetone.assembly.code", readonly=True, ondelete="restrict", index=True)
+    cost_code_id = fields.Many2one("fleetone.cost.code", readonly=True, ondelete="restrict", index=True)
+    department_id = fields.Many2one("fleetone.department", readonly=True, ondelete="restrict", index=True)
     vehicle_id = fields.Many2one("fleet.vehicle", index=True)
     driver_id = fields.Many2one("fleetone.driver", index=True)
     partner_id = fields.Many2one("res.partner", index=True)
@@ -88,4 +92,5 @@ class FleetoneReportingLine(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+
 

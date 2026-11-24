@@ -1,0 +1,521 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="view_tire_catalogue_category_list" model="ir.ui.view">
+    <field name="name">fleetone.tire.category.list</field>
+    <field name="model">fleetone.tire.category</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="code"/>
+        <field name="name"/>
+        <field name="active"/>
+        <field name="company_id"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_tire_catalogue_category_form" model="ir.ui.view">
+    <field name="name">fleetone.tire.category.form</field>
+    <field name="model">fleetone.tire.category</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <group>
+              <field name="company_id"/>
+              <field name="name"/>
+              <field name="note"/>
+            </group>
+            <group>
+              <field name="code"/>
+              <field name="active"/>
+            </group>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="view_tire_catalogue_category_search" model="ir.ui.view">
+    <field name="name">fleetone.tire.category.search</field>
+    <field name="model">fleetone.tire.category</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="code"/>
+        <field name="name"/>
+        <filter name="archived" string="Archived" domain="[('active','=',False)]"/>
+        <group>
+          <filter name="group_company_id" string="Company" context="{'group_by':'company_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="action_tire_catalogue_category" model="ir.actions.act_window">
+    <field name="name">Tire Categories</field>
+    <field name="res_model">fleetone.tire.category</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_tire_catalogue_category_search"/>
+  </record>
+  <menuitem id="menu_tire_catalogue_category" name="Tire Categories" parent="fleetone_tire.menu_fleetone_tire_configuration" action="action_tire_catalogue_category" sequence="1" groups="fleetone_tire.group_fleetone_tire_viewer"/>
+  <record id="view_tire_catalogue_type_list" model="ir.ui.view">
+    <field name="name">fleetone.tire.type.list</field>
+    <field name="model">fleetone.tire.type</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="code"/>
+        <field name="name"/>
+        <field name="category_id"/>
+        <field name="application"/>
+        <field name="active"/>
+        <field name="company_id"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_tire_catalogue_type_form" model="ir.ui.view">
+    <field name="name">fleetone.tire.type.form</field>
+    <field name="model">fleetone.tire.type</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <group>
+              <field name="company_id"/>
+              <field name="name"/>
+              <field name="application"/>
+              <field name="note"/>
+            </group>
+            <group>
+              <field name="code"/>
+              <field name="category_id" options="{'no_create': True}"/>
+              <field name="active"/>
+            </group>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="view_tire_catalogue_type_search" model="ir.ui.view">
+    <field name="name">fleetone.tire.type.search</field>
+    <field name="model">fleetone.tire.type</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="code"/>
+        <field name="name"/>
+        <field name="category_id"/>
+        <filter name="archived" string="Archived" domain="[('active','=',False)]"/>
+        <group>
+          <filter name="group_category_id" string="Category" context="{'group_by':'category_id'}"/>
+          <filter name="group_company_id" string="Company" context="{'group_by':'company_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="action_tire_catalogue_type" model="ir.actions.act_window">
+    <field name="name">Tire Types</field>
+    <field name="res_model">fleetone.tire.type</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_tire_catalogue_type_search"/>
+  </record>
+  <menuitem id="menu_tire_catalogue_type" name="Tire Types" parent="fleetone_tire.menu_fleetone_tire_configuration" action="action_tire_catalogue_type" sequence="2" groups="fleetone_tire.group_fleetone_tire_viewer"/>
+  <record id="view_tire_catalogue_specification_list" model="ir.ui.view">
+    <field name="name">fleetone.tire.specification.list</field>
+    <field name="model">fleetone.tire.specification</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="code"/>
+        <field name="name"/>
+        <field name="type_id"/>
+        <field name="size"/>
+        <field name="construction"/>
+        <field name="tube_type"/>
+        <field name="active"/>
+        <field name="company_id"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_tire_catalogue_specification_form" model="ir.ui.view">
+    <field name="name">fleetone.tire.specification.form</field>
+    <field name="model">fleetone.tire.specification</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <group>
+              <field name="company_id"/>
+              <field name="name"/>
+              <field name="size"/>
+              <field name="tube_type"/>
+              <field name="category_id" options="{'no_create': True}"/>
+              <field name="aspect_ratio"/>
+              <field name="load_index"/>
+              <field name="ply_rating"/>
+              <field name="recommended_rim"/>
+              <field name="maximum_load_dual_kg"/>
+              <field name="technical_reference"/>
+            </group>
+            <group>
+              <field name="code"/>
+              <field name="type_id" options="{'no_create': True}"/>
+              <field name="construction"/>
+              <field name="active"/>
+              <field name="width_mm"/>
+              <field name="rim_diameter_inch"/>
+              <field name="speed_rating"/>
+              <field name="load_range"/>
+              <field name="maximum_load_single_kg"/>
+              <field name="maximum_pressure_kpa"/>
+              <field name="note"/>
+            </group>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="view_tire_catalogue_specification_search" model="ir.ui.view">
+    <field name="name">fleetone.tire.specification.search</field>
+    <field name="model">fleetone.tire.specification</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="code"/>
+        <field name="name"/>
+        <field name="type_id"/>
+        <filter name="archived" string="Archived" domain="[('active','=',False)]"/>
+        <group>
+          <filter name="group_type_id" string="Type" context="{'group_by':'type_id'}"/>
+          <filter name="group_company_id" string="Company" context="{'group_by':'company_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="action_tire_catalogue_specification" model="ir.actions.act_window">
+    <field name="name">Tire Specifications</field>
+    <field name="res_model">fleetone.tire.specification</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_tire_catalogue_specification_search"/>
+  </record>
+  <menuitem id="menu_tire_catalogue_specification" name="Tire Specifications" parent="fleetone_tire.menu_fleetone_tire_configuration" action="action_tire_catalogue_specification" sequence="3" groups="fleetone_tire.group_fleetone_tire_viewer"/>
+  <record id="view_tire_catalogue_brand_list" model="ir.ui.view">
+    <field name="name">fleetone.tire.brand.list</field>
+    <field name="model">fleetone.tire.brand</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="code"/>
+        <field name="name"/>
+        <field name="manufacturer_id"/>
+        <field name="active"/>
+        <field name="company_id"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_tire_catalogue_brand_form" model="ir.ui.view">
+    <field name="name">fleetone.tire.brand.form</field>
+    <field name="model">fleetone.tire.brand</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <group>
+              <field name="company_id"/>
+              <field name="name"/>
+              <field name="active"/>
+              <field name="website"/>
+            </group>
+            <group>
+              <field name="code"/>
+              <field name="manufacturer_id" options="{'no_create': True}"/>
+              <field name="country_id"/>
+              <field name="note"/>
+            </group>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="view_tire_catalogue_brand_search" model="ir.ui.view">
+    <field name="name">fleetone.tire.brand.search</field>
+    <field name="model">fleetone.tire.brand</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="code"/>
+        <field name="name"/>
+        <field name="manufacturer_id"/>
+        <filter name="archived" string="Archived" domain="[('active','=',False)]"/>
+        <group>
+          <filter name="group_manufacturer_id" string="Manufacturer" context="{'group_by':'manufacturer_id'}"/>
+          <filter name="group_company_id" string="Company" context="{'group_by':'company_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="action_tire_catalogue_brand" model="ir.actions.act_window">
+    <field name="name">Tire Brands</field>
+    <field name="res_model">fleetone.tire.brand</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_tire_catalogue_brand_search"/>
+  </record>
+  <menuitem id="menu_tire_catalogue_brand" name="Tire Brands" parent="fleetone_tire.menu_fleetone_tire_configuration" action="action_tire_catalogue_brand" sequence="4" groups="fleetone_tire.group_fleetone_tire_viewer"/>
+  <record id="view_tire_catalogue_pattern_list" model="ir.ui.view">
+    <field name="name">fleetone.tire.pattern.list</field>
+    <field name="model">fleetone.tire.pattern</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="code"/>
+        <field name="name"/>
+        <field name="brand_id"/>
+        <field name="application"/>
+        <field name="active"/>
+        <field name="company_id"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_tire_catalogue_pattern_form" model="ir.ui.view">
+    <field name="name">fleetone.tire.pattern.form</field>
+    <field name="model">fleetone.tire.pattern</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <group>
+              <field name="company_id"/>
+              <field name="name"/>
+              <field name="application"/>
+              <field name="terrain"/>
+            </group>
+            <group>
+              <field name="code"/>
+              <field name="brand_id" options="{'no_create': True}"/>
+              <field name="active"/>
+              <field name="note"/>
+            </group>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="view_tire_catalogue_pattern_search" model="ir.ui.view">
+    <field name="name">fleetone.tire.pattern.search</field>
+    <field name="model">fleetone.tire.pattern</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="code"/>
+        <field name="name"/>
+        <field name="brand_id"/>
+        <filter name="archived" string="Archived" domain="[('active','=',False)]"/>
+        <group>
+          <filter name="group_brand_id" string="Brand" context="{'group_by':'brand_id'}"/>
+          <filter name="group_company_id" string="Company" context="{'group_by':'company_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="action_tire_catalogue_pattern" model="ir.actions.act_window">
+    <field name="name">Tire Patterns</field>
+    <field name="res_model">fleetone.tire.pattern</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_tire_catalogue_pattern_search"/>
+  </record>
+  <menuitem id="menu_tire_catalogue_pattern" name="Tire Patterns" parent="fleetone_tire.menu_fleetone_tire_configuration" action="action_tire_catalogue_pattern" sequence="5" groups="fleetone_tire.group_fleetone_tire_viewer"/>
+  <record id="view_tire_catalogue_product_list" model="ir.ui.view">
+    <field name="name">fleetone.tire.product.list</field>
+    <field name="model">fleetone.tire.product</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="code"/>
+        <field name="name"/>
+        <field name="specification_id"/>
+        <field name="pattern_id"/>
+        <field name="active"/>
+        <field name="company_id"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_tire_catalogue_product_form" model="ir.ui.view">
+    <field name="name">fleetone.tire.product.form</field>
+    <field name="model">fleetone.tire.product</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_view_assets" type="object" icon="fa-circle" class="oe_stat_button">
+              <field name="tire_count" widget="statinfo" string="Assets"/>
+            </button>
+          </div>
+          <button name="action_create_assets" type="object" string="Register Opening Assets" groups="fleetone_tire.group_fleetone_tire_user" class="btn-secondary"/>
+          <group>
+            <group>
+              <field name="company_id"/>
+              <field name="name"/>
+              <field name="pattern_id" options="{'no_create': True}"/>
+              <field name="type_id" options="{'no_create': True}"/>
+              <field name="brand_id" options="{'no_create': True}"/>
+              <field name="definition_id" options="{'no_create': True}"/>
+              <field name="vendor_sku"/>
+              <field name="purchase_uom_id"/>
+              <field name="standard_cost"/>
+              <field name="warranty_months"/>
+              <field name="expected_life_km"/>
+              <field name="original_tread_depth"/>
+              <field name="retreadable"/>
+              <field name="image_1920" widget="image" class="oe_avatar"/>
+              <field name="datasheet_filename" invisible="1"/>
+              <field name="note"/>
+            </group>
+            <group>
+              <field name="code"/>
+              <field name="specification_id" options="{'no_create': True}"/>
+              <field name="active"/>
+              <field name="category_id" options="{'no_create': True}"/>
+              <field name="manufacturer_id" options="{'no_create': True}"/>
+              <field name="part_id" options="{'no_create': True}"/>
+              <field name="country_id"/>
+              <field name="currency_id" invisible="1"/>
+              <field name="last_purchase_price"/>
+              <field name="warranty_terms"/>
+              <field name="expected_life_hours"/>
+              <field name="minimum_tread_depth"/>
+              <field name="maximum_retread_count"/>
+              <field name="datasheet" filename="datasheet_filename"/>
+              <field name="evidence_reference"/>
+            </group>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="view_tire_catalogue_product_search" model="ir.ui.view">
+    <field name="name">fleetone.tire.product.search</field>
+    <field name="model">fleetone.tire.product</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="code"/>
+        <field name="name"/>
+        <field name="specification_id"/>
+        <field name="pattern_id"/>
+        <filter name="archived" string="Archived" domain="[('active','=',False)]"/>
+        <group>
+          <filter name="group_specification_id" string="Specification" context="{'group_by':'specification_id'}"/>
+          <filter name="group_pattern_id" string="Pattern" context="{'group_by':'pattern_id'}"/>
+          <filter name="group_company_id" string="Company" context="{'group_by':'company_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="action_tire_catalogue_product" model="ir.actions.act_window">
+    <field name="name">Tire Products</field>
+    <field name="res_model">fleetone.tire.product</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_tire_catalogue_product_search"/>
+  </record>
+  <menuitem id="menu_tire_catalogue_product" name="Tire Products" parent="fleetone_tire.menu_fleetone_tire_configuration" action="action_tire_catalogue_product" sequence="6" groups="fleetone_tire.group_fleetone_tire_viewer"/>
+  <record id="view_tire_asset_catalogue_form" model="ir.ui.view">
+    <field name="name">view_tire_asset_catalogue_form</field>
+    <field name="model">fleetone.tire</field>
+    <field name="inherit_id" ref="fleetone_tire.view_fleetone_tire_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='part_id']" position="before">
+        <field name="tire_product_id" options="{'no_create': True}"/>
+      </xpath>
+      <xpath expr="//notebook" position="inside">
+        <page name="catalogue_identity" string="Product / Physical Identity">
+          <group>
+            <field name="tire_category_id"/>
+            <field name="tire_type_id"/>
+            <field name="tire_specification_id"/>
+            <field name="tire_brand_id"/>
+            <field name="tire_pattern_id"/>
+            <field name="manufacturer_serial"/>
+            <field name="dot_code"/>
+            <field name="manufacturing_week"/>
+            <field name="manufacturing_year"/>
+            <field name="warranty_start"/>
+            <field name="warranty_end"/>
+            <field name="custody_status"/>
+            <field name="current_axle"/>
+            <field name="installation_meter_lifetime"/><field name="installation_meter_uom"/><field name="installation_date"/>
+            <field name="current_unit_meter_value"/><field name="current_unit_meter_uom"/>
+            <field name="custody_vendor_id"/>
+            <field name="custody_address"/>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_tire_asset_catalogue_list" model="ir.ui.view">
+    <field name="name">view_tire_asset_catalogue_list</field>
+    <field name="model">fleetone.tire</field>
+    <field name="inherit_id" ref="fleetone_tire.view_fleetone_tire_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='tire_id']" position="after">
+        <field name="tire_product_id" optional="show"/>
+        <field name="manufacturer_serial" optional="show"/>
+        <field name="custody_status" optional="show"/>
+        <field name="custody_vendor_id" optional="show"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_tire_asset_catalogue_search" model="ir.ui.view">
+    <field name="name">view_tire_asset_catalogue_search</field>
+    <field name="model">fleetone.tire</field>
+    <field name="inherit_id" ref="fleetone_tire.view_fleetone_tire_search"/>
+    <field name="arch" type="xml">
+      <xpath expr="//search" position="inside">
+        <field name="tire_product_id"/>
+        <field name="tire_brand_id"/>
+        <field name="tire_pattern_id"/>
+        <field name="tire_specification_id"/>
+        <field name="manufacturer_serial"/>
+        <field name="custody_vendor_id"/>
+        <filter name="custody_inventory" string="Warehouse" domain="[('custody_status','=','inventory')]"/>
+        <filter name="custody_repair" string="At Repair / Retread" domain="[('custody_status','=','repair')]"/>
+        <filter name="custody_spare" string="Spare" domain="[('custody_status','=','spare')]"/>
+        <group>
+          <filter name="group_custody_status" string="Custody Status" context="{'group_by':'custody_status'}"/>
+          <filter name="group_tire_product_id" string="Tire Product" context="{'group_by':'tire_product_id'}"/>
+          <filter name="group_tire_specification_id" string="Tire Specification" context="{'group_by':'tire_specification_id'}"/>
+          <filter name="group_tire_brand_id" string="Tire Brand" context="{'group_by':'tire_brand_id'}"/>
+          <filter name="group_tire_pattern_id" string="Tire Pattern" context="{'group_by':'tire_pattern_id'}"/>
+          <filter name="group_custody_vendor_id" string="Custody Vendor" context="{'group_by':'custody_vendor_id'}"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_tire_custody_location_form" model="ir.ui.view">
+    <field name="name">view_tire_custody_location_form</field>
+    <field name="model">fleetone.tire.location</field>
+    <field name="inherit_id" ref="fleetone_tire.view_fleetone_tire_location_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='note']" position="before">
+        <field name="custody_vendor_id"/>
+        <field name="address"/>
+        <field name="contact_name"/>
+        <field name="contact_phone"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_tire_opening_batch_form" model="ir.ui.view">
+    <field name="name">fleetone.tire.asset.batch.wizard.form</field>
+    <field name="model">fleetone.tire.asset.batch.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Register Opening Tire Assets">
+        <group>
+          <field name="tire_product_id"/>
+          <field name="company_id"/>
+          <field name="quantity"/>
+          <field name="location_id"/>
+          <field name="purchase_date"/>
+          <field name="unit_cost"/>
+          <field name="vendor_id"/>
+          <field name="note"/>
+        </group>
+        <div class="alert alert-info">Opening balance / migration only. For received purchases use Create Tires from Purchase Receipt. This wizard does not create stock or accounting assets.</div>
+        <footer>
+          <button name="action_confirm" type="object" string="Register Assets" class="btn-primary"/>
+          <button string="Cancel" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

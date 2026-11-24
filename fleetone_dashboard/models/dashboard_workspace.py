@@ -302,3 +302,4 @@ class FleetoneDashboardWorkspace(models.Model):
                     # The persisted Refresh Run records the error; one workspace must not block others.
                     continue
         return True
+

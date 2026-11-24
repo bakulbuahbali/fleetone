@@ -141,4 +141,3 @@ class TestFleetOneInventoryTransferCore(TransactionCase):
     def test_14_transaction_type_transfer_is_reserved_by_inventory(self):
         selection = dict(self.env["fleetone.inventory.transaction"]._fields["transaction_type"].selection)
         self.assertIn("transfer", selection)
-

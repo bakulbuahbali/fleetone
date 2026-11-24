@@ -1,4 +1,3 @@
-
 # FleetOne Vendor — Enterprise Development Guardrail
 
 ## Mission

@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 
 from . import common
@@ -13,3 +12,8 @@ from . import document_extension
 from . import res_company
 from . import res_config_settings
 
+
+
+from . import fluid_catalogue
+from . import fluid_requirement
+from . import fluid_service

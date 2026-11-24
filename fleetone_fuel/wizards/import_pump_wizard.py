@@ -1,4 +1,6 @@
 
+
+
 # -*- coding: utf-8 -*-
 """Safe CSV Pump Interface import. Import creates Draft Fuel Tickets only."""
 
@@ -102,4 +104,3 @@ class FleetOneFuelImportPumpWizard(models.TransientModel):
             "notes": _("Pump import creates Draft Fuel Tickets only; normal validation/posting remains mandatory."),
         })
         return {"type": "ir.actions.act_window", "res_model": "fleetone.fuel.import.batch", "res_id": batch.id, "view_mode": "form", "target": "current"}
-

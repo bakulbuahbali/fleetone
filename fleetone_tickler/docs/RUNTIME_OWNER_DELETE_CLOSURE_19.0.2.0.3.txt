@@ -1,3 +1,4 @@
+
 FLEETONE_TICKLER_RUNTIME_OWNER_DELETE_CLOSURE_19.0.2.0.3
 ROOT_CAUSE: Tickler parent explicitly invokes fleetone.tickler.event ORM unlink before parent unlink.
 SOURCE_DEFECT: Tickler Event had no unlink ACL, so the private owner token passed method-level immutability but Odoo ACL still denied super().unlink().

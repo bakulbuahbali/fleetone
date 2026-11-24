@@ -13,3 +13,4 @@ class DashboardCase(TransactionCase):
         cls.Bridge = cls.env["fleetone.tracker.rate.dashboard.bridge"].sudo()
         cls.executive = cls.env.ref("fleetone_dashboard.workspace_executive")
         cls.operations = cls.env.ref("fleetone_dashboard.workspace_operations")
+

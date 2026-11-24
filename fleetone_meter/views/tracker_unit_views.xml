@@ -7,7 +7,7 @@
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_open_meters" type="object" class="oe_stat_button" icon="fa-tachometer"
-                        groups="fleetone_meter.group_fleetone_meter_user">
+                        groups="fleetone_meter.group_fleetone_meter_user" title="Tachometer">
                     <field name="meter_count" widget="statinfo" string="Meters"/>
                 </button>
             </xpath>

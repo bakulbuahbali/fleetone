@@ -1,4 +1,3 @@
-
 # FleetOne Tire — Predecessor Integration Contract
 
 - `fleet.vehicle` is the only Unit master. Tire adds mounted Tire navigation; it never creates `fleetone.vehicle.master`.

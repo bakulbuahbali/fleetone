@@ -30,4 +30,3 @@ def require_pm_manager(env):
     if not env.user.has_group("fleetone_pm.group_fleetone_pm_manager"):
         raise AccessError(_("FleetOne PM Manager access is required."))
     return True
-

@@ -9,7 +9,7 @@
                 <button name="action_open_fleetone_driver" type="object"
                         class="oe_stat_button" icon="fa-truck"
                         invisible="not fleetone_driver_id"
-                        groups="fleetone_driver.group_driver_user">
+                        groups="fleetone_driver.group_driver_user" title="Vehicle">
                     <div class="o_stat_info">
                         <span class="o_stat_text">Driver Profile</span>
                     </div>
@@ -45,11 +45,11 @@
                     </group>
                     <div class="d-flex gap-2" groups="fleetone_driver.group_driver_manager">
                         <button name="action_create_fleetone_driver" type="object"
-                                string="Create Driver Profile" class="btn-primary"
-                                icon="fa-plus" invisible="not fleetone_is_driver or fleetone_driver_id"/>
+                                string="Create Employee / Driver Profile" class="btn-primary"
+                                icon="fa-plus" invisible="not (fleetone_is_driver or fleetone_is_mechanic) or fleetone_driver_id" title="Create Driver Profile"/>
                         <button name="action_sync_fleetone_driver" type="object"
                                 string="Synchronize Driver Profile" class="btn-secondary"
-                                icon="fa-refresh" invisible="not fleetone_is_driver"/>
+                                icon="fa-refresh" invisible="not (fleetone_is_driver or fleetone_is_mechanic) and not fleetone_driver_id" title="Synchronize Driver Profile"/>
                     </div>
                 </page>
             </xpath>
@@ -73,4 +73,6 @@
         </field>
     </record>
 </odoo>
+
+
 

@@ -4,7 +4,7 @@
     "name": "FleetOne Inventory Transfer",
     "summary": "FleetWise-style controlled inventory transfers between FleetOne stock locations.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.0.1",
     "category": "Inventory/Inventory",
     "author": "FleetOne",
     "license": "LGPL-3",
@@ -30,4 +30,3 @@
         "views/transfer_menu.xml",
     ],
 }
-

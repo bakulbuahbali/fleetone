@@ -105,3 +105,4 @@ class FleetoneTrackerRateDashboardBridge(models.Model):
     def action_open_reporting_bridge(self):
         self.ensure_one(); require_viewer(self.env)
         return {"type":"ir.actions.act_window","name":_("Tracker Revenue Facts"),"res_model":"fleetone.tracker.rate.report.bridge","view_mode":"list,graph,pivot,form","domain":[("company_id","=",self.company_id.id),("report_date","=",self.snapshot_date)]}
+

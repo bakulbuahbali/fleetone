@@ -59,3 +59,4 @@ class TestProductivity(PayrollTimeCase):
         action = self.period.productivity_ids.action_view_payroll_entries()
         self.assertEqual(action["res_model"], "fleetone.payroll.time.line")
         self.assertIn(("period_id", "=", self.period.id), action["domain"])
+

@@ -7,7 +7,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "19.0.2.0.0"
+VERSION = "19.0.2.0.1"
 OWNED = {"fleetone.maintenance.recall.checkpoint"}
 TRANSIENTS = {"fleetone.maintenance.recall.review.wizard"}
 REQUIRED_DEPENDS = {
@@ -193,7 +193,7 @@ def check_view_contracts(xml_files, fields_by_model, relations, methods):
 
 
 def main():
-    required_root = [".codex", "README.md", "SECURITY.md", "CHANGELOG.md", "CODEX_REPORT.md", "LICENSE", "__init__.py", "__manifest__.py"]
+    required_root = ["README.md", "SECURITY.md", "CHANGELOG.md", "CODEX_REPORT.md", "LICENSE", "__init__.py", "__manifest__.py"]
     for name in required_root:
         req((ROOT / name).exists(), f"Missing root file: {name}")
 

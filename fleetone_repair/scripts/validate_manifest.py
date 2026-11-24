@@ -1,3 +1,5 @@
+
+
 #!/usr/bin/env python3
 """Deterministic source gate for FleetOne Repair.
 
@@ -79,7 +81,7 @@ if manifest_tree:
     except Exception as exc:
         errors.append(f"MANIFEST_LITERAL: {exc}")
 
-require(manifest.get("version") == "19.0.2.0.0", "Manifest version must be 19.0.2.0.0")
+require(manifest.get("version") == "19.0.2.4.0", "Manifest version must be 19.0.2.4.0")
 depends = set(manifest.get("depends", []))
 required_direct = {
     "base", "mail", "web", "fleet", "stock", "hr",
@@ -357,4 +359,5 @@ if errors:
         print("ERROR:", error)
     raise SystemExit(1)
 print("ERRORS: None")
+
 

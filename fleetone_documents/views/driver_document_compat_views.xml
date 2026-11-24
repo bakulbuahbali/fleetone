@@ -17,7 +17,7 @@
                 <field name="state" widget="badge"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
                 <button name="action_open_canonical_document" type="object" string="Open"
-                        icon="fa-external-link"/>
+                        icon="fa-external-link" title="Open"/>
             </list>
         </field>
     </record>
@@ -99,7 +99,7 @@
                 <field name="active"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
                 <button name="action_open_canonical_type" type="object" string="Open"
-                        icon="fa-external-link"/>
+                        icon="fa-external-link" title="Open"/>
             </list>
         </field>
     </record>

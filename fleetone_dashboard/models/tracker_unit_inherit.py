@@ -23,3 +23,4 @@ class FleetoneTrackerUnit(models.Model):
     def action_open_fleetone_dashboard(self):
         self.ensure_one(); require_viewer(self.env)
         return {"type":"ir.actions.client","name":_("FleetOne Dashboard"),"tag":"fleetone_dashboard.enterprise_dashboard","params":{"vehicle_id":self.vehicle_id.id if self.vehicle_id else False}}
+

@@ -64,4 +64,3 @@ Runtime: not claimed until Windows Odoo proves install/upgrade.
 - Full feature-source audit also identified `fleetone.trip.is_overdue` as the same defect family.
 - Both are now bounded live evaluations after Vehicle-scoped searchable domains; all ordinary feature domains pass through a stored/search-adapter guard.
 - No predecessor lifecycle data is mutated; AI remains read-only toward #1–#39.
-

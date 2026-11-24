@@ -261,4 +261,3 @@ class FleetOneComplianceAudit(models.Model):
         self.ensure_one()
         require_compliance_viewer(self.env)
         return self.env.ref('fleetone_compliance.action_report_compliance_audit').report_action(self)
-

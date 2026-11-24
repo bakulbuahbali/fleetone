@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / "__manifest__.py"
-EXPECTED_VERSION = "19.0.2.0.0"
+EXPECTED_VERSION = "19.0.2.2.0"
 EXPECTED_STANDARD_DEPS = {"base", "web", "mail", "contacts", "fleet", "uom"}
 EXPECTED_FLEETONE_DEPS = {
     "fleetone_base",
@@ -606,8 +606,8 @@ def test_gate() -> tuple[int, int]:
         for node in ast.walk(tree):
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test_"):
                 test_methods.append(f"{path.name}:{node.name}")
-    if len(test_methods) != 48:
-        fail(f"prepared test method count must be 48, found {len(test_methods)}")
+    if len(test_methods) < 48:
+        fail(f"prepared test method count must preserve at least 48 baseline tests, found {len(test_methods)}")
     if len(set(test_methods)) != len(test_methods):
         fail("duplicate test method identities detected")
     return test_files, len(test_methods)

@@ -1,4 +1,5 @@
 
+
 # FleetOne Driver — UI/UX Matrix Per Model
 
 | Model / extension | User-facing | Form | List | Search | Actions | UI decision |
@@ -13,4 +14,6 @@
 | `fleetone.driver.rule.helper` | No | n/a | n/a | n/a | API only | No decorative UI |
 
 Search/list requirements apply to every independently browsed Driver-owned persistent model. Native Odoo models are extended rather than duplicated.
+
+
 

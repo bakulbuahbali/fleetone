@@ -1,4 +1,3 @@
-
 # FleetOne Fluid — Feature Preservation Matrix
 
 The active original addon contained 12 non-backup files, no executable ORM model identity and no active XML IDs. Its only ACL targeted a nonexistent scaffold model. The strongest functional intent was the active `docs/folder_file_structure.md`.
@@ -26,4 +25,5 @@ The active original addon contained 12 non-backup files, no executable ORM model
 | Legacy ACL external ID | PRESERVED_COMPATIBLY | repointed to canonical ticket/User rights, unlink denied |
 
 `ORIGINAL_ACTIVE_FEATURE_LOSS: NONE` means every valid active business intent is implemented or explicitly assigned to a named owner; it does not mean commented Odoo scaffolding is shipped as production code.
+
 

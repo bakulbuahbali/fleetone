@@ -103,4 +103,3 @@ class FleetoneTrackerHistory(models.Model):
                 raise ValidationError(
                     _("Transfer Document Model should use technical model format, for example 'fleetone.inventory.transfer'.")
                 )
-

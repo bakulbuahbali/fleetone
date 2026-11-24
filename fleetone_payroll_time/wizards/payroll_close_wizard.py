@@ -16,3 +16,4 @@ class FleetOnePayrollCloseWizard(models.TransientModel):
             raise UserError(_("Only a Validated Payroll Period can be closed."))
         self.period_id._close_period(self.close_reason)
         return {"type":"ir.actions.act_window","res_model":"fleetone.payroll.period","res_id":self.period_id.id,"view_mode":"form","target":"current"}
+

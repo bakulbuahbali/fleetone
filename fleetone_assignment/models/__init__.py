@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 from . import common
@@ -15,3 +16,4 @@ from . import hr_employee_inherit
 from . import res_partner_inherit
 from . import tracker_unit_inherit
 
+from . import vehicle_sold_guard

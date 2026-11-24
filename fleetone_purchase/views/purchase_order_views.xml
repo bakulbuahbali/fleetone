@@ -107,19 +107,19 @@
                     <button name="action_fleetone_check" type="object" string="Check PO"
                             class="btn-secondary" icon="fa-check-circle"
                             groups="fleetone_purchase.group_fleetone_purchase_user"
-                            invisible="not fleetone_purchase_managed or state not in ('draft','sent','to approve')"/>
+                            invisible="not fleetone_purchase_managed or state not in ('draft','sent','to approve')" title="Check PO"/>
                     <button name="action_fleetone_issue_po" type="object" string="Issue PO"
                             class="btn-primary" icon="fa-paper-plane"
                             groups="fleetone_purchase.group_fleetone_purchase_user"
-                            invisible="not fleetone_purchase_managed or state not in ('draft','sent')"/>
+                            invisible="not fleetone_purchase_managed or state not in ('draft','sent')" title="Issue PO"/>
                     <button name="action_fleetone_approve_issue" type="object" string="Approve &amp; Issue"
                             class="btn-primary" icon="fa-check"
                             groups="fleetone_purchase.group_fleetone_purchase_manager"
-                            invisible="not fleetone_purchase_managed or state != 'to approve'"/>
+                            invisible="not fleetone_purchase_managed or state != 'to approve'" title="Approve &amp; Issue"/>
                     <button name="action_open_close_remaining_wizard" type="object" string="Close Remaining"
                             class="btn-secondary" icon="fa-times-circle"
                             groups="fleetone_purchase.group_fleetone_purchase_manager"
-                            invisible="not fleetone_purchase_managed or state != 'purchase' or fleetone_total_open_qty &lt;= 0"/>
+                            invisible="not fleetone_purchase_managed or state != 'purchase' or fleetone_total_open_qty &lt;= 0" title="Close Remaining"/>
                     <field name="fleetone_lifecycle_state" widget="statusbar"
                            statusbar_visible="draft,approval,issued,partial,closed,cancelled"/>
                 </header>
@@ -132,31 +132,31 @@
                     <field name="invoice_count" invisible="1"/>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_view_fleetone_receipts" type="object" class="oe_stat_button" icon="fa-truck"
-                                groups="fleetone_purchase.group_fleetone_purchase_viewer" invisible="fleetone_receipt_count == 0">
+                                groups="fleetone_purchase.group_fleetone_purchase_viewer" invisible="fleetone_receipt_count == 0" title="Vehicle">
                             <field name="fleetone_receipt_count" widget="statinfo" string="Receipts"/>
                         </button>
                         <button name="action_view_fleetone_inventory_transactions" type="object" class="oe_stat_button" icon="fa-exchange"
-                                groups="fleetone_purchase.group_fleetone_purchase_viewer" invisible="fleetone_inventory_transaction_count == 0">
+                                groups="fleetone_purchase.group_fleetone_purchase_viewer" invisible="fleetone_inventory_transaction_count == 0" title="Exchange">
                             <field name="fleetone_inventory_transaction_count" widget="statinfo" string="Inventory Tx"/>
                         </button>
                         <button name="action_view_fleetone_vendor_history" type="object" class="oe_stat_button" icon="fa-history"
-                                groups="fleetone_purchase.group_fleetone_purchase_viewer" invisible="fleetone_vendor_history_count == 0">
+                                groups="fleetone_purchase.group_fleetone_purchase_viewer" invisible="fleetone_vendor_history_count == 0" title="History">
                             <field name="fleetone_vendor_history_count" widget="statinfo" string="Vendor History"/>
                         </button>
                         <button name="action_open_fleetone_vendor" type="object" class="oe_stat_button" icon="fa-building"
-                                groups="fleetone_purchase.group_fleetone_purchase_viewer" invisible="not fleetone_vendor_id">
+                                groups="fleetone_purchase.group_fleetone_purchase_viewer" invisible="not fleetone_vendor_id" title="Building">
                             <div class="o_stat_info"><span class="o_stat_text">Vendor</span></div>
                         </button>
                         <button name="action_view_fleetone_source_inventory" type="object" class="oe_stat_button" icon="fa-cubes"
-                                groups="fleetone_purchase.group_fleetone_purchase_viewer" invisible="not fleetone_receipt_location_id">
+                                groups="fleetone_purchase.group_fleetone_purchase_viewer" invisible="not fleetone_receipt_location_id" title="Cubes">
                             <div class="o_stat_info"><span class="o_stat_text">Location Stock</span></div>
                         </button>
                         <button name="action_view_fleetone_vendor_returns" type="object" class="oe_stat_button" icon="fa-undo"
-                                groups="fleetone_purchase.group_fleetone_purchase_user" invisible="not fleetone_vendor_id or not fleetone_receipt_location_id">
+                                groups="fleetone_purchase.group_fleetone_purchase_user" invisible="not fleetone_vendor_id or not fleetone_receipt_location_id" title="Undo">
                             <div class="o_stat_info"><span class="o_stat_text">Vendor Returns</span></div>
                         </button>
                         <button name="action_view_invoice" type="object" class="oe_stat_button" icon="fa-file-text-o"
-                                groups="fleetone_purchase.group_fleetone_purchase_user" invisible="invoice_count == 0">
+                                groups="fleetone_purchase.group_fleetone_purchase_user" invisible="invoice_count == 0" title="File text o">
                             <field name="invoice_count" widget="statinfo" string="Vendor Bills"/>
                         </button>
                     </div>
@@ -258,10 +258,10 @@
                     <div class="mt-3" invisible="not id">
                         <button name="action_duplicate_as_fleetone_draft" type="object" string="Create Similar PO"
                                 class="btn-secondary" icon="fa-copy"
-                                groups="fleetone_purchase.group_fleetone_purchase_user"/>
+                                groups="fleetone_purchase.group_fleetone_purchase_user" title="Create Similar PO"/>
                         <button name="action_print_fleetone_purchase" type="object" string="Print FleetOne PO"
                                 class="btn-secondary" icon="fa-print"
-                                groups="fleetone_purchase.group_fleetone_purchase_viewer"/>
+                                groups="fleetone_purchase.group_fleetone_purchase_viewer" title="Print FleetOne PO"/>
                     </div>
                 </sheet>
                 <chatter/>
@@ -297,4 +297,3 @@
         <field name="act_window_id" ref="action_fleetone_purchase_order"/>
     </record>
 </odoo>
-

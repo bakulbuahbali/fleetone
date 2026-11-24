@@ -1,5 +1,3 @@
-
-
 # FleetOne Demo — Reporting Sufficiency under Model-by-Model Execution
 
 The reporting-volume requirement does not redefine record generation. It is a final data-sufficiency gate layered over the same Journey Registry.
@@ -11,5 +9,3 @@ A reporting journey must not PASS on token data. Until bounded producers supply 
 Final acceptance must summarize historical coverage, master/reference records, transactions, transaction lines, history/events, normal/warning/exception populations, reporting dimensions and L1–L8 status.
 
 This source build establishes the execution/traceability contract. Native Windows Odoo generation and data-sufficiency acceptance remain runtime work and are not claimed by static validation.
-
-

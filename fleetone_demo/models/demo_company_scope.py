@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Controlled multi-company scope for Demo generation and acceptance operations.
 
@@ -150,5 +148,3 @@ class FleetOneDemoCompanyScope(models.AbstractModel):
         if extra:
             context.update(extra)
         return context
-
-

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="param_environment" model="ir.config_parameter">
+        <field name="key">queryone.environment</field>
+        <field name="value">production</field>
+    </record>
+    <record id="param_allow_sql_write" model="ir.config_parameter">
+        <field name="key">queryone.allow_sql_write</field>
+        <field name="value">False</field>
+    </record>
+    <record id="param_allow_orm_unlink" model="ir.config_parameter">
+        <field name="key">queryone.allow_orm_unlink</field>
+        <field name="value">False</field>
+    </record>
+    <record id="param_allow_scenario_reset" model="ir.config_parameter">
+        <field name="key">queryone.allow_scenario_reset</field>
+        <field name="value">False</field>
+    </record>
+    <record id="param_max_preview_rows" model="ir.config_parameter">
+        <field name="key">queryone.max_preview_rows</field>
+        <field name="value">200</field>
+    </record>
+    <record id="param_result_retention_days" model="ir.config_parameter">
+        <field name="key">queryone.result_retention_days</field>
+        <field name="value">30</field>
+    </record>
+    <record id="param_blocked_orm_models" model="ir.config_parameter">
+        <field name="key">queryone.blocked_orm_models</field>
+        <field name="value">res.users,res.groups,ir.model.access,ir.rule,ir.config_parameter</field>
+    </record>
+</odoo>

@@ -17,3 +17,4 @@ Source/static validation is not Odoo runtime acceptance. Required target-environ
 
 If runtime fails, consume the earliest exact traceback and fix only the proven
 Dashboard-owned root cause. Maximum two bounded correction cycles per failure family.
+

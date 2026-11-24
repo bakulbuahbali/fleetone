@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_employee_expiry_report" model="ir.actions.report">
+        <field name="name">Employee Expiration Report</field>
+        <field name="model">fleetone.employee.expiry.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fleetone_license_cert.report_employee_expiry</field>
+        <field name="report_file">fleetone_license_cert.report_employee_expiry</field>
+    </record>
+    <template id="report_employee_expiry">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="company" t-value="o.company_id"/>
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Employee Expiration Report</h2>
+                        <p><strong>Company: </strong><span t-field="o.company_id"/>
+                           <br/><strong>As Of: </strong><span t-field="o.as_of_date"/>
+                           <strong> Warning Days: </strong><span t-field="o.warning_days"/>
+                           <br/><strong>Scope: </strong><span t-field="o.expiry_scope"/></p>
+                        <table class="table table-sm" style="font-size:10px;">
+                            <thead><tr><th>Employee</th><th>Type</th><th>Credential</th><th>Reference</th><th>Expiry</th><th>Days</th><th>Status</th></tr></thead>
+                            <tbody><tr t-foreach="o.line_ids" t-as="line">
+                                <td><span t-field="line.employee_name"/></td><td><span t-field="line.credential_kind"/></td>
+                                <td><span t-field="line.credential_name"/></td><td><span t-field="line.reference"/></td>
+                                <td><span t-field="line.expiry_date"/></td><td><span t-field="line.days_remaining"/></td>
+                                <td><span t-field="line.expiry_status"/></td>
+                            </tr></tbody>
+                        </table>
+                        <p t-if="not o.line_ids">No credentials match the selected scope.</p>
+                        <p>This report includes all expired dates, without a lower date cutoff. Results follow the current user's source access.</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

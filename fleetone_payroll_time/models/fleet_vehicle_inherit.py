@@ -13,3 +13,4 @@ class FleetVehicle(models.Model):
 
     def action_view_fleetone_payroll_time(self):
         self.ensure_one(); return {"type":"ir.actions.act_window","name":_("Payroll Time Context"),"res_model":"fleetone.payroll.time.line","view_mode":"list,form,pivot,graph","domain":[("vehicle_id","=",self.id)]}
+

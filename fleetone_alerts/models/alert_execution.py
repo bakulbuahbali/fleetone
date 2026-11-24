@@ -49,4 +49,3 @@ class FleetOneAlertExecution(models.Model):
     def action_open_rule(self):
         self.ensure_one(); require_alert_viewer(self.env)
         return source_action("fleetone.alert.rule", self.rule_id.id, _("Alert Rule"))
-

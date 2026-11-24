@@ -52,10 +52,10 @@
         </header>
         <sheet>
           <div class="oe_button_box" name="button_box">
-            <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-bell">
+            <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-bell" title="Bell">
               <field name="event_count" widget="statinfo" string="Alerts" />
             </button>
-            <button name="action_view_executions" type="object" class="oe_stat_button" icon="fa-history">
+            <button name="action_view_executions" type="object" class="oe_stat_button" icon="fa-history" title="History">
               <field name="execution_count" widget="statinfo" string="Executions" />
             </button>
           </div>
@@ -95,7 +95,7 @@
                   <field name="vehicle_id" optional="hide" />
                   <field name="driver_id" optional="hide" />
                   <field name="active" />
-                  <button name="action_open_user" type="object" string="Open User" icon="fa-user" />
+                  <button name="action_open_user" type="object" string="Open User" icon="fa-user"  title="Open User"/>
                 </list>
               </field>
             </page>
@@ -123,4 +123,3 @@
     <field name="search_view_id" ref="view_alert_rule_search" />
   </record>
 </odoo>
-

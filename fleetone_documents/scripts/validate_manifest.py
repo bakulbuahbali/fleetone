@@ -186,8 +186,8 @@ if bad_artifacts:
     fail(f"Non-production artifacts are present: {bad_artifacts}")
 
 manifest = parse_manifest()
-if manifest.get("version") != "19.0.2.0.0":
-    fail("Manifest version must be 19.0.2.0.0.")
+if manifest.get("version") != "19.0.2.1.1":
+    fail("Manifest version must be 19.0.2.1.1.")
 if not manifest.get("installable"):
     fail("Manifest must be installable.")
 if manifest.get("auto_install"):

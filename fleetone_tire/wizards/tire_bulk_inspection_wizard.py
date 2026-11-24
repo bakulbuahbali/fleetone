@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """Operational bulk Tire inspection for all Tires mounted on one Unit."""
 

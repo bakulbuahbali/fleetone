@@ -47,7 +47,7 @@
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_view_lines" type="object" class="oe_stat_button"
-                                icon="fa-list" groups="fleetone_security.group_fleetone_security_auditor">
+                                icon="fa-list" groups="fleetone_security.group_fleetone_security_auditor" title="List">
                             <field name="total_lines" widget="statinfo" string="Review Lines"/>
                         </button>
                     </div>

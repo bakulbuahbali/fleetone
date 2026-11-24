@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
@@ -115,4 +114,5 @@ class TestFluidTicketWorkflow(FluidCommonCase):
         self.company.fleetone_fluid_require_meter = True
         with self.assertRaises(ValidationError):
             ticket.action_validate()
+
 

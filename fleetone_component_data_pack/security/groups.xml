@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="group_component_data_manager" model="res.groups">
+    <field name="name">Component Data Pack Manager</field>
+    <field name="privilege_id" ref="fleetone_component.res_groups_privilege_fleetone_component"/>
+    <field name="implied_ids" eval="[(4, ref('fleetone_component.group_fleetone_component_manager')), (4, ref('fleetone_meter.group_fleetone_meter_manager')), (4, ref('fleet.fleet_group_manager'))]"/>
+  </record>
+</odoo>
+
+

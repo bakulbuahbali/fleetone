@@ -3,7 +3,7 @@
     "name": "FleetOne Tool",
     "summary": "Enterprise Tool Kit and serialized Tool Assignment / custody management for FleetOne.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.0.1",
     "category": "Operations/Fleet",
     "author": "FleetOne",
     "license": "LGPL-3",

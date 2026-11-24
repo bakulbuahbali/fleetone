@@ -1,4 +1,3 @@
-
 Buatkan coding lengkap dan detail dari file menu.xml yang ada di folder views, pada addon fleetone_vendor di sini, yang merupakan bagian dari project besarnya FleetOne - DONE
 
 Buatkan coding lengkap dan detail dari file vendor_views.xml yang ada di folder views, pada addon fleetone_vendor di sini, yang merupakan bagian dari project besarnya FleetOne - DONE

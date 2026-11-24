@@ -1,5 +1,3 @@
-
-
 FLEETONE_DEMO_RUNTIME_RETAINED_FOUNDATION_COMPANY_SEMANTIC_RECONCILIATION
 VERSION: 19.0.3.0.7
 CATALOG: 2026.09.21.MBM2
@@ -33,5 +31,3 @@ not relax the safety firewall and not create another Company.
 EXPECTED RUNTIME RESUME
 Demo Company: Created 0 / Reconciled 1 / Adopted 0 / Existing 1 / Missing 0 / Duplicate 0 / PASS.
 Subsequent idempotent executions: no duplicate Company and no further mutation.
-
-

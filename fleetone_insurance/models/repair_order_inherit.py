@@ -30,4 +30,3 @@ class FleetOneRepairOrder(models.Model):
         vehicle = self.vehicle_id
         policy = vehicle.fleetone_primary_insurance_policy_id if vehicle else False
         return {"type": "ir.actions.act_window", "name": _("Register Insurance Claim"), "res_model": "fleetone.insurance.claim.register.wizard", "view_mode": "form", "target": "new", "context": {"default_repair_order_id": self.id, "default_vehicle_id": vehicle.id if vehicle else False, "default_policy_id": policy.id if policy else False}}
-

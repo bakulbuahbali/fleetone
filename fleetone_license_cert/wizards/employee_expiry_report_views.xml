@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_expiry_report_form" model="ir.ui.view">
+        <field name="name">fleetone.employee.expiry.report.form</field>
+        <field name="model">fleetone.employee.expiry.report</field>
+        <field name="arch" type="xml">
+            <form string="Employee Expiration Report">
+                <group>
+                    <group><field name="company_id"/><field name="employee_id"/><field name="include_archived"/></group>
+                    <group><field name="as_of_date"/><field name="warning_days"/><field name="expiry_scope"/><field name="result_count"/></group>
+                </group>
+                <p>Includes licenses, certifications, DOT physicals and drug screens. Source access rules apply.</p>
+                <field name="line_ids" readonly="1">
+                    <list create="0" edit="0" delete="0" decoration-danger="expiry_status == 'expired'">
+                        <field name="employee_name"/><field name="credential_kind"/><field name="credential_name"/>
+                        <field name="reference"/><field name="expiry_date"/><field name="days_remaining"/><field name="expiry_status"/>
+                        <button name="action_open_source" type="object" string="Open Source"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_generate" type="object" string="Generate" class="btn-primary"/>
+                    <button name="action_print" type="object" string="Print PDF"/>
+                    <button string="Close" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_employee_expiry_report_wizard" model="ir.actions.act_window">
+        <field name="name">Employee Expiration Report</field><field name="res_model">fleetone.employee.expiry.report</field>
+        <field name="view_mode">form</field><field name="target">new</field>
+    </record>
+    <menuitem id="menu_employee_expiry_report" name="Employee Expiration Report"
+              parent="menu_fleetone_license_cert_root" action="action_employee_expiry_report_wizard" sequence="50"
+              groups="fleetone_license_cert.group_license_cert_user"/>
+</odoo>

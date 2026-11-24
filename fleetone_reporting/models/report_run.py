@@ -48,6 +48,32 @@ class FleetoneReportingRun(models.Model):
     date_to = fields.Date(required=True, tracking=True)
     vehicle_ids = fields.Many2many("fleet.vehicle", "f1_rpt_run_vehicle_rel", "run_id", "vehicle_id", string="Units")
     driver_ids = fields.Many2many("fleetone.driver", "f1_rpt_run_driver_rel", "run_id", "driver_id", string="Drivers")
+    expiry_scope = fields.Selection([("date_range", "Expiry in Date Range"), ("all_expired", "All Expired as of End Date"), ("expiring", "Expiring after End Date"), ("attention", "All Expired + Expiring")], default="date_range", required=True)
+    expiry_warning_days = fields.Integer(default=30, required=True)
+    repair_date_basis = fields.Selection([("open_date", "RO Opening"), ("scheduled_date", "Scheduled Start"), ("close_date", "Actual Completion")], default="close_date", required=True)
+    repair_state_scope = fields.Selection([("closed", "Closed Service Only"), ("active", "All except Cancelled")], default="closed", required=True)
+    repair_code_ids = fields.Many2many("fleetone.pm.repair.code", "f1_rpt_run_repair_rel", "scope_id", "code_id")
+    assembly_code_ids = fields.Many2many("fleetone.assembly.code", "f1_rpt_run_assembly_rel", "scope_id", "code_id")
+    cost_code_ids = fields.Many2many("fleetone.cost.code", "f1_rpt_run_cost_rel", "scope_id", "code_id")
+    department_ids = fields.Many2many("fleetone.department", "f1_rpt_run_department_rel", "scope_id", "master_id")
+    location_ids = fields.Many2many("fleetone.location", "f1_rpt_run_location_rel", "scope_id", "master_id")
+
+    @api.constrains("expiry_warning_days", "company_id", "repair_code_ids", "assembly_code_ids", "cost_code_ids", "department_ids", "location_ids")
+    def _check_batch_scope(self):
+        for rec in self:
+            if not 0 <= rec.expiry_warning_days <= 3650:
+                raise ValidationError(_("Expiry warning days must be between 0 and 3650."))
+            for links in (rec.repair_code_ids, rec.assembly_code_ids, rec.cost_code_ids, rec.department_ids, rec.location_ids):
+                if any(x.company_id and x.company_id != rec.company_id for x in links):
+                    raise ValidationError(_("Report filters must be shared or belong to the report company."))
+
+    def _batch_filter_values(self):
+        self.ensure_one()
+        values = {name: self[name] for name in ("expiry_scope", "expiry_warning_days", "repair_date_basis", "repair_state_scope")}
+        for name in ("repair_code_ids", "assembly_code_ids", "cost_code_ids", "department_ids", "location_ids"):
+            values[name] = [(6, 0, self[name].ids)]
+        return values
+
     only_exceptions = fields.Boolean()
     include_inactive = fields.Boolean()
     compare_previous = fields.Boolean()
@@ -288,6 +314,14 @@ class FleetoneReportingRun(models.Model):
         if field_name not in model._fields:
             return []
         date_from, date_to = self._period_dates()
+        if field_name == "expiry_date" and self.report_type in ("vehicle_license", "driver_credential"):
+            end = date_to + timedelta(days=self.expiry_warning_days)
+            if self.expiry_scope == "all_expired":
+                return [(field_name, "<", date_to)]
+            if self.expiry_scope == "expiring":
+                return [(field_name, ">=", date_to), (field_name, "<=", end)]
+            if self.expiry_scope == "attention":
+                return [(field_name, "!=", False), (field_name, "<=", end)]
         field = model._fields[field_name]
         if field.type == "datetime":
             start_dt, end_dt = datetime_bounds(date_from, date_to)
@@ -350,6 +384,7 @@ class FleetoneReportingRun(models.Model):
         amount=0.0, amount_secondary=0.0, variance_amount=0.0, percent_value=0.0,
         due_date=False, is_exception=False, text_value=False, note=False,
         vehicle_id=False, driver_id=False, partner_id=False, location_id=False,
+        repair_code_id=False, assembly_code_id=False, cost_code_id=False, department_id=False,
     ):
         """Create one normalized fact dictionary from an owner record.
 
@@ -373,6 +408,8 @@ class FleetoneReportingRun(models.Model):
             "driver_id": driver_id,
             "partner_id": partner_id,
             "location_id": location_id,
+            "repair_code_id": repair_code_id, "assembly_code_id": assembly_code_id,
+            "cost_code_id": cost_code_id, "department_id": department_id,
             "state_key": str(state or "") or False,
             "category": str(category or "") or False,
             "severity": normalize_severity(severity),
@@ -403,6 +440,8 @@ class FleetoneReportingRun(models.Model):
             "driver_id": "fleetone.driver",
             "partner_id": "res.partner",
             "location_id": "fleetone.location",
+            "repair_code_id": "fleetone.pm.repair.code", "assembly_code_id": "fleetone.assembly.code",
+            "cost_code_id": "fleetone.cost.code", "department_id": "fleetone.department",
         }
         for field_name, model_name in relation_models.items():
             ids = sorted({int(row.get(field_name) or 0) for row in rows if row.get(field_name)})
@@ -574,4 +613,5 @@ class FleetoneReportingRun(models.Model):
         if not self.export_attachment_id:
             raise UserError(_("No export attachment exists for this run."))
         return {"type": "ir.actions.act_url", "url": f"/web/content/{self.export_attachment_id.id}?download=true", "target": "self"}
+
 

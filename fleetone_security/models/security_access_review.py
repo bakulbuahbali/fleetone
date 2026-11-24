@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """FleetOne periodic and ad-hoc access review workflow."""
 
@@ -337,11 +336,16 @@ class FleetOneSecurityAccessReview(models.Model):
     @api.model
     def cron_generate_periodic_reviews(self):
         """Preserved scheduled hook: create one draft review per due company."""
+        self.env.user._fleetone_require_security_manager()
         today = fields.Date.context_today(self)
         companies = self.env["res.company"].sudo().search(
             [("fleetone_security_policy_enabled", "=", True)]
         )
+        if not self.env.su:
+            companies &= self.env.companies
         for company in companies:
+            # Serialize automatic generation within each company.
+            self.env.cr.execute("SELECT pg_advisory_xact_lock(%s, %s)", (company.id, -190021))
             frequency_months = {
                 "monthly": 1,
                 "quarterly": 3,

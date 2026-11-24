@@ -10,6 +10,7 @@ class ResConfigSettings(models.TransientModel):
         "res.currency",
         related="company_id.currency_id",
         readonly=True,
+        string='FleetOne Cost Currency',
     )
     fleetone_cost_large_cost_threshold = fields.Monetary(
         related="company_id.fleetone_cost_large_cost_threshold",

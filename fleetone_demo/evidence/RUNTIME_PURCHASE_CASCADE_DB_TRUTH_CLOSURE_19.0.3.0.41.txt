@@ -1,0 +1,7 @@
+FLEETONE_DEMO_PURCHASE_CASCADE_DB_TRUTH_CLOSURE_19.0.3.0.44
+USER_RUNTIME_BASELINE: v40 still raised Purchase line expected cascade deletion but still exists.
+CORRECTION: deferred Purchase line verification now uses exact DB-table truth after flush/invalidate.
+DIRECT_CHILD_UNLINK_FALLBACK: NO
+PURCHASE_ROOT_OWNER_LIFECYCLE: PRESERVED
+PURCHASE_LINE_OWNERSHIP: side_effect_owned / CASCADE_RESETTABLE PRESERVED
+RUNTIME_AFTER_V41: NOT_RUN

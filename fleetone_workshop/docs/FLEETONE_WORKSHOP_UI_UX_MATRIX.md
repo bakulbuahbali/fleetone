@@ -21,4 +21,3 @@
 | Fleet Unit | inherited | existing | inherited | existing | Workshop/Open Shop smart buttons |
 | Driver/Mechanic | inherited | existing | inherited | existing | Skills, approved hours, assignment smart button |
 | Settings | — | — | inherited | — | Default Site/Shift, overdue activity |
-

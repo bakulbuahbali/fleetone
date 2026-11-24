@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """Immutable Tire movement evidence."""
 
@@ -18,7 +17,7 @@ class FleetOneTireMove(models.Model):
     tire_id = fields.Many2one("fleetone.tire", required=True, readonly=True, ondelete="restrict", index=True)
     move_date = fields.Datetime(required=True, default=fields.Datetime.now, readonly=True, index=True)
     operation = fields.Selection(
-        [("mount", "Mount"), ("dismount", "Dismount"), ("rotate", "Rotate"), ("transfer", "Transfer"), ("scrap", "Scrap")],
+        [("mount", "Mount"), ("dismount", "Dismount"), ("rotate", "Rotate"), ("transfer", "Transfer"), ("scrap", "Scrap"), ("relocate", "Relocate Unmounted")],
         required=True, readonly=True, index=True,
     )
     from_vehicle_id = fields.Many2one("fleet.vehicle", readonly=True, ondelete="set null", index=True)

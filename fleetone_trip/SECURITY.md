@@ -1,3 +1,7 @@
+
+
+
+
 # FleetOne Trip Security
 
 UI visibility is not authorization. ACLs, company record rules and backend
@@ -18,3 +22,7 @@ Tickler business records.
 Inspection failures may create a canonical Tickler only when the calling user
 also has the Tickler User role. This intentionally preserves the source owner's
 security boundary.
+
+
+
+

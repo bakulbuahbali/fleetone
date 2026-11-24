@@ -1,4 +1,6 @@
 
+
+
 # FleetOne Fuel — Downstream Contract Matrix
 
 | Future addon | Stable Fuel evidence to consume | Rule |
@@ -12,4 +14,3 @@
 | #38 Integration | Pump codes/import batch contract | Integration owns external APIs/webhooks/provider transport |
 | #39 Mobile | controlled create/submit APIs to be designed later | no public mobile controller here |
 | #40 AI | posted efficiency/anomaly history | AI remains final consumer |
-

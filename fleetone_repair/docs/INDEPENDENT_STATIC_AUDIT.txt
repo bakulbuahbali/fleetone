@@ -1,3 +1,5 @@
+
+
 INDEPENDENT_STATIC_AUDIT: PASS
 MANIFEST_VERSION: 19.0.2.0.0
 DIRECT_DEPENDENCIES: base, mail, web, fleet, stock, hr, fleetone_base, fleetone_vendor, fleetone_vehicle, fleetone_component, fleetone_driver, fleetone_meter, fleetone_inventory, fleetone_pm, fleetone_tickler
@@ -19,4 +21,5 @@ CODEX_EXECUTED: NO
 WINDOWS_ODOO_INSTALL_VALIDATED: NO
 ODOO_TESTS_EXECUTED: NO
 ERRORS: None
+
 

@@ -1,5 +1,3 @@
-
-
 # Runtime Acceptance Procedure
 
 Required acceptance remains NOT_RUN until executed on Odoo 19 CE: fresh install; source compatibility; Generate Quick; Validate Quick; Reset Preview; clean Reset; deterministic Rebuild Quick (including repeated soak); Generate/Validate Sales; Generate/Validate Full; hero/state/readiness checks; 33-report readiness; 15-KPI readiness; Executive/Operations Dashboard refresh; side-effect firewall; ownership integrity; supplemental Recall readiness if installed; AI owner-service flow where required; fresh-db end-to-end; upgrade; prepared Odoo tests.
@@ -30,5 +28,3 @@ User has successfully upgraded `fleetone_tickler` 19.0.2.0.3. The existing Quick
 ## 19.0.1.0.32 Reset Preview action-vocabulary closure
 
 Purchase Order remains `OWNER_ACTION_THEN_RESETTABLE` and still executes public owner `button_cancel()` before exact unlink. Preview now represents that lifecycle explicitly as `owner_cancel_then_unlink`. The Preview Selection, producer emissions, fingerprint materialization, and reset-execution vocabulary are cross-checked; an unregistered action fails closed before transient preview-line creation. No production sequence, predecessor ACL/rule, or business payload contract is changed.
-
-

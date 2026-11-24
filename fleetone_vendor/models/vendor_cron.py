@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """Safe cron entry points declared by the original FleetOne Vendor XML."""
 

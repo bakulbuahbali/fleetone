@@ -1,4 +1,6 @@
 
+
+
 # -*- coding: utf-8 -*-
 """Fuel Type policy master for conventional FleetOne fuel/BBM."""
 
@@ -16,7 +18,7 @@ class FleetOneFuelType(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "sequence, code, id"
 
-    name = fields.Char(required=True, translate=True, tracking=True, index=True)
+    name = fields.Char(required=True, translate=True, tracking=True, index="trigram")
     code = fields.Char(required=True, tracking=True, index=True)
     sequence = fields.Integer(default=10)
     active = fields.Boolean(default=True, tracking=True)
@@ -116,4 +118,3 @@ class FleetOneFuelType(models.Model):
 
     def name_get(self):
         return [(rec.id, f"[{rec.code}] {rec.name}") for rec in self]
-

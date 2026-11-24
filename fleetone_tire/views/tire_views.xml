@@ -56,11 +56,11 @@
     <field name="arch" type="xml">
       <form string="FleetOne Tire">
         <header>
-          <button name="action_open_move_wizard" type="object" string="Move / Mount" class="btn-primary" icon="fa-exchange" groups="fleetone_tire.group_fleetone_tire_user" invisible="state == 'scrapped'"/>
-          <button name="action_record_inspection" type="object" string="Inspect" class="btn-secondary" icon="fa-search" groups="fleetone_tire.group_fleetone_tire_user" invisible="state == 'scrapped'"/>
-          <button name="action_record_flat" type="object" string="Record Flat / Repair" class="btn-secondary" icon="fa-wrench" groups="fleetone_tire.group_fleetone_tire_user" invisible="state == 'scrapped'"/>
-          <button name="action_record_retread" type="object" string="Record Retread" class="btn-secondary" icon="fa-refresh" groups="fleetone_tire.group_fleetone_tire_user" invisible="state == 'scrapped'"/>
-          <button name="action_open_scrap_wizard" type="object" string="Scrap Tire" class="btn-secondary" icon="fa-trash" groups="fleetone_tire.group_fleetone_tire_manager" invisible="state == 'scrapped'"/>
+          <button name="action_open_move_wizard" type="object" string="Move / Mount" class="btn-primary" icon="fa-exchange" groups="fleetone_tire.group_fleetone_tire_user" invisible="state == 'scrapped'" title="Move / Mount"/>
+          <button name="action_record_inspection" type="object" string="Inspect" class="btn-secondary" icon="fa-search" groups="fleetone_tire.group_fleetone_tire_user" invisible="state == 'scrapped'" title="Inspect"/>
+          <button name="action_record_flat" type="object" string="Record Flat / Repair" class="btn-secondary" icon="fa-wrench" groups="fleetone_tire.group_fleetone_tire_user" invisible="state == 'scrapped'" title="Record Flat / Repair"/>
+          <button name="action_record_retread" type="object" string="Record Retread" class="btn-secondary" icon="fa-refresh" groups="fleetone_tire.group_fleetone_tire_user" invisible="state == 'scrapped'" title="Record Retread"/>
+          <button name="action_open_scrap_wizard" type="object" string="Scrap Tire" class="btn-secondary" icon="fa-trash" groups="fleetone_tire.group_fleetone_tire_manager" invisible="state == 'scrapped'" title="Scrap Tire"/>
           <field name="state" widget="statusbar" statusbar_visible="inventory,mounted,scrapped"/>
         </header>
         <sheet>
@@ -68,34 +68,34 @@
           <field name="currency_id" invisible="1"/>
           <field name="stock_location_id" invisible="1"/>
           <div class="oe_button_box" name="button_box">
-            <button name="action_view_moves" type="object" class="oe_stat_button" icon="fa-exchange">
+            <button name="action_view_moves" type="object" class="oe_stat_button" icon="fa-exchange" title="Exchange">
               <field name="move_count" widget="statinfo" string="Moves"/>
             </button>
-            <button name="action_view_flats" type="object" class="oe_stat_button" icon="fa-wrench">
+            <button name="action_view_flats" type="object" class="oe_stat_button" icon="fa-wrench" title="Repair">
               <field name="flat_count" widget="statinfo" string="Flats"/>
             </button>
-            <button name="action_view_retreads" type="object" class="oe_stat_button" icon="fa-refresh">
+            <button name="action_view_retreads" type="object" class="oe_stat_button" icon="fa-refresh" title="Refresh">
               <field name="retread_count" widget="statinfo" string="Retreads"/>
             </button>
-            <button name="action_view_inspections" type="object" class="oe_stat_button" icon="fa-search">
+            <button name="action_view_inspections" type="object" class="oe_stat_button" icon="fa-search" title="Search">
               <field name="inspection_count" widget="statinfo" string="Inspections"/>
             </button>
-            <button name="action_open_unit" type="object" class="oe_stat_button" icon="fa-truck" invisible="not vehicle_id">
+            <button name="action_open_unit" type="object" class="oe_stat_button" icon="fa-truck" invisible="not vehicle_id" title="Vehicle">
               <div class="o_stat_info">
                 <span class="o_stat_text">Unit</span>
               </div>
             </button>
-            <button name="action_open_part" type="object" class="oe_stat_button" icon="fa-cube" invisible="not part_id">
+            <button name="action_open_part" type="object" class="oe_stat_button" icon="fa-cube" invisible="not part_id" title="Cube">
               <div class="o_stat_info">
                 <span class="o_stat_text">Part</span>
               </div>
             </button>
-            <button name="action_open_purchase_order" type="object" class="oe_stat_button" icon="fa-shopping-cart" invisible="not purchase_order_line_id">
+            <button name="action_open_purchase_order" type="object" class="oe_stat_button" icon="fa-shopping-cart" invisible="not purchase_order_line_id" title="Shopping cart">
               <div class="o_stat_info">
                 <span class="o_stat_text">Purchase</span>
               </div>
             </button>
-            <button name="action_open_stock_location" type="object" class="oe_stat_button" icon="fa-cubes" invisible="not stock_location_id">
+            <button name="action_open_stock_location" type="object" class="oe_stat_button" icon="fa-cubes" invisible="not stock_location_id" title="Cubes">
               <div class="o_stat_info">
                 <span class="o_stat_text">Stock Location</span>
               </div>
@@ -114,7 +114,7 @@
             <group string="Current Placement">
               <field name="company_id" groups="base.group_multi_company"/>
               <field name="vehicle_id" readonly="1"/>
-              <field name="location_id" readonly="1"/>
+              <field name="location_id" readonly="id"/>
               <field name="condition_state" widget="badge" readonly="1"/>
               <field name="in_service_date" readonly="1"/>
               <field name="last_move_date" readonly="1"/>
@@ -238,9 +238,9 @@
             </page>
           </notebook>
           <div class="d-flex gap-2 mt-3">
-            <button name="action_duplicate_as_new" type="object" string="Create Similar Tire" class="btn-secondary" icon="fa-copy" groups="fleetone_tire.group_fleetone_tire_user"/>
-            <button name="action_print_tire_card" type="object" string="Print Tire Card" class="btn-secondary" icon="fa-print"/>
-            <button name="action_print_tire_label" type="object" string="Print Barcode Label" class="btn-secondary" icon="fa-barcode"/>
+            <button name="action_duplicate_as_new" type="object" string="Create Similar Tire" class="btn-secondary" icon="fa-copy" groups="fleetone_tire.group_fleetone_tire_user" title="Create Similar Tire"/>
+            <button name="action_print_tire_card" type="object" string="Print Tire Card" class="btn-secondary" icon="fa-print" title="Print Tire Card"/>
+            <button name="action_print_tire_label" type="object" string="Print Barcode Label" class="btn-secondary" icon="fa-barcode" title="Print Barcode Label"/>
           </div>
         </sheet>
         <chatter/>

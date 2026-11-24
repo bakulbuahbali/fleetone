@@ -1,4 +1,3 @@
-
 # FleetOne Component Security
 
 Security is enforced by ACLs, allowed-company record rules, and backend method authorization. UI groups and hidden buttons are usability controls only.
@@ -25,4 +24,7 @@ Operational registries, events, readings, attachments, and Unit Component compat
 ## Integration safety
 
 Stock and Maintenance bridge fields do not grant component permissions. A component-linked stock/maintenance operation requires Component Installer rights in backend code. The bridge can record evidence but cannot bypass the canonical lifecycle methods.
+
+
+
 

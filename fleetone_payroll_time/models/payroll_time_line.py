@@ -134,3 +134,4 @@ class FleetOnePayrollTimeLine(models.Model):
         self.ensure_one(); return self.trip_id and {"type":"ir.actions.act_window","res_model":"fleetone.trip","res_id":self.trip_id.id,"view_mode":"form"} or False
     def action_open_assignment(self):
         self.ensure_one(); return self.assignment_id and {"type":"ir.actions.act_window","res_model":"fleetone.assignment","res_id":self.assignment_id.id,"view_mode":"form"} or False
+

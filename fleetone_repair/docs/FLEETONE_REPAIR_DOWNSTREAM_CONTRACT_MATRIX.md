@@ -1,3 +1,5 @@
+
+
 # FleetOne Repair — Downstream Contract Matrix
 
 | Later owner | Repair contract exposed / boundary | Rule |
@@ -12,4 +14,5 @@
 | #36 Reporting / #37 Dashboard | read Repair facts/totals/evidence | no reporting ownership pulled backward |
 | #38 Integration / #39 Mobile | call normal secured Repair operations | no direct immutable-evidence writes |
 | #40 AI Predictive | consume historical Repair facts | no predictive engine in Repair |
+
 

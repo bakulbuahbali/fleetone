@@ -115,3 +115,4 @@ class FleetOnePayrollImportWizard(models.TransientModel):
             "tag": "display_notification",
             "params": {"title": _("Payroll Time Import"), "message": _("%(count)s payroll rows imported successfully.") % {"count": len(created)}, "type": "success", "sticky": False},
         }
+

@@ -39,8 +39,8 @@ except Exception as exc:
     fail(f"Manifest cannot be parsed: {exc}")
     manifest = {}
 
-if manifest.get("version") != "19.0.2.0.0":
-    fail("Manifest version must be 19.0.2.0.0")
+if manifest.get("version") != "19.0.2.2.0":
+    fail("Manifest version must be 19.0.2.2.0")
 if manifest.get("installable") is not True:
     fail("Manifest installable must be True")
 if manifest.get("application") is not False:

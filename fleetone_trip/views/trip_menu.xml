@@ -15,3 +15,7 @@
   <menuitem id="menu_trip_inspection_template" name="Inspection Templates" parent="menu_trip_config" action="action_trip_inspection_template" sequence="20"/>
   <menuitem id="menu_trip_tag" name="Tags" parent="menu_trip_config" action="action_trip_tag" sequence="30"/>
 </odoo>
+
+
+
+

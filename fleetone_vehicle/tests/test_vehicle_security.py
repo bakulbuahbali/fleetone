@@ -1,8 +1,11 @@
 
+
+
+
 # -*- coding: utf-8 -*-
 
 from odoo.tests.common import TransactionCase
-from odoo.exceptions import AccessError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.fields import Command
 
 
@@ -79,8 +82,13 @@ class TestFleetOneVehicleSecurity(TransactionCase):
             "model_id": self.vehicle_model.id,
             "license_plate": "UNMANAGED-1",
         })
-        vehicle.with_user(self.fleetone_user).write({"license_plate": "UNMANAGED-2"})
-        self.assertEqual(vehicle.license_plate, "UNMANAGED-2")
+        with self.assertRaises(UserError):
+            vehicle.with_user(self.fleetone_user).write({"license_plate": "UNMANAGED-2"})
+        self.assertEqual(vehicle.license_plate, "UNMANAGED-1")
+
+
+
+
 
 
 

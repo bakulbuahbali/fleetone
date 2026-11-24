@@ -11,4 +11,3 @@
         <field name="print_report_name">'Supplies Issue - %s' % (object.name)</field>
     </record>
 </odoo>
-

@@ -78,7 +78,7 @@
             <field name="result_note" readonly="1"/>
           </group>
           <div class="d-flex gap-2 my-2">
-            <button name="action_pass" type="object" string="Pass" class="btn btn-primary" icon="fa-check" invisible="audit_id.state != 'in_progress'" groups="fleetone_compliance.group_fleetone_compliance_auditor"/>
+            <button name="action_pass" type="object" string="Pass" class="btn btn-primary" icon="fa-check" invisible="audit_id.state != 'in_progress'" groups="fleetone_compliance.group_fleetone_compliance_auditor" title="Pass"/>
             <button name="action_observation" type="object" string="Observation" class="btn btn-secondary" invisible="audit_id.state != 'in_progress'" groups="fleetone_compliance.group_fleetone_compliance_auditor"/>
             <button name="action_fail" type="object" string="Fail &amp; Create Finding" class="btn btn-danger" invisible="audit_id.state != 'in_progress'" groups="fleetone_compliance.group_fleetone_compliance_auditor"/>
             <button name="action_not_applicable" type="object" string="N/A" class="btn btn-secondary" invisible="audit_id.state != 'in_progress'" groups="fleetone_compliance.group_fleetone_compliance_auditor"/>
@@ -96,4 +96,3 @@
     <field name="search_view_id" ref="view_compliance_audit_line_search"/>
   </record>
 </odoo>
-

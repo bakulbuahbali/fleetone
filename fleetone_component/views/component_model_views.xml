@@ -34,13 +34,13 @@
                         <button type="object"
                                 name="action_view_templates"
                                 class="oe_stat_button"
-                                icon="fa-cube">
+                                icon="fa-cube" title="Cube">
                             <field name="template_count" widget="statinfo" string="Templates"/>
                         </button>
                         <button type="object"
                                 name="action_view_registries"
                                 class="oe_stat_button"
-                                icon="fa-database">
+                                icon="fa-database" title="Database">
                             <field name="registry_count" widget="statinfo" string="Registries"/>
                         </button>
                     </div>
@@ -179,4 +179,7 @@
     </record>
 
 </odoo>
+
+
+
 

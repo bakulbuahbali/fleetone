@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo noupdate="1">
+  <record id="fluid_category_lubricant" model="fleetone.fluid.category">
+    <field name="name">Lubricant</field>
+    <field name="code">LUBRICANT</field>
+    <field name="company_id" eval="False"/>
+  </record>
+  <record id="fluid_category_coolant" model="fleetone.fluid.category">
+    <field name="name">Coolant</field>
+    <field name="code">COOLANT</field>
+    <field name="company_id" eval="False"/>
+  </record>
+  <record id="fluid_category_brake" model="fleetone.fluid.category">
+    <field name="name">Brake Fluid</field>
+    <field name="code">BRAKE</field>
+    <field name="company_id" eval="False"/>
+  </record>
+  <record id="fluid_category_hydraulic" model="fleetone.fluid.category">
+    <field name="name">Hydraulic Fluid</field>
+    <field name="code">HYDRAULIC</field>
+    <field name="company_id" eval="False"/>
+  </record>
+  <record id="fluid_category_def" model="fleetone.fluid.category">
+    <field name="name">DEF / AdBlue</field>
+    <field name="code">DEF</field>
+    <field name="company_id" eval="False"/>
+  </record>
+  <record id="fluid_category_other" model="fleetone.fluid.category">
+    <field name="name">Other Fluid</field>
+    <field name="code">OTHER</field>
+    <field name="company_id" eval="False"/>
+  </record>
+</odoo>

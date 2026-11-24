@@ -24,4 +24,3 @@ FleetOne order is one-way. Addon #18 may consume only Odoo and FleetOne predeces
 | `fleetone_supplies` #17 | Completed predecessor, no direct API | Both use Inventory/Odoo Stock; no artificial dependency. |
 
 Manifest direct FleetOne dependencies are therefore `fleetone_base`, `fleetone_vendor`, and `fleetone_inventory`; required transitive predecessors remain installed through their own manifests.
-

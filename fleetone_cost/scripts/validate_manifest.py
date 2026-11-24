@@ -43,7 +43,7 @@ except Exception as exc:
     fail(f"Manifest parse failed: {exc}")
     manifest = {}
 
-if manifest.get("version") != "19.0.2.0.2":
+if manifest.get("version") != "19.0.2.1.0":
     fail(f"Unexpected manifest version: {manifest.get('version')!r}")
 
 depends = set(manifest.get("depends") or [])

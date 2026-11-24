@@ -1,3 +1,7 @@
+
+
+
+
 # -*- coding: utf-8 -*-
 """Trip bridge on FleetOne Tracker Unit.
 
@@ -45,3 +49,7 @@ class FleetoneTrackerUnit(models.Model):
         if not self.latest_trip_id:
             return False
         return {"type": "ir.actions.act_window", "name": _("Latest Trip"), "res_model": "fleetone.trip", "res_id": self.latest_trip_id.id, "view_mode": "form", "target": "current"}
+
+
+
+

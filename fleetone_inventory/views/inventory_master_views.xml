@@ -61,19 +61,19 @@
                 <sheet>
                     <widget name="web_ribbon" text="LOW STOCK" bg_color="text-bg-danger" invisible="not is_low_stock"/>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_part" type="object" class="oe_stat_button" icon="fa-cube">
+                        <button name="action_view_part" type="object" class="oe_stat_button" icon="fa-cube" title="Cube">
                             <div class="o_stat_info"><span class="o_stat_text">Part</span></div>
                         </button>
-                        <button name="action_view_quants" type="object" class="oe_stat_button" icon="fa-cubes">
+                        <button name="action_view_quants" type="object" class="oe_stat_button" icon="fa-cubes" title="Cubes">
                             <div class="o_stat_info"><span class="o_stat_value"><field name="quantity_on_hand"/></span><span class="o_stat_text">On Hand</span></div>
                         </button>
-                        <button name="action_view_moves" type="object" class="oe_stat_button" icon="fa-exchange">
+                        <button name="action_view_moves" type="object" class="oe_stat_button" icon="fa-exchange" title="Exchange">
                             <div class="o_stat_info"><span class="o_stat_text">Stock Moves</span></div>
                         </button>
-                        <button name="action_view_reordering_rules" type="object" class="oe_stat_button" icon="fa-refresh">
+                        <button name="action_view_reordering_rules" type="object" class="oe_stat_button" icon="fa-refresh" title="Refresh">
                             <div class="o_stat_info"><span class="o_stat_text">Reordering</span></div>
                         </button>
-                        <button name="action_view_transactions" type="object" class="oe_stat_button" icon="fa-history">
+                        <button name="action_view_transactions" type="object" class="oe_stat_button" icon="fa-history" title="History">
                             <field name="transaction_count" widget="statinfo" string="History"/>
                         </button>
                     </div>

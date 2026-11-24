@@ -1,0 +1,10 @@
+<odoo>
+<record id="action_report_di_inspection" model="ir.actions.report"><field name="name">Digital Inspection Report</field><field name="model">fleetone.trip.inspection</field><field name="report_type">qweb-pdf</field><field name="report_name">fleetone_trip.report_di_inspection</field><field name="report_file">fleetone_trip.report_di_inspection</field><field name="binding_model_id" ref="model_fleetone_trip_inspection"/><field name="binding_type">report</field></record>
+<template id="report_di_inspection"><t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout"><div class="page">
+<h2>FleetOne — Digital Inspection</h2><p><strong t-field="o.name"/> · <span t-field="o.state"/></p>
+<table class="table table-sm"><tr><th>Unit</th><td t-field="o.vehicle_id"/><th>Trip</th><td t-field="o.trip_id"/></tr><tr><th>Driver</th><td t-field="o.driver_id"/><th>Waktu Pemeriksaan</th><td t-field="o.inspection_datetime"/></tr><tr><th>Odometer</th><td t-field="o.odometer"/><th>Hour Meter</th><td t-field="o.hour_meter"/></tr><tr><th>Diposting oleh</th><td t-field="o.posted_by_id"/><th>Waktu Posting</th><td t-field="o.posted_at"/></tr></table>
+<p>Jenis: <span t-field="o.inspection_type"/> · Template: <span t-field="o.template_id"/> · Item gagal: <span t-field="o.failed_count"/></p>
+<t t-foreach="o.line_ids" t-as="line"><div style="page-break-inside: avoid;"><h4><span t-field="line.name"/> — <span t-field="line.result"/></h4><p><span t-if="line.di_critical">KRITIS · </span><span t-field="line.comment"/></p><p t-if="line.di_measurement and line.di_value_entered">Nilai: <span t-field="line.di_value"/> <span t-field="line.di_unit"/></p><t t-foreach="line.di_photo_ids" t-as="photo"><img t-if="photo.image" t-att-src="image_data_uri(photo.image)" style="max-width: 240px; max-height: 180px; margin: 4px;"/><p t-field="photo.note"/></t></div></t>
+<p t-field="o.comment"/><p>Konfirmasi pemeriksa: <span t-field="o.di_confirmed"/>. Bukti yang diposting dikunci; koreksi dicatat sebagai pemeriksaan ulang.</p>
+</div></t></t></t></template>
+</odoo>

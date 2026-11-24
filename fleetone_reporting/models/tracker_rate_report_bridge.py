@@ -187,3 +187,4 @@ class FleetoneTrackerRateReportBridge(models.Model):
         ]
         return action
 
+

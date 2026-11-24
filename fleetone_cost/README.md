@@ -1,3 +1,7 @@
+# Release 19.0.2.1.0 (13 Oktober 2026)
+
+Lihat `README_BATCH_ID.md` pada root paket untuk perubahan dan prosedur terbaru. Source/static validation dan 11 isolated logic tests telah dijalankan; runtime Odoo/PostgreSQL dan PDF belum dijalankan. Dokumentasi berikut dipertahankan dari source asal.
+
 # FleetOne Cost — Odoo 19 Community
 
 `fleetone_cost` is FleetOne addon #4. It extends the single Cost Code master owned by `fleetone_base`, enriches native Odoo Fleet Service/Contract logs with FleetOne cost controls, and provides monthly Cost Analytics.

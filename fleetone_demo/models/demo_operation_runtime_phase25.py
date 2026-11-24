@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Phase 7 / Phase 25 single business-payload atomic boundary."""
 from odoo import api, fields, models, _
@@ -95,5 +93,3 @@ class FleetOneDemoOperationRuntime(models.AbstractModel):
             "message": "Business payload and registry evidence completed inside the accepted operation revision.",
         })
         return result if result is not None else {"ok": True}
-
-

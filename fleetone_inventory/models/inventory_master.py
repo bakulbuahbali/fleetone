@@ -5,7 +5,10 @@ Physical quantities are read from Odoo ``stock.quant``.  This model owns only
 FleetOne replenishment/bin policy and derived operational visibility.
 """
 
+import math
+
 from odoo import api, fields, models, _
+from odoo.addons.fleetone_base.tools.domain import boolean_domain
 from odoo.exceptions import AccessError, ValidationError
 
 
@@ -128,7 +131,7 @@ class FleetOneInventoryMaster(models.Model):
             if set(vals) - allowed:
                 raise AccessError(_("Controlled inventory cost updates may only change cost snapshot fields."))
             return super().write(vals)
-        if not self.env.user.has_group("fleetone_inventory.group_fleetone_inventory_manager"):
+        if not self.env.su and not self.env.user.has_group("fleetone_inventory.group_fleetone_inventory_manager"):
             raise AccessError(_("FleetOne Inventory Manager access is required to maintain Inventory Master profiles."))
         if {"average_cost", "cost_quantity_basis"}.intersection(vals):
             raise AccessError(_("Inventory cost snapshots can only be changed by controlled inventory transactions."))
@@ -147,12 +150,18 @@ class FleetOneInventoryMaster(models.Model):
         location = location.exists()
         if not part or not location:
             raise ValidationError(_("Part and inventory location are required."))
-        profile = self.search([
+        if not self.env.su and part.company_id not in self.env.companies:
+            raise AccessError(_("Inventory profile company is outside your allowed companies."))
+        self.env.cr.execute("SELECT pg_advisory_xact_lock(hashtext(%s), hashtext(%s))",
+                            ("fleetone.inventory.profile", "%s:%s:%s" % (part.company_id.id, part.id, location.id)))
+        profile = self.with_context(active_test=False).search([
             ("part_id", "=", part.id),
             ("location_id", "=", location.id),
             ("company_id", "=", part.company_id.id),
         ], limit=1)
         if profile:
+            if not profile.active:
+                raise ValidationError(_("The Inventory Master profile is archived. Restore it before posting."))
             return profile
         vals = {
             "company_id": part.company_id.id,
@@ -165,10 +174,27 @@ class FleetOneInventoryMaster(models.Model):
             _fleetone_inventory_master_owner_token=_INVENTORY_MASTER_OWNER_TOKEN
         ).create(vals)
 
+    def _lock_cost_profile(self):
+        self.check_access("read")
+        self.flush_recordset()
+        for profile in self.sorted("id"):
+            self.env.cr.execute("SELECT pg_advisory_xact_lock(hashtext(%s), hashtext(%s))",
+                                ("fleetone.inventory.profile", "%s:%s:%s" % (profile.company_id.id, profile.part_id.id, profile.location_id.id)))
+        self.invalidate_recordset()
+        return True
+
+    @api.model
+    def _weighted_cost_after_receipt(self, old_quantity, old_cost, incoming_quantity, incoming_cost):
+        if any(not math.isfinite(value) or value < 0 for value in
+               (old_quantity, old_cost, incoming_quantity, incoming_cost)):
+            raise ValidationError(_("Weighted cost quantities and costs must be finite and non-negative."))
+        total = old_quantity + incoming_quantity
+        return ((old_quantity * old_cost + incoming_quantity * incoming_cost) / total) if total else 0.0
+
     def apply_controlled_average_cost(self, new_cost, quantity_basis, token=None):
         if token is not _INVENTORY_MASTER_OWNER_TOKEN:
             raise AccessError(_("Invalid Inventory Master cost-update capability."))
-        if new_cost < 0 or quantity_basis < 0:
+        if not math.isfinite(new_cost) or not math.isfinite(quantity_basis) or new_cost < 0 or quantity_basis < 0:
             raise ValidationError(_("Average cost and cost quantity basis cannot be negative."))
         return self.with_context(
             _fleetone_inventory_master_owner_token=_INVENTORY_MASTER_OWNER_TOKEN
@@ -255,12 +281,9 @@ class FleetOneInventoryMaster(models.Model):
             rec.suggested_order_qty = suggested
 
     def _search_is_low_stock(self, operator, value):
-        if operator not in ("=", "!=") or not isinstance(value, bool):
-            return NotImplemented
         candidates = self.search([("low_level", ">", 0)])
         low_ids = candidates.filtered(lambda rec: rec.is_low_stock).ids
-        wants_low = value if operator == "=" else not value
-        return [("id", "in" if wants_low else "not in", low_ids)]
+        return boolean_domain(operator, value, [("id", "in", low_ids)])
 
     def _compute_transaction_count(self):
         Transaction = self.env["fleetone.inventory.transaction"]

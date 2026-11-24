@@ -21,6 +21,23 @@ class FleetOneDriverLicenseEnterprise(models.Model):
         help="Canonical FleetOne Driver profile that owns this license.",
     )
 
+    driver_status = fields.Selection(
+        [("active", "Active"), ("on_leave", "On Leave"),
+         ("suspended", "Suspended"), ("inactive", "Inactive")],
+        compute="_compute_profile_driver_status", store=True, readonly=True,
+        string="Driver Status",
+        help="Current status from the canonical Driver Profile, not a creation-time snapshot.",
+    )
+
+    @api.depends("driver_id", "driver_id.state", "driver_id.active", "driver_id.date_terminated")
+    def _compute_profile_driver_status(self):
+        for record in self:
+            driver = record.driver_id
+            if not driver or not driver.active or driver.date_terminated:
+                record.driver_status = "inactive"
+            else:
+                record.driver_status = {"draft": "inactive", "terminated": "inactive"}.get(driver.state, driver.state)
+
     # Preserved fields from the original Driver-owned license contract.
     license_number = fields.Char(
         related="reference",
@@ -151,8 +168,7 @@ class FleetOneDriverLicenseEnterprise(models.Model):
             vals["employee_id"] = driver.employee_id.id
             vals.setdefault("partner_id", driver.partner_id.id)
             vals["company_id"] = driver.company_id.id
-            state_map = {"terminated": "inactive", "draft": "inactive"}
-            vals.setdefault("driver_status", state_map.get(driver.state, driver.state))
+            vals.pop("driver_status", None)
             if vals.get("license_type_id"):
                 license_type = self.env["fleetone.license.type"].browse(vals["license_type_id"])
                 vals.setdefault("reminder_days", license_type.default_reminder_days)

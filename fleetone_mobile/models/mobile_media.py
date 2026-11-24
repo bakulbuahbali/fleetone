@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Immutable media metadata/evidence submitted from trusted Mobile Devices."""
 
@@ -58,3 +59,4 @@ class FleetOneMobileMedia(models.Model):
     def action_open_source(self):
         self.ensure_one()
         return source_action(self.source_model, self.source_res_id, _("Media Source"))
+

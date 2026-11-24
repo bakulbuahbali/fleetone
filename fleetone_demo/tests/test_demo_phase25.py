@@ -1,5 +1,3 @@
-
-
 from odoo.tests.common import TransactionCase
 
 
@@ -35,5 +33,3 @@ class TestFleetOneDemoPhase25Contracts(TransactionCase):
         self.assertEqual(rebound.reference_date, clock.reference_date)
         self.assertEqual(rebound.seed, clock.seed)
         self.assertTrue(rebound.dataset.env.context.get("_fleetone_demo_clock_rebind_test"))
-
-

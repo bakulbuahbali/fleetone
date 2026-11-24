@@ -240,4 +240,3 @@ class FleetOneComplianceReasonWizard(models.TransientModel):
         elif self.operation == 'certificate_revoke':
             self.certification_id.with_context(compliance_revocation_reason=reason).action_revoke()
         return {'type': 'ir.actions.act_window_close'}
-

@@ -1,4 +1,17 @@
+## 19.0.2.3.0 — 13 Oktober 2026
+
+Produktivitas hanya menghitung employee labor dari job completed pada RO Closed. Jam Workshop ditampilkan terpisah dan tidak dijumlahkan kedua kali. Snapshot payroll Closed tetap beku.
+
+Static-only release verification; Odoo registry, upgrade, migrations and Windows workflows require runtime UAT.
+
 # Changelog
+
+## 19.0.2.0.1 — 2026-10-12 — Runtime Cleanliness R1
+
+release validation metadata; release version; unique field labels; view accessibility/xpath.
+
+Consolidated source correction. Database, browser UI and business UAT acceptance remain pending on the target Windows instance. See the suite README_UPGRADE_ID.md and VALIDATION_REPORT_ID.md.
+
 
 ## 19.0.2.0.0
 
@@ -9,3 +22,4 @@
 - Preserved active Tracker payroll bridge contract.
 - Converted database constraints to Odoo 19 `models.Constraint`.
 - Added deterministic source/predecessor/negative guardrails and runtime tests.
+

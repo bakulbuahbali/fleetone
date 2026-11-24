@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """FleetOne Assignment header and controlled lifecycle."""
 
@@ -183,7 +184,7 @@ class FleetOneAssignment(models.Model):
     )
     actual_duration_hours = fields.Float(
         string="Actual Hours",
-        compute="_compute_schedule_metrics",
+        compute="_compute_actual_duration_hours",
     )
     is_overdue = fields.Boolean(
         string="Overdue",
@@ -299,7 +300,6 @@ class FleetOneAssignment(models.Model):
     # -------------------------------------------------------------------------
     @api.depends("planned_start", "planned_end", "actual_start", "actual_end", "sla_hours")
     def _compute_schedule_metrics(self):
-        now = fields.Datetime.now()
         for record in self:
             start = record.planned_start
             end = record.planned_end
@@ -308,6 +308,18 @@ class FleetOneAssignment(models.Model):
                 if start and end
                 else 0.0
             )
+
+            base = record.actual_start or record.planned_start
+            record.sla_deadline = (
+                base + timedelta(hours=record.sla_hours)
+                if base and record.sla_hours > 0
+                else False
+            )
+
+    @api.depends("actual_start", "actual_end")
+    def _compute_actual_duration_hours(self):
+        now = fields.Datetime.now()
+        for record in self:
             if record.actual_start:
                 actual_end = record.actual_end or now
                 record.actual_duration_hours = max(
@@ -317,12 +329,6 @@ class FleetOneAssignment(models.Model):
             else:
                 record.actual_duration_hours = 0.0
 
-            base = record.actual_start or record.planned_start
-            record.sla_deadline = (
-                base + timedelta(hours=record.sla_hours)
-                if base and record.sla_hours > 0
-                else False
-            )
 
     @api.depends("sla_deadline", "state")
     def _compute_live_status(self):

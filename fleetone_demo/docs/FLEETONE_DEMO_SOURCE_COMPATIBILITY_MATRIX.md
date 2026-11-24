@@ -1,5 +1,3 @@
-
-
 # Source Compatibility Contract Matrix
 
 Runtime preflight verifies all official 40 modules are installed and critical Quick owner models/methods/XML IDs resolve. Reporting execution follows `fleetone.reporting.report.action_run_report` → `fleetone.reporting.run.action_execute`; KPI refresh follows `fleetone.reporting.kpi.action_refresh_snapshot` / `refresh_snapshot`; Dashboard refresh follows `fleetone.dashboard.workspace.action_refresh_now`.
@@ -35,5 +33,3 @@ Source Compatibility also requires the internal Demo Company scope service and Q
 
 ## 19.0.1.0.26 — Quick protected-child delete/access contract
 Source Compatibility now validates all six Quick protected-child relations: Purchase Order Line→Purchase Order, Tickler Event→Tickler, Tool Event→Tool Inventory, Tool Assignment Event→Tool Assignment, Assignment History→Assignment, and Trip Event→Trip. Each relation must keep the exact parent comodel and `ondelete=cascade`. It also validates the narrow `fleetone_tickler.access_tickler_event_manager` bridge and current-user unlink access for every active Quick destructive root plus Tickler Event. This closes destructive ACL/rule incompatibility before the confirmation workflow.
-
-

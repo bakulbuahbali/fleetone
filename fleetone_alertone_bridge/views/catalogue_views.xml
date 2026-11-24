@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <record id="view_catalogue_search" model="ir.ui.view">
+        <field name="name">fleetone.alertone.catalogue.search</field>
+        <field name="model">fleetone.alertone.catalogue</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="source_model"/>
+                <field name="category"/>
+                <filter name="p1" string="Priority 1" domain="[('priority','=','P1')]"/>
+                <filter name="gap" string="Needs Owner Data" domain="[('source_gap','=',True)]"/>
+                <group>
+                    <filter name="category" string="Category" context="{'group_by':'category'}"/>
+                    <filter name="model" string="Source Model" context="{'group_by':'source_model'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_catalogue_list" model="ir.ui.view">
+        <field name="name">fleetone.alertone.catalogue.list</field>
+        <field name="model">fleetone.alertone.catalogue</field>
+        <field name="arch" type="xml">
+            <list create="False" edit="False" delete="False" decoration-warning="source_gap">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="priority" widget="badge"/>
+                <field name="source_model" optional="show"/>
+                <field name="owner_role" optional="hide"/>
+                <field name="adapter_kind" optional="hide"/>
+                <field name="source_gap"/>
+                <field name="binding_count"/>
+                <button name="action_prepare_binding" type="object" string="Prepare" icon="fa-plus-circle" groups="fleetone_alertone_bridge.group_bridge_manager"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_catalogue_form" model="ir.ui.view">
+        <field name="name">fleetone.alertone.catalogue.form</field>
+        <field name="model">fleetone.alertone.catalogue</field>
+        <field name="arch" type="xml">
+            <form create="False" edit="False" delete="False">
+                <header>
+                    <button name="action_prepare_binding" type="object" string="Prepare Company Binding" class="btn-primary" groups="fleetone_alertone_bridge.group_bridge_manager"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_bindings" type="object" class="oe_stat_button" icon="fa-link">
+                            <field name="binding_count" widget="statinfo" string="Bindings"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="OWNER DATA REQUIRED" bg_color="text-bg-warning" invisible="not source_gap"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                        <field name="code"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category"/>
+                            <field name="priority"/>
+                            <field name="owner_role"/>
+                        </group>
+                        <group>
+                            <field name="source_model"/>
+                            <field name="adapter_kind"/>
+                            <field name="profile"/>
+                            <field name="source_gap"/>
+                            <field name="requires_selector"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Trigger and Completion">
+                            <group>
+                                <field name="trigger_note"/>
+                                <field name="resolution_note"/>
+                            </group>
+                        </page>
+                        <page string="Source Contract">
+                            <field name="approved_fields"/>
+                            <field name="spec_json" widget="text"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_catalogue" model="ir.actions.act_window">
+        <field name="name">Reminder Catalogue</field>
+        <field name="res_model">fleetone.alertone.catalogue</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

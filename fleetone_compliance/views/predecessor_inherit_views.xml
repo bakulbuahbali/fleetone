@@ -7,10 +7,10 @@
     <field name="priority" eval="340"/>
     <field name="arch" type="xml">
       <xpath expr="//div[@name='button_box']" position="inside">
-        <button name="action_open_fleetone_compliance_tasks" type="object" class="oe_stat_button" icon="fa-check-square-o" groups="fleetone_compliance.group_fleetone_compliance_viewer">
+        <button name="action_open_fleetone_compliance_tasks" type="object" class="oe_stat_button" icon="fa-check-square-o" groups="fleetone_compliance.group_fleetone_compliance_viewer" title="Check square o">
           <field name="fleetone_compliance_open_task_count" widget="statinfo" string="Compliance"/>
         </button>
-        <button name="action_open_fleetone_compliance_findings" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" groups="fleetone_compliance.group_fleetone_compliance_viewer" invisible="fleetone_compliance_issue_count == 0">
+        <button name="action_open_fleetone_compliance_findings" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" groups="fleetone_compliance.group_fleetone_compliance_viewer" invisible="fleetone_compliance_issue_count == 0" title="Exclamation triangle">
           <field name="fleetone_compliance_issue_count" widget="statinfo" string="Findings"/>
         </button>
       </xpath>
@@ -30,10 +30,10 @@
     <field name="priority" eval="340"/>
     <field name="arch" type="xml">
       <xpath expr="//div[@name='button_box']" position="inside">
-        <button name="action_open_fleetone_compliance_tasks" type="object" class="oe_stat_button" icon="fa-check-square-o" groups="fleetone_compliance.group_fleetone_compliance_viewer">
+        <button name="action_open_fleetone_compliance_tasks" type="object" class="oe_stat_button" icon="fa-check-square-o" groups="fleetone_compliance.group_fleetone_compliance_viewer" title="Check square o">
           <field name="fleetone_compliance_open_task_count" widget="statinfo" string="Compliance"/>
         </button>
-        <button name="action_open_fleetone_compliance_findings" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" groups="fleetone_compliance.group_fleetone_compliance_viewer" invisible="fleetone_compliance_issue_count == 0">
+        <button name="action_open_fleetone_compliance_findings" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" groups="fleetone_compliance.group_fleetone_compliance_viewer" invisible="fleetone_compliance_issue_count == 0" title="Exclamation triangle">
           <field name="fleetone_compliance_issue_count" widget="statinfo" string="Findings"/>
         </button>
       </xpath>
@@ -53,7 +53,7 @@
     <field name="priority" eval="340"/>
     <field name="arch" type="xml">
       <xpath expr="//div[@name='button_box']" position="inside">
-        <button name="action_open_fleetone_compliance_tasks" type="object" class="oe_stat_button" icon="fa-check-square-o" groups="fleetone_compliance.group_fleetone_compliance_viewer">
+        <button name="action_open_fleetone_compliance_tasks" type="object" class="oe_stat_button" icon="fa-check-square-o" groups="fleetone_compliance.group_fleetone_compliance_viewer" title="Check square o">
           <field name="compliance_task_count" widget="statinfo" string="Compliance"/>
         </button>
       </xpath>
@@ -72,7 +72,7 @@
     <field name="priority" eval="340"/>
     <field name="arch" type="xml">
       <xpath expr="//div[@name='button_box']" position="inside">
-        <button name="action_open_fleetone_compliance_tasks" type="object" class="oe_stat_button" icon="fa-check-square-o" groups="fleetone_compliance.group_fleetone_compliance_viewer">
+        <button name="action_open_fleetone_compliance_tasks" type="object" class="oe_stat_button" icon="fa-check-square-o" groups="fleetone_compliance.group_fleetone_compliance_viewer" title="Check square o">
           <field name="compliance_task_count" widget="statinfo" string="Compliance"/>
         </button>
       </xpath>
@@ -85,7 +85,7 @@
     <field name="priority" eval="340"/>
     <field name="arch" type="xml">
       <xpath expr="//div[@name='button_box']" position="inside">
-        <button name="action_open_fleetone_compliance_tasks" type="object" class="oe_stat_button" icon="fa-check-square-o" groups="fleetone_compliance.group_fleetone_compliance_viewer">
+        <button name="action_open_fleetone_compliance_tasks" type="object" class="oe_stat_button" icon="fa-check-square-o" groups="fleetone_compliance.group_fleetone_compliance_viewer" title="Check square o">
           <field name="compliance_task_count" widget="statinfo" string="Compliance"/>
         </button>
       </xpath>
@@ -98,13 +98,13 @@
     <field name="priority" eval="340"/>
     <field name="arch" type="xml">
       <xpath expr="//div[@name='button_box']" position="inside">
-        <button name="action_open_fleetone_compliance_incidents" type="object" class="oe_stat_button" icon="fa-exclamation-circle" groups="fleetone_compliance.group_fleetone_compliance_viewer">
+        <button name="action_open_fleetone_compliance_incidents" type="object" class="oe_stat_button" icon="fa-exclamation-circle" groups="fleetone_compliance.group_fleetone_compliance_viewer" title="Exclamation circle">
           <field name="compliance_incident_count" widget="statinfo" string="Incidents"/>
         </button>
       </xpath>
       <xpath expr="//sheet" position="inside">
         <div class="d-flex gap-2 my-2" groups="fleetone_compliance.group_fleetone_compliance_officer">
-          <button name="action_report_fleetone_compliance_incident" type="object" string="Report Compliance Incident" class="btn btn-secondary" icon="fa-exclamation-circle"/>
+          <button name="action_report_fleetone_compliance_incident" type="object" string="Report Compliance Incident" class="btn btn-secondary" icon="fa-exclamation-circle" title="Report Compliance Incident"/>
         </div>
       </xpath>
     </field>
@@ -116,10 +116,10 @@
     <field name="priority" eval="340"/>
     <field name="arch" type="xml">
       <xpath expr="//div[@name='button_box']" position="inside">
-        <button name="action_open_fleetone_compliance_tasks" type="object" class="oe_stat_button" icon="fa-check-square-o" groups="fleetone_compliance.group_fleetone_compliance_viewer">
+        <button name="action_open_fleetone_compliance_tasks" type="object" class="oe_stat_button" icon="fa-check-square-o" groups="fleetone_compliance.group_fleetone_compliance_viewer" title="Check square o">
           <field name="fleetone_compliance_open_task_count" widget="statinfo" string="Compliance"/>
         </button>
-        <button name="action_open_fleetone_compliance_findings" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" groups="fleetone_compliance.group_fleetone_compliance_viewer" invisible="fleetone_compliance_issue_count == 0">
+        <button name="action_open_fleetone_compliance_findings" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" groups="fleetone_compliance.group_fleetone_compliance_viewer" invisible="fleetone_compliance_issue_count == 0" title="Exclamation triangle">
           <field name="fleetone_compliance_issue_count" widget="statinfo" string="Findings"/>
         </button>
       </xpath>
@@ -133,4 +133,3 @@
     </field>
   </record>
 </odoo>
-

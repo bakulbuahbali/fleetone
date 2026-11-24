@@ -58,3 +58,4 @@ class TestDashboardIntegrations(DashboardCase):
 
     def test_dashboard_pdf_report_exists(self):
         self.assertTrue(self.env.ref("fleetone_dashboard.action_report_dashboard_workspace"))
+

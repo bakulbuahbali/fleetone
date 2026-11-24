@@ -1,0 +1,752 @@
+[
+  {
+    "code": "FO-RMD-001",
+    "name": "Perpanjangan SIM",
+    "source_model": "fleetone.driver.license",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-002",
+    "name": "Sertifikasi pengemudi/operator",
+    "source_model": "fleetone.driver.certification",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-003",
+    "name": "Pemeriksaan kesehatan driver",
+    "source_model": "fleetone.driver.medical",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-004",
+    "name": "Pelatihan driver yang perlu diulang",
+    "source_model": "fleetone.driver.training",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-005",
+    "name": "Perpanjangan STNK",
+    "source_model": "fleetone.unit.license",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-006",
+    "name": "Pajak kendaraan tahunan",
+    "source_model": "fleetone.unit.license",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-007",
+    "name": "Uji berkala KIR",
+    "source_model": "fleetone.unit.license",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-008",
+    "name": "Izin operasi/rute/izin khusus",
+    "source_model": "fleetone.unit.license",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-009",
+    "name": "Lisensi karyawan selain driver",
+    "source_model": "fleetone.employee.license",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-010",
+    "name": "Review dokumen operasional",
+    "source_model": "fleetone.document",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-011",
+    "name": "Masa berlaku dokumen umum",
+    "source_model": "fleetone.document",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-012",
+    "name": "Dokumen wajib atau lampiran belum lengkap",
+    "source_model": "fleetone.document",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-013",
+    "name": "Ganti oli mesin",
+    "source_model": "fleetone.fluid.requirement",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-014",
+    "name": "Ganti oli gardan/differential",
+    "source_model": "fleetone.fluid.requirement",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-015",
+    "name": "Ganti oli transmisi manual/otomatis",
+    "source_model": "fleetone.fluid.requirement",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-016",
+    "name": "Ganti pelumas final drive/transfer case",
+    "source_model": "fleetone.fluid.requirement",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-017",
+    "name": "Servis oli hydraulic",
+    "source_model": "fleetone.fluid.requirement",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-018",
+    "name": "Ganti minyak rem",
+    "source_model": "fleetone.fluid.requirement",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-019",
+    "name": "Ganti coolant",
+    "source_model": "fleetone.fluid.requirement",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-020",
+    "name": "Servis power steering fluid",
+    "source_model": "fleetone.fluid.requirement",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-021",
+    "name": "Greasing/pelumasan titik servis",
+    "source_model": "fleetone.fluid.requirement",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-022",
+    "name": "Kuantitas oli/cairan tidak wajar",
+    "source_model": "fleetone.fluid.ticket",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-023",
+    "name": "Ticket fluid belum divalidasi/di-post",
+    "source_model": "fleetone.fluid.ticket",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-024",
+    "name": "Kebutuhan fluid belum punya baseline valid",
+    "source_model": "fleetone.fluid.requirement",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-025",
+    "name": "Konsumsi BBM di luar rentang",
+    "source_model": "fleetone.fuel.ticket",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-026",
+    "name": "Fuel ticket belum di-post",
+    "source_model": "fleetone.fuel.ticket",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-027",
+    "name": "Penerimaan BBM belum diposting",
+    "source_model": "fleetone.fuel.tank.receipt",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-028",
+    "name": "Import transaksi BBM gagal",
+    "source_model": "fleetone.fuel.import.line",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-029",
+    "name": "Servis berkala umum",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-030",
+    "name": "Penggantian oil filter",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-031",
+    "name": "Penggantian fuel filter",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-032",
+    "name": "Penggantian air filter",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-033",
+    "name": "Timing belt/belt penggerak",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-034",
+    "name": "Servis rem dan inspeksi kampas",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-035",
+    "name": "Rotasi ban/spooring/balancing",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-036",
+    "name": "PM perlu konfirmasi histori/meter",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-037",
+    "name": "PM due tetapi belum mempunyai tindak lanjut",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-038",
+    "name": "PM komponen individual",
+    "source_model": "fleetone.component.policy",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-039",
+    "name": "Garansi komponen akan habis",
+    "source_model": "fleetone.component.registry",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-040",
+    "name": "Komponen dalam perbaikan terlalu lama",
+    "source_model": "fleetone.component.service",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-041",
+    "name": "Warranty issue pada pekerjaan komponen",
+    "source_model": "fleetone.component.service",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-042",
+    "name": "Pemakaian komponen perlu review",
+    "source_model": "fleetone.component.registry",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-043",
+    "name": "Komponen belum siap ditelusuri",
+    "source_model": "fleetone.component.registry",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-044",
+    "name": "Garansi kendaraan standar/extended",
+    "source_model": "fleet.vehicle",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-045",
+    "name": "Tread depth mendekati batas minimum",
+    "source_model": "fleetone.tire",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-046",
+    "name": "Ban mencapai umur pakai/jarak estimasi",
+    "source_model": "fleetone.tire",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-047",
+    "name": "Inspeksi ban terlambat",
+    "source_model": "fleetone.tire",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-048",
+    "name": "Temuan tekanan/kerusakan ban",
+    "source_model": "fleetone.tire.inspection",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-049",
+    "name": "Ban berada di vendor terlalu lama",
+    "source_model": "fleetone.tire",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-050",
+    "name": "Jumlah retread mencapai batas",
+    "source_model": "fleetone.tire",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-051",
+    "name": "Warranty ban mendekati habis",
+    "source_model": "fleetone.tire",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-052",
+    "name": "Usia kalender ban perlu inspeksi",
+    "source_model": "fleetone.tire",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-053",
+    "name": "RO terjadwal belum mulai",
+    "source_model": "fleetone.repair.order",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-054",
+    "name": "RO melewati estimasi selesai",
+    "source_model": "fleetone.repair.order",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-055",
+    "name": "RO menunggu parts/vendor terlalu lama",
+    "source_model": "fleetone.repair.order",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-056",
+    "name": "Janji selesai workshop terlewati",
+    "source_model": "fleetone.workshop.order",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-057",
+    "name": "QA workshop belum lulus",
+    "source_model": "fleetone.workshop.order",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-058",
+    "name": "Tickler/temuan inspeksi harus ditindaklanjuti",
+    "source_model": "fleetone.vehicle.tickler",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-059",
+    "name": "Recall per unit belum selesai",
+    "source_model": "fleetone.recall.unit.line",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-060",
+    "name": "Review kampanye recall",
+    "source_model": "fleetone.recall.campaign",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-061",
+    "name": "Trip belum berangkat sesuai rencana",
+    "source_model": "fleetone.trip",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-062",
+    "name": "Trip belum kembali/check-in",
+    "source_model": "fleetone.trip",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-063",
+    "name": "Check-out belum dilanjutkan In Transit",
+    "source_model": "fleetone.trip",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-064",
+    "name": "Sudah check-in tetapi belum Completed",
+    "source_model": "fleetone.trip",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-065",
+    "name": "Tiba/berangkat stop terlambat",
+    "source_model": "fleetone.trip.stop",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-066",
+    "name": "Bukti delivery/manifest belum lengkap",
+    "source_model": "fleetone.trip",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-067",
+    "name": "Inspeksi pre/post-trip belum lengkap",
+    "source_model": "fleetone.trip",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-068",
+    "name": "Biaya perjalanan menunggu persetujuan",
+    "source_model": "fleetone.trip.expense",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-069",
+    "name": "Assignment melewati SLA",
+    "source_model": "fleetone.assignment",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-070",
+    "name": "Driver/unit tidak layak untuk rencana Trip",
+    "source_model": "fleetone.trip",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-071",
+    "name": "Perpanjangan polis asuransi",
+    "source_model": "fleetone.insurance.policy",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-072",
+    "name": "Coverage khusus berakhir lebih awal",
+    "source_model": "fleetone.insurance.policy.coverage",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-073",
+    "name": "Pembayaran premi asuransi",
+    "source_model": "fleetone.insurance.premium",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-074",
+    "name": "Klaim asuransi tidak bergerak",
+    "source_model": "fleetone.insurance.claim",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-075",
+    "name": "Perpanjangan kontrak operasional/sewa",
+    "source_model": "fleetone.contract",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-076",
+    "name": "Perpanjangan kontrak vendor",
+    "source_model": "fleetone.vendor.contract",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-077",
+    "name": "Kontrak Fleet bawaan Odoo kedaluwarsa",
+    "source_model": "fleet.vehicle.log.contract",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-078",
+    "name": "Denda pelanggaran belum dibayar",
+    "source_model": "fleetone.driver.violation",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-079",
+    "name": "Batas pengajuan banding pelanggaran",
+    "source_model": "fleetone.driver.violation",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-080",
+    "name": "Stok parts/filter/oli di bawah minimum",
+    "source_model": "fleetone.inventory.master",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-081",
+    "name": "Stok tangki BBM rendah/kritis",
+    "source_model": "fleetone.fuel.tank",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-082",
+    "name": "Pengadaan menunggu persetujuan terlalu lama",
+    "source_model": "purchase.order",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-083",
+    "name": "Parts/oli/ban pesanan belum diterima",
+    "source_model": "purchase.order.line",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-084",
+    "name": "Transfer gudang belum selesai",
+    "source_model": "fleetone.inventory.transfer",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-085",
+    "name": "Barang supplies belum dituntaskan",
+    "source_model": "fleetone.supplies.tx",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-086",
+    "name": "Harga/biaya pembelian perlu review",
+    "source_model": "fleetone.inventory.master",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-087",
+    "name": "Kalibrasi alat jatuh tempo",
+    "source_model": "fleetone.tool.inventory",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-088",
+    "name": "Maintenance alat jatuh tempo",
+    "source_model": "fleetone.tool.inventory",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-089",
+    "name": "Inspeksi alat berikutnya",
+    "source_model": "fleetone.tool.inventory",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-090",
+    "name": "Alat pinjaman belum dikembalikan",
+    "source_model": "fleetone.tool.assignment.line",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-091",
+    "name": "Masa berlaku tool kit",
+    "source_model": "fleetone.tool.kit",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-092",
+    "name": "Garansi alat akan habis",
+    "source_model": "fleetone.tool.inventory",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-093",
+    "name": "Task compliance jatuh tempo",
+    "source_model": "fleetone.compliance.task",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-094",
+    "name": "Temuan audit/CAPA lewat deadline",
+    "source_model": "fleetone.compliance.violation",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-095",
+    "name": "Jadwal audit belum dijalankan",
+    "source_model": "fleetone.compliance.audit",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-096",
+    "name": "Sertifikat kepatuhan berakhir",
+    "source_model": "fleetone.compliance.certification",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-097",
+    "name": "Insiden belum ditangani/ditutup",
+    "source_model": "fleetone.compliance.incident",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-098",
+    "name": "Periode payroll menunggu validasi/penutupan",
+    "source_model": "fleetone.payroll.period",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-099",
+    "name": "Jam kerja/time line belum lengkap",
+    "source_model": "fleetone.payroll.period",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-100",
+    "name": "Meter kendaraan lama tidak diperbarui",
+    "source_model": "fleetone.vehicle.meter",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-101",
+    "name": "Pembacaan meter anomali",
+    "source_model": "fleetone.vehicle.meter.line",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-102",
+    "name": "GPS/tracker offline",
+    "source_model": "fleetone.vehicle.tracker.device",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-103",
+    "name": "Garansi perangkat tracker berakhir",
+    "source_model": "fleetone.vehicle.tracker.device",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-104",
+    "name": "Integrasi gagal/retry menumpuk",
+    "source_model": "fleetone.integration.event",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-105",
+    "name": "Sinkronisasi mobile tertunda",
+    "source_model": "fleetone.mobile.sync",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-106",
+    "name": "Laporan terjadwal gagal/terlambat",
+    "source_model": "fleetone.reporting.schedule",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-107",
+    "name": "Rule reminder gagal atau tidak berjalan",
+    "source_model": "fleetone.alert.rule",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-108",
+    "name": "Anomali billing/meter tracker history",
+    "source_model": "fleetone.tracker.history",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-109",
+    "name": "AlertOne/bridge/delivery tidak sehat",
+    "source_model": "alertone.alert.rule",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-110",
+    "name": "Cicilan loan/pembiayaan kendaraan",
+    "source_model": "BELUM_ADA",
+    "status": "SOURCE_GAP"
+  },
+  {
+    "code": "FO-RMD-111",
+    "name": "Tagihan vendor/lease yang belum dibayar",
+    "source_model": "account.move",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-112",
+    "name": "Piutang pelanggan mendekati jatuh tempo",
+    "source_model": "account.move",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-113",
+    "name": "Tanggal pembayaran gaji",
+    "source_model": "BELUM_ADA",
+    "status": "SOURCE_GAP"
+  },
+  {
+    "code": "FO-RMD-114",
+    "name": "Expiry batch oli/coolant/parts",
+    "source_model": "stock.lot",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-115",
+    "name": "Tenggat klaim warranty/RMA vendor",
+    "source_model": "BELUM_ADA",
+    "status": "SOURCE_GAP"
+  },
+  {
+    "code": "FO-RMD-116",
+    "name": "Pajak/kewajiban fiskal perusahaan",
+    "source_model": "BELUM_ADA",
+    "status": "SOURCE_GAP"
+  },
+  {
+    "code": "FO-RMD-117",
+    "name": "Kewajiban inspeksi belum dilakukan",
+    "source_model": "fleetone.inspection.task",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-118",
+    "name": "Temuan inspeksi kritis / Safety Hold",
+    "source_model": "fleetone.vehicle.tickler",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-119",
+    "name": "Hasil perbaikan menunggu verifikasi inspeksi",
+    "source_model": "fleetone.vehicle.tickler",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-120",
+    "name": "Penundaan temuan inspeksi mencapai batas review",
+    "source_model": "fleetone.vehicle.tickler",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-121",
+    "name": "Draft inspeksi belum diposting",
+    "source_model": "fleetone.trip.inspection",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-122",
+    "name": "Item inspeksi gagal tanpa tindak lanjut",
+    "source_model": "fleetone.trip.inspection",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-123",
+    "name": "Generator kewajiban inspeksi tertinggal",
+    "source_model": "fleetone.inspection.plan",
+    "status": "RECIPE_INCLUDED"
+  },
+  {
+    "code": "FO-RMD-124",
+    "name": "Delivery AlertOne FleetOne gagal",
+    "source_model": "alertone.delivery",
+    "status": "NO_INSERT_RECIPE"
+  },
+  {
+    "code": "FO-RMD-125",
+    "name": "Evaluator bridge gagal / tidak berhasil berjalan",
+    "source_model": "fleetone.alertone.binding",
+    "status": "NO_INSERT_RECIPE"
+  }
+]

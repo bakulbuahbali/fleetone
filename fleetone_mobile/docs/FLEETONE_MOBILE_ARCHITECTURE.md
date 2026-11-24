@@ -1,3 +1,4 @@
+
 # FleetOne Mobile — Architecture
 
 FleetOne Mobile #39 is an edge/access layer, not a second business engine. Device, Session,
@@ -12,3 +13,4 @@ use Mobile sudo. This is the central anti-bypass rule.
 PWA assets provide an installable authenticated shell, pairing, workspace and inbox. The
 Service Worker caches only GET shell/static resources; mutation endpoints are never cached.
 Raw bearer/refresh tokens are held by the browser session, while Odoo persists only hashes.
+

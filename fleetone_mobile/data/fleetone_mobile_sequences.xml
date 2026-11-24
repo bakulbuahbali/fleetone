@@ -7,3 +7,4 @@
   <record id="seq_mobile_media" model="ir.sequence"><field name="name">FleetOne Mobile Media</field><field name="code">fleetone.mobile.media</field><field name="prefix">MOBMED/%(year)s/</field><field name="padding">7</field></record>
   <record id="seq_mobile_gps" model="ir.sequence"><field name="name">FleetOne Mobile GPS</field><field name="code">fleetone.mobile.gps</field><field name="prefix">MOBGPS/%(year)s/</field><field name="padding">8</field></record>
 </data></odoo>
+

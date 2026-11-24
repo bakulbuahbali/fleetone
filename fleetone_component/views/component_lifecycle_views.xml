@@ -1,0 +1,564 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="component_new_type_list" model="ir.ui.view">
+    <field name="name">fleetone.component.type.list</field>
+    <field name="model">fleetone.component.type</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="code"/>
+        <field name="company_id"/>
+        <field name="category_id"/>
+        <field name="active"/>
+        <field name="note"/>
+      </list>
+    </field>
+  </record>
+  <record id="component_new_type_form" model="ir.ui.view">
+    <field name="name">fleetone.component.type.form</field>
+    <field name="model">fleetone.component.type</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="code"/>
+            <field name="company_id"/>
+            <field name="category_id"/>
+            <field name="active"/>
+            <field name="note"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="component_new_type_action" model="ir.actions.act_window">
+    <field name="name">Component Types</field>
+    <field name="res_model">fleetone.component.type</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="component_new_type_menu" name="Component Types" parent="menu_fleetone_component_configuration" action="component_new_type_action" sequence="65"/>
+  <record id="component_new_specification_list" model="ir.ui.view">
+    <field name="name">fleetone.component.specification.list</field>
+    <field name="model">fleetone.component.specification</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="code"/>
+        <field name="company_id"/>
+        <field name="type_id" domain="[('company_id', 'in', [False, company_id])]"/>
+        <field name="category_id"/>
+        <field name="technical_reference"/>
+        <field name="active"/>
+        <field name="note"/>
+        <field name="attribute_ids">
+          <list editable="bottom">
+            <field name="sequence"/>
+            <field name="name"/>
+            <field name="value_type"/>
+            <field name="text_value"/>
+            <field name="number_value"/>
+            <field name="unit"/>
+            <field name="reference"/>
+          </list>
+        </field>
+      </list>
+    </field>
+  </record>
+  <record id="component_new_specification_form" model="ir.ui.view">
+    <field name="name">fleetone.component.specification.form</field>
+    <field name="model">fleetone.component.specification</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="code"/>
+            <field name="company_id"/>
+            <field name="type_id" domain="[('company_id', 'in', [False, company_id])]"/>
+            <field name="category_id"/>
+            <field name="technical_reference"/>
+            <field name="active"/>
+            <field name="note"/>
+            <field name="attribute_ids">
+              <list editable="bottom">
+                <field name="sequence"/>
+                <field name="name"/>
+                <field name="value_type"/>
+                <field name="text_value"/>
+                <field name="number_value"/>
+                <field name="unit"/>
+                <field name="reference"/>
+              </list>
+            </field>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="component_new_specification_action" model="ir.actions.act_window">
+    <field name="name">Component Specifications</field>
+    <field name="res_model">fleetone.component.specification</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="component_new_specification_menu" name="Component Specifications" parent="menu_fleetone_component_configuration" action="component_new_specification_action" sequence="65"/>
+  <record id="component_new_location_list" model="ir.ui.view">
+    <field name="name">fleetone.component.location.list</field>
+    <field name="model">fleetone.component.location</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="code"/>
+        <field name="company_id"/>
+        <field name="kind"/>
+        <field name="partner_id"/>
+        <field name="address"/>
+        <field name="stock_location_id"/>
+        <field name="active"/>
+        <field name="note"/>
+      </list>
+    </field>
+  </record>
+  <record id="component_new_location_form" model="ir.ui.view">
+    <field name="name">fleetone.component.location.form</field>
+    <field name="model">fleetone.component.location</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="code"/>
+            <field name="company_id"/>
+            <field name="kind"/>
+            <field name="partner_id"/>
+            <field name="address"/>
+            <field name="stock_location_id"/>
+            <field name="active"/>
+            <field name="note"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="component_new_location_action" model="ir.actions.act_window">
+    <field name="name">Component Locations</field>
+    <field name="res_model">fleetone.component.location</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="component_new_location_menu" name="Component Locations" parent="menu_fleetone_component_configuration" action="component_new_location_action" sequence="65"/>
+  <record id="component_new_position_list" model="ir.ui.view">
+    <field name="name">fleetone.component.position.list</field>
+    <field name="model">fleetone.component.position</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="code"/>
+        <field name="company_id"/>
+        <field name="type_id" domain="[('company_id', 'in', [False, company_id])]"/>
+        <field name="active"/>
+        <field name="note"/>
+      </list>
+    </field>
+  </record>
+  <record id="component_new_position_form" model="ir.ui.view">
+    <field name="name">fleetone.component.position.form</field>
+    <field name="model">fleetone.component.position</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="code"/>
+            <field name="company_id"/>
+            <field name="type_id" domain="[('company_id', 'in', [False, company_id])]"/>
+            <field name="active"/>
+            <field name="note"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="component_new_position_action" model="ir.actions.act_window">
+    <field name="name">Component Positions</field>
+    <field name="res_model">fleetone.component.position</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="component_new_position_menu" name="Component Positions" parent="menu_fleetone_component_configuration" action="component_new_position_action" sequence="65"/>
+  <record id="component_new_installation_list" model="ir.ui.view">
+    <field name="name">fleetone.component.installation.list</field>
+    <field name="model">fleetone.component.installation</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="registry_id" domain="[('company_id', 'in', [False, company_id])]"/>
+        <field name="company_id"/>
+        <field name="vehicle_id"/>
+        <field name="parent_id" domain="[('company_id', 'in', [False, company_id])]"/>
+        <field name="position_id" domain="[('company_id', 'in', [False, company_id])]"/>
+        <field name="start_date"/>
+        <field name="end_date"/>
+        <field name="state"/>
+        <field name="start_km"/>
+      </list>
+    </field>
+  </record>
+  <record id="component_new_installation_form" model="ir.ui.view">
+    <field name="name">fleetone.component.installation.form</field>
+    <field name="model">fleetone.component.installation</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0">
+        <sheet>
+          <group>
+            <field name="registry_id" domain="[('company_id', 'in', [False, company_id])]"/>
+            <field name="company_id"/>
+            <field name="vehicle_id"/>
+            <field name="parent_id" domain="[('company_id', 'in', [False, company_id])]"/>
+            <field name="position_id" domain="[('company_id', 'in', [False, company_id])]"/>
+            <field name="start_date"/>
+            <field name="end_date"/>
+            <field name="state"/>
+            <field name="start_km"/>
+            <field name="end_km"/>
+            <field name="delta_km"/>
+            <field name="source_km"/>
+            <field name="start_hours"/>
+            <field name="end_hours"/>
+            <field name="delta_hours"/>
+            <field name="source_hours"/>
+            <field name="start_cycles"/>
+            <field name="end_cycles"/>
+            <field name="delta_cycles"/>
+            <field name="source_cycles"/>
+            <field name="reference"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="component_new_installation_action" model="ir.actions.act_window">
+    <field name="name">Installation History</field>
+    <field name="res_model">fleetone.component.installation</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="component_new_installation_menu" name="Installation History" parent="menu_fleetone_component_operations" action="component_new_installation_action" sequence="65"/>
+  <record id="component_new_assembly_link_list" model="ir.ui.view">
+    <field name="name">fleetone.component.assembly.link.list</field>
+    <field name="model">fleetone.component.assembly.link</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="parent_id" domain="[('company_id', 'in', [False, company_id])]"/>
+        <field name="child_id" domain="[('company_id', 'in', [False, company_id])]"/>
+        <field name="company_id"/>
+        <field name="start_date"/>
+        <field name="end_date"/>
+        <field name="state"/>
+        <field name="reference"/>
+      </list>
+    </field>
+  </record>
+  <record id="component_new_assembly_link_form" model="ir.ui.view">
+    <field name="name">fleetone.component.assembly.link.form</field>
+    <field name="model">fleetone.component.assembly.link</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0">
+        <sheet>
+          <group>
+            <field name="parent_id" domain="[('company_id', 'in', [False, company_id])]"/>
+            <field name="child_id" domain="[('company_id', 'in', [False, company_id])]"/>
+            <field name="company_id"/>
+            <field name="start_date"/>
+            <field name="end_date"/>
+            <field name="state"/>
+            <field name="reference"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="component_new_assembly_link_action" model="ir.actions.act_window">
+    <field name="name">Assembly History</field>
+    <field name="res_model">fleetone.component.assembly.link</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="component_new_assembly_link_menu" name="Assembly History" parent="menu_fleetone_component_operations" action="component_new_assembly_link_action" sequence="65"/>
+  <record id="component_new_movement_list" model="ir.ui.view">
+    <field name="name">fleetone.component.movement.list</field>
+    <field name="model">fleetone.component.movement</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="registry_id" domain="[('company_id', 'in', [False, company_id])]"/>
+        <field name="company_id"/>
+        <field name="date"/>
+        <field name="from_location_id" domain="[('company_id', 'in', [False, company_id])]"/>
+        <field name="to_location_id" domain="[('company_id', 'in', [False, company_id])]"/>
+        <field name="reference"/>
+        <field name="user_id"/>
+      </list>
+    </field>
+  </record>
+  <record id="component_new_movement_form" model="ir.ui.view">
+    <field name="name">fleetone.component.movement.form</field>
+    <field name="model">fleetone.component.movement</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0">
+        <sheet>
+          <group>
+            <field name="registry_id" domain="[('company_id', 'in', [False, company_id])]"/>
+            <field name="company_id"/>
+            <field name="date"/>
+            <field name="from_location_id" domain="[('company_id', 'in', [False, company_id])]"/>
+            <field name="to_location_id" domain="[('company_id', 'in', [False, company_id])]"/>
+            <field name="reference"/>
+            <field name="user_id"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="component_new_movement_action" model="ir.actions.act_window">
+    <field name="name">Custody History</field>
+    <field name="res_model">fleetone.component.movement</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="component_new_movement_menu" name="Custody History" parent="menu_fleetone_component_operations" action="component_new_movement_action" sequence="65"/>
+  <record id="component_new_service_list" model="ir.ui.view">
+    <field name="name">fleetone.component.service.list</field>
+    <field name="model">fleetone.component.service</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="registry_id" domain="[('company_id', 'in', [False, company_id])]"/>
+        <field name="company_id"/>
+        <field name="kind"/>
+        <field name="state"/>
+        <field name="provider_id"/>
+        <field name="started_at"/>
+        <field name="ended_at"/>
+        <field name="failure_type"/>
+      </list>
+    </field>
+  </record>
+  <record id="component_new_service_form" model="ir.ui.view">
+    <field name="name">fleetone.component.service.form</field>
+    <field name="model">fleetone.component.service</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_start" string="Start" type="object" invisible="state != 'draft'" groups="fleetone_component.group_fleetone_component_installer"/>
+          <button name="action_complete" string="Complete" type="object" invisible="state != 'in_progress'" groups="fleetone_component.group_fleetone_component_installer"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="registry_id" domain="[('company_id', 'in', [False, company_id])]"/>
+            <field name="company_id"/>
+            <field name="kind"/>
+            <field name="state"/>
+            <field name="provider_id"/>
+            <field name="started_at"/>
+            <field name="ended_at"/>
+            <field name="failure_type"/>
+            <field name="root_cause"/>
+            <field name="work_detail"/>
+            <field name="cost_owner"/>
+            <field name="external_reference"/>
+            <field name="currency_id"/>
+            <field name="parts_cost"/>
+            <field name="labor_cost"/>
+            <field name="other_cost"/>
+            <field name="total_cost"/>
+            <field name="policy_id"/>
+            <field name="vehicle_id"/>
+            <field name="parent_id" domain="[('company_id', 'in', [False, company_id])]"/>
+            <field name="usage_km"/>
+            <field name="usage_hours"/>
+            <field name="usage_cycles"/>
+            <field name="warranty_assessment"/>
+            <field name="event_id"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="component_new_service_action" model="ir.actions.act_window">
+    <field name="name">Component Services</field>
+    <field name="res_model">fleetone.component.service</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="component_new_service_menu" name="Component Services" parent="menu_fleetone_component_operations" action="component_new_service_action" sequence="65"/>
+  <record id="component_new_policy_list" model="ir.ui.view">
+    <field name="name">fleetone.component.policy.list</field>
+    <field name="model">fleetone.component.policy</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="registry_id" domain="[('company_id', 'in', [False, company_id])]"/>
+        <field name="company_id"/>
+        <field name="active"/>
+        <field name="interval_km"/>
+        <field name="interval_hours"/>
+        <field name="interval_cycles"/>
+        <field name="interval_days"/>
+        <field name="advance_km"/>
+      </list>
+    </field>
+  </record>
+  <record id="component_new_policy_form" model="ir.ui.view">
+    <field name="name">fleetone.component.policy.form</field>
+    <field name="model">fleetone.component.policy</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_set_baseline" string="Set Verified Baseline" type="object" invisible="baseline_date" groups="fleetone_component.group_fleetone_component_manager"/>
+          <button name="action_create_service" string="Create Service" type="object" invisible="False" groups="fleetone_component.group_fleetone_component_installer"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="registry_id" domain="[('company_id', 'in', [False, company_id])]"/>
+            <field name="company_id"/>
+            <field name="active"/>
+            <field name="interval_km"/>
+            <field name="interval_hours"/>
+            <field name="interval_cycles"/>
+            <field name="interval_days"/>
+            <field name="advance_km"/>
+            <field name="advance_hours"/>
+            <field name="advance_cycles"/>
+            <field name="advance_days"/>
+            <field name="baseline_date"/>
+            <field name="baseline_km"/>
+            <field name="baseline_hours"/>
+            <field name="baseline_cycles"/>
+            <field name="last_service_id"/>
+            <field name="due_state"/>
+            <field name="due_date"/>
+            <field name="remaining_km"/>
+            <field name="remaining_hours"/>
+            <field name="remaining_cycles"/>
+            <field name="due_reason"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="component_new_policy_action" model="ir.actions.act_window">
+    <field name="name">Component Maintenance Policies</field>
+    <field name="res_model">fleetone.component.policy</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="component_new_policy_menu" name="Component Maintenance Policies" parent="menu_fleetone_component_operations" action="component_new_policy_action" sequence="65"/>
+  <record id="component_operation_wizard_form" model="ir.ui.view">
+    <field name="name">fleetone.component.operation.wizard.form</field>
+    <field name="model">fleetone.component.operation.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Assembly &amp; Custody">
+        <group>
+          <field name="registry_id" domain="[('company_id', 'in', [False, company_id])]"/>
+          <field name="company_id"/>
+          <field name="operation"/>
+          <field name="parent_id" domain="[('company_id', 'in', [False, company_id])]"/>
+          <field name="location_id" domain="[('company_id', 'in', [False, company_id])]"/>
+          <field name="vehicle_id"/>
+          <field name="position_id" domain="[('company_id', 'in', [False, company_id])]"/>
+          <field name="date"/>
+          <field name="reference"/>
+          <field name="opening_km"/>
+          <field name="opening_hours"/>
+          <field name="opening_cycles"/>
+          <field name="installation_date"/>
+          <field name="start_km"/>
+          <field name="start_hours"/>
+          <field name="start_cycles"/>
+        </group>
+        <footer>
+          <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+          <button string="Cancel" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+  <record id="component_registry_lifecycle_form" model="ir.ui.view">
+    <field name="name">component.registry.lifecycle.form</field>
+    <field name="model">fleetone.component.registry</field>
+    <field name="inherit_id" ref="view_fleetone_component_registry_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header" position="inside">
+        <button name="action_component_operation" type="object" string="Assembly &amp; Custody" groups="fleetone_component.group_fleetone_component_installer"/>
+        <button name="action_refresh_component_snapshot" type="object" string="Refresh Analysis Snapshot" groups="fleetone_component.group_fleetone_component_installer"/><button name="action_component_service" type="object" string="Services"/>
+      </xpath>
+      <xpath expr="//notebook" position="inside">
+        <page string="Acquisition &amp; Custody">
+          <group>
+            <field name="purchase_date"/>
+            <field name="purchase_vendor_id"/>
+            <field name="purchase_cost"/>
+            <field name="purchase_reference"/>
+            <field name="lifecycle_currency_id"/>
+            <field name="current_location_id"/>
+            <field name="condition"/>
+            <field name="parent_id" domain="[('company_id', 'in', [False, company_id])]"/>
+            <field name="position_id" domain="[('company_id', 'in', [False, company_id])]"/>
+            <field name="child_ids"/>
+            <field name="movement_ids"/>
+          </group>
+        </page>
+        <page string="Lifetime &amp; Installation">
+          <group>
+            <field name="tracking_ready"/>
+            <field name="report_updated_at"/><field name="report_usage_km"/><field name="report_usage_hours"/><field name="report_warranty_status"/><field name="opening_reference"/>
+            <field name="opening_km"/>
+            <field name="opening_hours"/>
+            <field name="opening_cycles"/>
+            <field name="usage_km"/>
+            <field name="usage_hours"/>
+            <field name="usage_cycles"/>
+            <field name="usage_review"/>
+            <field name="usage_review_reason"/>
+            <field name="installation_ids"/>
+            <field name="assembly_link_ids"/>
+          </group>
+        </page>
+        <page string="Service, Policy &amp; Performance">
+          <group>
+            <field name="service_ids"/>
+            <field name="policy_ids"/>
+            <field name="lifecycle_cost"/>
+            <field name="cost_review"/><field name="replacement_count"/><field name="replacements_per_100000_km"/><field name="lifecycle_cost_per_km"/>
+            <field name="repair_count"/>
+            <field name="failure_count"/>
+            <field name="overhaul_count"/>
+            <field name="average_repair_cost"/>
+            <field name="downtime_hours"/>
+            <field name="mtbf_hours"/>
+            <field name="distance_per_failure_km"/>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+  <record id="component_template_definition_form" model="ir.ui.view">
+    <field name="name">component.template.definition.form</field>
+    <field name="model">fleetone.component.template</field>
+    <field name="inherit_id" ref="view_fleetone_component_template_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="Technical Definition &amp; Usage">
+          <field name="component_type_id" domain="[('company_id', 'in', [False, company_id])]"/>
+          <field name="specification_id" domain="[('company_id', 'in', [False, company_id])]"/>
+          <field name="manufacturer_name"/><field name="expected_life_km"/><field name="expected_life_hours"/><field name="expected_life_cycles"/>
+          <field name="datasheet"/>
+          <field name="datasheet_filename"/>
+          <field name="compatible_vehicle_model_ids"/>
+          <field name="usage_basis"/>
+          <field name="track_distance"/>
+          <field name="track_hours"/>
+          <field name="track_cycles"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+</odoo>
+
+

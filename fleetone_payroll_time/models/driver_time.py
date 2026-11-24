@@ -248,3 +248,4 @@ class FleetOneDriverTime(models.Model):
         if not self.period_id:
             return False
         return {"type": "ir.actions.act_window", "res_model": "fleetone.payroll.period", "res_id": self.period_id.id, "view_mode": "form"}
+

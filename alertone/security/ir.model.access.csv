@@ -1,0 +1,34 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_alertone_alert_user,alertone.alert user,model_alertone_alert,alertone.group_alertone_user,1,0,0,0
+access_alertone_alert_supervisor,alertone.alert supervisor,model_alertone_alert,alertone.group_alertone_supervisor,1,0,1,0
+access_alertone_alert_manager,alertone.alert manager,model_alertone_alert,alertone.group_alertone_manager,1,0,1,0
+access_alertone_alert_admin,alertone.alert admin,model_alertone_alert,alertone.group_alertone_admin,1,1,1,1
+access_alertone_severity_user,alertone.severity user,model_alertone_severity,alertone.group_alertone_user,1,0,0,0
+access_alertone_severity_admin,alertone.severity admin,model_alertone_severity,alertone.group_alertone_admin,1,1,1,1
+access_alertone_type_user,alertone.alert.type user,model_alertone_alert_type,alertone.group_alertone_user,1,0,0,0
+access_alertone_type_admin,alertone.alert.type admin,model_alertone_alert_type,alertone.group_alertone_admin,1,1,1,1
+access_alertone_channel_user,alertone.channel user,model_alertone_channel,alertone.group_alertone_user,1,0,0,0
+access_alertone_channel_admin,alertone.channel admin,model_alertone_channel,alertone.group_alertone_admin,1,1,1,1
+access_alertone_team_user,alertone.team user,model_alertone_team,alertone.group_alertone_user,1,0,0,0
+access_alertone_team_admin,alertone.team admin,model_alertone_team,alertone.group_alertone_admin,1,1,1,1
+access_alertone_recipient_group_user,alertone.recipient.group user,model_alertone_recipient_group,alertone.group_alertone_user,1,0,0,0
+access_alertone_recipient_group_admin,alertone.recipient.group admin,model_alertone_recipient_group,alertone.group_alertone_admin,1,1,1,1
+access_alertone_rule_user,alertone.alert.rule user,model_alertone_alert_rule,alertone.group_alertone_user,1,0,0,0
+access_alertone_rule_admin,alertone.alert.rule admin,model_alertone_alert_rule,alertone.group_alertone_admin,1,1,1,1
+access_alertone_stage_user,alertone.rule.stage user,model_alertone_rule_stage,alertone.group_alertone_user,1,0,0,0
+access_alertone_stage_admin,alertone.rule.stage admin,model_alertone_rule_stage,alertone.group_alertone_admin,1,1,1,1
+access_alertone_escalation_user,alertone.escalation.rule user,model_alertone_escalation_rule,alertone.group_alertone_user,1,0,0,0
+access_alertone_escalation_admin,alertone.escalation.rule admin,model_alertone_escalation_rule,alertone.group_alertone_admin,1,1,1,1
+access_alertone_history_user,alertone.alert.history user,model_alertone_alert_history,alertone.group_alertone_user,1,0,0,0
+access_alertone_history_admin,alertone.alert.history admin,model_alertone_alert_history,alertone.group_alertone_admin,1,0,0,0
+access_alertone_delivery_supervisor,alertone.delivery supervisor,model_alertone_delivery,alertone.group_alertone_supervisor,1,0,0,0
+access_alertone_delivery_admin,alertone.delivery admin,model_alertone_delivery,alertone.group_alertone_admin,1,0,0,0
+access_alertone_dashboard_user,alertone.dashboard user,model_alertone_dashboard,alertone.group_alertone_user,1,1,1,1
+access_alertone_snooze_wizard,alertone.snooze.wizard,model_alertone_snooze_wizard,alertone.group_alertone_user,1,1,1,1
+access_alertone_resolve_wizard,alertone.resolve.wizard,model_alertone_resolve_wizard,alertone.group_alertone_supervisor,1,1,1,1
+access_alertone_dismiss_wizard,alertone.dismiss.wizard,model_alertone_dismiss_wizard,alertone.group_alertone_manager,1,1,1,1
+access_alertone_assign_wizard,alertone.assign.wizard,model_alertone_assign_wizard,alertone.group_alertone_supervisor,1,1,1,1
+access_alertone_escalate_wizard,alertone.escalate.wizard,model_alertone_escalate_wizard,alertone.group_alertone_supervisor,1,1,1,1
+access_alertone_severity_wizard,alertone.severity.wizard,model_alertone_severity_wizard,alertone.group_alertone_manager,1,1,1,1
+access_alertone_test_lab_admin,alertone.test.lab admin,model_alertone_test_lab,alertone.group_alertone_admin,1,1,1,1
+access_alertone_test_result_admin,alertone.test.result admin,model_alertone_test_result,alertone.group_alertone_admin,1,1,1,1

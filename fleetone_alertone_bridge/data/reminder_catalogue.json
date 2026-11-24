@@ -1,0 +1,3478 @@
+[
+  {
+    "code": "FO-RMD-001",
+    "name": "Perpanjangan SIM",
+    "category": "Legal & dokumen",
+    "source_model": "fleetone.driver.license",
+    "priority": "P1",
+    "profile": "LEGAL",
+    "owner_role": "HR/Driver Admin",
+    "trigger_note": "SIM aktif mendekati tanggal yang relevan; pisahkan batas pengajuan renewal dari expiry",
+    "resolution_note": "SIM pengganti sah tercatat dan sumber lama ditutup sesuai owner",
+    "approved_fields": "expiry_date,renewal_due_date,reminder_days",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "expiry_date",
+        "renewal_due_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "active",
+          "expired"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-002",
+    "name": "Sertifikasi pengemudi/operator",
+    "category": "Legal & dokumen",
+    "source_model": "fleetone.driver.certification",
+    "priority": "P1",
+    "profile": "LEGAL",
+    "owner_role": "HR/Compliance",
+    "trigger_note": "Sertifikasi yang diwajibkan untuk peran segera berakhir",
+    "resolution_note": "Sertifikasi sah diperbarui dan diverifikasi",
+    "approved_fields": "expiry_date,renewal_due_date",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "expiry_date",
+        "renewal_due_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "active",
+          "expired"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-003",
+    "name": "Pemeriksaan kesehatan driver",
+    "category": "Legal & dokumen",
+    "source_model": "fleetone.driver.medical",
+    "priority": "P1",
+    "profile": "MEDICAL",
+    "owner_role": "HR/Driver Admin",
+    "trigger_note": "Medical clearance segera berakhir; hasil tidak layak menjadi exception tersendiri",
+    "resolution_note": "Medical baru diverifikasi; hasil tidak layak ditangani oleh pihak berwenang",
+    "approved_fields": "expiry_date,validity_state,result_state",
+    "spec": {
+      "kind": "medical",
+      "dates": [
+        "expiry_date"
+      ],
+      "where": null
+    }
+  },
+  {
+    "code": "FO-RMD-004",
+    "name": "Pelatihan driver yang perlu diulang",
+    "category": "Legal & dokumen",
+    "source_model": "fleetone.driver.training",
+    "priority": "P2",
+    "profile": "LEGAL",
+    "owner_role": "HR/Training",
+    "trigger_note": "Pelatihan dengan masa berlaku terisi segera berakhir",
+    "resolution_note": "Pelatihan pengganti dicatat selesai dengan masa berlaku baru",
+    "approved_fields": "valid_until,state",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "valid_until"
+      ],
+      "where": {
+        "field": "state",
+        "op": "=",
+        "value": "done"
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-005",
+    "name": "Perpanjangan STNK",
+    "category": "Legal & dokumen",
+    "source_model": "fleetone.unit.license",
+    "priority": "P1",
+    "profile": "LEGAL",
+    "owner_role": "Fleet Admin",
+    "trigger_note": "Jenis dokumen STNK pada register unit mendekati jatuh tempo",
+    "resolution_note": "Renewal sah dicatat; tidak cukup hanya acknowledge alert",
+    "approved_fields": "expiry_date,renewal_due_date,license_type_id",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "expiry_date",
+        "renewal_due_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "active",
+          "expired",
+          "suspended"
+        ]
+      },
+      "selector_required": true,
+      "exclusive_group": "unit-license"
+    }
+  },
+  {
+    "code": "FO-RMD-006",
+    "name": "Pajak kendaraan tahunan",
+    "category": "Legal & dokumen",
+    "source_model": "fleetone.unit.license",
+    "priority": "P1",
+    "profile": "FINANCE",
+    "owner_role": "Fleet Admin/Finance",
+    "trigger_note": "Gunakan record jenis pajak tahunan tersendiri bila tanggalnya berbeda dari STNK",
+    "resolution_note": "Pembayaran dan bukti pembaruan tersimpan pada owner",
+    "approved_fields": "expiry_date,renewal_due_date,license_type_id,amount",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "expiry_date",
+        "renewal_due_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "active",
+          "expired",
+          "suspended"
+        ]
+      },
+      "selector_required": true,
+      "exclusive_group": "unit-license"
+    }
+  },
+  {
+    "code": "FO-RMD-007",
+    "name": "Uji berkala KIR",
+    "category": "Legal & dokumen",
+    "source_model": "fleetone.unit.license",
+    "priority": "P1",
+    "profile": "LEGAL",
+    "owner_role": "Fleet Admin/Compliance",
+    "trigger_note": "Jenis uji KIR yang dikonfigurasi mendekati tanggal renewal/expiry",
+    "resolution_note": "Hasil uji dan masa berlaku baru diverifikasi",
+    "approved_fields": "expiry_date,renewal_due_date,license_type_id",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "expiry_date",
+        "renewal_due_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "active",
+          "expired",
+          "suspended"
+        ]
+      },
+      "selector_required": true,
+      "exclusive_group": "unit-license"
+    }
+  },
+  {
+    "code": "FO-RMD-008",
+    "name": "Izin operasi/rute/izin khusus",
+    "category": "Legal & dokumen",
+    "source_model": "fleetone.unit.license",
+    "priority": "P1",
+    "profile": "LEGAL",
+    "owner_role": "Fleet Admin/Dispatch",
+    "trigger_note": "Izin yang dipersyaratkan operasi akan habis; tanggal mengikuti record izin",
+    "resolution_note": "Izin diperbarui atau operasi yang memerlukannya dihentikan sesuai owner",
+    "approved_fields": "expiry_date,renewal_due_date,permit_type_id,document_type",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "expiry_date",
+        "renewal_due_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "active",
+          "expired",
+          "suspended"
+        ]
+      },
+      "selector_required": true,
+      "exclusive_group": "unit-license"
+    }
+  },
+  {
+    "code": "FO-RMD-009",
+    "name": "Lisensi karyawan selain driver",
+    "category": "Legal & dokumen",
+    "source_model": "fleetone.employee.license",
+    "priority": "P2",
+    "profile": "LEGAL",
+    "owner_role": "HR/Compliance",
+    "trigger_note": "Lisensi personel terkait tugas mendekati jatuh tempo",
+    "resolution_note": "Lisensi pengganti berlaku dan tervalidasi",
+    "approved_fields": "expiry_date,next_reminder_date",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "expiry_date"
+      ],
+      "where": null
+    }
+  },
+  {
+    "code": "FO-RMD-010",
+    "name": "Review dokumen operasional",
+    "category": "Legal & dokumen",
+    "source_model": "fleetone.document",
+    "priority": "P2",
+    "profile": "REVIEW",
+    "owner_role": "Document Controller",
+    "trigger_note": "Versi terbaru mencapai tanggal review",
+    "resolution_note": "Review baru dan keputusan versi tercatat",
+    "approved_fields": "review_date,is_latest_version,responsible_id",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "review_date"
+      ],
+      "where": {
+        "field": "is_latest_version",
+        "op": "truth",
+        "value": true
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-011",
+    "name": "Masa berlaku dokumen umum",
+    "category": "Legal & dokumen",
+    "source_model": "fleetone.document",
+    "priority": "P2",
+    "profile": "LEGAL",
+    "owner_role": "Document Controller",
+    "trigger_note": "Dokumen yang boleh kedaluwarsa mempunyai valid_to dan mendekati batas",
+    "resolution_note": "Dokumen diperbarui atau digantikan versi sah",
+    "approved_fields": "valid_to,can_expire,is_latest_version",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "valid_to"
+      ],
+      "where": {
+        "all": [
+          {
+            "field": "can_expire",
+            "op": "truth",
+            "value": true
+          },
+          {
+            "field": "is_latest_version",
+            "op": "truth",
+            "value": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-012",
+    "name": "Dokumen wajib atau lampiran belum lengkap",
+    "category": "Legal & dokumen",
+    "source_model": "fleetone.document",
+    "priority": "P1",
+    "profile": "QUALITY",
+    "owner_role": "Document Controller",
+    "trigger_note": "Dokumen wajib missing/invalid; jangan menggandakan alert SIM/STNK yang sama",
+    "resolution_note": "Lampiran dan status kepatuhan sudah valid",
+    "approved_fields": "is_mandatory,has_attachments,needs_attention,compliance_state",
+    "spec": {
+      "kind": "condition",
+      "where": {
+        "all": [
+          {
+            "field": "is_mandatory",
+            "op": "truth",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "field": "has_attachments",
+                "op": "truth",
+                "value": false
+              },
+              {
+                "field": "needs_attention",
+                "op": "truth",
+                "value": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-013",
+    "name": "Ganti oli mesin",
+    "category": "Fluid & pelumasan",
+    "source_model": "fleetone.fluid.requirement",
+    "priority": "P1",
+    "profile": "OIL",
+    "owner_role": "Maintenance Planner",
+    "trigger_note": "Requirement Engine Oil mendekati salah satu batas; whichever comes first",
+    "resolution_note": "Replacement ter-post dan next due berpindah ke siklus baru",
+    "approved_fields": "service_point,preferred_product_id,next_due_date,next_due_km,next_due_hours,status",
+    "spec": {
+      "kind": "status",
+      "status_field": "status",
+      "levels": {
+        "upcoming": 1,
+        "due_soon": 2,
+        "due": 3,
+        "overdue": 4
+      },
+      "where": null,
+      "selector_required": true,
+      "cycle": [
+        "last_replacement_id",
+        "next_due_date",
+        "next_due_km",
+        "next_due_hours"
+      ],
+      "exclusive_group": "fluid-service",
+      "vehicle_path": "current_vehicle_id",
+      "uncertain_states": [
+        "no_baseline",
+        "data_review"
+      ],
+      "display_fields": [
+        "service_point",
+        "next_due_date",
+        "next_due_km",
+        "remaining_km",
+        "next_due_hours",
+        "remaining_hours"
+      ]
+    }
+  },
+  {
+    "code": "FO-RMD-014",
+    "name": "Ganti oli gardan/differential",
+    "category": "Fluid & pelumasan",
+    "source_model": "fleetone.fluid.requirement",
+    "priority": "P1",
+    "profile": "OIL",
+    "owner_role": "Maintenance Planner",
+    "trigger_note": "Requirement gardan; pisahkan gardan/posisi berbeda bila intervalnya berbeda",
+    "resolution_note": "Replacement ter-post untuk service point yang benar",
+    "approved_fields": "service_point,next_due_date,next_due_km,next_due_hours,status",
+    "spec": {
+      "kind": "status",
+      "status_field": "status",
+      "levels": {
+        "upcoming": 1,
+        "due_soon": 2,
+        "due": 3,
+        "overdue": 4
+      },
+      "where": null,
+      "selector_required": true,
+      "cycle": [
+        "last_replacement_id",
+        "next_due_date",
+        "next_due_km",
+        "next_due_hours"
+      ],
+      "exclusive_group": "fluid-service",
+      "vehicle_path": "current_vehicle_id",
+      "uncertain_states": [
+        "no_baseline",
+        "data_review"
+      ],
+      "display_fields": [
+        "service_point",
+        "next_due_date",
+        "next_due_km",
+        "remaining_km",
+        "next_due_hours",
+        "remaining_hours"
+      ]
+    }
+  },
+  {
+    "code": "FO-RMD-015",
+    "name": "Ganti oli transmisi manual/otomatis",
+    "category": "Fluid & pelumasan",
+    "source_model": "fleetone.fluid.requirement",
+    "priority": "P1",
+    "profile": "OIL",
+    "owner_role": "Maintenance Planner",
+    "trigger_note": "Requirement transmisi sesuai tipe/spesifikasi, bukan interval oli mesin",
+    "resolution_note": "Servis penggantian sah memperbarui baseline",
+    "approved_fields": "service_point,specification_id,next_due_date,next_due_km,next_due_hours",
+    "spec": {
+      "kind": "status",
+      "status_field": "status",
+      "levels": {
+        "upcoming": 1,
+        "due_soon": 2,
+        "due": 3,
+        "overdue": 4
+      },
+      "where": null,
+      "selector_required": true,
+      "cycle": [
+        "last_replacement_id",
+        "next_due_date",
+        "next_due_km",
+        "next_due_hours"
+      ],
+      "exclusive_group": "fluid-service",
+      "vehicle_path": "current_vehicle_id",
+      "uncertain_states": [
+        "no_baseline",
+        "data_review"
+      ],
+      "display_fields": [
+        "service_point",
+        "next_due_date",
+        "next_due_km",
+        "remaining_km",
+        "next_due_hours",
+        "remaining_hours"
+      ]
+    }
+  },
+  {
+    "code": "FO-RMD-016",
+    "name": "Ganti pelumas final drive/transfer case",
+    "category": "Fluid & pelumasan",
+    "source_model": "fleetone.fluid.requirement",
+    "priority": "P2",
+    "profile": "OIL",
+    "owner_role": "Maintenance Planner",
+    "trigger_note": "Service point terpisah pada unit/komponen yang memang memakai pelumas tersebut",
+    "resolution_note": "Penggantian pada target benar sudah ter-post",
+    "approved_fields": "service_point,component_id,next_due_date,next_due_km,next_due_hours",
+    "spec": {
+      "kind": "status",
+      "status_field": "status",
+      "levels": {
+        "upcoming": 1,
+        "due_soon": 2,
+        "due": 3,
+        "overdue": 4
+      },
+      "where": null,
+      "selector_required": true,
+      "cycle": [
+        "last_replacement_id",
+        "next_due_date",
+        "next_due_km",
+        "next_due_hours"
+      ],
+      "exclusive_group": "fluid-service",
+      "vehicle_path": "current_vehicle_id",
+      "uncertain_states": [
+        "no_baseline",
+        "data_review"
+      ],
+      "display_fields": [
+        "service_point",
+        "next_due_date",
+        "next_due_km",
+        "remaining_km",
+        "next_due_hours",
+        "remaining_hours"
+      ]
+    }
+  },
+  {
+    "code": "FO-RMD-017",
+    "name": "Servis oli hydraulic",
+    "category": "Fluid & pelumasan",
+    "source_model": "fleetone.fluid.requirement",
+    "priority": "P1",
+    "profile": "OIL",
+    "owner_role": "Maintenance Planner",
+    "trigger_note": "Jam mesin atau kalender hydraulic oil mencapai ambang",
+    "resolution_note": "Replacement/servis sah menutup siklus",
+    "approved_fields": "service_point,next_due_date,next_due_hours,status",
+    "spec": {
+      "kind": "status",
+      "status_field": "status",
+      "levels": {
+        "upcoming": 1,
+        "due_soon": 2,
+        "due": 3,
+        "overdue": 4
+      },
+      "where": null,
+      "selector_required": true,
+      "cycle": [
+        "last_replacement_id",
+        "next_due_date",
+        "next_due_km",
+        "next_due_hours"
+      ],
+      "exclusive_group": "fluid-service",
+      "vehicle_path": "current_vehicle_id",
+      "uncertain_states": [
+        "no_baseline",
+        "data_review"
+      ],
+      "display_fields": [
+        "service_point",
+        "next_due_date",
+        "next_due_km",
+        "remaining_km",
+        "next_due_hours",
+        "remaining_hours"
+      ]
+    }
+  },
+  {
+    "code": "FO-RMD-018",
+    "name": "Ganti minyak rem",
+    "category": "Fluid & pelumasan",
+    "source_model": "fleetone.fluid.requirement",
+    "priority": "P1",
+    "profile": "OIL",
+    "owner_role": "Maintenance Planner",
+    "trigger_note": "Requirement brake fluid mencapai ambang yang disetujui",
+    "resolution_note": "Penggantian dicatat dan diverifikasi",
+    "approved_fields": "service_point,next_due_date,next_due_km,status",
+    "spec": {
+      "kind": "status",
+      "status_field": "status",
+      "levels": {
+        "upcoming": 1,
+        "due_soon": 2,
+        "due": 3,
+        "overdue": 4
+      },
+      "where": null,
+      "selector_required": true,
+      "cycle": [
+        "last_replacement_id",
+        "next_due_date",
+        "next_due_km",
+        "next_due_hours"
+      ],
+      "exclusive_group": "fluid-service",
+      "vehicle_path": "current_vehicle_id",
+      "uncertain_states": [
+        "no_baseline",
+        "data_review"
+      ],
+      "display_fields": [
+        "service_point",
+        "next_due_date",
+        "next_due_km",
+        "remaining_km",
+        "next_due_hours",
+        "remaining_hours"
+      ]
+    }
+  },
+  {
+    "code": "FO-RMD-019",
+    "name": "Ganti coolant",
+    "category": "Fluid & pelumasan",
+    "source_model": "fleetone.fluid.requirement",
+    "priority": "P2",
+    "profile": "OIL",
+    "owner_role": "Maintenance Planner",
+    "trigger_note": "Requirement coolant mencapai ambang kalender/pemakaian",
+    "resolution_note": "Penggantian sah dan next due baru",
+    "approved_fields": "service_point,next_due_date,next_due_km,next_due_hours",
+    "spec": {
+      "kind": "status",
+      "status_field": "status",
+      "levels": {
+        "upcoming": 1,
+        "due_soon": 2,
+        "due": 3,
+        "overdue": 4
+      },
+      "where": null,
+      "selector_required": true,
+      "cycle": [
+        "last_replacement_id",
+        "next_due_date",
+        "next_due_km",
+        "next_due_hours"
+      ],
+      "exclusive_group": "fluid-service",
+      "vehicle_path": "current_vehicle_id",
+      "uncertain_states": [
+        "no_baseline",
+        "data_review"
+      ],
+      "display_fields": [
+        "service_point",
+        "next_due_date",
+        "next_due_km",
+        "remaining_km",
+        "next_due_hours",
+        "remaining_hours"
+      ]
+    }
+  },
+  {
+    "code": "FO-RMD-020",
+    "name": "Servis power steering fluid",
+    "category": "Fluid & pelumasan",
+    "source_model": "fleetone.fluid.requirement",
+    "priority": "P2",
+    "profile": "OIL",
+    "owner_role": "Maintenance Planner",
+    "trigger_note": "Requirement steering fluid mencapai ambang",
+    "resolution_note": "Penggantian/servis sesuai kebijakan tercatat",
+    "approved_fields": "service_point,next_due_date,next_due_km,status",
+    "spec": {
+      "kind": "status",
+      "status_field": "status",
+      "levels": {
+        "upcoming": 1,
+        "due_soon": 2,
+        "due": 3,
+        "overdue": 4
+      },
+      "where": null,
+      "selector_required": true,
+      "cycle": [
+        "last_replacement_id",
+        "next_due_date",
+        "next_due_km",
+        "next_due_hours"
+      ],
+      "exclusive_group": "fluid-service",
+      "vehicle_path": "current_vehicle_id",
+      "uncertain_states": [
+        "no_baseline",
+        "data_review"
+      ],
+      "display_fields": [
+        "service_point",
+        "next_due_date",
+        "next_due_km",
+        "remaining_km",
+        "next_due_hours",
+        "remaining_hours"
+      ]
+    }
+  },
+  {
+    "code": "FO-RMD-021",
+    "name": "Greasing/pelumasan titik servis",
+    "category": "Fluid & pelumasan",
+    "source_model": "fleetone.fluid.requirement",
+    "priority": "P2",
+    "profile": "OIL",
+    "owner_role": "Workshop",
+    "trigger_note": "Titik greasing memiliki requirement dan interval yang disetujui",
+    "resolution_note": "Servis yang benar mengubah baseline; top-up sembarang tidak dianggap replacement",
+    "approved_fields": "service_point,interval_km,interval_hours,interval_days",
+    "spec": {
+      "kind": "status",
+      "status_field": "status",
+      "levels": {
+        "upcoming": 1,
+        "due_soon": 2,
+        "due": 3,
+        "overdue": 4
+      },
+      "where": null,
+      "selector_required": true,
+      "cycle": [
+        "last_replacement_id",
+        "next_due_date",
+        "next_due_km",
+        "next_due_hours"
+      ],
+      "exclusive_group": "fluid-service",
+      "vehicle_path": "current_vehicle_id",
+      "uncertain_states": [
+        "no_baseline",
+        "data_review"
+      ],
+      "display_fields": [
+        "service_point",
+        "next_due_date",
+        "next_due_km",
+        "remaining_km",
+        "next_due_hours",
+        "remaining_hours"
+      ]
+    }
+  },
+  {
+    "code": "FO-RMD-022",
+    "name": "Kuantitas oli/cairan tidak wajar",
+    "category": "Fluid & pelumasan",
+    "source_model": "fleetone.fluid.ticket",
+    "priority": "P1",
+    "profile": "EXCEPTION",
+    "owner_role": "Workshop Supervisor",
+    "trigger_note": "Ticket quantity di luar kapasitas/toleransi atau ditandai review",
+    "resolution_note": "Pemeriksaan dan koreksi/justifikasi melalui owner; ticket valid",
+    "approved_fields": "quantity,quantity_exception_reason,validation_state,validation_note",
+    "spec": {
+      "kind": "condition",
+      "where": {
+        "field": "validation_state",
+        "op": "in",
+        "value": [
+          "warning",
+          "error"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-023",
+    "name": "Ticket fluid belum divalidasi/di-post",
+    "category": "Fluid & pelumasan",
+    "source_model": "fleetone.fluid.ticket",
+    "priority": "P2",
+    "profile": "STALE",
+    "owner_role": "Workshop/Admin",
+    "trigger_note": "Draft/validasi tertunda melewati SLA sehingga jadwal belum boleh dianggap reset",
+    "resolution_note": "Ticket dipost atau dibatalkan secara sah",
+    "approved_fields": "state,transaction_date,responsible_user_id",
+    "spec": {
+      "kind": "stale",
+      "anchor": "transaction_date",
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "draft",
+          "validated",
+          "waiting_stock"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-024",
+    "name": "Kebutuhan fluid belum punya baseline valid",
+    "category": "Fluid & pelumasan",
+    "source_model": "fleetone.fluid.requirement",
+    "priority": "P1",
+    "profile": "QUALITY",
+    "owner_role": "Maintenance Planner",
+    "trigger_note": "Requirement berinterval ada tetapi tanggal/meter acuan tidak memadai",
+    "resolution_note": "Opening evidence atau replacement sah membuat due dapat dihitung",
+    "approved_fields": "last_replacement_id,next_due_date,next_due_km,next_due_hours",
+    "spec": {
+      "kind": "condition",
+      "where": {
+        "field": "status",
+        "op": "in",
+        "value": [
+          "no_baseline",
+          "data_review"
+        ]
+      },
+      "vehicle_path": "current_vehicle_id"
+    }
+  },
+  {
+    "code": "FO-RMD-025",
+    "name": "Konsumsi BBM di luar rentang",
+    "category": "Fuel & biaya operasi",
+    "source_model": "fleetone.fuel.ticket",
+    "priority": "P1",
+    "profile": "EXCEPTION",
+    "owner_role": "Fuel Admin/Fleet Supervisor",
+    "trigger_note": "Owner menandai efisiensi tidak wajar sesuai fuel type dan meter, bukan threshold global",
+    "resolution_note": "Investigasi/koreksi sah; false positive punya justifikasi",
+    "approved_fields": "mpg,gph,efficiency_mode,anomaly,validation_state,validation_note",
+    "spec": {
+      "kind": "condition",
+      "where": {
+        "any": [
+          {
+            "field": "anomaly",
+            "op": "truth",
+            "value": true
+          },
+          {
+            "field": "validation_state",
+            "op": "in",
+            "value": [
+              "warning",
+              "error"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-026",
+    "name": "Fuel ticket belum di-post",
+    "category": "Fuel & biaya operasi",
+    "source_model": "fleetone.fuel.ticket",
+    "priority": "P2",
+    "profile": "STALE",
+    "owner_role": "Fuel Admin",
+    "trigger_note": "Ticket tertahan melewati SLA sehingga stok/biaya belum final",
+    "resolution_note": "Posting/void sah oleh owner",
+    "approved_fields": "transaction_date,state,responsible_user_id",
+    "spec": {
+      "kind": "stale",
+      "anchor": "transaction_date",
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "draft",
+          "validated",
+          "waiting_stock"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-027",
+    "name": "Penerimaan BBM belum diposting",
+    "category": "Fuel & biaya operasi",
+    "source_model": "fleetone.fuel.tank.receipt",
+    "priority": "P2",
+    "profile": "STALE",
+    "owner_role": "Warehouse/Fuel Admin",
+    "trigger_note": "Receipt sudah waktunya tetapi belum posted",
+    "resolution_note": "Receipt sah memperbarui stok dan nilai",
+    "approved_fields": "receipt_date,state,quantity",
+    "spec": {
+      "kind": "stale",
+      "anchor": "receipt_date",
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "draft",
+          "waiting_stock"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-028",
+    "name": "Import transaksi BBM gagal",
+    "category": "Fuel & biaya operasi",
+    "source_model": "fleetone.fuel.import.line",
+    "priority": "P1",
+    "profile": "SYSTEM",
+    "owner_role": "Fuel Admin/IT",
+    "trigger_note": "Baris import error/ditolak sehingga konsumsi belum tercatat",
+    "resolution_note": "Baris ditangani dan ticket sah terbentuk tanpa duplikasi",
+    "approved_fields": "status,message,ticket_id",
+    "spec": {
+      "kind": "condition",
+      "where": {
+        "field": "status",
+        "op": "=",
+        "value": "error"
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-029",
+    "name": "Servis berkala umum",
+    "category": "Preventive maintenance",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "priority": "P1",
+    "profile": "PM",
+    "owner_role": "Maintenance Planner",
+    "trigger_note": "Salah satu trigger jadwal PM tercapai, mengikuti owner dan satuan meter",
+    "resolution_note": "PM completion sah menghasilkan next due baru",
+    "approved_fields": "next_due_date,next_due_miles,next_due_hours,due_status",
+    "spec": {
+      "kind": "status",
+      "status_field": "due_status",
+      "levels": {
+        "due_soon": 2,
+        "due": 3,
+        "overdue": 4
+      },
+      "where": {
+        "field": "state",
+        "op": "=",
+        "value": "active"
+      },
+      "selector_required": false,
+      "cycle": [
+        "next_due_date",
+        "next_due_miles",
+        "next_due_hours",
+        "next_due_fuel",
+        "next_due_other"
+      ],
+      "exclusive_group": "pm-service",
+      "vehicle_path": "vehicle_id",
+      "display_fields": [
+        "next_due_date",
+        "next_due_miles",
+        "current_miles",
+        "next_due_hours",
+        "current_hours",
+        "service_distance_uom"
+      ]
+    }
+  },
+  {
+    "code": "FO-RMD-030",
+    "name": "Penggantian oil filter",
+    "category": "Preventive maintenance",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "priority": "P1",
+    "profile": "PM",
+    "owner_role": "Maintenance Planner",
+    "trigger_note": "Jadwal filter oli terkonfigurasi; dapat satu paket dengan oil change",
+    "resolution_note": "Pekerjaan filter tercatat selesai, bukan sekadar RO dibuat",
+    "approved_fields": "repair_code_id,service_medium,next_due_date,next_due_miles,next_due_hours",
+    "spec": {
+      "kind": "status",
+      "status_field": "due_status",
+      "levels": {
+        "due_soon": 2,
+        "due": 3,
+        "overdue": 4
+      },
+      "where": {
+        "field": "state",
+        "op": "=",
+        "value": "active"
+      },
+      "selector_required": true,
+      "cycle": [
+        "next_due_date",
+        "next_due_miles",
+        "next_due_hours",
+        "next_due_fuel",
+        "next_due_other"
+      ],
+      "exclusive_group": "pm-service",
+      "vehicle_path": "vehicle_id",
+      "display_fields": [
+        "next_due_date",
+        "next_due_miles",
+        "current_miles",
+        "next_due_hours",
+        "current_hours",
+        "service_distance_uom"
+      ]
+    }
+  },
+  {
+    "code": "FO-RMD-031",
+    "name": "Penggantian fuel filter",
+    "category": "Preventive maintenance",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "priority": "P1",
+    "profile": "PM",
+    "owner_role": "Maintenance Planner",
+    "trigger_note": "Jadwal filter bahan bakar mencapai ambang",
+    "resolution_note": "Completion sesuai repair code ter-post",
+    "approved_fields": "repair_code_id,next_due_date,next_due_miles,next_due_hours",
+    "spec": {
+      "kind": "status",
+      "status_field": "due_status",
+      "levels": {
+        "due_soon": 2,
+        "due": 3,
+        "overdue": 4
+      },
+      "where": {
+        "field": "state",
+        "op": "=",
+        "value": "active"
+      },
+      "selector_required": true,
+      "cycle": [
+        "next_due_date",
+        "next_due_miles",
+        "next_due_hours",
+        "next_due_fuel",
+        "next_due_other"
+      ],
+      "exclusive_group": "pm-service",
+      "vehicle_path": "vehicle_id",
+      "display_fields": [
+        "next_due_date",
+        "next_due_miles",
+        "current_miles",
+        "next_due_hours",
+        "current_hours",
+        "service_distance_uom"
+      ]
+    }
+  },
+  {
+    "code": "FO-RMD-032",
+    "name": "Penggantian air filter",
+    "category": "Preventive maintenance",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "priority": "P2",
+    "profile": "PM",
+    "owner_role": "Maintenance Planner",
+    "trigger_note": "Jadwal filter udara sesuai kondisi operasi",
+    "resolution_note": "Completion sah pada siklus terkait",
+    "approved_fields": "repair_code_id,next_due_date,next_due_miles,next_due_hours",
+    "spec": {
+      "kind": "status",
+      "status_field": "due_status",
+      "levels": {
+        "due_soon": 2,
+        "due": 3,
+        "overdue": 4
+      },
+      "where": {
+        "field": "state",
+        "op": "=",
+        "value": "active"
+      },
+      "selector_required": true,
+      "cycle": [
+        "next_due_date",
+        "next_due_miles",
+        "next_due_hours",
+        "next_due_fuel",
+        "next_due_other"
+      ],
+      "exclusive_group": "pm-service",
+      "vehicle_path": "vehicle_id",
+      "display_fields": [
+        "next_due_date",
+        "next_due_miles",
+        "current_miles",
+        "next_due_hours",
+        "current_hours",
+        "service_distance_uom"
+      ]
+    }
+  },
+  {
+    "code": "FO-RMD-033",
+    "name": "Timing belt/belt penggerak",
+    "category": "Preventive maintenance",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "priority": "P1",
+    "profile": "PM",
+    "owner_role": "Maintenance Planner",
+    "trigger_note": "Jadwal belt yang diwajibkan pabrikan/kebijakan mencapai ambang",
+    "resolution_note": "Pekerjaan dan evidence penggantian selesai",
+    "approved_fields": "repair_code_id,next_due_date,next_due_miles,next_due_hours",
+    "spec": {
+      "kind": "status",
+      "status_field": "due_status",
+      "levels": {
+        "due_soon": 2,
+        "due": 3,
+        "overdue": 4
+      },
+      "where": {
+        "field": "state",
+        "op": "=",
+        "value": "active"
+      },
+      "selector_required": true,
+      "cycle": [
+        "next_due_date",
+        "next_due_miles",
+        "next_due_hours",
+        "next_due_fuel",
+        "next_due_other"
+      ],
+      "exclusive_group": "pm-service",
+      "vehicle_path": "vehicle_id",
+      "display_fields": [
+        "next_due_date",
+        "next_due_miles",
+        "current_miles",
+        "next_due_hours",
+        "current_hours",
+        "service_distance_uom"
+      ]
+    }
+  },
+  {
+    "code": "FO-RMD-034",
+    "name": "Servis rem dan inspeksi kampas",
+    "category": "Preventive maintenance",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "priority": "P1",
+    "profile": "PM",
+    "owner_role": "Workshop",
+    "trigger_note": "Jadwal inspeksi rem; hasil tidak aman menjadi temuan kritis",
+    "resolution_note": "PM selesai dan temuan keselamatan ditangani",
+    "approved_fields": "repair_code_id,next_due_date,next_due_miles,next_due_hours",
+    "spec": {
+      "kind": "status",
+      "status_field": "due_status",
+      "levels": {
+        "due_soon": 2,
+        "due": 3,
+        "overdue": 4
+      },
+      "where": {
+        "field": "state",
+        "op": "=",
+        "value": "active"
+      },
+      "selector_required": true,
+      "cycle": [
+        "next_due_date",
+        "next_due_miles",
+        "next_due_hours",
+        "next_due_fuel",
+        "next_due_other"
+      ],
+      "exclusive_group": "pm-service",
+      "vehicle_path": "vehicle_id",
+      "display_fields": [
+        "next_due_date",
+        "next_due_miles",
+        "current_miles",
+        "next_due_hours",
+        "current_hours",
+        "service_distance_uom"
+      ]
+    }
+  },
+  {
+    "code": "FO-RMD-035",
+    "name": "Rotasi ban/spooring/balancing",
+    "category": "Preventive maintenance",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "priority": "P2",
+    "profile": "PM",
+    "owner_role": "Tire Technician",
+    "trigger_note": "Jadwal masing-masing pekerjaan mencapai batas",
+    "resolution_note": "Completion yang sesuai tercatat",
+    "approved_fields": "repair_code_id,next_due_date,next_due_miles",
+    "spec": {
+      "kind": "status",
+      "status_field": "due_status",
+      "levels": {
+        "due_soon": 2,
+        "due": 3,
+        "overdue": 4
+      },
+      "where": {
+        "field": "state",
+        "op": "=",
+        "value": "active"
+      },
+      "selector_required": true,
+      "cycle": [
+        "next_due_date",
+        "next_due_miles",
+        "next_due_hours",
+        "next_due_fuel",
+        "next_due_other"
+      ],
+      "exclusive_group": "pm-service",
+      "vehicle_path": "vehicle_id",
+      "display_fields": [
+        "next_due_date",
+        "next_due_miles",
+        "current_miles",
+        "next_due_hours",
+        "current_hours",
+        "service_distance_uom"
+      ]
+    }
+  },
+  {
+    "code": "FO-RMD-036",
+    "name": "PM perlu konfirmasi histori/meter",
+    "category": "Preventive maintenance",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "priority": "P1",
+    "profile": "QUALITY",
+    "owner_role": "Maintenance Planner",
+    "trigger_note": "Due tidak dapat dipercaya karena baseline/meter/history bermasalah",
+    "resolution_note": "Data quality owner menyatakan baseline valid",
+    "approved_fields": "history_confirmed,data_quality_state,data_quality_note",
+    "spec": {
+      "kind": "condition",
+      "where": {
+        "all": [
+          {
+            "field": "state",
+            "op": "=",
+            "value": "active"
+          },
+          {
+            "any": [
+              {
+                "field": "history_confirmed",
+                "op": "truth",
+                "value": false
+              },
+              {
+                "field": "data_quality_state",
+                "op": "=",
+                "value": "attention"
+              }
+            ]
+          }
+        ]
+      },
+      "vehicle_path": "vehicle_id"
+    }
+  },
+  {
+    "code": "FO-RMD-037",
+    "name": "PM due tetapi belum mempunyai tindak lanjut",
+    "category": "Preventive maintenance",
+    "source_model": "fleetone.vehicle.pm.schedule",
+    "priority": "P1",
+    "profile": "PM",
+    "owner_role": "Maintenance Supervisor",
+    "trigger_note": "Jadwal due tanpa RO/pekerjaan yang relevan; hitung relasi aktif, jangan hanya total historis",
+    "resolution_note": "RO relevan ditugaskan; alert due tetap hidup sampai completion",
+    "approved_fields": "due_status,repair_order_count",
+    "spec": {
+      "kind": "condition",
+      "where": {
+        "all": [
+          {
+            "field": "due_status",
+            "op": "in",
+            "value": [
+              "due",
+              "overdue"
+            ]
+          },
+          {
+            "field": "repair_order_count",
+            "op": "=",
+            "value": 0
+          }
+        ]
+      },
+      "vehicle_path": "vehicle_id"
+    }
+  },
+  {
+    "code": "FO-RMD-038",
+    "name": "PM komponen individual",
+    "category": "Komponen & warranty",
+    "source_model": "fleetone.component.policy",
+    "priority": "P1",
+    "profile": "PM",
+    "owner_role": "Component Planner",
+    "trigger_note": "Kebijakan satu serial komponen mencapai salah satu trigger",
+    "resolution_note": "Service posted terkait policy memperbarui baseline",
+    "approved_fields": "due_date,remaining_km,remaining_hours,remaining_cycles,due_state",
+    "spec": {
+      "kind": "status",
+      "status_field": "due_state",
+      "levels": {
+        "upcoming": 1,
+        "due": 3,
+        "overdue": 4
+      },
+      "where": null,
+      "cycle": [
+        "last_service_id",
+        "due_date"
+      ],
+      "uncertain_states": [
+        "review"
+      ]
+    }
+  },
+  {
+    "code": "FO-RMD-039",
+    "name": "Garansi komponen akan habis",
+    "category": "Komponen & warranty",
+    "source_model": "fleetone.component.registry",
+    "priority": "P2",
+    "profile": "WARRANTY",
+    "owner_role": "Warranty Admin",
+    "trigger_note": "Kalender atau batas penggunaan mendekati habis sesuai expiry_rule policy",
+    "resolution_note": "Garansi diperbarui/berakhir tercatat atau kasus klaim selesai",
+    "approved_fields": "warranty_end_date,warranty_limit_km,warranty_limit_hours,warranty_status",
+    "spec": {
+      "kind": "component_warranty"
+    }
+  },
+  {
+    "code": "FO-RMD-040",
+    "name": "Komponen dalam perbaikan terlalu lama",
+    "category": "Komponen & warranty",
+    "source_model": "fleetone.component.service",
+    "priority": "P2",
+    "profile": "STALE",
+    "owner_role": "Component Planner",
+    "trigger_note": "Service terbuka melewati SLA waktu di vendor/workshop",
+    "resolution_note": "Service selesai dan lokasi/custody diperbarui",
+    "approved_fields": "started_at,ended_at,state,provider_id",
+    "spec": {
+      "kind": "stale",
+      "anchor": "started_at",
+      "where": {
+        "all": [
+          {
+            "field": "state",
+            "op": "=",
+            "value": "in_progress"
+          },
+          {
+            "field": "ended_at",
+            "op": "truth",
+            "value": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-041",
+    "name": "Warranty issue pada pekerjaan komponen",
+    "category": "Komponen & warranty",
+    "source_model": "fleetone.component.service",
+    "priority": "P1",
+    "profile": "EXCEPTION",
+    "owner_role": "Warranty Admin",
+    "trigger_note": "Pekerjaan memiliki assessment yang membutuhkan review/klaim",
+    "resolution_note": "Review garansi dan keputusan klaim tercatat",
+    "approved_fields": "warranty_assessment,state,external_reference",
+    "spec": {
+      "kind": "condition",
+      "where": {
+        "all": [
+          {
+            "field": "state",
+            "op": "=",
+            "value": "done"
+          },
+          {
+            "field": "warranty_assessment",
+            "op": "in",
+            "value": [
+              "expired",
+              "review"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-042",
+    "name": "Pemakaian komponen perlu review",
+    "category": "Komponen & warranty",
+    "source_model": "fleetone.component.registry",
+    "priority": "P2",
+    "profile": "QUALITY",
+    "owner_role": "Component Planner",
+    "trigger_note": "Usage/kosting diberi tanda review oleh owner",
+    "resolution_note": "Anomali dan baseline dikoreksi melalui owner",
+    "approved_fields": "usage_review,usage_review_reason,cost_review",
+    "spec": {
+      "kind": "condition",
+      "where": {
+        "any": [
+          {
+            "field": "usage_review",
+            "op": "truth",
+            "value": true
+          },
+          {
+            "field": "cost_review",
+            "op": "truth",
+            "value": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-043",
+    "name": "Komponen belum siap ditelusuri",
+    "category": "Komponen & warranty",
+    "source_model": "fleetone.component.registry",
+    "priority": "P2",
+    "profile": "QUALITY",
+    "owner_role": "Asset Admin",
+    "trigger_note": "Komponen aktif tidak punya identitas/lokasi/traceability memadai",
+    "resolution_note": "Tracking readiness valid dan evidence lengkap",
+    "approved_fields": "tracking_ready,serial_no,current_location_id,state",
+    "spec": {
+      "kind": "condition",
+      "where": {
+        "all": [
+          {
+            "field": "state",
+            "op": "in",
+            "value": [
+              "in_stock",
+              "installed",
+              "removed"
+            ]
+          },
+          {
+            "field": "tracking_ready",
+            "op": "truth",
+            "value": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-044",
+    "name": "Garansi kendaraan standar/extended",
+    "category": "Komponen & warranty",
+    "source_model": "fleet.vehicle",
+    "priority": "P2",
+    "profile": "WARRANTY",
+    "owner_role": "Warranty Admin",
+    "trigger_note": "Pilih tier relevan; waktu atau meter mendekati batas",
+    "resolution_note": "Status warranty dan tindak lanjut diperiksa; tidak membuat klaim otomatis",
+    "approved_fields": "fleetone_standard_warranty_end,fleetone_standard_warranty_odometer_limit,fleetone_extended_warranty_end,fleetone_extended_warranty_odometer_limit",
+    "spec": {
+      "kind": "vehicle_warranty",
+      "vehicle_path": null
+    }
+  },
+  {
+    "code": "FO-RMD-045",
+    "name": "Tread depth mendekati batas minimum",
+    "category": "Ban individual",
+    "source_model": "fleetone.tire",
+    "priority": "P1",
+    "profile": "EXCEPTION",
+    "owner_role": "Tire Supervisor",
+    "trigger_note": "Tread mendekati/melewati batas minimum yang dikonfigurasi",
+    "resolution_note": "Inspeksi valid dan tindakan ganti/retread/scrap aman selesai",
+    "approved_fields": "current_tread_depth,minimum_tread_depth,condition_state",
+    "spec": {
+      "kind": "tread",
+      "vehicle_path": "vehicle_id"
+    }
+  },
+  {
+    "code": "FO-RMD-046",
+    "name": "Ban mencapai umur pakai/jarak estimasi",
+    "category": "Ban individual",
+    "source_model": "fleetone.tire",
+    "priority": "P2",
+    "profile": "PM",
+    "owner_role": "Tire Planner",
+    "trigger_note": "Jarak sisa mencapai ambang; estimasi bukan bukti ban aman",
+    "resolution_note": "Inspeksi dan keputusan lifecycle ban tercatat",
+    "approved_fields": "actual_distance,anticipated_distance,distance_remaining_estimate",
+    "spec": {
+      "kind": "tire_distance",
+      "vehicle_path": "vehicle_id"
+    }
+  },
+  {
+    "code": "FO-RMD-047",
+    "name": "Inspeksi ban terlambat",
+    "category": "Ban individual",
+    "source_model": "fleetone.tire",
+    "priority": "P1",
+    "profile": "INSPECTION",
+    "owner_role": "Tire Technician",
+    "trigger_note": "Ban terpasang melewati interval inspeksi kebijakan",
+    "resolution_note": "Inspection baru ter-post",
+    "approved_fields": "last_inspection_date,state",
+    "spec": {
+      "kind": "stale",
+      "anchor": "last_inspection_date",
+      "where": {
+        "field": "state",
+        "op": "=",
+        "value": "mounted"
+      },
+      "fallback": "create_date",
+      "vehicle_path": "vehicle_id"
+    }
+  },
+  {
+    "code": "FO-RMD-048",
+    "name": "Temuan tekanan/kerusakan ban",
+    "category": "Ban individual",
+    "source_model": "fleetone.tire.inspection",
+    "priority": "P1",
+    "profile": "EXCEPTION",
+    "owner_role": "Tire Supervisor",
+    "trigger_note": "Hasil inspeksi menyatakan tidak aman; ambang tekanan operasi perlu konfigurasi",
+    "resolution_note": "Temuan diverifikasi aman atau ban dilepas sesuai proses",
+    "approved_fields": "pressure,condition,recommendation,state",
+    "spec": {
+      "kind": "condition",
+      "where": {
+        "all": [
+          {
+            "field": "state",
+            "op": "=",
+            "value": "posted"
+          },
+          {
+            "field": "condition",
+            "op": "in",
+            "value": [
+              "watch",
+              "repair",
+              "replace"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-049",
+    "name": "Ban berada di vendor terlalu lama",
+    "category": "Ban individual",
+    "source_model": "fleetone.tire",
+    "priority": "P2",
+    "profile": "STALE",
+    "owner_role": "Tire Planner",
+    "trigger_note": "Custody repair/retread melewati SLA yang disepakati",
+    "resolution_note": "Pergerakan kembali/penyelesaian vendor dicatat",
+    "approved_fields": "custody_vendor_id,custody_status,last_move_date",
+    "spec": {
+      "kind": "stale",
+      "anchor": "last_move_date",
+      "where": {
+        "field": "custody_status",
+        "op": "=",
+        "value": "repair"
+      },
+      "vehicle_path": "vehicle_id"
+    }
+  },
+  {
+    "code": "FO-RMD-050",
+    "name": "Jumlah retread mencapai batas",
+    "category": "Ban individual",
+    "source_model": "fleetone.tire",
+    "priority": "P1",
+    "profile": "EXCEPTION",
+    "owner_role": "Tire Supervisor",
+    "trigger_note": "Bandingkan retread ter-post dengan maximum_retread_count produk",
+    "resolution_note": "Keputusan penggantian/scrap; jangan sekadar reset counter",
+    "approved_fields": "retread_count,tire_product_id",
+    "spec": {
+      "kind": "condition",
+      "where": {
+        "all": [
+          {
+            "field": "tire_product_id",
+            "op": "truth",
+            "value": true
+          },
+          {
+            "field": "retread_count",
+            "op": ">",
+            "value": 0
+          },
+          {
+            "field": "retread_count",
+            "op": ">=",
+            "value": {
+              "field": "tire_product_id.maximum_retread_count"
+            }
+          }
+        ]
+      },
+      "vehicle_path": "vehicle_id"
+    }
+  },
+  {
+    "code": "FO-RMD-051",
+    "name": "Warranty ban mendekati habis",
+    "category": "Ban individual",
+    "source_model": "fleetone.tire",
+    "priority": "P2",
+    "profile": "WARRANTY",
+    "owner_role": "Warranty Admin",
+    "trigger_note": "Aset ban mendekati warranty_end",
+    "resolution_note": "Review/renewal/klaim sesuai owner selesai",
+    "approved_fields": "warranty_end,warranty_start",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "warranty_end"
+      ],
+      "where": {
+        "field": "state",
+        "op": "!=",
+        "value": "scrapped"
+      },
+      "vehicle_path": "vehicle_id"
+    }
+  },
+  {
+    "code": "FO-RMD-052",
+    "name": "Usia kalender ban perlu inspeksi",
+    "category": "Ban individual",
+    "source_model": "fleetone.tire",
+    "priority": "P2",
+    "profile": "INSPECTION",
+    "owner_role": "Tire Supervisor",
+    "trigger_note": "Usia dihitung dari manufaktur dan batas umur kebijakan; bukan otomatis umur pabrikan",
+    "resolution_note": "Inspeksi dan keputusan ban terverifikasi",
+    "approved_fields": "manufacturing_week,manufacturing_year,state",
+    "spec": {
+      "kind": "tire_calendar",
+      "vehicle_path": "vehicle_id"
+    }
+  },
+  {
+    "code": "FO-RMD-053",
+    "name": "RO terjadwal belum mulai",
+    "category": "Repair & workshop",
+    "source_model": "fleetone.repair.order",
+    "priority": "P2",
+    "profile": "WORKSHOP",
+    "owner_role": "Workshop Coordinator",
+    "trigger_note": "Jadwal mulai lewat tetapi pekerjaan belum masuk tahap yang semestinya",
+    "resolution_note": "RO dimulai atau dijadwalkan ulang dengan alasan",
+    "approved_fields": "scheduled_date,open_date,state,responsible_user_id",
+    "spec": {
+      "kind": "stale",
+      "anchor": "scheduled_date",
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "draft",
+          "open"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-054",
+    "name": "RO melewati estimasi selesai",
+    "category": "Repair & workshop",
+    "source_model": "fleetone.repair.order",
+    "priority": "P1",
+    "profile": "WORKSHOP",
+    "owner_role": "Workshop Supervisor",
+    "trigger_note": "RO nonterminal melewati tanggal estimasi",
+    "resolution_note": "RO selesai atau janji baru disetujui, histori alert tetap ada",
+    "approved_fields": "estimated_completion_date,state",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "estimated_completion_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "not in",
+        "value": [
+          "closed",
+          "cancelled"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-055",
+    "name": "RO menunggu parts/vendor terlalu lama",
+    "category": "Repair & workshop",
+    "source_model": "fleetone.repair.order",
+    "priority": "P1",
+    "profile": "STALE",
+    "owner_role": "Workshop/Purchasing",
+    "trigger_note": "Waiting state melebihi SLA; write_date hanya proksi, entry timestamp khusus lebih baik",
+    "resolution_note": "Parts/vendor ditangani dan pekerjaan bergerak",
+    "approved_fields": "state,write_date",
+    "spec": {
+      "kind": "stale",
+      "anchor": "write_date",
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "waiting_parts",
+          "waiting_vendor"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-056",
+    "name": "Janji selesai workshop terlewati",
+    "category": "Repair & workshop",
+    "source_model": "fleetone.workshop.order",
+    "priority": "P1",
+    "profile": "WORKSHOP",
+    "owner_role": "Workshop Coordinator",
+    "trigger_note": "Promised date terlewati pada pekerjaan terbuka",
+    "resolution_note": "Pekerjaan/serah-terima selesai sesuai owner",
+    "approved_fields": "promised_date,overdue,state",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "promised_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "not in",
+        "value": [
+          "done",
+          "cancelled"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-057",
+    "name": "QA workshop belum lulus",
+    "category": "Repair & workshop",
+    "source_model": "fleetone.workshop.order",
+    "priority": "P1",
+    "profile": "EXCEPTION",
+    "owner_role": "Workshop Supervisor",
+    "trigger_note": "Pekerjaan hendak diserahkan tetapi QA belum valid/lulus",
+    "resolution_note": "QA diselesaikan dan hasil aman diverifikasi",
+    "approved_fields": "qa_passed,state,qa_check_ids",
+    "spec": {
+      "kind": "condition",
+      "where": {
+        "all": [
+          {
+            "field": "state",
+            "op": "=",
+            "value": "qa"
+          },
+          {
+            "field": "qa_passed",
+            "op": "truth",
+            "value": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-058",
+    "name": "Tickler/temuan inspeksi harus ditindaklanjuti",
+    "category": "Repair & workshop",
+    "source_model": "fleetone.vehicle.tickler",
+    "priority": "P1",
+    "profile": "FOLLOWUP",
+    "owner_role": "Owner Temuan",
+    "trigger_note": "Temuan terbuka memasuki warning/due/escalation owner",
+    "resolution_note": "Temuan Done/ditangani sesuai proses, bukan hanya RO dibuat",
+    "approved_fields": "due_date,start_warn_date,escalation_date,state,status",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "due_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "draft",
+          "open"
+        ]
+      },
+      "exclude_di": true
+    }
+  },
+  {
+    "code": "FO-RMD-059",
+    "name": "Recall per unit belum selesai",
+    "category": "Repair & workshop",
+    "source_model": "fleetone.recall.unit.line",
+    "priority": "P1",
+    "profile": "RECALL",
+    "owner_role": "Maintenance Supervisor",
+    "trigger_note": "Unit kampanye melewati rencana tindakan tanpa penyelesaian",
+    "resolution_note": "Completion unit recall sah tercatat",
+    "approved_fields": "planned_date,is_overdue,state,generated_ro_id",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "planned_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "pending",
+          "action_created"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-060",
+    "name": "Review kampanye recall",
+    "category": "Repair & workshop",
+    "source_model": "fleetone.recall.campaign",
+    "priority": "P2",
+    "profile": "RECALL",
+    "owner_role": "Recall Coordinator",
+    "trigger_note": "Review kampanye jatuh tempo atau unit overdue masih ada",
+    "resolution_note": "Review dilakukan dan rencana tindak lanjut sah diperbarui",
+    "approved_fields": "maintenance_next_review_date,is_overdue,state",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "maintenance_next_review_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "ready",
+          "active",
+          "ready_to_close"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-061",
+    "name": "Trip belum berangkat sesuai rencana",
+    "category": "Trip & assignment",
+    "source_model": "fleetone.trip",
+    "priority": "P1",
+    "profile": "TRIP",
+    "owner_role": "Dispatcher",
+    "trigger_note": "Planned start lewat toleransi tetapi belum checkout/berangkat",
+    "resolution_note": "Checkout tercatat atau penjadwalan/pembatalan resmi",
+    "approved_fields": "planned_start,actual_start,operational_phase,state",
+    "spec": {
+      "kind": "stale",
+      "anchor": "planned_start",
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "draft",
+          "planned"
+        ]
+      },
+      "default_sla": 0.5,
+      "vehicle_path": "vehicle_id"
+    }
+  },
+  {
+    "code": "FO-RMD-062",
+    "name": "Trip belum kembali/check-in",
+    "category": "Trip & assignment",
+    "source_model": "fleetone.trip",
+    "priority": "P1",
+    "profile": "TRIP",
+    "owner_role": "Dispatcher/Security",
+    "trigger_note": "Planned end lewat toleransi pada unit keluar/belum check-in",
+    "resolution_note": "Check-in valid dengan meter; atau eskalasi penanganan insiden",
+    "approved_fields": "planned_end,operational_phase,checkin_checkpoint_id,is_overdue",
+    "spec": {
+      "kind": "stale",
+      "anchor": "planned_end",
+      "where": {
+        "all": [
+          {
+            "field": "state",
+            "op": "=",
+            "value": "en_route"
+          },
+          {
+            "field": "checkin_checkpoint_id",
+            "op": "truth",
+            "value": false
+          }
+        ]
+      },
+      "default_sla": 0.5,
+      "vehicle_path": "vehicle_id"
+    }
+  },
+  {
+    "code": "FO-RMD-063",
+    "name": "Check-out belum dilanjutkan In Transit",
+    "category": "Trip & assignment",
+    "source_model": "fleetone.trip",
+    "priority": "P2",
+    "profile": "TRIP",
+    "owner_role": "Security/Dispatcher",
+    "trigger_note": "Checked Out terlalu lama tanpa tahap In Transit; pakai waktu checkpoint",
+    "resolution_note": "Tahap/proses perjalanan dilanjutkan atau koreksi resmi",
+    "approved_fields": "checkout_checkpoint_id,operational_phase,transit_started_at",
+    "spec": {
+      "kind": "stale",
+      "anchor": "checkout_checkpoint_id.checkpoint_datetime",
+      "where": {
+        "field": "operational_phase",
+        "op": "=",
+        "value": "checked_out"
+      },
+      "default_sla": 0.5,
+      "vehicle_path": "vehicle_id"
+    }
+  },
+  {
+    "code": "FO-RMD-064",
+    "name": "Sudah check-in tetapi belum Completed",
+    "category": "Trip & assignment",
+    "source_model": "fleetone.trip",
+    "priority": "P2",
+    "profile": "TRIP",
+    "owner_role": "Trip Manager",
+    "trigger_note": "Checked In melewati SLA review finalisasi",
+    "resolution_note": "Review dan Complete oleh role berwenang",
+    "approved_fields": "checkin_checkpoint_id,operational_phase,finalized_at",
+    "spec": {
+      "kind": "stale",
+      "anchor": "checkin_checkpoint_id.checkpoint_datetime",
+      "where": {
+        "field": "operational_phase",
+        "op": "=",
+        "value": "checked_in"
+      },
+      "default_sla": 2,
+      "vehicle_path": "vehicle_id"
+    }
+  },
+  {
+    "code": "FO-RMD-065",
+    "name": "Tiba/berangkat stop terlambat",
+    "category": "Trip & assignment",
+    "source_model": "fleetone.trip.stop",
+    "priority": "P1",
+    "profile": "TRIP",
+    "owner_role": "Dispatcher",
+    "trigger_note": "Jadwal stop terlewati dan aktual belum lengkap",
+    "resolution_note": "Stop diperbarui dengan kejadian sebenarnya",
+    "approved_fields": "planned_arrival,planned_departure,actual_arrival,actual_departure,state",
+    "spec": {
+      "kind": "trip_stop"
+    }
+  },
+  {
+    "code": "FO-RMD-066",
+    "name": "Bukti delivery/manifest belum lengkap",
+    "category": "Trip & assignment",
+    "source_model": "fleetone.trip",
+    "priority": "P2",
+    "profile": "TRIP",
+    "owner_role": "Dispatcher/Admin",
+    "trigger_note": "Trip mendekati selesai tetapi manifest belum lengkap",
+    "resolution_note": "Evidence delivery diverifikasi melalui owner",
+    "approved_fields": "manifest_completion_percent,delivered_manifest_count,planned_end,state",
+    "spec": {
+      "kind": "condition",
+      "where": {
+        "all": [
+          {
+            "field": "state",
+            "op": "in",
+            "value": [
+              "en_route",
+              "completed"
+            ]
+          },
+          {
+            "field": "manifest_completion_percent",
+            "op": "<",
+            "value": 100
+          },
+          {
+            "field": "planned_end",
+            "op": "truth",
+            "value": true
+          }
+        ]
+      },
+      "hold_until": "planned_end",
+      "vehicle_path": "vehicle_id"
+    }
+  },
+  {
+    "code": "FO-RMD-067",
+    "name": "Inspeksi pre/post-trip belum lengkap",
+    "category": "Trip & assignment",
+    "source_model": "fleetone.trip",
+    "priority": "P1",
+    "profile": "EXCEPTION",
+    "owner_role": "Security/Workshop",
+    "trigger_note": "Persyaratan inspeksi belum dipenuhi atau hasil gagal",
+    "resolution_note": "Inspeksi dan temuan keselamatan ditangani",
+    "approved_fields": "require_pretrip_inspection,require_posttrip_inspection,failed_inspection_count,state",
+    "spec": {
+      "kind": "trip_inspection"
+    }
+  },
+  {
+    "code": "FO-RMD-068",
+    "name": "Biaya perjalanan menunggu persetujuan",
+    "category": "Trip & assignment",
+    "source_model": "fleetone.trip.expense",
+    "priority": "P2",
+    "profile": "FINANCE",
+    "owner_role": "Trip Manager/Finance",
+    "trigger_note": "Expense pending melewati SLA dan Trip telah pulang",
+    "resolution_note": "Disetujui/ditolak sesuai bukti; bukan otomatis dibayar",
+    "approved_fields": "expense_date,state,amount",
+    "spec": {
+      "kind": "stale",
+      "anchor": "expense_date",
+      "where": {
+        "field": "state",
+        "op": "=",
+        "value": "draft"
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-069",
+    "name": "Assignment melewati SLA",
+    "category": "Trip & assignment",
+    "source_model": "fleetone.assignment",
+    "priority": "P1",
+    "profile": "TRIP",
+    "owner_role": "Assignment Manager",
+    "trigger_note": "Penugasan terbuka melewati deadline",
+    "resolution_note": "Penugasan diselesaikan/dijadwalkan resmi",
+    "approved_fields": "sla_deadline,is_overdue,state,responsible_user_id",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "sla_deadline"
+      ],
+      "where": {
+        "field": "state",
+        "op": "not in",
+        "value": [
+          "done",
+          "cancelled"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-070",
+    "name": "Driver/unit tidak layak untuk rencana Trip",
+    "category": "Trip & assignment",
+    "source_model": "fleetone.trip",
+    "priority": "P1",
+    "profile": "EXCEPTION",
+    "owner_role": "Dispatcher/Compliance",
+    "trigger_note": "Menjelang berangkat ditemukan lifecycle/kelayakan driver/dokumen bermasalah",
+    "resolution_note": "Persyaratan sumber terpenuhi; alert bukan pengganti backend validation",
+    "approved_fields": "planned_start,vehicle_id,driver_id,state",
+    "spec": {
+      "kind": "trip_readiness"
+    }
+  },
+  {
+    "code": "FO-RMD-071",
+    "name": "Perpanjangan polis asuransi",
+    "category": "Asuransi & kontrak",
+    "source_model": "fleetone.insurance.policy",
+    "priority": "P1",
+    "profile": "LEGAL",
+    "owner_role": "Insurance Admin",
+    "trigger_note": "Polis aktif masuk tanggal pemberitahuan/berakhir",
+    "resolution_note": "Renewal sah dan coverage efektif terverifikasi",
+    "approved_fields": "date_end,renewal_notice_date,state",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "date_end",
+        "renewal_notice_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "active",
+          "suspended",
+          "expired"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-072",
+    "name": "Coverage khusus berakhir lebih awal",
+    "category": "Asuransi & kontrak",
+    "source_model": "fleetone.insurance.policy.coverage",
+    "priority": "P1",
+    "profile": "LEGAL",
+    "owner_role": "Insurance Admin",
+    "trigger_note": "Coverage penting mempunyai expiry berbeda dari header polis",
+    "resolution_note": "Coverage pengganti berlaku atau risiko operasi ditangani",
+    "approved_fields": "expiry_date,effective_date,active",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "expiry_date"
+      ],
+      "where": {
+        "field": "active",
+        "op": "truth",
+        "value": true
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-073",
+    "name": "Pembayaran premi asuransi",
+    "category": "Asuransi & kontrak",
+    "source_model": "fleetone.insurance.premium",
+    "priority": "P1",
+    "profile": "FINANCE",
+    "owner_role": "Finance AP",
+    "trigger_note": "Premi belum paid mendekati due_date",
+    "resolution_note": "Bukti pembayaran dan status paid sumber diverifikasi",
+    "approved_fields": "due_date,paid,paid_date,amount",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "due_date"
+      ],
+      "where": {
+        "field": "paid",
+        "op": "truth",
+        "value": false
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-074",
+    "name": "Klaim asuransi tidak bergerak",
+    "category": "Asuransi & kontrak",
+    "source_model": "fleetone.insurance.claim",
+    "priority": "P2",
+    "profile": "STALE",
+    "owner_role": "Insurance Admin",
+    "trigger_note": "Klaim terbuka tanpa kemajuan melewati SLA per tahap",
+    "resolution_note": "Survey/approval/settlement bergerak sesuai kasus",
+    "approved_fields": "reported_datetime,survey_datetime,paid_datetime,state,outstanding_amount",
+    "spec": {
+      "kind": "stale",
+      "anchor": "write_date",
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "submitted",
+          "survey",
+          "approved"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-075",
+    "name": "Perpanjangan kontrak operasional/sewa",
+    "category": "Asuransi & kontrak",
+    "source_model": "fleetone.contract",
+    "priority": "P1",
+    "profile": "LEGAL",
+    "owner_role": "Contract Admin",
+    "trigger_note": "Kontrak aktif masuk notice/renewal/expiry yang relevan",
+    "resolution_note": "Renewal/penutupan sah, coverage dan operasi ditangani",
+    "approved_fields": "date_end,notice_date,renewal_date,state",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "date_end",
+        "notice_date",
+        "renewal_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "active",
+          "on_hold",
+          "expired"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-076",
+    "name": "Perpanjangan kontrak vendor",
+    "category": "Asuransi & kontrak",
+    "source_model": "fleetone.vendor.contract",
+    "priority": "P2",
+    "profile": "LEGAL",
+    "owner_role": "Purchasing/Contract Admin",
+    "trigger_note": "Kontrak vendor akan berakhir",
+    "resolution_note": "Perpanjangan/penggantian vendor disetujui",
+    "approved_fields": "date_end,renewal_date,state",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "date_end",
+        "renewal_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "active",
+          "suspended",
+          "expired"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-077",
+    "name": "Kontrak Fleet bawaan Odoo kedaluwarsa",
+    "category": "Asuransi & kontrak",
+    "source_model": "fleet.vehicle.log.contract",
+    "priority": "P2",
+    "profile": "LEGAL",
+    "owner_role": "Fleet Manager",
+    "trigger_note": "Tanggal expiry native contract; harus memilih satu pengirim reminder dengan cron bawaan",
+    "resolution_note": "Perpanjangan/penutupan di native contract tervalidasi",
+    "approved_fields": "expiration_date,user_id,state",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "expiration_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "not in",
+        "value": [
+          "closed",
+          "cancelled"
+        ]
+      },
+      "native_review": true
+    }
+  },
+  {
+    "code": "FO-RMD-078",
+    "name": "Denda pelanggaran belum dibayar",
+    "category": "Asuransi & kontrak",
+    "source_model": "fleetone.driver.violation",
+    "priority": "P1",
+    "profile": "FINANCE",
+    "owner_role": "Driver Admin/Finance",
+    "trigger_note": "Saldo denda masih positif saat mendekati jatuh tempo",
+    "resolution_note": "Settlement sumber sah menurunkan saldo; acknowledge tidak berarti lunas",
+    "approved_fields": "fine_due_date,balance_amount,state",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "fine_due_date"
+      ],
+      "where": {
+        "field": "balance_amount",
+        "op": ">",
+        "value": 0
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-079",
+    "name": "Batas pengajuan banding pelanggaran",
+    "category": "Asuransi & kontrak",
+    "source_model": "fleetone.driver.violation",
+    "priority": "P1",
+    "profile": "FINANCE",
+    "owner_role": "Driver Admin/Legal",
+    "trigger_note": "Batas banding segera berakhir pada kasus yang relevan",
+    "resolution_note": "Banding/keputusan tidak banding tercatat sah",
+    "approved_fields": "appeal_deadline,is_appeal_window_open,state",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "appeal_deadline"
+      ],
+      "where": {
+        "field": "is_appeal_window_open",
+        "op": "truth",
+        "value": true
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-080",
+    "name": "Stok parts/filter/oli di bawah minimum",
+    "category": "Inventory & purchase",
+    "source_model": "fleetone.inventory.master",
+    "priority": "P1",
+    "profile": "STOCK",
+    "owner_role": "Warehouse/Purchasing",
+    "trigger_note": "Available quantity di bawah low_level; per part dan lokasi",
+    "resolution_note": "Stok tersedia pulih; PO dibuat saja belum berarti stok tersedia",
+    "approved_fields": "available_quantity,low_level,high_level,is_low_stock,suggested_order_qty",
+    "spec": {
+      "kind": "condition",
+      "where": {
+        "field": "is_low_stock",
+        "op": "truth",
+        "value": true
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-081",
+    "name": "Stok tangki BBM rendah/kritis",
+    "category": "Inventory & purchase",
+    "source_model": "fleetone.fuel.tank",
+    "priority": "P1",
+    "profile": "STOCK",
+    "owner_role": "Fuel Admin/Purchasing",
+    "trigger_note": "Level melewati reorder atau critical",
+    "resolution_note": "Penerimaan BBM sah memulihkan level",
+    "approved_fields": "quantity_on_hand,reorder_level,critical_level,level_status",
+    "spec": {
+      "kind": "status",
+      "status_field": "level_status",
+      "levels": {
+        "low": 2,
+        "critical": 4
+      },
+      "where": {
+        "field": "state",
+        "op": "=",
+        "value": "active"
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-082",
+    "name": "Pengadaan menunggu persetujuan terlalu lama",
+    "category": "Inventory & purchase",
+    "source_model": "purchase.order",
+    "priority": "P2",
+    "profile": "STALE",
+    "owner_role": "Purchasing Manager",
+    "trigger_note": "Native RFQ/PO dalam tahap menunggu melewati SLA; field native diverifikasi saat integrasi",
+    "resolution_note": "Persetujuan/penolakan dilakukan melalui owner",
+    "approved_fields": "state,date_order",
+    "spec": {
+      "kind": "stale",
+      "anchor": "date_order",
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "draft",
+          "sent",
+          "to approve"
+        ]
+      },
+      "native_review": true
+    }
+  },
+  {
+    "code": "FO-RMD-083",
+    "name": "Parts/oli/ban pesanan belum diterima",
+    "category": "Inventory & purchase",
+    "source_model": "purchase.order.line",
+    "priority": "P1",
+    "profile": "PURCHASE",
+    "owner_role": "Purchasing/Warehouse",
+    "trigger_note": "Tanggal penerimaan lewat dan sisa qty positif; jangan pakai qty ordered saja",
+    "resolution_note": "Receipt benar atau penutupan remaining resmi",
+    "approved_fields": "date_planned,product_qty,qty_received,fleetone_remaining_qty",
+    "spec": {
+      "kind": "purchase_receipt",
+      "native_review": true
+    }
+  },
+  {
+    "code": "FO-RMD-084",
+    "name": "Transfer gudang belum selesai",
+    "category": "Inventory & purchase",
+    "source_model": "fleetone.inventory.transfer",
+    "priority": "P2",
+    "profile": "STALE",
+    "owner_role": "Warehouse",
+    "trigger_note": "Transfer terbuka melewati SLA, gunakan create_date/write_date sebagai proksi bila perlu",
+    "resolution_note": "Transfer posted/dibatalkan dengan bukti",
+    "approved_fields": "state",
+    "spec": {
+      "kind": "stale",
+      "anchor": "create_date",
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "draft",
+          "ready",
+          "waiting_stock"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-085",
+    "name": "Barang supplies belum dituntaskan",
+    "category": "Inventory & purchase",
+    "source_model": "fleetone.supplies.tx",
+    "priority": "P2",
+    "profile": "STALE",
+    "owner_role": "Warehouse/Admin",
+    "trigger_note": "Transaksi supplies tertahan melewati SLA; bedakan dari alat yang wajib kembali",
+    "resolution_note": "Posting/void sah; jangan mengarang kewajiban return untuk barang habis pakai",
+    "approved_fields": "state",
+    "spec": {
+      "kind": "stale",
+      "anchor": "create_date",
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "draft",
+          "ready",
+          "waiting_stock"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-086",
+    "name": "Harga/biaya pembelian perlu review",
+    "category": "Inventory & purchase",
+    "source_model": "fleetone.inventory.master",
+    "priority": "P2",
+    "profile": "EXCEPTION",
+    "owner_role": "Purchasing/Finance",
+    "trigger_note": "Deviasi harga melewati ambang terhadap baseline yang dipilih dan terdokumentasi",
+    "resolution_note": "Review atau koreksi biaya oleh owner selesai",
+    "approved_fields": "unit_cost,average_cost,preferred_vendor_id",
+    "spec": {
+      "kind": "price_variance"
+    }
+  },
+  {
+    "code": "FO-RMD-087",
+    "name": "Kalibrasi alat jatuh tempo",
+    "category": "Tools & inventaris alat",
+    "source_model": "fleetone.tool.inventory",
+    "priority": "P1",
+    "profile": "INSPECTION",
+    "owner_role": "Tool Custodian/QA",
+    "trigger_note": "Alat yang membutuhkan kalibrasi mendekati due",
+    "resolution_note": "Kalibrasi valid tercatat, tanggal berikutnya diperbarui",
+    "approved_fields": "calibration_due_date,is_overdue_calibration,state",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "calibration_due_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "not in",
+        "value": [
+          "lost",
+          "retired"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-088",
+    "name": "Maintenance alat jatuh tempo",
+    "category": "Tools & inventaris alat",
+    "source_model": "fleetone.tool.inventory",
+    "priority": "P2",
+    "profile": "PM",
+    "owner_role": "Tool Custodian",
+    "trigger_note": "Maintenance alat mencapai due",
+    "resolution_note": "Maintenance sah dan next due diperbarui",
+    "approved_fields": "maintenance_due_date,is_overdue_maintenance",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "maintenance_due_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "not in",
+        "value": [
+          "lost",
+          "retired"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-089",
+    "name": "Inspeksi alat berikutnya",
+    "category": "Tools & inventaris alat",
+    "source_model": "fleetone.tool.inventory",
+    "priority": "P2",
+    "profile": "INSPECTION",
+    "owner_role": "Tool Custodian",
+    "trigger_note": "Tanggal inspeksi berikutnya mendekat",
+    "resolution_note": "Inspeksi terverifikasi selesai",
+    "approved_fields": "next_inspection_date,last_inspection_date",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "next_inspection_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "not in",
+        "value": [
+          "lost",
+          "retired"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-090",
+    "name": "Alat pinjaman belum dikembalikan",
+    "category": "Tools & inventaris alat",
+    "source_model": "fleetone.tool.assignment.line",
+    "priority": "P1",
+    "profile": "RETURN",
+    "owner_role": "Tool Custodian/Peminjam",
+    "trigger_note": "Alat issued belum kembali melewati expected return",
+    "resolution_note": "Return/penanganan missing sah pada owner",
+    "approved_fields": "expected_return_datetime,return_datetime,state,is_overdue",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "expected_return_datetime"
+      ],
+      "where": {
+        "all": [
+          {
+            "field": "state",
+            "op": "in",
+            "value": [
+              "issued",
+              "missing"
+            ]
+          },
+          {
+            "field": "return_datetime",
+            "op": "truth",
+            "value": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-091",
+    "name": "Masa berlaku tool kit",
+    "category": "Tools & inventaris alat",
+    "source_model": "fleetone.tool.kit",
+    "priority": "P2",
+    "profile": "INSPECTION",
+    "owner_role": "Tool Custodian",
+    "trigger_note": "Kit segera habis masa berlaku atau tidak ready untuk penugasan",
+    "resolution_note": "Kit diperbarui dan readiness valid",
+    "approved_fields": "expiration_date,kit_readiness_state,state",
+    "spec": {
+      "kind": "kit_readiness",
+      "dates": [
+        "expiration_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "=",
+        "value": "active"
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-092",
+    "name": "Garansi alat akan habis",
+    "category": "Tools & inventaris alat",
+    "source_model": "fleetone.tool.inventory",
+    "priority": "P2",
+    "profile": "WARRANTY",
+    "owner_role": "Tool Custodian/Warranty Admin",
+    "trigger_note": "Garansi alat masuk window review",
+    "resolution_note": "Review perpanjangan/klaim selesai",
+    "approved_fields": "warranty_expiry_date,is_warranty_expired",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "warranty_expiry_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "!=",
+        "value": "retired"
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-093",
+    "name": "Task compliance jatuh tempo",
+    "category": "Compliance & people",
+    "source_model": "fleetone.compliance.task",
+    "priority": "P1",
+    "profile": "FOLLOWUP",
+    "owner_role": "Assigned Compliance Officer",
+    "trigger_note": "Task belum selesai saat due/review mendekat",
+    "resolution_note": "Evidence dan review owner valid",
+    "approved_fields": "due_date,next_review_date,state,attention_state",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "due_date",
+        "next_review_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "not in",
+        "value": [
+          "compliant",
+          "waived",
+          "closed"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-094",
+    "name": "Temuan audit/CAPA lewat deadline",
+    "category": "Compliance & people",
+    "source_model": "fleetone.compliance.violation",
+    "priority": "P1",
+    "profile": "FOLLOWUP",
+    "owner_role": "Owner Temuan/Compliance",
+    "trigger_note": "Corrective action belum selesai pada due",
+    "resolution_note": "Tindakan dan verifikasi penyelesaian tercatat",
+    "approved_fields": "due_date,state,severity,owner_user_id",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "due_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "not in",
+        "value": [
+          "closed",
+          "waived"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-095",
+    "name": "Jadwal audit belum dijalankan",
+    "category": "Compliance & people",
+    "source_model": "fleetone.compliance.audit",
+    "priority": "P2",
+    "profile": "REVIEW",
+    "owner_role": "Lead Auditor",
+    "trigger_note": "Tanggal audit mendekat/terlewat tanpa mulai",
+    "resolution_note": "Audit dilaksanakan atau perubahan jadwal disetujui",
+    "approved_fields": "planned_date,actual_start,state",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "planned_date"
+      ],
+      "where": {
+        "all": [
+          {
+            "field": "state",
+            "op": "=",
+            "value": "planned"
+          },
+          {
+            "field": "actual_start",
+            "op": "truth",
+            "value": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-096",
+    "name": "Sertifikat kepatuhan berakhir",
+    "category": "Compliance & people",
+    "source_model": "fleetone.compliance.certification",
+    "priority": "P1",
+    "profile": "LEGAL",
+    "owner_role": "Compliance",
+    "trigger_note": "Sertifikat yang relevan mendekati batas",
+    "resolution_note": "Renewal/verifikasi sertifikat sah selesai",
+    "approved_fields": "date_end,state,days_to_expire",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "date_end"
+      ],
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "issued",
+          "suspended",
+          "expired"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-097",
+    "name": "Insiden belum ditangani/ditutup",
+    "category": "Compliance & people",
+    "source_model": "fleetone.compliance.incident",
+    "priority": "P1",
+    "profile": "EXCEPTION",
+    "owner_role": "Safety/Compliance",
+    "trigger_note": "Insiden terbuka melewati SLA respons/penanganan",
+    "resolution_note": "Tindakan korektif dan penutupan terverifikasi",
+    "approved_fields": "incident_datetime,state,severity,owner_user_id",
+    "spec": {
+      "kind": "stale",
+      "anchor": "incident_datetime",
+      "where": {
+        "field": "state",
+        "op": "!=",
+        "value": "closed"
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-098",
+    "name": "Periode payroll menunggu validasi/penutupan",
+    "category": "Compliance & people",
+    "source_model": "fleetone.payroll.period",
+    "priority": "P2",
+    "profile": "FINANCE",
+    "owner_role": "Payroll Admin",
+    "trigger_note": "Akhir periode terlewati dan validasi belum selesai",
+    "resolution_note": "Period validated/closed sesuai owner; bukan bukti gaji dibayar",
+    "approved_fields": "date_end,state,responsible_user_id",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "date_end"
+      ],
+      "where": {
+        "field": "state",
+        "op": "=",
+        "value": "draft"
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-099",
+    "name": "Jam kerja/time line belum lengkap",
+    "category": "Compliance & people",
+    "source_model": "fleetone.payroll.period",
+    "priority": "P2",
+    "profile": "QUALITY",
+    "owner_role": "Payroll/Workshop",
+    "trigger_note": "Ada jam belum teralokasi menjelang tutup periode",
+    "resolution_note": "Data waktu direkonsiliasi dengan sumber",
+    "approved_fields": "unaccounted_hours,line_count,state",
+    "spec": {
+      "kind": "condition",
+      "where": {
+        "all": [
+          {
+            "field": "state",
+            "op": "=",
+            "value": "draft"
+          },
+          {
+            "field": "unaccounted_hours",
+            "op": ">",
+            "value": 0
+          }
+        ]
+      },
+      "hold_until": "date_end"
+    }
+  },
+  {
+    "code": "FO-RMD-100",
+    "name": "Meter kendaraan lama tidak diperbarui",
+    "category": "Data quality & sistem",
+    "source_model": "fleetone.vehicle.meter",
+    "priority": "P1",
+    "profile": "QUALITY",
+    "owner_role": "Fleet Admin/Dispatcher",
+    "trigger_note": "Meter primer unit operasional stale; jangan menganggap PM normal dari meter lama",
+    "resolution_note": "Pembacaan baru valid ter-post",
+    "approved_fields": "current_date,state,is_primary",
+    "spec": {
+      "kind": "stale",
+      "anchor": "current_date",
+      "where": {
+        "all": [
+          {
+            "field": "state",
+            "op": "=",
+            "value": "active"
+          },
+          {
+            "field": "is_primary",
+            "op": "truth",
+            "value": true
+          }
+        ]
+      },
+      "fallback": "create_date",
+      "vehicle_path": "vehicle_id",
+      "operational_only": true
+    }
+  },
+  {
+    "code": "FO-RMD-101",
+    "name": "Pembacaan meter anomali",
+    "category": "Data quality & sistem",
+    "source_model": "fleetone.vehicle.meter.line",
+    "priority": "P1",
+    "profile": "EXCEPTION",
+    "owner_role": "Fleet Admin",
+    "trigger_note": "Owner menandai lonjakan/backdate/ketidaksesuaian yang perlu review",
+    "resolution_note": "Reading dikoreksi/ditolak/diverifikasi melalui owner",
+    "approved_fields": "validation_state,validation_note,delta,effective_delta,state",
+    "spec": {
+      "kind": "condition",
+      "where": {
+        "field": "validation_state",
+        "op": "in",
+        "value": [
+          "warning",
+          "error"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-102",
+    "name": "GPS/tracker offline",
+    "category": "Data quality & sistem",
+    "source_model": "fleetone.vehicle.tracker.device",
+    "priority": "P1",
+    "profile": "TRACKER",
+    "owner_role": "Dispatcher/IT",
+    "trigger_note": "Device terpasang pada unit aktif kehilangan ping lebih dari toleransi",
+    "resolution_note": "Ping sehat kembali atau insiden device ditangani",
+    "approved_fields": "last_ping_datetime,state,current_vehicle_id",
+    "spec": {
+      "kind": "stale",
+      "anchor": "last_ping_datetime",
+      "where": {
+        "all": [
+          {
+            "field": "state",
+            "op": "=",
+            "value": "installed"
+          },
+          {
+            "field": "current_vehicle_id",
+            "op": "truth",
+            "value": true
+          }
+        ]
+      },
+      "fallback": "create_date",
+      "default_sla": 1,
+      "vehicle_path": "current_vehicle_id",
+      "operational_only": true
+    }
+  },
+  {
+    "code": "FO-RMD-103",
+    "name": "Garansi perangkat tracker berakhir",
+    "category": "Data quality & sistem",
+    "source_model": "fleetone.vehicle.tracker.device",
+    "priority": "P2",
+    "profile": "WARRANTY",
+    "owner_role": "IT/Warranty Admin",
+    "trigger_note": "Warranty perangkat mendekati batas",
+    "resolution_note": "Review/klaim/perpanjangan tercatat",
+    "approved_fields": "warranty_end_date,responsible_id",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "warranty_end_date"
+      ],
+      "where": {
+        "field": "state",
+        "op": "!=",
+        "value": "retired"
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-104",
+    "name": "Integrasi gagal/retry menumpuk",
+    "category": "Data quality & sistem",
+    "source_model": "fleetone.integration.event",
+    "priority": "P1",
+    "profile": "SYSTEM",
+    "owner_role": "IT Integration",
+    "trigger_note": "Event gagal/retry melewati batas atau tertahan",
+    "resolution_note": "Event diproses/ditutup oleh owner dengan bukti",
+    "approved_fields": "state,next_retry_at,attempt_count,error_message",
+    "spec": {
+      "kind": "condition",
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "error",
+          "failed",
+          "retry",
+          "dead_letter"
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-105",
+    "name": "Sinkronisasi mobile tertunda",
+    "category": "Data quality & sistem",
+    "source_model": "fleetone.mobile.sync",
+    "priority": "P1",
+    "profile": "SYSTEM",
+    "owner_role": "IT/Mobile Admin",
+    "trigger_note": "Antrian sync tertahan melewati SLA, berisiko meter/Trip belum masuk",
+    "resolution_note": "Sync sukses atau konflik diselesaikan",
+    "approved_fields": "state,queued_at,next_retry_at,attempt_count",
+    "spec": {
+      "kind": "stale",
+      "anchor": "queued_at",
+      "where": {
+        "field": "state",
+        "op": "in",
+        "value": [
+          "queued",
+          "retry",
+          "dead_letter"
+        ]
+      },
+      "default_sla": 1
+    }
+  },
+  {
+    "code": "FO-RMD-106",
+    "name": "Laporan terjadwal gagal/terlambat",
+    "category": "Data quality & sistem",
+    "source_model": "fleetone.reporting.schedule",
+    "priority": "P2",
+    "profile": "SYSTEM",
+    "owner_role": "Reporting Admin",
+    "trigger_note": "Jadwal aktif tidak menghasilkan run sukses sesuai deadline",
+    "resolution_note": "Run sukses/penanganan kegagalan tercatat",
+    "approved_fields": "next_run_date,last_run_at,state",
+    "spec": {
+      "kind": "stale",
+      "anchor": "next_run_date",
+      "where": {
+        "field": "state",
+        "op": "=",
+        "value": "active"
+      },
+      "default_sla": 24
+    }
+  },
+  {
+    "code": "FO-RMD-107",
+    "name": "Rule reminder gagal atau tidak berjalan",
+    "category": "Data quality & sistem",
+    "source_model": "fleetone.alert.rule",
+    "priority": "P1",
+    "profile": "SYSTEM",
+    "owner_role": "IT/Alert Supervisor",
+    "trigger_note": "Engine FleetOne lama error/stale; sertakan kesehatan bridge AlertOne ketika tersedia",
+    "resolution_note": "Evaluasi berhasil kembali; bukan sekadar delivery berhasil",
+    "approved_fields": "last_run_at,last_run_state,last_run_message",
+    "spec": {
+      "kind": "legacy_health",
+      "where": {
+        "field": "last_run_state",
+        "op": "=",
+        "value": "error"
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-108",
+    "name": "Anomali billing/meter tracker history",
+    "category": "Data quality & sistem",
+    "source_model": "fleetone.tracker.history",
+    "priority": "P2",
+    "profile": "EXCEPTION",
+    "owner_role": "Fleet Admin/Contract Admin",
+    "trigger_note": "Adapter owner menyatakan variance billing, meter atau kontrak perlu review",
+    "resolution_note": "Rekonsiliasi melalui owner, bukan menandai invoice sudah dibayar",
+    "approved_fields": "alert_candidate_state,alert_candidate_note,meter_validation_state,contract_bridge_state",
+    "spec": {
+      "kind": "status",
+      "status_field": "alert_candidate_state",
+      "levels": {
+        "info": 1,
+        "warning": 2,
+        "critical": 4
+      },
+      "where": null
+    }
+  },
+  {
+    "code": "FO-RMD-109",
+    "name": "AlertOne/bridge/delivery tidak sehat",
+    "category": "Data quality & sistem",
+    "source_model": "alertone.alert.rule",
+    "priority": "P1",
+    "profile": "SYSTEM",
+    "owner_role": "IT/Alert Supervisor",
+    "trigger_note": "Monitor engine dan delivery; next_evaluation_at saja bukan bukti evaluasi berhasil",
+    "resolution_note": "Run/delivery kembali sehat dengan pencatatan monitoring bridge",
+    "approved_fields": "next_evaluation_at,evaluation_interval_minutes",
+    "spec": {
+      "kind": "system_health"
+    }
+  },
+  {
+    "code": "FO-RMD-110",
+    "name": "Cicilan loan/pembiayaan kendaraan",
+    "category": "Kebutuhan data tambahan",
+    "source_model": "BELUM_ADA",
+    "priority": "P1",
+    "profile": "FINANCE",
+    "owner_role": "Finance/Treasury",
+    "trigger_note": "Butuh schedule per angsuran dengan due_date, nominal, outstanding, lender dan status settlement",
+    "resolution_note": "Settlement nyata atau penjadwalan ulang sah; jangan membuat tanggal dari kontrak umum saja",
+    "approved_fields": "-",
+    "spec": {
+      "kind": "source_gap",
+      "gap": "Objek transaksi pemilik data belum tersedia pada source FleetOne; tidak membuat tanggal atau status pembayaran fiktif."
+    }
+  },
+  {
+    "code": "FO-RMD-111",
+    "name": "Tagihan vendor/lease yang belum dibayar",
+    "category": "Kebutuhan data tambahan",
+    "source_model": "account.move",
+    "priority": "P1",
+    "profile": "FINANCE",
+    "owner_role": "Finance AP",
+    "trigger_note": "Adapter accounting diperlukan; native model/field dan ACL belum diverifikasi dari snapshot FleetOne",
+    "resolution_note": "Rekonsiliasi pembayaran melunasi saldo, bukan input note",
+    "approved_fields": "invoice_date_due,amount_residual,payment_state",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "invoice_date_due"
+      ],
+      "where": {
+        "all": [
+          {
+            "field": "move_type",
+            "op": "=",
+            "value": "in_invoice"
+          },
+          {
+            "field": "state",
+            "op": "=",
+            "value": "posted"
+          },
+          {
+            "field": "amount_residual",
+            "op": ">",
+            "value": 0
+          }
+        ]
+      },
+      "optional_dependency": true
+    }
+  },
+  {
+    "code": "FO-RMD-112",
+    "name": "Piutang pelanggan mendekati jatuh tempo",
+    "category": "Kebutuhan data tambahan",
+    "source_model": "account.move",
+    "priority": "P2",
+    "profile": "FINANCE",
+    "owner_role": "Finance AR",
+    "trigger_note": "Butuh sumber invoice pelanggan dan status rekonsiliasi aktual",
+    "resolution_note": "Saldo terbuka lunas/penyesuaian sah",
+    "approved_fields": "invoice_date_due,amount_residual,payment_state",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "invoice_date_due"
+      ],
+      "where": {
+        "all": [
+          {
+            "field": "move_type",
+            "op": "=",
+            "value": "out_invoice"
+          },
+          {
+            "field": "state",
+            "op": "=",
+            "value": "posted"
+          },
+          {
+            "field": "amount_residual",
+            "op": ">",
+            "value": 0
+          }
+        ]
+      },
+      "optional_dependency": true
+    }
+  },
+  {
+    "code": "FO-RMD-113",
+    "name": "Tanggal pembayaran gaji",
+    "category": "Kebutuhan data tambahan",
+    "source_model": "BELUM_ADA",
+    "priority": "P1",
+    "profile": "FINANCE",
+    "owner_role": "Payroll/Finance",
+    "trigger_note": "Payroll period FleetOne menyimpan waktu/biaya, belum payment schedule tanggal transfer bank",
+    "resolution_note": "Bukti payroll payment aktual dan rekonsiliasi",
+    "approved_fields": "-",
+    "spec": {
+      "kind": "source_gap",
+      "gap": "Objek transaksi pemilik data belum tersedia pada source FleetOne; tidak membuat tanggal atau status pembayaran fiktif."
+    }
+  },
+  {
+    "code": "FO-RMD-114",
+    "name": "Expiry batch oli/coolant/parts",
+    "category": "Kebutuhan data tambahan",
+    "source_model": "stock.lot",
+    "priority": "P2",
+    "profile": "STOCK",
+    "owner_role": "Warehouse",
+    "trigger_note": "Butuh dukungan expiry lot dan penerimaan data batch; field bukan terverifikasi pada source ini",
+    "resolution_note": "Batch dipakai aman/diretur/dikeluarkan sesuai owner",
+    "approved_fields": "expiration_date",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "expiration_date"
+      ],
+      "where": null,
+      "optional_dependency": true
+    }
+  },
+  {
+    "code": "FO-RMD-115",
+    "name": "Tenggat klaim warranty/RMA vendor",
+    "category": "Kebutuhan data tambahan",
+    "source_model": "BELUM_ADA",
+    "priority": "P2",
+    "profile": "WARRANTY",
+    "owner_role": "Warranty Admin/Purchasing",
+    "trigger_note": "Warranty end ada, tetapi deadline pengajuan klaim/RMA yang berbeda butuh field/status tersendiri",
+    "resolution_note": "Klaim/RMA diajukan dan hasil tercatat",
+    "approved_fields": "-",
+    "spec": {
+      "kind": "source_gap",
+      "gap": "Objek transaksi pemilik data belum tersedia pada source FleetOne; tidak membuat tanggal atau status pembayaran fiktif."
+    }
+  },
+  {
+    "code": "FO-RMD-116",
+    "name": "Pajak/kewajiban fiskal perusahaan",
+    "category": "Kebutuhan data tambahan",
+    "source_model": "BELUM_ADA",
+    "priority": "P2",
+    "profile": "FINANCE",
+    "owner_role": "Finance Tax",
+    "trigger_note": "Kode pajak bukan kalender pembayaran; butuh objek kewajiban, periode, due dan settlement",
+    "resolution_note": "Pelaporan/pembayaran aktual tervalidasi",
+    "approved_fields": "-",
+    "spec": {
+      "kind": "source_gap",
+      "gap": "Objek transaksi pemilik data belum tersedia pada source FleetOne; tidak membuat tanggal atau status pembayaran fiktif."
+    }
+  },
+  {
+    "code": "FO-RMD-117",
+    "name": "Kewajiban inspeksi belum dilakukan",
+    "category": "Digital Inspections",
+    "source_model": "fleetone.inspection.task",
+    "priority": "P1",
+    "profile": "INSPECTION",
+    "owner_role": "Fleet / Inspection Supervisor",
+    "trigger_note": "Kewajiban inspeksi belum dilakukan",
+    "resolution_note": "Kondisi sumber diperbaiki melalui workflow pemilik data; acknowledge bukan penyelesaian.",
+    "approved_fields": "",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "due_at"
+      ],
+      "where": {
+        "field": "state",
+        "op": "=",
+        "value": "pending"
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-118",
+    "name": "Temuan inspeksi kritis / Safety Hold",
+    "category": "Digital Inspections",
+    "source_model": "fleetone.vehicle.tickler",
+    "priority": "P1",
+    "profile": "EXCEPTION",
+    "owner_role": "Fleet / Inspection Supervisor",
+    "trigger_note": "Temuan inspeksi kritis / Safety Hold",
+    "resolution_note": "Kondisi sumber diperbaiki melalui workflow pemilik data; acknowledge bukan penyelesaian.",
+    "approved_fields": "",
+    "spec": {
+      "kind": "condition",
+      "where": {
+        "all": [
+          {
+            "field": "di_finding",
+            "op": "truth",
+            "value": true
+          },
+          {
+            "field": "di_critical",
+            "op": "truth",
+            "value": true
+          },
+          {
+            "field": "di_status",
+            "op": "not in",
+            "value": [
+              "verified",
+              "not_required"
+            ]
+          }
+        ]
+      },
+      "condition_level": 4
+    }
+  },
+  {
+    "code": "FO-RMD-119",
+    "name": "Hasil perbaikan menunggu verifikasi inspeksi",
+    "category": "Digital Inspections",
+    "source_model": "fleetone.vehicle.tickler",
+    "priority": "P1",
+    "profile": "FOLLOWUP",
+    "owner_role": "Fleet / Inspection Supervisor",
+    "trigger_note": "Hasil perbaikan menunggu verifikasi inspeksi",
+    "resolution_note": "Kondisi sumber diperbaiki melalui workflow pemilik data; acknowledge bukan penyelesaian.",
+    "approved_fields": "",
+    "spec": {
+      "kind": "stale",
+      "anchor": "write_date",
+      "where": {
+        "all": [
+          {
+            "field": "di_finding",
+            "op": "truth",
+            "value": true
+          },
+          {
+            "field": "di_status",
+            "op": "=",
+            "value": "review"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-120",
+    "name": "Penundaan temuan inspeksi mencapai batas review",
+    "category": "Digital Inspections",
+    "source_model": "fleetone.vehicle.tickler",
+    "priority": "P1",
+    "profile": "FOLLOWUP",
+    "owner_role": "Fleet / Inspection Supervisor",
+    "trigger_note": "Penundaan temuan inspeksi mencapai batas review",
+    "resolution_note": "Kondisi sumber diperbaiki melalui workflow pemilik data; acknowledge bukan penyelesaian.",
+    "approved_fields": "",
+    "spec": {
+      "kind": "date",
+      "dates": [
+        "di_defer_until"
+      ],
+      "where": {
+        "all": [
+          {
+            "field": "di_finding",
+            "op": "truth",
+            "value": true
+          },
+          {
+            "field": "di_status",
+            "op": "=",
+            "value": "deferred"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-121",
+    "name": "Draft inspeksi belum diposting",
+    "category": "Digital Inspections",
+    "source_model": "fleetone.trip.inspection",
+    "priority": "P1",
+    "profile": "INSPECTION",
+    "owner_role": "Fleet / Inspection Supervisor",
+    "trigger_note": "Draft inspeksi belum diposting",
+    "resolution_note": "Kondisi sumber diperbaiki melalui workflow pemilik data; acknowledge bukan penyelesaian.",
+    "approved_fields": "",
+    "spec": {
+      "kind": "stale",
+      "anchor": "inspection_datetime",
+      "where": {
+        "field": "state",
+        "op": "=",
+        "value": "draft"
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-122",
+    "name": "Item inspeksi gagal tanpa tindak lanjut",
+    "category": "Digital Inspections",
+    "source_model": "fleetone.trip.inspection",
+    "priority": "P1",
+    "profile": "EXCEPTION",
+    "owner_role": "Fleet / Inspection Supervisor",
+    "trigger_note": "Item inspeksi gagal tanpa tindak lanjut",
+    "resolution_note": "Kondisi sumber diperbaiki melalui workflow pemilik data; acknowledge bukan penyelesaian.",
+    "approved_fields": "",
+    "spec": {
+      "kind": "inspection_followup"
+    }
+  },
+  {
+    "code": "FO-RMD-123",
+    "name": "Generator kewajiban inspeksi tertinggal",
+    "category": "Digital Inspections",
+    "source_model": "fleetone.inspection.plan",
+    "priority": "P1",
+    "profile": "SYSTEM",
+    "owner_role": "Fleet / Inspection Supervisor",
+    "trigger_note": "Generator kewajiban inspeksi tertinggal",
+    "resolution_note": "Kondisi sumber diperbaiki melalui workflow pemilik data; acknowledge bukan penyelesaian.",
+    "approved_fields": "",
+    "spec": {
+      "kind": "stale",
+      "anchor": "next_due",
+      "where": {
+        "field": "active",
+        "op": "truth",
+        "value": true
+      },
+      "default_sla": 2
+    }
+  },
+  {
+    "code": "FO-RMD-124",
+    "name": "Delivery AlertOne FleetOne gagal",
+    "category": "Kesehatan integrasi",
+    "source_model": "alertone.delivery",
+    "priority": "P1",
+    "profile": "SYSTEM",
+    "owner_role": "IT / Alert Supervisor",
+    "trigger_note": "Delivery AlertOne FleetOne gagal",
+    "resolution_note": "Run/delivery sehat kembali pada sumber; penutupan alert tidak memperbaiki engine.",
+    "approved_fields": "",
+    "spec": {
+      "kind": "delivery_health",
+      "company_path": "alert_id.company_id",
+      "where": {
+        "all": [
+          {
+            "field": "state",
+            "op": "=",
+            "value": "failed"
+          },
+          {
+            "field": "alert_id.source_application",
+            "op": "=",
+            "value": "FleetOne"
+          },
+          {
+            "field": "alert_id.rule_id.fleetone_bridge_binding_id.code",
+            "op": "not in",
+            "value": [
+              "FO-RMD-124",
+              "FO-RMD-125"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "code": "FO-RMD-125",
+    "name": "Evaluator bridge gagal / tidak berhasil berjalan",
+    "category": "Kesehatan integrasi",
+    "source_model": "fleetone.alertone.binding",
+    "priority": "P1",
+    "profile": "SYSTEM",
+    "owner_role": "IT / Alert Supervisor",
+    "trigger_note": "Evaluator bridge gagal / tidak berhasil berjalan",
+    "resolution_note": "Run/delivery sehat kembali pada sumber; penutupan alert tidak memperbaiki engine.",
+    "approved_fields": "",
+    "spec": {
+      "kind": "stale",
+      "anchor": "last_success_at",
+      "fallback": "activated_at",
+      "default_sla": 2,
+      "where": {
+        "all": [
+          {
+            "field": "state",
+            "op": "=",
+            "value": "active"
+          },
+          {
+            "field": "code",
+            "op": "not in",
+            "value": [
+              "FO-RMD-124",
+              "FO-RMD-125"
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

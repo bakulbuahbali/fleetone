@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError
@@ -229,6 +228,14 @@ class FleetOneVendorHistory(models.Model):
     # -------------------------------------------------------------------------
     # Constraints
     # -------------------------------------------------------------------------
+    @api.constrains("vendor_id", "company_id", "vehicle_id")
+    def _check_history_company(self):
+        for record in self:
+            if record.vendor_id.company_id != record.company_id:
+                raise ValidationError(_("Vendor history must belong to the vendor's company."))
+            if record.vehicle_id.company_id and record.vehicle_id.company_id != record.company_id:
+                raise ValidationError(_("Service history and Unit must belong to the same company."))
+
     @api.constrains("source_res_id")
     def _check_source_res_id(self):
         for rec in self:
@@ -272,7 +279,7 @@ class FleetOneVendorHistory(models.Model):
         if not vendor_rec or not vendor_rec.exists():
             raise ValidationError(_("Vendor is required to log history."))
 
-        company_rec = company if isinstance(company, models.BaseModel) else (self.env["res.company"].browse(company) if company else self.env.company)
+        company_rec = company if isinstance(company, models.BaseModel) else (self.env["res.company"].browse(company) if company else vendor_rec.company_id)
         vals = {
             "company_id": company_rec.id,
             "vendor_id": vendor_rec.id,

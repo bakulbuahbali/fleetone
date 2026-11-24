@@ -200,7 +200,7 @@ class FleetoneLicenseCertMixin(models.AbstractModel):
     )
 
     attachment_count = fields.Integer(
-        string="Attachment Count",
+        string='Linked Document Attachments',
         compute="_compute_attachment_metrics",
         readonly=True,
         help="Number of attachments linked directly to this record.",

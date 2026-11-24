@@ -8,23 +8,23 @@
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_open_tracker_unit" type="object" class="oe_stat_button"
                         icon="fa-map-marker" groups="fleetone_tracker.group_fleetone_tracker_user"
-                        invisible="not tracker_unit_id">
+                        invisible="not tracker_unit_id" title="Location">
                     <div class="o_stat_info">
                         <span class="o_stat_value"><field name="tracker_status"/></span>
                         <span class="o_stat_text">Tracker</span>
                     </div>
                 </button>
                 <button name="action_open_tracker_history" type="object" class="oe_stat_button"
-                        icon="fa-history" groups="fleetone_tracker.group_fleetone_tracker_user">
+                        icon="fa-history" groups="fleetone_tracker.group_fleetone_tracker_user" title="History">
                     <field name="tracker_history_count" widget="statinfo" string="Location History"/>
                 </button>
                 <button name="action_open_tracker_device_assignments" type="object" class="oe_stat_button"
-                        icon="fa-link" groups="fleetone_tracker.group_fleetone_tracker_user">
+                        icon="fa-link" groups="fleetone_tracker.group_fleetone_tracker_user" title="Link">
                     <field name="fleetone_tracker_device_assignment_count" widget="statinfo" string="Device History"/>
                 </button>
                 <button name="action_open_current_tracker_device" type="object" class="oe_stat_button"
                         icon="fa-crosshairs" groups="fleetone_tracker.group_fleetone_tracker_user"
-                        invisible="not fleetone_tracker_device_id">
+                        invisible="not fleetone_tracker_device_id" title="Crosshairs">
                     <div class="o_stat_info"><span class="o_stat_text">GPS Device</span></div>
                 </button>
             </xpath>
@@ -70,7 +70,7 @@
                             <field name="date_end"/>
                             <field name="reason"/>
                             <field name="is_active_assignment"/>
-                            <button name="action_open_device" type="object" string="Device" icon="fa-external-link"/>
+                            <button name="action_open_device" type="object" string="Device" icon="fa-external-link" title="Device"/>
                             <button name="action_remove" type="object" string="Remove"
                                     invisible="not is_active_assignment"
                                     groups="fleetone_tracker.group_fleetone_tracker_manager"/>

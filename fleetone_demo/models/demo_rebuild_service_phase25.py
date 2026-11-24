@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Phase25 executable deterministic Rebuild service."""
 from odoo import api, models, _
@@ -91,8 +89,20 @@ class FleetOneDemoRebuildService(models.AbstractModel):
 
     @api.model
     def _retained_rebuild_is_proven_safe(self, dataset):
-        # Quick must have zero retained evidence. Non-Quick profiles remain
-        # fail-closed unless a future exact owner/idempotency contract is proven.
-        return False
-
-
+        # Quick remains strict zero-retained. Enterprise retained rows are safe
+        # only when every one is the exact Demo-company owner sequence created by
+        # the bounded producer. Master-spine rows stay active and are adopted by
+        # the same shared Journey Engine; no broad identity adoption is allowed.
+        dataset.ensure_one()
+        if dataset.profile == "quick":
+            return False
+        rows = self.env["fleetone.demo.record"].search([
+            ("dataset_id", "=", dataset.id),
+            ("registry_state", "=", "retained"),
+        ])
+        for row in rows:
+            if row.ownership_type != "retained_immutable" or row.model_name != "ir.sequence":
+                return False
+            if not self.env["ir.sequence"].browse(row.record_id).exists():
+                return False
+        return True

@@ -43,4 +43,3 @@
     <field name="groups" eval="[(4, ref('group_fleetone_alerts_viewer'))]" />
   </record>
 </odoo>
-

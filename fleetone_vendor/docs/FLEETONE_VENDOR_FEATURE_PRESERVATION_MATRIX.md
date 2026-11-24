@@ -1,4 +1,3 @@
-
 # FleetOne Vendor — Feature Preservation Matrix
 
 | Original active capability | Corrected decision | Evidence |

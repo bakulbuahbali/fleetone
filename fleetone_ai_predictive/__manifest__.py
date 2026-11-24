@@ -2,7 +2,7 @@
     "name": "FleetOne AI Predictive",
     "summary": "Interpretable predictive maintenance, anomaly risk, forecasting, model governance, and explanation for FleetOne.",
     "description": "file:README.md",
-    "version": "19.0.2.0.3",
+    "version": "19.0.2.0.4",
     "category": "Operations/Fleet",
     "author": "FleetOne",
     "license": "LGPL-3",

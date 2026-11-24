@@ -108,4 +108,3 @@
         <field name="act_window_id" ref="action_fleetone_supplierinfo"/>
     </record>
 </odoo>
-

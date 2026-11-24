@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Small explicit helpers for FleetOne Mobile security and evidence boundaries."""
 
@@ -153,3 +154,4 @@ def verify_signed_token(env, token, expected_type=None):
 def expiry_datetime(seconds):
     from odoo import fields
     return fields.Datetime.now() + timedelta(seconds=int(seconds))
+

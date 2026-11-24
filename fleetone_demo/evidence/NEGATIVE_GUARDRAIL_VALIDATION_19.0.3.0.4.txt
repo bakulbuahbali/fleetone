@@ -1,5 +1,3 @@
-
-
 FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
 VERSION: 19.0.3.0.4
 LEGACY_NEGATIVE_FAILURE_CLASSES: 172/172 PASS
@@ -56,5 +54,3 @@ fo_neg_slice_66_77.out: PASS
 fo_neg_slice_77_88.out: PASS
 fo_neg_slice_88_99.out: PASS
 fo_neg_slice_99_110.out: PASS
-
-

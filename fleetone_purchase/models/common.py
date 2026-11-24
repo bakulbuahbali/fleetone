@@ -48,4 +48,3 @@ class FleetOnePurchaseAccessMixin(models.AbstractModel):
 
     def _require_record_company_access(self, company):
         return require_company_access(self.env, company)
-

@@ -49,4 +49,3 @@ Any future source-proven runtime failure allows at most **two bounded correction
 
 ## HARD GATE 15 — ENTERPRISE COMPLETENESS MATRIX
 `FLEETONE_INSURANCE_ENTERPRISE_COMPLETENESS_MATRIX.md` separates source completeness from install/upgrade/runtime acceptance. Source/static PASS is never a MOVE_READY or production-runtime claim.
-

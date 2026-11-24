@@ -3,7 +3,7 @@
     "name": "FleetOne - Cost Management",
     "summary": "Enterprise cost classification, Fleet cost control, and monthly cost analytics.",
     "description": "file:README.md",
-    "version": "19.0.2.0.2",
+    "version": "19.0.2.1.0",
     "category": "Operations/Fleet",
     "author": "FleetOne",
     "license": "LGPL-3",

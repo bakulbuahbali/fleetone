@@ -3,7 +3,7 @@
     "name": "FleetOne Alerts",
     "summary": "Enterprise cross-domain alerts, reminders, escalation, delivery, subscriptions, and digest governance for FleetOne.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.0.2",
     "category": "Operations/Fleet",
     "author": "FleetOne",
     "license": "LGPL-3",
@@ -47,4 +47,3 @@
         "report/alert_report_templates.xml"
     ],
 }
-

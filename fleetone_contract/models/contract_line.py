@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Contract scope, pricing, SLA and obligation lines."""
 

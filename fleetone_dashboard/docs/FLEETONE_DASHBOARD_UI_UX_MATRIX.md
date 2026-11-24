@@ -12,3 +12,4 @@
 | three transient wizards | n/a | n/a | modal | n/a | Open / Refresh / Export |
 
 Advanced views are used only where they improve dashboard governance or trend analysis.
+

@@ -1,3 +1,10 @@
+# Fluid catalogue extension — 19.0.2.3.0
+
+Full module including the original Fluid Ticket stock/meter/recovery owner, plus Category, Specification, Product and Vehicle/Component Requirement. See the Indonesian workflow/manual in the companion package. Existing data is not silently reclassified; legacy types remain opt-in for strict catalogue control. No automatic Repair/PM completion or duplicate stock issue is added.
+
+# Release 19.0.2.2.0 — Batch03 (13 Oktober 2026)
+
+Lihat README_BATCH03_ID.md pada root paket untuk perubahan dan upgrade terbaru. Source/static validation serta 32 isolated source-logic tests telah dijalankan. Runtime Odoo/PostgreSQL/Windows dan cetak PDF belum dijalankan. Dokumentasi source sebelumnya dipertahankan di bawah.
 
 # FleetOne Fluid Management
 
@@ -32,4 +39,5 @@ The package contains dedicated roles, allowed-company record rules, backend life
 ## Runtime boundary
 
 The delivered artifact is source/static validated. Actual Odoo install/upgrade and tagged tests must be executed on the user's Windows Odoo environment before runtime completion is claimed. See `docs/RUNTIME_TESTING.md`.
+
 

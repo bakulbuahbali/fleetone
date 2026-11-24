@@ -1,4 +1,3 @@
-
 fleetone_vendor/
 ├─ __init__.py
 ├─ __manifest__.py

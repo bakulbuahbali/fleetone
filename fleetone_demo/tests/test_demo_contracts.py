@@ -1,5 +1,3 @@
-
-
 from odoo.tests.common import TransactionCase
 
 
@@ -128,5 +126,3 @@ class TestFleetOneDemoContracts(TransactionCase):
         journey_menu = self.env.ref("fleetone_demo.menu_fleetone_demo_journeys")
         self.assertEqual(journey_menu.parent_id, self.env.ref("fleetone_demo.menu_fleetone_demo"))
         self.assertEqual(journey_menu.action, self.env.ref("fleetone_demo.action_demo_journeys"))
-
-

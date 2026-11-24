@@ -112,7 +112,7 @@
                         <filter name="group_by_category" string="Category" context="{'group_by': 'category_id'}"/>
                         <filter name="group_by_brand" string="Brand" context="{'group_by': 'brand_id'}"/>
                         <filter name="group_by_vehicle" string="Vehicle" context="{'group_by': 'vehicle_id'}"/>
-                        <filter name="group_by_warranty_status" string="Warranty Status" context="{'group_by': 'warranty_status'}"/>
+                        <filter name="group_by_warranty_status" string="Warranty Status" context="{'group_by': 'report_warranty_status'}"/>
                     </group>
                 </search>
             </field>
@@ -129,8 +129,8 @@
                     <field name="state" type="row"/>
                     <field name="template_id" type="row"/>
                     <field name="vehicle_id" type="col"/>
-                    <field name="usage_km" type="measure"/>
-                    <field name="usage_hours" type="measure"/>
+                    <field name="report_usage_km" type="measure"/>
+                    <field name="report_usage_hours" type="measure"/>
                     <field name="install_odometer_km" type="measure"/>
                     <field name="remove_odometer_km" type="measure"/>
                     <field name="install_hours" type="measure"/>
@@ -148,7 +148,7 @@
             <field name="arch" type="xml">
                 <graph string="Component Registry Analysis" type="bar">
                     <field name="state"/>
-                    <field name="usage_km" type="measure"/>
+                    <field name="report_usage_km" type="measure"/>
                 </graph>
             </field>
         </record>
@@ -323,4 +323,7 @@
     </data>
 
 </odoo>
+
+
+
 

@@ -6,3 +6,4 @@
     <record id="payroll_reason_admin" model="fleetone.payroll.reason"><field name="sequence">40</field><field name="code">ADMIN</field><field name="name">Administrative</field><field name="time_type">admin</field><field name="paid" eval="True"/></record>
     <record id="payroll_reason_other" model="fleetone.payroll.reason"><field name="sequence">50</field><field name="code">OTHER</field><field name="name">Other Non-Repair Time</field><field name="time_type">other</field><field name="paid" eval="True"/></record>
 </odoo>
+

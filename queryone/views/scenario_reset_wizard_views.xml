@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_queryone_scenario_reset_wizard_form" model="ir.ui.view">
+        <field name="name">queryone.scenario.reset.wizard.form</field><field name="model">queryone.scenario.reset.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reset QueryOne Demo Data">
+                <sheet>
+                    <div class="alert alert-danger" role="alert"><strong>Controlled destructive action.</strong> Only provenance records classified as “Created by Scenario” are eligible for deletion. Normal target-model ORM permissions still apply.</div>
+                    <group><field name="scenario_id"/><field name="database_name"/><field name="environment_type"/><field name="owned_record_count"/></group>
+                    <field name="confirmation_text" placeholder="RESET"/>
+                </sheet>
+                <footer><button name="action_reset" type="object" string="Reset Demo Data" class="btn-danger"/><button string="Cancel" special="cancel"/></footer>
+            </form>
+        </field>
+    </record>
+</odoo>

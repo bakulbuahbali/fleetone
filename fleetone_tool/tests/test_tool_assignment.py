@@ -158,4 +158,3 @@ class TestToolAssignment(ToolCase):
         kit = self.new_kit("22", owner_type="employee", employee_id=self.employee.id)
         with self.assertRaises(ValidationError):
             self.new_assignment([], kit=kit, employee_id=other.id)
-

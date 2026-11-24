@@ -5,7 +5,7 @@
       <div class="o_fleetone_dashboard_header sticky-top bg-view p-3 border-bottom">
         <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between">
           <div>
-            <h2 class="mb-0"><i class="fa fa-dashboard me-2"/>FleetOne Command Center</h2>
+            <h2 class="mb-0"><i class="fa fa-dashboard me-2" title="Dashboard"/>FleetOne Command Center</h2>
             <div class="text-muted" t-if="state.payload.company.name"><t t-esc="state.payload.company.name"/> · <t t-esc="state.payload.period.date_from"/> → <t t-esc="state.payload.period.date_to"/></div>
           </div>
           <div class="d-flex gap-2 align-items-center">
@@ -15,13 +15,13 @@
             <select class="form-select" t-on-change="onPeriodChange" t-att-value="state.period">
               <option value="today">Today</option><option value="wtd">WTD</option><option value="mtd">MTD</option><option value="qtd">QTD</option><option value="ytd">YTD</option><option value="last_30">Last 30 Days</option><option value="last_90">Last 90 Days</option><option value="previous_month">Previous Month</option>
             </select>
-            <button class="btn btn-primary text-nowrap" t-if="state.payload.permissions.can_refresh" t-on-click="refreshNow"><i class="fa fa-refresh me-1"/>Refresh</button>
+            <button class="btn btn-primary text-nowrap" t-if="state.payload.permissions.can_refresh" t-on-click="refreshNow"><i class="fa fa-refresh me-1" title="Refresh"/>Refresh</button>
           </div>
         </div>
       </div>
 
-      <div class="p-3" t-if="state.loading"><div class="d-flex justify-content-center py-5"><i class="fa fa-spinner fa-spin fa-2x"/><span class="ms-3 fs-5">Loading FleetOne analytics…</span></div></div>
-      <div class="alert alert-danger m-3" t-if="state.error"><strong>Dashboard error:</strong> <t t-esc="state.error"/></div>
+      <div class="p-3" t-if="state.loading"><div class="d-flex justify-content-center py-5"><i class="fa fa-spinner fa-spin fa-2x" title="Spinner"/><span class="ms-3 fs-5">Loading FleetOne analytics…</span></div></div>
+      <div class="alert alert-danger m-3" t-if="state.error" role="status"><strong>Dashboard error:</strong> <t t-esc="state.error"/></div>
 
       <div class="p-3" t-if="!state.loading and !state.error">
         <div class="row g-3">
@@ -30,21 +30,22 @@
               <button type="button" t-att-class="tileClass(tile)" t-on-click="() => this.openTile(tile)">
                 <div class="d-flex justify-content-between align-items-start">
                   <div class="text-start"><div class="o_fleetone_kpi_title"><t t-esc="tile.name"/></div><div class="o_fleetone_kpi_source"><t t-esc="tile.source_label"/></div></div>
-                  <i t-att-class="tile.icon_class + ' fa-lg'"/>
+                  <i t-att-class="tile.icon_class + ' fa-lg'" title="Lg'"/>
                 </div>
                 <div class="o_fleetone_kpi_value"><t t-esc="formatValue(tile)"/></div>
                 <div class="d-flex justify-content-between align-items-end"><span class="text-muted"><t t-esc="tile.unit_label"/></span><span t-att-class="'badge o_fleetone_badge_' + tile.status"><t t-esc="tile.status"/></span></div>
-                <div class="o_fleetone_sparkline" t-if="tile.trend and tile.trend.length"><t t-foreach="tile.trend" t-as="point" t-key="point.date"><span class="o_fleetone_sparkbar" t-att-title="point.date + ': ' + point.value" t-att-style="'height:' + Math.max(4, Math.min(30, Math.abs(Number(point.value || 0)) % 30 + 4)) + 'px'"/></t></div>
+                <div class="o_fleetone_sparkline" t-if="tile.trend and tile.trend.length"><t t-foreach="tile.trend" t-as="point" t-key="point.date"><span class="o_fleetone_sparkbar" t-att-title="point.date + ': ' + point.value" t-att-style="sparkbarStyle(point)"/></t></div>
               </button>
             </div>
           </t>
         </div>
 
         <div class="row g-3 mt-1">
-          <div class="col-12 col-lg-4"><div class="card h-100"><div class="card-header fw-bold"><i class="fa fa-bell me-2"/>Alert Triage</div><div class="card-body"><div class="row text-center"><div class="col"><div class="fs-2 fw-bold"><t t-esc="state.payload.alerts.open || 0"/></div><div class="text-muted">Open</div></div><div class="col"><div class="fs-2 fw-bold"><t t-esc="state.payload.alerts.critical || 0"/></div><div class="text-muted">Critical</div></div><div class="col"><div class="fs-2 fw-bold"><t t-esc="state.payload.alerts.overdue || 0"/></div><div class="text-muted">Overdue</div></div></div></div></div></div>
-          <div class="col-12 col-lg-8"><div class="card h-100"><div class="card-header fw-bold"><i class="fa fa-file-text-o me-2"/>Recent Reporting Runs</div><div class="table-responsive"><table class="table table-sm table-hover mb-0"><thead><tr><th>Run</th><th>Report</th><th>Status</th><th>Requested</th></tr></thead><tbody><tr t-foreach="state.payload.recent_runs" t-as="run" t-key="run.id" role="button" t-on-click="() => this.openReportRun(run)"><td><t t-esc="run.name"/></td><td><t t-esc="run.report"/></td><td><span class="badge text-bg-secondary"><t t-esc="run.state"/></span></td><td><t t-esc="run.requested_at"/></td></tr><tr t-if="!state.payload.recent_runs.length"><td colspan="4" class="text-muted text-center py-3">No Reporting Runs yet.</td></tr></tbody></table></div></div></div>
+          <div class="col-12 col-lg-4"><div class="card h-100"><div class="card-header fw-bold"><i class="fa fa-bell me-2" title="Bell"/>Alert Triage</div><div class="card-body"><div class="row text-center"><div class="col"><div class="fs-2 fw-bold"><t t-esc="state.payload.alerts.open || 0"/></div><div class="text-muted">Open</div></div><div class="col"><div class="fs-2 fw-bold"><t t-esc="state.payload.alerts.critical || 0"/></div><div class="text-muted">Critical</div></div><div class="col"><div class="fs-2 fw-bold"><t t-esc="state.payload.alerts.overdue || 0"/></div><div class="text-muted">Overdue</div></div></div></div></div></div>
+          <div class="col-12 col-lg-8"><div class="card h-100"><div class="card-header fw-bold"><i class="fa fa-file-text-o me-2" title="File text o"/>Recent Reporting Runs</div><div class="table-responsive"><table class="table table-sm table-hover mb-0"><thead><tr><th>Run</th><th>Report</th><th>Status</th><th>Requested</th></tr></thead><tbody><tr t-foreach="state.payload.recent_runs" t-as="run" t-key="run.id" role="button" t-on-click="() => this.openReportRun(run)"><td><t t-esc="run.name"/></td><td><t t-esc="run.report"/></td><td><span class="badge text-bg-secondary"><t t-esc="run.state"/></span></td><td><t t-esc="run.requested_at"/></td></tr><tr t-if="!state.payload.recent_runs.length"><td colspan="4" class="text-muted text-center py-3">No Reporting Runs yet.</td></tr></tbody></table></div></div></div>
         </div>
       </div>
     </div>
   </t>
 </templates>
+

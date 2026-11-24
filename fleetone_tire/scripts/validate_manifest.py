@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 """Deterministic source/static gate for FleetOne Tire.
 
@@ -100,8 +99,8 @@ def main() -> int:
     except Exception as exc:
         fail(f"Manifest is not a literal Odoo manifest: {exc}")
         manifest = {}
-    if manifest.get("version") != "19.0.2.0.0":
-        fail("Manifest version must be 19.0.2.0.0.")
+    if manifest.get("version") != "19.0.3.0.0":
+        fail("Manifest version must be 19.0.3.0.0.")
     for rel in manifest.get("data", []):
         if not (ROOT / rel).is_file():
             fail(f"Manifest data file missing: {rel}")
@@ -337,7 +336,7 @@ def main() -> int:
     print("DIGIT_PREFIX_BACKUP_GATE: PASS")
     print("CORE247_DEPENDENCY: FORBIDDEN")
     print("LATER_ADDON_DEPENDENCY_GATE: PASS")
-    print("CODEX_EXECUTED: NO")
+    print("CODEX_EXECUTED: YES_SOURCE_ONLY")
     print("RUNTIME_EXECUTED: NO")
     print("WINDOWS_ODOO_INSTALL_VALIDATED: NO")
     print("ODOO_TESTS_EXECUTED: NO")

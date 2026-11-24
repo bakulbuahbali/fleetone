@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """Enterprise lifecycle controls for serialized FleetOne components.
 
@@ -498,4 +497,7 @@ class FleetOneComponentRegistryEnterprise(models.Model):
             reasons = [name for name, failed in checks.items() if failed]
             record.warranty_status = "expired" if expired else "in_warranty"
             record.warranty_expiry_reason = ",".join(reasons) if expired else False
+
+
+
 

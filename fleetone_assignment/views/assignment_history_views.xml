@@ -41,7 +41,7 @@
                 <field name="to_driver_id" optional="show"/>
                 <field name="message"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
-                <button name="action_open_assignment" type="object" string="Assignment" icon="fa-external-link"/>
+                <button name="action_open_assignment" type="object" string="Assignment" icon="fa-external-link" title="Assignment"/>
             </list>
         </field>
     </record>

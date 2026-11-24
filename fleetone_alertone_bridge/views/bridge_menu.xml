@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <record id="action_fleetone_alerts" model="ir.actions.act_window">
+        <field name="name">FleetOne Alerts</field>
+        <field name="res_model">alertone.alert</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('fleetone_bridge_binding_id','!=',False)]</field>
+    </record>
+    <menuitem id="menu_bridge_root" name="FleetOne Reminders" parent="fleetone_base.menu_fleetone_domain_analytics" sequence="420" groups="fleetone_alertone_bridge.group_bridge_viewer"/>
+    <menuitem id="menu_bridge_alerts" name="FleetOne Alerts" parent="menu_bridge_root" action="action_fleetone_alerts" sequence="10"/>
+    <menuitem id="menu_bridge_catalogue" name="Reminder Catalogue" parent="menu_bridge_root" action="action_catalogue" sequence="20"/>
+    <menuitem id="menu_bridge_binding" name="Company Reminder Bindings" parent="menu_bridge_root" action="action_binding" sequence="30"/>
+    <menuitem id="menu_bridge_episode" name="Condition Episodes" parent="menu_bridge_root" action="action_episode" sequence="40"/>
+    <menuitem id="menu_bridge_runs" name="Evaluation Runs" parent="menu_bridge_root" action="action_run" sequence="50"/>
+    <menuitem id="menu_bridge_setup" name="Prepare Company Reminders" parent="menu_bridge_root" action="action_setup" sequence="90" groups="fleetone_alertone_bridge.group_bridge_manager"/>
+</odoo>

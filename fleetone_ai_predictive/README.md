@@ -23,4 +23,3 @@ All AI-owned and transient views are statically checked against their model fiel
 ## Runtime feature-source contract — 19.0.2.0.3
 
 Feature extraction distinguishes ORM-searchable fields from live computed fields. Tire condition and Trip overdue state are evaluated on bounded Vehicle-scoped recordsets, while stored/search-adapted fields remain SQL-domain searchable. This prevents Odoo 19 from compiling non-stored fields into SQL and keeps predecessor ownership read-only.
-

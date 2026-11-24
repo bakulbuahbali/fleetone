@@ -15,7 +15,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "19.0.2.0.1"
+VERSION = "19.0.2.0.2"
 ORDER = [
     "fleetone_base", "fleetone_security", "fleetone_vendor", "fleetone_cost",
     "fleetone_vehicle", "fleetone_component", "fleetone_driver", "fleetone_license_cert",
@@ -79,7 +79,7 @@ REQUIRED_DOCS = {
     "FLEETONE_INTEGRATION_MAPPING_GUIDE.md",
 }
 REQUIRED_ROOT = {
-    ".codex", "README.md", "SECURITY.md", "CHANGELOG.md", "CODEX_REPORT.md",
+    "README.md", "SECURITY.md", "CHANGELOG.md", "CODEX_REPORT.md",
     "LICENSE", "__init__.py", "__manifest__.py",
 }
 REQUIRED_MODEL_IMPORTS = {

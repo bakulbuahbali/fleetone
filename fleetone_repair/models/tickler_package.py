@@ -1,9 +1,11 @@
+
+
 # -*- coding: utf-8 -*-
 """Consume the Tickler-owned repair handoff package after Repair is installed."""
 
 from collections import defaultdict
 
-from odoo import models, _
+from odoo import fields, models, _
 from odoo.exceptions import UserError
 from odoo.fields import Command
 
@@ -12,6 +14,10 @@ from .common import require_repair_user
 
 class FleetOneTicklerRepairPackageWizard(models.TransientModel):
     _inherit = "fleetone.tickler.repair.package.wizard"
+
+    repair_type = fields.Selection([("inside", "Inside Repair"), ("outside", "Outside Repair")], required=True,
+        default=lambda self: self.env["fleetone.repair.order"]._default_repair_type())
+    vendor_id = fields.Many2one("fleetone.vendor", domain="[('active','=',True),('is_outside_repair_vendor','=',True)]")
 
     def action_create_repair_orders(self):
         """Create one Repair Order per Unit from the selected Tickler handoff set."""
@@ -23,33 +29,18 @@ class FleetOneTicklerRepairPackageWizard(models.TransientModel):
 
         by_vehicle = defaultdict(lambda: self.env["fleetone.vehicle.tickler"])
         for tickler in selected:
-            if tickler.state != "open":
-                raise UserError(_("Only Open Ticklers can be converted to Repair Orders."))
             by_vehicle[tickler.vehicle_id.id] |= tickler
-
-        orders = self.env["fleetone.repair.order"]
-        for vehicle_id, ticklers in by_vehicle.items():
-            vehicle = self.env["fleet.vehicle"].browse(vehicle_id)
-            commands = []
-            for tickler in ticklers:
-                payload = tickler._prepare_repair_bridge_payload()
-                commands.append(Command.create({
-                    "repair_code_id": payload["repair_code_id"],
-                    "tickler_id": tickler.id,
-                    "description": payload.get("description") or payload.get("name"),
-                }))
-            order = self.env["fleetone.repair.order"].create({
-                "company_id": vehicle.company_id.id,
-                "vehicle_id": vehicle.id,
-                "tickler_ids": [Command.set(ticklers.ids)],
-                "job_ids": commands,
-            })
-            orders |= order
-            ticklers._create_event(
-                "repair_handoff",
-                _("Repair Order %s created from Tickler handoff package.") % order.name,
-            )
-
+        order_ids = set()
+        for vehicle_id in sorted(by_vehicle):
+            action = self.env["fleetone.repair.due.tickler.wizard"].create({
+                "vehicle_id": vehicle_id, "repair_type": self.repair_type, "vendor_id": self.vendor_id.id,
+                "tickler_ids": [Command.set(by_vehicle[vehicle_id].ids)],
+            }).action_create_repair_order()
+            if action.get("res_id"):
+                order_ids.add(action["res_id"])
+            else:
+                order_ids.update(action["domain"][0][2])
+        orders = self.env["fleetone.repair.order"].browse(sorted(order_ids))
         if len(orders) == 1:
             return {
                 "type": "ir.actions.act_window",
@@ -67,4 +58,5 @@ class FleetOneTicklerRepairPackageWizard(models.TransientModel):
             "domain": [("id", "in", orders.ids)],
             "target": "current",
         }
+
 

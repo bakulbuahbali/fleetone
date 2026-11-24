@@ -73,4 +73,3 @@
     <field name="search_view_id" ref="view_alert_channel_search" />
   </record>
 </odoo>
-

@@ -46,3 +46,4 @@ class FleetOnePayrollEvent(models.Model):
     def action_open_period(self):
         self.ensure_one()
         return {"type": "ir.actions.act_window", "res_model": "fleetone.payroll.period", "res_id": self.period_id.id, "view_mode": "form"}
+

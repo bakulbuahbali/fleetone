@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="view_vehicle_individual_photo" model="ir.ui.view">
+    <field name="name">view.vehicle.individual.photo</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="inherit_id" ref="fleetone_vehicle.fleet_vehicle_view_form_inherit_fleetone_vehicle"/>
+    <field name="priority">80</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet/field[@name='image_128']" position="before">
+        <field name="fleetone_image_1920" widget="image" class="oe_avatar" options="{'accepted_file_extensions': '.jpg,.jpeg,.png,.webp'}"/>
+      </xpath>
+      <xpath expr="//sheet/field[@name='image_128']" position="attributes">
+        <attribute name="class">oe_avatar ms-2</attribute>
+        <attribute name="string">Logo Merek / Model (bukan foto unit)</attribute>
+      </xpath>
+    </field>
+  </record>
+</odoo>
+
+
+

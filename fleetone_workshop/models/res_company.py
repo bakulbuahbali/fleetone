@@ -28,4 +28,3 @@ class ResCompany(models.Model):
                 raise ValidationError(_("Default Workshop Site must belong to the same company."))
             if shift and (shift.company_id != company or (site and shift.site_id != site)):
                 raise ValidationError(_("Default Workshop Shift must belong to the configured Workshop Site/company."))
-

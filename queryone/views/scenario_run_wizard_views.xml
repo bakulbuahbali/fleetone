@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_queryone_scenario_run_wizard_form" model="ir.ui.view">
+        <field name="name">queryone.scenario.run.wizard.form</field><field name="model">queryone.scenario.run.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Run QueryOne Scenario">
+                <sheet>
+                    <div class="oe_title"><h1><field name="scenario_id"/></h1></div>
+                    <group><field name="database_name"/><field name="environment_type"/></group>
+                    <div class="alert alert-info" role="alert">Scenario parameters are a JSON object. Each step receives only parameters declared by its QueryOne definition.</div>
+                    <field name="parameter_json" nolabel="1"/>
+                    <field name="acknowledged"/>
+                    <field name="confirmation_text" placeholder="RUN"/>
+                </sheet>
+                <footer><button name="action_run" type="object" string="Run Scenario" class="btn-primary"/><button string="Cancel" special="cancel"/></footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -46,4 +46,3 @@ class FleetOneComplianceEvent(models.Model):
             if record:
                 return {'type': 'ir.actions.act_window', 'name': title, 'res_model': model, 'res_id': record.id, 'view_mode': 'form', 'target': 'current'}
         return False
-

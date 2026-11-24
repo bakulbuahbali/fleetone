@@ -1,5 +1,3 @@
-
-
 FLEETONE_DEMO_MODEL_BY_MODEL_NEGATIVE_GUARDRAIL
 JOURNEY_STATE_LOSS: PASS — FAIL: Journey state machine drift
 LEGACY_CLASSIFICATION_LOSS: PASS — FAIL: Legacy classification vocabulary drift
@@ -16,5 +14,3 @@ JOURNEY_SECURITY_RULE_LOSS: PASS — FAIL: Journey multi-company record rule mis
 JOURNEY_ENGINE_PREFLIGHT_LOSS: PASS — FAIL: Source Compatibility self-preflight does not include Journey Engine
 NEGATIVE_FAILURE_CLASSES: 13
 MODEL_BY_MODEL_NEGATIVE_GUARDRAIL: PASS
-
-

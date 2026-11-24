@@ -1052,7 +1052,18 @@ class FleetoneTrackerHistory(models.Model):
 
     def action_reopen_history(self):
         self._check_tracker_manager()
+        self.check_access("read")
         for record in self:
+            if record.state != "closed":
+                raise UserError(_("Only a closed Tracker History interval can be reopened."))
+            self.env.cr.execute("SELECT pg_advisory_xact_lock(hashtext(%s), %s)",
+                                ("fleetone.tracker.unit.transfer", record.tracker_unit_id.id))
+            later = self.search_count([
+                ("tracker_unit_id", "=", record.tracker_unit_id.id), ("active", "=", True),
+                ("state", "!=", "cancel"), "|", ("start_datetime", ">", record.start_datetime),
+                "&", ("start_datetime", "=", record.start_datetime), ("id", ">", record.id)], limit=1)
+            if later:
+                raise UserError(_("A later movement exists. Historical intervals cannot be reopened across later transfers."))
             record.sudo().with_context(fleetone_tracker_history_workflow=True).write({
                 "state": "open",
                 "end_datetime": False,
@@ -1066,7 +1077,10 @@ class FleetoneTrackerHistory(models.Model):
     def action_cancel_history(self):
         self._check_tracker_manager()
         actor_id = self.env.user.id
+        self.check_access("read")
         for record in self:
+            if record.state == "open":
+                raise UserError(_("Transfer or close the current location interval before cancellation."))
             record.sudo().with_context(fleetone_tracker_history_workflow=True).write({
                 "state": "cancel",
                 "close_reason": "cancel",

@@ -1,8 +1,10 @@
-const CACHE = "fleetone-mobile-shell-v1";
+
+const CACHE = "fleetone-mobile-shell-v2-inspections";
 const SHELL = [
     "/fleetone/mobile/app",
     "/fleetone/mobile/manifest.webmanifest",
     "/fleetone_mobile/static/src/js/mobile_app.js",
+    "/fleetone_mobile/static/src/js/inspection_app.js",
     "/fleetone_mobile/static/src/css/pwa.css",
 ];
 
@@ -29,3 +31,4 @@ self.addEventListener("fetch", (event) => {
         return response;
     }).catch(() => caches.match(request)));
 });
+

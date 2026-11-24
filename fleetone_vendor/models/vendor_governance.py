@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """FleetOne Vendor enterprise governance and professional workflow helpers.
 

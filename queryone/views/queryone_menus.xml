@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_queryone_root" name="QueryOne" sequence="90" groups="queryone.group_queryone_viewer"/>
+
+    <menuitem id="menu_queryone_workspace" name="Workspace" parent="menu_queryone_root" sequence="10" groups="queryone.group_queryone_viewer"/>
+    <menuitem id="menu_queryone_queries" name="Queries" parent="menu_queryone_workspace" action="action_queryone_query" sequence="10"/>
+
+    <menuitem id="menu_queryone_demo" name="Demo &amp; Scenarios" parent="menu_queryone_root" sequence="20" groups="queryone.group_queryone_operator"/>
+    <menuitem id="menu_queryone_scenarios" name="Scenarios" parent="menu_queryone_demo" action="action_queryone_scenario" sequence="10"/>
+    <menuitem id="menu_queryone_scenario_runs" name="Scenario Runs" parent="menu_queryone_demo" action="action_queryone_scenario_run" sequence="20"/>
+    <menuitem id="menu_queryone_demo_records" name="Demo Provenance" parent="menu_queryone_demo" action="action_queryone_demo_record" sequence="30"/>
+
+    <menuitem id="menu_queryone_results" name="Results" parent="menu_queryone_root" sequence="30" groups="queryone.group_queryone_viewer"/>
+    <menuitem id="menu_queryone_stored_results" name="Stored Results" parent="menu_queryone_results" action="action_queryone_result" sequence="10"/>
+
+    <menuitem id="menu_queryone_audit" name="Audit" parent="menu_queryone_root" sequence="40" groups="queryone.group_queryone_viewer"/>
+    <menuitem id="menu_queryone_execution_history" name="Execution History" parent="menu_queryone_audit" action="action_queryone_execution" sequence="10"/>
+
+    <menuitem id="menu_queryone_configuration" name="Configuration" parent="menu_queryone_root" sequence="90" groups="queryone.group_queryone_manager"/>
+    <menuitem id="menu_queryone_categories" name="Query Categories" parent="menu_queryone_configuration" action="action_queryone_category" sequence="10"/>
+    <menuitem id="menu_queryone_tags" name="Query Tags" parent="menu_queryone_configuration" action="action_queryone_tag" sequence="20"/>
+    <menuitem id="menu_queryone_policies" name="Execution Policies" parent="menu_queryone_configuration" action="action_queryone_policy" sequence="30" groups="queryone.group_queryone_admin"/>
+    <menuitem id="menu_queryone_settings" name="Settings" parent="menu_queryone_configuration" action="action_queryone_settings" sequence="40" groups="queryone.group_queryone_admin"/>
+</odoo>

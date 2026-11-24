@@ -1,0 +1,189 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <record id="module_category_queryone" model="ir.module.category">
+        <field name="name">QueryOne</field>
+        <field name="description">Controlled technical query, data utility, and demo scenario platform.</field>
+        <field name="sequence">90</field>
+    </record>
+
+    <!-- Odoo 19 security hierarchy: module category -> privilege -> groups. -->
+    <record id="privilege_queryone" model="res.groups.privilege">
+        <field name="name">QueryOne Access</field>
+        <field name="description">Controlled access to QueryOne definitions, scenarios, execution and administration.</field>
+        <field name="sequence">90</field>
+        <field name="category_id" ref="queryone.module_category_queryone"/>
+    </record>
+
+    <record id="group_queryone_viewer" model="res.groups">
+        <field name="name">QueryOne Viewer</field>
+        <field name="privilege_id" ref="queryone.privilege_queryone"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Internal users may read approved/shared QueryOne definitions and permitted audit evidence.</field>
+    </record>
+
+    <record id="group_queryone_user" model="res.groups">
+        <field name="name">QueryOne Query User</field>
+        <field name="privilege_id" ref="queryone.privilege_queryone"/>
+        <field name="implied_ids" eval="[(4, ref('queryone.group_queryone_viewer'))]"/>
+        <field name="comment">Execute approved read-safe definitions subject to QueryOne policy.</field>
+    </record>
+
+    <record id="group_queryone_operator" model="res.groups">
+        <field name="name">QueryOne Operator</field>
+        <field name="privilege_id" ref="queryone.privilege_queryone"/>
+        <field name="implied_ids" eval="[(4, ref('queryone.group_queryone_user'))]"/>
+        <field name="comment">Run approved scenarios and policy-authorized data operations.</field>
+    </record>
+
+    <record id="group_queryone_manager" model="res.groups">
+        <field name="name">QueryOne Manager</field>
+        <field name="privilege_id" ref="queryone.privilege_queryone"/>
+        <field name="implied_ids" eval="[(4, ref('queryone.group_queryone_operator'))]"/>
+        <field name="comment">Design, validate, and approve low/medium risk QueryOne definitions and scenarios.</field>
+    </record>
+
+    <record id="group_queryone_admin" model="res.groups">
+        <field name="name">QueryOne Administrator</field>
+        <field name="privilege_id" ref="queryone.privilege_queryone"/>
+        <field name="implied_ids" eval="[(4, ref('queryone.group_queryone_manager')), (4, ref('base.group_system'))]"/>
+        <field name="comment">Administer high-risk QueryOne controls, policies, production opt-ins, and technical audit.</field>
+    </record>
+
+    <!-- Query definitions: ordinary users see only own/shared/system definitions within allowed companies. -->
+    <record id="rule_queryone_query_user_scope" model="ir.rule">
+        <field name="name">QueryOne Query User Scope</field>
+        <field name="model_id" ref="model_queryone_query"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_viewer'))]"/>
+        <field name="domain_force">['&amp;', '|', ('company_id', '=', False), ('company_id', 'in', company_ids), '|', '|', ('owner_id', '=', user.id), ('visibility', '=', 'shared'), ('visibility', '=', 'system')]</field>
+    </record>
+
+    <record id="rule_queryone_query_manager_scope" model="ir.rule">
+        <field name="name">QueryOne Manager Company Scope</field>
+        <field name="model_id" ref="model_queryone_query"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_manager'))]"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_queryone_query_admin_all" model="ir.rule">
+        <field name="name">QueryOne Administrator All Definitions</field>
+        <field name="model_id" ref="model_queryone_query"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- Audit: ordinary users see their own execution evidence; managers see company scope; admins see all. -->
+    <record id="rule_queryone_execution_user_scope" model="ir.rule">
+        <field name="name">QueryOne Execution Own Scope</field>
+        <field name="model_id" ref="model_queryone_query_execution"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_viewer'))]"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+    </record>
+
+    <record id="rule_queryone_execution_manager_scope" model="ir.rule">
+        <field name="name">QueryOne Execution Manager Company Scope</field>
+        <field name="model_id" ref="model_queryone_query_execution"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_manager'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_queryone_execution_admin_all" model="ir.rule">
+        <field name="name">QueryOne Execution Administrator All</field>
+        <field name="model_id" ref="model_queryone_query_execution"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="rule_queryone_scenario_company_scope" model="ir.rule">
+        <field name="name">QueryOne Scenario Company Scope</field>
+        <field name="model_id" ref="model_queryone_scenario"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_operator'))]"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_queryone_scenario_admin_all" model="ir.rule">
+        <field name="name">QueryOne Scenario Administrator All</field>
+        <field name="model_id" ref="model_queryone_scenario"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="rule_queryone_scenario_run_company_scope" model="ir.rule">
+        <field name="name">QueryOne Scenario Run Company Scope</field>
+        <field name="model_id" ref="model_queryone_scenario_run"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_operator'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_queryone_scenario_run_admin_all" model="ir.rule">
+        <field name="name">QueryOne Scenario Run Administrator All</field>
+        <field name="model_id" ref="model_queryone_scenario_run"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="rule_queryone_demo_record_company_scope" model="ir.rule">
+        <field name="name">QueryOne Demo Provenance Company Scope</field>
+        <field name="model_id" ref="model_queryone_demo_record"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_operator'))]"/>
+        <field name="domain_force">['|', ('scenario_id.company_id', '=', False), ('scenario_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_queryone_demo_record_admin_all" model="ir.rule">
+        <field name="name">QueryOne Demo Provenance Administrator All</field>
+        <field name="model_id" ref="model_queryone_demo_record"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="rule_queryone_parameter_user_scope" model="ir.rule">
+        <field name="name">QueryOne Parameter Definition Scope</field>
+        <field name="model_id" ref="model_queryone_query_parameter"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_viewer'))]"/>
+        <field name="domain_force">['&amp;', '|', ('query_id.company_id', '=', False), ('query_id.company_id', 'in', company_ids), '|', '|', ('query_id.owner_id', '=', user.id), ('query_id.visibility', '=', 'shared'), ('query_id.visibility', '=', 'system')]</field>
+    </record>
+    <record id="rule_queryone_parameter_manager_scope" model="ir.rule">
+        <field name="name">QueryOne Parameter Manager Scope</field>
+        <field name="model_id" ref="model_queryone_query_parameter"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_manager'))]"/>
+        <field name="domain_force">['|', ('query_id.company_id', '=', False), ('query_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_queryone_parameter_admin_all" model="ir.rule">
+        <field name="name">QueryOne Parameter Administrator All</field>
+        <field name="model_id" ref="model_queryone_query_parameter"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="rule_queryone_result_user_scope" model="ir.rule">
+        <field name="name">QueryOne Result Own Scope</field>
+        <field name="model_id" ref="model_queryone_query_result"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_viewer'))]"/>
+        <field name="domain_force">[('execution_id.user_id', '=', user.id)]</field>
+    </record>
+    <record id="rule_queryone_result_manager_scope" model="ir.rule">
+        <field name="name">QueryOne Result Manager Company Scope</field>
+        <field name="model_id" ref="model_queryone_query_result"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_manager'))]"/>
+        <field name="domain_force">[('execution_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_queryone_result_admin_all" model="ir.rule">
+        <field name="name">QueryOne Result Administrator All</field>
+        <field name="model_id" ref="model_queryone_query_result"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="rule_queryone_scenario_step_company_scope" model="ir.rule">
+        <field name="name">QueryOne Scenario Step Company Scope</field>
+        <field name="model_id" ref="model_queryone_scenario_step"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_operator'))]"/>
+        <field name="domain_force">['|', ('scenario_id.company_id', '=', False), ('scenario_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_queryone_scenario_step_admin_all" model="ir.rule">
+        <field name="name">QueryOne Scenario Step Administrator All</field>
+        <field name="model_id" ref="model_queryone_scenario_step"/>
+        <field name="groups" eval="[(4, ref('queryone.group_queryone_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+</odoo>

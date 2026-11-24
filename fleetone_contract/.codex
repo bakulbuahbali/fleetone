@@ -1,3 +1,4 @@
+
 FLEETONE_CONTRACT_CODEX_BOUNDED_WORKER_POLICY
 
 PROJECT: FleetOne standalone Odoo 19 CE
@@ -18,4 +19,5 @@ RETRY LIMIT:
 Maximum 2 correction cycles per proven failure class. Each cycle must consume
 exact failure evidence, repair only the root-cause family, rerun the same
 validator/runtime stage and preserve all previous Hard Gates.
+
 

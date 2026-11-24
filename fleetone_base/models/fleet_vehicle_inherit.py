@@ -80,7 +80,7 @@ class FleetVehicle(models.Model):
     )
     fleetone_location_id = fields.Many2one(
         "fleetone.location",
-        string="Location",
+        string='FleetOne Location',
         help=(
             "Lokasi home/base unit. Digunakan pada laporan biaya, tracker, "
             "dan pengelompokan inventory/repair per lokasi."  # 
@@ -343,6 +343,62 @@ class FleetVehicle(models.Model):
         help="Catatan tambahan terkait ketentuan garansi unit.",
     )
 
+    # FleetWise parity: Standard and Extended warranty are independent coverage
+    # tiers and may expire by date, odometer, or hour meter.  The legacy
+    # fleetone_warranty_* fields above remain intact for backward compatibility.
+    fleetone_standard_warranty_start = fields.Date(
+        string="Standard Warranty Start",
+        help="Tanggal mulai manufacturer/standard warranty.",
+    )
+    fleetone_standard_warranty_end = fields.Date(
+        string="Standard Warranty End",
+        help="Tanggal akhir standard warranty (inclusive).",
+    )
+    fleetone_standard_warranty_odometer_limit = fields.Float(
+        string="Standard Warranty Odometer End",
+        digits=(16, 1),
+        help="Absolute odometer reading at which standard warranty ends.",
+    )
+    fleetone_standard_warranty_hour_limit = fields.Float(
+        string="Standard Warranty Hour End",
+        digits=(16, 1),
+        help="Absolute hour-meter reading at which standard warranty ends.",
+    )
+    fleetone_standard_warranty_reference = fields.Char(
+        string="Standard Warranty Reference",
+        help="Warranty certificate, agreement, or manufacturer reference.",
+    )
+    fleetone_standard_warranty_terms = fields.Text(
+        string="Standard Warranty Terms",
+        help="Operational summary of standard warranty terms.",
+    )
+    fleetone_extended_warranty_start = fields.Date(
+        string="Extended Warranty Start",
+        help="Tanggal mulai extended warranty.",
+    )
+    fleetone_extended_warranty_end = fields.Date(
+        string="Extended Warranty End",
+        help="Tanggal akhir extended warranty (inclusive).",
+    )
+    fleetone_extended_warranty_odometer_limit = fields.Float(
+        string="Extended Warranty Odometer End",
+        digits=(16, 1),
+        help="Absolute odometer reading at which extended warranty ends.",
+    )
+    fleetone_extended_warranty_hour_limit = fields.Float(
+        string="Extended Warranty Hour End",
+        digits=(16, 1),
+        help="Absolute hour-meter reading at which extended warranty ends.",
+    )
+    fleetone_extended_warranty_reference = fields.Char(
+        string="Extended Warranty Reference",
+        help="Extended warranty contract/certificate reference.",
+    )
+    fleetone_extended_warranty_terms = fields.Text(
+        string="Extended Warranty Terms",
+        help="Operational summary of extended warranty terms.",
+    )
+
     # -------------------------------------------------------------------------
     # USER DEFINED FIELDS (tab User Defined Fields) 
     # Label disimpan di res.company (fleetone_default_udf_unit_label_*),
@@ -372,6 +428,28 @@ class FleetVehicle(models.Model):
         string="User Field 6",
         help="User Defined Field #6 untuk unit.",
     )
+    fleetone_udf_unit_7 = fields.Char(
+        string="User Field 7",
+        help="User Defined Field #7 untuk unit.",
+    )
+    fleetone_udf_unit_8 = fields.Char(
+        string="User Field 8",
+        help="User Defined Field #8 untuk unit.",
+    )
+    fleetone_udf_unit_9 = fields.Char(
+        string="User Field 9",
+        help="User Defined Field #9 untuk unit.",
+    )
+
+    fleetone_udf_unit_label_1_display = fields.Char(compute="_compute_fleetone_udf_display_labels", string="UDF 1 Label")
+    fleetone_udf_unit_label_2_display = fields.Char(compute="_compute_fleetone_udf_display_labels", string="UDF 2 Label")
+    fleetone_udf_unit_label_3_display = fields.Char(compute="_compute_fleetone_udf_display_labels", string="UDF 3 Label")
+    fleetone_udf_unit_label_4_display = fields.Char(compute="_compute_fleetone_udf_display_labels", string="UDF 4 Label")
+    fleetone_udf_unit_label_5_display = fields.Char(compute="_compute_fleetone_udf_display_labels", string="UDF 5 Label")
+    fleetone_udf_unit_label_6_display = fields.Char(compute="_compute_fleetone_udf_display_labels", string="UDF 6 Label")
+    fleetone_udf_unit_label_7_display = fields.Char(compute="_compute_fleetone_udf_display_labels", string="UDF 7 Label")
+    fleetone_udf_unit_label_8_display = fields.Char(compute="_compute_fleetone_udf_display_labels", string="UDF 8 Label")
+    fleetone_udf_unit_label_9_display = fields.Char(compute="_compute_fleetone_udf_display_labels", string="UDF 9 Label")
 
     # -------------------------------------------------------------------------
     # NOTES, HISTORY & DOKUMEN (hook ke modul lain) 
@@ -437,6 +515,25 @@ class FleetVehicle(models.Model):
                 pm_active = bool(status.pm_active)
             vehicle.fleetone_has_active_pm = pm_active
 
+    @api.depends(
+        "company_id",
+        "company_id.fleetone_udf_unit_label_1",
+        "company_id.fleetone_udf_unit_label_2",
+        "company_id.fleetone_udf_unit_label_3",
+        "company_id.fleetone_udf_unit_label_4",
+        "company_id.fleetone_udf_unit_label_5",
+        "company_id.fleetone_udf_unit_label_6",
+        "company_id.fleetone_udf_unit_label_7",
+        "company_id.fleetone_udf_unit_label_8",
+        "company_id.fleetone_udf_unit_label_9",
+    )
+    def _compute_fleetone_udf_display_labels(self):
+        for vehicle in self:
+            company = vehicle.company_id or self.env.company
+            labels = company.get_fleetone_unit_udf_labels()
+            for index in range(1, 10):
+                vehicle[f"fleetone_udf_unit_label_{index}_display"] = labels[f"udf{index}"]
+
     # Helper untuk mengambil label UDF dinamis dari company
     def fleetone_get_udf_labels(self):
         """
@@ -445,6 +542,102 @@ class FleetVehicle(models.Model):
         """
         company = self.env.company
         return company.get_fleetone_unit_udf_labels()
+
+
+    def fleetone_evaluate_unit_warranty(self, as_of=None, odometer=None, hours=None):
+        """Evaluate Unit warranty at explicit repair evidence.
+
+        Returns a deterministic dictionary rather than a boolean so Repair can
+        persist an auditable snapshot.  Missing meter evidence never creates a
+        false coverage claim; it yields ``review`` when a meter limit exists.
+        Legacy warranty dates are used only when the new Standard tier is empty.
+        """
+        self.ensure_one()
+        as_of = fields.Date.to_date(as_of) if as_of else fields.Date.context_today(self)
+
+        def _number(value):
+            if value is None or value is False or value == "":
+                return None
+            return float(value)
+
+        def _positive_limit(value):
+            number = _number(value)
+            return number if number is not None and number > 0 else None
+
+        current_odometer = _number(odometer)
+        current_hours = _number(hours)
+
+        def _tier_payload(prefix, label, legacy=False):
+            start = getattr(self, f"fleetone_{prefix}_warranty_start", False)
+            end = getattr(self, f"fleetone_{prefix}_warranty_end", False)
+            odo_limit = _positive_limit(getattr(self, f"fleetone_{prefix}_warranty_odometer_limit", False))
+            hour_limit = _positive_limit(getattr(self, f"fleetone_{prefix}_warranty_hour_limit", False))
+            reference = getattr(self, f"fleetone_{prefix}_warranty_reference", False) or ""
+            terms = getattr(self, f"fleetone_{prefix}_warranty_terms", False) or ""
+            if legacy and not any((start, end, odo_limit, hour_limit, reference, terms)):
+                start = self.fleetone_warranty_start
+                end = self.fleetone_warranty_end
+                terms = self.fleetone_warranty_notes or ""
+            configured = any((start, end, odo_limit is not None, hour_limit is not None, reference, terms))
+            if not configured:
+                return {"tier": prefix, "label": label, "state": "none", "reason": _("Not configured"),
+                        "reference": reference, "terms": terms, "start": start, "end": end,
+                        "odometer_limit": odo_limit, "hour_limit": hour_limit}
+            reasons = []
+            review = []
+            if start and as_of < start:
+                reasons.append(_("coverage starts on %s") % start)
+            if end and as_of > end:
+                reasons.append(_("date limit %s passed") % end)
+            if odo_limit is not None:
+                if current_odometer is None:
+                    review.append(_("odometer evidence is required (limit %s)") % odo_limit)
+                elif current_odometer >= odo_limit:
+                    reasons.append(_("odometer limit %s reached") % odo_limit)
+            if hour_limit is not None:
+                if current_hours is None:
+                    review.append(_("hour-meter evidence is required (limit %s)") % hour_limit)
+                elif current_hours >= hour_limit:
+                    reasons.append(_("hour-meter limit %s reached") % hour_limit)
+            state = "expired" if reasons else ("review" if review else "active")
+            detail = reasons or review or [_('coverage limits are satisfied')]
+            return {
+                "tier": prefix, "label": label, "state": state, "reason": "; ".join(detail),
+                "reference": reference, "terms": terms, "start": start, "end": end,
+                "odometer_limit": odo_limit, "hour_limit": hour_limit,
+            }
+
+        standard = _tier_payload("standard", _("Standard"), legacy=True)
+        extended = _tier_payload("extended", _("Extended"))
+        active = next((item for item in (standard, extended) if item["state"] == "active"), None)
+        review = next((item for item in (standard, extended) if item["state"] == "review"), None)
+        chosen = active or review
+        if chosen:
+            overall_state = chosen["state"]
+            message = _("%s warranty: %s") % (chosen["label"], chosen["reason"])
+        elif standard["state"] == "none" and extended["state"] == "none":
+            overall_state = "none"
+            chosen = {"tier": "none", "label": _("None"), "reference": "", "terms": "", "reason": _("No warranty configured")}
+            message = _("No Unit warranty is configured.")
+        else:
+            overall_state = "expired"
+            chosen = extended if extended["state"] != "none" else standard
+            expired_details = [item for item in (standard, extended) if item["state"] == "expired"]
+            message = _("Warranty expired: %s") % "; ".join(
+                _("%s — %s") % (item["label"], item["reason"]) for item in expired_details
+            )
+        return {
+            "state": overall_state,
+            "tier": chosen.get("tier", "none"),
+            "message": message,
+            "reference": chosen.get("reference", ""),
+            "terms": chosen.get("terms", ""),
+            "standard": standard,
+            "extended": extended,
+            "as_of": as_of,
+            "odometer": current_odometer,
+            "hours": current_hours,
+        }
 
 
     # -------------------------------------------------------------------------
@@ -482,6 +675,8 @@ class FleetVehicle(models.Model):
         "fleetone_purchase_price", "fleetone_purchase_odometer",
         "fleetone_disposal_price", "fleetone_disposal_odometer",
         "fleetone_insured_value",
+        "fleetone_standard_warranty_odometer_limit", "fleetone_standard_warranty_hour_limit",
+        "fleetone_extended_warranty_odometer_limit", "fleetone_extended_warranty_hour_limit",
     )
     def _check_fleetone_nonnegative_values(self):
         """Prevent impossible negative physical, meter, and monetary baseline values."""
@@ -499,15 +694,21 @@ class FleetVehicle(models.Model):
                 labels = ", ".join(vehicle._fields[name].string for name in invalid)
                 raise ValidationError(_("FleetOne values cannot be negative: %s") % labels)
 
-    @api.constrains("fleetone_warranty_start", "fleetone_warranty_end")
+    @api.constrains(
+        "fleetone_warranty_start", "fleetone_warranty_end",
+        "fleetone_standard_warranty_start", "fleetone_standard_warranty_end",
+        "fleetone_extended_warranty_start", "fleetone_extended_warranty_end",
+    )
     def _check_fleetone_warranty_dates(self):
         for vehicle in self:
-            if (
-                vehicle.fleetone_warranty_start
-                and vehicle.fleetone_warranty_end
-                and vehicle.fleetone_warranty_end < vehicle.fleetone_warranty_start
-            ):
-                raise ValidationError(_("Warranty End cannot be earlier than Warranty Start."))
+            ranges = (
+                (vehicle.fleetone_warranty_start, vehicle.fleetone_warranty_end, _("Legacy Warranty")),
+                (vehicle.fleetone_standard_warranty_start, vehicle.fleetone_standard_warranty_end, _("Standard Warranty")),
+                (vehicle.fleetone_extended_warranty_start, vehicle.fleetone_extended_warranty_end, _("Extended Warranty")),
+            )
+            for start, end, label in ranges:
+                if start and end and end < start:
+                    raise ValidationError(_("%s End cannot be earlier than Start.") % label)
 
     @api.constrains("fleetone_purchase_date", "fleetone_disposal_date")
     def _check_fleetone_lifecycle_dates(self):

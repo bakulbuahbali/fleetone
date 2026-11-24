@@ -1,3 +1,7 @@
+
+
+
+
 # -*- coding: utf-8 -*-
 """FleetOne Trip header, dispatch lifecycle, operational snapshots, and KPI evidence."""
 
@@ -27,7 +31,7 @@ class FleetOneTrip(models.Model):
     title = fields.Char(required=True, tracking=True, index=True)
     external_reference = fields.Char(index=True, tracking=True)
     company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company, index=True, tracking=True)
-    responsible_user_id = fields.Many2one("res.users", required=True, default=lambda self: self.env.user, ondelete="restrict", tracking=True, domain="[('share', '=', False)]")
+    responsible_user_id = fields.Many2one("res.users", required=True, default=lambda self: self.env.user, ondelete="restrict", tracking=True, domain="[('share', '=', False)]", string='Trip Owner')
     active = fields.Boolean(default=True, tracking=True)
     priority = fields.Selection([("0", "Normal"), ("1", "Important"), ("2", "Urgent"), ("3", "Critical")], default="0", tracking=True)
     tag_ids = fields.Many2many(
@@ -111,11 +115,11 @@ class FleetOneTrip(models.Model):
     end_hour_meter = fields.Float(digits=(16, 3), readonly=True, copy=False, tracking=True)
     actual_distance = fields.Float(compute="_compute_kpis", store=True, digits=(16, 3))
     planned_duration_hours = fields.Float(compute="_compute_kpis", store=True)
-    actual_duration_hours = fields.Float(compute="_compute_kpis")
-    average_speed = fields.Float(compute="_compute_kpis")
-    distance_variance = fields.Float(compute="_compute_kpis")
-    delay_minutes = fields.Float(compute="_compute_kpis")
-    on_time = fields.Boolean(compute="_compute_kpis")
+    actual_duration_hours = fields.Float(compute="_compute_live_kpis")
+    average_speed = fields.Float(compute="_compute_live_kpis")
+    distance_variance = fields.Float(compute="_compute_live_kpis")
+    delay_minutes = fields.Float(compute="_compute_live_kpis")
+    on_time = fields.Boolean(compute="_compute_live_kpis")
     late_tolerance_minutes = fields.Integer(default=15, tracking=True)
     require_pretrip_inspection = fields.Boolean(default=True, tracking=True)
     require_posttrip_inspection = fields.Boolean(default=False, tracking=True)
@@ -176,17 +180,21 @@ class FleetOneTrip(models.Model):
     manifest_completion_percent = fields.Float(compute="_compute_counts")
     is_overdue = fields.Boolean(compute="_compute_live_status")
 
-    @api.depends("planned_start", "planned_end", "actual_start", "actual_end", "start_odometer", "end_odometer", "planned_distance", "late_tolerance_minutes")
+    @api.depends("planned_start", "planned_end", "start_odometer", "end_odometer")
     def _compute_kpis(self):
-        now = fields.Datetime.now()
         for trip in self:
             trip.planned_duration_hours = max((trip.planned_end - trip.planned_start).total_seconds() / 3600.0, 0.0) if trip.planned_start and trip.planned_end else 0.0
+            trip.actual_distance = max(trip.end_odometer - trip.start_odometer, 0.0) if trip.end_odometer and trip.end_odometer >= trip.start_odometer else 0.0
+
+    @api.depends("actual_start", "actual_end", "actual_distance", "planned_distance", "planned_end", "late_tolerance_minutes")
+    def _compute_live_kpis(self):
+        now = fields.Datetime.now()
+        for trip in self:
             if trip.actual_start:
                 actual_end = trip.actual_end or now
                 trip.actual_duration_hours = max((actual_end - trip.actual_start).total_seconds() / 3600.0, 0.0)
             else:
                 trip.actual_duration_hours = 0.0
-            trip.actual_distance = max(trip.end_odometer - trip.start_odometer, 0.0) if trip.end_odometer and trip.end_odometer >= trip.start_odometer else 0.0
             trip.average_speed = trip.actual_distance / trip.actual_duration_hours if trip.actual_distance and trip.actual_duration_hours > 0 else 0.0
             trip.distance_variance = trip.actual_distance - trip.planned_distance if trip.planned_distance else 0.0
             if trip.planned_end and trip.actual_end:
@@ -518,7 +526,7 @@ class FleetOneTrip(models.Model):
             inspection = inspection or self._latest_posted_inspection("pretrip")
             if not inspection or inspection.state != "posted" or inspection.inspection_type != "pretrip":
                 raise ValidationError(_("A posted Pre-Trip Inspection is required before departure."))
-            if not inspection.passed:
+            if not inspection._di_is_departure_clear():
                 raise ValidationError(_("The latest posted Pre-Trip Inspection failed. Resolve the findings before starting the Trip."))
         self._capture_tracker_snapshot("start")
         self._internal_write({
@@ -685,6 +693,7 @@ class FleetOneTrip(models.Model):
         now = fields.Datetime.now()
         trips = self.search([
             ("state", "in", ("planned", "en_route")),
+            ("actual_end", "=", False),
             "|", "&", ("state", "=", "planned"), ("planned_start", "<", now),
                  "&", ("state", "=", "en_route"), ("planned_end", "<", now),
         ], limit=300)
@@ -698,3 +707,7 @@ class FleetOneTrip(models.Model):
                 continue
             trip.activity_schedule(activity_type_id=activity_type.id, user_id=trip.responsible_user_id.id, summary=_("Trip schedule review"), note=_("This Trip is past its planned dispatch/completion time and requires review."))
         return True
+
+
+
+

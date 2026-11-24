@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_catalogue_viewer,Reminder Catalogue Viewer,model_fleetone_alertone_catalogue,group_bridge_viewer,1,0,0,0
+access_binding_viewer,Reminder Binding Viewer,model_fleetone_alertone_binding,group_bridge_viewer,1,0,0,0
+access_binding_manager,Reminder Binding Manager,model_fleetone_alertone_binding,group_bridge_manager,1,1,1,0
+access_episode_viewer,Reminder Episode Viewer,model_fleetone_alertone_episode,group_bridge_viewer,1,0,0,0
+access_run_viewer,Reminder Run Viewer,model_fleetone_alertone_run,group_bridge_viewer,1,0,0,0
+access_run_line_viewer,Reminder Run Detail Viewer,model_fleetone_alertone_run_line,group_bridge_viewer,1,0,0,0
+access_setup_manager,Reminder Setup Manager,model_fleetone_alertone_setup,group_bridge_manager,1,1,1,1

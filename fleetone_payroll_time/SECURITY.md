@@ -9,3 +9,4 @@ All persistent business records are company-scoped. Shared reason codes allow `c
 Lifecycle/evidence fields are protected in Python. Closed periods, closed-period Time Tracker rows, productivity snapshots, and audit events cannot be mutated through ordinary ORM/RPC calls. Process-local owner tokens are Python object identities and cannot be forged as serialized RPC context values. Narrow `sudo()` is used only for Payroll-owned immutable snapshot/event creation; it is never used to bypass Repair/Workshop/Trip/Assignment authorization.
 
 This addon does not implement public controllers, payroll bank/payment functions, payslips, salary calculation, tax calculation, or accounting posting.
+

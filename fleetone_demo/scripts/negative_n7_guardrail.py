@@ -1,5 +1,3 @@
-
-
 from pathlib import Path
 import tempfile
 import xml.etree.ElementTree as ET
@@ -63,5 +61,3 @@ else:
     raise AssertionError('Menu action integer-reference mutation was not detectable')
 
 print('N7_NEGATIVE_GUARDRAIL_VALIDATION: PASS (5/5)')
-
-

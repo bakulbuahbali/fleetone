@@ -3,7 +3,7 @@
     "name": "FleetOne - Tracker",
     "summary": "Enterprise unit location tracking, transfer history, earnings visibility, and GPS device lifecycle for FleetOne.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.2.0",
     "category": "Operations/Fleet",
     "author": "FleetOne",
     "license": "LGPL-3",

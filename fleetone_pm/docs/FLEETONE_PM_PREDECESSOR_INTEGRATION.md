@@ -24,4 +24,3 @@ System-owned PM Group synchronization uses private methods with narrowly scoped 
 `fleetone_tickler` #21, `fleetone_repair` #22, `fleetone_workshop` #23, `fleetone_maintenance_history` #24 and all later owners are not executable dependencies. PM exports stable schedule IDs, service-package payloads and a capability-protected `complete_from_owner()` contract. A later addon may depend one-way on PM and add its bridge there.
 
 No Core247 dependency is permitted in this standalone FleetOne line.
-

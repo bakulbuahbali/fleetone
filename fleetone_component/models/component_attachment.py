@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -24,7 +23,7 @@ class FleetOneComponentAttachment(models.Model):
     name = fields.Char(
         string="Title",
         required=True,
-        index=True,
+        index="trigram",
         tracking=True,
         translate=True,
         help="Judul dokumen/lampiran. Contoh: Invoice, Warranty Card, Installation Photo, Inspection Report.",
@@ -210,7 +209,7 @@ class FleetOneComponentAttachment(models.Model):
     # Display Helpers
     # -------------------------------------------------------------------------
     display_name_full = fields.Char(
-        string="Display Name",
+        string='Full Component Reference',
         compute="_compute_display_name_full",
         store=True,
         index=True,
@@ -467,4 +466,7 @@ class FleetOneComponentAttachment(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+
+
+
 

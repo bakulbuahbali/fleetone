@@ -202,4 +202,3 @@ class FleetOneComplianceViolation(models.Model):
         self.ensure_one()
         require_compliance_viewer(self.env)
         return {'type': 'ir.actions.act_window', 'name': _('Finding Events'), 'res_model': 'fleetone.compliance.event', 'view_mode': 'list,form', 'domain': [('violation_id', '=', self.id)]}
-

@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """FleetOne Fluid settings exposure."""
 
@@ -44,4 +43,5 @@ class ResConfigSettingsFluid(models.TransientModel):
         related="company_id.fleetone_fluid_stale_review_days",
         readonly=False,
     )
+
 

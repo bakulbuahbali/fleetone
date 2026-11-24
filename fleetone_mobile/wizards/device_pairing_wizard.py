@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import fields, models, _
 from odoo.exceptions import UserError
@@ -36,3 +37,4 @@ class FleetOneMobileDevicePairingWizard(models.TransientModel):
             "view_mode": "form",
             "target": "new",
         }
+

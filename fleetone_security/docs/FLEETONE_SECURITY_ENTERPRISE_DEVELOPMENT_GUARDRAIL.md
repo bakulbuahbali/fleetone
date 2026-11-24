@@ -1,4 +1,3 @@
-
 # FleetOne Security — Enterprise Development Guardrail
 
 This document is a **hard gate**, not optional guidance. It applies to every correction, Codex task, review, and future maintenance change for `fleetone_security`.

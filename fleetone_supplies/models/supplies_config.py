@@ -77,4 +77,3 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.fleetone_supplies_require_vehicle_reference",
         readonly=False,
     )
-

@@ -301,7 +301,7 @@ def computed_searchability_gate() -> None:
 def manifest_gate(manifest: dict) -> None:
     expected = {
         "name": "FleetOne - License & Certification",
-        "version": "19.0.2.0.1",
+        "version": "19.0.2.1.0",
         "license": "LGPL-3",
         "application": False,
         "installable": True,

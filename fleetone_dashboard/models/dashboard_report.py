@@ -12,3 +12,4 @@ class FleetoneDashboardWorkspaceReport(models.AbstractModel):
         data=data or {}
         payloads={doc.id: doc.get_dashboard_payload(doc.id, period=data.get("period") or doc.default_period, date_from=data.get("date_from"), date_to=data.get("date_to")) for doc in docs}
         return {"doc_ids":docs.ids,"doc_model":"fleetone.dashboard.workspace","docs":docs,"data":data,"payloads":payloads}
+

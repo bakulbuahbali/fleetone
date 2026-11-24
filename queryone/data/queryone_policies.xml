@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="policy_development_sql_select" model="queryone.execution.policy">
+        <field name="name">Development — SELECT</field>
+        <field name="environment_type">development</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">select</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_user</field>
+        <field name="require_approval">False</field>
+        <field name="require_confirmation">False</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_development_sql_insert" model="queryone.execution.policy">
+        <field name="name">Development — INSERT</field>
+        <field name="environment_type">development</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">insert</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_manager</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_development_sql_update" model="queryone.execution.policy">
+        <field name="name">Development — UPDATE</field>
+        <field name="environment_type">development</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">update</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_manager</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_development_sql_delete" model="queryone.execution.policy">
+        <field name="name">Development — DELETE</field>
+        <field name="environment_type">development</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">delete</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_admin</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">1000</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_development_orm_create" model="queryone.execution.policy">
+        <field name="name">Development — ORM Create</field>
+        <field name="environment_type">development</field>
+        <field name="execution_mode">orm</field>
+        <field name="operation_type">create</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_operator</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">15000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_development_orm_write" model="queryone.execution.policy">
+        <field name="name">Development — ORM Write</field>
+        <field name="environment_type">development</field>
+        <field name="execution_mode">orm</field>
+        <field name="operation_type">write</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_manager</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">15000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_development_orm_unlink" model="queryone.execution.policy">
+        <field name="name">Development — ORM Delete</field>
+        <field name="environment_type">development</field>
+        <field name="execution_mode">orm</field>
+        <field name="operation_type">unlink</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_admin</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">1000</field>
+        <field name="timeout_ms">15000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_development_handler_handler" model="queryone.execution.policy">
+        <field name="name">Development — Registered Handler</field>
+        <field name="environment_type">development</field>
+        <field name="execution_mode">handler</field>
+        <field name="operation_type">handler</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_operator</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">30000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_test_sql_select" model="queryone.execution.policy">
+        <field name="name">Test — SELECT</field>
+        <field name="environment_type">test</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">select</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_user</field>
+        <field name="require_approval">False</field>
+        <field name="require_confirmation">False</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_test_sql_insert" model="queryone.execution.policy">
+        <field name="name">Test — INSERT</field>
+        <field name="environment_type">test</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">insert</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_manager</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_test_sql_update" model="queryone.execution.policy">
+        <field name="name">Test — UPDATE</field>
+        <field name="environment_type">test</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">update</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_manager</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_test_sql_delete" model="queryone.execution.policy">
+        <field name="name">Test — DELETE</field>
+        <field name="environment_type">test</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">delete</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_admin</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">1000</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_test_orm_create" model="queryone.execution.policy">
+        <field name="name">Test — ORM Create</field>
+        <field name="environment_type">test</field>
+        <field name="execution_mode">orm</field>
+        <field name="operation_type">create</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_operator</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">15000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_test_orm_write" model="queryone.execution.policy">
+        <field name="name">Test — ORM Write</field>
+        <field name="environment_type">test</field>
+        <field name="execution_mode">orm</field>
+        <field name="operation_type">write</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_manager</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">15000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_test_orm_unlink" model="queryone.execution.policy">
+        <field name="name">Test — ORM Delete</field>
+        <field name="environment_type">test</field>
+        <field name="execution_mode">orm</field>
+        <field name="operation_type">unlink</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_admin</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">1000</field>
+        <field name="timeout_ms">15000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_test_handler_handler" model="queryone.execution.policy">
+        <field name="name">Test — Registered Handler</field>
+        <field name="environment_type">test</field>
+        <field name="execution_mode">handler</field>
+        <field name="operation_type">handler</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_operator</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">30000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_demo_sql_select" model="queryone.execution.policy">
+        <field name="name">Demo — SELECT</field>
+        <field name="environment_type">demo</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">select</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_user</field>
+        <field name="require_approval">False</field>
+        <field name="require_confirmation">False</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_demo_sql_insert" model="queryone.execution.policy">
+        <field name="name">Demo — INSERT</field>
+        <field name="environment_type">demo</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">insert</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_manager</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_demo_sql_update" model="queryone.execution.policy">
+        <field name="name">Demo — UPDATE</field>
+        <field name="environment_type">demo</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">update</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_manager</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_demo_sql_delete" model="queryone.execution.policy">
+        <field name="name">Demo — DELETE</field>
+        <field name="environment_type">demo</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">delete</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_admin</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">1000</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_demo_orm_create" model="queryone.execution.policy">
+        <field name="name">Demo — ORM Create</field>
+        <field name="environment_type">demo</field>
+        <field name="execution_mode">orm</field>
+        <field name="operation_type">create</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_operator</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">15000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_demo_orm_write" model="queryone.execution.policy">
+        <field name="name">Demo — ORM Write</field>
+        <field name="environment_type">demo</field>
+        <field name="execution_mode">orm</field>
+        <field name="operation_type">write</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_manager</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">15000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_demo_orm_unlink" model="queryone.execution.policy">
+        <field name="name">Demo — ORM Delete</field>
+        <field name="environment_type">demo</field>
+        <field name="execution_mode">orm</field>
+        <field name="operation_type">unlink</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_admin</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">1000</field>
+        <field name="timeout_ms">15000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_demo_handler_handler" model="queryone.execution.policy">
+        <field name="name">Demo — Registered Handler</field>
+        <field name="environment_type">demo</field>
+        <field name="execution_mode">handler</field>
+        <field name="operation_type">handler</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_operator</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">30000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_staging_sql_select" model="queryone.execution.policy">
+        <field name="name">Staging — SELECT</field>
+        <field name="environment_type">staging</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">select</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_user</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">False</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_staging_sql_insert" model="queryone.execution.policy">
+        <field name="name">Staging — INSERT</field>
+        <field name="environment_type">staging</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">insert</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_manager</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">1000</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_staging_sql_update" model="queryone.execution.policy">
+        <field name="name">Staging — UPDATE</field>
+        <field name="environment_type">staging</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">update</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_manager</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">1000</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_staging_sql_delete" model="queryone.execution.policy">
+        <field name="name">Staging — DELETE</field>
+        <field name="environment_type">staging</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">delete</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_admin</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">500</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_staging_orm_create" model="queryone.execution.policy">
+        <field name="name">Staging — ORM Create</field>
+        <field name="environment_type">staging</field>
+        <field name="execution_mode">orm</field>
+        <field name="operation_type">create</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_manager</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">1000</field>
+        <field name="timeout_ms">15000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_staging_orm_write" model="queryone.execution.policy">
+        <field name="name">Staging — ORM Write</field>
+        <field name="environment_type">staging</field>
+        <field name="execution_mode">orm</field>
+        <field name="operation_type">write</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_manager</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">1000</field>
+        <field name="timeout_ms">15000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_staging_orm_unlink" model="queryone.execution.policy">
+        <field name="name">Staging — ORM Delete</field>
+        <field name="environment_type">staging</field>
+        <field name="execution_mode">orm</field>
+        <field name="operation_type">unlink</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_admin</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">500</field>
+        <field name="timeout_ms">15000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_staging_handler_handler" model="queryone.execution.policy">
+        <field name="name">Staging — Registered Handler</field>
+        <field name="environment_type">staging</field>
+        <field name="execution_mode">handler</field>
+        <field name="operation_type">handler</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_manager</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">1000</field>
+        <field name="timeout_ms">30000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_production_sql_select" model="queryone.execution.policy">
+        <field name="name">Production — SELECT</field>
+        <field name="environment_type">production</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">select</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_user</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">False</field>
+        <field name="max_rows">5000</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_production_sql_insert" model="queryone.execution.policy">
+        <field name="name">Production — INSERT</field>
+        <field name="environment_type">production</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">insert</field>
+        <field name="enabled">False</field>
+        <field name="required_group_xmlid">queryone.group_queryone_admin</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">500</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_production_sql_update" model="queryone.execution.policy">
+        <field name="name">Production — UPDATE</field>
+        <field name="environment_type">production</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">update</field>
+        <field name="enabled">False</field>
+        <field name="required_group_xmlid">queryone.group_queryone_admin</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">500</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_production_sql_delete" model="queryone.execution.policy">
+        <field name="name">Production — DELETE</field>
+        <field name="environment_type">production</field>
+        <field name="execution_mode">sql</field>
+        <field name="operation_type">delete</field>
+        <field name="enabled">False</field>
+        <field name="required_group_xmlid">queryone.group_queryone_admin</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">100</field>
+        <field name="timeout_ms">10000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_production_orm_create" model="queryone.execution.policy">
+        <field name="name">Production — ORM Create</field>
+        <field name="environment_type">production</field>
+        <field name="execution_mode">orm</field>
+        <field name="operation_type">create</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_manager</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">500</field>
+        <field name="timeout_ms">15000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_production_orm_write" model="queryone.execution.policy">
+        <field name="name">Production — ORM Write</field>
+        <field name="environment_type">production</field>
+        <field name="execution_mode">orm</field>
+        <field name="operation_type">write</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_manager</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">500</field>
+        <field name="timeout_ms">15000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_production_orm_unlink" model="queryone.execution.policy">
+        <field name="name">Production — ORM Delete</field>
+        <field name="environment_type">production</field>
+        <field name="execution_mode">orm</field>
+        <field name="operation_type">unlink</field>
+        <field name="enabled">False</field>
+        <field name="required_group_xmlid">queryone.group_queryone_admin</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">100</field>
+        <field name="timeout_ms">15000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+    <record id="policy_production_handler_handler" model="queryone.execution.policy">
+        <field name="name">Production — Registered Handler</field>
+        <field name="environment_type">production</field>
+        <field name="execution_mode">handler</field>
+        <field name="operation_type">handler</field>
+        <field name="enabled">True</field>
+        <field name="required_group_xmlid">queryone.group_queryone_manager</field>
+        <field name="require_approval">True</field>
+        <field name="require_confirmation">True</field>
+        <field name="max_rows">500</field>
+        <field name="timeout_ms">30000</field>
+        <field name="lock_timeout_ms">3000</field>
+    </record>
+</odoo>

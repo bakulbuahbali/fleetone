@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Idempotent offline queue with a fixed owner-safe operation whitelist."""
 
@@ -190,7 +191,8 @@ class FleetOneMobileSync(models.Model):
             "state": "processing", "attempt_count": attempt, "error_message": False,
         })
         try:
-            result_model, result_id, result_reference, result_payload = self._dispatch_owner_operation()
+            with self.env.cr.savepoint():
+                result_model, result_id, result_reference, result_payload = self._dispatch_owner_operation()
             self.sudo().with_context(**internal_context()).write({
                 "state": "done",
                 "processed_at": fields.Datetime.now(),
@@ -268,6 +270,8 @@ class FleetOneMobileSync(models.Model):
                 "result": result,
                 "comment": incoming.get("comment"),
             }
+            values.update({'di_value':float(incoming.get('value') or 0),
+                           'di_value_entered':bool(incoming.get('value_entered'))})
             if line:
                 line.write(values)
             else:
@@ -278,7 +282,14 @@ class FleetOneMobileSync(models.Model):
                     "category": category,
                     "required": bool(incoming.get("required", False)),
                 })
-                Line.create(values)
+                line = Line.create(values)
+            photos = incoming.get('photos') or []
+            if not isinstance(photos,list) or len(photos) > 5:
+                raise ValidationError(_('At most five photos per checklist item.'))
+            for photo in photos:
+                self._user_model('fleetone.inspection.photo').create({
+                    'line_id':line.id,'name':str(photo.get('name') or 'Mobile photo')[:120],
+                    'image':photo.get('image')})
 
     def _dispatch_owner_operation(self):
         """Dispatch only fixed FleetOne owner services; never client-selected model/method."""
@@ -313,6 +324,7 @@ class FleetOneMobileSync(models.Model):
                 "comment": payload.get("comment") or payload.get("notes"),
             })
             self._apply_trip_inspection_lines(inspection, lines)
+            inspection.write({"di_confirmed": bool(payload.get("confirmed"))})
             inspection.action_post()
             return inspection._name, inspection.id, inspection.display_name, {"state": inspection.state}
 
@@ -468,3 +480,4 @@ class FleetOneMobileSync(models.Model):
         for item in items:
             item._process_one()
         return True
+

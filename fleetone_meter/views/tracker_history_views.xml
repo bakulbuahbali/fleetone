@@ -12,10 +12,10 @@
                         class="btn-secondary" invisible="state != 'closed' or meter_reading_id"
                         groups="fleetone_meter.group_fleetone_meter_user"/>
             </xpath>
-            <xpath expr="//div[contains(@class, 'oe_title')]" position="before">
+            <xpath expr="//div[hasclass('oe_title')]" position="before">
                 <div class="oe_button_box" name="button_box">
                     <button name="action_open_meter_reading" type="object" class="oe_stat_button" icon="fa-tachometer"
-                            invisible="not meter_reading_id" groups="fleetone_meter.group_fleetone_meter_user">
+                            invisible="not meter_reading_id" groups="fleetone_meter.group_fleetone_meter_user" title="Tachometer">
                         <div class="o_stat_info"><span class="o_stat_text">Meter Reading</span></div>
                     </button>
                 </div>

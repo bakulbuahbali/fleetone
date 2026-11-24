@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_alertone" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.alertone</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mail.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="AlertOne" string="AlertOne" name="alertone" groups="base.group_system">
+                    <block title="Notifications" id="alertone_notification_settings">
+                        <setting string="Popup / Toast Notifications" help="Show real-time AlertOne popup messages automatically in the Odoo web client for logged-in internal users when the Popup / Toast channel is selected.">
+                            <field name="alertone_enable_popup"/>
+                        </setting>
+                        <setting string="Email Notifications" help="Allow AlertOne to queue email notifications for contacts with email addresses.">
+                            <field name="alertone_enable_email"/>
+                        </setting>
+                        <setting string="Odoo Activities" help="Allow AlertOne to create mail.activity follow-up items for internal users.">
+                            <field name="alertone_enable_activity"/>
+                        </setting>
+                        <setting string="Chatter Logging" help="Allow AlertOne to post notification events in Chatter.">
+                            <field name="alertone_enable_chatter"/>
+                        </setting>
+                    </block>
+                    <block title="Processing" id="alertone_processing_settings">
+                        <setting string="Default Snooze Duration" help="Default snooze duration used by integrations that do not specify one explicitly.">
+                            <field name="alertone_default_snooze_hours"/><span class="ms-2">hours</span>
+                        </setting>
+                        <setting string="Closed Alert Retention" help="Archive closed alerts after the configured number of months. Set 0 to disable automatic archiving.">
+                            <field name="alertone_retention_months"/><span class="ms-2">months</span>
+                        </setting>
+                        <setting string="Rule Evaluation Batch Size" help="Maximum source records evaluated per rule per cron cycle.">
+                            <field name="alertone_batch_size"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_alertone_settings" model="ir.actions.act_window">
+        <field name="name">AlertOne Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'alertone'}</field>
+    </record>
+</odoo>

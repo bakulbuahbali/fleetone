@@ -7,4 +7,3 @@ from . import stock_receipt
 from . import supplierinfo
 from . import purchase_config
 from . import part_extensions
-

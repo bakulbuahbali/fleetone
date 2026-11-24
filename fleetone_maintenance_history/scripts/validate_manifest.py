@@ -219,7 +219,7 @@ def xml_gate() -> tuple[set[str], int]:
 
 
 def manifest_gate(manifest: dict) -> None:
-    if manifest.get("version") != "19.0.2.0.3":
+    if manifest.get("version") != "19.0.2.3.0":
         fail("unexpected module version")
     depends = set(manifest.get("depends", []))
     if "fleetone_repair" not in depends or "fleetone_workshop" not in depends:

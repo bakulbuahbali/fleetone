@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """FleetWise-friendly navigation from Fuel Tickets to mounted Tires.
 

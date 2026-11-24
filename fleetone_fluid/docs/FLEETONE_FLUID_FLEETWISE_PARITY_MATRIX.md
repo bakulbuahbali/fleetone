@@ -1,4 +1,3 @@
-
 # FleetOne Fluid — FleetWise V6 Parity Matrix
 
 | FleetWise V6 behavior | FleetOne #14 implementation | Status |
@@ -17,4 +16,5 @@
 | MPG/GPH fuel analysis | #15 Fuel | DEFERRED BY PUBLISHED OWNERSHIP |
 
 FleetWise V6 is a functional blueprint, not a requirement to reproduce its old database-key or unrestricted posted-edit design. FleetOne uses relational Odoo evidence, explicit lifecycles and backend authorization.
+
 

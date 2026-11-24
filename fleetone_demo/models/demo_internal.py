@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 from odoo import _
 from odoo.exceptions import AccessError, UserError
@@ -65,5 +63,3 @@ def require_destructive_latch(env):
             _("Demo Reset/Rebuild is disabled by the destructive-action safety latch.")
         )
     return True
-
-

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_queryone_scenario_run_list" model="ir.ui.view">
+        <field name="name">queryone.scenario.run.list</field><field name="model">queryone.scenario.run</field>
+        <field name="arch" type="xml">
+            <list string="Scenario Runs" create="false" edit="false" delete="false" default_order="started_at desc"
+                  decoration-success="state == 'success'" decoration-warning="state == 'partial'" decoration-danger="state == 'failed'" decoration-muted="state == 'reset'">
+                <field name="name"/><field name="scenario_id"/><field name="started_at"/><field name="user_id"/><field name="state" widget="badge"/><field name="environment_type"/><field name="atomicity" optional="show"/><field name="created_record_count" optional="show"/><field name="updated_record_count" optional="show"/><field name="execution_count" optional="show"/><field name="demo_record_count" optional="show"/><field name="failed_execution_count" optional="show"/><field name="duration_ms" optional="show"/>
+                <button name="action_open_executions" type="object" icon="fa-history" title="Open Executions"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_queryone_scenario_run_form" model="ir.ui.view">
+        <field name="name">queryone.scenario.run.form</field><field name="model">queryone.scenario.run</field>
+        <field name="arch" type="xml">
+            <form string="QueryOne Scenario Run" create="false" edit="false" delete="false">
+                <header><button name="action_open_scenario" type="object" string="Open Scenario"/><button name="action_open_executions" type="object" string="Executions"/><field name="state" widget="statusbar" statusbar_visible="draft,running,success,partial,failed,reset,cancelled"/></header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_executions" type="object" class="oe_stat_button" icon="fa-history"><field name="execution_count" widget="statinfo" string="Executions"/></button>
+                        <button name="action_open_demo_records" type="object" class="oe_stat_button" icon="fa-database"><field name="demo_record_count" widget="statinfo" string="Provenance"/></button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1><h2><field name="scenario_id"/></h2></div>
+                    <group><group string="Run"><field name="user_id"/><field name="company_id"/><field name="database_name"/><field name="environment_type"/><field name="atomicity"/><field name="rerun_policy"/></group><group string="Timing &amp; Volume"><field name="started_at"/><field name="finished_at"/><field name="duration_ms"/><field name="created_record_count"/><field name="updated_record_count"/><field name="failed_execution_count"/><field name="reset_at"/><field name="reset_by"/></group></group>
+                    <notebook><page string="Executions"><field name="execution_ids" readonly="1"><list create="false" edit="false" delete="false"><field name="name"/><field name="scenario_step_id"/><field name="query_id"/><field name="state" widget="badge"/><field name="affected_rows"/><field name="duration_ms"/></list></field></page><page string="Runtime Parameters"><field name="parameter_snapshot" nolabel="1"/></page><page string="Message"><field name="message" nolabel="1"/><field name="error_message" nolabel="1"/></page></notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_queryone_scenario_run_search" model="ir.ui.view">
+        <field name="name">queryone.scenario.run.search</field><field name="model">queryone.scenario.run</field>
+        <field name="arch" type="xml"><search string="Search Scenario Runs"><field name="name"/><field name="scenario_id"/><field name="user_id"/><filter string="Success" name="success" domain="[('state','=','success')]"/><filter string="Failed" name="failed" domain="[('state','=','failed')]"/><filter string="Partial" name="partial" domain="[('state','=','partial')]"/><group><filter string="Scenario" name="group_scenario" context="{'group_by':'scenario_id'}"/><filter string="State" name="group_state" context="{'group_by':'state'}"/><filter string="Environment" name="group_environment" context="{'group_by':'environment_type'}"/><filter string="Day" name="group_day" context="{'group_by':'started_at:day'}"/></group></search></field>
+    </record>
+    <record id="action_queryone_scenario_run" model="ir.actions.act_window"><field name="name">Scenario Runs</field><field name="res_model">queryone.scenario.run</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_queryone_scenario_run_search"/></record>
+</odoo>

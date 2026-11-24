@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 from odoo import fields, models, _
 from odoo.exceptions import AccessError, ValidationError
@@ -48,5 +46,3 @@ class ResConfigSettings(models.TransientModel):
         if safety.destructive_enabled() != bool(self.fleetone_demo_allow_destructive_actions):
             raise ValidationError(_("FleetOne Demo Reset/Rebuild safety latch did not persist."))
         return result
-
-

@@ -1,0 +1,310 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <data noupdate="1">
+    <record id="presentation_category" model="queryone.query.category">
+      <field name="name">FleetOne — Presentasi Reminder</field>
+    <field name="code">FLEETONE_PRESENTATION_REMINDERS</field></record>
+    <record id="query_foundation" model="queryone.query">
+      <field name="name">01 — Unit, Pengemudi dan Meter</field>
+      <field name="code">FO-PRESENT-FOUNDATION</field>
+      <field name="sequence">10</field>
+      <field name="execution_mode">handler</field>
+      <field name="operation_type">handler</field>
+      <field name="handler_code">fleetone.presentation.foundation</field>
+      <field name="description">Membuat data sumber melalui ORM dan aksi resmi, kemudian Validate → Preview → Activate → Evaluate binding scoped. Batch sama tidak menggandakan data. Environment development/test/demo saja.</field>
+      <field name="visibility">system</field>
+      <field name="category_id" ref="presentation_category"/>
+      <field name="company_id" eval="False"/>
+      <field name="require_confirmation" eval="True"/>
+    </record>
+    <record id="parameter_foundation_batch" model="queryone.query.parameter">
+      <field name="query_id" ref="query_foundation"/>
+      <field name="name">batch</field>
+      <field name="label">Batch Presentasi</field>
+      <field name="data_type">string</field>
+      <field name="default_value">KLIEN01</field>
+      <field name="required" eval="True"/>
+    </record>
+    <record id="query_legal" model="queryone.query">
+      <field name="name">02 — SIM, Sertifikasi dan Legalitas Unit</field>
+      <field name="code">FO-PRESENT-LEGAL</field>
+      <field name="sequence">20</field>
+      <field name="execution_mode">handler</field>
+      <field name="operation_type">handler</field>
+      <field name="handler_code">fleetone.presentation.legal</field>
+      <field name="description">Membuat data sumber melalui ORM dan aksi resmi, kemudian Validate → Preview → Activate → Evaluate binding scoped. Batch sama tidak menggandakan data. Environment development/test/demo saja.</field>
+      <field name="visibility">system</field>
+      <field name="category_id" ref="presentation_category"/>
+      <field name="company_id" eval="False"/>
+      <field name="require_confirmation" eval="True"/>
+    </record>
+    <record id="parameter_legal_batch" model="queryone.query.parameter">
+      <field name="query_id" ref="query_legal"/>
+      <field name="name">batch</field>
+      <field name="label">Batch Presentasi</field>
+      <field name="data_type">string</field>
+      <field name="default_value">KLIEN01</field>
+      <field name="required" eval="True"/>
+    </record>
+    <record id="query_fluid" model="queryone.query">
+      <field name="name">03 — Sembilan Titik Fluid dan Baseline</field>
+      <field name="code">FO-PRESENT-FLUID</field>
+      <field name="sequence">30</field>
+      <field name="execution_mode">handler</field>
+      <field name="operation_type">handler</field>
+      <field name="handler_code">fleetone.presentation.fluid</field>
+      <field name="description">Membuat data sumber melalui ORM dan aksi resmi, kemudian Validate → Preview → Activate → Evaluate binding scoped. Batch sama tidak menggandakan data. Environment development/test/demo saja.</field>
+      <field name="visibility">system</field>
+      <field name="category_id" ref="presentation_category"/>
+      <field name="company_id" eval="False"/>
+      <field name="require_confirmation" eval="True"/>
+    </record>
+    <record id="parameter_fluid_batch" model="queryone.query.parameter">
+      <field name="query_id" ref="query_fluid"/>
+      <field name="name">batch</field>
+      <field name="label">Batch Presentasi</field>
+      <field name="data_type">string</field>
+      <field name="default_value">KLIEN01</field>
+      <field name="required" eval="True"/>
+    </record>
+    <record id="query_maintenance" model="queryone.query">
+      <field name="name">04 — PM Umum dan Enam Pekerjaan Berkala</field>
+      <field name="code">FO-PRESENT-MAINTENANCE</field>
+      <field name="sequence">40</field>
+      <field name="execution_mode">handler</field>
+      <field name="operation_type">handler</field>
+      <field name="handler_code">fleetone.presentation.maintenance</field>
+      <field name="description">Membuat data sumber melalui ORM dan aksi resmi, kemudian Validate → Preview → Activate → Evaluate binding scoped. Batch sama tidak menggandakan data. Environment development/test/demo saja.</field>
+      <field name="visibility">system</field>
+      <field name="category_id" ref="presentation_category"/>
+      <field name="company_id" eval="False"/>
+      <field name="require_confirmation" eval="True"/>
+    </record>
+    <record id="parameter_maintenance_batch" model="queryone.query.parameter">
+      <field name="query_id" ref="query_maintenance"/>
+      <field name="name">batch</field>
+      <field name="label">Batch Presentasi</field>
+      <field name="data_type">string</field>
+      <field name="default_value">KLIEN01</field>
+      <field name="required" eval="True"/>
+    </record>
+    <record id="query_inspections" model="queryone.query">
+      <field name="name">05 — Inspeksi Digital dan Safety Hold</field>
+      <field name="code">FO-PRESENT-INSPECTIONS</field>
+      <field name="sequence">50</field>
+      <field name="execution_mode">handler</field>
+      <field name="operation_type">handler</field>
+      <field name="handler_code">fleetone.presentation.inspections</field>
+      <field name="description">Membuat data sumber melalui ORM dan aksi resmi, kemudian Validate → Preview → Activate → Evaluate binding scoped. Batch sama tidak menggandakan data. Environment development/test/demo saja.</field>
+      <field name="visibility">system</field>
+      <field name="category_id" ref="presentation_category"/>
+      <field name="company_id" eval="False"/>
+      <field name="require_confirmation" eval="True"/>
+    </record>
+    <record id="parameter_inspections_batch" model="queryone.query.parameter">
+      <field name="query_id" ref="query_inspections"/>
+      <field name="name">batch</field>
+      <field name="label">Batch Presentasi</field>
+      <field name="data_type">string</field>
+      <field name="default_value">KLIEN01</field>
+      <field name="required" eval="True"/>
+    </record>
+    <record id="query_commercial" model="queryone.query">
+      <field name="name">06 — Polis, Premi dan Kontrak</field>
+      <field name="code">FO-PRESENT-COMMERCIAL</field>
+      <field name="sequence">60</field>
+      <field name="execution_mode">handler</field>
+      <field name="operation_type">handler</field>
+      <field name="handler_code">fleetone.presentation.commercial</field>
+      <field name="description">Membuat data sumber melalui ORM dan aksi resmi, kemudian Validate → Preview → Activate → Evaluate binding scoped. Batch sama tidak menggandakan data. Environment development/test/demo saja.</field>
+      <field name="visibility">system</field>
+      <field name="category_id" ref="presentation_category"/>
+      <field name="company_id" eval="False"/>
+      <field name="require_confirmation" eval="True"/>
+    </record>
+    <record id="parameter_commercial_batch" model="queryone.query.parameter">
+      <field name="query_id" ref="query_commercial"/>
+      <field name="name">batch</field>
+      <field name="label">Batch Presentasi</field>
+      <field name="data_type">string</field>
+      <field name="default_value">KLIEN01</field>
+      <field name="required" eval="True"/>
+    </record>
+    <record id="query_operations" model="queryone.query">
+      <field name="name">07 — Operasional, Alat, Compliance dan Payroll</field>
+      <field name="code">FO-PRESENT-OPERATIONS</field>
+      <field name="sequence">70</field>
+      <field name="execution_mode">handler</field>
+      <field name="operation_type">handler</field>
+      <field name="handler_code">fleetone.presentation.operations</field>
+      <field name="description">Membuat data sumber melalui ORM dan aksi resmi, kemudian Validate → Preview → Activate → Evaluate binding scoped. Batch sama tidak menggandakan data. Environment development/test/demo saja.</field>
+      <field name="visibility">system</field>
+      <field name="category_id" ref="presentation_category"/>
+      <field name="company_id" eval="False"/>
+      <field name="require_confirmation" eval="True"/>
+    </record>
+    <record id="parameter_operations_batch" model="queryone.query.parameter">
+      <field name="query_id" ref="query_operations"/>
+      <field name="name">batch</field>
+      <field name="label">Batch Presentasi</field>
+      <field name="data_type">string</field>
+      <field name="default_value">KLIEN01</field>
+      <field name="required" eval="True"/>
+    </record>
+    <record id="query_tires" model="queryone.query">
+      <field name="name">08 — Ban Fisik, Tapak, Garansi dan Usia</field>
+      <field name="code">FO-PRESENT-TIRES</field>
+      <field name="sequence">80</field>
+      <field name="execution_mode">handler</field>
+      <field name="operation_type">handler</field>
+      <field name="handler_code">fleetone.presentation.tires</field>
+      <field name="description">Membuat data sumber melalui ORM dan aksi resmi, kemudian Validate → Preview → Activate → Evaluate binding scoped. Batch sama tidak menggandakan data. Environment development/test/demo saja.</field>
+      <field name="visibility">system</field>
+      <field name="category_id" ref="presentation_category"/>
+      <field name="company_id" eval="False"/>
+      <field name="require_confirmation" eval="True"/>
+    </record>
+    <record id="parameter_tires_batch" model="queryone.query.parameter">
+      <field name="query_id" ref="query_tires"/>
+      <field name="name">batch</field>
+      <field name="label">Batch Presentasi</field>
+      <field name="data_type">string</field>
+      <field name="default_value">KLIEN01</field>
+      <field name="required" eval="True"/>
+    </record>
+    <record id="query_00_company" model="queryone.query">
+      <field name="name">00 — Cari ID Company</field>
+      <field name="code">FO-CHECK-00_COMPANY</field>
+      <field name="sequence">900</field>
+      <field name="execution_mode">sql</field>
+      <field name="operation_type">select</field>
+      <field name="sql_text">SELECT id, name FROM res_company ORDER BY id</field>
+      <field name="visibility">system</field>
+      <field name="category_id" ref="presentation_category"/>
+      <field name="company_id" eval="False"/>
+    </record>
+    <record id="query_90_catalogue" model="queryone.query">
+      <field name="name">90 — Cakupan 125 Reminder</field>
+      <field name="code">FO-CHECK-90_CATALOGUE</field>
+      <field name="sequence">900</field>
+      <field name="execution_mode">sql</field>
+      <field name="operation_type">select</field>
+      <field name="sql_text">SELECT c.code, c.name, c.source_model, c.source_gap,
+       b.id AS binding_id, b.state AS binding_state, b.validation_message
+FROM fleetone_alertone_catalogue c
+LEFT JOIN fleetone_alertone_binding b ON b.catalogue_id = c.id AND b.company_id = %(company_id)s
+ORDER BY c.code</field>
+      <field name="visibility">system</field>
+      <field name="category_id" ref="presentation_category"/>
+      <field name="company_id" eval="False"/>
+    </record>
+    <record id="parameter_90_catalogue_company" model="queryone.query.parameter">
+      <field name="query_id" ref="query_90_catalogue"/>
+      <field name="name">company_id</field>
+      <field name="label">ID Company Hasil Query 00</field>
+      <field name="data_type">integer</field>
+      <field name="required" eval="True"/>
+    </record>
+    <record id="query_91_alerts" model="queryone.query">
+      <field name="name">91 — Alert FleetOne Terbuka</field>
+      <field name="code">FO-CHECK-91_ALERTS</field>
+      <field name="sequence">900</field>
+      <field name="execution_mode">sql</field>
+      <field name="operation_type">select</field>
+      <field name="sql_text">SELECT a.id, b.code AS reminder, a.name, a.state, a.severity_code,
+       a.due_datetime, a.res_model, a.res_id, a.assigned_user_id
+FROM alertone_alert a
+JOIN fleetone_alertone_binding b ON b.id = a.fleetone_bridge_binding_id
+WHERE a.company_id = %(company_id)s
+  AND a.state NOT IN ('resolved', 'abandoned')
+ORDER BY a.severity_level DESC, a.id DESC</field>
+      <field name="visibility">system</field>
+      <field name="category_id" ref="presentation_category"/>
+      <field name="company_id" eval="False"/>
+    </record>
+    <record id="parameter_91_alerts_company" model="queryone.query.parameter">
+      <field name="query_id" ref="query_91_alerts"/>
+      <field name="name">company_id</field>
+      <field name="label">ID Company Hasil Query 00</field>
+      <field name="data_type">integer</field>
+      <field name="required" eval="True"/>
+    </record>
+    <record id="query_92_delivery" model="queryone.query">
+      <field name="name">92 — Bukti Delivery AlertOne</field>
+      <field name="code">FO-CHECK-92_DELIVERY</field>
+      <field name="sequence">900</field>
+      <field name="execution_mode">sql</field>
+      <field name="operation_type">select</field>
+      <field name="sql_text">SELECT d.id, b.code AS reminder, d.alert_id, ch.code AS channel,
+       d.state, d.attempted_at, d.user_id, d.error
+FROM alertone_delivery d
+JOIN alertone_alert a ON a.id = d.alert_id
+JOIN alertone_channel ch ON ch.id = d.channel_id
+JOIN fleetone_alertone_binding b ON b.id = a.fleetone_bridge_binding_id
+WHERE a.company_id = %(company_id)s
+ORDER BY d.id DESC</field>
+      <field name="visibility">system</field>
+      <field name="category_id" ref="presentation_category"/>
+      <field name="company_id" eval="False"/>
+    </record>
+    <record id="parameter_92_delivery_company" model="queryone.query.parameter">
+      <field name="query_id" ref="query_92_delivery"/>
+      <field name="name">company_id</field>
+      <field name="label">ID Company Hasil Query 00</field>
+      <field name="data_type">integer</field>
+      <field name="required" eval="True"/>
+    </record>
+    <record id="query_93_evaluations" model="queryone.query">
+      <field name="name">93 — Hasil Evaluasi Bridge</field>
+      <field name="code">FO-CHECK-93_EVALUATIONS</field>
+      <field name="sequence">900</field>
+      <field name="execution_mode">sql</field>
+      <field name="operation_type">select</field>
+      <field name="sql_text">SELECT r.id, b.code, r.mode, r.state, r.evaluated_count,
+       r.candidate_count, r.alerted_count, r.error_count, r.message
+FROM fleetone_alertone_run r
+JOIN fleetone_alertone_binding b ON b.id = r.binding_id
+WHERE b.company_id = %(company_id)s
+ORDER BY r.id DESC</field>
+      <field name="visibility">system</field>
+      <field name="category_id" ref="presentation_category"/>
+      <field name="company_id" eval="False"/>
+    </record>
+    <record id="parameter_93_evaluations_company" model="queryone.query.parameter">
+      <field name="query_id" ref="query_93_evaluations"/>
+      <field name="name">company_id</field>
+      <field name="label">ID Company Hasil Query 00</field>
+      <field name="data_type">integer</field>
+      <field name="required" eval="True"/>
+    </record>
+    <record id="query_94_owned_records" model="queryone.query">
+      <field name="name">94 — Identitas Data Presentasi</field>
+      <field name="code">FO-CHECK-94_OWNED_RECORDS</field>
+      <field name="sequence">900</field>
+      <field name="execution_mode">sql</field>
+      <field name="operation_type">select</field>
+      <field name="sql_text">SELECT x.name AS external_key, x.model, x.res_id
+FROM ir_model_data x
+WHERE x.module = '__fleetone_present__'
+  AND split_part(x.name, '_', 1) = ('c' || CAST(%(company_id)s AS text))
+ORDER BY x.model, x.name</field>
+      <field name="visibility">system</field>
+      <field name="category_id" ref="presentation_category"/>
+      <field name="company_id" eval="False"/>
+    </record>
+    <record id="parameter_94_owned_records_company" model="queryone.query.parameter">
+      <field name="query_id" ref="query_94_owned_records"/>
+      <field name="name">company_id</field>
+      <field name="label">ID Company Hasil Query 00</field>
+      <field name="data_type">integer</field>
+      <field name="required" eval="True"/>
+    </record>
+  </data>
+  <record id="action_presentation_queries" model="ir.actions.act_window">
+    <field name="name">FleetOne — Presentasi Reminder</field>
+    <field name="res_model">queryone.query</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain" eval="[('category_id','=',ref('presentation_category'))]"/>
+  </record>
+  <menuitem id="menu_presentation_queries" name="FleetOne Presentasi" parent="queryone.menu_queryone_workspace" action="action_presentation_queries" sequence="15" groups="queryone.group_queryone_admin"/>
+</odoo>

@@ -90,4 +90,3 @@ Any future Codex repair is limited to **one bounded implementation attempt for o
 ## HARD GATE 15 — ENTERPRISE COMPLETENESS MATRIX
 
 `FLEETONE_SUPPLIES_ENTERPRISE_COMPLETENESS_MATRIX.md` separately tracks preservation, FleetWise parity, ownership, dependency direction, Odoo 19 compatibility, UI/UX, security, Stock authority, cost semantics, evidence, tests, static validation and runtime status. **Source/static PASS is never runtime PASS.**
-

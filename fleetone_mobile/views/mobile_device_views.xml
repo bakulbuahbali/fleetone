@@ -22,7 +22,7 @@
     <field name="name">fleetone.mobile.device.kanban</field><field name="model">fleetone.mobile.device</field>
     <field name="arch" type="xml"><kanban class="o_kanban_small_column">
       <field name="code"/><field name="name"/><field name="user_id"/><field name="vehicle_id"/><field name="platform"/><field name="state"/><field name="last_seen_at"/>
-      <templates><t t-name="card"><div class="p-2"><div class="d-flex justify-content-between"><strong><field name="name"/></strong><field name="state" widget="label_selection"/></div><div class="text-muted"><field name="code"/> · <field name="platform"/></div><div class="mt-2"><span class="fa fa-user me-1"/><field name="user_id"/></div><div t-if="record.vehicle_id.raw_value"><span class="fa fa-truck me-1"/><field name="vehicle_id"/></div><div class="small text-muted mt-2">Last seen: <field name="last_seen_at"/></div></div></t></templates>
+      <templates><t t-name="card"><div class="p-2"><div class="d-flex justify-content-between"><strong><field name="name"/></strong><field name="state" widget="label_selection"/></div><div class="text-muted"><field name="code"/> · <field name="platform"/></div><div class="mt-2"><span class="fa fa-user me-1" title="Employee"/><field name="user_id"/></div><div t-if="record.vehicle_id.raw_value"><span class="fa fa-truck me-1" title="Vehicle"/><field name="vehicle_id"/></div><div class="small text-muted mt-2">Last seen: <field name="last_seen_at"/></div></div></t></templates>
     </kanban></field>
   </record>
 
@@ -30,18 +30,18 @@
     <field name="name">fleetone.mobile.device.form</field><field name="model">fleetone.mobile.device</field>
     <field name="arch" type="xml"><form string="Mobile Device">
       <header>
-        <button name="action_open_pairing_wizard" type="object" string="Issue Pairing Code" class="btn-primary" icon="fa-qrcode" groups="fleetone_mobile.group_fleetone_mobile_manager" invisible="state == 'revoked'"/>
-        <button name="action_suspend" type="object" string="Suspend" icon="fa-pause" groups="fleetone_mobile.group_fleetone_mobile_manager" invisible="state != 'paired'"/>
-        <button name="action_resume" type="object" string="Resume" class="btn-primary" icon="fa-play" groups="fleetone_mobile.group_fleetone_mobile_manager" invisible="state != 'suspended'"/>
-        <button name="action_revoke" type="object" string="Revoke" icon="fa-ban" groups="fleetone_mobile.group_fleetone_mobile_manager" invisible="state == 'revoked'" confirm="Revoke this trusted Device and all active Mobile Sessions?"/>
+        <button name="action_open_pairing_wizard" type="object" string="Issue Pairing Code" class="btn-primary" icon="fa-qrcode" groups="fleetone_mobile.group_fleetone_mobile_manager" invisible="state == 'revoked'" title="Issue Pairing Code"/>
+        <button name="action_suspend" type="object" string="Suspend" icon="fa-pause" groups="fleetone_mobile.group_fleetone_mobile_manager" invisible="state != 'paired'" title="Suspend"/>
+        <button name="action_resume" type="object" string="Resume" class="btn-primary" icon="fa-play" groups="fleetone_mobile.group_fleetone_mobile_manager" invisible="state != 'suspended'" title="Resume"/>
+        <button name="action_revoke" type="object" string="Revoke" icon="fa-ban" groups="fleetone_mobile.group_fleetone_mobile_manager" invisible="state == 'revoked'" confirm="Revoke this trusted Device and all active Mobile Sessions?" title="Revoke"/>
         <field name="state" widget="statusbar" statusbar_visible="draft,pairing,paired,suspended,revoked"/>
       </header>
       <sheet>
         <div class="oe_button_box" name="button_box">
-          <button name="action_view_sessions" type="object" class="oe_stat_button" icon="fa-key"><field name="session_count" widget="statinfo" string="Sessions"/></button>
-          <button name="action_view_sync" type="object" class="oe_stat_button" icon="fa-refresh"><field name="sync_count" widget="statinfo" string="Sync"/></button>
-          <button name="action_view_inbox" type="object" class="oe_stat_button" icon="fa-inbox"><field name="inbox_count" widget="statinfo" string="Inbox"/></button>
-          <button name="action_view_gps" type="object" class="oe_stat_button" icon="fa-map-marker"><field name="gps_count" widget="statinfo" string="GPS"/></button>
+          <button name="action_view_sessions" type="object" class="oe_stat_button" icon="fa-key" title="Key"><field name="session_count" widget="statinfo" string="Sessions"/></button>
+          <button name="action_view_sync" type="object" class="oe_stat_button" icon="fa-refresh" title="Refresh"><field name="sync_count" widget="statinfo" string="Sync"/></button>
+          <button name="action_view_inbox" type="object" class="oe_stat_button" icon="fa-inbox" title="Inbox"><field name="inbox_count" widget="statinfo" string="Inbox"/></button>
+          <button name="action_view_gps" type="object" class="oe_stat_button" icon="fa-map-marker" title="Location"><field name="gps_count" widget="statinfo" string="GPS"/></button>
         </div>
         <widget name="web_ribbon" title="Revoked" bg_color="text-bg-danger" invisible="state != 'revoked'"/>
         <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="Driver Android / Technician PWA..."/></h1><div class="text-muted"><field name="code" readonly="1"/></div></div>
@@ -50,10 +50,10 @@
           <group string="Security Evidence"><field name="active"/><field name="device_uuid_hash" readonly="1"/><field name="pairing_expires_at" readonly="1"/><field name="paired_at" readonly="1"/><field name="paired_by_id" readonly="1"/><field name="last_seen_at" readonly="1"/><field name="last_ip" readonly="1"/></group>
         </group>
         <div class="alert alert-info" role="alert" invisible="state != 'pairing'">A one-time pairing code is active. The raw code exists only in the Pairing wizard and is never stored.</div>
-        <group string="Field Operations"><button name="action_open_test_push_wizard" type="object" string="Send Test Inbox Message" class="btn-secondary" icon="fa-paper-plane" groups="fleetone_mobile.group_fleetone_mobile_supervisor"/><button name="action_open_user" type="object" string="Open Assigned User" class="btn-link" icon="fa-user"/></group>
+        <group string="Field Operations"><button name="action_open_test_push_wizard" type="object" string="Send Test Inbox Message" class="btn-secondary" icon="fa-paper-plane" groups="fleetone_mobile.group_fleetone_mobile_supervisor" title="Send Test Inbox Message"/><button name="action_open_user" type="object" string="Open Assigned User" class="btn-link" icon="fa-user" title="Open Assigned User"/></group>
         <notebook>
-          <page string="Sessions"><field name="session_ids" readonly="1"><list create="0" delete="0" edit="0"><field name="name"/><field name="issued_at"/><field name="access_expires_at"/><field name="refresh_expires_at"/><field name="state" widget="badge"/><field name="last_seen_at"/><button name="action_open_device" type="object" string="Device" icon="fa-external-link"/></list></field></page>
-          <page string="Offline Sync"><field name="sync_ids" readonly="1"><list create="0" delete="0" edit="0"><field name="name"/><field name="operation"/><field name="state" widget="badge"/><field name="attempt_count"/><field name="queued_at"/><field name="result_reference"/><button name="action_open_result" type="object" string="Result" icon="fa-external-link" invisible="not result_res_id"/></list></field></page>
+          <page string="Sessions"><field name="session_ids" readonly="1"><list create="0" delete="0" edit="0"><field name="name"/><field name="issued_at"/><field name="access_expires_at"/><field name="refresh_expires_at"/><field name="state" widget="badge"/><field name="last_seen_at"/><button name="action_open_device" type="object" string="Device" icon="fa-external-link" title="Device"/></list></field></page>
+          <page string="Offline Sync"><field name="sync_ids" readonly="1"><list create="0" delete="0" edit="0"><field name="name"/><field name="operation"/><field name="state" widget="badge"/><field name="attempt_count"/><field name="queued_at"/><field name="result_reference"/><button name="action_open_result" type="object" string="Result" icon="fa-external-link" invisible="not result_res_id" title="Result"/></list></field></page>
           <page string="Inbox"><field name="push_ids" readonly="1"><list create="0" delete="0" edit="0"><field name="name"/><field name="category"/><field name="title"/><field name="state" widget="badge"/><field name="created_at"/></list></field></page>
           <page string="Notes"><field name="notes" placeholder="Administrative notes; never store passwords, bearer tokens or pairing codes here."/></page>
         </notebook>
@@ -64,3 +64,4 @@
 
   <record id="action_mobile_device" model="ir.actions.act_window"><field name="name">Mobile Devices</field><field name="res_model">fleetone.mobile.device</field><field name="view_mode">list,kanban,form</field><field name="search_view_id" ref="view_mobile_device_search"/></record>
 </odoo>
+

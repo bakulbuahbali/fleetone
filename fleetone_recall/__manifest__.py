@@ -3,7 +3,7 @@
     "name": "FleetOne Recall Management",
     "summary": "Enterprise recall campaigns with controlled Repair Order or Tickler generation.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.3.0",
     "category": "Fleet/Maintenance",
     "author": "FleetOne Team",
     "license": "LGPL-3",

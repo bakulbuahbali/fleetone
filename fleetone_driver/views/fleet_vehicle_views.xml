@@ -9,7 +9,7 @@
                 <button name="action_open_fleetone_driver" type="object"
                         class="oe_stat_button" icon="fa-id-card"
                         invisible="not fleetone_driver_id"
-                        groups="fleetone_driver.group_driver_user">
+                        groups="fleetone_driver.group_driver_user" title="Id card">
                     <div class="o_stat_info">
                         <span class="o_stat_text">Driver</span>
                         <span class="o_stat_value"><field name="fleetone_driver_code"/></span>
@@ -18,7 +18,7 @@
                 <button name="action_open_driver_assignments" type="object"
                         class="oe_stat_button" icon="fa-exchange"
                         invisible="fleetone_assignment_count == 0"
-                        groups="fleetone_driver.group_driver_user">
+                        groups="fleetone_driver.group_driver_user" title="Exchange">
                     <field name="fleetone_assignment_count" widget="statinfo" string="Assignments"/>
                 </button>
             </xpath>
@@ -39,7 +39,7 @@
                             <field name="driver_id" readonly="1"/>
                             <button name="action_open_fleetone_driver" type="object"
                                     string="Open Driver Profile" class="btn-secondary"
-                                    icon="fa-external-link" invisible="not fleetone_driver_id"/>
+                                    icon="fa-external-link" invisible="not fleetone_driver_id" title="Open Driver Profile"/>
                         </group>
                     </group>
                 </page>
@@ -76,4 +76,6 @@
         </field>
     </record>
 </odoo>
+
+
 

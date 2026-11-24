@@ -20,5 +20,3 @@
   <menuitem id="menu_fleetone_demo_readiness" name="Demo Readiness" parent="menu_fleetone_demo" action="action_demo_validation" groups="base.group_system,fleetone_demo.group_demo_viewer" sequence="80"/>
   <function model="fleetone.demo.navigation.reconciler" name="reconcile"/>
 </odoo>
-
-

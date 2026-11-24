@@ -4,7 +4,7 @@
     "name": "FleetOne Purchase",
     "summary": "FleetWise-style purchase orders, partial PO receipts, and automated low-stock purchasing on Odoo 19.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.0.1",
     "category": "Operations/Fleet",
     "author": "FleetOne",
     "license": "LGPL-3",
@@ -46,4 +46,3 @@
         "demo/demo.xml",
     ],
 }
-

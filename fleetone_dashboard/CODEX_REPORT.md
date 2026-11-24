@@ -15,3 +15,4 @@ Gates 0–15 are encoded in source documentation and deterministic validators.
 
 `SOURCE_STATIC_VALIDATION: PASS` never means Windows Odoo runtime PASS. See generated
 evidence files for exact final counts and runtime boundary.
+

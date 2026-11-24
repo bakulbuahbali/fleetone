@@ -15,9 +15,9 @@
   <field name="name">fleetone.cost.code.form.enterprise</field><field name="model">fleetone.cost.code</field>
   <field name="arch" type="xml"><form string="Cost Code"><sheet>
    <div class="oe_button_box" name="button_box">
-    <button name="action_open_service_costs" type="object" class="oe_stat_button" icon="fa-wrench"><field name="service_cost_count" widget="statinfo" string="Service Costs"/></button>
-    <button name="action_open_contract_costs" type="object" class="oe_stat_button" icon="fa-file-text-o"><field name="contract_cost_count" widget="statinfo" string="Contract Costs"/></button>
-    <button name="action_open_cost_analytics" type="object" class="oe_stat_button" icon="fa-bar-chart"><field name="analytics_count" widget="statinfo" string="Analytics"/></button>
+    <button name="action_open_service_costs" type="object" class="oe_stat_button" icon="fa-wrench" title="Repair"><field name="service_cost_count" widget="statinfo" string="Service Costs"/></button>
+    <button name="action_open_contract_costs" type="object" class="oe_stat_button" icon="fa-file-text-o" title="File text o"><field name="contract_cost_count" widget="statinfo" string="Contract Costs"/></button>
+    <button name="action_open_cost_analytics" type="object" class="oe_stat_button" icon="fa-bar-chart" title="Bar chart"><field name="analytics_count" widget="statinfo" string="Analytics"/></button>
    </div>
    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
    <div class="oe_title"><label for="name"/><h1><field name="name"/></h1><div class="o_row"><field name="code"/><field name="cost_category" widget="badge"/><field name="severity" widget="badge"/></div></div>

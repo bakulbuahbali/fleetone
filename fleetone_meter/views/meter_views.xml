@@ -52,8 +52,8 @@
                 <field name="state" widget="badge"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
                 <button name="action_record_reading" type="object" string="Read" icon="fa-plus-circle"
-                        invisible="state != 'active'" groups="fleetone_meter.group_fleetone_meter_user"/>
-                <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+                        invisible="state != 'active'" groups="fleetone_meter.group_fleetone_meter_user" title="Read"/>
+                <button name="action_open_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
             </list>
         </field>
     </record>
@@ -78,21 +78,21 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_unit" type="object" class="oe_stat_button" icon="fa-truck">
+                        <button name="action_open_unit" type="object" class="oe_stat_button" icon="fa-truck" title="Vehicle">
                             <div class="o_stat_info"><span class="o_stat_text">Unit</span></div>
                         </button>
-                        <button name="action_open_readings" type="object" class="oe_stat_button" icon="fa-list-ol">
+                        <button name="action_open_readings" type="object" class="oe_stat_button" icon="fa-list-ol" title="List ol">
                             <field name="reading_count" widget="statinfo" string="Readings"/>
                         </button>
-                        <button name="action_open_replacements" type="object" class="oe_stat_button" icon="fa-exchange">
+                        <button name="action_open_replacements" type="object" class="oe_stat_button" icon="fa-exchange" title="Exchange">
                             <field name="replacement_count" widget="statinfo" string="Replacements"/>
                         </button>
                         <button name="action_open_odometer_entries" type="object" class="oe_stat_button" icon="fa-road"
-                                invisible="meter_type != 'odometer'">
+                                invisible="meter_type != 'odometer'" title="Road">
                             <div class="o_stat_info"><span class="o_stat_text">Odoo Odometer</span></div>
                         </button>
                         <button name="action_open_documents" type="object" class="oe_stat_button" icon="fa-paperclip"
-                                groups="fleetone_documents.group_document_user">
+                                groups="fleetone_documents.group_document_user" title="Paperclip">
                             <field name="document_count" widget="statinfo" string="Documents"/>
                         </button>
                     </div>
@@ -143,7 +143,7 @@
                                     <field name="reference" optional="show"/>
                                     <field name="validation_state" widget="badge"/>
                                     <field name="state" widget="badge"/>
-                                    <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+                                    <button name="action_open_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
                                 </list>
                             </field>
                         </page>

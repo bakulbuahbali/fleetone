@@ -1,4 +1,3 @@
-
 # FleetOne Security — Full Structural Inventory
 
 ## Baseline rule

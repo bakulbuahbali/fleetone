@@ -64,4 +64,3 @@ This package is source/static validated. The prepared Odoo post-install tests ar
 source artifacts and have **not** been executed inside the user's Windows Odoo 19
 database from this environment. Fresh install, upgrade/idempotency, security,
 workflow, cron and report-render runtime acceptance remain separate gates.
-

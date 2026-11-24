@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Small HTTP API surface for trusted FleetOne Mobile/PWA clients."""
 
@@ -341,3 +342,4 @@ class FleetOneMobileAPI(http.Controller):
         })
         attachment.sudo().write({"res_model": media._name, "res_id": media.id})
         return _response({"ok": True, "media_id": media.id, "checksum": media.checksum})
+

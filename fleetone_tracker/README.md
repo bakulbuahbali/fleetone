@@ -1,3 +1,7 @@
+# Release 19.0.2.2.0 — Batch03 (13 Oktober 2026)
+
+Lihat README_BATCH03_ID.md pada root paket untuk perubahan dan upgrade terbaru. Source/static validation serta 32 isolated source-logic tests telah dijalankan. Runtime Odoo/PostgreSQL/Windows dan cetak PDF belum dijalankan. Dokumentasi source sebelumnya dipertahankan di bawah.
+
 # FleetOne Tracker
 
 `fleetone_tracker` is addon #11 in the standalone FleetOne Odoo 19 Community application.

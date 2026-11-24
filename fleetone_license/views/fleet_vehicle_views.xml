@@ -7,11 +7,11 @@
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_view_vehicle_licenses" type="object" class="oe_stat_button" icon="fa-id-card"
-                        groups="fleetone_license.group_vehicle_license_user">
+                        groups="fleetone_license.group_vehicle_license_user" title="Id card">
                     <field name="vehicle_license_count" widget="statinfo" string="Licenses"/>
                 </button>
                 <button name="action_view_permits" type="object" class="oe_stat_button" icon="fa-file-text-o"
-                        groups="fleetone_license.group_vehicle_license_user">
+                        groups="fleetone_license.group_vehicle_license_user" title="File text o">
                     <field name="permit_count" widget="statinfo" string="Permits"/>
                 </button>
             </xpath>
@@ -50,7 +50,7 @@
                                     <field name="expiry_date"/>
                                     <field name="state" widget="badge"/>
                                     <field name="compliance_status" widget="badge"/>
-                                    <button name="action_open_master_record" type="object" string="Open" icon="fa-external-link"/>
+                                    <button name="action_open_master_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
                                 </list>
                             </field>
                         </page>
@@ -65,7 +65,7 @@
                                     <field name="expiry_date"/>
                                     <field name="state" widget="badge"/>
                                     <field name="compliance_status" widget="badge"/>
-                                    <button name="action_open_master_record" type="object" string="Open" icon="fa-external-link"/>
+                                    <button name="action_open_master_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
                                 </list>
                             </field>
                         </page>

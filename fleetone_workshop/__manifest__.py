@@ -3,7 +3,7 @@
     "name": "FleetOne Workshop Management",
     "summary": "Enterprise internal workshop execution, technician capacity, job assignment, time, QA and parts staging.",
     "description": """FleetOne Workshop #23 provides enterprise internal-shop planning, technician execution, capacity, time, parts staging and QA over the canonical FleetOne Repair Order.""",
-    "version": "19.0.2.0.2",
+    "version": "19.0.2.0.3",
     "category": "Fleet/Maintenance",
     "author": "FleetOne Team",
     "license": "LGPL-3",
@@ -41,4 +41,3 @@
         "views/workshop_menus.xml",
     ],
 }
-

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Assignment navigation on the canonical FleetOne Driver Master."""
 

@@ -1,5 +1,3 @@
-
-
 FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
 NEGATIVE_SLICE: 120:154 of 154
 PARTNER_AUTOCOMPLETE_IAP_FIREWALL_LOSS: PASS — FAIL: Demo Company create must suppress Odoo Partner Autocomplete IAP via install_demo context
@@ -38,5 +36,3 @@ RESET_REBUILD_RPC_CONTEXT_LOSS: PASS — FAIL: Reset/Rebuild modal and return ac
 CONFIRMATION_SCOPED_FALLBACK_LOSS: PASS — FAIL: Confirmation wizard fallback must rebuild Preview only after Dataset company scoping
 NEGATIVE_FAILURE_CLASSES_SLICE: 34
 NEGATIVE_GUARDRAIL_VALIDATION: PASS
-
-

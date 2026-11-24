@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.0.2.0.4 — 2026-10-12 — Runtime Cleanliness R1
+
+release validation metadata; release version; view accessibility/xpath.
+
+Consolidated source correction. Database, browser UI and business UAT acceptance remain pending on the target Windows instance. See the suite README_UPGRADE_ID.md and VALIDATION_REPORT_ID.md.
+
+
 ## 19.0.2.0.3
 - Closed the AI feature-source runtime contract for live/non-stored predecessor fields.
 - Tire `condition_state` and Trip `is_overdue` are now evaluated only after bounded Vehicle-scoped searches; neither is sent to SQL domains.

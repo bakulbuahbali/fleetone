@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
     <record id="fleet_vehicle_view_form_inherit_fleetone_vehicle" model="ir.ui.view">
         <field name="name">fleet.vehicle.form.inherit.fleetone.vehicle</field>
@@ -21,10 +21,10 @@
             <xpath expr="//page[@name='fleetone_user_fields']" position="attributes"><attribute name="groups">fleetone_base.group_fleetone_user</attribute></xpath>
             <xpath expr="//page[@name='fleetone_unit_master']//field[@name='fleetone_unit_id']" position="attributes"><attribute name="readonly">fleetone_unit_id</attribute></xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_fleetone_open_pictures" type="object" class="oe_stat_button" icon="fa-camera" groups="fleetone_base.group_fleetone_user"><field name="fleetone_picture_count" widget="statinfo" string="Pictures"/></button>
-                <button name="action_fleetone_open_attachments" type="object" class="oe_stat_button" icon="fa-paperclip" groups="fleetone_base.group_fleetone_user"><field name="fleetone_attachment_count" widget="statinfo" string="Files"/></button>
-                <button name="action_fleetone_open_cost_analytics" type="object" class="oe_stat_button" icon="fa-line-chart" groups="fleetone_cost.group_fleetone_cost_user,fleetone_cost.group_fleetone_cost_manager,fleetone_cost.group_fleetone_cost_admin"><field name="fleetone_cost_analytics_count" widget="statinfo" string="Cost Analytics"/></button>
-                <button name="action_fleetone_open_security_audit" type="object" class="oe_stat_button" icon="fa-shield" groups="fleetone_security.group_fleetone_security_auditor,fleetone_security.group_fleetone_security_manager,fleetone_security.group_fleetone_security_admin"><field name="fleetone_security_audit_count" widget="statinfo" string="Audit"/></button>
+                <button name="action_fleetone_open_pictures" type="object" class="oe_stat_button" icon="fa-camera" groups="fleetone_base.group_fleetone_user" title="Camera"><field name="fleetone_picture_count" widget="statinfo" string="Pictures"/></button>
+                <button name="action_fleetone_open_attachments" type="object" class="oe_stat_button" icon="fa-paperclip" groups="fleetone_base.group_fleetone_user" title="Paperclip"><field name="fleetone_attachment_count" widget="statinfo" string="Files"/></button>
+                <button name="action_fleetone_open_cost_analytics" type="object" class="oe_stat_button" icon="fa-line-chart" groups="fleetone_cost.group_fleetone_cost_user,fleetone_cost.group_fleetone_cost_manager,fleetone_cost.group_fleetone_cost_admin" title="Line chart"><field name="fleetone_cost_analytics_count" widget="statinfo" string="Cost Analytics"/></button>
+                <button name="action_fleetone_open_security_audit" type="object" class="oe_stat_button" icon="fa-shield" groups="fleetone_security.group_fleetone_security_auditor,fleetone_security.group_fleetone_security_manager,fleetone_security.group_fleetone_security_admin" title="Shield"><field name="fleetone_security_audit_count" widget="statinfo" string="Audit"/></button>
             </xpath>
             <xpath expr="//page[@name='fleetone_unit_master']" position="after">
                 <page string="Vehicle Control" name="fleetone_vehicle_control" groups="fleetone_base.group_fleetone_user">
@@ -34,7 +34,7 @@
                     </group>
                 </page>
                 <page string="Tire Configuration" name="fleetone_vehicle_tires" groups="fleetone_base.group_fleetone_user"><group><group string="Tire Sizes"><field name="fleetone_front_tire_size"/><field name="fleetone_rear_tire_size"/></group><group string="Configuration"><field name="fleetone_tire_configuration" placeholder="Example: 6x4 tractor, dual rear, steer 295/80R22.5..."/></group></group></page>
-                <page string="Unit Pictures" name="fleetone_vehicle_pictures" groups="fleetone_base.group_fleetone_user"><field name="fleetone_picture_ids" context="{'default_vehicle_id': id}"><list editable="bottom"><field name="picture_code" readonly="1"/><field name="name"/><field name="picture_type"/><field name="date_taken"/><field name="taken_by_id"/><button name="action_open_picture" type="object" string="Open" icon="fa-external-link"/></list></field></page>
+                <page string="Unit Pictures" name="fleetone_vehicle_pictures" groups="fleetone_base.group_fleetone_user"><field name="fleetone_picture_ids" context="{'default_vehicle_id': id}"><list><field name="picture_code" readonly="1"/><field name="name"/><field name="picture_type"/><field name="date_taken"/><field name="taken_by_id"/><button name="action_open_picture" type="object" string="Open" icon="fa-external-link" title="Open"/></list></field></page>
             </xpath>
         </field>
     </record>
@@ -58,10 +58,9 @@
         <field name="view_mode">kanban,list,form,activity</field>
         <field name="search_view_id" ref="fleet.fleet_vehicle_view_search"/>
         <field name="domain">[('fleetone_unit_id', '!=', False)]</field>
-        <field name="context" eval="{
-            'fleetone_vehicle_master_action': True,
-            'default_model_id': ref('fleetone_vehicle.fleetone_vehicle_model_unspecified'),
-        }"/>
+        <field name="context" eval="{             'fleetone_vehicle_master_action': True,             'default_model_id': ref('fleetone_vehicle.fleetone_vehicle_model_unspecified'),         }"/>
     </record>
 </odoo>
+
+
 

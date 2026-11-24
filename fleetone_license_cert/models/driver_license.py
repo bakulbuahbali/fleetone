@@ -228,11 +228,13 @@ class FleetoneDriverLicense(models.Model):
         help="Kanban color helper.",
     )
 
-    @api.depends("state", "expiry_status", "driver_status")
+    @api.depends("active", "state", "expiry_status", "driver_status", "driver_id.operational_eligible")
     def _compute_compliance_status(self):
         for record in self:
             if (
-                record.state in ("cancel", "suspended")
+                not record.active
+                or not record.driver_id.operational_eligible
+                or record.state != "active"
                 or record.expiry_status == "expired"
                 or record.driver_status in ("suspended", "inactive")
             ):

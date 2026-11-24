@@ -150,5 +150,3 @@ class FleetOneAlertDigest(models.Model):
                 })
                 raise
         return True
-
-

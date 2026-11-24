@@ -1,3 +1,7 @@
+
+
+
+
 # -*- coding: utf-8 -*-
 """Stops embedded in reusable Trip Route templates."""
 
@@ -49,3 +53,7 @@ class FleetOneTripRouteStop(models.Model):
         for stop in self:
             if stop.planned_offset_hours < 0 or stop.service_duration_minutes < 0:
                 raise ValidationError(_("Route Stop offset and service duration cannot be negative."))
+
+
+
+

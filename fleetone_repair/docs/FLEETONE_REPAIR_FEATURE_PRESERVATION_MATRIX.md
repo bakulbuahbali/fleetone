@@ -1,3 +1,5 @@
+
+
 # FleetOne Repair — Feature Preservation Matrix
 
 | Baseline / recovered intent | Decision | Final handling |
@@ -25,4 +27,5 @@
 | Tutorial public controllers/templates | REJECT_WITH_REASON | no Repair capability; unnecessary public surface |
 | Legacy `_sql_constraints` | REWRITE | Odoo 19 `models.Constraint`; legacy count zero |
 | Digit-prefix backups | REJECT_FROM_PRODUCTION_BASELINE | excluded from package |
+
 

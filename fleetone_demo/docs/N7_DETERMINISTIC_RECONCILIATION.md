@@ -1,5 +1,3 @@
-
-
 # PHASE N7 — Deterministic Reconciliation
 
 ## Scope
@@ -26,5 +24,3 @@ N7 does not create fake menus/actions for Integration, Security, Mobile, Reporti
 
 ## Runtime status
 Static/package gates are prepared by this build. Native Windows Odoo install/upgrade remains a runtime acceptance step and is not claimed by source-only validation.
-
-

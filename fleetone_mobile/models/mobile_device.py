@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Trusted device registry and pairing lifecycle."""
 
@@ -375,3 +376,4 @@ class FleetOneMobileDevice(models.Model):
     def action_open_user(self):
         self.ensure_one()
         return source_action("res.users", self.user_id.id, _("Mobile User"))
+

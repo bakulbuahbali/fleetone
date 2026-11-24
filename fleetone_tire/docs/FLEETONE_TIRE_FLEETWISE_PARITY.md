@@ -1,4 +1,3 @@
-
 # FleetOne Tire — FleetWise Version 6 Parity
 
 | FleetWise contract | FleetOne implementation | Source status |

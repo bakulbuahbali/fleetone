@@ -44,4 +44,3 @@ WINDOWS_ODOO_INSTALL_VALIDATED: NO
 SOURCE_READY_FOR_WINDOWS_INSTALL_TEST: YES
 
 No source/static PASS statement is a claim that fresh install, upgrade, stock posting, report rendering, or post-install tests have already passed on the user's Windows Odoo runtime.
-

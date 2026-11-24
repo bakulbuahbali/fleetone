@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Phase24 Reset Preview plus Phase25 terminal-row semantics."""
 import hashlib
@@ -52,7 +50,7 @@ class FleetOneDemoResetPreviewWizard(models.TransientModel):
         allowed = {
             "reference_only", "retain", "blocked", "missing_verify",
             "cascade_verify", "owner_reset_unlink", "owner_cancel_then_unlink",
-            "exact_unlink", "already_reset",
+            "exact_unlink", "already_reset", "preserve_owned_master",
         }
         invalid = sorted({spec.get("planned_action") for spec in specs} - allowed)
         if invalid:
@@ -167,13 +165,38 @@ class FleetOneDemoResetPreviewWizard(models.TransientModel):
                 )
                 counts["retained_count"] += 1
                 counts["warning_count"] += 1
-            elif row.registry_state == "reset_blocked" or row.delete_strategy == "RESET_UNSUPPORTED":
+            elif row.registry_state == "reset_blocked":
                 spec.update(
                     planned_action="blocked",
                     blocking=True,
                     note="Registry row is reset-blocked by its owner contract.",
                 )
                 counts["blocked_count"] += 1
+            elif row.delete_strategy == "RESET_UNSUPPORTED":
+                # Enterprise master-spine rows are intentionally non-destructive:
+                # Driver/Unit owner contracts do not provide a legal reverse-to-Draft
+                # delete workflow.  Preserve the exact registered target as an active
+                # deterministic rebuild anchor, but only after proving the fixed literal
+                # adapter still resolves that exact record.  Quick never uses this path.
+                adapter = adapter_registry.get_fixed_adapter(row.model_key)
+                bound_exists = bool(adapter) and adapter_registry._fleetone_demo_phase25_rebind_probe(row)
+                if dataset.profile != "quick" and adapter and bound_exists:
+                    spec.update(
+                        planned_action="preserve_owned_master",
+                        record_exists=True,
+                        warning=True,
+                        blocking=False,
+                        note="Exact Enterprise master-spine target is preserved as a deterministic rebuild anchor; owner lifecycle forbids destructive reset.",
+                    )
+                    counts["warning_count"] += 1
+                else:
+                    spec.update(
+                        planned_action="blocked",
+                        record_exists=bool(bound_exists),
+                        blocking=True,
+                        note="Registry row is reset-blocked by its owner contract or its exact fixed target is missing.",
+                    )
+                    counts["blocked_count"] += 1
             elif foreign_references:
                 dependent_codes = ", ".join(sorted(set(foreign_references.mapped("dataset_id.code"))))
                 spec.update(
@@ -365,6 +388,7 @@ class FleetOneDemoResetPreviewLine(models.TransientModel):
         ("owner_reset_unlink", "Owner Reset then Unlink"),
         ("owner_cancel_then_unlink", "Owner Cancel then Unlink"),
         ("exact_unlink", "Exact Unlink"),
+        ("preserve_owned_master", "Preserve Enterprise Master — Rebuild Anchor"),
     ], required=True, readonly=True)
     warning = fields.Boolean(readonly=True)
     blocking = fields.Boolean(readonly=True)
@@ -381,5 +405,3 @@ class FleetOneDemoResetPreviewLinePhase25(models.TransientModel):
 
 
 _TERMINAL_RESET_STATES = {"reset_deleted", "cascade_deleted"}
-
-

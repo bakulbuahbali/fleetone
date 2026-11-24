@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 from __future__ import annotations
 
@@ -212,7 +211,7 @@ for path in ROOT.rglob("*"):
 
 # Manifest and dependency direction
 manifest = load_manifest()
-if manifest.get("version") != "19.0.2.0.1":
+if manifest.get("version") != "19.0.2.1.0":
     fail(f"Unexpected version: {manifest.get('version')}")
 depends = set(manifest.get("depends", []))
 fleetone_depends = {d for d in depends if d.startswith("fleetone_")}

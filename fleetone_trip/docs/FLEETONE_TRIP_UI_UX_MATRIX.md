@@ -1,3 +1,7 @@
+
+
+
+
 # FleetOne Trip — UI/UX Matrix Per Model
 
 | Model | List | Form | Search | Extra | Enterprise actions |
@@ -13,3 +17,7 @@
 | `fleetone.trip.event` | Read-only | Read-only | Yes | — | Open Trip |
 | route/template lines | embedded | parent-managed | n/a | — | no fake top-level menus |
 | predecessor extensions | inherited | inherited | predecessor | — | bounded Trip smart navigation |
+
+
+
+

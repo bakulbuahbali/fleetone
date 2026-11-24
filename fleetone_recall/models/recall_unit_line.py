@@ -44,6 +44,7 @@ class FleetOneRecallUnitLine(models.Model):
         "A Unit can only appear once in the same Recall Campaign.",
     )
 
+    current_unit_id = fields.Char(related="vehicle_id.fleetone_unit_id", store=True, readonly=True, index=True)
     unit_id_snapshot = fields.Char(readonly=True, copy=False, index=True)
     license_plate_snapshot = fields.Char(readonly=True, copy=False)
     model_snapshot = fields.Char(readonly=True, copy=False)
@@ -124,6 +125,7 @@ class FleetOneRecallUnitLine(models.Model):
         related="campaign_id.state",
         store=True,
         readonly=True,
+        string='Campaign State',
     )
     is_overdue = fields.Boolean(compute="_compute_is_overdue")
 
@@ -161,7 +163,7 @@ class FleetOneRecallUnitLine(models.Model):
             vehicle = self.env["fleet.vehicle"].browse(vals.get("vehicle_id")).exists()
             if not campaign or not vehicle:
                 raise ValidationError(_("Recall Campaign and Unit are required."))
-            if campaign.state != "draft":
+            if campaign.state != "draft" or campaign.generation_sealed:
                 raise AccessError(_("Recall Units may only be added while the Campaign is Draft."))
             vals.update(self._snapshot_values(vehicle))
             vals.setdefault("planned_date", campaign.target_date)
@@ -212,7 +214,7 @@ class FleetOneRecallUnitLine(models.Model):
     def unlink(self):
         require_recall_manager(self.env)
         for line in self:
-            if line.campaign_id.state != "draft":
+            if line.campaign_id.state != "draft" or line.campaign_id.generation_sealed:
                 raise UserError(_("Recall Units can only be removed while the Campaign is Draft."))
             if line.generated_ro_id or line.generated_tickler_id:
                 raise UserError(_("A Recall Unit with generated operational evidence cannot be deleted."))

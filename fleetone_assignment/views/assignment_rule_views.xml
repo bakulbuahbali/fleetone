@@ -39,7 +39,7 @@
                 <field name="max_candidates" optional="show"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
                 <field name="active" optional="hide"/>
-                <button name="action_preview_candidates" type="object" string="Candidates" icon="fa-users"/>
+                <button name="action_preview_candidates" type="object" string="Candidates" icon="fa-users" title="Candidates"/>
             </list>
         </field>
     </record>
@@ -50,7 +50,7 @@
         <field name="arch" type="xml">
             <form string="Assignment Selection Rule">
                 <header>
-                    <button name="action_preview_candidates" type="object" string="Preview Candidate Drivers" class="btn-primary" icon="fa-users"/>
+                    <button name="action_preview_candidates" type="object" string="Preview Candidate Drivers" class="btn-primary" icon="fa-users" title="Preview Candidate Drivers"/>
                 </header>
                 <sheet>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>

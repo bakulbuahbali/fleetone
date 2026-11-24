@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
   <record id="view_reporting_run_search" model="ir.ui.view">
     <field name="name">fleetone.reporting.run.search</field>
@@ -32,7 +32,7 @@
         <field name="date_from"/><field name="date_to"/><field name="requested_by_id" optional="show"/>
         <field name="line_count"/><field name="exception_count"/><field name="amount_total" optional="show"/><field name="variance_total" optional="hide"/>
         <field name="state" widget="badge"/>
-        <button name="action_view_lines" type="object" string="Lines" icon="fa-list" invisible="line_count == 0"/>
+        <button name="action_view_lines" type="object" string="Lines" icon="fa-list" invisible="line_count == 0" title="Lines"/>
       </list>
     </field>
   </record>
@@ -52,11 +52,11 @@
         </header>
         <sheet>
           <div class="oe_button_box" name="button_box">
-            <button name="action_view_lines" type="object" class="oe_stat_button" icon="fa-list" invisible="line_count == 0">
+            <button name="action_view_lines" type="object" class="oe_stat_button" icon="fa-list" invisible="line_count == 0" title="List">
               <field name="line_count" widget="statinfo" string="Lines"/>
             </button>
-            <button name="action_open_report" type="object" class="oe_stat_button" icon="fa-bar-chart"><div class="o_stat_info"><span class="o_stat_text">Report</span></div></button>
-            <button name="action_open_export_attachment" type="object" class="oe_stat_button" icon="fa-download" invisible="not export_attachment_id"><div class="o_stat_info"><span class="o_stat_text">Export</span></div></button>
+            <button name="action_open_report" type="object" class="oe_stat_button" icon="fa-bar-chart" title="Bar chart"><div class="o_stat_info"><span class="o_stat_text">Report</span></div></button>
+            <button name="action_open_export_attachment" type="object" class="oe_stat_button" icon="fa-download" invisible="not export_attachment_id" title="Download"><div class="o_stat_info"><span class="o_stat_text">Export</span></div></button>
           </div>
           <div class="oe_title"><label for="name"/><h1><field name="name" readonly="1"/></h1></div>
           <group>
@@ -95,14 +95,14 @@
                   <field name="period_key"/><field name="bucket_date"/><field name="source_reference"/><field name="state_key"/><field name="category" optional="show"/>
                   <field name="severity" widget="badge"/><field name="quantity" optional="show"/><field name="hours" optional="hide"/><field name="distance" optional="hide"/>
                   <field name="amount" optional="show"/><field name="variance_amount" optional="show"/><field name="is_exception"/>
-                  <button name="action_open_source" type="object" string="Open Source" icon="fa-external-link"/>
+                  <button name="action_open_source" type="object" string="Open Source" icon="fa-external-link" title="Open Source"/>
                 </list>
               </field>
             </page>
             <page string="Failure Evidence" invisible="state != 'failed'"><field name="error_message" readonly="1" nolabel="1"/></page>
             <page string="Notes"><field name="notes" readonly="state not in ('draft','failed')"/></page>
           </notebook>
-        </sheet>
+        <group string="Expiry and Service Detail Filters"><field name="expiry_scope" readonly="state not in ('draft','failed')"/><field name="expiry_warning_days" readonly="state not in ('draft','failed')"/><field name="repair_date_basis" readonly="state not in ('draft','failed')"/><field name="repair_state_scope" readonly="state not in ('draft','failed')"/><field name="repair_code_ids" widget="many2many_tags" readonly="state not in ('draft','failed')"/><field name="assembly_code_ids" widget="many2many_tags" readonly="state not in ('draft','failed')"/><field name="cost_code_ids" widget="many2many_tags" readonly="state not in ('draft','failed')"/><field name="department_ids" widget="many2many_tags" readonly="state not in ('draft','failed')"/><field name="location_ids" widget="many2many_tags" readonly="state not in ('draft','failed')"/></group></sheet>
         <chatter/>
       </form>
     </field>

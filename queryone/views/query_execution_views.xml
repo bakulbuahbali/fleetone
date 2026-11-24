@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_queryone_execution_list" model="ir.ui.view">
+        <field name="name">queryone.query.execution.list</field>
+        <field name="model">queryone.query.execution</field>
+        <field name="arch" type="xml">
+            <list string="QueryOne Execution History" create="false" edit="false" delete="false" default_order="started_at desc"
+                  decoration-success="state == 'success'"
+                  decoration-danger="state in ['failed','blocked']"
+                  decoration-warning="state == 'rolled_back'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="started_at"/>
+                <field name="query_id"/>
+                <field name="execution_mode" optional="show"/>
+                <field name="operation_type"/>
+                <field name="risk_level" widget="badge" optional="show"/>
+                <field name="state" widget="badge"/>
+                <field name="user_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="database_name" optional="hide"/>
+                <field name="environment_type" optional="show"/>
+                <field name="duration_ms" optional="show"/>
+                <field name="affected_rows" optional="show"/>
+                <field name="result_row_count" optional="show"/>
+                <field name="scenario_run_id" optional="hide"/>
+                <button name="action_open_result" type="object" icon="fa-table" title="Open Result" invisible="not result_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_queryone_execution_form" model="ir.ui.view">
+        <field name="name">queryone.query.execution.form</field>
+        <field name="model">queryone.query.execution</field>
+        <field name="arch" type="xml">
+            <form string="QueryOne Execution" create="false" edit="false" delete="false">
+                <header>
+                    <button name="action_open_query" type="object" string="Open Definition"/>
+                    <button name="action_open_result" type="object" string="Open Result" invisible="not result_id"/>
+                    <button name="action_open_scenario_run" type="object" string="Open Scenario Run" invisible="not scenario_run_id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="queued,running,success,failed,blocked,rolled_back,cancelled"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Blocked" bg_color="text-bg-danger" invisible="state != 'blocked'"/>
+                    <widget name="web_ribbon" title="Failed" bg_color="text-bg-danger" invisible="state != 'failed'"/>
+                    <widget name="web_ribbon" title="Rolled Back" bg_color="text-bg-warning" invisible="state != 'rolled_back'"/>
+                    <div class="oe_title"><h1><field name="name"/></h1><h2><field name="query_name_snapshot"/></h2></div>
+                    <group>
+                        <group string="Execution">
+                            <field name="query_id"/>
+                            <field name="query_code_snapshot"/>
+                            <field name="query_version"/>
+                            <field name="execution_mode"/>
+                            <field name="operation_type"/>
+                            <field name="risk_level"/>
+                            <field name="is_preview"/>
+                            <field name="request_origin"/>
+                        </group>
+                        <group string="Runtime">
+                            <field name="user_id"/>
+                            <field name="company_id"/>
+                            <field name="database_name"/>
+                            <field name="environment_type"/>
+                            <field name="started_at"/>
+                            <field name="finished_at"/>
+                            <field name="duration_ms"/>
+                        </group>
+                    </group>
+                    <group string="Outcome">
+                        <group><field name="affected_rows"/><field name="result_row_count"/><field name="result_truncated"/></group>
+                        <group><field name="scenario_id"/><field name="scenario_step_id"/><field name="scenario_run_id"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Message"><field name="message" nolabel="1"/></page>
+                        <page string="Definition Snapshot"><field name="query_snapshot" nolabel="1"/><field name="query_checksum"/></page>
+                        <page string="Parameters"><field name="parameter_snapshot" nolabel="1"/></page>
+                        <page string="Error" invisible="not error_message"><field name="error_type"/><field name="error_message" nolabel="1"/></page>
+                        <page string="Technical Trace" groups="queryone.group_queryone_admin" invisible="not technical_trace"><field name="technical_trace" nolabel="1"/></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_queryone_execution_search" model="ir.ui.view">
+        <field name="name">queryone.query.execution.search</field>
+        <field name="model">queryone.query.execution</field>
+        <field name="arch" type="xml">
+            <search string="Search QueryOne Executions">
+                <field name="name"/><field name="query_id"/><field name="user_id"/><field name="database_name"/><field name="scenario_run_id"/>
+                <filter string="Success" name="success" domain="[('state','=','success')]"/>
+                <filter string="Failed / Blocked" name="failed" domain="[('state','in',['failed','blocked'])]"/>
+                <filter string="Rolled Back" name="rolled_back" domain="[('state','=','rolled_back')]"/>
+                <filter string="Preview" name="preview" domain="[('is_preview','=',True)]"/>
+                <filter string="Writes" name="writes" domain="[('operation_type','in',['insert','update','delete','create','write','unlink','handler'])]"/>
+                <group>
+                    <filter string="State" name="group_state" context="{'group_by':'state'}"/>
+                    <filter string="Query" name="group_query" context="{'group_by':'query_id'}"/>
+                    <filter string="User" name="group_user" context="{'group_by':'user_id'}"/>
+                    <filter string="Environment" name="group_environment" context="{'group_by':'environment_type'}"/>
+                    <filter string="Operation" name="group_operation" context="{'group_by':'operation_type'}"/>
+                    <filter string="Day" name="group_day" context="{'group_by':'started_at:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_queryone_execution" model="ir.actions.act_window">
+        <field name="name">Execution History</field>
+        <field name="res_model">queryone.query.execution</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_queryone_execution_search"/>
+    </record>
+</odoo>

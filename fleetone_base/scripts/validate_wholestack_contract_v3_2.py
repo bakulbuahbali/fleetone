@@ -296,7 +296,7 @@ def main():
         ROOT
         / "fleetone_base"
         / "views"
-        / "fleetone_navigation_contract.xml"
+        / "fleetone_menus.xml"
     )
 
     legacy_navigation = (

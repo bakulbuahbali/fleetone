@@ -1,4 +1,5 @@
 
+
 # -*- coding: utf-8 -*-
 
 from odoo import _, api, fields, models
@@ -86,7 +87,7 @@ class HREmployee(models.Model):
             or self.env.user.has_group("base.group_system")
         )
         for employee in self:
-            if not employee.fleetone_is_driver or employee.fleetone_driver_id:
+            if not (employee.fleetone_is_driver or employee.fleetone_is_mechanic) or employee.fleetone_driver_id:
                 continue
             # HR users may maintain HR flags without implicitly acquiring Driver
             # Master creation authority. A user holding both roles can create the
@@ -117,7 +118,7 @@ class HREmployee(models.Model):
     def create(self, vals_list):
         employees = super().create(vals_list)
         if not self.env.context.get("fleetone_driver_internal_sync"):
-            candidates = employees.filtered("fleetone_is_driver")
+            candidates = employees.filtered(lambda emp: emp.fleetone_is_driver or emp.fleetone_is_mechanic)
             if candidates:
                 candidates._fleetone_ensure_driver_profile()
         return employees
@@ -144,7 +145,7 @@ class HREmployee(models.Model):
         }
         if watched.intersection(vals):
             for employee in self:
-                if employee.fleetone_is_driver and not employee.fleetone_driver_id:
+                if (employee.fleetone_is_driver or employee.fleetone_is_mechanic) and not employee.fleetone_driver_id:
                     employee._fleetone_ensure_driver_profile()
                 elif employee.fleetone_driver_id:
                     employee._fleetone_sync_driver_profile()
@@ -203,4 +204,6 @@ class HREmployee(models.Model):
         else:
             self._fleetone_sync_driver_profile()
         return self.action_open_fleetone_driver()
+
+
 

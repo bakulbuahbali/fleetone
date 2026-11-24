@@ -1,4 +1,3 @@
-
 {
   "source": "latest supplied active fleetone_fluid baseline",
   "active_file_count": 12,
@@ -73,4 +72,5 @@
   ],
   "legacy_sql_constraints": 0
 }
+
 

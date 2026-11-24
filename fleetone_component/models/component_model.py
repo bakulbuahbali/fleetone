@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -30,7 +29,7 @@ class FleetOneComponentModel(models.Model):
     name = fields.Char(
         string="Model Name",
         required=True,
-        index=True,
+        index="trigram",
         tracking=True,
         translate=True,
         help="Nama model/tipe komponen. Contoh: ISX15 500HP, Allison 4500, ZF EcoLife 6AP, dll.",
@@ -164,7 +163,7 @@ class FleetOneComponentModel(models.Model):
     # Derived / Display
     # -------------------------------------------------------------------------
     display_name_with_brand = fields.Char(
-        string="Display Name",
+        string='Component Model Reference',
         compute="_compute_display_name_with_brand",
         store=True,
         index=True,
@@ -340,4 +339,7 @@ class FleetOneComponentModel(models.Model):
         for rec in self:
             if rec.product_id and rec.product_id.uom_id:
                 rec.uom_id = rec.product_id.uom_id
+
+
+
 

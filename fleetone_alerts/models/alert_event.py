@@ -53,7 +53,7 @@ class FleetOneAlertEvent(models.Model):
     first_detected_at = fields.Datetime(required=True, default=fields.Datetime.now, readonly=True, copy=False)
     last_detected_at = fields.Datetime(required=True, default=fields.Datetime.now, readonly=True, copy=False, index=True)
     due_date = fields.Date(readonly=True, copy=False, index=True)
-    responsible_user_id = fields.Many2one("res.users", ondelete="set null", tracking=True, index=True, domain="[('share','=',False)]")
+    responsible_user_id = fields.Many2one("res.users", ondelete="set null", tracking=True, index=True, domain="[('share','=',False)]", string='Alert Event Owner')
     owner_user_id = fields.Many2one("res.users", ondelete="set null", tracking=True, index=True, domain="[('share','=',False)]")
     message = fields.Text(required=True, readonly=True, copy=False)
     details = fields.Text(readonly=True, copy=False)
@@ -286,4 +286,3 @@ class FleetOneAlertEvent(models.Model):
     def action_print_alert(self):
         self.ensure_one(); require_alert_viewer(self.env)
         return self.env.ref("fleetone_alerts.action_report_alert_event").report_action(self)
-

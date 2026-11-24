@@ -52,7 +52,7 @@
                 <field name="responsible_user_id" optional="hide"/>
                 <field name="state" widget="badge"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
-                <button name="action_print_custody" type="object" string="Print" icon="fa-print"/>
+                <button name="action_print_custody" type="object" string="Print" icon="fa-print" title="Print"/>
             </list>
         </field>
     </record>
@@ -71,7 +71,7 @@
                             <strong><field name="name"/></strong><field name="priority" widget="priority"/>
                         </div>
                         <div class="fw-bold mt-1"><field name="holder_name"/></div>
-                        <div class="text-muted mt-1" t-if="record.tool_kit_id.raw_value"><i class="fa fa-briefcase me-1"/> <field name="tool_kit_id"/></div>
+                        <div class="text-muted mt-1" t-if="record.tool_kit_id.raw_value"><i class="fa fa-briefcase me-1" title="Assignment"/> <field name="tool_kit_id"/></div>
                         <div class="mt-2">
                             <span class="badge text-bg-secondary"><field name="state"/></span>
                             <span class="badge text-bg-danger ms-1" t-if="record.is_overdue.raw_value">Overdue</span>
@@ -123,14 +123,14 @@
                     <field name="is_overdue" invisible="1"/>
                     <widget name="web_ribbon" title="OVERDUE" bg_color="text-bg-danger" invisible="not is_overdue or state != 'issued'"/>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_inventory" type="object" class="oe_stat_button" icon="fa-wrench"><field name="line_count" widget="statinfo" string="Tools"/></button>
-                        <button name="action_open_events" type="object" class="oe_stat_button" icon="fa-history"><field name="event_count" widget="statinfo" string="Evidence"/></button>
-                        <button name="action_open_tool_kit" type="object" class="oe_stat_button" icon="fa-briefcase" invisible="not tool_kit_id"><div class="o_stat_info"><span class="o_stat_text">Tool Kit</span></div></button>
-                        <button name="action_open_employee" type="object" class="oe_stat_button" icon="fa-user" invisible="not employee_id"><div class="o_stat_info"><span class="o_stat_text">Employee</span></div></button>
-                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck" invisible="not vehicle_id"><div class="o_stat_info"><span class="o_stat_text">Unit</span></div></button>
-                        <button name="action_open_operational_assignment" type="object" class="oe_stat_button" icon="fa-tasks" invisible="not operational_assignment_id"><div class="o_stat_info"><span class="o_stat_text">Assignment</span></div></button>
-                        <button name="action_open_trip" type="object" class="oe_stat_button" icon="fa-road" invisible="not trip_id"><div class="o_stat_info"><span class="o_stat_text">Trip</span></div></button>
-                        <button name="action_open_workshop_order" type="object" class="oe_stat_button" icon="fa-industry" invisible="not workshop_order_id"><div class="o_stat_info"><span class="o_stat_text">Workshop</span></div></button>
+                        <button name="action_open_inventory" type="object" class="oe_stat_button" icon="fa-wrench" title="Repair"><field name="line_count" widget="statinfo" string="Tools"/></button>
+                        <button name="action_open_events" type="object" class="oe_stat_button" icon="fa-history" title="History"><field name="event_count" widget="statinfo" string="Evidence"/></button>
+                        <button name="action_open_tool_kit" type="object" class="oe_stat_button" icon="fa-briefcase" invisible="not tool_kit_id" title="Assignment"><div class="o_stat_info"><span class="o_stat_text">Tool Kit</span></div></button>
+                        <button name="action_open_employee" type="object" class="oe_stat_button" icon="fa-user" invisible="not employee_id" title="Employee"><div class="o_stat_info"><span class="o_stat_text">Employee</span></div></button>
+                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck" invisible="not vehicle_id" title="Vehicle"><div class="o_stat_info"><span class="o_stat_text">Unit</span></div></button>
+                        <button name="action_open_operational_assignment" type="object" class="oe_stat_button" icon="fa-tasks" invisible="not operational_assignment_id" title="Tasks"><div class="o_stat_info"><span class="o_stat_text">Assignment</span></div></button>
+                        <button name="action_open_trip" type="object" class="oe_stat_button" icon="fa-road" invisible="not trip_id" title="Road"><div class="o_stat_info"><span class="o_stat_text">Trip</span></div></button>
+                        <button name="action_open_workshop_order" type="object" class="oe_stat_button" icon="fa-industry" invisible="not workshop_order_id" title="Industry"><div class="o_stat_info"><span class="o_stat_text">Workshop</span></div></button>
                     </div>
                     <div class="oe_title">
                         <label for="name"/>
@@ -164,9 +164,9 @@
                         <field name="kit_requirements_complete" readonly="1"/>
                     </group>
                     <div class="mb-3">
-                        <button name="action_open_add_tools_wizard" type="object" string="Add Serialized Tools" class="btn btn-secondary" icon="fa-plus" groups="fleetone_tool.group_fleetone_tool_user" invisible="state != 'draft'"/>
-                        <button name="action_load_tool_kit" type="object" string="Load Exact Kit Tools" class="btn btn-secondary" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_user" invisible="state != 'draft' or not tool_kit_id"/>
-                        <button name="action_print_custody" type="object" string="Print Custody / Handover" class="btn btn-secondary" icon="fa-print"/>
+                        <button name="action_open_add_tools_wizard" type="object" string="Add Serialized Tools" class="btn btn-secondary" icon="fa-plus" groups="fleetone_tool.group_fleetone_tool_user" invisible="state != 'draft'" title="Add Serialized Tools"/>
+                        <button name="action_load_tool_kit" type="object" string="Load Exact Kit Tools" class="btn btn-secondary" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_user" invisible="state != 'draft' or not tool_kit_id" title="Load Exact Kit Tools"/>
+                        <button name="action_print_custody" type="object" string="Print Custody / Handover" class="btn btn-secondary" icon="fa-print" title="Print Custody / Handover"/>
                     </div>
                     <notebook>
                         <page string="Serialized Tools" name="tools">
@@ -179,9 +179,9 @@
                                     <field name="expected_return_datetime" optional="show" readonly="state != 'planned'"/>
                                     <field name="return_condition" optional="hide" readonly="1"/>
                                     <field name="state" widget="badge" readonly="1"/>
-                                    <button name="action_open_tool" type="object" string="Open" icon="fa-external-link"/>
-                                    <button name="action_return_tool" type="object" string="Return" icon="fa-undo" invisible="state != 'issued'" groups="fleetone_tool.group_fleetone_tool_user"/>
-                                    <button name="action_mark_missing" type="object" string="Missing" icon="fa-exclamation-triangle" invisible="state != 'issued'" groups="fleetone_tool.group_fleetone_tool_manager"/>
+                                    <button name="action_open_tool" type="object" string="Open" icon="fa-external-link" title="Open"/>
+                                    <button name="action_return_tool" type="object" string="Return" icon="fa-undo" invisible="state != 'issued'" groups="fleetone_tool.group_fleetone_tool_user" title="Return"/>
+                                    <button name="action_mark_missing" type="object" string="Missing" icon="fa-exclamation-triangle" invisible="state != 'issued'" groups="fleetone_tool.group_fleetone_tool_manager" title="Missing"/>
                                 </list>
                             </field>
                             <group><field name="issued_line_count" readonly="1"/><field name="returned_line_count" readonly="1"/><field name="missing_line_count" readonly="1"/><field name="completion_percent" widget="progressbar" readonly="1"/></group>

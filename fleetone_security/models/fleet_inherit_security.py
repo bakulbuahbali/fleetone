@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # Copyright (C) FleetOne
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0.en.html)
@@ -30,6 +29,7 @@ class FleetVehicle(models.Model):
     - Tidak mereferensi model-model dari 39 addon FleetOne lain.
     """
 
+    _name = 'fleet.vehicle'
     _inherit = ["fleet.vehicle", "fleetone.security.audit.mixin"]
 
     # ---------------------------------------------------------
@@ -335,6 +335,7 @@ class FleetVehicleLogServices(models.Model):
     Tidak mengubah behaviour bisnis, hanya menambahkan logging.
     """
 
+    _name = 'fleet.vehicle.log.services'
     _inherit = ["fleet.vehicle.log.services", "fleetone.security.audit.mixin"]
 
     def write(self, vals):
@@ -404,6 +405,7 @@ class FleetVehicleLogContract(models.Model):
     Contoh: perubahan nilai kontrak leasing/asuransi, tanggal, atau status.
     """
 
+    _name = 'fleet.vehicle.log.contract'
     _inherit = ["fleet.vehicle.log.contract", "fleetone.security.audit.mixin"]
 
     def write(self, vals):

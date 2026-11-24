@@ -1,4 +1,7 @@
 
+
+
+
 # FleetOne Vehicle Downstream Contract Matrix
 
 Later addons must use `fleet.vehicle` as the Unit foreign key. They must not recreate `fleetone.vehicle.master`.
@@ -19,4 +22,8 @@ Later addons must use `fleet.vehicle` as the Unit foreign key. They must not rec
 | `fleetone_contract` | detailed operating/lease/service contracts link to canonical Unit |
 | `fleetone_insurance` | full policy/claim engine links to Unit; Vehicle retains summary insurer only |
 | reporting/dashboard/AI | consume Unit ID, lifecycle, condition and downstream facts without owning operational identity |
+
+
+
+
 

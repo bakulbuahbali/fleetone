@@ -53,3 +53,4 @@ class TestIntegrationContracts(PayrollTimeCase):
         action = self.driver.action_view_payroll_productivity()
         self.assertEqual(action["res_model"], "fleetone.payroll.productivity")
         self.assertIn(("driver_id", "=", self.driver.id), action["domain"])
+

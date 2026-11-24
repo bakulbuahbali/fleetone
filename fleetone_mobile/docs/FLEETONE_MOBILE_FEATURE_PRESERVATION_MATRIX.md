@@ -1,3 +1,4 @@
+
 # FleetOne Mobile — Feature Preservation Matrix
 
 | Contract / baseline | Decision | Final treatment |
@@ -14,3 +15,4 @@
 | Media evidence | ADD_WITH_BOUNDARY | Size/checksum/source access validation; immutable metadata. |
 | Push intent | ADAPT | Auditable Mobile Inbox; external push-provider transport is not fabricated. |
 | AI Predictive | DEFER_WITH_CONTRACT | #40 may consume Mobile evidence; #39 never depends on #40. |
+

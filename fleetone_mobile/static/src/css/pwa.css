@@ -1,3 +1,4 @@
+
 /* FleetOne Mobile intentionally follows Odoo/Bootstrap typography and spacing. */
 .fo-mobile-shell { max-width: 1100px; }
 .fo-mobile-card { background: var(--bs-body-bg, #fff); }
@@ -5,3 +6,4 @@
 @media (display-mode: standalone) {
     .fo-mobile-shell { padding-top: 1rem !important; }
 }
+

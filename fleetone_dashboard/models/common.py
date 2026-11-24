@@ -90,3 +90,4 @@ def source_action(model_name, domain=None, title=None, view_mode="list,form"):
         "domain": domain or [],
         "target": "current",
     }
+

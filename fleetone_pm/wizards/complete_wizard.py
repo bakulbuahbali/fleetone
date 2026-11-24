@@ -83,4 +83,3 @@ class FleetOnePMCompleteWizardLine(models.TransientModel):
     def action_open_schedule(self):
         self.ensure_one(); require_pm_user(self.env)
         return {"type": "ir.actions.act_window", "res_model": "fleetone.vehicle.pm.schedule", "res_id": self.schedule_id.id, "view_mode": "form", "target": "current"}
-

@@ -90,4 +90,3 @@
         <field name="search_view_id" ref="view_fleetone_purchase_line_search"/>
     </record>
 </odoo>
-

@@ -32,4 +32,3 @@ class FleetOnePart(models.Model):
             "domain": [("part_id", "=", self.id)],
             "context": {"create": False},
         }
-

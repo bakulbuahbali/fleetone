@@ -3,7 +3,7 @@
     "name": "FleetOne - License & Certification",
     "summary": "Enterprise driver licensing, certification, medical and training compliance for FleetOne.",
     "description": "file:README.md",
-    "version": "19.0.2.0.1",
+    "version": "19.0.2.1.0",
     "category": "Operations/Fleet",
     "author": "FleetOne Project",
     "license": "LGPL-3",
@@ -38,6 +38,8 @@
         "views/res_config_settings_views.xml",
         "wizards/license_cert_renewal_wizard_views.xml",
         "views/menus.xml",
+        "wizards/employee_expiry_report_views.xml",
+        "reports/employee_expiry_report.xml",
     ],
     "demo": [
         "demo/demo.xml",

@@ -23,4 +23,3 @@ class FleetOneWorkshopCompleteWizard(models.TransientModel):
         if self.open_repair_close_after:
             return order.action_open_repair_close()
         return {"type": "ir.actions.act_window", "res_model": "fleetone.workshop.order", "res_id": order.id, "view_mode": "form", "target": "current"}
-

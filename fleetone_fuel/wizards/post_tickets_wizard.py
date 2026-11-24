@@ -1,4 +1,6 @@
 
+
+
 # -*- coding: utf-8 -*-
 from odoo import fields, models, _
 from odoo.exceptions import UserError
@@ -27,4 +29,3 @@ class FleetOneFuelPostWizard(models.TransientModel):
             if isinstance(result, dict):
                 return result
         return {"type": "ir.actions.act_window", "name": _("Posted Fuel Tickets"), "res_model": "fleetone.fuel.ticket", "view_mode": "list,form", "domain": [("id", "in", tickets.ids)]}
-

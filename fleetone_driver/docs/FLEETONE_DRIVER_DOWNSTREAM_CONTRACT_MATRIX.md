@@ -1,4 +1,5 @@
 
+
 # FleetOne Driver — Downstream Contract Matrix
 
 | Named downstream addon | Order | Driver contract it may consume | Ownership rule |
@@ -14,4 +15,6 @@
 | fleetone_ai_predictive | #40 | Stable Driver identity and operational status | Consume features only; no Driver ownership. |
 
 Driver itself has no reverse hard dependency on any row above.
+
+
 

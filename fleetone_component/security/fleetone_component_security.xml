@@ -110,5 +110,16 @@
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
         <field name="groups" eval="[(4, ref('fleetone_component.group_fleetone_component_user'))]"/>
     </record>
+
+    <record id="rule_fleetone_assembly_code_company" model="ir.rule">
+        <field name="name">FleetOne Assembly Code - Allowed Companies</field>
+        <field name="model_id" ref="model_fleetone_assembly_code"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('fleetone_component.group_fleetone_component_user'))]"/>
+    </record>
+
 </odoo>
+
+
+
 

@@ -1,0 +1,17 @@
+FLEETONE_DEMO_RUNTIME_FINAL_ENTERPRISE_ACCEPTANCE_CLOSURE
+VERSION: 19.0.3.0.34
+CATALOG_VERSION: 2026.09.21.MBM3
+AUTHORITATIVE_COMPOSITE_SHA256: dbbba351eefbc690c4b4abbbf097e9dad7ea635980f436085d61780cb06d7605
+GOVERNING_MODEL_BY_MODEL_SHA256: 1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b
+RUNTIME_LOG_SHA256: bade7508652443cb4f8791ea612da3d153e497d0450d60950a1d235a741f7456
+FLEETWISE_V6_SHA256: c6779b431bdea8a105902211bb41b0bd117d6be214708e1f9b3ea13f1fe06024
+RUNTIME_ANCHOR: Final Enterprise Dataset Validation [BLOCKED] after 1 PASS Journey
+RUNTIME_TRACEBACK: NONE — business validation returned BLOCKED
+PREDECESSOR_REVALIDATION: 50 predecessor Journeys reconstructed from current database reality before final checks
+HERO_SPINE: six exact logical keys HERO-A..HERO-F + live fleet.vehicle/Demo Company target validation
+EMAIL_SAFETY: exact res.company.email / res.partner.email / hr.employee.work_email; presentation labels are not safety evidence
+BLOCKER_OBSERVABILITY: first blocker + blocking detail returned by validation and bounded reason shown by Execute Next 10
+REPORTING_L1_L8_SCOPE_REDUCTION: NO
+DATASET_RESET_REQUIRED: NO
+NEW_DATASET_REQUIRED: NO
+WINDOWS_ODOO_RUNTIME_VALIDATED: NO

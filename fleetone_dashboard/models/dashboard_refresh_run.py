@@ -63,3 +63,4 @@ class FleetoneDashboardRefreshRun(models.Model):
     def action_view_snapshots(self):
         self.ensure_one(); require_viewer(self.env)
         return {"type":"ir.actions.act_window","name":_("Refresh Metric Snapshots"),"res_model":"fleetone.dashboard.metric.snapshot","view_mode":"list,graph,pivot,form","domain":[("refresh_run_id","=",self.id)]}
+

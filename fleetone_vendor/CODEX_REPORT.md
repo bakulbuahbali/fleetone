@@ -1,4 +1,3 @@
-
 # FleetOne Vendor — Source Completion Report
 
 ## Identity

@@ -120,4 +120,3 @@ STOP and report blockers. Nested Codex and endless retries are forbidden.
 `FLEETONE_COMPLIANCE_ENTERPRISE_COMPLETENESS_MATRIX.md` separates source completeness
 from Odoo/Windows runtime acceptance. `SOURCE_STATIC_VALIDATION: PASS` never means
 installation, upgrade, security, workflow, cron, report or production acceptance.
-

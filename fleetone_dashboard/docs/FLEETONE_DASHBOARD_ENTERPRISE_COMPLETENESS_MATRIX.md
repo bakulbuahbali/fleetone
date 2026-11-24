@@ -26,3 +26,4 @@
 | Prepared Odoo tests | Included | **NOT EXECUTED here** |
 | Windows fresh install / upgrade | Source ready | **NOT VALIDATED** |
 | Production / MOVE_READY | Not claimed | Requires runtime acceptance |
+

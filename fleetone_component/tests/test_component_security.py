@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 
 from odoo.exceptions import AccessError
@@ -36,4 +35,7 @@ class TestFleetOneComponentSecurity(ComponentCase):
             ("group_id", "=", self.env.ref("fleet.fleet_group_user").id),
         ])
         self.assertFalse(component_acl)
+
+
+
 

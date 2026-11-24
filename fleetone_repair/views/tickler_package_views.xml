@@ -6,10 +6,14 @@
     <field name="inherit_id" ref="fleetone_tickler.view_fleetone_tickler_repair_package_form"/>
     <field name="priority" eval="220"/>
     <field name="arch" type="xml">
+      <xpath expr="//form" position="inside">
+        <group string="New Repair Order Defaults"><field name="repair_type"/><field name="vendor_id" invisible="repair_type != 'outside'" required="repair_type == 'outside'"/></group>
+      </xpath>
       <xpath expr="//footer/button[@name='action_prepare_payload']" position="after">
         <button name="action_create_repair_orders" type="object" string="Create Repair Order(s)" class="btn-primary" groups="fleetone_repair.group_fleetone_repair_user"/>
       </xpath>
     </field>
   </record>
 </odoo>
+
 

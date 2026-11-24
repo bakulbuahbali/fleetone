@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Bridge predecessor-owned Vendor Contract into the #32 enterprise layer."""
 

@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Single shared Model-by-Model / Bounded-Journey deterministic execution engine.
 
@@ -1294,7 +1292,15 @@ class FleetOneDemoJourneyEngine(models.AbstractModel):
             summary = _("Execute Next %(limit)s completed %(executed)s Journey(s); all active Journeys are PASS.", limit=limit, executed=executed)
         elif items and items[-1]["state"] != "pass":
             result = "stopped"
-            summary = _("Execute Next %(limit)s stopped fail-closed at %(journey)s [%(state)s] after %(passed)s PASS Journey(s).", limit=limit, journey=items[-1]["journey_name"], state=items[-1]["state"].upper(), passed=passed)
+            reason = (items[-1].get("last_message") or "").strip()
+            if len(reason) > 1200:
+                reason = reason[:1197] + "..."
+            summary = _(
+                "Execute Next %(limit)s stopped fail-closed at %(journey)s [%(state)s] after %(passed)s PASS Journey(s).%(reason)s",
+                limit=limit, journey=items[-1]["journey_name"],
+                state=items[-1]["state"].upper(), passed=passed,
+                reason=(" Reason: %s" % reason) if reason else "",
+            )
         else:
             result = "pass"
             summary = _("Execute Next %(limit)s completed %(executed)s PASS Journey(s). Next: %(next)s [%(state)s].", limit=limit, executed=executed, next=first.journey_name, state=first.state.upper())
@@ -1327,12 +1333,20 @@ class FleetOneDemoJourneyEngine(models.AbstractModel):
             dataset, payload, limit=limit, executed=executed, passed=passed, result=result, summary=summary
         )
         message = _("%(summary)s Diagnostic: %(file)s", summary=summary, file=attachment.name)
-        return self._notification(
+        action = self._notification(
             _("FleetOne Demo Execute Next %s") % limit,
             message,
             "success" if result in ("pass", "complete") else "danger",
             result == "stopped",
         )
+        # The Journey smart-button counters and controller/validation badges are
+        # non-stored computed UI projections.  The batch RPC has already committed
+        # the authoritative Journey/controller state, but display_notification alone
+        # leaves the open form's client cache untouched.  Chain a form reload so a
+        # completed Final Validation is immediately rendered as 51/51 PASS/READY
+        # instead of the previous 50/51 + FAILED snapshot.
+        action.setdefault("params", {})["next"] = {"type": "ir.actions.client", "tag": "reload"}
+        return action
 
     @api.model
     def generate_full(self, dataset):
@@ -1353,5 +1367,3 @@ class FleetOneDemoJourneyEngine(models.AbstractModel):
             _("All %s active journeys validated PASS through the shared execution engine.") % len(rows),
             "success",
         )
-
-

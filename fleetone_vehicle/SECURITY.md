@@ -1,4 +1,7 @@
 
+
+
+
 # FleetOne Vehicle Security
 
 Security is enforced in backend methods, ACLs and record rules; view visibility is not treated as authorization.
@@ -18,4 +21,8 @@ Security is enforced in backend methods, ACLs and record rules; view visibility 
 A `fleet.vehicle` without a FleetOne Unit ID keeps normal Odoo Fleet behavior. Once a Unit ID is assigned, direct unlink is blocked for every interactive role so repair/cost/compliance history cannot lose its Unit identity. A managed Unit must be moved through the controlled Retire or Mark Sold lifecycle before a FleetOne Manager may archive it. Ordinary company reassignment is also blocked because it changes the identity/uniqueness scope and requires a future explicit transfer process.
 
 Key native Odoo Unit Master fields (model, plate, VIN, year/category/color/fuel/transmission and related structural attributes) are manager-controlled on managed FleetOne Units. This is enforced in Python, not only by form visibility.
+
+
+
+
 

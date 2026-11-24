@@ -1,3 +1,7 @@
+
+
+
+
 # -*- coding: utf-8 -*-
 """Human-friendly Trip planning wizard."""
 
@@ -62,3 +66,7 @@ class FleetOneTripPlanWizard(models.TransientModel):
         if not self.open_after_create:
             return {"type": "ir.actions.act_window_close"}
         return {"type": "ir.actions.act_window", "name": _("Trip"), "res_model": "fleetone.trip", "res_id": trip.id, "view_mode": "form", "target": "current"}
+
+
+
+

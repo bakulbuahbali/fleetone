@@ -1,5 +1,3 @@
-
-
 FLEETONE_DEMO_RUNTIME_DEMO_EMAIL_SAFETY_CLOSURE
 VERSION: 19.0.3.0.5
 CATALOG_VERSION: 2026.09.21.MBM2
@@ -38,5 +36,3 @@ STATIC/SOURCE_ACCEPTANCE
 - N7 negative guardrails: 5/5 PASS.
 - Total negative failure classes: 200/200 PASS.
 - Native Windows Odoo runtime for 19.0.3.0.5: NOT_RUN until user upgrade/resume.
-
-

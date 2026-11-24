@@ -9,13 +9,13 @@
                 <button name="action_fleetone_sync_pm_schedule" type="object" string="Create / Update PM Schedule" class="btn-secondary" invisible="not fleetone_unit_id or not fleetone_pm_group_id" groups="fleetone_pm.group_fleetone_pm_manager"/>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_fleetone_open_pm_schedules" type="object" class="oe_stat_button" icon="fa-calendar" groups="fleetone_pm.group_fleetone_pm_viewer">
+                <button name="action_fleetone_open_pm_schedules" type="object" class="oe_stat_button" icon="fa-calendar" groups="fleetone_pm.group_fleetone_pm_viewer" title="Schedule">
                     <field name="fleetone_pm_schedule_count" widget="statinfo" string="PM Schedules"/>
                 </button>
-                <button name="action_fleetone_open_due_pm" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" groups="fleetone_pm.group_fleetone_pm_viewer">
+                <button name="action_fleetone_open_due_pm" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" groups="fleetone_pm.group_fleetone_pm_viewer" title="Exclamation triangle">
                     <field name="fleetone_pm_due_count" widget="statinfo" string="Due PM"/>
                 </button>
-                <button name="action_fleetone_open_pm_history" type="object" class="oe_stat_button" icon="fa-history" groups="fleetone_pm.group_fleetone_pm_viewer">
+                <button name="action_fleetone_open_pm_history" type="object" class="oe_stat_button" icon="fa-history" groups="fleetone_pm.group_fleetone_pm_viewer" title="History">
                     <field name="fleetone_pm_completion_count" widget="statinfo" string="PM History"/>
                 </button>
             </xpath>
@@ -49,4 +49,3 @@
         </field>
     </record>
 </odoo>
-

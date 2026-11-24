@@ -50,4 +50,3 @@ class InsuranceCase(TransactionCase):
                 "is_primary": True,
             })],
         })
-

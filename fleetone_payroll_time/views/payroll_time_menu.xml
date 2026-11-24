@@ -9,3 +9,4 @@
     <menuitem id="menu_payroll_config" name="Configuration" parent="menu_fleetone_payroll_time_root" sequence="90" groups="fleetone_payroll_time.group_fleetone_payroll_time_manager"/>
     <menuitem id="menu_payroll_reasons" name="Time Reasons" parent="menu_payroll_config" action="action_payroll_reason" sequence="10"/>
 </odoo>
+

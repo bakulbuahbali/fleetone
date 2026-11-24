@@ -18,5 +18,8 @@
     <menuitem id="menu_fleetone_inventory_transactions" name="Transaction History" parent="menu_fleetone_inventory_analysis" action="action_fleetone_inventory_transaction" sequence="20"/>
 
     <menuitem id="menu_fleetone_inventory_settings" name="Settings" parent="menu_fleetone_inventory_root" action="fleetone_base.action_fleetone_settings" sequence="90" groups="fleetone_inventory.group_fleetone_inventory_manager"/>
+    <menuitem id="menu_operational_inventory_sources" name="Operational Inventory Sources"
+              parent="menu_fleetone_inventory_master_data" action="action_operational_location_inventory_mapping"
+              sequence="40" groups="fleetone_inventory.group_fleetone_inventory_manager"/>
 </odoo>
 

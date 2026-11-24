@@ -27,3 +27,4 @@ class FleetoneTrackerUnit(models.Model):
     def action_view_payroll_time_context(self):
         self.ensure_one()
         return {"type":"ir.actions.act_window","name":_("Payroll Time Context"),"res_model":"fleetone.payroll.time.line","view_mode":"list,form,pivot,graph","domain":[("vehicle_id","=",self.vehicle_id.id)]} if self.vehicle_id else False
+

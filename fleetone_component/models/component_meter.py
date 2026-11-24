@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -370,7 +369,11 @@ class FleetOneComponentMeter(models.Model):
         for vals in vals_list:
             # auto reference
             if not vals.get("name") or vals.get("name") in (False, None, _("New"), "New"):
-                vals["name"] = seq.next_by_code("fleetone.component.meter") or _("New")
+                company = self.env["res.company"].browse(vals.get("company_id") or self.env.company.id)
+                number = seq.with_company(company).next_by_code("fleetone.component.meter")
+                if not number or number in (_("New"), "New"):
+                    raise ValidationError(_("Sequence fleetone.component.meter is missing, inactive or returned a placeholder. No record was created with a fallback New."))
+                vals["name"] = number
 
             # normalize
             if vals.get("meter_label"):
@@ -409,4 +412,7 @@ class FleetOneComponentMeter(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+
+
+
 

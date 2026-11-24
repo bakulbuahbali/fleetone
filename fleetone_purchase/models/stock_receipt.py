@@ -634,4 +634,3 @@ class StockMove(models.Model):
             "res_id": self.fleetone_purchase_inventory_master_id.id,
             "view_mode": "form",
         }
-

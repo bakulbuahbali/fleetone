@@ -20,7 +20,7 @@ class FleetOnePayrollPeriod(models.Model):
     currency_id = fields.Many2one(related="company_id.currency_id", store=True, readonly=True)
     date_start = fields.Date(required=True, default=fields.Date.context_today, index=True, tracking=True)
     date_end = fields.Date(required=True, default=fields.Date.context_today, index=True, tracking=True)
-    responsible_user_id = fields.Many2one("res.users", required=True, default=lambda self: self.env.user, ondelete="restrict", tracking=True, domain="[('share','=',False)]")
+    responsible_user_id = fields.Many2one("res.users", required=True, default=lambda self: self.env.user, ondelete="restrict", tracking=True, domain="[('share','=',False)]", string='Payroll Period Owner')
     state = fields.Selection([("draft","Draft"),("validated","Validated"),("closed","Closed")], required=True, default="draft", copy=False, index=True, tracking=True)
     note = fields.Text(string="Internal Notes")
     close_reason = fields.Text(readonly=True, copy=False)
@@ -84,7 +84,7 @@ class FleetOnePayrollPeriod(models.Model):
                 continue
             base=[("company_id","=",rec.company_id.id)]
             rec.time_tracker_count = Time.search_count(base + [("date",">=",rec.date_start),("date","<=",rec.date_end)])
-            rec.repair_labor_count = Labor.search_count(base + [("work_type","=","employee"),("work_date",">=",rec.date_start),("work_date","<=",rec.date_end)])
+            rec.repair_labor_count = Labor.search_count(base + [("work_type","=","employee"),("repair_order_id.state","=","closed"),("job_id.completed","=",True),("work_date",">=",rec.date_start),("work_date","<=",rec.date_end)])
             start_dt=datetime.combine(rec.date_start, time.min); end_dt=datetime.combine(rec.date_end + timedelta(days=1), time.min)
             rec.trip_count = Trip.search_count(base + [("state","=","completed"),("actual_start","<",end_dt),("actual_end",">",start_dt)])
 
@@ -151,7 +151,7 @@ class FleetOnePayrollPeriod(models.Model):
             nonrepair[row.driver_id.id] += row.hours
 
         repair=defaultdict(float); repair_amount=defaultdict(float)
-        for row in self.env["fleetone.repair.labor"].search([("company_id","=",self.company_id.id),("mechanic_id","in",list(driver_ids)),("work_type","=","employee"),("work_date",">=",self.date_start),("work_date","<=",self.date_end)]):
+        for row in self.env["fleetone.repair.labor"].search([("company_id","=",self.company_id.id),("mechanic_id","in",list(driver_ids)),("work_type","=","employee"),("repair_order_id.state","=","closed"),("job_id.completed","=",True),("work_date",">=",self.date_start),("work_date","<=",self.date_end)]):
             repair[row.mechanic_id.id] += row.hours; repair_amount[row.mechanic_id.id] += row.amount
 
         workshop=defaultdict(float)
@@ -254,7 +254,7 @@ class FleetOnePayrollPeriod(models.Model):
     def action_view_time_tracker(self):
         self.ensure_one(); return {"type":"ir.actions.act_window","name":_("Time Tracker"),"res_model":"fleetone.driver.time","view_mode":"list,form,calendar,pivot,graph","domain":[("company_id","=",self.company_id.id),("date",">=",self.date_start),("date","<=",self.date_end)]}
     def action_view_repair_labor(self):
-        self.ensure_one(); return {"type":"ir.actions.act_window","name":_("Repair Labor"),"res_model":"fleetone.repair.labor","view_mode":"list,form","domain":[("company_id","=",self.company_id.id),("work_type","=","employee"),("work_date",">=",self.date_start),("work_date","<=",self.date_end)]}
+        self.ensure_one(); return {"type":"ir.actions.act_window","name":_("Repair Labor"),"res_model":"fleetone.repair.labor","view_mode":"list,form","domain":[("company_id","=",self.company_id.id),("work_type","=","employee"),("repair_order_id.state","=","closed"),("job_id.completed","=",True),("work_date",">=",self.date_start),("work_date","<=",self.date_end)]}
     def action_view_trips(self):
         self.ensure_one()
         start_dt = datetime.combine(self.date_start, time.min)
@@ -281,3 +281,4 @@ class FleetOnePayrollPeriod(models.Model):
             if not duplicate:
                 rec.activity_schedule(activity_type.id, user_id=rec.responsible_user_id.id, summary=summary, note=_("The payroll period ended and remains Validated. Review productivity and close it when payroll-time evidence is complete."))
         return True
+

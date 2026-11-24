@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """FleetOne non-fuel Fluid Type master."""
 
@@ -17,7 +16,7 @@ class FleetOneFluidType(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "sequence, code, id"
 
-    name = fields.Char(required=True, translate=True, tracking=True, index=True)
+    name = fields.Char(required=True, translate=True, tracking=True, index="trigram")
     code = fields.Char(required=True, tracking=True, index=True)
     sequence = fields.Integer(default=10)
     active = fields.Boolean(default=True, tracking=True)
@@ -169,4 +168,5 @@ class FleetOneFluidType(models.Model):
 
     def name_get(self):
         return [(record.id, f"[{record.code}] {record.name}") for record in self]
+
 

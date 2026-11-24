@@ -1,5 +1,3 @@
-
-
 #!/usr/bin/env python3
 from pathlib import Path
 import os, shutil, subprocess, sys, tempfile
@@ -128,6 +126,11 @@ cases=[
  ('REPORTING_L7_POSITIVE_EVIDENCE_GATE_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','"min_exceptions": 1, "min_non_exceptions": 1','"min_exceptions": 1')),
  ('REPORTING_NON_EXCEPTION_METRIC_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','non_exception_lines = max(total_lines - exception_lines, 0)','non_exception_lines = 0')),
  ('REPORTING_GENERIC_ANY_RUN_REINTRODUCED',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','runs = self._reporting_gate_runs(dataset, gate)','runs = self._reporting_gate_runs(dataset, gate); Run.search_count(domain)')),
+ ('FINAL_PREDECESSOR_RECONSTRUCTION_LOSS',lambda d:repl(d/'models/demo_validation_service.py','engine._refresh_progress_chain(dataset, rows=predecessors)','predecessors = predecessors')),
+ ('FINAL_HERO_EXACT_KEYS_LOSS',lambda d:repl(d/'models/demo_validation_service.py','expected_hero_keys = tuple("HERO-%s" % letter for letter in "ABCDEF")','expected_hero_keys = ("HERO-A",)')),
+ ('FINAL_SAFETY_OWNER_FIELD_LOSS',lambda d:repl(d/'models/demo_validation_service.py','safety.assert_safe_email(email)','safety.assert_safe_email(row.display_label)')),
+ ('FINAL_BLOCKER_PAYLOAD_LOSS',lambda d:repl(d/'models/demo_validation_service.py','"blocking_detail": blocking_detail or False','"blocking_detail": False')),
+ ('EXECUTE_NEXT_DIRECT_REASON_LOSS',lambda d:repl(d/'models/demo_journey_engine.py','(" Reason: %s" % reason) if reason else ""','""')),
  ('DASHBOARD_SUFFICIENCY_TILE_CONTRACT_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','DEMO_DASHBOARD_TILE_CONTRACTS = (','DEMO_DASHBOARD_TILE_CONTRACTS_REMOVED = (')),
 ]
 start = int(os.environ.get("FLEETONE_MBM_NEGATIVE_START", "0"))
@@ -149,5 +152,3 @@ if failed:
     raise SystemExit('negative mutations not rejected: ' + ', '.join(failed))
 print('NEGATIVE_FAILURE_CLASSES_SLICE:',len(selected))
 print('MODEL_BY_MODEL_NEGATIVE_GUARDRAIL: PASS')
-
-

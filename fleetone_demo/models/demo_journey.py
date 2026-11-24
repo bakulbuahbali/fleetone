@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Persistent Model-by-Model / Bounded-Journey execution evidence for FleetOne Demo."""
 from odoo import fields, models, _
@@ -117,5 +115,3 @@ class FleetOneDemoJourney(models.Model):
         self.ensure_one()
         require_demo_viewer(self.env)
         return self.env["fleetone.demo.journey.engine"].reconcile(self.dataset_id)
-
-

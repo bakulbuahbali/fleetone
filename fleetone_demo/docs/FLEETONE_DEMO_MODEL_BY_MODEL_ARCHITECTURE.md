@@ -1,5 +1,3 @@
-
-
 # FleetOne Demo — Model-by-Model / Bounded-Journey Architecture
 
 Version: `19.0.3.0.26`  
@@ -185,5 +183,3 @@ Enterprise Journeys that split a shared Quick aggregate use an exact identity-fi
 `resolve deterministic identity → validate semantic/company/provenance → adopt reference-only OR create through owner API → validate Journey`.
 
 This applies to Fuel, Fluid, Transfer, Supplies, Tool Inventory, and Tool Assignment. Existing records owned by another Demo Dataset are blocked. Existing pre-v20 Journey progress is preserved; v20 aliases are additive resumability evidence and do not force historical PASS Journeys back to zero.
-
-

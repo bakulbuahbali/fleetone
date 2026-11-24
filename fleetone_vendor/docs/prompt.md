@@ -1,4 +1,3 @@
-
 Buatkan coding lengkap dan detail yang di file vendor.py pada folder models, yang merupakan bagian dari addon fleetone_vendor disini, dan merupakan bagian besar dari project FleetOne. Terlampir dokumentasi yang mungkin bisa membantu melengkapi field dan lain-lain, agar lengkap dan enterprise. DONE
 
 Buatkan coding lengkap dan detail yang di file vendor_service_rating.py pada folder models, yang merupakan bagian dari addon fleetone_vendor disini, dan merupakan bagian besar dari project FleetOne. Terlampir dokumentasi yang mungkin bisa membantu melengkapi field dan lain-lain, agar lengkap dan enterprise. DONE

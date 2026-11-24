@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError
@@ -37,3 +38,4 @@ class ResConfigSettings(models.TransientModel):
                 raise ValidationError(_("Mobile Sync Maximum Attempts must be between 1 and 10."))
             if not 1 <= settings.fleetone_mobile_media_max_mb <= 100:
                 raise ValidationError(_("Mobile Media Maximum Size must be between 1 and 100 MB."))
+

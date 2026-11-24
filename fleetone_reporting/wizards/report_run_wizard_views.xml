@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
   <record id="view_reporting_run_wizard_form" model="ir.ui.view">
     <field name="name">fleetone.reporting.run.wizard.form</field><field name="model">fleetone.reporting.run.wizard</field>
@@ -8,7 +8,7 @@
         <group string="Optional Scope"><field name="vehicle_ids" widget="many2many_tags"/><field name="driver_ids" widget="many2many_tags"/></group>
         <field name="notes" placeholder="Optional execution note..."/>
         <footer><button name="action_run" type="object" string="Run Report" class="btn-primary"/><button string="Cancel" special="cancel" class="btn-secondary"/></footer>
-      </form>
+      <group string="Expiry and Service Detail Filters"><field name="expiry_scope"/><field name="expiry_warning_days"/><field name="repair_date_basis"/><field name="repair_state_scope"/><field name="repair_code_ids" widget="many2many_tags"/><field name="assembly_code_ids" widget="many2many_tags"/><field name="cost_code_ids" widget="many2many_tags"/><field name="department_ids" widget="many2many_tags"/><field name="location_ids" widget="many2many_tags"/></group></form>
     </field>
   </record>
   <record id="action_reporting_run_wizard" model="ir.actions.act_window"><field name="name">Run Report</field><field name="res_model">fleetone.reporting.run.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>

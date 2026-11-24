@@ -115,4 +115,3 @@ class FleetVehicle(models.Model):
                 "default_vehicle_ids": [(6, 0, self.ids)],
             },
         }
-

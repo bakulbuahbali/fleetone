@@ -3,7 +3,7 @@
     "name": "FleetOne Maintenance Recall Workbench",
     "summary": "Supplemental maintenance execution workbench and review evidence for canonical FleetOne Recall campaigns.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.0.1",
     "category": "Fleet/Maintenance",
     "author": "FleetOne Team",
     "license": "LGPL-3",

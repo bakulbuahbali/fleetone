@@ -1,3 +1,4 @@
+
 # FleetOne Contract — Odoo 19 Community
 
 `fleetone_contract` is addon **#32** in the authoritative FleetOne development

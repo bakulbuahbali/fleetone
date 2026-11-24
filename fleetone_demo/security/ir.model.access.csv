@@ -23,5 +23,3 @@ access_demo_foundation_record_system,Demo Foundation Anchor system,model_fleeton
 access_demo_journey_viewer,Demo Journey viewer,model_fleetone_demo_journey,fleetone_demo.group_demo_viewer,1,0,0,0
 access_demo_journey_manager,Demo Journey manager,model_fleetone_demo_journey,fleetone_demo.group_demo_manager,1,1,1,0
 access_demo_journey_system,Demo Journey system,model_fleetone_demo_journey,base.group_system,1,1,1,0
-
-

@@ -21,7 +21,7 @@
                 <field name="state" widget="badge" optional="show"/>
                 <field name="compliance_status" widget="badge" optional="show"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
-                <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+                <button name="action_open_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
             </list>
         </field>
     </record>
@@ -87,9 +87,9 @@
                 <sheet>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_driver" type="object" class="oe_stat_button" icon="fa-id-card"><div class="o_stat_info"><span class="o_stat_text">Driver</span></div></button>
-                        <button name="action_open_employee" type="object" class="oe_stat_button" icon="fa-user"><div class="o_stat_info"><span class="o_stat_text">HR Employee</span></div></button>
-                        <button name="action_view_attachments" type="object" class="oe_stat_button" icon="fa-paperclip"><field name="attachment_count" widget="statinfo" string="Attachments"/></button>
+                        <button name="action_open_driver" type="object" class="oe_stat_button" icon="fa-id-card" title="Id card"><div class="o_stat_info"><span class="o_stat_text">Driver</span></div></button>
+                        <button name="action_open_employee" type="object" class="oe_stat_button" icon="fa-user" title="Employee"><div class="o_stat_info"><span class="o_stat_text">HR Employee</span></div></button>
+                        <button name="action_view_attachments" type="object" class="oe_stat_button" icon="fa-paperclip" title="Paperclip"><field name="attachment_count" widget="statinfo" string="Attachments"/></button>
                     </div>
                     <div class="oe_title">
                         <label for="name"/>
@@ -118,9 +118,9 @@
                         </group>
                     </group>
                     <div class="d-flex gap-2 my-2" groups="fleetone_license_cert.group_license_cert_officer">
-                        <button name="action_receive_document" type="object" string="Receive Certificate" class="btn-secondary" icon="fa-check" invisible="document_received"/>
-                        <button name="action_schedule_expiry_activity" type="object" string="Schedule Review Activity" class="btn-secondary" icon="fa-clock-o"/>
-                        <button name="action_set_last_notification_today" type="object" string="Mark Notification Sent" class="btn-secondary" icon="fa-bell"/>
+                        <button name="action_receive_document" type="object" string="Receive Certificate" class="btn-secondary" icon="fa-check" invisible="document_received" title="Receive Certificate"/>
+                        <button name="action_schedule_expiry_activity" type="object" string="Schedule Review Activity" class="btn-secondary" icon="fa-clock-o" title="Schedule Review Activity"/>
+                        <button name="action_set_last_notification_today" type="object" string="Mark Notification Sent" class="btn-secondary" icon="fa-bell" title="Mark Notification Sent"/>
                     </div>
                     <notebook>
                         <page string="Assessment" name="assessment">

@@ -7,4 +7,3 @@
   <record id="view_insurance_claim_cost_graph" model="ir.ui.view"><field name="name">fleetone.insurance.claim.cost.graph</field><field name="model">fleetone.insurance.claim.cost</field><field name="arch" type="xml"><graph string="Claim Cost Analysis" type="bar"><field name="cost_type"/><field name="claimed_amount" type="measure"/><field name="approved_amount" type="measure"/></graph></field></record>
   <record id="action_insurance_claim_cost" model="ir.actions.act_window"><field name="name">Claim Costs</field><field name="res_model">fleetone.insurance.claim.cost</field><field name="view_mode">list,form,pivot,graph</field><field name="search_view_id" ref="view_insurance_claim_cost_search"/></record>
 </odoo>
-

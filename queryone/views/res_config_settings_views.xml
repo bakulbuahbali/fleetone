@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_queryone" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.queryone</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="QueryOne" string="QueryOne" name="queryone" groups="queryone.group_queryone_admin">
+                    <block title="Environment Guard" help="These are global safety switches. Execution policies and definition approval remain mandatory.">
+                        <setting string="Environment Type" help="Production applies additional non-bypassable QueryOne restrictions."><field name="queryone_environment"/></setting>
+                        <setting string="Raw SQL Write" help="Global switch for INSERT/UPDATE/DELETE. Production policies remain stricter."><field name="queryone_allow_sql_write"/></setting>
+                        <setting string="ORM Delete" help="Global switch for ORM unlink operations."><field name="queryone_allow_orm_unlink"/></setting>
+                        <setting string="Scenario Reset" help="Production always blocks reset even if this switch is enabled."><field name="queryone_allow_scenario_reset"/></setting>
+                    </block>
+                    <block title="Result &amp; Data Safety">
+                        <setting string="Maximum Preview Rows"><field name="queryone_max_preview_rows"/></setting>
+                        <setting string="Result Retention"><field name="queryone_result_retention_days"/><span class="ms-2">days</span></setting>
+                        <setting string="Blocked ORM Models" help="Comma-separated technical model names blocked unless a QueryOne Administrator explicitly allows the definition."><field name="queryone_blocked_orm_models" class="w-100"/></setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_queryone_settings" model="ir.actions.act_window">
+        <field name="name">QueryOne Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'queryone', 'bin_size': False}</field>
+    </record>
+</odoo>

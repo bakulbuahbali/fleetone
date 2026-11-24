@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """FleetOne security role.
 
@@ -102,7 +101,7 @@ class FleetOneSecurityRole(models.Model):
         tracking=True,
         help="Users assigned to this role. Use the Sync Assigned Users button after changing group mappings.",
     )
-    user_count = fields.Integer(string="Assigned Users", compute="_compute_user_count")
+    user_count = fields.Integer(string="Assigned User Count", compute="_compute_user_count")
 
     level = fields.Selection(
         [

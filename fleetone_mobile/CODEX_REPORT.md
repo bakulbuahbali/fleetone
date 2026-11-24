@@ -1,3 +1,4 @@
+
 # FleetOne Mobile — Direct Full Corrected Build Report
 
 ## Identity
@@ -75,3 +76,4 @@ MOVE_READY: NOT_YET_CLAIMED
 ## Odoo 19 runtime repair — 2026-08-27
 
 The Windows activation traceback proved that `odoo.modules.module.get_module_resource` is unavailable in Odoo 19.0.20251214. The bounded repair changes only PWA static-resource lookup to the Odoo 19 `odoo.tools.file_open` API. PWA routes, owner contracts, Mobile security, models and predecessor lifecycles are unchanged. Static validation now rejects any reintroduction of `get_module_resource`.
+

@@ -25,4 +25,3 @@ Required acceptance on the user's Odoo 19 Community environment:
 18. Run all tagged post-install tests, then first upgrade and repeated upgrade/idempotency tests.
 
 If runtime produces a traceback, repair only the proven root cause and scan for the same defect class. Do not reopen architecture, weaken security/preservation, or start an unlimited Codex loop.
-

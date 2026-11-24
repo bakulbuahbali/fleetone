@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """Small Tire helpers and unforgeable in-process capability tokens."""
 

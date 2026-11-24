@@ -36,7 +36,7 @@
                 <field name="responsible_id"/>
                 <field name="description" optional="show"/>
                 <field name="company_id" optional="hide"/>
-                <button name="action_open_device" type="object" string="Open Device" icon="fa-external-link"/>
+                <button name="action_open_device" type="object" string="Open Device" icon="fa-external-link" title="Open Device"/>
             </list>
         </field>
     </record>
@@ -48,7 +48,7 @@
             <form string="Tracker Device History" create="false" edit="false" delete="false">
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_device" type="object" class="oe_stat_button" icon="fa-microchip">
+                        <button name="action_open_device" type="object" class="oe_stat_button" icon="fa-microchip" title="Microchip">
                             <div class="o_stat_info"><span class="o_stat_text">Device</span></div>
                         </button>
                     </div>

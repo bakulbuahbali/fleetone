@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """Make installed Registry records the only source for Unit primary components."""
 
@@ -58,4 +57,7 @@ class FleetVehicleComponentEnterprise(models.Model):
             or keyword in (r.template_id.name or "").lower()
         )
         return fuzzy.sorted("id")[:1]
+
+
+
 

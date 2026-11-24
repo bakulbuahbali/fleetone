@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 """Deterministic source/static validation for FleetOne Component.
 
@@ -249,8 +248,8 @@ def main():
         manifest = {}
 
     depends = set(manifest.get("depends", []))
-    if manifest.get("version") != "19.0.2.0.1":
-        errors.append("manifest version must be 19.0.2.0.1")
+    if manifest.get("version") != "19.0.3.0.2":
+        errors.append("manifest version must be 19.0.3.0.2")
     missing_depends = REQUIRED_DEPENDS - depends
     if missing_depends:
         errors.append(f"missing required dependencies: {sorted(missing_depends)}")
@@ -350,4 +349,7 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+
 

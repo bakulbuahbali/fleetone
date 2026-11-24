@@ -4,4 +4,3 @@
     <menuitem id="menu_fleetone_inventory_transfer" name="Inventory Transfers" parent="menu_fleetone_transfers" action="action_fleetone_inventory_transfer" sequence="25" groups="fleetone_inventory.group_fleetone_inventory_user"/>
     <menuitem id="menu_fleetone_inventory_transfer_lines" name="Transfer Lines" parent="menu_fleetone_transfers" action="action_fleetone_inventory_transfer_lines" sequence="25" groups="fleetone_inventory.group_fleetone_inventory_viewer"/>
 </odoo>
-

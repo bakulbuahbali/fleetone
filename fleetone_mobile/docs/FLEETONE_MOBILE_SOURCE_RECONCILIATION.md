@@ -1,3 +1,4 @@
+
 # FleetOne Mobile — Source Reconciliation
 
 The authoritative active source contains a minimal Mobile scaffold after digit-prefixed
@@ -13,3 +14,4 @@ are rejected because they contain no FleetOne business capability.
 ## Runtime reconciliation — Odoo 19.0.20251214
 
 Activation on 2026-08-27 failed before registry load because `controllers/pwa.py` imported removed `odoo.modules.module.get_module_resource`. Version 19.0.2.0.1 replaces only that resource lookup with Odoo 19 `odoo.tools.file_open`. The complete Mobile addon was audited for the same API family; no second occurrence remains.
+

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_component_data_run_manager,Component Data Pack Manager,model_fleetone_component_data_run,fleetone_component_data_pack.group_component_data_manager,1,1,1,1
+access_component_data_run_component_manager,Component Manager Pack Access,model_fleetone_component_data_run,fleetone_component.group_fleetone_component_manager,1,1,1,1
+access_component_data_run_system,Administrator Pack Access,model_fleetone_component_data_run,base.group_system,1,1,1,1
+

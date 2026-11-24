@@ -20,4 +20,3 @@
 | Meter replacement preserves PM continuity | PM reads Meter lifetime/effective values rather than physical-device reset values | Implemented / hardened |
 
 Primary FleetWise references are PM Group / PM Group Schedule pages **26–28**, Unit PM Schedule page **52**, Due PM page **65**, and Create/Update PM Schedule utility page **116**. Odoo adapts the legacy desktop controls into professional Search/List/Form/Kanban/Pivot/Graph workflows rather than cloning the old UI literally.
-

@@ -15,3 +15,4 @@
   <menuitem id="menu_fleetone_dashboard_workspaces" name="Workspaces" parent="menu_fleetone_dashboard_governance" action="action_dashboard_workspace" sequence="10"/>
   <menuitem id="menu_fleetone_dashboard_tiles" name="KPI Tiles" parent="menu_fleetone_dashboard_governance" action="action_dashboard_tile" sequence="20"/>
 </odoo>
+

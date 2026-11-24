@@ -95,4 +95,3 @@ class TestToolKit(ToolCase):
         kit = self.new_kit("14"); kit.action_activate_kit()
         with self.assertRaises(UserError):
             kit.line_ids.write({"required_quantity": 2.0})
-

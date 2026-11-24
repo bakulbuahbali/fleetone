@@ -6,7 +6,7 @@
     <field name="inherit_id" ref="fleetone_workshop.view_workshop_order_form"/>
     <field name="arch" type="xml">
       <xpath expr="//div[@name='button_box']" position="inside">
-        <button name="action_view_maintenance_history" type="object" class="oe_stat_button" icon="fa-book" groups="fleetone_maintenance_history.group_fleetone_mh_viewer">
+        <button name="action_view_maintenance_history" type="object" class="oe_stat_button" icon="fa-book" groups="fleetone_maintenance_history.group_fleetone_mh_viewer" title="Book">
           <field name="maintenance_history_count" widget="statinfo" string="History"/>
         </button>
       </xpath>

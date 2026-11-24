@@ -8,4 +8,3 @@ Odoo 19 group organization uses `res.groups.privilege`; the application category
 
 ## Feature-source safety — 19.0.2.0.3
 AI feature reads now reject ORM SQL domains that target live/non-stored predecessor fields without a search adapter. Such signals are evaluated only after a bounded deterministic search on stored identity/scope fields. This does not widen sudo authority or permit predecessor mutation.
-

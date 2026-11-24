@@ -9,4 +9,3 @@ The source baseline contained 14 `fleetone_purchase` file blocks. Two are backup
 The remaining 12 active files were inventoried. Their executable code was largely Odoo tutorial scaffolding/comments rather than a purchasing engine. The corrected addon therefore implements the business intent from the active folder structure, FleetOne predecessor contracts and FleetWise V6 without copying backup files into production.
 
 No legacy `_sql_constraints` declaration exists in the corrected source; all FleetOne-owned database invariants use Odoo 19 `models.Constraint` and Python business validation where appropriate.
-

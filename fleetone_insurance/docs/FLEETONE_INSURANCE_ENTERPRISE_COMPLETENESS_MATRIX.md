@@ -27,4 +27,3 @@
 | Windows fresh install / upgrade | source ready | NOT VALIDATED |
 
 `SOURCE_STATIC_VALIDATION: PASS` is intentionally not equivalent to runtime or MOVE_READY.
-

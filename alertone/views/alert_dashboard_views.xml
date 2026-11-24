@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_alertone_dashboard_form" model="ir.ui.view">
+        <field name="name">alertone.dashboard.form</field>
+        <field name="model">alertone.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="AlertOne Dashboard" create="false" edit="false" delete="false">
+                <sheet>
+                    <div class="oe_title"><h1>AlertOne Dashboard</h1><p class="text-muted">Centralized Alerts. Smarter Actions.</p></div>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_active" type="object" class="oe_stat_button" icon="fa-bell"><field name="active_count" widget="statinfo" string="Active"/></button>
+                        <button name="action_open_critical" type="object" class="oe_stat_button" icon="fa-exclamation-circle"><field name="critical_count" widget="statinfo" string="Critical"/></button>
+                        <button name="action_open_high" type="object" class="oe_stat_button" icon="fa-exclamation-triangle"><field name="high_count" widget="statinfo" string="High"/></button>
+                        <button name="action_open_overdue" type="object" class="oe_stat_button" icon="fa-clock-o"><field name="overdue_count" widget="statinfo" string="Overdue"/></button>
+                        <button name="action_open_acknowledged" type="object" class="oe_stat_button" icon="fa-check"><field name="acknowledged_count" widget="statinfo" string="Acknowledged"/></button>
+                        <button name="action_open_snoozed" type="object" class="oe_stat_button" icon="fa-pause"><field name="snoozed_count" widget="statinfo" string="Snoozed"/></button>
+                        <button name="action_open_escalated" type="object" class="oe_stat_button" icon="fa-level-up"><field name="escalated_count" widget="statinfo" string="Escalated"/></button>
+                        <button name="action_open_resolved_today" type="object" class="oe_stat_button" icon="fa-check-circle"><field name="resolved_today_count" widget="statinfo" string="Resolved Today"/></button>
+                    </div>
+                    <group string="How to Use This Dashboard">
+                        <div class="text-muted">Click a KPI above to open the corresponding alerts. Use Reporting → Alert Analysis for graph and pivot analysis.</div>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_alertone_dashboard_server" model="ir.actions.server">
+        <field name="name">AlertOne Dashboard</field>
+        <field name="model_id" ref="model_alertone_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_dashboard()</field>
+    </record>
+    <record id="action_alertone_analysis" model="ir.actions.act_window">
+        <field name="name">Alert Analysis</field>
+        <field name="res_model">alertone.alert</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="context">{'search_default_group_severity': 1}</field>
+    </record>
+</odoo>

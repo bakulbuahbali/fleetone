@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -34,7 +33,7 @@ class FleetOneComponentCategory(models.Model):
     name = fields.Char(
         string="Category Name",
         required=True,
-        index=True,
+        index="trigram",
         tracking=True,
         translate=True,
         help="Nama kategori komponen. Contoh: Engine, Transmission, Differential, Electrical, dll.",
@@ -248,4 +247,7 @@ class FleetOneComponentCategory(models.Model):
             },
             "target": "current",
         }
+
+
+
 

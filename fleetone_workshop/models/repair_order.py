@@ -12,7 +12,7 @@ class FleetOneRepairOrder(models.Model):
     workshop_order_ids = fields.One2many("fleetone.workshop.order", "repair_order_id", string="Workshop Orders", readonly=True)
     workshop_order_id = fields.Many2one("fleetone.workshop.order", compute="_compute_workshop_summary", string="Workshop Order")
     workshop_order_count = fields.Integer(compute="_compute_workshop_summary")
-    workshop_state = fields.Selection(related="workshop_order_id.state", string="Workshop State", readonly=True)
+    workshop_state = fields.Selection(related="workshop_order_id.state", string="Workshop State", readonly=True, depends=['workshop_order_ids', 'workshop_order_ids.state'])
 
     @api.depends("workshop_order_ids", "workshop_order_ids.state")
     def _compute_workshop_summary(self):
@@ -55,4 +55,3 @@ class FleetOneRepairOrder(models.Model):
         if len(self.workshop_order_ids) == 1:
             return {"type": "ir.actions.act_window", "res_model": "fleetone.workshop.order", "res_id": self.workshop_order_ids.id, "view_mode": "form", "target": "current"}
         return {"type": "ir.actions.act_window", "name": _("Workshop Orders"), "res_model": "fleetone.workshop.order", "view_mode": "list,form", "domain": [("repair_order_id", "=", self.id)], "context": {"default_repair_order_id": self.id}}
-

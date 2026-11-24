@@ -1,5 +1,3 @@
-
-
 FLEETONE_DEMO_MODEL_BY_MODEL_NEGATIVE_GUARDRAIL
 JOURNEY_STATE_LOSS: PASS — FAIL: Journey state machine drift
 LEGACY_CLASSIFICATION_LOSS: PASS — FAIL: Legacy classification vocabulary drift
@@ -75,5 +73,3 @@ ENTERPRISE_TIRE_BASELINE_STATE_LOSS: PASS — FAIL: Tire family must be handled 
 CROSS_DATASET_REFERENCE_RESET_GUARD_LOSS: PASS — FAIL: Reset Preview must block deletion of owner targets referenced by another active Demo Dataset
 NEGATIVE_FAILURE_CLASSES: 72
 MODEL_BY_MODEL_NEGATIVE_GUARDRAIL: PASS
-
-

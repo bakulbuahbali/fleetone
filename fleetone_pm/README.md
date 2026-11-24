@@ -1,3 +1,13 @@
+# Release Batch 04 — 19.0.2.3.0
+
+PM completion dari identitas RO yang sama dipakai ulang; nilai meter berbeda ditolak sebagai koreksi terpisah. Konversi distance saat handoff mengikuti UOM meter PM.
+
+Baca `../README_BATCH04_ID.md`, `../GAP_MATRIX_BATCH04_ID.md` dan `../UAT_BATCH04_ID.md` untuk perubahan lintas addon, migrasi dan langkah upgrade. Static validation terbaru ada di `BATCH04_STATIC_VALIDATION.txt`. Tes runtime baru bertag `fleetone_batch04`; belum dieksekusi di lingkungan penyusun paket.
+
+Dokumentasi sumber sebelumnya di bawah dipertahankan sebagai riwayat. Bila berbeda, kontrak release Batch 04 di atas dan dokumen paket adalah acuan terbaru.
+
+---
+
 # FleetOne Preventive Maintenance — Odoo 19 CE
 
 `fleetone_pm` is FleetOne addon **#20**. It owns preventive-maintenance templates, Unit PM Schedules, live Due PM evaluation, service-level packages, immutable PM service evidence and the FleetWise **Create / Update PM Schedule** utility.
@@ -29,4 +39,3 @@ Canonical status is `USER_WINDOWS_INSTALL_ATTEMPT_1: FAIL`, `USER_WINDOWS_INSTAL
 Odoo 19 rejected the Meter Replacement inherited view because it used `//group[@string='Preservation Options']` as an inheritance selector. The corrected view anchors on the stable technical child field `carry_pm_schedules_requested` instead of the translatable label. Every PM inherited view and inheritance XPath was audited for the same family; no `@string` selector remains.
 
 Hard Gate 14 is now fully consumed for this install gate. The next Windows run is the **final retry for this three-cycle repair sequence**. If another runtime failure appears, the correct next step is architecture/root-cause review rather than a fourth incremental repair.
-

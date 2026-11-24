@@ -1,5 +1,3 @@
-
-
 FLEETONE_DEMO_PACKAGE_FILE_SHA256_19.0.3.0.20
 FILES_HASHED_BEFORE_PACKAGE_METADATA: 337
 TREE_HASH_SHA256: c3b9547e80ff82e399ff76e9366913589a33226416f03240b92bdadac4b8ac98
@@ -341,5 +339,3 @@ ad1a631c38b7650b5571d36bcf6954d6e4f47319bf8d6a1bc38d2e5393d490e3  views/res_conf
 2bb02d1fefa2bddf0d445f3f4c873c74829f0e233053cebaecb04a93852442e6  wizards/demo_reset_preview_views.xml
 8c0fd1fb040f9eb69926c96170e98783cd22f185eb78397c1624b4e808f37831  wizards/demo_reset_rebuild.py
 68d87674df37fa991f06e59ab3b4b13ae76be335061cda3fe306fd9402de7f20  wizards/demo_reset_rebuild_views.xml
-
-

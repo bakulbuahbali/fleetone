@@ -1,3 +1,7 @@
+# Release 19.0.2.2.0 — Batch03 (13 Oktober 2026)
+
+Lihat README_BATCH03_ID.md pada root paket untuk perubahan dan upgrade terbaru. Source/static validation serta 32 isolated source-logic tests telah dijalankan. Runtime Odoo/PostgreSQL/Windows dan cetak PDF belum dijalankan. Dokumentasi source sebelumnya dipertahankan di bawah.
+
 # FleetOne Inventory
 
 Enterprise spare-parts inventory control for **FleetOne standalone on Odoo 19 Community**.

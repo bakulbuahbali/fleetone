@@ -5,4 +5,3 @@
         <field name="res_model">fleetone.fuel.ticket</field><field name="delay_count">0</field><field name="delay_unit">days</field><field name="delay_from">current_date</field>
     </record>
 </odoo>
-

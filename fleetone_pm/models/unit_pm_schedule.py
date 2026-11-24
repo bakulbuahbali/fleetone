@@ -1,11 +1,14 @@
 # -*- coding: utf-8 -*-
 """FleetWise-style Unit PM Schedule owned by FleetOne PM (#20)."""
 
+import math
 from datetime import timedelta
 
 from odoo import api, fields, models, _
+from odoo.tools.float_utils import float_compare
 from odoo.exceptions import AccessError, UserError, ValidationError
 
+from .service_policy_math import next_calendar_date
 from .common import _PM_INTERNAL_TOKEN, _PM_OWNER_TOKEN, require_pm_manager, require_pm_user, require_pm_viewer
 
 
@@ -70,7 +73,7 @@ class FleetOneVehiclePMSchedule(models.Model):
         domain="[('active', '=', True)]",
     )
     # Original vehicle-era contract preserved as a stable business-code snapshot.
-    repair_code = fields.Char(required=True, index=True, tracking=True)
+    repair_code = fields.Char(required=True, index=True, tracking=True, string='Repair Code Text')
     state = fields.Selection(
         [
             ("active", "Active"),
@@ -215,9 +218,11 @@ class FleetOneVehiclePMSchedule(models.Model):
     def _template_sync_write(self, values):
         allowed = {
             "pm_group_id", "group_line_id", "frequency", "schedule_type", "service_level",
-            "include_in_service_package", "interval_days", "interval_miles", "interval_hours",
+            "include_in_service_package", "interval_days", "interval_months", "interval_miles", "interval_hours",
             "interval_fuel", "interval_other", "fuel_uom_id", "other_meter_name", "notes",
         }
+        allowed.update({'expected_service_quantity', 'service_medium', 'due_soon_hours', 'operating_policy', 'quantity_tolerance_percent', 'service_product_id', 'upcoming_days', 'service_policy_enabled', 'upcoming_hours', 'interval_months', 'service_kind', 'due_soon_days', 'service_uom_id', 'upcoming_distance', 'due_soon_distance'})
+        allowed.update({'aux_product_id', 'aux_uom_id', 'aux_expected_quantity'})
         clean = {key: value for key, value in values.items() if key in allowed}
         return self.with_context(_fleetone_pm_internal_token=_PM_INTERNAL_TOKEN).write(clean)
 
@@ -297,13 +302,13 @@ class FleetOneVehiclePMSchedule(models.Model):
                 raise ValidationError(_("Repair Code snapshot must match the selected PM Repair Code."))
 
     @api.constrains(
-        "service_level", "interval_days", "interval_miles", "interval_hours", "interval_fuel", "interval_other", "fuel_uom_id"
+        "service_level", "interval_days", "interval_months", "interval_miles", "interval_hours", "interval_fuel", "interval_other", "fuel_uom_id"
     )
     def _check_interval_nonzero(self):
         for schedule in self:
             if schedule.service_level <= 0:
                 raise ValidationError(_("Service Level must be greater than zero."))
-            values = [schedule.interval_days, schedule.interval_miles, schedule.interval_hours, schedule.interval_fuel, schedule.interval_other]
+            values = [schedule.interval_months, schedule.interval_days, schedule.interval_miles, schedule.interval_hours, schedule.interval_fuel, schedule.interval_other]
             if any(value < 0 for value in values):
                 raise ValidationError(_("PM service intervals cannot be negative."))
             if not any(value > 0 for value in values):
@@ -341,6 +346,13 @@ class FleetOneVehiclePMSchedule(models.Model):
             ("active", "=", True),
         ], order="is_primary desc, sequence, id", limit=1)
 
+    def _unit_distance_to_pm_value(self, value):
+        self.ensure_one()
+        meter = self._find_current_meter("odometer")
+        if meter and meter.uom != self.vehicle_id.odometer_unit:
+            return value / 1.609344 if meter.uom == "miles" else value * 1.609344
+        return value
+
     def _get_vehicle_odometer_best_effort(self):
         self.ensure_one()
         meter = self._find_current_meter("odometer")
@@ -366,7 +378,7 @@ class FleetOneVehiclePMSchedule(models.Model):
         ])
         return sum(tickets.mapped("quantity"))
 
-    @api.depends("vehicle_id", "fuel_uom_id", "other_meter_id")
+    @api.depends("vehicle_id", "fuel_uom_id", "other_meter_id", "history_confirmed", "completion_ids.policy_distance_uom")
     def _compute_current_snap(self):
         today = fields.Date.context_today(self)
         for schedule in self:
@@ -380,13 +392,18 @@ class FleetOneVehiclePMSchedule(models.Model):
             schedule.current_other = schedule._get_vehicle_other_best_effort()
 
     @api.depends(
+        "service_policy_enabled", "completion_ids.service_policy_snapshot", "completion_ids.completion_date",
+        "completion_ids.policy_interval_months", "completion_ids.policy_interval_days",
+        "completion_ids.policy_interval_miles", "completion_ids.policy_interval_hours",
+        "completion_ids.policy_interval_fuel", "completion_ids.policy_interval_other",
         "schedule_type", "schedule_start_date", "schedule_start_miles", "schedule_start_hours", "schedule_start_fuel", "schedule_start_other",
         "history_confirmed", "last_service_date", "last_service_miles", "last_service_hours", "last_service_fuel", "last_service_other",
         "last_due_date", "last_due_miles", "last_due_hours", "last_due_fuel", "last_due_other",
-        "interval_days", "interval_miles", "interval_hours", "interval_fuel", "interval_other",
+        "interval_days", "interval_months", "interval_miles", "interval_hours", "interval_fuel", "interval_other",
     )
     def _compute_next_due(self):
         for schedule in self:
+            intervals = schedule._service_interval_values()
             regular = schedule.schedule_type == "regular" and schedule.history_confirmed
             anchor_date = schedule.last_due_date if regular and schedule.last_due_date else (schedule.last_service_date if schedule.history_confirmed and schedule.last_service_date else schedule.schedule_start_date)
             anchor_miles = schedule.last_due_miles if regular and schedule.last_due_miles else (schedule.last_service_miles if schedule.history_confirmed else schedule.schedule_start_miles)
@@ -394,11 +411,11 @@ class FleetOneVehiclePMSchedule(models.Model):
             anchor_fuel = schedule.last_due_fuel if regular and schedule.last_due_fuel else (schedule.last_service_fuel if schedule.history_confirmed else schedule.schedule_start_fuel)
             anchor_other = schedule.last_due_other if regular and schedule.last_due_other else (schedule.last_service_other if schedule.history_confirmed else schedule.schedule_start_other)
 
-            schedule.next_due_date = anchor_date + timedelta(days=schedule.interval_days) if anchor_date and schedule.interval_days > 0 else False
-            schedule.next_due_miles = anchor_miles + schedule.interval_miles if schedule.interval_miles > 0 else 0.0
-            schedule.next_due_hours = anchor_hours + schedule.interval_hours if schedule.interval_hours > 0 else 0.0
-            schedule.next_due_fuel = anchor_fuel + schedule.interval_fuel if schedule.interval_fuel > 0 else 0.0
-            schedule.next_due_other = anchor_other + schedule.interval_other if schedule.interval_other > 0 else 0.0
+            schedule.next_due_date = next_calendar_date(anchor_date, intervals['months'], intervals['days']) or False
+            schedule.next_due_miles = anchor_miles + intervals['miles'] if intervals['miles'] > 0 else 0.0
+            schedule.next_due_hours = anchor_hours + intervals['hours'] if intervals['hours'] > 0 else 0.0
+            schedule.next_due_fuel = anchor_fuel + intervals['fuel'] if intervals['fuel'] > 0 else 0.0
+            schedule.next_due_other = anchor_other + intervals['other'] if intervals['other'] > 0 else 0.0
 
     def _pm_buffers(self):
         params = self.env["ir.config_parameter"].sudo()
@@ -424,6 +441,8 @@ class FleetOneVehiclePMSchedule(models.Model):
     def _is_due_by_meter(self, current, target, buffer_value=0.0):
         if not target:
             return None
+        if math.isclose(current, target, rel_tol=0, abs_tol=1e-6):
+            return 'due'
         if current > target:
             return "overdue"
         if current == target:
@@ -433,16 +452,16 @@ class FleetOneVehiclePMSchedule(models.Model):
         return "not_due"
 
     @api.depends(
-        "state", "active", "next_due_date", "next_due_miles", "next_due_hours", "next_due_fuel", "next_due_other",
+        "service_policy_enabled", "due_soon_distance", "due_soon_hours", "due_soon_days", "state", "active", "next_due_date", "next_due_miles", "next_due_hours", "next_due_fuel", "next_due_other",
         "vehicle_id", "fuel_uom_id", "other_meter_id",
     )
     def _compute_due_status(self):
         rank = {None: 0, "not_due": 1, "due_soon": 2, "due": 3, "overdue": 4}
         for schedule in self:
+            buffers = schedule._pm_buffers()
             if not schedule.active or schedule.state != "active":
                 schedule.due_status = "inactive"
                 continue
-            buffers = schedule._pm_buffers()
             statuses = [
                 schedule._is_due_by_date(schedule.current_date, schedule.next_due_date, buffers["days"]),
                 schedule._is_due_by_meter(schedule.current_miles, schedule.next_due_miles, buffers["miles"]),
@@ -707,10 +726,22 @@ class FleetOneVehiclePMSchedule(models.Model):
         self.ensure_one()
         if not internal_owner:
             require_pm_user(self.env)
+        values = dict(values or {})
+        self.env.cr.execute("SELECT pg_advisory_xact_lock(hashtext(%s), %s)", ("fleetone.pm.schedule", self.id))
+        self.invalidate_recordset()
+        # A Repair RO/job identity denotes one service. Manual PM completions
+        # remain separate events; a new actual service needs a new source identity.
+        if values.get("source_model") == "fleetone.repair.order" and values.get("source_res_id"):
+            existing = self.env["fleetone.pm.completion"].sudo().search([
+                ("schedule_id", "=", self.id), ("evidence_type", "=", "completion"),
+                ("source_model", "=", values["source_model"]), ("source_res_id", "=", values["source_res_id"])], limit=1)
+            if existing:
+                for key in ("actual_miles", "actual_hours", "actual_fuel", "actual_other"):
+                    if key in values and float_compare(float(values[key]), existing[key], precision_digits=2) != 0:
+                        raise ValidationError(_("This Repair service was already completed with different meter values. Use a new correction/service identity."))
+                return existing
         if self.state != "active":
             raise UserError(_("Only an Active PM Schedule can be completed."))
-
-        values = dict(values or {})
         completion_date = fields.Date.to_date(values.get("completion_date") or fields.Date.context_today(self))
         evidence_schedule = self.sudo() if internal_owner else self
         actual_miles = float(values.get("actual_miles") if "actual_miles" in values else evidence_schedule.current_miles or 0.0)
@@ -891,4 +922,3 @@ class FleetOneVehiclePMSchedule(models.Model):
                 note=_("Preventive Maintenance %s is %s.") % (schedule.repair_code, schedule.due_status.replace("_", " ").title()),
             )
         return True
-

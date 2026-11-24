@@ -4,7 +4,7 @@
     <field name="name">fleetone.fuel.ticket.list</field><field name="model">fleetone.fuel.ticket</field>
     <field name="arch" type="xml"><list decoration-warning="validation_state == 'warning'" decoration-danger="validation_state == 'error' or state == 'voided'" decoration-success="state == 'posted'">
       <field name="transaction_date"/><field name="name"/><field name="vehicle_id"/><field name="fuel_type_id"/><field name="tank_id" optional="show"/><field name="pump_id" optional="hide"/><field name="quantity"/><field name="uom_id"/><field name="meter_reading_value" optional="show"/><field name="mpg" optional="show"/><field name="gph" optional="show"/><field name="total_cost" optional="show"/><field name="source_kind" optional="hide"/><field name="tagged" optional="show"/><field name="validation_state" widget="badge"/><field name="state" widget="badge"/><field name="company_id" groups="base.group_multi_company" optional="hide"/>
-      <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+      <button name="action_open_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
     </list></field>
   </record>
   <record id="view_fleetone_fuel_ticket_form" model="ir.ui.view">
@@ -24,13 +24,13 @@
       </header>
       <sheet>
         <div class="oe_button_box" name="button_box">
-          <button name="action_open_unit" type="object" class="oe_stat_button" icon="fa-truck"><div class="o_stat_info"><span class="o_stat_text">Unit</span></div></button>
-          <button name="action_open_tank" type="object" class="oe_stat_button" icon="fa-database" invisible="not tank_id"><div class="o_stat_info"><span class="o_stat_text">Tank</span></div></button>
-          <button name="action_open_pump" type="object" class="oe_stat_button" icon="fa-tint" invisible="not pump_id"><div class="o_stat_info"><span class="o_stat_text">Pump</span></div></button>
-          <button name="action_open_meter_reading" type="object" class="oe_stat_button" icon="fa-tachometer" invisible="not meter_reading_id"><div class="o_stat_info"><span class="o_stat_text">Meter Evidence</span></div></button>
-          <button name="action_open_picking" type="object" class="oe_stat_button" icon="fa-exchange" invisible="not picking_id"><div class="o_stat_info"><span class="o_stat_text">Fuel Issue</span></div></button>
-          <button name="action_view_inventory_transactions" type="object" class="oe_stat_button" icon="fa-history"><div class="o_stat_info"><span class="o_stat_text">Inventory Evidence</span></div></button>
-          <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-paperclip"><div class="o_stat_info"><span class="o_stat_text">Documents</span></div></button>
+          <button name="action_open_unit" type="object" class="oe_stat_button" icon="fa-truck" title="Vehicle"><div class="o_stat_info"><span class="o_stat_text">Unit</span></div></button>
+          <button name="action_open_tank" type="object" class="oe_stat_button" icon="fa-database" invisible="not tank_id" title="Database"><div class="o_stat_info"><span class="o_stat_text">Tank</span></div></button>
+          <button name="action_open_pump" type="object" class="oe_stat_button" icon="fa-tint" invisible="not pump_id" title="Tint"><div class="o_stat_info"><span class="o_stat_text">Pump</span></div></button>
+          <button name="action_open_meter_reading" type="object" class="oe_stat_button" icon="fa-tachometer" invisible="not meter_reading_id" title="Tachometer"><div class="o_stat_info"><span class="o_stat_text">Meter Evidence</span></div></button>
+          <button name="action_open_picking" type="object" class="oe_stat_button" icon="fa-exchange" invisible="not picking_id" title="Exchange"><div class="o_stat_info"><span class="o_stat_text">Fuel Issue</span></div></button>
+          <button name="action_view_inventory_transactions" type="object" class="oe_stat_button" icon="fa-history" title="History"><div class="o_stat_info"><span class="o_stat_text">Inventory Evidence</span></div></button>
+          <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-paperclip" title="Paperclip"><div class="o_stat_info"><span class="o_stat_text">Documents</span></div></button>
         </div>
         <widget name="web_ribbon" title="ANOMALY" bg_color="text-bg-warning" invisible="not anomaly"/>
         <div class="oe_title"><label for="name"/><h1><field name="name" readonly="1"/></h1></div>
@@ -53,4 +53,3 @@
   <record id="action_fleetone_fuel_posted" model="ir.actions.act_window"><field name="name">Posted Fuel Tickets</field><field name="res_model">fleetone.fuel.ticket</field><field name="view_mode">list,form,pivot,graph</field><field name="domain">[('state','in',['posted','voided'])]</field><field name="context">{'create': False}</field><field name="search_view_id" ref="view_fleetone_fuel_ticket_search"/></record>
   <record id="action_fleetone_fuel_analysis" model="ir.actions.act_window"><field name="name">Fuel Efficiency Analysis</field><field name="res_model">fleetone.fuel.ticket</field><field name="view_mode">pivot,graph,list</field><field name="domain">[('state','=','posted')]</field><field name="search_view_id" ref="view_fleetone_fuel_ticket_search"/></record>
 </odoo>
-

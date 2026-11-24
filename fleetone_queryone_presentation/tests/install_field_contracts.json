@@ -1,0 +1,326 @@
+{
+  "queryone.query.category": {
+    "name": {
+      "required": true,
+      "has_default": false,
+      "type": "Char",
+      "declaration": "fields.Char(required=True, translate=True)"
+    },
+    "code": {
+      "required": true,
+      "has_default": false,
+      "type": "Char",
+      "declaration": "fields.Char(required=True, index=True)"
+    },
+    "sequence": {
+      "required": false,
+      "has_default": true,
+      "type": "Integer",
+      "declaration": "fields.Integer(default=10)"
+    },
+    "active": {
+      "required": false,
+      "has_default": true,
+      "type": "Boolean",
+      "declaration": "fields.Boolean(default=True)"
+    },
+    "parent_id": {
+      "required": false,
+      "has_default": false,
+      "type": "Many2one",
+      "declaration": "fields.Many2one('queryone.query.category', string='Parent Category', ondelete='restrict', index=True)"
+    },
+    "child_ids": {
+      "required": false,
+      "has_default": false,
+      "type": "One2many",
+      "declaration": "fields.One2many('queryone.query.category', 'parent_id', string='Child Categories')"
+    },
+    "description": {
+      "required": false,
+      "has_default": false,
+      "type": "Text",
+      "declaration": "fields.Text()"
+    }
+  },
+  "queryone.query": {
+    "name": {
+      "required": true,
+      "has_default": false,
+      "type": "Char",
+      "declaration": "fields.Char(required=True)"
+    },
+    "code": {
+      "required": true,
+      "has_default": true,
+      "type": "Char",
+      "declaration": "fields.Char(required=True, default='New', copy=False, index=True)"
+    },
+    "sequence": {
+      "required": false,
+      "has_default": true,
+      "type": "Integer",
+      "declaration": "fields.Integer(default=10)"
+    },
+    "active": {
+      "required": false,
+      "has_default": true,
+      "type": "Boolean",
+      "declaration": "fields.Boolean(default=True)"
+    },
+    "description": {
+      "required": false,
+      "has_default": false,
+      "type": "Text",
+      "declaration": "fields.Text()"
+    },
+    "category_id": {
+      "required": false,
+      "has_default": false,
+      "type": "Many2one",
+      "declaration": "fields.Many2one('queryone.query.category', ondelete='restrict', index=True)"
+    },
+    "tag_ids": {
+      "required": false,
+      "has_default": false,
+      "type": "Many2many",
+      "declaration": "fields.Many2many('queryone.query.tag', 'queryone_query_tag_rel', 'query_id', 'tag_id', string='Tags')"
+    },
+    "execution_mode": {
+      "required": true,
+      "has_default": true,
+      "type": "Selection",
+      "declaration": "fields.Selection(EXECUTION_MODES, required=True, default='sql', index=True)"
+    },
+    "operation_type": {
+      "required": true,
+      "has_default": true,
+      "type": "Selection",
+      "declaration": "fields.Selection(OPERATION_TYPES, required=True, default='select', index=True)"
+    },
+    "sql_text": {
+      "required": false,
+      "has_default": false,
+      "type": "Text",
+      "declaration": "fields.Text(string='SQL Statement', help='One PostgreSQL statement. Runtime values must use named placeholders such as %(company_id)s.')"
+    },
+    "orm_model": {
+      "required": false,
+      "has_default": false,
+      "type": "Char",
+      "declaration": "fields.Char(string='Odoo Model', help='Technical model name, for example res.partner.')"
+    },
+    "orm_values_json": {
+      "required": false,
+      "has_default": true,
+      "type": "Text",
+      "declaration": "fields.Text(string='ORM Values JSON', default='{}', help='JSON object for create/write. Runtime values may use {\"$param\": \"parameter_name\"}.')"
+    },
+    "domain_json": {
+      "required": false,
+      "has_default": true,
+      "type": "Text",
+      "declaration": "fields.Text(string='ORM Domain JSON', default='[]', help='JSON search domain for write/unlink. Runtime values may use {\"$param\": \"parameter_name\"}.')"
+    },
+    "handler_code": {
+      "required": false,
+      "has_default": false,
+      "type": "Char",
+      "declaration": "fields.Char(help='Code registered in Python by a trusted bridge addon. QueryOne never evaluates Python stored in the database.')"
+    },
+    "parameter_ids": {
+      "required": false,
+      "has_default": false,
+      "type": "One2many",
+      "declaration": "fields.One2many('queryone.query.parameter', 'query_id', string='Runtime Parameters', copy=True)"
+    },
+    "state": {
+      "required": true,
+      "has_default": true,
+      "type": "Selection",
+      "declaration": "fields.Selection([('draft', 'Draft'), ('validated', 'Validated'), ('approved', 'Approved'), ('disabled', 'Disabled')], required=True, default='draft', copy=False, index=True)"
+    },
+    "risk_level": {
+      "required": true,
+      "has_default": true,
+      "type": "Selection",
+      "declaration": "fields.Selection(RISK_LEVELS, required=True, default='low', copy=False, index=True)"
+    },
+    "is_demo_query": {
+      "required": false,
+      "has_default": false,
+      "type": "Boolean",
+      "declaration": "fields.Boolean(string='Demo Data Definition', help='Marks a definition intended to participate in demo-data scenarios.')"
+    },
+    "allow_production": {
+      "required": false,
+      "has_default": false,
+      "type": "Boolean",
+      "declaration": "fields.Boolean(string='Explicitly Allow in Production', groups='queryone.group_queryone_admin', help='This does not bypass policy. It is an additional explicit opt-in for non-read operations in Production.')"
+    },
+    "allow_full_table_write": {
+      "required": false,
+      "has_default": false,
+      "type": "Boolean",
+      "declaration": "fields.Boolean(groups='queryone.group_queryone_admin', help='Allows an UPDATE/DELETE without a top-level WHERE only when policy also allows it. Keep disabled by default.')"
+    },
+    "allow_sensitive_model": {
+      "required": false,
+      "has_default": false,
+      "type": "Boolean",
+      "declaration": "fields.Boolean(groups='queryone.group_queryone_admin', help='Allows ORM access to a model classified as security-sensitive. Policy and access rights still apply.')"
+    },
+    "require_confirmation": {
+      "required": false,
+      "has_default": false,
+      "type": "Boolean",
+      "declaration": "fields.Boolean(default=False)"
+    },
+    "max_rows": {
+      "required": false,
+      "has_default": false,
+      "type": "Integer",
+      "declaration": "fields.Integer(string='Row / Record Limit', default=0, help='0 uses the applicable execution policy limit.')"
+    },
+    "timeout_ms": {
+      "required": false,
+      "has_default": false,
+      "type": "Integer",
+      "declaration": "fields.Integer(string='Statement Timeout (ms)', default=0, help='0 uses the applicable execution policy timeout.')"
+    },
+    "owner_id": {
+      "required": true,
+      "has_default": true,
+      "type": "Many2one",
+      "declaration": "fields.Many2one('res.users', required=True, default=lambda self: self.env.user, ondelete='restrict', index=True)"
+    },
+    "visibility": {
+      "required": true,
+      "has_default": true,
+      "type": "Selection",
+      "declaration": "fields.Selection([('private', 'Private'), ('shared', 'Shared'), ('system', 'System')], required=True, default='private', index=True)"
+    },
+    "company_id": {
+      "required": false,
+      "has_default": true,
+      "type": "Many2one",
+      "declaration": "fields.Many2one('res.company', default=lambda self: self.env.company, index=True, help='Leave empty only for intentionally global technical definitions.')"
+    },
+    "version": {
+      "required": false,
+      "has_default": true,
+      "type": "Integer",
+      "declaration": "fields.Integer(default=1, readonly=True, copy=False)"
+    },
+    "checksum": {
+      "required": false,
+      "has_default": false,
+      "type": "Char",
+      "declaration": "fields.Char(compute='_compute_checksum', store=True, copy=False, index=True)"
+    },
+    "last_executed_at": {
+      "required": false,
+      "has_default": false,
+      "type": "Datetime",
+      "declaration": "fields.Datetime(readonly=True, copy=False)"
+    },
+    "last_execution_id": {
+      "required": false,
+      "has_default": false,
+      "type": "Many2one",
+      "declaration": "fields.Many2one('queryone.query.execution', readonly=True, copy=False, ondelete='set null')"
+    },
+    "note": {
+      "required": false,
+      "has_default": false,
+      "type": "Text",
+      "declaration": "fields.Text(string='Technical Notes')"
+    },
+    "execution_ids": {
+      "required": false,
+      "has_default": false,
+      "type": "One2many",
+      "declaration": "fields.One2many('queryone.query.execution', 'query_id', string='Executions')"
+    },
+    "execution_count": {
+      "required": false,
+      "has_default": false,
+      "type": "Integer",
+      "declaration": "fields.Integer(compute='_compute_execution_count')"
+    },
+    "scenario_step_ids": {
+      "required": false,
+      "has_default": false,
+      "type": "One2many",
+      "declaration": "fields.One2many('queryone.scenario.step', 'query_id', string='Scenario Steps')"
+    },
+    "scenario_step_count": {
+      "required": false,
+      "has_default": false,
+      "type": "Integer",
+      "declaration": "fields.Integer(compute='_compute_scenario_step_count')"
+    }
+  },
+  "queryone.query.parameter": {
+    "query_id": {
+      "required": true,
+      "has_default": false,
+      "type": "Many2one",
+      "declaration": "fields.Many2one('queryone.query', required=True, ondelete='cascade', index=True)"
+    },
+    "sequence": {
+      "required": false,
+      "has_default": true,
+      "type": "Integer",
+      "declaration": "fields.Integer(default=10)"
+    },
+    "name": {
+      "required": true,
+      "has_default": false,
+      "type": "Char",
+      "declaration": "fields.Char(required=True, help='Technical name used by SQL named placeholders or ORM templates.')"
+    },
+    "label": {
+      "required": true,
+      "has_default": false,
+      "type": "Char",
+      "declaration": "fields.Char(required=True, translate=True)"
+    },
+    "data_type": {
+      "required": true,
+      "has_default": true,
+      "type": "Selection",
+      "declaration": "fields.Selection(PARAMETER_TYPES, required=True, default='string')"
+    },
+    "required": {
+      "required": false,
+      "has_default": false,
+      "type": "Boolean",
+      "declaration": "fields.Boolean(default=False)"
+    },
+    "default_value": {
+      "required": false,
+      "has_default": false,
+      "type": "Text",
+      "declaration": "fields.Text(help='Text representation of the default. QueryOne converts it using the selected data type.')"
+    },
+    "model_name": {
+      "required": false,
+      "has_default": false,
+      "type": "Char",
+      "declaration": "fields.Char(help='For Record ID parameters, documents which Odoo model the integer ID is expected to reference.')"
+    },
+    "sensitive": {
+      "required": false,
+      "has_default": false,
+      "type": "Boolean",
+      "declaration": "fields.Boolean(default=False, help='Sensitive values are masked in execution audit snapshots.')"
+    },
+    "help": {
+      "required": false,
+      "has_default": false,
+      "type": "Char",
+      "declaration": "fields.Char(translate=True)"
+    }
+  }
+}

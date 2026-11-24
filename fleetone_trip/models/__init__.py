@@ -1,3 +1,7 @@
+
+
+
+
 # -*- coding: utf-8 -*-
 
 from . import common
@@ -18,3 +22,17 @@ from . import fleetone_driver_inherit
 from . import assignment_inherit
 from . import tracker_unit_inherit
 from . import tickler_inherit
+
+from . import trip_checkpoint
+from . import trip_gate
+from . import vehicle_fleetcard
+
+
+from . import trip_resource_defaults
+
+
+from . import vehicle_sold_guard
+
+
+from . import digital_inspection
+from . import inspection_obligation

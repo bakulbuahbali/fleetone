@@ -31,6 +31,8 @@
                             <field name="fleetone_udf_unit_label_1"/><field name="fleetone_udf_unit_label_2"/>
                             <field name="fleetone_udf_unit_label_3"/><field name="fleetone_udf_unit_label_4"/>
                             <field name="fleetone_udf_unit_label_5"/><field name="fleetone_udf_unit_label_6"/>
+                            <field name="fleetone_udf_unit_label_7"/><field name="fleetone_udf_unit_label_8"/>
+                            <field name="fleetone_udf_unit_label_9"/>
                         </group>
                         <group string="Inventory &amp; Fuel Foundation">
                             <field name="fleetone_default_inventory_location_id"/>

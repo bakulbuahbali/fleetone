@@ -3,7 +3,7 @@
     "name": "FleetOne Payroll Time",
     "summary": "Enterprise payroll-time periods, non-repair time tracking, and mechanic productivity evidence.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.3.0",
     "category": "Operations/Fleet",
     "author": "FleetOne",
     "license": "LGPL-3",
@@ -47,3 +47,4 @@
         "report/payroll_time_report_templates.xml",
     ],
 }
+

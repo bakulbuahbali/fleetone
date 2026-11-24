@@ -1,0 +1,272 @@
+{
+  "source": "fleetone(20261016-091101).md",
+  "source_sha256": "7b487e890d037e61f183d09c0741e2fdd184b20cfb535f28041b56b2316ed98f",
+  "create_payload_checks": [
+    {
+      "model": "fleetone.tire.category",
+      "keys": [
+        "code",
+        "name",
+        "note"
+      ]
+    },
+    {
+      "model": "fleetone.tire.type",
+      "keys": [
+        "application",
+        "category_id",
+        "code",
+        "name",
+        "note"
+      ]
+    },
+    {
+      "model": "fleetone.tire.manufacturer",
+      "keys": [
+        "code",
+        "name",
+        "note"
+      ]
+    },
+    {
+      "model": "fleetone.tire.brand",
+      "keys": [
+        "code",
+        "manufacturer_id",
+        "name",
+        "note"
+      ]
+    },
+    {
+      "model": "res.partner",
+      "keys": [
+        "comment",
+        "is_company",
+        "name",
+        "street",
+        "supplier_rank"
+      ]
+    },
+    {
+      "model": "fleetone.tire.location",
+      "keys": [
+        "address",
+        "code",
+        "custody_vendor_id",
+        "is_mounted",
+        "location_kind",
+        "name",
+        "note"
+      ]
+    },
+    {
+      "model": "fleetone.tire.location",
+      "keys": [
+        "axle_number",
+        "code",
+        "is_mounted",
+        "location_kind",
+        "name",
+        "note",
+        "side",
+        "wheel_position"
+      ]
+    },
+    {
+      "model": "fleetone.tire.specification",
+      "keys": [
+        "aspect_ratio",
+        "code",
+        "construction",
+        "name",
+        "note",
+        "rim_diameter_inch",
+        "size",
+        "technical_reference",
+        "tube_type",
+        "type_id",
+        "width_mm"
+      ]
+    },
+    {
+      "model": "fleetone.tire.definition",
+      "keys": [
+        "anticipated_distance",
+        "application",
+        "code",
+        "distance_uom",
+        "minimum_tread_depth",
+        "name",
+        "new_tread_depth",
+        "note",
+        "size",
+        "tread_uom"
+      ]
+    },
+    {
+      "model": "fleetone.tire.pattern",
+      "keys": [
+        "application",
+        "brand_id",
+        "code",
+        "name",
+        "note",
+        "terrain"
+      ]
+    },
+    {
+      "model": "fleetone.tire.product",
+      "keys": [
+        "code",
+        "definition_id",
+        "evidence_reference",
+        "expected_life_hours",
+        "expected_life_km",
+        "last_purchase_price",
+        "maximum_retread_count",
+        "minimum_tread_depth",
+        "name",
+        "note",
+        "original_tread_depth",
+        "pattern_id",
+        "purchase_uom_id",
+        "retreadable",
+        "specification_id",
+        "standard_cost",
+        "warranty_months",
+        "warranty_terms"
+      ]
+    },
+    {
+      "model": "fleetone.tire.flat",
+      "keys": [
+        "cause",
+        "cost",
+        "event_date",
+        "note",
+        "repair_description",
+        "repairable",
+        "tire_id",
+        "vendor_id"
+      ]
+    },
+    {
+      "model": "fleetone.vendor",
+      "keys": [
+        "code",
+        "is_parts_supplier",
+        "partner_id"
+      ]
+    },
+    {
+      "model": "fleetone.tire.location",
+      "keys": [
+        "axle_number",
+        "code",
+        "is_mounted",
+        "location_kind",
+        "name",
+        "note",
+        "side",
+        "wheel_position"
+      ]
+    },
+    {
+      "model": "fleetone.tire.move.wizard",
+      "keys": [
+        "event_date",
+        "note",
+        "operation",
+        "target_location_id",
+        "tire_id"
+      ]
+    },
+    {
+      "model": "fleetone.tire.retread",
+      "keys": [
+        "anticipated_distance_after",
+        "cost",
+        "event_date",
+        "note",
+        "retread_batch",
+        "tire_id",
+        "tread_depth_after",
+        "vendor_id"
+      ]
+    },
+    {
+      "model": "fleetone.tire.inspection",
+      "keys": [
+        "condition",
+        "inspection_date",
+        "note",
+        "recommendation",
+        "tire_id",
+        "tread_depth"
+      ]
+    },
+    {
+      "model": "fleetone.tire.inspection",
+      "keys": [
+        "condition",
+        "inspection_date",
+        "note",
+        "recommendation",
+        "tire_id",
+        "tread_depth"
+      ]
+    },
+    {
+      "model": "fleetone.tire.scrap.wizard",
+      "keys": [
+        "reason",
+        "scrap_date",
+        "scrap_location_id",
+        "tire_id"
+      ]
+    },
+    {
+      "model": "fleetone.tire",
+      "keys": [
+        "dot_code",
+        "location_id",
+        "manufacturer_serial",
+        "manufacturing_week",
+        "manufacturing_year",
+        "note",
+        "purchase_cost",
+        "purchase_date",
+        "purchase_vendor_id",
+        "tire_id",
+        "tire_product_id",
+        "warranty_end",
+        "warranty_start"
+      ]
+    },
+    {
+      "model": "fleetone.tire.move.wizard",
+      "keys": [
+        "event_date",
+        "note",
+        "operation",
+        "swap_tire_id",
+        "target_location_id",
+        "target_vehicle_id",
+        "tire_id"
+      ]
+    },
+    {
+      "model": "fleetone.tire.move.wizard",
+      "keys": [
+        "event_date",
+        "note",
+        "operation",
+        "target_location_id",
+        "target_vehicle_id",
+        "tire_id"
+      ]
+    }
+  ],
+  "runtime_verified": false,
+  "notes": "Schema includes Tire asset payload, now batch-created eight records at a time. Additional front axle Location payload uses the same verified Location fields."
+}

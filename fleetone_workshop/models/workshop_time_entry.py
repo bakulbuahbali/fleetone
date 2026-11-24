@@ -150,4 +150,3 @@ class FleetOneWorkshopTimeEntry(models.Model):
         if not self.repair_labor_id:
             raise UserError(_("No Repair Labor evidence has been posted yet."))
         return {"type": "ir.actions.act_window", "res_model": "fleetone.repair.labor", "res_id": self.repair_labor_id.id, "view_mode": "form"}
-

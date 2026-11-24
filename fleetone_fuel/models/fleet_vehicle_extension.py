@@ -1,4 +1,6 @@
 
+
+
 # -*- coding: utf-8 -*-
 """Fuel operational navigation and latest efficiency summary on canonical Unit."""
 
@@ -37,4 +39,3 @@ class FleetVehicleFuel(models.Model):
     def action_view_fleetone_fuel_anomalies(self):
         self.ensure_one()
         return {"type": "ir.actions.act_window", "name": _("Fuel Anomalies"), "res_model": "fleetone.fuel.ticket", "view_mode": "list,form", "domain": [("vehicle_id", "=", self.id), ("anomaly", "=", True)]}
-

@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 """Deterministic source/static guardrail for FleetOne Contract #32."""
 
@@ -11,7 +12,7 @@ from pathlib import Path
 from lxml import etree
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "19.0.2.0.0"
+VERSION = "19.0.2.0.1"
 EXPECTED_SEARCH_MODELS = {
     "fleetone.contract",
     "fleetone.contract.type",

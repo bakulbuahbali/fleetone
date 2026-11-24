@@ -1,5 +1,3 @@
-
-
 # Stakeholder & Security Persona Matrix
 
 | Stakeholder | FleetOne concern | Demo presentation role |
@@ -19,5 +17,3 @@
 | Director / Top Management | Executive Dashboard | read-mostly |
 
 Demo control roles never imply these predecessor roles.
-
-

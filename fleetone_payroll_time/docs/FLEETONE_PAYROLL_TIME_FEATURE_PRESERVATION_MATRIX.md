@@ -23,3 +23,4 @@
 | Tutorial controller/model/templates/demo | REJECT_WITH_REASON | Comment-only scaffold, no business capability, no public endpoint invented |
 | Payslip/payroll accounting engine | DEFER/OUT_OF_SCOPE | #28 stores operational payroll-time reference only; no payroll/accounting posting |
 | Traffic violations/payroll deduction | DEFER_WITH_CONTRACT | Named owner #29; no forward dependency |
+

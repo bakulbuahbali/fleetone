@@ -1,4 +1,15 @@
+## 19.0.2.2.0 — 2026-10-13
+
+Batch03 berdasarkan export 20261013-012107; rincian ada pada README_BATCH03_ID.md.
+
 # Changelog
+
+## 19.0.2.0.1 — 2026-10-12 — Runtime Cleanliness R1
+
+Odoo 19 normalized search operators; release validation metadata; release version; unique field labels; view accessibility/xpath.
+
+Consolidated source correction. Database, browser UI and business UAT acceptance remain pending on the target Windows instance. See the suite README_UPGRADE_ID.md and VALIDATION_REPORT_ID.md.
+
 
 ## 19.0.2.0.0
 

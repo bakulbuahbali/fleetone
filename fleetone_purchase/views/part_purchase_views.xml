@@ -9,16 +9,15 @@
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_view_fleetone_purchase_orders" type="object"
                         class="oe_stat_button" icon="fa-shopping-cart"
-                        groups="fleetone_purchase.group_fleetone_purchase_viewer">
+                        groups="fleetone_purchase.group_fleetone_purchase_viewer" title="Shopping cart">
                     <field name="fleetone_purchase_order_count" widget="statinfo" string="Purchase Orders"/>
                 </button>
                 <button name="action_view_fleetone_supplier_prices" type="object"
                         class="oe_stat_button" icon="fa-tags"
-                        groups="fleetone_purchase.group_fleetone_purchase_viewer">
+                        groups="fleetone_purchase.group_fleetone_purchase_viewer" title="Tags">
                     <field name="fleetone_supplier_price_count" widget="statinfo" string="Vendor Prices"/>
                 </button>
             </xpath>
         </field>
     </record>
 </odoo>
-

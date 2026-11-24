@@ -1,4 +1,5 @@
 
+
 # FleetOne Driver Security
 
 ## Roles
@@ -19,4 +20,6 @@ After a driver leaves Draft, Driver Code is stable. Company/identity edits and a
 Lifecycle history is immutable to ordinary ORM users. Notes are separate records so FleetWise-style unlimited notes do not overwrite earlier notes.
 
 The addon never relies on hidden buttons to enforce these rules.
+
+
 

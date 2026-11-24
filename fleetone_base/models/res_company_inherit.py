@@ -151,6 +151,21 @@ class ResCompany(models.Model):
         help="Label untuk kolom User Defined Field #6 pada form Unit/Kendaraan.",
         translate=True,
     )
+    fleetone_udf_unit_label_7 = fields.Char(
+        string="Unit UDF #7 Label",
+        help="Label untuk kolom User Defined Field #7 pada form Unit/Kendaraan.",
+        translate=True,
+    )
+    fleetone_udf_unit_label_8 = fields.Char(
+        string="Unit UDF #8 Label",
+        help="Label untuk kolom User Defined Field #8 pada form Unit/Kendaraan.",
+        translate=True,
+    )
+    fleetone_udf_unit_label_9 = fields.Char(
+        string="Unit UDF #9 Label",
+        help="Label untuk kolom User Defined Field #9 pada form Unit/Kendaraan.",
+        translate=True,
+    )
 
     # -------------------------------------------------------------------------
     # DEFAULT NOTES / TEXT TEMPLATE UNTUK DOKUMEN OPERASIONAL
@@ -262,6 +277,9 @@ class ResCompany(models.Model):
             "udf4": self.fleetone_udf_unit_label_4 or _("User Field 4"),
             "udf5": self.fleetone_udf_unit_label_5 or _("User Field 5"),
             "udf6": self.fleetone_udf_unit_label_6 or _("User Field 6"),
+            "udf7": self.fleetone_udf_unit_label_7 or _("User Field 7"),
+            "udf8": self.fleetone_udf_unit_label_8 or _("User Field 8"),
+            "udf9": self.fleetone_udf_unit_label_9 or _("User Field 9"),
         }
 
     def get_fleetone_ro_default_note(self):

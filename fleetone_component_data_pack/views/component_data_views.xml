@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_component_data_run_list" model="ir.ui.view">
+    <field name="name">fleetone.component.data.run.list</field>
+    <field name="model">fleetone.component.data.run</field>
+    <field name="arch" type="xml">
+      <list><field name="name"/><field name="company_id"/><field name="state" widget="badge"/><field name="asset_count"/><field name="vehicle_count"/><field name="completed_at"/></list>
+    </field>
+  </record>
+  <record id="view_component_data_run_form" model="ir.ui.view">
+    <field name="name">fleetone.component.data.run.form</field>
+    <field name="model">fleetone.component.data.run</field>
+    <field name="arch" type="xml">
+      <form string="Paket Data Komponen">
+        <header>
+          <button name="action_check" string="Periksa Kesiapan" type="object" invisible="state != 'draft'"/>
+          <button name="action_generate" string="Isi Data Komponen" type="object" class="btn-primary" invisible="state != 'draft'" confirm="Paket membuat 108 komponen dan dua kendaraan khusus pada company terpilih. Ini simulasi transaksi latihan. Lanjutkan?"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="oe_button_box" name="button_box" invisible="state != 'done'">
+            <button type="object" name="action_assets" string="Komponen" icon="fa-cubes" class="oe_stat_button"/>
+            <button type="object" name="action_vehicles" string="Kendaraan" icon="fa-truck" class="oe_stat_button"/>
+            <button type="object" name="action_installations" string="Pemasangan" icon="fa-history" class="oe_stat_button"/>
+            <button type="object" name="action_services" string="Service" icon="fa-wrench" class="oe_stat_button"/>
+            <button type="object" name="action_policies" string="Policy" icon="fa-calendar" class="oe_stat_button"/>
+            <button type="object" name="action_documents" string="Dokumen" icon="fa-file-text" class="oe_stat_button"/>
+          </div>
+          <h1><field name="name" readonly="state == 'done'"/></h1>
+          <group>
+            <field name="company_id" readonly="state == 'done'" options="{'no_create': True}"/>
+            <field name="currency_id"/><field name="access_message" readonly="1"/>
+            <field name="accept_training" readonly="state == 'done'"/>
+            <field name="reference_date"/>
+            <field name="completed_at"/>
+            <field name="asset_count"/>
+            <field name="vehicle_count"/>
+          </group>
+          <div class="alert alert-info" role="alert">
+            Katalog, 108 aset berserial, assembly bertingkat, dua unit khusus, pemasangan,
+            penggantian anak, overhaul, pemindahan, meter, policy dan dokumen dibuat melalui workflow FleetOne.
+            Nilai teknis/harga merupakan ilustrasi. Transaksi simulasi dipadatkan pada tanggal UTC pengisian.
+            Pilih company/database uji bermata uang IDR. Menu dapat dibuka oleh Component Manager atau administrator; pengisian tetap memerlukan izin Component dan Meter. Lihat Izin Pengisian di atas. Tidak ada pemilihan kendaraan operasional existing.
+          </div>
+          <notebook>
+            <page string="Hasil"><field name="result_summary" nolabel="1"/></page>
+            <page string="Identitas Paket"><group><field name="pack_key"/><field name="fingerprint"/></group><field name="binding_json" readonly="1" nolabel="1"/></page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_component_data_run" model="ir.actions.act_window">
+    <field name="name">Paket Data Komponen</field>
+    <field name="res_model">fleetone.component.data.run</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_component_data_run" name="Paket Data Komponen"
+    parent="fleetone_component.menu_fleetone_component_operations" action="action_component_data_run"
+    sequence="5" groups="fleetone_component_data_pack.group_component_data_manager,fleetone_component.group_fleetone_component_manager,base.group_system"/>
+  <!-- Shortcut: existing deep route is preserved; no duplicate action/model is introduced. -->
+  <menuitem id="menu_component_data_run_shortcut" name="Paket Data Komponen"
+    parent="fleetone_base.menu_fleetone_master_fleet_units" action="action_component_data_run"
+    sequence="12" groups="fleetone_component_data_pack.group_component_data_manager,fleetone_component.group_fleetone_component_manager,base.group_system"/>
+</odoo>
+
+

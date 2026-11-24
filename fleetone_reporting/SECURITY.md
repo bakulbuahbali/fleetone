@@ -1,3 +1,4 @@
+
 # FleetOne Reporting Security — 19.0.2.0.3
 
 The delegated-date correction does not widen sudo, ACL, record rules, company scope, or dynamic model access. Vehicle License records are still obtained by the fixed owner adapter through the existing bounded company/date filters. Only final ordering of the fetched recordset evaluates the live/delegated expiry value in Python.
@@ -24,4 +25,5 @@ Reporting is intentionally powerful because it aggregates many business domains.
 Fixed report adapters use narrowly bounded read-only `sudo()` only after a reporting run has a validated company scope. They copy analytical facts into company-scoped immutable lines. `action_open_source()` never uses `sudo()`: the user must independently have access to the original owner record.
 
 `fleetone.reporting.line`, `fleetone.reporting.kpi.snapshot`, and generated Tracker bridge totals reject direct external writes. Report Run creation rejects forged execution evidence, Catalog/Schedule lifecycle fields are backend-governed, Saved Filter/Schedule/Run relationships are company-validated, and Tracker bridge opt-out/rebuild operations require the proper Reporting role. KPI snapshots are unique per KPI/company/day and immutable once created. UI invisibility is not treated as authorization.
+
 

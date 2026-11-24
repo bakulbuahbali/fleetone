@@ -25,3 +25,4 @@ class FleetoneDashboardPeriodWizard(models.TransientModel):
     def action_open_dashboard(self):
         self.ensure_one(); require_viewer(self.env); ensure_company_access(self.env,self.company_id)
         return {"type":"ir.actions.client","name":self.workspace_id.display_name,"tag":"fleetone_dashboard.enterprise_dashboard","params":{"workspace_id":self.workspace_id.id,"period":self.period_key,"date_from":fields.Date.to_string(self.date_from) if self.date_from else False,"date_to":fields.Date.to_string(self.date_to) if self.date_to else False}}
+

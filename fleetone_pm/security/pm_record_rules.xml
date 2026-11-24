@@ -31,4 +31,3 @@
         <field name="groups" eval="[(4, ref('fleetone_pm.group_fleetone_pm_viewer'))]"/>
     </record>
 </odoo>
-

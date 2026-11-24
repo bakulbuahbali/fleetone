@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Stable ownership registry with exact post-reset rebind semantics."""
 from odoo import api, models, _
@@ -115,5 +113,3 @@ class FleetOneDemoRegistryService(models.AbstractModel):
             ownership_type="reference_only", delete_strategy="REFERENCE_ONLY",
             delete_priority=0,
         )
-
-

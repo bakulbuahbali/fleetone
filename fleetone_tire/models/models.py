@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """Legacy tutorial scaffold retained as a harmless compatibility file.
 

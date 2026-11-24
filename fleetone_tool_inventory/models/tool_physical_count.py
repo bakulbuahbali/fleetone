@@ -15,7 +15,7 @@ class FleetOneToolPhysicalCount(models.Model):
     company_id = fields.Many2one("res.company", required=True, default=lambda self:self.env.company, index=True, tracking=True)
     stock_location_id = fields.Many2one("stock.location", required=True, ondelete="restrict", tracking=True, domain="[('usage','=','internal'), '|', ('company_id','=',False), ('company_id','=',company_id)]")
     count_date = fields.Datetime(required=True, default=fields.Datetime.now, index=True, tracking=True)
-    responsible_user_id = fields.Many2one("res.users", required=True, default=lambda self:self.env.user, ondelete="restrict", tracking=True)
+    responsible_user_id = fields.Many2one("res.users", required=True, default=lambda self:self.env.user, ondelete="restrict", tracking=True, string='Tool Physical Count Owner')
     state = fields.Selection([("draft","Draft"),("in_progress","In Progress"),("confirmed","Confirmed"),("cancelled","Cancelled")], default="draft", required=True, readonly=True, copy=False, index=True, tracking=True)
     line_ids = fields.One2many("fleetone.tool.physical.count.line", "count_id", string="Count Lines", copy=False)
     expected_count = fields.Integer(compute="_compute_counts")

@@ -8,7 +8,7 @@ class FleetOneComplianceCategory(models.Model):
     _name = 'fleetone.compliance.category'
     _description = 'FleetOne Compliance Category'
     _order = 'sequence, code, name'
-    name = fields.Char(required=True, translate=True, index=True)
+    name = fields.Char(required=True, translate=True, index="trigram")
     code = fields.Char(required=True, index=True)
     sequence = fields.Integer(default=10)
     company_id = fields.Many2one('res.company', index=True, help='Leave empty to share across companies.')
@@ -62,4 +62,3 @@ class FleetOneComplianceCategory(models.Model):
     def action_open_requirements(self):
         self.ensure_one()
         return {'type': 'ir.actions.act_window', 'name': _('Compliance Requirements'), 'res_model': 'fleetone.compliance.requirement', 'view_mode': 'list,form', 'domain': [('category_id', '=', self.id)], 'context': {'default_category_id': self.id}}
-

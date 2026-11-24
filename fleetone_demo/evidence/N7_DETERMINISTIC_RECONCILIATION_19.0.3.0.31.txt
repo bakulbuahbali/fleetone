@@ -1,5 +1,3 @@
-
-
 N7_DETERMINISTIC_RECONCILIATION: PASS
 CANONICAL_PARENT: fleetone_base.menu_fleetone_domain_admin
 CANONICAL_DEMO_XMLID: fleetone_demo.menu_fleetone_demo

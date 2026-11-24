@@ -98,6 +98,9 @@ class FleetOneRecallCampaign(models.Model):
         index=True,
         help="Optional regulator / authority reference where applicable.",
     )
+    generation_sealed = fields.Boolean(readonly=True, copy=False)
+    generation_sealed_at = fields.Datetime(readonly=True, copy=False)
+
     instructions = fields.Text(
         string="Detailed Instructions",
         required=True,
@@ -246,6 +249,8 @@ class FleetOneRecallCampaign(models.Model):
         prepared = []
         for incoming in vals_list:
             vals = dict(incoming)
+            if {"generation_sealed", "generation_sealed_at"}.intersection(vals):
+                raise AccessError(_("Recall generation evidence is workflow-controlled."))
             if vals.get("state", "draft") != "draft":
                 raise AccessError(_("Recall Campaigns must be created in Draft."))
             if vals.get("name", "New") == "New":
@@ -262,6 +267,11 @@ class FleetOneRecallCampaign(models.Model):
         internal = is_internal_recall_operation(self.env)
         if not internal:
             require_recall_user(self.env)
+            if {"generation_sealed", "generation_sealed_at"}.intersection(vals):
+                raise AccessError(_("Recall generation evidence is workflow-controlled."))
+            frozen = {"instructions", "subject", "name", "company_id", "manufacturer_id", "model_id", "repair_code_id", "action_type", "unit_line_ids", "launch_date", "target_date"}
+            if frozen.intersection(vals) and any(c.generation_sealed for c in self):
+                raise AccessError(_("Recall scope and instructions are sealed after generation. Create a new campaign for revised work."))
             if "state" in vals or {"closed_date", "close_reason", "cancelled_date", "cancel_reason"}.intersection(vals):
                 raise AccessError(_("Recall Campaign lifecycle fields are controlled by workflow actions."))
             identity_fields = {

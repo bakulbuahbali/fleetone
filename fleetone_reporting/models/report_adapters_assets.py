@@ -253,3 +253,4 @@ class FleetoneReportingRunAssets(models.Model):
             ))
         return rows
 
+

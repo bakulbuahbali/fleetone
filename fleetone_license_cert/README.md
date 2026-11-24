@@ -1,3 +1,7 @@
+# Release 19.0.2.1.0 (13 Oktober 2026)
+
+Lihat `README_BATCH_ID.md` pada root paket untuk perubahan dan prosedur terbaru. Source/static validation dan 11 isolated logic tests telah dijalankan; runtime Odoo/PostgreSQL dan PDF belum dijalankan. Dokumentasi berikut dipertahankan dari source asal.
+
 # FleetOne License & Certification
 
 `fleetone_license_cert` is FleetOne addon **#8** for Odoo 19 Community. It owns Driver/Employee licensing and certification compliance and reconciles the explicit handoff made by finished addon #7 `fleetone_driver`.

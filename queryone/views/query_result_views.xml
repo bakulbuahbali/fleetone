@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_queryone_result_list" model="ir.ui.view">
+        <field name="name">queryone.query.result.list</field>
+        <field name="model">queryone.query.result</field>
+        <field name="arch" type="xml">
+            <list string="QueryOne Stored Result Previews" create="false" edit="false" delete="false" default_order="create_date desc">
+                <field name="name"/><field name="query_id"/><field name="row_count"/><field name="truncated"/><field name="expires_at"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_queryone_result_form" model="ir.ui.view">
+        <field name="name">queryone.query.result.form</field><field name="model">queryone.query.result</field>
+        <field name="arch" type="xml">
+            <form string="QueryOne Result Preview" create="false" edit="false" delete="false">
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group><group><field name="execution_id"/><field name="query_id"/></group><group><field name="row_count"/><field name="truncated"/><field name="expires_at"/></group></group>
+                    <notebook><page string="Columns"><field name="column_metadata_json" nolabel="1"/></page><page string="Rows"><field name="preview_json" nolabel="1"/></page></notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_queryone_result_search" model="ir.ui.view">
+        <field name="name">queryone.query.result.search</field><field name="model">queryone.query.result</field>
+        <field name="arch" type="xml"><search string="Search Stored Results"><field name="name"/><field name="query_id"/><filter string="Truncated" name="truncated" domain="[('truncated','=',True)]"/><group><filter string="Query" name="group_query" context="{'group_by':'query_id'}"/></group></search></field>
+    </record>
+    <record id="action_queryone_result" model="ir.actions.act_window">
+        <field name="name">Stored Results</field><field name="res_model">queryone.query.result</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_queryone_result_search"/>
+    </record>
+</odoo>

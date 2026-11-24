@@ -81,7 +81,7 @@ def main():
         if len(paths) > 1:
             errors.append(f"duplicate loaded XML ID {xid}: {paths}")
 
-    nav = ROOT / "fleetone_base/views/fleetone_navigation_contract.xml"
+    nav = ROOT / "fleetone_base/views/fleetone_menus.xml"
     if not nav.exists():
         errors.append("canonical navigation XML missing")
     else:

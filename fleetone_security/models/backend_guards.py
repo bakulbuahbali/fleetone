@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """Backend authorization guards for FleetOne Security.
 
@@ -54,22 +53,19 @@ class FleetOneSecurityAuditLogGuard(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        if not (
-            self.env.is_superuser()
-            or self.env.context.get("fleetone_security_audit_internal")
-        ):
+        if not self.env.is_superuser():
             raise AccessError(
                 _("Security audit logs can only be created through the FleetOne audit service.")
             )
         return super().create(vals_list)
 
     def write(self, vals):
-        if not self.env.context.get("fleetone_security_audit_maintenance"):
+        if not (self.env.is_superuser() and self.env.context.get("fleetone_security_audit_maintenance")):
             raise AccessError(_("FleetOne security audit logs are immutable."))
         return super().write(vals)
 
     def unlink(self):
-        if not self.env.context.get("fleetone_security_audit_maintenance"):
+        if not (self.env.is_superuser() and self.env.context.get("fleetone_security_audit_maintenance")):
             raise AccessError(_("FleetOne security audit logs are immutable."))
         return super().unlink()
 
@@ -112,7 +108,11 @@ class ResCompanyFleetOneSecurityGuard(models.Model):
     _inherit = "res.company"
 
     def write(self, vals):
-        sensitive = {name for name in vals if name.startswith("fleetone_")}
+        # Cost/vehicle configuration has its own owner roles; this guard owns
+        # only fields declared by the Security extension.
+        from .res_company_inherit import ResCompany
+        security_fields = {name for name in vars(ResCompany) if name.startswith("fleetone_")}
+        sensitive = security_fields.intersection(vals)
         if sensitive and not self.env.is_superuser():
             self.env.user._fleetone_require_security_admin()
         return super().write(vals)

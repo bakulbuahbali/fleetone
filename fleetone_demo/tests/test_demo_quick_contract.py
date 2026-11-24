@@ -1,5 +1,3 @@
-
-
 from pathlib import Path
 
 from odoo.tests.common import TransactionCase
@@ -257,5 +255,3 @@ class TestFleetOneDemoQuickAcceptanceClosure(TransactionCase):
         self.assertIn('"binding_revision": registry_by_id[s["registry_row_id"]].binding_revision', preview)
         self.assertIn('rebuild_mode == "clean_reset"', rebuild)
         self.assertIn('reset_result = reset_service.verify_reset(dataset)', rebuild)
-
-

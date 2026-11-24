@@ -13,3 +13,4 @@
   <menuitem id="menu_fleetone_repair_parts" name="Repair Part Usage" parent="menu_fleetone_repair_root" action="action_repair_parts" sequence="46" groups="fleetone_repair.group_fleetone_repair_viewer"/>
 </odoo>
 
+

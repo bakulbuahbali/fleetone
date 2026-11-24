@@ -50,3 +50,4 @@ class TestFleetOnePayrollTime(TransactionCase):
     def test_34_import_wizard_model(self): self.assertIn("fleetone.payroll.import.wizard", self.env)
     def test_35_close_wizard_model(self): self.assertIn("fleetone.payroll.close.wizard", self.env)
     def test_36_productivity_wizard_model(self): self.assertIn("fleetone.payroll.productivity.wizard", self.env)
+

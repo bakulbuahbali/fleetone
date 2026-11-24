@@ -18,4 +18,3 @@ CONFIGURATION_CONSUMER_LOSS: PASS — validator return=1; FAIL: Default Complian
 DYNAMIC_EVAL_ENGINE: PASS — validator return=1; FAIL: Dynamic eval/exec engine is forbidden: models/common.py
 NEGATIVE_FAILURE_CLASSES: 18
 NEGATIVE_GUARDRAIL_VALIDATION: PASS
-

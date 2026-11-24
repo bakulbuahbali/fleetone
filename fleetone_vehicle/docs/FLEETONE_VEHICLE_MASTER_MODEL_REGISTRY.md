@@ -1,4 +1,7 @@
 
+
+
+
 # FleetOne Vehicle Master Model Registry
 
 This registry applies preservation-first decisions to the **active original** `fleetone_vehicle` source. Files whose basename begins with a digit are backups and are not implementation baseline.
@@ -35,4 +38,8 @@ This registry applies preservation-first decisions to the **active original** `f
 | Create/Update PM wizard | MOVE_TO_NAMED_OWNER | `fleetone_pm` |
 
 No model is rejected merely for convenience. Later-owner decisions are executable-scope corrections required by the published 40-addon dependency order and FleetWise's own separation of Unit forms.
+
+
+
+
 

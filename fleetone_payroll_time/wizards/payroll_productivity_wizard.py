@@ -31,3 +31,4 @@ class FleetOnePayrollProductivityWizard(models.TransientModel):
         if self.refresh_before_report and self.period_id.state != "closed":
             self.period_id.action_refresh_productivity()
         return self.env.ref("fleetone_payroll_time.action_report_payroll_productivity").report_action(self.period_id, data={"driver_ids": self.driver_ids.ids})
+

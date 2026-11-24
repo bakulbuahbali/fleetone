@@ -43,3 +43,4 @@ class PayrollTimeCase(TransactionCase):
         }
         vals.update(overrides)
         return self.env["fleetone.driver.time"].create(vals)
+

@@ -1,7 +1,7 @@
-
 # -*- coding: utf-8 -*-
 
 from . import component_category
+from . import assembly_code
 from . import component_brand
 from . import component_model
 from . import component_warranty
@@ -26,4 +26,11 @@ from . import component_event_enterprise
 from . import component_meter_enterprise
 from . import integration_enterprise
 from . import fleet_vehicle_component_enterprise
+
+
+
+from . import component_definition_lifecycle
+from . import component_asset_lifecycle
+from . import component_service_lifecycle
+
 

@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -30,7 +29,7 @@ class FleetOneComponentTemplate(models.Model):
     name = fields.Char(
         string="Template Name",
         required=True,
-        index=True,
+        index="trigram",
         tracking=True,
         translate=True,
         help="Nama template komponen. Contoh: Engine Assembly, Transmission Assy, Battery, Tire, dll.",
@@ -92,6 +91,19 @@ class FleetOneComponentTemplate(models.Model):
         tracking=True,
         ondelete="restrict",
         help="Kategori komponen (Engine, Transmission, Axle, Electrical, dll.).",
+    )
+
+    assembly_code_id = fields.Many2one(
+        "fleetone.assembly.code",
+        string="Assembly Code",
+        index=True,
+        tracking=True,
+        ondelete="restrict",
+        domain="[('company_id', '=', company_id), ('active', '=', True)]",
+        help=(
+            "Canonical FleetWise-style Assembly represented by this physical component "
+            "template (ENGINE, TRANSMISSION, AXLE, etc.). Category remains a separate classification."
+        ),
     )
 
     brand_id = fields.Many2one(
@@ -304,7 +316,7 @@ class FleetOneComponentTemplate(models.Model):
     )
 
     attachment_count = fields.Integer(
-        string="Attachment Count",
+        string='Linked Document Attachments',
         compute="_compute_attachment_count",
         help="Jumlah dokumen/lampiran untuk template ini.",
     )
@@ -385,6 +397,12 @@ class FleetOneComponentTemplate(models.Model):
     # -------------------------------------------------------------------------
     # Python Constraints / Validations
     # -------------------------------------------------------------------------
+    @api.constrains("assembly_code_id", "company_id")
+    def _check_assembly_company(self):
+        for rec in self:
+            if rec.assembly_code_id and rec.assembly_code_id.company_id != rec.company_id:
+                raise ValidationError(_("Assembly Code must belong to the same Company as the Component Template."))
+
     @api.constrains("code")
     def _check_code_format(self):
         for rec in self:
@@ -457,7 +475,11 @@ class FleetOneComponentTemplate(models.Model):
                 vals["code"] = vals["code"].strip()
             else:
                 # Generate only if not provided
-                vals["code"] = seq.next_by_code("fleetone.component.template") or _("New")
+                company = self.env["res.company"].browse(vals.get("company_id") or self.env.company.id)
+                number = seq.with_company(company).next_by_code("fleetone.component.template")
+                if not number or number in (_("New"), "New"):
+                    raise ValidationError(_("Sequence fleetone.component.template is missing, inactive or returned a placeholder. No record was created with a fallback New."))
+                vals["code"] = number
 
             if vals.get("manufacturer_part_no"):
                 vals["manufacturer_part_no"] = vals["manufacturer_part_no"].strip()
@@ -515,4 +537,7 @@ class FleetOneComponentTemplate(models.Model):
             "context": {"default_template_id": self.id},
             "target": "current",
         }
+
+
+
 

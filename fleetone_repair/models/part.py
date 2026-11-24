@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 from odoo import fields, models, _
 from .common import require_repair_viewer
@@ -17,4 +19,5 @@ class FleetOnePart(models.Model):
         return {"type":"ir.actions.act_window","name":_("Repair Part Usage"),
                 "res_model":"fleetone.repair.part","view_mode":"list,form",
                 "domain":[("part_id","=",self.id)]}
+
 

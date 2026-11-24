@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Reusable Quick Foundation: stable company/driver/unit anchors retained across Reset/Rebuild."""
 import hashlib, json
@@ -539,5 +537,3 @@ class FleetOneDemoFoundationService(models.AbstractModel):
         missing=expected-actual
         if missing: raise ValidationError(_("Dataset Foundation reference binding incomplete: %s") % ", ".join(sorted(missing)))
         return True
-
-

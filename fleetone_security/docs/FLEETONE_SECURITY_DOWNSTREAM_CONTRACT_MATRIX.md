@@ -1,4 +1,3 @@
-
 # FleetOne Security — Downstream Contract Matrix
 
 `fleetone_security` is addon #2. It may depend only on Odoo modules plus `fleetone_base`. It must not depend on any later FleetOne addon.

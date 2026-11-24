@@ -1,4 +1,6 @@
 
+
+
 # -*- coding: utf-8 -*-
 from odoo.tests import TransactionCase, tagged
 
@@ -44,4 +46,3 @@ class TestFuelMasterContracts(TransactionCase):
 
     def test_10_import_audit_contract(self):
         self.assertEqual(self.env["fleetone.fuel.import.line"]._fields["batch_id"].comodel_name, "fleetone.fuel.import.batch")
-

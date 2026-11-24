@@ -31,5 +31,3 @@
         <field name="groups" eval="[(4, ref('group_demo_viewer'))]"/>
     </record>
 </odoo>
-
-

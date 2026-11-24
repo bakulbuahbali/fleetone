@@ -48,3 +48,4 @@ class ReportingCase(TransactionCase):
         vals.update(extra)
         return self.Line.sudo().with_context(**internal_context()).create(vals)
 
+

@@ -1,4 +1,3 @@
-
 # FleetOne Vendor — FleetWise Version 6 Parity Matrix
 
 | FleetWise V6 target | FleetOne Vendor implementation | Source status |

@@ -413,4 +413,3 @@ class FleetOnePurchaseLowStockWizardLine(models.TransientModel):
             "res_id": self.preferred_vendor_id.id,
             "view_mode": "form",
         }
-

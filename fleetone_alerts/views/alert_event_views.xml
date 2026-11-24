@@ -45,7 +45,7 @@
         <field name="last_detected_at" />
         <field name="occurrence_count" optional="show" />
         <field name="notification_count" optional="show" />
-        <button name="action_open_source" type="object" string="Source" icon="fa-external-link" />
+        <button name="action_open_source" type="object" string="Source" icon="fa-external-link"  title="Source"/>
       </list>
     </field>
   </record>
@@ -129,17 +129,17 @@
         </header>
         <sheet>
           <div class="oe_button_box" name="button_box">
-            <button name="action_open_source" type="object" class="oe_stat_button" icon="fa-external-link">
+            <button name="action_open_source" type="object" class="oe_stat_button" icon="fa-external-link" title="Open record">
               <div class="o_stat_info">
                 <span class="o_stat_text">Source</span>
               </div>
             </button>
-            <button name="action_open_rule" type="object" class="oe_stat_button" icon="fa-cogs">
+            <button name="action_open_rule" type="object" class="oe_stat_button" icon="fa-cogs" title="Cogs">
               <div class="o_stat_info">
                 <span class="o_stat_text">Rule</span>
               </div>
             </button>
-            <button name="action_view_deliveries" type="object" class="oe_stat_button" icon="fa-paper-plane">
+            <button name="action_view_deliveries" type="object" class="oe_stat_button" icon="fa-paper-plane" title="Paper plane">
               <field name="notification_count" widget="statinfo" string="Deliveries" />
             </button>
           </div>
@@ -217,13 +217,13 @@
                   <field name="recipient" />
                   <field name="state" widget="badge" />
                   <field name="message" optional="hide" />
-                  <button name="action_open_event" type="object" string="Open Alert" icon="fa-bell" />
+                  <button name="action_open_event" type="object" string="Open Alert" icon="fa-bell"  title="Open Alert"/>
                 </list>
               </field>
             </page>
           </notebook>
           <div class="mt16">
-            <button name="action_print_alert" type="object" string="Print Alert Brief" class="btn-secondary" icon="fa-print" />
+            <button name="action_print_alert" type="object" string="Print Alert Brief" class="btn-secondary" icon="fa-print"  title="Print Alert Brief"/>
           </div>
         </sheet>
         <chatter />
@@ -238,4 +238,3 @@
     <field name="context">{'search_default_open': 1}</field>
   </record>
 </odoo>
-

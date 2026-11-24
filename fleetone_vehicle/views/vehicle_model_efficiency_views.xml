@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_vehicle_model_efficiency_search" model="ir.ui.view">
+        <field name="name">fleet.vehicle.model.fleetone.efficiency.search</field>
+        <field name="model">fleet.vehicle.model</field>
+        <field name="arch" type="xml">
+            <search string="Search Vehicle Models">
+                <field name="name"/>
+                <field name="brand_id"/>
+                <filter name="with_mpg" string="MPG Defaults" domain="[('fleetone_expected_mpg_max','&gt;',0)]"/>
+                <filter name="with_gph" string="GPH Defaults" domain="[('fleetone_expected_gph_max','&gt;',0)]"/>
+                <group><filter name="group_brand" string="Manufacturer" context="{'group_by':'brand_id'}"/></group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_vehicle_model_efficiency_list" model="ir.ui.view">
+        <field name="name">fleet.vehicle.model.fleetone.efficiency.list</field>
+        <field name="model">fleet.vehicle.model</field>
+        <field name="arch" type="xml">
+            <list string="Vehicle Models &amp; Efficiency">
+                <field name="brand_id"/>
+                <field name="name"/>
+                <field name="fleetone_expected_mpg_min"/>
+                <field name="fleetone_expected_mpg_max"/>
+                <field name="fleetone_expected_gph_min"/>
+                <field name="fleetone_expected_gph_max"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_vehicle_model_efficiency_form" model="ir.ui.view">
+        <field name="name">fleet.vehicle.model.fleetone.efficiency.form</field>
+        <field name="model">fleet.vehicle.model</field>
+        <field name="arch" type="xml">
+            <form string="Vehicle Model">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Model Identity">
+                            <field name="brand_id"/>
+                        </group>
+                        <group string="FleetWise Fuel Validation Defaults">
+                            <field name="fleetone_expected_mpg_min"/>
+                            <field name="fleetone_expected_mpg_max"/>
+                            <field name="fleetone_expected_gph_min"/>
+                            <field name="fleetone_expected_gph_max"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert">
+                        Unit-specific values override these Model defaults. Fuel Type and System Control remain lower-priority fallbacks.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_vehicle_model_efficiency" model="ir.actions.act_window">
+        <field name="name">Vehicle Models &amp; Efficiency</field>
+        <field name="res_model">fleet.vehicle.model</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_vehicle_model_efficiency_search"/>
+    </record>
+
+    <record id="view_fleetone_vehicle_efficiency_form_extension" model="ir.ui.view">
+        <field name="name">fleet.vehicle.fleetone.efficiency.form.extension</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleetone_vehicle.fleet_vehicle_view_form_inherit_fleetone_vehicle"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='fleetone_vehicle_control']" position="after">
+                <page string="Fuel Efficiency" name="fleetone_vehicle_efficiency" groups="fleetone_base.group_fleetone_user">
+                    <group>
+                        <group string="Unit Overrides">
+                            <field name="fleetone_expected_mpg_min"/>
+                            <field name="fleetone_expected_mpg_max"/>
+                            <field name="fleetone_expected_gph_min"/>
+                            <field name="fleetone_expected_gph_max"/>
+                        </group>
+                        <group string="Selected Model">
+                            <field name="model_id" readonly="1"/>
+                            <button name="action_fleetone_apply_model_efficiency_defaults"
+                                    type="object"
+                                    string="Apply Model MPG/GPH Defaults"
+                                    class="btn btn-secondary"
+                                    icon="fa-refresh"
+                                    groups="fleetone_base.group_fleetone_manager" title="Apply Model MPG/GPH Defaults"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert">
+                        Validation precedence: Unit override → Vehicle Model default → Fuel Type → System Control.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+
+
+
+

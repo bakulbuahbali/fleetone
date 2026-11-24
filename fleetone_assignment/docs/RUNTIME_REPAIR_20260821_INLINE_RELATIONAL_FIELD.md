@@ -1,3 +1,4 @@
+
 # FleetOne Assignment — Runtime Repair 2026-08-21
 
 ## Trigger
@@ -40,3 +41,4 @@ that reintroduces `status` is rejected before packaging.
 `SOURCE_STATIC_VALIDATION: PASS` after this repair does not mean runtime PASS.
 The corrected package must be activated again on the user's Windows Odoo
 environment.
+

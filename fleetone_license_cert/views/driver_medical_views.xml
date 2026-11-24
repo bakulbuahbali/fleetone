@@ -20,7 +20,7 @@
                 <field name="validity_state" widget="badge" optional="show"/>
                 <field name="result_state" widget="badge" optional="show"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
-                <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+                <button name="action_open_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
             </list>
         </field>
     </record>
@@ -73,8 +73,8 @@
                 <sheet>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_driver" type="object" class="oe_stat_button" icon="fa-id-card"><div class="o_stat_info"><span class="o_stat_text">Driver</span></div></button>
-                        <button name="action_open_primary_attachment" type="object" class="oe_stat_button" icon="fa-paperclip" invisible="not attachment_id"><div class="o_stat_info"><span class="o_stat_text">Primary Evidence</span></div></button>
+                        <button name="action_open_driver" type="object" class="oe_stat_button" icon="fa-id-card" title="Id card"><div class="o_stat_info"><span class="o_stat_text">Driver</span></div></button>
+                        <button name="action_open_primary_attachment" type="object" class="oe_stat_button" icon="fa-paperclip" invisible="not attachment_id" title="Paperclip"><div class="o_stat_info"><span class="o_stat_text">Primary Evidence</span></div></button>
                     </div>
                     <div class="oe_title"><label for="title"/><h1><field name="title" placeholder="DOT Physical / Drug Screen / Fit for Duty"/></h1><div class="o_row"><field name="validity_state" widget="badge" readonly="1"/><field name="reference"/></div></div>
                     <group>

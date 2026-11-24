@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 from odoo import api, models
 class FleetOneDemoResetAdapterRegistry(models.AbstractModel):
@@ -44,5 +42,3 @@ class FleetOneDemoResetAdapterRegistry(models.AbstractModel):
     def _fleetone_demo_phase25_rebind_probe(self,row):
         if row.model_key in self._PHASE25E4_FIXED: return self.env["fleetone.demo.quick.transaction.reset"].record_exists(row,self.get_fixed_adapter(row.model_key))
         return super()._fleetone_demo_phase25_rebind_probe(row)
-
-

@@ -1,10 +1,9 @@
-
 # -*- coding: utf-8 -*-
 {
     "name": "FleetOne Tire Management",
     "summary": "Enterprise serialized tire lifecycle, mileage, flats, retreads and position control.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.3.0.0",
     "category": "Operations/Fleet",
     "author": "FleetOne",
     "license": "LGPL-3",
@@ -50,6 +49,8 @@
         "wizards/tire_create_from_purchase_wizard_views.xml",
         "wizards/tire_bulk_inspection_wizard_views.xml",
         "views/menus.xml",
+        "security/tire_catalogue_rules.xml",
+        "views/tire_catalogue_views.xml",
     ],
 }
 

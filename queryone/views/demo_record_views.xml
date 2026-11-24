@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_queryone_demo_record_list" model="ir.ui.view">
+        <field name="name">queryone.demo.record.list</field><field name="model">queryone.demo.record</field>
+        <field name="arch" type="xml"><list string="Demo Provenance" create="false" edit="false" delete="false" default_order="id desc" decoration-muted="reset_state != 'active'" decoration-success="ownership_type == 'created' and reset_state == 'active'"><field name="scenario_id"/><field name="scenario_run_id"/><field name="step_id" optional="show"/><field name="model_name"/><field name="res_id"/><field name="external_key" optional="show"/><field name="ownership_type" widget="badge"/><field name="reset_state" widget="badge"/><field name="created_by"/><field name="created_at"/><button name="action_open_business_record" type="object" icon="fa-external-link" title="Open Business Record" invisible="reset_state != 'active'"/></list></field>
+    </record>
+    <record id="view_queryone_demo_record_form" model="ir.ui.view">
+        <field name="name">queryone.demo.record.form</field><field name="model">queryone.demo.record</field>
+        <field name="arch" type="xml"><form string="Demo Provenance" create="false" edit="false" delete="false"><header><button name="action_open_business_record" type="object" string="Open Business Record" invisible="reset_state != 'active'"/><field name="reset_state" widget="statusbar" statusbar_visible="active,deleted,missing,skipped"/></header><sheet><group><group><field name="scenario_id"/><field name="scenario_run_id"/><field name="step_id"/><field name="execution_id"/></group><group><field name="model_name"/><field name="res_id"/><field name="external_key"/><field name="ownership_type"/><field name="created_by"/><field name="created_at"/></group></group><group string="Reset"><field name="reset_at"/><field name="reset_by"/></group><field name="note"/></sheet></form></field>
+    </record>
+    <record id="view_queryone_demo_record_search" model="ir.ui.view">
+        <field name="name">queryone.demo.record.search</field><field name="model">queryone.demo.record</field>
+        <field name="arch" type="xml"><search string="Search Demo Provenance"><field name="scenario_id"/><field name="scenario_run_id"/><field name="model_name"/><field name="external_key"/><filter string="Active Owned" name="active_owned" domain="[('ownership_type','=','created'),('reset_state','=','active')]"/><filter string="Reset" name="reset" domain="[('reset_state','=','deleted')]"/><group><filter string="Scenario" name="group_scenario" context="{'group_by':'scenario_id'}"/><filter string="Model" name="group_model" context="{'group_by':'model_name'}"/><filter string="Ownership" name="group_ownership" context="{'group_by':'ownership_type'}"/><filter string="Reset State" name="group_reset" context="{'group_by':'reset_state'}"/></group></search></field>
+    </record>
+    <record id="action_queryone_demo_record" model="ir.actions.act_window"><field name="name">Demo Provenance</field><field name="res_model">queryone.demo.record</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_queryone_demo_record_search"/></record>
+</odoo>

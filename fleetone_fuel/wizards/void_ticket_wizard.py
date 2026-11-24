@@ -1,4 +1,6 @@
 
+
+
 # -*- coding: utf-8 -*-
 from odoo import fields, models, _
 from odoo.exceptions import ValidationError
@@ -16,4 +18,3 @@ class FleetOneFuelVoidWizard(models.TransientModel):
         if not (self.reason or "").strip():
             raise ValidationError(_("A void/reversal reason is required."))
         return self.ticket_id._void_with_reason(self.reason)
-

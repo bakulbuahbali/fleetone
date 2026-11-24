@@ -41,4 +41,3 @@ def require_compliance_manager(env):
     if env.is_superuser() or env.user.has_group("fleetone_compliance.group_fleetone_compliance_manager"):
         return True
     raise AccessError(_("You need the Compliance Manager role to perform this operation."))
-

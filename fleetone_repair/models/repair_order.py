@@ -1,7 +1,10 @@
+
+
 # -*- coding: utf-8 -*-
 """FleetWise-style Repair Order header and lifecycle."""
 
 from odoo import Command, api, fields, models, _
+from odoo.tools.float_utils import float_compare
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 from .common import _REPAIR_INTERNAL_TOKEN, require_repair_manager, require_repair_user, require_repair_viewer
@@ -45,7 +48,28 @@ class FleetOneRepairOrder(models.Model):
     department_id = fields.Many2one("fleetone.department", ondelete="restrict", tracking=True, domain="[('active','=',True)]")
     location_id = fields.Many2one("fleetone.location", string="Repair Location", ondelete="restrict", tracking=True, domain="[('active','=',True)]")
     tax_code_id = fields.Many2one("fleetone.tax.code", string="Tax Code", ondelete="restrict", tracking=True, domain="[('active','=',True)]")
-    responsible_user_id = fields.Many2one("res.users", default=lambda self: self.env.user, tracking=True, ondelete="restrict", domain="[('share','=',False)]")
+    responsible_user_id = fields.Many2one("res.users", default=lambda self: self.env.user, tracking=True, ondelete="restrict", domain="[('share','=',False)]", string='Repair Order Owner')
+    unit_employee_id = fields.Many2one(
+        "fleetone.driver",
+        string="Unit Employee / Driver",
+        ondelete="restrict",
+        tracking=True,
+        check_company=True,
+        domain="[('company_id','=',company_id),('active','=',True)]",
+        help="Operational employee/driver assigned to the Unit; separate from Responsible User and Job mechanic.",
+    )
+    requestor_id = fields.Many2one(
+        "fleetone.driver", string="Requestor", ondelete="restrict", tracking=True, check_company=True,
+        domain="[('company_id','=',company_id),('active','=',True)]",
+    )
+    scheduled_date = fields.Datetime(string="Scheduled Start", tracking=True, index=True)
+    estimated_completion_date = fields.Datetime(string="Estimated Completion", tracking=True, index=True)
+    repair_reason = fields.Char(string="Repair Reason", tracking=True)
+    alternate_ro_reference = fields.Char(string="Alternate RO Reference", tracking=True, index=True)
+    external_reference = fields.Char(string="External Reference", tracking=True, index=True)
+    unit_down = fields.Boolean(string="Unit Down", tracking=True)
+    purchase_order_reference = fields.Char(string="PO Reference", tracking=True)
+    purchase_order_amount = fields.Monetary(string="PO Amount", currency_field="currency_id", tracking=True)
 
     state = fields.Selection(
         [
@@ -82,10 +106,41 @@ class FleetOneRepairOrder(models.Model):
         copy=False,
         help="Meter evidence posted through FleetOne Meter when this Repair Order is closed.",
     )
-    warranty_note = fields.Text()
+    warranty_note = fields.Text(help="Operator warranty note; the structured Unit coverage snapshot is stored separately below.")
+    unit_warranty_state = fields.Selection(
+        [("none", "No Warranty"), ("active", "Active"), ("review", "Review Evidence"), ("expired", "Expired")],
+        string="Unit Warranty", readonly=True, copy=False, index=True,
+    )
+    unit_warranty_tier = fields.Selection(
+        [("none", "None"), ("standard", "Standard"), ("extended", "Extended")],
+        string="Warranty Tier", readonly=True, copy=False,
+    )
+    unit_warranty_message = fields.Text(string="Warranty Review", readonly=True, copy=False)
+    unit_warranty_reference = fields.Char(string="Warranty Reference", readonly=True, copy=False)
+    unit_warranty_terms = fields.Text(string="Warranty Terms Snapshot", readonly=True, copy=False)
+    unit_warranty_reviewed_at = fields.Datetime(string="Warranty Reviewed At", readonly=True, copy=False)
+
+    unit_highway_tax_code_id = fields.Many2one(
+        "fleetone.highway.tax.code", related="vehicle_id.fleetone_highway_tax_code_id",
+        string="Unit Highway Tax Code", readonly=True,
+    )
+    unit_highway_tax_type = fields.Selection(related="vehicle_id.fleetone_highway_tax_code_id.tax_type", string="Highway Tax Type", readonly=True)
+    unit_highway_tax_jurisdiction = fields.Char(related="vehicle_id.fleetone_highway_tax_code_id.jurisdiction", string="Highway Tax Jurisdiction", readonly=True)
+    unit_highway_tax_frequency = fields.Selection(related="vehicle_id.fleetone_highway_tax_code_id.frequency", string="Highway Tax Frequency", readonly=True)
+    unit_highway_tax_currency_id = fields.Many2one("res.currency", related="vehicle_id.fleetone_highway_tax_code_id.currency_id", readonly=True, string='Highway Tax Currency')
+    unit_highway_tax_amount = fields.Monetary(related="vehicle_id.fleetone_highway_tax_code_id.standard_amount", currency_field="unit_highway_tax_currency_id", string="Highway Tax Standard Amount", readonly=True)
+    unit_highway_tax_weight_class = fields.Char(related="vehicle_id.fleetone_highway_tax_code_id.max_weight_class", string="Highway Tax Weight/Class", readonly=True)
+    unit_highway_tax_usage_based = fields.Boolean(related="vehicle_id.fleetone_highway_tax_code_id.require_odometer", string="Highway Tax Uses Odometer", readonly=True)
+    unit_highway_tax_logging = fields.Boolean(related="vehicle_id.fleetone_highway_tax_logging", string="Unit Used for Logging", readonly=True)
+
     inspection_note = fields.Text(string="Inspection / DOT Note")
     notes = fields.Html(sanitize=True)
     default_note_applied = fields.Boolean(copy=False, readonly=True)
+
+    downtime_recorded = fields.Boolean(readonly=True, copy=False)
+    part_charge_total = fields.Monetary(compute="_compute_amounts", store=True, currency_field="currency_id", string="Parts Charge before Tax")
+    actual_downtime_hours = fields.Float(string="Actual Downtime (Hours)", default=0.0)
+    first_service_completed_at = fields.Datetime(readonly=True, copy=False)
 
     job_ids = fields.One2many("fleetone.repair.job", "repair_order_id", string="Repair Codes / Jobs")
     labor_ids = fields.One2many("fleetone.repair.labor", "repair_order_id", string="Labor / Vendor")
@@ -98,6 +153,7 @@ class FleetOneRepairOrder(models.Model):
         "fleetone.vehicle.pm.schedule", "fleetone_repair_order_pm_rel", "repair_order_id", "schedule_id",
         string="PM Schedules", domain="[('vehicle_id','=',vehicle_id),('state','=','active')]",
     )
+    document_ids = fields.One2many("fleetone.document", "repair_order_id", string="Repair Documents")
 
     currency_id = fields.Many2one("res.currency", related="company_id.currency_id", store=True, readonly=True)
     labor_total = fields.Monetary(compute="_compute_amounts", store=True, currency_field="currency_id")
@@ -116,6 +172,7 @@ class FleetOneRepairOrder(models.Model):
     meter_reading_count = fields.Integer(compute="_compute_counts")
     pm_schedule_count = fields.Integer(compute="_compute_counts")
     tickler_count = fields.Integer(compute="_compute_counts")
+    document_count = fields.Integer(compute="_compute_counts")
 
     @api.model
     def _default_repair_type(self):
@@ -142,7 +199,7 @@ class FleetOneRepairOrder(models.Model):
 
     @api.depends(
         "labor_ids.amount",
-        "part_ids.subtotal",
+        "part_ids.subtotal", "part_ids.taxable", "part_ids.charge_amount",
         "tax_code_id.tax_rate",
         "tax_code_id.apply_to_labor",
         "tax_code_id.apply_to_parts",
@@ -159,7 +216,7 @@ class FleetOneRepairOrder(models.Model):
             if tax and tax.apply_to_labor:
                 taxable += labor
             if tax and tax.apply_to_parts:
-                taxable += parts
+                taxable += sum(rec.part_ids.filtered("taxable").mapped("subtotal"))
 
             if tax and tax.price_includes_tax and rate:
                 tax_amount = taxable - (taxable / (1.0 + rate / 100.0))
@@ -170,6 +227,7 @@ class FleetOneRepairOrder(models.Model):
 
             rec.labor_total = labor
             rec.part_total = parts
+            rec.part_charge_total = sum(rec.part_ids.mapped("charge_amount"))
             rec.subtotal = subtotal
             rec.taxable_amount = taxable
             rec.tax_amount = tax_amount
@@ -189,6 +247,7 @@ class FleetOneRepairOrder(models.Model):
             rec.meter_reading_count = len(rec.meter_reading_ids)
             rec.pm_schedule_count = len(rec.pm_schedule_ids)
             rec.tickler_count = len(rec.tickler_ids)
+            rec.document_count = len(rec.document_ids)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -196,10 +255,21 @@ class FleetOneRepairOrder(models.Model):
         for vals in vals_list:
             if vals.get("state", "draft") != "draft":
                 raise AccessError(_("Repair Orders must be created in Draft."))
+            vehicle = self.env["fleet.vehicle"].browse(vals.get("vehicle_id")).exists()
+            company = self.env["res.company"].browse(vals.get("company_id") or vehicle.company_id.id or self.env.company.id)
+            vals.setdefault("company_id", company.id)
+            vals.setdefault("repair_type", self._default_repair_type())
+            if vehicle:
+                vals.setdefault("location_id", (vehicle.fleetone_location_id or self._base_default_repair_location(company)).id or False)
+                vals.setdefault("department_id", vehicle.fleetone_department_id.id or False)
+            protected = {"close_date", "first_service_completed_at", "first_service_calendar_date", "actual_downtime_hours", "downtime_recorded", "meter_reading_ids", "reopened_at", "reopened_by_id"}
+            if protected.intersection(vals):
+                raise AccessError(_("Repair audit fields are workflow-controlled."))
             if vals.get("name", "New") == "New":
                 vals["name"] = self.env["ir.sequence"].next_by_code("fleetone.repair.order") or "New"
         records = super().create(vals_list)
         records._apply_vehicle_defaults()
+        records._refresh_unit_warranty_snapshot()
         records._validate_business_scope()
         for rec in records:
             rec._log_update("created", _("Repair Order created."))
@@ -207,26 +277,70 @@ class FleetOneRepairOrder(models.Model):
 
     def write(self, vals):
         internal = self.env.context.get("_fleetone_repair_internal_token") is _REPAIR_INTERNAL_TOKEN
+        values = dict(vals)
         if not internal:
             require_repair_user(self.env)
-            if "state" in vals:
+            if "state" in values:
                 raise AccessError(_("Repair Order state is controlled by workflow actions."))
+
+            draft_identity_fields = {"vehicle_id", "open_date"}
+            if draft_identity_fields.intersection(values):
+                for rec in self:
+                    has_evidence = bool(
+                        rec.job_ids or rec.labor_ids or rec.part_ids or rec.pm_schedule_ids
+                        or rec.tickler_ids or rec.meter_reading_ids or rec.part_transaction_count
+                        or rec.stock_picking_count
+                    )
+                    if rec.state != "draft" or has_evidence:
+                        raise AccessError(_(
+                            "Unit / Open Date may only be corrected while the Repair Order is Draft and has no Job, PM, Tickler, Stock, Meter, or Part evidence."
+                        ))
+
             protected = {
-                "name", "company_id", "vehicle_id", "open_date", "close_date",
+                "name", "company_id", "close_date", "first_service_completed_at", "first_service_calendar_date", "actual_downtime_hours", "downtime_recorded",
                 "reopened_at", "reopened_by_id", "reopen_reason",
                 "cancelled_at", "cancelled_by_id", "cancel_reason",
                 "meter_reading_ids",
+                "unit_warranty_state", "unit_warranty_tier", "unit_warranty_message",
+                "unit_warranty_reference", "unit_warranty_terms", "unit_warranty_reviewed_at",
             }
-            if protected.intersection(vals):
-                raise AccessError(_("Repair Order identity and audit fields are workflow-controlled."))
+            if protected.intersection(values):
+                raise AccessError(_("Repair Order identity, audit, and warranty-snapshot fields are workflow-controlled."))
             if any(rec.state in ("closed", "cancelled") for rec in self):
-                if set(vals) - {"notes"}:
+                if set(values) - {"notes"}:
                     raise AccessError(_("Closed/Cancelled Repair Orders are immutable except Notes."))
-        result = super().write(vals)
-        self._validate_business_scope()
-        if not internal and vals:
+
+        vehicle_changed = not internal and "vehicle_id" in values
+        result = super().write(values)
+
+        if vehicle_changed:
             for rec in self:
-                rec._log_update("edited", _("Repair Order fields updated: %s") % ", ".join(sorted(vals)))
+                vehicle = rec.vehicle_id
+                sync = {}
+                if "department_id" not in values:
+                    sync["department_id"] = vehicle.fleetone_department_id.id if vehicle.fleetone_department_id else False
+                if "location_id" not in values:
+                    location = vehicle.fleetone_location_id or rec._base_default_repair_location(rec.company_id)
+                    sync["location_id"] = location.id if location else False
+                if "tax_code_id" not in values:
+                    sync["tax_code_id"] = vehicle.fleetone_tax_code_id.id if vehicle.fleetone_tax_code_id else False
+                if "unit_employee_id" not in values:
+                    sync["unit_employee_id"] = vehicle.fleetone_driver_id.id if vehicle.fleetone_driver_id else False
+                if "odometer_snapshot" not in values:
+                    sync["odometer_snapshot"] = vehicle.odometer or 0.0
+                if "hour_snapshot" not in values:
+                    sync["hour_snapshot"] = vehicle.fleetone_hour_meter or 0.0
+                if "other_meter_snapshot" not in values:
+                    sync["other_meter_snapshot"] = vehicle.fleetone_other_meter or 0.0
+                if sync:
+                    rec.with_context(_fleetone_repair_internal_token=_REPAIR_INTERNAL_TOKEN).write(sync)
+
+        if not internal and {"vehicle_id", "open_date", "odometer_snapshot", "hour_snapshot"}.intersection(values):
+            self._refresh_unit_warranty_snapshot()
+        self._validate_business_scope()
+        if not internal and values:
+            for rec in self:
+                rec._log_update("edited", _("Repair Order fields updated: %s") % ", ".join(sorted(values)))
         return result
 
     def unlink(self):
@@ -250,6 +364,52 @@ class FleetOneRepairOrder(models.Model):
                 rec.odometer_snapshot = vehicle.odometer or 0.0
                 rec.hour_snapshot = vehicle.fleetone_hour_meter or 0.0
                 rec.other_meter_snapshot = vehicle.fleetone_other_meter or 0.0
+                rec.unit_employee_id = vehicle.fleetone_driver_id
+                rec._apply_unit_warranty_snapshot_to_cache()
+
+    @api.onchange("open_date", "odometer_snapshot", "hour_snapshot")
+    def _onchange_unit_warranty_context(self):
+        for rec in self:
+            rec._apply_unit_warranty_snapshot_to_cache()
+
+    def _unit_warranty_snapshot_values(self):
+        self.ensure_one()
+        if not self.vehicle_id:
+            return {
+                "unit_warranty_state": "none", "unit_warranty_tier": "none",
+                "unit_warranty_message": False, "unit_warranty_reference": False,
+                "unit_warranty_terms": False, "unit_warranty_reviewed_at": fields.Datetime.now(),
+            }
+        evaluation = self.vehicle_id.fleetone_evaluate_unit_warranty(
+            as_of=self.open_date or fields.Datetime.now(),
+            odometer=self.odometer_snapshot,
+            hours=self.hour_snapshot,
+        )
+        return {
+            "unit_warranty_state": evaluation.get("state") or "none",
+            "unit_warranty_tier": evaluation.get("tier") or "none",
+            "unit_warranty_message": evaluation.get("message") or False,
+            "unit_warranty_reference": evaluation.get("reference") or False,
+            "unit_warranty_terms": evaluation.get("terms") or False,
+            "unit_warranty_reviewed_at": fields.Datetime.now(),
+        }
+
+    def _apply_unit_warranty_snapshot_to_cache(self):
+        for rec in self:
+            for field_name, value in rec._unit_warranty_snapshot_values().items():
+                rec[field_name] = value
+
+    def _refresh_unit_warranty_snapshot(self):
+        for rec in self:
+            rec.with_context(_fleetone_repair_internal_token=_REPAIR_INTERNAL_TOKEN).write(
+                rec._unit_warranty_snapshot_values()
+            )
+        return True
+
+    def action_refresh_unit_warranty(self):
+        require_repair_user(self.env)
+        self._refresh_unit_warranty_snapshot()
+        return True
 
     def _apply_vehicle_defaults(self):
         for rec in self:
@@ -270,6 +430,8 @@ class FleetOneRepairOrder(models.Model):
                     values["hour_snapshot"] = vehicle.fleetone_hour_meter or 0.0
                 if not rec.other_meter_snapshot:
                     values["other_meter_snapshot"] = vehicle.fleetone_other_meter or 0.0
+                if not rec.unit_employee_id and vehicle.fleetone_driver_id:
+                    values["unit_employee_id"] = vehicle.fleetone_driver_id.id
             if not rec.default_note_applied:
                 if rec.company_id.fleetone_default_ro_note and not rec.notes:
                     values["notes"] = rec.company_id.fleetone_default_ro_note
@@ -277,7 +439,10 @@ class FleetOneRepairOrder(models.Model):
             if values:
                 rec.with_context(_fleetone_repair_internal_token=_REPAIR_INTERNAL_TOKEN).write(values)
 
-    @api.constrains("company_id", "vehicle_id", "vendor_id", "department_id", "location_id", "tax_code_id", "repair_type")
+    @api.constrains(
+        "company_id", "vehicle_id", "vendor_id", "department_id", "location_id", "tax_code_id", "repair_type",
+        "unit_employee_id", "requestor_id", "scheduled_date", "estimated_completion_date", "purchase_order_amount",
+    )
     def _validate_business_scope(self):
         for rec in self:
             if rec.vehicle_id.company_id != rec.company_id:
@@ -294,6 +459,13 @@ class FleetOneRepairOrder(models.Model):
             for master, label in ((rec.department_id, _("Department")), (rec.location_id, _("Location")), (rec.tax_code_id, _("Tax Code"))):
                 if master and master.company_id and master.company_id != rec.company_id:
                     raise ValidationError(_("%s must be shared or belong to the Repair Order company.") % label)
+            for employee, label in ((rec.unit_employee_id, _("Unit Employee / Driver")), (rec.requestor_id, _("Requestor"))):
+                if employee and employee.company_id != rec.company_id:
+                    raise ValidationError(_("%s must belong to the Repair Order company.") % label)
+            if rec.scheduled_date and rec.estimated_completion_date and rec.estimated_completion_date < rec.scheduled_date:
+                raise ValidationError(_("Estimated Completion cannot be earlier than Scheduled Start."))
+            if rec.purchase_order_amount < 0:
+                raise ValidationError(_("PO Amount cannot be negative."))
 
     def _set_state(self, state, **extra):
         return self.with_context(_fleetone_repair_internal_token=_REPAIR_INTERNAL_TOKEN).write({"state": state, **extra})
@@ -301,6 +473,14 @@ class FleetOneRepairOrder(models.Model):
     def _log_update(self, event_type, message):
         self.ensure_one()
         return self.env["fleetone.repair.update.log"]._create_from_order(self, event_type, message)
+
+    def _lock_repair(self):
+        self.check_access("write")
+        self.flush_recordset()
+        for rec in self.sorted("id"):
+            self.env.cr.execute("SELECT pg_advisory_xact_lock(hashtext(%s), %s)", ("fleetone.repair.order", rec.id))
+        self.invalidate_recordset()
+        return True
 
     def _check_has_jobs(self):
         for rec in self:
@@ -322,8 +502,21 @@ class FleetOneRepairOrder(models.Model):
             if rec.state != "draft":
                 raise UserError(_("Only Draft Repair Orders can be opened."))
             rec._check_has_jobs()
+            rec.job_ids._validate_job_operation()
             rec._set_state("open")
             rec._log_update("opened", _("Repair Order opened."))
+        if len(self) == 1 and not self.env.context.get("fleetone_skip_tickler_prompt"):
+            findings = self.env["fleetone.vehicle.tickler"].search([
+                ("vehicle_id", "=", self.vehicle_id.id), ("state", "=", "open"),
+                ("status", "in", ["warning", "due", "overdue", "escalated"])])
+            linked = self.env["fleetone.repair.job"].search([("tickler_id", "in", findings.ids),
+                ("repair_order_id.state", "not in", ["closed", "cancelled"])]).mapped("tickler_id")
+            findings -= linked
+            if findings:
+                return {"type": "ir.actions.act_window", "name": _("Open Unit Findings — Select Work to Include"),
+                    "res_model": "fleetone.repair.due.tickler.wizard", "view_mode": "form", "target": "new",
+                    "context": {"default_vehicle_id": self.vehicle_id.id, "default_repair_order_id": self.id,
+                                "default_tickler_ids": [Command.set(findings.ids)]}}
         return True
 
     def action_start_work(self):
@@ -381,8 +574,17 @@ class FleetOneRepairOrder(models.Model):
     def _close_from_wizard(self, wizard):
         self.ensure_one()
         require_repair_user(self.env)
+        self._lock_repair()
+        if self.state == "closed":
+            return True
+        if self.state not in ("open", "in_progress", "waiting_parts", "waiting_vendor", "ready_to_close"):
+            raise UserError(_("Only an active Repair Order can be closed."))
+        self.job_ids._validate_job_operation()
         self._check_has_jobs()
         self._check_all_jobs_completed()
+        close_at = fields.Datetime.to_datetime(wizard.close_datetime)
+        if close_at < self.open_date or close_at > fields.Datetime.now():
+            raise ValidationError(_("Actual completion must be between RO opening and now."))
         pending = self.part_ids.filtered(lambda line: line.state not in ("issued", "returned", "cancelled"))
         if pending:
             raise UserError(_("All Part lines must be Issued, Returned, or Cancelled before closing."))
@@ -395,8 +597,8 @@ class FleetOneRepairOrder(models.Model):
                 if _PM_OWNER_TOKEN is None:
                     raise UserError(_("PM owner capability is unavailable."))
                 schedule.complete_from_owner({
-                    "completion_date": wizard.close_date,
-                    "actual_miles": wizard.odometer,
+                    "completion_date": self._service_calendar_date(close_at),
+                    "actual_miles": schedule._unit_distance_to_pm_value(wizard.odometer),
                     "actual_hours": wizard.hours,
                     "actual_other": wizard.other_meter,
                     "source_model": self._name,
@@ -419,35 +621,44 @@ class FleetOneRepairOrder(models.Model):
                 }, _TICKLER_OWNER_TOKEN)
 
         if wizard.post_meter_reading:
-            meter = self.env["fleetone.vehicle.meter"].search([
-                ("vehicle_id", "=", self.vehicle_id.id),
-                ("is_primary", "=", True),
-                ("state", "=", "active"),
-                ("active", "=", True),
-            ], limit=1)
-            if not meter:
-                raise UserError(_("The Unit has no active primary Meter to post from Repair."))
-            if meter.meter_type == "odometer":
-                value = wizard.odometer
-            elif meter.meter_type == "hours":
-                value = wizard.hours
-            else:
-                value = wizard.other_meter
-            reading = self.env["fleetone.vehicle.meter"].create_reading_from_source(
-                self.vehicle_id,
-                value,
-                reading_date=fields.Datetime.now(),
-                source="repair",
-                reference=self.name,
-                post=True,
-            )
+            meters = self.env["fleetone.vehicle.meter"].search([
+                ("vehicle_id", "=", self.vehicle_id.id), ("active", "=", True), ("state", "=", "active")])
+            if not meters:
+                raise UserError(_("The Unit has no active Meter."))
+            readings = self.env["fleetone.vehicle.meter.line"]
+            for kind, types in (("odometer", ("odometer",)), ("hours", ("hours",)), ("other", ("other", "cycles"))):
+                choices = meters.filtered(lambda meter: meter.meter_type in types)
+                if len(choices) > 1:
+                    choices = choices.filtered("is_primary")
+                if len(choices) > 1 or (not choices and meters.filtered(lambda meter: meter.meter_type in types)):
+                    raise UserError(_("Ambiguous active meters for %s. Keep one active choice for that dimension or designate the Unit primary choice.") % kind)
+                if not choices:
+                    continue
+                meter = choices
+                lifetime = wizard.odometer if kind == "odometer" else wizard.hours if kind == "hours" else wizard.other_meter
+                # Close inputs are Unit lifetime summaries; owner expects physical readings.
+                if kind == "odometer" and meter.uom != self.vehicle_id.odometer_unit:
+                    lifetime = lifetime / 1.609344 if meter.uom == "miles" else lifetime * 1.609344
+                value = lifetime - meter.reading_offset
+                previous = self.meter_reading_ids.filtered(lambda line: line.meter_id == meter and line.source == "repair" and line.state == "posted")
+                if previous:
+                    if float_compare(previous.value, value, precision_digits=4) != 0:
+                        raise ValidationError(_("This service already posted a different meter value. Record a correction event."))
+                    readings |= previous
+                else:
+                    readings |= self.env["fleetone.vehicle.meter"].create_reading_from_source(
+                        self.vehicle_id, value, reading_date=close_at, source="repair", reference=self.name,
+                        post=True, meter=meter, source_model=self._name, source_res_id=self.id)
             self.with_context(_fleetone_repair_internal_token=_REPAIR_INTERNAL_TOKEN).write({
-                "meter_reading_ids": [Command.link(reading.id)],
-            })
+                "meter_reading_ids": [Command.link(line.id) for line in readings]})
 
         self._set_state(
             "closed",
-            close_date=fields.Datetime.now(),
+            close_date=close_at,
+            actual_downtime_hours=wizard.actual_downtime_hours,
+            downtime_recorded=True,
+            first_service_completed_at=self.first_service_completed_at or close_at,
+            first_service_calendar_date=self._service_calendar_date(close_at),
             odometer_snapshot=wizard.odometer,
             hour_snapshot=wizard.hours,
             other_meter_snapshot=wizard.other_meter,
@@ -456,31 +667,22 @@ class FleetOneRepairOrder(models.Model):
         # Vendor History is vendor-owned. Repair contributes one idempotent
         # Service/Repair event through the stable vendor helper instead of
         # creating a second vendor-history engine.
+        vendors = self.job_ids.mapped("vendor_id") | self.labor_ids.mapped("vendor_id") | self.part_ids.mapped("vendor_id")
         if self.repair_type == "outside" and self.vendor_id:
-            History = self.env["fleetone.vendor.history"]
-            exists = History.search_count([
-                ("vendor_id", "=", self.vendor_id.id),
-                ("event_type", "=", "service"),
-                ("source_model", "=", self._name),
-                ("source_res_id", "=", self.id),
-            ])
-            if not exists:
-                History.log_event(
-                    vendor=self.vendor_id,
-                    event_type="service",
-                    summary=_("Outside Repair Order %s") % self.name,
-                    reference=self.name,
-                    source_model=self._name,
-                    source_res_id=self.id,
-                    amount_total=self.total_amount,
-                    vehicle=self.vehicle_id,
-                    odometer=wizard.odometer,
-                    notes=wizard.note or False,
-                    responsible=self.responsible_user_id,
-                    state="confirmed",
-                    direction="out",
-                    company=self.company_id,
-                )
+            vendors |= self.vendor_id
+        History = self.env["fleetone.vendor.history"]
+        for vendor in vendors:
+            amount = sum(self.labor_ids.filtered(lambda line: line.vendor_id == vendor).mapped("amount"))
+            amount += sum(self.part_ids.filtered(lambda line: line.vendor_id == vendor).mapped("subtotal"))
+            evidence = History.search([("vendor_id", "=", vendor.id), ("event_type", "=", "service"),
+                ("source_model", "=", self._name), ("source_res_id", "=", self.id)], limit=1)
+            if evidence:
+                evidence.write({"amount_total": amount, "summary": _("Repair %s — current cost projection after close/reclose") % self.name})
+            else:
+                History.log_event(vendor=vendor, event_type="service", reference=self.name,
+                    source_model=self._name, source_res_id=self.id, amount_total=amount,
+                    vehicle=self.vehicle_id, company=self.company_id,
+                    summary=_("Vendor work in Repair Order %s") % self.name)
 
         self._log_update("closed", _("Repair Order closed."))
         return True
@@ -488,8 +690,8 @@ class FleetOneRepairOrder(models.Model):
     def action_open_reopen_wizard(self):
         self.ensure_one()
         require_repair_manager(self.env)
-        if self.state != "closed":
-            raise UserError(_("Only Closed Repair Orders can be reopened."))
+        if self.state != "closed" and not (self.state == "in_progress" and self.reopened_at):
+            raise UserError(_("Only Closed or already reopened Repair Orders can use this workflow."))
         return {
             "type": "ir.actions.act_window", "name": _("Reopen Repair Order"),
             "res_model": "fleetone.repair.reopen.wizard", "view_mode": "form", "target": "new",
@@ -499,11 +701,22 @@ class FleetOneRepairOrder(models.Model):
     def _reopen_from_wizard(self, wizard):
         self.ensure_one()
         require_repair_manager(self.env)
-        self._set_state(
-            "in_progress", reopened_at=fields.Datetime.now(), reopened_by_id=self.env.user.id,
-            reopen_reason=wizard.reason, close_date=False,
-        )
-        self._log_update("reopened", _("Repair Order reopened; historical PM/Tickler/Stock evidence is retained. Reason: %s") % wizard.reason)
+        self._lock_repair()
+        if self.state == "closed":
+            self._set_state("in_progress", reopened_at=fields.Datetime.now(), reopened_by_id=self.env.user.id,
+                            reopen_reason=wizard.reason, close_date=False)
+            self._log_update("reopened", _("RO reopened; stock returns must complete before reclose. PM service evidence is retained."))
+        elif self.state != "in_progress" or not self.reopened_at:
+            raise UserError(_("Only Closed or already reopened Repair Orders can use this workflow."))
+        for line in self.part_ids.filtered(lambda item: item.state == "issued"):
+            result = line.action_return()
+            if isinstance(result, dict):
+                return result
+        pending = self.part_ids.filtered(lambda item: item.state == "pending_return")
+        if pending:
+            return {"type": "ir.actions.act_window", "name": _("Pending RO Stock Returns"),
+                    "res_model": "stock.picking", "view_mode": "list,form",
+                    "domain": [("id", "in", pending.mapped("picking_id").ids)]}
         return True
 
     def action_cancel(self):
@@ -539,46 +752,24 @@ class FleetOneRepairOrder(models.Model):
     def action_load_due_pm(self):
         self.ensure_one()
         require_repair_user(self.env)
+        self.env.cr.execute("SELECT pg_advisory_xact_lock(hashtext(%s), %s)", ("fleetone.repair.generation.unit", self.vehicle_id.id))
+        self._lock_repair()
+        if self.state in ("closed", "cancelled"):
+            raise UserError(_("Closed/Cancelled Repair Orders cannot load PM."))
         triggers = self.env["fleetone.vehicle.pm.schedule"].search([
-            ("vehicle_id", "=", self.vehicle_id.id),
-            ("state", "=", "active"),
-            ("due_status", "in", ["due", "overdue"]),
-        ])
-        schedule_ids = set()
-        task_by_schedule = {}
+            ("vehicle_id", "=", self.vehicle_id.id), ("state", "=", "active"),
+            ("due_status", "in", ["due_soon", "due", "overdue"])])
+        ids = set()
         for trigger in triggers:
-            payload = trigger.get_service_package_payload()
-            schedule_ids.update(payload.get("schedule_ids", []))
-            for task in payload.get("tasks", []):
-                task_by_schedule[task["schedule_id"]] = task
-        schedules = self.env["fleetone.vehicle.pm.schedule"].browse(sorted(schedule_ids)).exists()
-        self.pm_schedule_ids = [(6, 0, schedules.ids)]
-        existing_schedule_ids = set(self.job_ids.mapped("pm_schedule_id").ids)
-        existing_codes = set(self.job_ids.mapped("repair_code_id").ids)
-        commands = []
-        for schedule in schedules:
-            task = task_by_schedule.get(schedule.id, {})
-            code_id = task.get("repair_code_id") or schedule.repair_code_id.id
-            if schedule.id in existing_schedule_ids or not code_id:
-                continue
-            # A service-level companion with the same Repair Code must not duplicate work.
-            if code_id in existing_codes:
-                continue
-            commands.append((0, 0, {
-                "repair_code_id": code_id,
-                "pm_schedule_id": schedule.id,
-                "cost_code_id": task.get("cost_code_id") or False,
-                "standard_hours": task.get("estimated_hours") or 0.0,
-                "description": schedule.repair_code_id.instructions or False,
-            }))
-            existing_codes.add(code_id)
-        if commands:
-            self.write({"job_ids": commands})
-        self._log_update(
-            "pm_loaded",
-            _("%s due PM trigger(s) expanded to %s service-package schedule(s).")
-            % (len(triggers), len(schedules)),
-        )
+            ids.update(trigger.get_service_package_payload().get("schedule_ids", []))
+        schedules = triggers.browse(sorted(ids)).filtered(lambda item: item.state == "active")
+        existing = self.env["fleetone.repair.job"].search([("pm_schedule_id", "in", schedules.ids),
+            ("repair_order_id.state", "not in", ["closed", "cancelled"])])
+        new = schedules - existing.mapped("pm_schedule_id")
+        if new:
+            self.write({"pm_schedule_ids": [Command.link(item.id) for item in new],
+                "job_ids": [Command.create({"repair_code_id": item.repair_code_id.id, "pm_schedule_id": item.id}) for item in new]})
+        self._log_update("pm_loaded", _("%s PM schedules loaded; existing active service identities retained.") % len(new))
         return True
 
     def action_load_due_ticklers(self):
@@ -588,23 +779,14 @@ class FleetOneRepairOrder(models.Model):
             raise UserError(_("Closed/Cancelled Repair Orders cannot load Ticklers."))
         candidates = self.env["fleetone.vehicle.tickler"].search([
             ("vehicle_id", "=", self.vehicle_id.id), ("state", "=", "open"),
-            ("status", "in", ["warning", "due", "overdue", "escalated"]),
-        ])
-        self.tickler_ids = [(6, 0, candidates.ids)]
-        existing_tickler_ids = set(self.job_ids.mapped("tickler_id").ids)
-        commands = []
-        for tickler in candidates:
-            if tickler.id in existing_tickler_ids:
-                continue
-            commands.append((0, 0, {
-                "repair_code_id": tickler.repair_code_id.id,
-                "tickler_id": tickler.id,
-                "description": tickler.description or tickler.name,
-            }))
-        if commands:
-            self.write({"job_ids": commands})
-        self._log_update("ticklers_loaded", _("%s Tickler(s) loaded.") % len(candidates))
-        return True
+            ("status", "in", ["warning", "due", "overdue", "escalated"])])
+        if not candidates:
+            return True
+        action = self.env["fleetone.repair.due.tickler.wizard"].create({
+            "vehicle_id": self.vehicle_id.id, "repair_order_id": self.id,
+            "tickler_ids": [Command.set(candidates.ids)]}).action_create_repair_order()
+        self._log_update("ticklers_loaded", _("Selected findings loaded or reused from active Repair Orders."))
+        return action
 
     def action_view_jobs(self):
         self.ensure_one(); require_repair_viewer(self.env)
@@ -651,6 +833,40 @@ class FleetOneRepairOrder(models.Model):
         self.ensure_one(); require_repair_viewer(self.env)
         return {"type":"ir.actions.act_window","name":_("Repair Meter Readings"),"res_model":"fleetone.vehicle.meter.line","view_mode":"list,form","domain":[("id","in",self.meter_reading_ids.ids)]}
 
+    def action_view_documents(self):
+        self.ensure_one()
+        require_repair_user(self.env)
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Repair Documents"),
+            "res_model": "fleetone.document",
+            "view_mode": "list,form",
+            "domain": [("repair_order_id", "=", self.id)],
+            "context": {
+                "default_repair_order_id": self.id,
+                "default_document_scope": "repair",
+                "default_vehicle_id": self.vehicle_id.id,
+                "default_company_id": self.company_id.id,
+            },
+        }
+
+    def action_add_document(self):
+        self.ensure_one()
+        require_repair_user(self.env)
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("New Repair Document"),
+            "res_model": "fleetone.document",
+            "view_mode": "form",
+            "target": "current",
+            "context": {
+                "default_repair_order_id": self.id,
+                "default_document_scope": "repair",
+                "default_vehicle_id": self.vehicle_id.id,
+                "default_company_id": self.company_id.id,
+            },
+        }
+
     def action_print_repair_order(self):
         self.ensure_one()
         require_repair_viewer(self.env)
@@ -681,4 +897,5 @@ class FleetOneRepairOrder(models.Model):
                     summary=_("Review stale Repair Order %s") % rec.name,
                 )
         return True
+
 

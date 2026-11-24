@@ -1,3 +1,4 @@
+
 # FleetOne Mobile — Security Matrix
 
 | Role | Own evidence | Company evidence | Device config | Lifecycle/queue actions |
@@ -11,3 +12,4 @@
 The Mobile role hierarchy deliberately does not imply Trip, Assignment, Workshop, Meter,
 Fuel or Alerts operator groups. Mobile requests re-enter owner models as the paired User.
 Persistent raw access tokens, refresh tokens and pairing codes are forbidden.
+

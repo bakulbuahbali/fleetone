@@ -238,4 +238,3 @@ class FleetOneWorkshopPartRequestLine(models.Model):
         if not self.repair_part_id:
             return False
         return {"type": "ir.actions.act_window", "res_model": "fleetone.repair.part", "res_id": self.repair_part_id.id, "view_mode": "form", "target": "current"}
-

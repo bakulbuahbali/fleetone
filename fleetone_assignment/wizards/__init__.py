@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 from . import assignment_quick_assign_wizard

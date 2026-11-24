@@ -10,4 +10,3 @@
 | Administrator | Manager + FleetOne admin scope | same | same | same | same |
 
 Backend method guards and multi-company record rules remain authoritative even if a caller forges RPC values or bypasses UI invisibility. `fleetone.insurance.claim.event` is immutable and internally created with a module-private object token.
-

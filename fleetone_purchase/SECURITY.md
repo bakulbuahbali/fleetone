@@ -23,4 +23,3 @@ FleetOne metadata on `product.supplierinfo` is manager-maintained even if standa
 ## Multi-company
 
 Purchase Order, Purchase Order Line, Stock Picking and Stock Move rules restrict FleetOne Purchase roles to allowed companies. Model methods also validate company coherence for vendor, Part, location, Unit and receipt approvers.
-

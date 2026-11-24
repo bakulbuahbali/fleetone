@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError, ValidationError
@@ -13,7 +12,7 @@ class FleetOneTireMoveWizard(models.TransientModel):
     tire_id = fields.Many2one("fleetone.tire", required=True, readonly=True)
     company_id = fields.Many2one(related="tire_id.company_id", readonly=True)
     operation = fields.Selection(
-        [("mount", "Mount"), ("dismount", "Dismount to Spare / Inventory"), ("rotate", "Rotate / Swap Position"), ("transfer", "Transfer to Another Unit")],
+        [("mount", "Mount"), ("dismount", "Dismount to Spare / Inventory"), ("rotate", "Rotate / Swap Position"), ("transfer", "Transfer to Another Unit"), ("relocate", "Relocate Unmounted")],
         required=True, default="mount",
     )
     current_vehicle_id = fields.Many2one(related="tire_id.vehicle_id", readonly=True)
@@ -37,7 +36,7 @@ class FleetOneTireMoveWizard(models.TransientModel):
         for wizard in self:
             if wizard.operation == "rotate" and wizard.tire_id.vehicle_id:
                 wizard.target_vehicle_id = wizard.tire_id.vehicle_id
-            elif wizard.operation == "dismount":
+            elif wizard.operation in ("dismount", "relocate"):
                 wizard.target_vehicle_id = False
                 wizard.swap_tire_id = False
 
@@ -57,6 +56,20 @@ class FleetOneTireMoveWizard(models.TransientModel):
         require_tire_user(self.env)
         tire = self.tire_id
         location = self.target_location_id
+        self.env.cr.execute('SELECT id FROM fleetone_tire WHERE id IN %s ORDER BY id FOR UPDATE',
+                            [tuple(sorted((tire | self.swap_tire_id).ids))])
+        tire.invalidate_recordset()
+        if not location.active:
+            raise ValidationError(_("Target Tire Location must be active."))
+        if self.operation == "relocate":
+            if tire.state != "inventory" or location.is_mounted:
+                raise UserError(_("Relocate requires an unmounted Tire and a non-mounted target Location."))
+            if location == tire.location_id:
+                raise UserError(_("Select a different target Location."))
+            if not (self.note or '').strip():
+                raise UserError(_("Enter the dispatch/return reference in Note."))
+            tire._apply_placement(False, location, "relocate", self.event_date, self.note)
+            return {"type": "ir.actions.act_window_close"}
         if tire.state == "scrapped":
             raise UserError(_("Scrapped Tires cannot be moved."))
         if location.company_id != tire.company_id:

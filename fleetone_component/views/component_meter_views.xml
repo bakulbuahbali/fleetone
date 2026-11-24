@@ -18,12 +18,12 @@
                                     type="object"
                                     class="oe_stat_button"
                                     icon="fa-cube"
-                                    string="Registry"/>
+                                    string="Registry" title="Registry"/>
                             <button name="action_view_vehicle"
                                     type="object"
                                     class="oe_stat_button"
                                     icon="fa-truck"
-                                    string="Vehicle"/>
+                                    string="Vehicle" title="Vehicle"/>
                         </div>
 
                         <div class="oe_title">
@@ -155,4 +155,7 @@
     </data>
 
 </odoo>
+
+
+
 

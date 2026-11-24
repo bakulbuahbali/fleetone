@@ -8,4 +8,3 @@ Workshop #23 has no executable reference to later FleetOne addons.
 - Reporting/Dashboard/AI later: read-only consumption of stable Workshop evidence.
 
 No future addon may turn Workshop Site/Bay/Assignment/Time/QA into a duplicate Repair or Stock authority.
-

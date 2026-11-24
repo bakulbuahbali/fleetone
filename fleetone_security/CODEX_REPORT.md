@@ -1,4 +1,3 @@
-
 # FleetOne Security — Source Completion Report
 
 ## Identity

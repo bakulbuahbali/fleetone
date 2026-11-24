@@ -44,3 +44,4 @@ Deterministic source validation records **74 source files excluding the three ge
 
 No digit-prefixed backup, Python cache/bytecode, later-addon dependency, Core247 dependency, legacy `_sql_constraints`, Odoo 19 `<tree>` view, unsafe ORM multiple base, duplicate XML ID, or >63-byte explicit Many2many relation is permitted in the final package.
 
+

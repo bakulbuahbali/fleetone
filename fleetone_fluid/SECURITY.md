@@ -1,4 +1,3 @@
-
 # FleetOne Fluid Security
 
 ## Roles
@@ -22,4 +21,5 @@ Fluid Type supports company-specific or shared rows. Fluid Ticket and Recovery e
 ## Cross-domain rights
 
 Fluid roles do **not** automatically imply FleetOne Documents roles. Document smart/body buttons are groups-gated and the ticket document-count compute fails closed when Document read access is unavailable.
+
 

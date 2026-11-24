@@ -74,4 +74,3 @@ class FleetOnePMHistoryBaselineWizard(models.TransientModel):
             "view_mode": "form",
             "target": "current",
         }
-

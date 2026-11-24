@@ -48,4 +48,3 @@ class FleetOneDriver(models.Model):
         self.ensure_one()
         require_compliance_officer(self.env)
         return {'type': 'ir.actions.act_window', 'name': _('Assign Compliance Requirements'), 'res_model': 'fleetone.compliance.assign.requirements.wizard', 'view_mode': 'form', 'target': 'new', 'context': {'default_company_id': self.company_id.id, 'default_target_scope': 'driver', 'default_driver_id': self.id}}
-

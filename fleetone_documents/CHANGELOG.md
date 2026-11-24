@@ -1,3 +1,15 @@
+
+## 19.0.2.1.1 — 2026-10-12 — Runtime Cleanliness R1
+
+related selection; release validation metadata; release version; tracking/mail.thread; unique field labels; view accessibility/xpath.
+
+Consolidated source correction. Database, browser UI and business UAT acceptance remain pending on the target Windows instance. See the suite README_UPGRADE_ID.md and VALIDATION_REPORT_ID.md.
+
+## 19.0.2.1.0 — FleetWise gap batch 01
+- Added an explicit manager-controlled “Unlink (Keep File)” operation for document versions.
+- The action removes only FleetOne document linkage and deliberately preserves the underlying `ir.attachment` binary, matching the benchmark lifecycle without introducing a dependency on Repair.
+- Existing date, description, versioning, open/download and active-document current-version safeguards are preserved.
+
 # Changelog
 
 ## 19.0.2.0.0

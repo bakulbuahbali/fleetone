@@ -1,4 +1,3 @@
-
 # FleetOne Tire Security
 
 FleetOne Tire uses ACLs, allowed-company record rules, backend workflow authorization and private in-process capability tokens. Hidden buttons and readonly fields are usability controls only.

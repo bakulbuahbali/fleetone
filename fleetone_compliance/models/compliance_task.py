@@ -417,4 +417,3 @@ class FleetOneComplianceTask(models.Model):
                     task.display_name,
                 )
         return True
-

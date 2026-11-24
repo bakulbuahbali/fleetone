@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Quick reset-safe supporting masters created after reusable Foundation binding."""
 from odoo import api, models, _
@@ -279,5 +277,3 @@ class FleetOneDemoQuickMasterGenerator(models.AbstractModel):
             "assignment_type": assignment_type,
             "assignment_policy": assignment_policy,
         }
-
-

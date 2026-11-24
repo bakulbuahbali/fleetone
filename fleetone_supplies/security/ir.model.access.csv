@@ -10,4 +10,3 @@ access_fleetone_supplies_line_auditor,fleetone.supplies.tx.line.auditor,model_fl
 access_fleetone_driver_supplies_viewer,fleetone.driver.supplies.viewer,fleetone_driver.model_fleetone_driver,fleetone_supplies.group_fleetone_supplies_viewer,1,0,0,0
 access_fleet_vehicle_supplies_viewer,fleet.vehicle.supplies.viewer,fleet.model_fleet_vehicle,fleetone_supplies.group_fleetone_supplies_viewer,1,0,0,0
 access_fleetone_cost_tag_supplies_viewer,fleetone.cost.tag.supplies.viewer,fleetone_cost.model_fleetone_cost_tag,fleetone_supplies.group_fleetone_supplies_viewer,1,0,0,0
-

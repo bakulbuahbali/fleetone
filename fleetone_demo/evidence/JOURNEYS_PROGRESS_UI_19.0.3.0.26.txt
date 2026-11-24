@@ -1,5 +1,3 @@
-
-
 FLEETONE_DEMO_JOURNEYS_PROGRESS_UI
 VERSION: 19.0.3.0.26
 CATALOG_VERSION: 2026.09.21.MBM3
@@ -22,5 +20,3 @@ DISPLAY_CONTRACT:
 - WAITING
 ACTION_DEFAULT: opens active catalog with Not PASS filter
 EXECUTION_EFFECT: read-only; no owner mutation and no second execution engine
-
-

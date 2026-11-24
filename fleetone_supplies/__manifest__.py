@@ -4,7 +4,7 @@
     "name": "FleetOne Supplies",
     "summary": "FleetWise-style employee supplies issue with controlled Odoo Stock posting.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.0.1",
     "category": "Inventory/Inventory",
     "author": "FleetOne",
     "license": "LGPL-3",
@@ -39,4 +39,3 @@
         "views/supplies_menu.xml",
     ],
 }
-

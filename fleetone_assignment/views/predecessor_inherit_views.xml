@@ -9,13 +9,13 @@
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_open_fleetone_operational_assignments" type="object"
                         class="oe_stat_button" icon="fa-random"
-                        groups="fleetone_assignment.group_fleetone_assignment_viewer">
+                        groups="fleetone_assignment.group_fleetone_assignment_viewer" title="Random">
                     <field name="fleetone_operational_assignment_count" widget="statinfo" string="Assignments"/>
                 </button>
                 <button name="action_open_fleetone_active_assignment" type="object"
                         class="oe_stat_button" icon="fa-play-circle"
                         invisible="not fleetone_active_assignment_id"
-                        groups="fleetone_assignment.group_fleetone_assignment_viewer">
+                        groups="fleetone_assignment.group_fleetone_assignment_viewer" title="Play circle">
                     <field name="fleetone_active_assignment_count" widget="statinfo" string="Active"/>
                 </button>
             </xpath>
@@ -31,12 +31,12 @@
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_open_operational_assignments" type="object"
                         class="oe_stat_button" icon="fa-random"
-                        groups="fleetone_assignment.group_fleetone_assignment_viewer">
+                        groups="fleetone_assignment.group_fleetone_assignment_viewer" title="Random">
                     <field name="operational_assignment_count" widget="statinfo" string="Assignments"/>
                 </button>
                 <button name="action_open_unit_driver_periods" type="object"
                         class="oe_stat_button" icon="fa-history"
-                        groups="fleetone_assignment.group_fleetone_assignment_viewer">
+                        groups="fleetone_assignment.group_fleetone_assignment_viewer" title="History">
                     <field name="active_operational_assignment_count" widget="statinfo" string="Active"/>
                 </button>
             </xpath>
@@ -52,7 +52,7 @@
                 <button name="action_open_fleetone_assignments" type="object"
                         class="oe_stat_button" icon="fa-random"
                         invisible="not fleetone_assignment_count"
-                        groups="fleetone_assignment.group_fleetone_assignment_viewer">
+                        groups="fleetone_assignment.group_fleetone_assignment_viewer" title="Random">
                     <field name="fleetone_assignment_count" widget="statinfo" string="Assignments"/>
                 </button>
             </xpath>
@@ -68,7 +68,7 @@
                 <button name="action_open_fleetone_operational_assignments" type="object"
                         class="oe_stat_button" icon="fa-random"
                         invisible="not fleetone_operational_assignment_count"
-                        groups="fleetone_assignment.group_fleetone_assignment_viewer">
+                        groups="fleetone_assignment.group_fleetone_assignment_viewer" title="Random">
                     <field name="fleetone_operational_assignment_count" widget="statinfo" string="Assignments"/>
                 </button>
             </xpath>
@@ -83,7 +83,7 @@
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_open_operational_assignments" type="object"
                         class="oe_stat_button" icon="fa-random"
-                        groups="fleetone_assignment.group_fleetone_assignment_viewer">
+                        groups="fleetone_assignment.group_fleetone_assignment_viewer" title="Random">
                     <field name="operational_assignment_count" widget="statinfo" string="Assignments"/>
                 </button>
             </xpath>

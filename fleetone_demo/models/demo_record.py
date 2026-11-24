@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError
@@ -30,5 +28,3 @@ class FleetOneDemoRecord(models.Model):
             raise AccessError(_("Demo Registry evidence is controlled by FleetOne Demo services."))
         return super().write(vals)
     def unlink(self): raise AccessError(_("Demo Registry evidence is retained for auditability."))
-
-

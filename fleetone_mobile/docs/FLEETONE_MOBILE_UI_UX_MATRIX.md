@@ -1,3 +1,4 @@
+
 # FleetOne Mobile — UI/UX Matrix Per Model
 
 | Model | Search | List | Form | Extra | Enterprise actions |
@@ -10,3 +11,4 @@
 | `fleetone.mobile.gps` | Yes | Read-only | Read-only | Pivot, Graph | Evidence review |
 | Tracker Unit / Unit / Driver | predecessor | predecessor | inherited | — | Mobile Device/GPS smart buttons |
 | Assignment / Trip / Workshop Assignment / Alert | predecessor | predecessor | inherited | — | Mobile Sync evidence smart button |
+

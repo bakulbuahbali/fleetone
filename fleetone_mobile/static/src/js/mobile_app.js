@@ -1,3 +1,4 @@
+
 /** FleetOne Mobile PWA shell. Authorization stays in Odoo backend methods. */
 
 const API = Object.freeze({
@@ -183,3 +184,4 @@ async function boot() {
 }
 
 document.addEventListener("DOMContentLoaded", boot);
+

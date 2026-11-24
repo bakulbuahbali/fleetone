@@ -47,4 +47,3 @@ Every original basename beginning with digit `0` is excluded as backup. The orig
 ## Validation status
 
 Deterministic source/static validation is **PASS**. The package has **not** been executed on the user's Windows Odoo database by ChatGPT. Fresh install, upgrade, tagged tests, stock workflow, report rendering and security acceptance remain a separate runtime gate.
-

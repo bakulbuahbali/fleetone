@@ -99,16 +99,16 @@
           </div>
 
           <div class="oe_button_box" name="button_box">
-            <button name="action_open_journeys_progress" type="object" class="oe_stat_button" icon="fa-tasks">
+            <button name="action_open_journeys_progress" type="object" class="oe_stat_button" icon="fa-tasks" title="Tasks">
               <field name="journey_progress_label" widget="statinfo" string="Journeys Progress"/>
             </button>
-            <button name="action_open_records" type="object" class="oe_stat_button" icon="fa-database">
+            <button name="action_open_records" type="object" class="oe_stat_button" icon="fa-database" title="Database">
               <field name="registry_active_count" widget="statinfo" string="Registry"/>
             </button>
-            <button name="action_open_validation" type="object" class="oe_stat_button" icon="fa-check-square-o">
+            <button name="action_open_validation" type="object" class="oe_stat_button" icon="fa-check-square-o" title="Check square o">
               <field name="validation_fail_count" widget="statinfo" string="Validation Fail"/>
             </button>
-            <button name="action_open_generation_log" type="object" class="oe_stat_button" icon="fa-list-alt">
+            <button name="action_open_generation_log" type="object" class="oe_stat_button" icon="fa-list-alt" title="List alt">
               <field name="generation_log_count" widget="statinfo" string="Generation Log"/>
             </button>
           </div>
@@ -155,6 +155,16 @@
               <field name="readiness_status" widget="badge"/>
               <field name="last_validation_date"/>
               <field name="validation_token"/>
+            </group>
+          </group>
+
+          <group string="Runtime Build Identity — Loaded Python Worker">
+            <group>
+              <field name="runtime_build_identity" readonly="1"/>
+              <field name="runtime_reset_contract" readonly="1"/>
+            </group>
+            <group>
+              <field name="runtime_source_module" readonly="1"/>
             </group>
           </group>
 
@@ -269,5 +279,3 @@
     <field name="context">{'default_profile':'quick'}</field>
   </record>
 </odoo>
-
-

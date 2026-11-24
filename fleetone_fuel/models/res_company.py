@@ -1,4 +1,6 @@
 
+
+
 # -*- coding: utf-8 -*-
 from odoo import fields, models
 
@@ -17,4 +19,3 @@ class ResCompanyFuel(models.Model):
     fleetone_fuel_check_vehicle_capacity = fields.Boolean(string="Validate Unit Tank Capacity", default=True)
     fleetone_fuel_import_delimiter = fields.Selection([(",", "Comma"), (";", "Semicolon"), ("\t", "Tab")], default=",")
     fleetone_fuel_stale_review_days = fields.Integer(string="Fuel Anomaly Review Age (Days)", default=2)
-

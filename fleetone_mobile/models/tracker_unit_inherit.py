@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Exact active Mobile bridge contract plus Mobile evidence navigation."""
 
@@ -45,3 +46,4 @@ class FleetoneTrackerUnit(models.Model):
             "res_model": "fleetone.mobile.gps", "view_mode": "list,form,pivot,graph",
             "domain": [("tracker_unit_id", "=", self.id)],
         }
+

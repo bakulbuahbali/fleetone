@@ -16,3 +16,4 @@ class FleetoneDashboardRefreshWizard(models.TransientModel):
         self.ensure_one(); require_analyst(self.env); ensure_company_access(self.env,self.company_id)
         self.workspace_id._refresh_workspace(self.company_id,self.period_key,persist_snapshot=self.persist_snapshot)
         return self.workspace_id.action_open_dashboard()
+

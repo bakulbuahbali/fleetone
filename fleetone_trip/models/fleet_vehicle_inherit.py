@@ -1,3 +1,7 @@
+
+
+
+
 # -*- coding: utf-8 -*-
 """Trip navigation on the canonical Unit master."""
 
@@ -29,3 +33,7 @@ class FleetVehicle(models.Model):
         if not self.fleetone_current_trip_id:
             return False
         return {"type": "ir.actions.act_window", "name": _("Current Trip"), "res_model": "fleetone.trip", "res_id": self.fleetone_current_trip_id.id, "view_mode": "form", "target": "current"}
+
+
+
+

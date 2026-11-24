@@ -28,8 +28,8 @@ def read(rel):
 
 
 manifest = ast.literal_eval(read("__manifest__.py"))
-if manifest.get("version") != "19.0.2.0.0":
-    fail("manifest version must be 19.0.2.0.0")
+if manifest.get("version") != "19.0.2.0.1":
+    fail("manifest version must be 19.0.2.0.1")
 if not manifest.get("installable"):
     fail("manifest must be installable")
 
@@ -186,4 +186,3 @@ print("LATER_ADDON_DEPENDENCY_GATE: PASS")
 print("SOURCE_STATIC_VALIDATION: PASS")
 print("RUNTIME_EXECUTED: NO")
 print("SOURCE_READY_FOR_WINDOWS_INSTALL_TEST: YES")
-

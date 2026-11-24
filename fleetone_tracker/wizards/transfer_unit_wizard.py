@@ -5,6 +5,9 @@ from odoo import api, fields, models, _
 from odoo.exceptions import UserError, ValidationError
 
 
+_TRANSFER_RESULT_TOKEN = object()
+
+
 class FleetOneTransferUnitWizard(models.TransientModel):
     _name = "fleetone.transfer.unit.wizard"
     _description = "FleetOne Transfer Unit"
@@ -46,6 +49,21 @@ class FleetOneTransferUnitWizard(models.TransientModel):
         default="transfer", required=True,
     )
 
+    result_history_id = fields.Many2one("fleetone.tracker.history", readonly=True, copy=False)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        if any("result_history_id" in vals for vals in vals_list):
+            raise UserError(_("Transfer result identity is workflow-controlled."))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if "result_history_id" in vals and self.env.context.get("_tracker_transfer_result_token") is not _TRANSFER_RESULT_TOKEN:
+            raise UserError(_("Transfer result identity is workflow-controlled."))
+        if self.filtered("result_history_id") and set(vals) - {"result_history_id"}:
+            raise UserError(_("This Transfer wizard has already completed. Create a new transfer for a different movement."))
+        return super().write(vals)
+
     @api.constrains("meter_value")
     def _check_meter_value(self):
         for wizard in self:
@@ -63,6 +81,18 @@ class FleetOneTransferUnitWizard(models.TransientModel):
     def action_confirm_transfer(self):
         self.ensure_one()
         self._check_tracker_operation_access()
+        self.check_access("write")
+        self.tracker_unit_id.check_access("read")
+        self.target_location_id.check_access("read")
+        self.env.cr.execute("SELECT pg_advisory_xact_lock(hashtext(%s), %s)",
+                            ("fleetone.tracker.unit.transfer", self.tracker_unit_id.id))
+        self.invalidate_recordset()
+        self.tracker_unit_id.invalidate_recordset()
+        if self.result_history_id:
+            return {"type": "ir.actions.act_window", "name": _("Tracker Unit"),
+                    "res_model": "fleetone.tracker.unit", "view_mode": "form", "res_id": self.tracker_unit_id.id}
+        if not self.env.su and self.company_id not in self.env.companies:
+            raise UserError(_("Transfer company is outside your allowed companies."))
 
         unit = self.tracker_unit_id
         target = self.target_location_id
@@ -147,6 +177,7 @@ class FleetOneTransferUnitWizard(models.TransientModel):
                 body=_("FleetOne Tracker transfer: %s.") % target.display_name
             )
 
+        self.with_context(_tracker_transfer_result_token=_TRANSFER_RESULT_TOKEN).write({"result_history_id": new_history.id})
         return {
             "type": "ir.actions.act_window",
             "name": _("Tracker Unit"),

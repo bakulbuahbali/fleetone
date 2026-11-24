@@ -131,17 +131,17 @@
         </header>
         <sheet>
           <div class="oe_button_box" name="button_box">
-            <button name="action_open_task" type="object" class="oe_stat_button" icon="fa-tasks" invisible="not task_id">
+            <button name="action_open_task" type="object" class="oe_stat_button" icon="fa-tasks" invisible="not task_id" title="Tasks">
               <div class="o_stat_info">
                 <span class="o_stat_text">Task</span>
               </div>
             </button>
-            <button name="action_open_audit" type="object" class="oe_stat_button" icon="fa-search" invisible="not audit_id">
+            <button name="action_open_audit" type="object" class="oe_stat_button" icon="fa-search" invisible="not audit_id" title="Search">
               <div class="o_stat_info">
                 <span class="o_stat_text">Audit</span>
               </div>
             </button>
-            <button name="action_open_events" type="object" class="oe_stat_button" icon="fa-history">
+            <button name="action_open_events" type="object" class="oe_stat_button" icon="fa-history" title="History">
               <field name="event_count" widget="statinfo" string="Events"/>
             </button>
           </div>
@@ -204,4 +204,3 @@
     <field name="search_view_id" ref="view_compliance_violation_search"/>
   </record>
 </odoo>
-

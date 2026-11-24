@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Revocable Mobile access/refresh session evidence."""
 
@@ -237,3 +238,4 @@ class FleetOneMobileSession(models.Model):
         if sessions:
             sessions.with_context(**internal_context()).write({"state": "expired"})
         return True
+

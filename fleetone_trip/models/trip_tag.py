@@ -1,3 +1,7 @@
+
+
+
+
 # -*- coding: utf-8 -*-
 """Trip classification tags."""
 
@@ -31,3 +35,7 @@ class FleetOneTripTag(models.Model):
             scope = [("company_id", "=", record.company_id.id)] if record.company_id else [("company_id", "=", False)]
             if self.search_count([("id", "!=", record.id), ("name", "=", record.name)] + scope):
                 raise ValidationError(_("Trip Tag name must be unique inside its company/shared scope."))
+
+
+
+

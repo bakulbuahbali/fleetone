@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -32,7 +31,7 @@ class FleetOneComponentWarranty(models.Model):
     name = fields.Char(
         string="Warranty Policy Name",
         required=True,
-        index=True,
+        index="trigram",
         tracking=True,
         translate=True,
         help="Nama policy garansi. Contoh: Standard 12 Months / 100,000 km.",
@@ -212,7 +211,7 @@ class FleetOneComponentWarranty(models.Model):
     )
 
     display_name_full = fields.Char(
-        string="Display Name",
+        string='Full Component Reference',
         compute="_compute_display_name_full",
         store=True,
         index=True,
@@ -358,4 +357,7 @@ class FleetOneComponentWarranty(models.Model):
             return False
         start = fields.Date.to_date(start_date)
         return start + relativedelta(months=self.warranty_months)
+
+
+
 

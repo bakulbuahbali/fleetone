@@ -1,4 +1,6 @@
 
+
+
 #!/usr/bin/env python3
 from __future__ import annotations
 
@@ -29,7 +31,7 @@ def literal(node):
         return None
 
 manifest = ast.literal_eval(read("__manifest__.py"))
-if manifest.get("version") != "19.0.2.0.0": fail("manifest version must be 19.0.2.0.0")
+if manifest.get("version") != "19.0.2.1.2": fail("manifest version must be 19.0.2.1.2")
 if not manifest.get("installable") or not manifest.get("application"): fail("manifest must be installable application")
 allowed = {
     "fleetone_base", "fleetone_security", "fleetone_vendor", "fleetone_cost", "fleetone_vehicle",
@@ -215,4 +217,3 @@ if ERRORS:
     print("\nERRORS:")
     for error in ERRORS: print("-", error)
     sys.exit(1)
-

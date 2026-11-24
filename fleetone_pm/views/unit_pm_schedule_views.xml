@@ -62,8 +62,8 @@
                 <field name="responsible_user_id" optional="hide"/>
                 <field name="state" widget="badge" optional="show"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
-                <button name="action_open_complete_wizard" type="object" string="Complete" icon="fa-check" invisible="state != 'active'" groups="fleetone_pm.group_fleetone_pm_user"/>
-                <button name="action_open_service_package" type="object" string="Package" icon="fa-tasks" invisible="state != 'active'"/>
+                <button name="action_open_complete_wizard" type="object" string="Complete" icon="fa-check" invisible="state != 'active'" groups="fleetone_pm.group_fleetone_pm_user" title="Complete"/>
+                <button name="action_open_service_package" type="object" string="Package" icon="fa-tasks" invisible="state != 'active'" title="Package"/>
             </list>
         </field>
     </record>
@@ -113,12 +113,12 @@
                 <sheet>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck"><div class="o_stat_info"><span class="o_stat_text">Unit</span></div></button>
-                        <button name="action_open_pm_group" type="object" class="oe_stat_button" icon="fa-object-group" invisible="not pm_group_id"><div class="o_stat_info"><span class="o_stat_text">PM Group</span></div></button>
-                        <button name="action_open_repair_code" type="object" class="oe_stat_button" icon="fa-wrench" invisible="not repair_code_id"><div class="o_stat_info"><span class="o_stat_text">Repair Code</span></div></button>
-                        <button name="action_open_completions" type="object" class="oe_stat_button" icon="fa-history"><field name="completion_count" widget="statinfo" string="Completions"/></button>
-                        <button name="action_open_meters" type="object" class="oe_stat_button" icon="fa-tachometer"><div class="o_stat_info"><span class="o_stat_text">Meters</span></div></button>
-                        <button name="action_open_fuel_history" type="object" class="oe_stat_button" icon="fa-tint" groups="fleetone_fuel.group_fleetone_fuel_viewer"><div class="o_stat_info"><span class="o_stat_text">Fuel Evidence</span></div></button>
+                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck" title="Vehicle"><div class="o_stat_info"><span class="o_stat_text">Unit</span></div></button>
+                        <button name="action_open_pm_group" type="object" class="oe_stat_button" icon="fa-object-group" invisible="not pm_group_id" title="Object group"><div class="o_stat_info"><span class="o_stat_text">PM Group</span></div></button>
+                        <button name="action_open_repair_code" type="object" class="oe_stat_button" icon="fa-wrench" invisible="not repair_code_id" title="Repair"><div class="o_stat_info"><span class="o_stat_text">Repair Code</span></div></button>
+                        <button name="action_open_completions" type="object" class="oe_stat_button" icon="fa-history" title="History"><field name="completion_count" widget="statinfo" string="Completions"/></button>
+                        <button name="action_open_meters" type="object" class="oe_stat_button" icon="fa-tachometer" title="Tachometer"><div class="o_stat_info"><span class="o_stat_text">Meters</span></div></button>
+                        <button name="action_open_fuel_history" type="object" class="oe_stat_button" icon="fa-tint" groups="fleetone_fuel.group_fleetone_fuel_viewer" title="Tint"><div class="o_stat_info"><span class="o_stat_text">Fuel Evidence</span></div></button>
                     </div>
                     <div class="oe_title"><label for="name"/><h1><field name="name" readonly="1"/></h1></div>
                     <group>
@@ -273,4 +273,3 @@
         <field name="context">{'search_default_active_schedule': 1}</field>
     </record>
 </odoo>
-

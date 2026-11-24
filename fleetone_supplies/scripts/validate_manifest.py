@@ -53,8 +53,8 @@ except Exception as exc:
 
 if manifest.get("name") != "FleetOne Supplies":
     fail("manifest name must be FleetOne Supplies")
-if manifest.get("version") != "19.0.2.0.0":
-    fail("manifest version must be 19.0.2.0.0")
+if manifest.get("version") != "19.0.2.0.1":
+    fail("manifest version must be 19.0.2.0.1")
 if manifest.get("license") != "LGPL-3":
     fail("manifest license must be LGPL-3")
 if not manifest.get("installable"):
@@ -503,4 +503,3 @@ report_lines.extend([f"- {item}" for item in ERRORS] or ["- None"])
 REPORT.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
 print("\n".join(report_lines))
 sys.exit(0 if not ERRORS else 1)
-

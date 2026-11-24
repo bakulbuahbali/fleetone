@@ -1,3 +1,47 @@
+# fleetone_component 19.0.3.0.2 — koreksi penomoran Event
+
+Baca `../PETUNJUK_PERBAIKAN_EVENT_ID.md`. Ganti dan upgrade kedua addon dari paket ini.
+Event numbering diperbaiki pada owner Component; Data Pack memeriksa koreksi sebelum pengisian.
+Tidak ada reset counter, penghapusan histori atau perubahan resep dataset.
+Source/regression tests dijalankan; runtime Odoo belum diuji.
+
+---
+
+## Dokumentasi versi sebelumnya
+
+# Component 19.0.3.0.1 — koreksi kegagalan registry
+
+Paket ini memperbaiki AssertionError `warranty_status` yang terbukti pada log
+`odoo(20261017-031319).log`. Aturan selection cleanup `set default` kini memiliki
+nilai default eksplisit `unknown`. Pilihan `review` dan evaluasi garansi tetap ada.
+
+Lihat `../PETUNJUK_PEMULIHAN_ID.md` untuk pemulihan server/upgrade CLI, dan
+`../VALIDATION_RESULT.txt` untuk pengujian yang benar-benar dijalankan.
+**Odoo runtime belum diuji dalam lingkungan pembuat paket.**
+
+---
+
+## Dokumentasi versi sebelumnya
+
+# FleetOne Component 19.0.3.0.0 — paket pengembangan komponen
+
+Panduan utama paket: `../FleetOne_Component_Workflow_Jobdesc_Manual_User_Guide_ID.md`.
+Baca `../README_INSTALL_ID.md` dan `../VALIDATION_RESULT.txt` sebelum upgrade.
+
+Versi ini menambah Type/Specification fleksibel, custody location, physical assembly
+bertingkat, ledger pemasangan, lifetime lintas kendaraan, service, component policy,
+dan analisis biaya/kinerja. Produk komponen tetap memakai Component Template lama.
+
+**Validasi:** source/static dan 10 pengujian fungsi aritmetika dijalankan.
+37 metode test database (28 lama + 9 tambahan) disertakan; belum dijalankan di Odoo.
+Tidak ada klaim bahwa instalasi atau seluruh transaksi Odoo sudah lulus.
+
+Data lama memerlukan Adopt Verified History dengan bukti. Tidak ada penyisipan data
+contoh otomatis. Stock move, RO, dan accounting tetap mempunyai pemilik masing-masing.
+
+---
+
+## Dokumentasi source sebelumnya (riwayat, bukan status validasi versi ini)
 
 # FleetOne Component — Odoo 19 Community
 
@@ -48,4 +92,7 @@ Primary Engine, Transmission, and Battery fields on `fleet.vehicle` are derived 
 The included `scripts/validate_manifest.py` proves source/static contracts only. It validates backup exclusion, dependency direction, Python/XML/CSV syntax, original contract preservation, Odoo 19 constraint migration, loaded XML-ID uniqueness, enterprise UI/search coverage, security boundaries, and test source.
 
 Windows Odoo fresh install, upgrade, registry/view compilation, access-right behavior, and business smoke scenarios remain a separate runtime gate and are not claimed by this package.
+
+
+
 

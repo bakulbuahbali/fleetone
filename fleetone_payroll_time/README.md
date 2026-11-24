@@ -1,3 +1,13 @@
+# Release Batch 04 — 19.0.2.3.0
+
+Produktivitas hanya menghitung employee labor dari job completed pada RO Closed. Jam Workshop ditampilkan terpisah dan tidak dijumlahkan kedua kali. Snapshot payroll Closed tetap beku.
+
+Baca `../README_BATCH04_ID.md`, `../GAP_MATRIX_BATCH04_ID.md` dan `../UAT_BATCH04_ID.md` untuk perubahan lintas addon, migrasi dan langkah upgrade. Static validation terbaru ada di `BATCH04_STATIC_VALIDATION.txt`. Tes runtime baru bertag `fleetone_batch04`; belum dieksekusi di lingkungan penyusun paket.
+
+Dokumentasi sumber sebelumnya di bawah dipertahankan sebagai riwayat. Bila berbeda, kontrak release Batch 04 di atas dan dokumen paket adalah acuan terbaru.
+
+---
+
 # FleetOne Payroll Time — Odoo 19 CE
 
 Enterprise payroll-time evidence and mechanic-productivity analysis for FleetOne addon #28.
@@ -26,3 +36,4 @@ The addon consumes predecessor-owned Driver, Repair, Workshop, Assignment, Trip,
 ## Runtime boundary
 
 Source-static validation and predecessor-contract validation are included, but only a real Odoo 19 database can prove install/upgrade/runtime success. See `docs/FLEETONE_PAYROLL_TIME_RUNTIME_TESTING.md`.
+

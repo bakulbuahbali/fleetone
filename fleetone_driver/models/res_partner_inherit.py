@@ -1,4 +1,5 @@
 
+
 # -*- coding: utf-8 -*-
 
 from odoo import _, api, fields, models
@@ -15,6 +16,9 @@ class ResPartner(models.Model):
         default=False,
         tracking=True,
     )
+    fleetone_driver_profile_ids = fields.One2many(
+        "fleetone.driver", "partner_id", string="FleetOne Driver Profiles", readonly=True,
+    )
     fleetone_driver_id = fields.Many2one(
         "fleetone.driver",
         string="Driver Record",
@@ -28,14 +32,16 @@ class ResPartner(models.Model):
         related="fleetone_driver_id.code",
         string="Driver Code",
         readonly=True,
+        depends=["is_fleetone_driver", "company_id", "fleetone_driver_profile_ids", "fleetone_driver_profile_ids.company_id", "fleetone_driver_profile_ids.code", "fleetone_driver_profile_ids.active"],
     )
     fleetone_driver_active = fields.Boolean(
         related="fleetone_driver_id.active",
         string="Driver Active",
         readonly=True,
+        depends=["is_fleetone_driver", "company_id", "fleetone_driver_profile_ids", "fleetone_driver_profile_ids.company_id", "fleetone_driver_profile_ids.code", "fleetone_driver_profile_ids.active"],
     )
 
-    @api.depends("is_fleetone_driver", "company_id")
+    @api.depends("is_fleetone_driver", "company_id", "fleetone_driver_profile_ids", "fleetone_driver_profile_ids.company_id", "fleetone_driver_profile_ids.code", "fleetone_driver_profile_ids.active")
     def _compute_fleetone_driver_id(self):
         Driver = self.env["fleetone.driver"]
         for partner in self:
@@ -136,4 +142,6 @@ class ResPartner(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+
+
 

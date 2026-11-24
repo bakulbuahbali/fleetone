@@ -13,7 +13,7 @@ from pathlib import Path
 from lxml import etree
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "19.0.2.0.0"
+VERSION = "19.0.2.0.1"
 ADDON = "fleetone_insurance"
 EXPECTED_SEARCH_MODELS = {
     "fleetone.insurance.policy",
@@ -335,4 +335,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

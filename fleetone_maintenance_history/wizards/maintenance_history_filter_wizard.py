@@ -31,7 +31,8 @@ class FleetOneMaintenanceHistoryFilterWizard(models.TransientModel):
         required=True,
     )
     repair_code_id = fields.Many2one("fleetone.pm.repair.code", string="Repair Code")
-    assembly_id = fields.Many2one("fleetone.component.category", string="Assembly / Component")
+    assembly_id = fields.Many2one("fleetone.component.category", string="Legacy Component Category")
+    assembly_code_id = fields.Many2one("fleetone.assembly.code", string="Assembly Code")
     cost_code_id = fields.Many2one("fleetone.cost.code", string="Cost Code")
     save_filter = fields.Boolean(string="Save for Reuse")
     filter_name = fields.Char(string="Saved Filter Name")
@@ -52,14 +53,14 @@ class FleetOneMaintenanceHistoryFilterWizard(models.TransientModel):
         raw = self.env["ir.config_parameter"].sudo().get_param("fleetone_maintenance_history.include_cancelled", "False")
         return "all" if str(raw).lower() in {"1", "true", "yes", "on"} else "not_cancelled"
 
-    @api.constrains("date_from", "date_to", "filter_type", "repair_code_id", "assembly_id", "cost_code_id", "save_filter", "filter_name")
+    @api.constrains("date_from", "date_to", "filter_type", "repair_code_id", "assembly_id", "assembly_code_id", "cost_code_id", "save_filter", "filter_name")
     def _check_filter(self):
         for record in self:
             if record.date_from and record.date_to and record.date_to < record.date_from:
                 raise ValidationError(_("Date To must be on or after Date From."))
             required = {
                 "repair_code": record.repair_code_id,
-                "assembly": record.assembly_id,
+                "assembly": record.assembly_code_id or record.assembly_id,
                 "cost_code": record.cost_code_id,
             }.get(record.filter_type)
             if record.filter_type != "none" and not required:
@@ -87,7 +88,10 @@ class FleetOneMaintenanceHistoryFilterWizard(models.TransientModel):
         if self.filter_type == "repair_code":
             domain.append(("repair_code_ids", "in", [self.repair_code_id.id]))
         elif self.filter_type == "assembly":
-            domain.append(("assembly_ids", "in", [self.assembly_id.id]))
+            if self.assembly_code_id:
+                domain.append(("assembly_ids", "in", [self.assembly_code_id.id]))
+            else:
+                domain.append(("legacy_component_category_ids", "in", [self.assembly_id.id]))
         elif self.filter_type == "cost_code":
             domain.append(("cost_code_ids", "in", [self.cost_code_id.id]))
         return domain
@@ -107,6 +111,7 @@ class FleetOneMaintenanceHistoryFilterWizard(models.TransientModel):
                 "filter_type": self.filter_type,
                 "repair_code_id": self.repair_code_id.id or False,
                 "assembly_id": self.assembly_id.id or False,
+                "assembly_code_id": self.assembly_code_id.id or False,
                 "cost_code_id": self.cost_code_id.id or False,
             })
         action = self.env.ref("fleetone_maintenance_history.action_maintenance_history").read()[0]

@@ -73,4 +73,3 @@ class TestFleetOneInventoryTransferSecurityUI(TransactionCase):
     def test_10_stock_picking_bridge_view_exists(self):
         view = self.env.ref("fleetone_transfer.view_stock_picking_form_fleetone_inventory_transfer")
         self.assertEqual(view.inherit_id, self.env.ref("stock.view_picking_form"))
-

@@ -37,4 +37,3 @@ class FleetVehicle(models.Model):
             "view_mode": "list,form,kanban",
             "domain": [("vehicle_id", "=", self.id)],
         }
-

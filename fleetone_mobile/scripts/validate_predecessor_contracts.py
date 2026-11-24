@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 from __future__ import annotations
 
@@ -177,3 +178,4 @@ if __name__ == "__main__":
     except Fail as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         sys.exit(1)
+

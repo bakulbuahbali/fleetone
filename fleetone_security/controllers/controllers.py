@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """FleetOne Security intentionally exposes no public HTTP controller routes.
 

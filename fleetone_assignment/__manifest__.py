@@ -1,9 +1,10 @@
+
 # -*- coding: utf-8 -*-
 {
     "name": "FleetOne Assignment",
     "summary": "Enterprise Unit–Driver assignment planning, control, history, SLA, and handover for FleetOne.",
     "description": "file:README.md",
-    "version": "19.0.2.0.2",
+    "version": "19.0.2.1.0",
     "category": "Operations/Fleet",
     "author": "FleetOne",
     "license": "LGPL-3",

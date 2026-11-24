@@ -16,7 +16,7 @@
                 <field name="changed_by_id"/>
                 <field name="reason"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
-                <button name="action_open_driver" type="object" string="Driver" icon="fa-user"/>
+                <button name="action_open_driver" type="object" string="Driver" icon="fa-user" title="Driver"/>
             </list>
         </field>
     </record>
@@ -83,4 +83,6 @@
         <field name="search_view_id" ref="view_fleetone_driver_status_history_search"/>
     </record>
 </odoo>
+
+
 

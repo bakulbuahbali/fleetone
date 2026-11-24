@@ -1,4 +1,3 @@
-
 # FleetOne Vendor — Enterprise Completeness Matrix
 
 | Dimension | Source status | Evidence | Runtime status |

@@ -182,8 +182,8 @@ def main():
                 )
 
     # Canonical navigation contract, with legacy filename fallback.
-    nav = ROOT / "fleetone_base" / "views" / "fleetone_navigation_contract.xml"
-    legacy = ROOT / "fleetone_base" / "views" / "fleetone_menus.xml"
+    nav = ROOT / "fleetone_base" / "views" / "fleetone_menus.xml"
+    legacy = nav
     if nav.exists():
         text = nav.read_text(encoding="utf-8-sig")
         expected = {
@@ -213,7 +213,7 @@ def main():
                 text = p.read_text(encoding="utf-8-sig")
             except UnicodeDecodeError:
                 continue
-            if re.search(r"<field\s+name=["']groups_id["']", text):
+            if re.search(r'<field\s+name=["\']groups_id["\']', text):
                 errors.append(f"Odoo 19 forbidden ir.ui.menu field groups_id: {p}")
             if re.search(r"<menuitem\b[^>]*\bgroups_id\s*=", text):
                 errors.append(f"Odoo 19 forbidden menu attribute groups_id: {p}")

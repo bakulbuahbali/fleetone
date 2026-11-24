@@ -15,13 +15,13 @@
           <group string="Operation">
             <field name="operation"/>
             <field name="event_date"/>
-            <field name="target_vehicle_id" invisible="operation == 'dismount'" required="operation != 'dismount'"/>
+            <field name="target_vehicle_id" invisible="operation in ('dismount','relocate')" required="operation not in ('dismount','relocate')"/>
             <field name="target_location_id"/>
             <field name="swap_tire_id" invisible="operation != 'rotate'" readonly="1"/>
           </group>
         </group>
         <div class="alert alert-info" role="alert" invisible="operation != 'rotate'">If the target position is occupied, FleetOne will swap both mounted Tires atomically and preserve mileage evidence for both positions.</div>
-        <div class="alert alert-warning" role="alert" invisible="operation != 'dismount'">Dismount requires a Tire Location marked as Spare / Inventory and Not Mounted.</div>
+        <div class="alert alert-warning" role="alert" invisible="operation not in ('dismount','relocate')">Dismount requires a Tire Location marked as Spare / Inventory and Not Mounted.</div>
         <group>
           <field name="note" placeholder="Movement reason / handover note..."/>
         </group>

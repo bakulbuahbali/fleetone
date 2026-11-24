@@ -52,9 +52,9 @@
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_unarchive" type="object" class="oe_stat_button" icon="fa-archive"
-                                invisible="active"><div class="o_stat_info"><span class="o_stat_text">Restore</span></div></button>
+                                invisible="active" title="Archive"><div class="o_stat_info"><span class="o_stat_text">Restore</span></div></button>
                         <button name="action_archive" type="object" class="oe_stat_button" icon="fa-archive"
-                                invisible="not active"><div class="o_stat_info"><span class="o_stat_text">Archive</span></div></button>
+                                invisible="not active" title="Archive"><div class="o_stat_info"><span class="o_stat_text">Archive</span></div></button>
                     </div>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-secondary" invisible="active"/>
                     <div class="oe_title"><h1><field name="code"/> <field name="name"/></h1></div>

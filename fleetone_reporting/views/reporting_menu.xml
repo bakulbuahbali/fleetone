@@ -21,3 +21,4 @@
   <menuitem id="menu_fleetone_reporting_schedule_new" name="Create Schedule" parent="menu_fleetone_reporting_governance" action="action_reporting_schedule_wizard" sequence="30"/>
 </odoo>
 
+

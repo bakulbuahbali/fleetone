@@ -121,4 +121,3 @@ class TestFleetOnePurchaseSecurityUI(TransactionCase):
         action = self.env.ref("fleetone_purchase.action_fleetone_purchase_order")
         self.assertEqual(action.res_model, "purchase.order")
         self.assertIn("list", action.view_mode)
-

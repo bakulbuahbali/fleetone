@@ -18,3 +18,4 @@
     <menuitem id="menu_fleetone_fluid_settings" name="Settings" parent="menu_fleetone_fluid_configuration" action="fleetone_base.action_fleetone_settings" sequence="90"/>
 </odoo>
 
+

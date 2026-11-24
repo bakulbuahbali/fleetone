@@ -1,0 +1,13 @@
+test_approve_returns_refresh (__main__.ControlFlowTests.test_approve_returns_refresh) ... ok
+test_critical_stays_blocked (__main__.ControlFlowTests.test_critical_stays_blocked) ... ok
+test_draft_approval_rejected (__main__.ControlFlowTests.test_draft_approval_rejected) ... ok
+test_high_risk_nonadmin_rejected (__main__.ControlFlowTests.test_high_risk_nonadmin_rejected) ... ok
+test_preview_stays_blocked_before_approval (__main__.ControlFlowTests.test_preview_stays_blocked_before_approval) ... ok
+test_preview_visibility_in_form_and_list (__main__.ControlFlowTests.test_preview_visibility_in_form_and_list) ... ok
+test_preview_wizard_after_approval (__main__.ControlFlowTests.test_preview_wizard_after_approval) ... ok
+test_validate_returns_refresh (__main__.ControlFlowTests.test_validate_returns_refresh) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

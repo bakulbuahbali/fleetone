@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data noupdate="1">
+  <record id="query_command_center" model="queryone.query">
+    <field name="name">AD02 — Siapkan Fleet Command Center untuk Screenshot</field>
+    <field name="code">FO-ADS-02-COMMAND-CENTER</field>
+    <field name="sequence">200</field>
+    <field name="execution_mode">handler</field>
+    <field name="operation_type">handler</field>
+    <field name="handler_code">fleetone.ads.command_center</field>
+    <field name="visibility">system</field>
+    <field name="company_id" eval="False"/>
+    <field name="max_rows">500</field>
+    <field name="timeout_ms">120000</field>
+    <field name="require_confirmation" eval="True"/>
+    <field name="description">Data DEMO FO_AD_02: 8 Unit, 4 Driver, 1 Mekanik, 3 Repair Orders + labor dan histori, 2 PM, FleetOne Alert Events tanpa notifikasi, 3 Report Runs, refresh 2 workspaces. Bukan dataset 125 reminder; tidak mengubah KLIEN01. Preview hanya preflight. Tidak untuk produksi. Biaya mengikuti currency company aktif.</field>
+  </record>
+  <record id="parameter_batch" model="queryone.query.parameter">
+    <field name="query_id" ref="query_command_center"/>
+    <field name="name">batch</field><field name="label">Batch Screenshot</field>
+    <field name="data_type">string</field><field name="default_value">AD02_20261124</field>
+    <field name="required" eval="True"/>
+  </record>
+  <record id="parameter_confirm_demo" model="queryone.query.parameter">
+    <field name="query_id" ref="query_command_center"/>
+    <field name="name">confirm_demo</field><field name="label">Ketik DEMO — Database Presentasi</field>
+    <field name="data_type">string</field><field name="required" eval="True"/>
+  </record>
+</data></odoo>

@@ -16,7 +16,7 @@
                 <field name="expiry_date"/>
                 <field name="type_name" optional="show"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
-                <button name="action_open_source" type="object" string="Open Source" icon="fa-external-link"/>
+                <button name="action_open_source" type="object" string="Open Source" icon="fa-external-link" title="Open Source"/>
             </list>
         </field>
     </record>
@@ -60,13 +60,13 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_employee" type="object" class="oe_stat_button" icon="fa-user">
+                        <button name="action_open_employee" type="object" class="oe_stat_button" icon="fa-user" title="Employee">
                             <span class="o_stat_text">Employee</span>
                         </button>
-                        <button name="action_open_attachments" type="object" class="oe_stat_button" icon="fa-paperclip">
+                        <button name="action_open_attachments" type="object" class="oe_stat_button" icon="fa-paperclip" title="Paperclip">
                             <field name="attachment_count" widget="statinfo" string="Files"/>
                         </button>
-                        <button name="action_open_activities" type="object" class="oe_stat_button" icon="fa-clock-o">
+                        <button name="action_open_activities" type="object" class="oe_stat_button" icon="fa-clock-o" title="Clock o">
                             <field name="activity_count" widget="statinfo" string="Activities"/>
                         </button>
                     </div>

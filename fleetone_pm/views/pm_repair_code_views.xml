@@ -8,6 +8,7 @@
                 <field name="code"/>
                 <field name="name"/>
                 <field name="cost_code_id"/>
+                <field name="assembly_code_id"/>
                 <field name="component_category_id"/>
                 <field name="criticality"/>
                 <field name="company_id" groups="base.group_multi_company"/>
@@ -19,6 +20,7 @@
                 <group>
                     <filter name="group_criticality" string="Criticality" context="{'group_by': 'criticality'}"/>
                     <filter name="group_cost" string="Cost Code" context="{'group_by': 'cost_code_id'}"/>
+                    <filter name="group_assembly" string="Assembly Code" context="{'group_by': 'assembly_code_id'}"/>
                     <filter name="group_component" string="Component Category" context="{'group_by': 'component_category_id'}"/>
                     <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
                 </group>
@@ -36,6 +38,7 @@
                 <field name="name"/>
                 <field name="criticality" widget="badge"/>
                 <field name="cost_code_id" optional="show"/>
+                <field name="assembly_code_id" optional="show"/>
                 <field name="component_category_id" optional="hide"/>
                 <field name="estimated_hours" optional="show"/>
                 <field name="requires_meter_capture" optional="hide"/>
@@ -54,10 +57,10 @@
                 <sheet>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_template_lines" type="object" class="oe_stat_button" icon="fa-sitemap">
+                        <button name="action_open_template_lines" type="object" class="oe_stat_button" icon="fa-sitemap" title="Sitemap">
                             <field name="template_line_count" widget="statinfo" string="Templates"/>
                         </button>
-                        <button name="action_open_unit_schedules" type="object" class="oe_stat_button" icon="fa-calendar-check-o">
+                        <button name="action_open_unit_schedules" type="object" class="oe_stat_button" icon="fa-calendar-check-o" title="Calendar check o">
                             <field name="unit_schedule_count" widget="statinfo" string="Unit Schedules"/>
                         </button>
                     </div>
@@ -77,6 +80,7 @@
                         </group>
                         <group string="Classification">
                             <field name="cost_code_id"/>
+                            <field name="assembly_code_id"/>
                             <field name="component_category_id"/>
                             <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
                         </group>
@@ -98,4 +102,3 @@
         <field name="search_view_id" ref="view_fleetone_pm_repair_code_search"/>
     </record>
 </odoo>
-

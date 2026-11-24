@@ -1,3 +1,17 @@
+## 19.0.2.1.0 — 2026-10-13
+
+Batch correction menggunakan export 20261012-224018. Detail perubahan ada dalam README_BATCH_ID.md pada root paket.
+
+## 19.0.2.0.2 — 2026-10-12 — Runtime Cleanliness R2
+
+Effective label and unsupported tracking parameter corrections. R1 business changes preserved. Source checks strengthened to include False-valued parameters and related metadata. Target Windows runtime/UI validation pending.
+
+## 19.0.2.0.1 — 2026-10-12 — Runtime Cleanliness R1
+
+explicit model preservation validation; explicit multi-inherit model name; release validation metadata; release version; view accessibility/xpath.
+
+Consolidated source correction. Database, browser UI and business UAT acceptance remain pending on the target Windows instance. See the suite README_UPGRADE_ID.md and VALIDATION_REPORT_ID.md.
+
 
 # Changelog
 

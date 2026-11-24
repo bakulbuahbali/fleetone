@@ -1,0 +1,17 @@
+<templates xml:space="preserve">
+<t t-name="fleetone_dashboard.InspectionDashboard">
+  <div class="o_action p-4 overflow-auto"><h2>Digital Inspections</h2>
+    <p>Company aktif mengikuti pilihan company Odoo. Tanggal fakta menggunakan UTC. Kelengkapan dihitung dari kewajiban, bukan jumlah formulir.</p>
+    <div class="d-flex gap-2 mb-3"><label>Dari<input type="date" class="form-control" t-model="state.from"/></label><label>Sampai<input type="date" class="form-control" t-model="state.to"/></label>
+      <button class="btn btn-primary" t-on-click="refresh" t-att-disabled="state.busy">Refresh</button><button class="btn btn-secondary" t-on-click="openFacts">Buka Analisis</button></div>
+    <p t-if="state.error" class="alert alert-danger" t-esc="state.error"/>
+    <div class="row g-3">
+      <t t-foreach="[['inspected','Inspeksi Diposting'],['failed','Inspeksi Gagal'],['expected','Kewajiban'],['pending','Belum Diperiksa'],['overdue','Terlambat'],['critical_open','Temuan Kritis Terbuka'],['finding_open','Semua Temuan Terbuka']]" t-as="item" t-key="item[0]">
+        <div class="col-sm-6 col-lg-3"><div class="card p-3"><h5 t-esc="item[1]"/><strong class="fs-2" t-esc="state.values[item[0]] || 0"/></div></div>
+      </t>
+      <div class="col-sm-6 col-lg-3"><div class="card p-3"><h5>Kelengkapan Kewajiban</h5><strong class="fs-2" t-esc="state.values.completion_percent === null || state.values.completion_percent === undefined ? 'N/A' : state.values.completion_percent + '%'"/></div></div>
+    </div><p class="mt-3">Inspeksi selesai dapat berstatus gagal. Temuan kritis baru berhenti menahan keberangkatan setelah diverifikasi atau dinyatakan tidak memerlukan perbaikan oleh manager dengan alasan.</p>
+  </div>
+</t>
+</templates>
+

@@ -12,6 +12,9 @@
                 <field name="category_id" optional="show"/>
                 <field name="manufacturer_part_number" optional="show"/>
                 <field name="preferred_vendor_id" optional="show"/>
+                <field name="warranty_days" optional="hide"/>
+                <field name="warranty_distance" optional="hide"/>
+                <field name="warranty_hours" optional="hide"/>
                 <field name="quantity_on_hand" optional="show"/>
                 <field name="low_stock_location_count" string="Low Locations" optional="show"/>
                 <field name="inventory_location_count" string="Locations" optional="show"/>
@@ -37,6 +40,7 @@
                 <filter name="filter_blocked" string="Blocked" domain="[('state','=','blocked')]"/>
                 <filter name="filter_obsolete" string="Obsolete" domain="[('state','=','obsolete')]"/>
                 <filter name="filter_low_stock" string="Has Low Stock" domain="[('inventory_master_ids.is_low_stock','=',True)]"/>
+                <filter name="filter_warranty" string="Has Warranty" domain="['|','|',('warranty_days','&gt;',0),('warranty_distance','&gt;',0),('warranty_hours','&gt;',0)]"/>
                 <group>
                     <filter name="group_state" string="Lifecycle" context="{'group_by':'state'}"/>
                     <filter name="group_category" string="Product Category" context="{'group_by':'category_id'}"/>
@@ -60,11 +64,11 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_product" type="object" class="oe_stat_button" icon="fa-cube"><div class="o_stat_info"><span class="o_stat_text">Odoo Product</span></div></button>
-                        <button name="action_view_inventory_locations" type="object" class="oe_stat_button" icon="fa-map-marker"><field name="inventory_location_count" widget="statinfo" string="Locations"/></button>
-                        <button name="action_view_quants" type="object" class="oe_stat_button" icon="fa-cubes"><field name="quantity_on_hand" widget="statinfo" string="On Hand"/></button>
-                        <button name="action_view_stock_moves" type="object" class="oe_stat_button" icon="fa-exchange"><div class="o_stat_info"><span class="o_stat_text">Moves</span></div></button>
-                        <button name="action_view_transactions" type="object" class="oe_stat_button" icon="fa-history"><field name="transaction_count" widget="statinfo" string="History"/></button>
+                        <button name="action_view_product" type="object" class="oe_stat_button" icon="fa-cube" title="Cube"><div class="o_stat_info"><span class="o_stat_text">Odoo Product</span></div></button>
+                        <button name="action_view_inventory_locations" type="object" class="oe_stat_button" icon="fa-map-marker" title="Location"><field name="inventory_location_count" widget="statinfo" string="Locations"/></button>
+                        <button name="action_view_quants" type="object" class="oe_stat_button" icon="fa-cubes" title="Cubes"><field name="quantity_on_hand" widget="statinfo" string="On Hand"/></button>
+                        <button name="action_view_stock_moves" type="object" class="oe_stat_button" icon="fa-exchange" title="Exchange"><div class="o_stat_info"><span class="o_stat_text">Moves</span></div></button>
+                        <button name="action_view_transactions" type="object" class="oe_stat_button" icon="fa-history" title="History"><field name="transaction_count" widget="statinfo" string="History"/></button>
                     </div>
                     <div class="oe_title">
                         <label for="code"/>
@@ -90,6 +94,17 @@
                         <page string="Suppliers">
                             <group><field name="preferred_vendor_id"/></group>
                             <field name="vendor_ids" widget="many2many_tags"/>
+                        </page>
+                        <page string="Warranty">
+                            <group>
+                                <group string="Coverage Limits">
+                                    <field name="warranty_days"/>
+                                    <field name="warranty_distance"/>
+                                    <field name="warranty_hours"/>
+                                </group>
+                                <group string="Guidance"><field name="warranty_note"/></group>
+                            </group>
+                            <div class="alert alert-info" role="alert">Repair uses these limits to warn when the same Part is replaced while prior coverage may still be active.</div>
                         </page>
                         <page string="Inventory Locations">
                             <field name="inventory_master_ids" readonly="1">

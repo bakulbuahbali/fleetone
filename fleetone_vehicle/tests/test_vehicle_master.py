@@ -1,8 +1,11 @@
 
+
+
+
 # -*- coding: utf-8 -*-
 
 from odoo.tests.common import TransactionCase
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 
 class TestFleetOneVehicleMaster(TransactionCase):
@@ -22,6 +25,19 @@ class TestFleetOneVehicleMaster(TransactionCase):
         vals = {"model_id": self.vehicle_model.id}
         vals.update(extra)
         return self.Vehicle.with_context(fleetone_vehicle_master_action=True).create(vals)
+
+    def _onboard(self, vehicle):
+        stage = self.env.ref('fleet.fleet_vehicle_state_registered')
+        self.env['fleetone.vehicle.governance.wizard'].create({
+            'vehicle_id': vehicle.id, 'operation': 'stage', 'target_state_id': stage.id,
+            'correction': True, 'reason': 'Existing vehicle onboarding', 'reference': 'TEST-ONBOARD',
+        }).action_confirm()
+
+    def _lifecycle(self, vehicle, target):
+        self.env['fleetone.vehicle.governance.wizard'].create({
+            'vehicle_id': vehicle.id, 'operation': 'lifecycle', 'target_lifecycle': target,
+            'reason': 'Lifecycle test', 'confirmed': True,
+        }).action_confirm()
 
     def test_01_vehicle_uses_native_fleet_vehicle_master(self):
         self.assertEqual(self.Vehicle._name, "fleet.vehicle")
@@ -50,13 +66,14 @@ class TestFleetOneVehicleMaster(TransactionCase):
 
     def test_06_lifecycle_transition_updates_state(self):
         vehicle = self._new_vehicle(fleetone_unit_id="UNIT-005")
-        vehicle.action_fleetone_put_in_service()
+        self._onboard(vehicle)
+        self._lifecycle(vehicle, 'active')
         self.assertEqual(vehicle.fleetone_vehicle_lifecycle_state, "active")
         self.assertTrue(vehicle.fleetone_in_service_date)
 
     def test_07_direct_lifecycle_write_is_blocked(self):
         vehicle = self._new_vehicle(fleetone_unit_id="UNIT-006")
-        with self.assertRaises(UserError):
+        with self.assertRaises(AccessError):
             vehicle.write({"fleetone_vehicle_lifecycle_state": "retired"})
 
     def test_08_copy_clears_unit_identity(self):
@@ -97,8 +114,9 @@ class TestFleetOneVehicleMaster(TransactionCase):
         vehicle = self._new_vehicle(
             fleetone_unit_id="UNIT-010", fleetone_vehicle_condition_id=condition.id
         )
+        self._onboard(vehicle)
         with self.assertRaises(ValidationError):
-            vehicle.action_fleetone_put_in_service()
+            self._lifecycle(vehicle, 'active')
     def test_24_managed_unit_cannot_be_deleted(self):
         vehicle = self._new_vehicle(fleetone_unit_id="UNIT-012")
         with self.assertRaises(UserError):
@@ -114,7 +132,9 @@ class TestFleetOneVehicleMaster(TransactionCase):
         vehicle = self._new_vehicle(fleetone_unit_id="UNIT-013")
         with self.assertRaises(ValidationError):
             vehicle.write({"active": False})
-        vehicle.action_fleetone_retire()
+        self._onboard(vehicle)
+        self._lifecycle(vehicle, 'active')
+        self._lifecycle(vehicle, 'retired')
         vehicle.write({"active": False})
         self.assertFalse(vehicle.active)
 
@@ -123,5 +143,9 @@ class TestFleetOneVehicleMaster(TransactionCase):
         other_company = self.env["res.company"].create({"name": "FleetOne Vehicle Other Company"})
         with self.assertRaises(UserError):
             vehicle.write({"company_id": other_company.id})
+
+
+
+
 
 

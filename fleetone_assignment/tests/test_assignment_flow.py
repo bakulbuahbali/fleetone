@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Prepared runtime tests for FleetOne Assignment.
 

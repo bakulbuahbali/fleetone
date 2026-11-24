@@ -117,13 +117,13 @@
         </header>
         <sheet>
           <div class="oe_button_box" name="button_box">
-            <button name="action_open_violations" type="object" class="oe_stat_button" icon="fa-exclamation-triangle">
+            <button name="action_open_violations" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" title="Exclamation triangle">
               <field name="violation_count" widget="statinfo" string="Findings"/>
             </button>
-            <button name="action_open_certificates" type="object" class="oe_stat_button" icon="fa-certificate">
+            <button name="action_open_certificates" type="object" class="oe_stat_button" icon="fa-certificate" title="Certificate">
               <field name="certification_count" widget="statinfo" string="Certificates"/>
             </button>
-            <button name="action_open_target" type="object" class="oe_stat_button" icon="fa-crosshairs" invisible="scope in ('company','mixed')">
+            <button name="action_open_target" type="object" class="oe_stat_button" icon="fa-crosshairs" invisible="scope in ('company','mixed')" title="Crosshairs">
               <div class="o_stat_info">
                 <span class="o_stat_text">Target</span>
               </div>
@@ -162,8 +162,8 @@
             </group>
           </group>
           <div class="d-flex gap-2 my-2">
-            <button name="action_prepare_lines" type="object" string="Build Checklist from Open Tasks" class="btn btn-secondary" icon="fa-list" invisible="state not in ('draft','planned') or line_ids" groups="fleetone_compliance.group_fleetone_compliance_auditor"/>
-            <button name="action_print_audit" type="object" string="Print Audit" class="btn btn-secondary" icon="fa-print"/>
+            <button name="action_prepare_lines" type="object" string="Build Checklist from Open Tasks" class="btn btn-secondary" icon="fa-list" invisible="state not in ('draft','planned') or line_ids" groups="fleetone_compliance.group_fleetone_compliance_auditor" title="Build Checklist from Open Tasks"/>
+            <button name="action_print_audit" type="object" string="Print Audit" class="btn btn-secondary" icon="fa-print" title="Print Audit"/>
           </div>
           <notebook>
             <page string="Audit Checklist">
@@ -215,4 +215,3 @@
     <field name="search_view_id" ref="view_compliance_audit_search"/>
   </record>
 </odoo>
-

@@ -1,5 +1,3 @@
-
-
 from odoo.tests.common import TransactionCase
 
 
@@ -54,5 +52,3 @@ class TestFleetOneDemoSecurity(TransactionCase):
         settings.set_values()
         self.assertTrue(self.env["fleetone.demo.safety"].generation_enabled())
         self.assertFalse(self.env["fleetone.demo.safety"].destructive_enabled())
-
-

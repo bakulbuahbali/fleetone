@@ -34,4 +34,3 @@ class FleetoneTrackerUnit(models.Model):
         self.ensure_one(); require_compliance_viewer(self.env)
         if not self.vehicle_id:return False
         return self.vehicle_id.action_open_fleetone_compliance_tasks()
-

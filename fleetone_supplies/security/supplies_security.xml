@@ -38,4 +38,3 @@
         <field name="comment">Manage Supplies configuration and controlled cancellation/reset before physical stock posting.</field>
     </record>
 </odoo>
-

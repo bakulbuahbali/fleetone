@@ -222,3 +222,4 @@ class FleetoneDashboardTile(models.Model):
     def action_view_snapshots(self):
         self.ensure_one(); require_viewer(self.env)
         return source_action("fleetone.dashboard.metric.snapshot",[("tile_id","=",self.id)],_("Tile Snapshots"),"list,graph,pivot,form")
+

@@ -46,4 +46,3 @@ The original active ACL file contains external ID `access_fleetone_pm_fleetone_p
 ## Scaffold disposition
 
 Commented tutorial controllers, tutorial `name/value` model, public templates, generic demo data and generic tutorial views are `REJECT_WITH_REASON`: they implement no PM business capability and would add unnecessary public/UI surface. Valid PM intent from the active manifest/design document is implemented in the named production files above.
-

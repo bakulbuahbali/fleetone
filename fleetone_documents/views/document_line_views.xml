@@ -21,7 +21,7 @@
                 <field name="is_current"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
                 <button name="action_open_attachment" type="object" string="Open" icon="fa-external-link"
-                        invisible="not attachment_id"/>
+                        invisible="not attachment_id" title="Open"/>
             </list>
         </field>
     </record>
@@ -111,7 +111,7 @@
                     <field name="note"/>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_open_attachment" type="object" class="oe_stat_button"
-                                icon="fa-paperclip" invisible="not attachment_id">
+                                icon="fa-paperclip" invisible="not attachment_id" title="Paperclip">
                             <span class="o_stat_text">Open File</span>
                         </button>
                     </div>

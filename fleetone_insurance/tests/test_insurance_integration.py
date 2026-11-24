@@ -50,4 +50,3 @@ class TestInsuranceIntegration(InsuranceCase):
         }
         for model in expected:
             self.assertIn(model, self.env)
-

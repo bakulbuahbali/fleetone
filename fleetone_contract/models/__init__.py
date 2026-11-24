@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 
 from . import common
@@ -19,3 +20,5 @@ from . import tool_kit_inherit
 from . import tool_assignment_inherit
 from . import purchase_order_inherit
 
+
+from . import vehicle_sold_guard

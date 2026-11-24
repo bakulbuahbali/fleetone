@@ -9,3 +9,4 @@ The original design intent for KPI snapshots/trends, Unit/maintenance/fuel/inven
 
 No predecessor file is modified. All integration is forward dependency, normal Odoo inheritance, or bounded read-only adapter consumption. The corrected manifest depends only on Odoo core and FleetOne #1–#35; #37–#40 and Core247 remain forbidden.
 
+

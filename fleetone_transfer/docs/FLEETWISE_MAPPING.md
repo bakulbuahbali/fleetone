@@ -17,4 +17,3 @@ FleetWise Documentation Version 6 pages 96–98 defines the transfer behavior im
 | Posted transfer cannot be changed / Closed | `state='posted'`; protected workflow + line immutability + immutable inventory ledger |
 
 The source location's operational average cost is not reduced by moving quantity. The destination WAC is updated. Odoo stock valuation/accounting remains authoritative for financial valuation.
-

@@ -1,4 +1,3 @@
-
 # FleetOne Fluid — Baseline Reconciliation
 
 ## Active-source rule
@@ -25,5 +24,6 @@ Completed #12 Meter explicitly reserves `source='fluid'` and a public owner serv
 ## Odoo 19 UoM adaptation
 
 The active scaffold predated Odoo 19 UoM internals. The corrected Fluid Type compatibility check uses the Odoo 19 common-reference hierarchy (`_has_common_reference`) rather than the removed legacy `uom.uom.category_id` surface. Volume master data continues to use Odoo's canonical Litre UoM.
+
 
 

@@ -10,16 +10,16 @@
             </xpath>
             <xpath expr="//sheet" position="inside">
                 <div class="oe_button_box" name="pm_button_box">
-                    <button name="action_open_template_lines" type="object" class="oe_stat_button" icon="fa-sitemap" groups="fleetone_pm.group_fleetone_pm_viewer">
+                    <button name="action_open_template_lines" type="object" class="oe_stat_button" icon="fa-sitemap" groups="fleetone_pm.group_fleetone_pm_viewer" title="Sitemap">
                         <field name="template_line_count" widget="statinfo" string="Template Items"/>
                     </button>
-                    <button name="action_open_assigned_units" type="object" class="oe_stat_button" icon="fa-truck" groups="fleetone_pm.group_fleetone_pm_viewer">
+                    <button name="action_open_assigned_units" type="object" class="oe_stat_button" icon="fa-truck" groups="fleetone_pm.group_fleetone_pm_viewer" title="Vehicle">
                         <field name="assigned_unit_count" widget="statinfo" string="Units"/>
                     </button>
-                    <button name="action_open_unit_schedules" type="object" class="oe_stat_button" icon="fa-calendar" groups="fleetone_pm.group_fleetone_pm_viewer">
+                    <button name="action_open_unit_schedules" type="object" class="oe_stat_button" icon="fa-calendar" groups="fleetone_pm.group_fleetone_pm_viewer" title="Schedule">
                         <field name="unit_schedule_count" widget="statinfo" string="Schedules"/>
                     </button>
-                    <button name="action_open_due_schedules" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" groups="fleetone_pm.group_fleetone_pm_viewer">
+                    <button name="action_open_due_schedules" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" groups="fleetone_pm.group_fleetone_pm_viewer" title="Exclamation triangle">
                         <field name="due_schedule_count" widget="statinfo" string="Due PM"/>
                     </button>
                 </div>
@@ -91,4 +91,3 @@
         </field>
     </record>
 </odoo>
-

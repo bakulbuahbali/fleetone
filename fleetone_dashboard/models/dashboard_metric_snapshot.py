@@ -59,3 +59,4 @@ class FleetoneDashboardMetricSnapshot(models.Model):
     def action_open_refresh_run(self):
         self.ensure_one(); require_viewer(self.env)
         return {"type":"ir.actions.act_window","name":self.refresh_run_id.display_name,"res_model":"fleetone.dashboard.refresh.run","res_id":self.refresh_run_id.id,"view_mode":"form","target":"current"}
+

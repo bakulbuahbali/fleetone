@@ -7,10 +7,10 @@
     <field name="priority" eval="330"/>
     <field name="arch" type="xml">
       <xpath expr="//div[@name='button_box']" position="inside">
-        <button name="action_open_fleetone_insurance_policies" type="object" class="oe_stat_button" icon="fa-shield" groups="fleetone_insurance.group_fleetone_insurance_viewer"><field name="fleetone_insurance_policy_count" widget="statinfo" string="Policies"/></button>
-        <button name="action_open_fleetone_primary_insurance_policy" type="object" class="oe_stat_button" icon="fa-check-circle" invisible="not fleetone_primary_insurance_policy_id" groups="fleetone_insurance.group_fleetone_insurance_viewer"><div class="o_stat_info"><span class="o_stat_text">Primary Policy</span></div></button>
-        <button name="action_open_fleetone_insurance_claims" type="object" class="oe_stat_button" icon="fa-clipboard" groups="fleetone_insurance.group_fleetone_insurance_viewer"><field name="fleetone_insurance_claim_count" widget="statinfo" string="Claims"/></button>
-        <button name="action_register_fleetone_insurance_claim" type="object" class="oe_stat_button" icon="fa-plus-circle" invisible="not fleetone_primary_insurance_policy_id" groups="fleetone_insurance.group_fleetone_insurance_user"><div class="o_stat_info"><span class="o_stat_text">Register Claim</span></div></button>
+        <button name="action_open_fleetone_insurance_policies" type="object" class="oe_stat_button" icon="fa-shield" groups="fleetone_insurance.group_fleetone_insurance_viewer" title="Shield"><field name="fleetone_insurance_policy_count" widget="statinfo" string="Policies"/></button>
+        <button name="action_open_fleetone_primary_insurance_policy" type="object" class="oe_stat_button" icon="fa-check-circle" invisible="not fleetone_primary_insurance_policy_id" groups="fleetone_insurance.group_fleetone_insurance_viewer" title="Check circle"><div class="o_stat_info"><span class="o_stat_text">Primary Policy</span></div></button>
+        <button name="action_open_fleetone_insurance_claims" type="object" class="oe_stat_button" icon="fa-clipboard" groups="fleetone_insurance.group_fleetone_insurance_viewer" title="Clipboard"><field name="fleetone_insurance_claim_count" widget="statinfo" string="Claims"/></button>
+        <button name="action_register_fleetone_insurance_claim" type="object" class="oe_stat_button" icon="fa-plus-circle" invisible="not fleetone_primary_insurance_policy_id" groups="fleetone_insurance.group_fleetone_insurance_user" title="Plus circle"><div class="o_stat_info"><span class="o_stat_text">Register Claim</span></div></button>
       </xpath>
       <xpath expr="//page[@name='fleetone_warranty_insurance']" position="inside">
         <group string="Insurance Portfolio" groups="fleetone_insurance.group_fleetone_insurance_viewer">
@@ -29,8 +29,8 @@
     <field name="priority" eval="330"/>
     <field name="arch" type="xml">
       <xpath expr="//div[@name='button_box']" position="inside">
-        <button name="action_open_fleetone_insurance_policies" type="object" class="oe_stat_button" icon="fa-shield" invisible="not (fleetone_is_insurer or fleetone_is_insurance_broker)" groups="fleetone_insurance.group_fleetone_insurance_viewer"><field name="fleetone_insurance_policy_count" widget="statinfo" string="Policies"/></button>
-        <button name="action_open_fleetone_insurance_claims" type="object" class="oe_stat_button" icon="fa-clipboard" invisible="not fleetone_is_insurer" groups="fleetone_insurance.group_fleetone_insurance_viewer"><field name="fleetone_insurance_claim_count" widget="statinfo" string="Claims"/></button>
+        <button name="action_open_fleetone_insurance_policies" type="object" class="oe_stat_button" icon="fa-shield" invisible="not (fleetone_is_insurer or fleetone_is_insurance_broker)" groups="fleetone_insurance.group_fleetone_insurance_viewer" title="Shield"><field name="fleetone_insurance_policy_count" widget="statinfo" string="Policies"/></button>
+        <button name="action_open_fleetone_insurance_claims" type="object" class="oe_stat_button" icon="fa-clipboard" invisible="not fleetone_is_insurer" groups="fleetone_insurance.group_fleetone_insurance_viewer" title="Clipboard"><field name="fleetone_insurance_claim_count" widget="statinfo" string="Claims"/></button>
       </xpath>
       <xpath expr="//notebook" position="inside">
         <page string="FleetOne Insurance" name="fleetone_insurance_partner" groups="fleetone_insurance.group_fleetone_insurance_manager">
@@ -46,8 +46,8 @@
     <field name="inherit_id" ref="fleetone_tracker.view_fleetone_tracker_unit_form"/>
     <field name="priority" eval="330"/>
     <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside">
-      <button name="action_open_insurance_policies" type="object" class="oe_stat_button" icon="fa-shield" groups="fleetone_insurance.group_fleetone_insurance_viewer"><field name="insurance_policy_count" widget="statinfo" string="Policies"/></button>
-      <button name="action_open_insurance_claims" type="object" class="oe_stat_button" icon="fa-clipboard" groups="fleetone_insurance.group_fleetone_insurance_viewer"><field name="insurance_claim_count" widget="statinfo" string="Claims"/></button>
+      <button name="action_open_insurance_policies" type="object" class="oe_stat_button" icon="fa-shield" groups="fleetone_insurance.group_fleetone_insurance_viewer" title="Shield"><field name="insurance_policy_count" widget="statinfo" string="Policies"/></button>
+      <button name="action_open_insurance_claims" type="object" class="oe_stat_button" icon="fa-clipboard" groups="fleetone_insurance.group_fleetone_insurance_viewer" title="Clipboard"><field name="insurance_claim_count" widget="statinfo" string="Claims"/></button>
     </xpath></field>
   </record>
 
@@ -58,8 +58,8 @@
     <field name="priority" eval="330"/>
     <field name="arch" type="xml">
       <xpath expr="//div[@name='button_box']" position="inside">
-        <button name="action_open_insurance_policy" type="object" class="oe_stat_button" icon="fa-shield" invisible="not insurance_policy_id" groups="fleetone_insurance.group_fleetone_insurance_viewer"><div class="o_stat_info"><span class="o_stat_text">Policy</span></div></button>
-        <button name="action_open_insurance_claim" type="object" class="oe_stat_button" icon="fa-clipboard" invisible="not insurance_claim_id" groups="fleetone_insurance.group_fleetone_insurance_viewer"><div class="o_stat_info"><span class="o_stat_text">Claim</span></div></button>
+        <button name="action_open_insurance_policy" type="object" class="oe_stat_button" icon="fa-shield" invisible="not insurance_policy_id" groups="fleetone_insurance.group_fleetone_insurance_viewer" title="Shield"><div class="o_stat_info"><span class="o_stat_text">Policy</span></div></button>
+        <button name="action_open_insurance_claim" type="object" class="oe_stat_button" icon="fa-clipboard" invisible="not insurance_claim_id" groups="fleetone_insurance.group_fleetone_insurance_viewer" title="Clipboard"><div class="o_stat_info"><span class="o_stat_text">Claim</span></div></button>
       </xpath>
       <xpath expr="//page[@name='business_target']" position="inside"><group string="Insurance Evidence" invisible="document_scope != 'insurance'"><field name="insurance_policy_id"/><field name="insurance_claim_id"/></group></xpath>
     </field>
@@ -71,8 +71,8 @@
     <field name="inherit_id" ref="fleetone_repair.view_fleetone_repair_order_form"/>
     <field name="priority" eval="330"/>
     <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside">
-      <button name="action_open_insurance_claims" type="object" class="oe_stat_button" icon="fa-clipboard" groups="fleetone_insurance.group_fleetone_insurance_viewer"><field name="insurance_claim_count" widget="statinfo" string="Claims"/></button>
-      <button name="action_register_insurance_claim" type="object" class="oe_stat_button" icon="fa-plus-circle" groups="fleetone_insurance.group_fleetone_insurance_user"><div class="o_stat_info"><span class="o_stat_text">Register Claim</span></div></button>
+      <button name="action_open_insurance_claims" type="object" class="oe_stat_button" icon="fa-clipboard" groups="fleetone_insurance.group_fleetone_insurance_viewer" title="Clipboard"><field name="insurance_claim_count" widget="statinfo" string="Claims"/></button>
+      <button name="action_register_insurance_claim" type="object" class="oe_stat_button" icon="fa-plus-circle" groups="fleetone_insurance.group_fleetone_insurance_user" title="Plus circle"><div class="o_stat_info"><span class="o_stat_text">Register Claim</span></div></button>
     </xpath></field>
   </record>
 
@@ -82,8 +82,8 @@
     <field name="inherit_id" ref="fleetone_contract.view_contract_form"/>
     <field name="priority" eval="330"/>
     <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside">
-      <button name="action_open_insurance_policies" type="object" class="oe_stat_button" icon="fa-shield" groups="fleetone_insurance.group_fleetone_insurance_viewer"><field name="insurance_policy_count" widget="statinfo" string="Policies"/></button>
-      <button name="action_open_insurance_claims" type="object" class="oe_stat_button" icon="fa-clipboard" groups="fleetone_insurance.group_fleetone_insurance_viewer"><field name="insurance_claim_count" widget="statinfo" string="Claims"/></button>
+      <button name="action_open_insurance_policies" type="object" class="oe_stat_button" icon="fa-shield" groups="fleetone_insurance.group_fleetone_insurance_viewer" title="Shield"><field name="insurance_policy_count" widget="statinfo" string="Policies"/></button>
+      <button name="action_open_insurance_claims" type="object" class="oe_stat_button" icon="fa-clipboard" groups="fleetone_insurance.group_fleetone_insurance_viewer" title="Clipboard"><field name="insurance_claim_count" widget="statinfo" string="Claims"/></button>
     </xpath></field>
   </record>
 
@@ -94,8 +94,8 @@
     <field name="priority" eval="330"/>
     <field name="arch" type="xml">
       <xpath expr="//div[@name='button_box']" position="inside">
-        <button name="action_open_insurance_policy" type="object" class="oe_stat_button" icon="fa-shield" invisible="not fleetone_insurance_policy_id" groups="fleetone_insurance.group_fleetone_insurance_viewer"><div class="o_stat_info"><span class="o_stat_text">Policy</span></div></button>
-        <button name="action_open_insurance_claim" type="object" class="oe_stat_button" icon="fa-clipboard" invisible="not fleetone_insurance_claim_id" groups="fleetone_insurance.group_fleetone_insurance_viewer"><div class="o_stat_info"><span class="o_stat_text">Claim</span></div></button>
+        <button name="action_open_insurance_policy" type="object" class="oe_stat_button" icon="fa-shield" invisible="not fleetone_insurance_policy_id" groups="fleetone_insurance.group_fleetone_insurance_viewer" title="Shield"><div class="o_stat_info"><span class="o_stat_text">Policy</span></div></button>
+        <button name="action_open_insurance_claim" type="object" class="oe_stat_button" icon="fa-clipboard" invisible="not fleetone_insurance_claim_id" groups="fleetone_insurance.group_fleetone_insurance_viewer" title="Clipboard"><div class="o_stat_info"><span class="o_stat_text">Claim</span></div></button>
       </xpath>
       <xpath expr="//page[@name='fleetone_parts']" position="after">
         <page string="Insurance" name="fleetone_insurance_purchase" groups="fleetone_insurance.group_fleetone_insurance_user"><group><field name="fleetone_insurance_procurement_kind"/><field name="fleetone_insurance_policy_id"/><field name="fleetone_insurance_claim_id"/></group></page>
@@ -103,4 +103,3 @@
     </field>
   </record>
 </odoo>
-

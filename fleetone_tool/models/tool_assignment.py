@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """FleetOne Tool Assignment / custody header and controlled lifecycle."""
 from odoo import api, fields, models, _
+from odoo.addons.fleetone_base.tools.domain import boolean_domain
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 from .common import (
@@ -79,7 +80,7 @@ class FleetOneToolAssignment(models.Model):
     # Planning / evidence
     planned_issue_datetime = fields.Datetime(default=fields.Datetime.now, required=True, tracking=True, index=True)
     issue_datetime = fields.Datetime(readonly=True, copy=False, tracking=True, index=True)
-    assignment_datetime = fields.Datetime(related="issue_datetime", store=True, readonly=True, index=True)
+    assignment_datetime = fields.Datetime(related="issue_datetime", store=True, readonly=True, index=True, string='Assignment Datetime')
     expected_return_datetime = fields.Datetime(tracking=True, index=True)
     return_datetime = fields.Datetime(readonly=True, copy=False, tracking=True, index=True)
     issued_by_id = fields.Many2one("res.users", readonly=True, copy=False)
@@ -148,21 +149,12 @@ class FleetOneToolAssignment(models.Model):
 
     @api.model
     def _search_is_overdue(self, operator, value):
-        if operator not in ("=", "!="):
-            raise NotImplementedError(_("Overdue supports only '=' and '!=' searches."))
-        want = bool(value)
-        if operator == "!=":
-            want = not want
         now = fields.Datetime.now()
-        overdue = [
+        return boolean_domain(operator, value, [
             ("state", "=", "issued"),
             "|", ("expected_return_datetime", "<", now),
             ("line_ids.is_overdue", "=", True),
-        ]
-        if want:
-            return overdue
-        ids = self.search(overdue).ids
-        return [("id", "not in", ids)]
+        ])
 
     @api.depends("tool_kit_id", "tool_kit_id.line_ids", "tool_kit_id.line_ids.active", "tool_kit_id.line_ids.required_quantity", "tool_kit_id.line_ids.minimum_quantity", "line_ids.tool_kit_line_id", "line_ids.state")
     def _compute_kit_completion(self):

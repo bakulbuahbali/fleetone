@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -34,7 +33,7 @@ class FleetOneComponentRegistry(models.Model):
     )
 
     display_name_full = fields.Char(
-        string="Display Name",
+        string='Full Component Reference',
         compute="_compute_display_name_full",
         store=True,
         index=True,
@@ -84,6 +83,16 @@ class FleetOneComponentRegistry(models.Model):
         index=True,
         readonly=True,
         help="Kategori komponen mengikuti template.",
+    )
+
+    assembly_code_id = fields.Many2one(
+        "fleetone.assembly.code",
+        string="Assembly Code",
+        related="template_id.assembly_code_id",
+        store=True,
+        index=True,
+        readonly=True,
+        help="Canonical Assembly follows the Component Template and is distinct from Component Category.",
     )
 
     brand_id = fields.Many2one(
@@ -335,7 +344,7 @@ class FleetOneComponentRegistry(models.Model):
     )
 
     attachment_count = fields.Integer(
-        string="Attachment Count",
+        string='Linked Document Attachments',
         compute="_compute_attachment_count",
         help="Jumlah lampiran untuk registry ini.",
     )
@@ -487,6 +496,76 @@ class FleetOneComponentRegistry(models.Model):
                 rec.warranty_status = "in_warranty"
                 rec.warranty_expiry_reason = False
 
+    def fleetone_evaluate_warranty_at(self, as_of=None, odometer=None, hours=None):
+        """Evaluate physical-component warranty against repair-time evidence.
+
+        ``warranty_limit_km`` and ``warranty_limit_hours`` are usage limits from
+        the installation baselines. Missing required evidence returns ``review``
+        instead of making a false in-warranty claim.
+        """
+        self.ensure_one()
+        as_of = fields.Date.to_date(as_of) if as_of else fields.Date.context_today(self)
+
+        def _number(value):
+            if value is None or value is False or value == "":
+                return None
+            return float(value)
+
+        current_odometer = _number(odometer)
+        current_hours = _number(hours)
+        configured = bool(self.warranty_end_date or self.warranty_limit_km or self.warranty_limit_hours)
+        if not configured:
+            return {
+                "state": "unknown",
+                "message": _("No component warranty limits are configured."),
+                "reasons": ["not_configured"],
+                "reference": self.warranty_policy_id.display_name if self.warranty_policy_id else "",
+            }
+
+        expired = []
+        review = []
+        if self.warranty_start_date and as_of < self.warranty_start_date:
+            expired.append(_("coverage starts on %s") % self.warranty_start_date)
+        if self.warranty_end_date and as_of > self.warranty_end_date:
+            expired.append(_("date limit %s passed") % self.warranty_end_date)
+
+        if self.warranty_limit_km and self.warranty_limit_km > 0:
+            install_odo = _number(self.install_odometer_km)
+            if install_odo is None or current_odometer is None:
+                review.append(_("odometer evidence is incomplete"))
+            elif current_odometer < install_odo:
+                review.append(_("odometer is below the installation baseline"))
+            elif (current_odometer - install_odo) >= self.warranty_limit_km:
+                expired.append(_("distance limit %s km reached") % self.warranty_limit_km)
+
+        if self.warranty_limit_hours and self.warranty_limit_hours > 0:
+            install_hours = _number(self.install_hours)
+            if install_hours is None or current_hours is None:
+                review.append(_("hour-meter evidence is incomplete"))
+            elif current_hours < install_hours:
+                review.append(_("hour meter is below the installation baseline"))
+            elif (current_hours - install_hours) >= self.warranty_limit_hours:
+                expired.append(_("hour limit %s reached") % self.warranty_limit_hours)
+
+        if expired:
+            state = "expired"
+            detail = expired
+        elif review:
+            state = "review"
+            detail = review
+        else:
+            state = "in_warranty"
+            detail = [_('coverage limits are satisfied')]
+        return {
+            "state": state,
+            "message": _("Component warranty: %s") % "; ".join(detail),
+            "reasons": detail,
+            "reference": self.warranty_policy_id.display_name if self.warranty_policy_id else "",
+            "as_of": as_of,
+            "odometer": current_odometer,
+            "hours": current_hours,
+        }
+
     # -------------------------------------------------------------------------
     # Display Helpers
     # -------------------------------------------------------------------------
@@ -496,6 +575,12 @@ class FleetOneComponentRegistry(models.Model):
     # -------------------------------------------------------------------------
     # Constraints / Validations
     # -------------------------------------------------------------------------
+    @api.constrains("template_id", "company_id")
+    def _check_template_company(self):
+        for rec in self:
+            if rec.template_id and rec.template_id.company_id and rec.template_id.company_id != rec.company_id:
+                raise ValidationError(_("Component Template must belong to the same Company as the Registry."))
+
     @api.constrains("template_id", "serial_no")
     def _check_serial_required(self):
         for rec in self:
@@ -570,7 +655,11 @@ class FleetOneComponentRegistry(models.Model):
         seq = self.env["ir.sequence"]
         for vals in vals_list:
             if vals.get("name") in (False, None, _("New"), "New"):
-                vals["name"] = seq.next_by_code("fleetone.component.registry") or _("New")
+                company = self.env["res.company"].browse(vals.get("company_id") or self.env.company.id)
+                number = seq.with_company(company).next_by_code("fleetone.component.registry")
+                if not number or number in (_("New"), "New"):
+                    raise ValidationError(_("Sequence fleetone.component.registry is missing, inactive or returned a placeholder. No record was created with a fallback New."))
+                vals["name"] = number
 
             # Normalize strings
             for k in ("serial_no", "manufacturer_part_no", "internal_part_no", "barcode"):
@@ -666,4 +755,7 @@ class FleetOneComponentRegistry(models.Model):
         """
         for rec in self:
             rec.write({"state": "scrapped", "vehicle_id": False})
+
+
+
 

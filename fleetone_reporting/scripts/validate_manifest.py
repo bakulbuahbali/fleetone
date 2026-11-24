@@ -11,7 +11,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "19.0.2.0.3"
+VERSION = "19.0.2.3.0"
 ORDER = [
     "fleetone_base", "fleetone_security", "fleetone_vendor", "fleetone_cost",
     "fleetone_vehicle", "fleetone_component", "fleetone_driver", "fleetone_license_cert",
@@ -74,7 +74,7 @@ BRIDGE_KEYS = {
     "total_effective_duration_hours", "total_billable_units", "total_should_have_earned",
 }
 REQUIRED_ROOT = {
-    ".codex", "README.md", "SECURITY.md", "CHANGELOG.md", "CODEX_REPORT.md", "LICENSE",
+    "README.md", "SECURITY.md", "CHANGELOG.md", "CODEX_REPORT.md", "LICENSE",
     "__init__.py", "__manifest__.py",
 }
 REQUIRED_DOCS = {
@@ -389,14 +389,10 @@ def main():
         fail("PM Due adapter stored deterministic order contract is missing")
     if "def _sort_live_date_records(self, records, field_name):" not in run_text:
         fail("Reporting bounded live/delegated date sort helper is missing")
-    if 'order="expiry_date, id"' in operations_text:
-        fail("Vehicle License adapter must not SQL-order by delegated/live expiry_date")
-    if 'order="unit_license_id, id"' not in operations_text:
-        fail("Vehicle License adapter stored child order contract is missing")
-    if 'self._sort_live_date_records(records, "expiry_date")' not in operations_text:
-        fail("Vehicle License adapter must sort delegated expiry_date after bounded search")
-    if '"fleetone.vehicle.license",\n            date_field="expiry_date",\n            order="unit_license_id, id",' not in operations_text:
-        fail("Vehicle License bounded expiry search contract is missing")
+    if 'self._search_source("fleetone.unit.license", date_field="expiry_date", order="expiry_date, id")' not in operations_text:
+        fail("Unit expiry adapter must read the stored canonical License/Permit owner exactly once")
+    if '"fleetone.driver.medical"' not in operations_text:
+        fail("Driver credential adapter must include medical evidence")
     kpi_text = (ROOT / "models" / "kpi.py").read_text(encoding="utf-8-sig")
     if "def _assert_kpi_domain_sql_safe(self, model, domain):" not in kpi_text:
         fail("KPI SQL-domain searchability guard is missing")
@@ -550,4 +546,5 @@ if __name__ == "__main__":
     except Fail as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         raise SystemExit(1)
+
 

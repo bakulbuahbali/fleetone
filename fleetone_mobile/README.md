@@ -1,3 +1,4 @@
+
 # FleetOne Mobile — Odoo 19 Community
 
 `fleetone_mobile` is addon **#39** in the authoritative FleetOne order. It is the secure
@@ -52,3 +53,9 @@ upgrade, HTTP/PWA, role matrix and workflow acceptance remain separate runtime g
 ## Odoo 19 runtime repair 19.0.2.0.1
 
 Odoo 19 removed `get_module_resource` from `odoo.modules.module`. FleetOne Mobile now reads its service-worker and web-manifest text assets through `odoo.tools.file_open`, preserving the same public PWA routes and headers while remaining addons-path aware on Windows and POSIX deployments.
+
+
+
+## Digital Inspections 19.0.3.0.0
+
+This full addon is included in the seven-addon Digital Inspections batch. Read README_UPGRADE_ID.md, MANUAL_DIGITAL_INSPECTIONS_ID.md and UAT_DIGITAL_INSPECTIONS_ID.md in the package root. AlertOne integration is deferred. Runtime acceptance on the target Odoo 19 database is required.

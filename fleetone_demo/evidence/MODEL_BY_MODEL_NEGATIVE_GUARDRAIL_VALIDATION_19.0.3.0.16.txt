@@ -1,5 +1,3 @@
-
-
 FLEETONE_DEMO_MODEL_BY_MODEL_NEGATIVE_GUARDRAIL
 JOURNEY_STATE_LOSS: PASS — FAIL: Journey state machine drift
 LEGACY_CLASSIFICATION_LOSS: PASS — FAIL: Legacy classification vocabulary drift
@@ -51,5 +49,3 @@ ENTERPRISE_RESET_PROBE_MODEL_LOSS: PASS — FAIL: Enterprise reset-unsupported e
 RESET_UNSUPPORTED_MUTATION_BLOCK_LOSS: PASS — FAIL: reset_unsupported must be probeable for identity but mutation-blocked
 NEGATIVE_FAILURE_CLASSES: 48
 MODEL_BY_MODEL_NEGATIVE_GUARDRAIL: PASS
-
-

@@ -35,4 +35,3 @@ def main():
     print(f"NEGATIVE_FAILURE_CLASSES: {len(cases)}")
     print("NEGATIVE_GUARDRAIL_VALIDATION: PASS")
 if __name__=="__main__": main()
-

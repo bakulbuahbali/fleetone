@@ -1,5 +1,3 @@
-
-
 #!/usr/bin/env python3
 from __future__ import annotations
 from pathlib import Path
@@ -201,10 +199,10 @@ cases=[
  ('V30_WORKSHOP_MIGRATION_BUSINESS_UNLINK_BYPASS',lambda d:(d/'migrations/19.0.1.0.30/post-migrate.py').write_text((d/'migrations/19.0.1.0.30/post-migrate.py').read_text()+'\n# forbidden mutation probe\nenv["fleetone.location"].browse(1).unlink()\n')),
  ('QUICK_CLEAN_RESET_FOUNDATION_REFERENCE_GATE_LOSS',lambda d:repl(d/'models/demo_quick_acceptance_contract.py','        issues = []\n        # v30 clean-reset must preserve the exact reusable Foundation binding too;\n        # Rebuild may not accept missing or unexpected reference-only rows.\n        issues.extend(self.foundation_reference_shape_issues(dataset))\n        rows = self._owned_rows(dataset)','        issues = []\n        rows = self._owned_rows(dataset)')),
  ('QUICK_RESET_ROOT_SOURCE_CAPABILITY_GATE_LOSS',lambda d:repl(d/'models/demo_compatibility_service.py','issues += quick_contract.reset_root_source_capability_issues()','issues += []')),
- ('QUICK_PURCHASE_CANCEL_BEFORE_UNLINK_LOSS',lambda d:repl(d/'models/demo_standard_owner_reset.py','                rec.button_cancel()','                True  # owner cancel removed')),
+ ('QUICK_PURCHASE_CANCEL_BEFORE_UNLINK_LOSS',lambda d:repl(d/'models/demo_standard_owner_reset.py','            purchase.button_cancel()','            True  # owner cancel removed')),
  ('PURCHASE_ORDER_CANCEL_METHOD_PREFLIGHT_LOSS',lambda d:repl(d/'models/demo_compatibility_service.py','CRITICAL_METHODS={"purchase.order":("button_cancel",),','CRITICAL_METHODS={')),
  ('QUICK_PURCHASE_WRITE_AUTHORITY_PREFLIGHT_LOSS',lambda d:repl(d/'models/demo_standard_owner_reset.py','                record.check_access("write")','                True  # write access preflight removed')),
- ('QUICK_PURCHASE_CANCELLED_STATE_VERIFY_LOSS',lambda d:repl(d/'models/demo_standard_owner_reset.py','                if rec.state != \"cancel\":\n                    raise ValidationError(_(\"Purchase Order did not reach Cancelled state before Demo unlink.\"))','                if False:\n                    raise ValidationError(_(\"Purchase Order did not reach Cancelled state before Demo unlink.\"))')),
+ ('QUICK_PURCHASE_CANCELLED_STATE_VERIFY_LOSS',lambda d:repl(d/'models/demo_standard_owner_reset.py','            if purchase.state != \"cancel\":\n                raise ValidationError(_(\"Purchase Order did not reach Cancelled state before Demo unlink.\"))','            if False:\n                raise ValidationError(_(\"Purchase Order did not reach Cancelled state before Demo unlink.\"))')),
  ('RESET_PREVIEW_OWNER_CANCEL_SELECTION_LOSS',lambda d:repl(d/'models/demo_reset_preview_terminal_phase25.py','        ("owner_cancel_then_unlink", "Owner Cancel then Unlink"),\n','')),
  ('RESET_PREVIEW_PLANNED_ACTION_RUNTIME_GUARD_LOSS',lambda d:repl(d/'models/demo_reset_preview_terminal_phase25.py','        self._assert_planned_action_contract(specs)','        True  # removed planned-action runtime contract guard')),
  ('RESET_PREVIEW_PRODUCER_SELECTION_DRIFT',lambda d:repl(d/'models/demo_standard_owner_reset.py','"planned_action":"owner_cancel_then_unlink" if rec.state != "cancel" else "exact_unlink"','"planned_action":"owner_cancel_then_delete" if rec.state != "cancel" else "exact_unlink"')),
@@ -259,6 +257,11 @@ cases=[
  ('REPORTING_L7_POSITIVE_EVIDENCE_GATE_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','"min_exceptions": 1, "min_non_exceptions": 1','"min_exceptions": 1')),
  ('REPORTING_NON_EXCEPTION_METRIC_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','non_exception_lines = max(total_lines - exception_lines, 0)','non_exception_lines = 0')),
  ('REPORTING_GENERIC_ANY_RUN_REINTRODUCED',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','runs = self._reporting_gate_runs(dataset, gate)','runs = self._reporting_gate_runs(dataset, gate); Run.search_count(domain)')),
+ ('FINAL_PREDECESSOR_RECONSTRUCTION_LOSS',lambda d:repl(d/'models/demo_validation_service.py','engine._refresh_progress_chain(dataset, rows=predecessors)','predecessors = predecessors')),
+ ('FINAL_HERO_EXACT_KEYS_LOSS',lambda d:repl(d/'models/demo_validation_service.py','expected_hero_keys = tuple("HERO-%s" % letter for letter in "ABCDEF")','expected_hero_keys = ("HERO-A",)')),
+ ('FINAL_SAFETY_OWNER_FIELD_LOSS',lambda d:repl(d/'models/demo_validation_service.py','safety.assert_safe_email(email)','safety.assert_safe_email(row.display_label)')),
+ ('FINAL_BLOCKER_PAYLOAD_LOSS',lambda d:repl(d/'models/demo_validation_service.py','"blocking_detail": blocking_detail or False','"blocking_detail": False')),
+ ('EXECUTE_NEXT_DIRECT_REASON_LOSS',lambda d:repl(d/'models/demo_journey_engine.py','(" Reason: %s" % reason) if reason else ""','""')),
  ('DASHBOARD_SUFFICIENCY_TILE_CONTRACT_LOSS',lambda d:repl(d/'models/demo_enterprise_journey_producer.py','DEMO_DASHBOARD_TILE_CONTRACTS = (','DEMO_DASHBOARD_TILE_CONTRACTS_REMOVED = (')),
 ]
 start = int(os.environ.get('FLEETONE_NEGATIVE_START', '0'))
@@ -278,5 +281,3 @@ for name,ok,line in results:
 if failed: raise SystemExit('negative mutations not rejected: '+', '.join(failed))
 print('NEGATIVE_FAILURE_CLASSES_SLICE:',len(selected))
 print('NEGATIVE_GUARDRAIL_VALIDATION: PASS')
-
-

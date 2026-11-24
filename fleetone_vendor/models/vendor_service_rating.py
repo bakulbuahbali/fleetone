@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError
@@ -236,7 +235,7 @@ class FleetOneVendorServiceRating(models.Model):
     )
 
     reference = fields.Char(
-        string="Reference",
+        string="External Service Reference",
         index=True,
         tracking=True,
         help="Referensi dokumen/aktivitas yang menjadi dasar rating (mis. WO/SO/Invoice/Ticket).",

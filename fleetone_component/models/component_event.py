@@ -1,9 +1,8 @@
-
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
 from odoo import api, fields, models, _
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 
 class FleetOneComponentEvent(models.Model):
@@ -218,7 +217,7 @@ class FleetOneComponentEvent(models.Model):
     # Helpers / Display
     # -------------------------------------------------------------------------
     display_name_full = fields.Char(
-        string="Display Name",
+        string='Full Component Reference',
         compute="_compute_display_name_full",
         store=True,
         index=True,
@@ -318,6 +317,7 @@ class FleetOneComponentEvent(models.Model):
     # -------------------------------------------------------------------------
     @api.model_create_multi
     def create(self, vals_list):
+        self.check_access("create")
         seq = self.env["ir.sequence"]
         records = super().create(self._normalize_vals_list(vals_list, seq))
 
@@ -333,10 +333,59 @@ class FleetOneComponentEvent(models.Model):
         return res
 
     def _normalize_vals_list(self, vals_list, seq):
+        # Serialize automatic and explicit creates per company. The database UNIQUE
+        # constraint remains the final guard; no existing event is renamed/deleted.
+        company_ids = sorted({vals.get("company_id") or self.env.company.id for vals in vals_list})
+        if any(company_id not in self.env.companies.ids for company_id in company_ids):
+            raise AccessError(_("Event company is outside your active allowed companies."))
+        for company_id in company_ids:
+            self.env.cr.execute("SELECT pg_advisory_xact_lock(%s, %s)", (176032, company_id))
+        placeholders = (False, None, _("New"), "New")
+        reserved = {(vals.get("company_id") or self.env.company.id, vals["name"])
+                    for vals in vals_list if vals.get("name") not in placeholders}
         out = []
-        for vals in vals_list:
+        for incoming in vals_list:
+            vals = dict(incoming)
+            if vals.get("name") in placeholders:
+                company_id = vals.get("company_id") or self.env.company.id
+                vals["name"] = self._next_component_event_name(company_id, seq, reserved)
+                reserved.add((company_id, vals["name"]))
             out.append(self._normalize_vals(vals, seq))
         return out
+
+    def _check_event_numbering_setup(self, company_id=None, seq=None):
+        company_id = company_id or self.env.company.id
+        company = self.env["res.company"].browse(company_id).exists()
+        if not company or company not in self.env.companies:
+            raise AccessError(_("Event company is outside your active allowed companies."))
+        # An ORM model recordset can be falsey and still expose next_by_code.
+        # Test None explicitly; never use `if seq` for the model proxy.
+        sequence_model = (seq if seq is not None else self.env["ir.sequence"]).with_company(company)
+        available = sequence_model.search([
+            ("code", "=", "fleetone.component.event"),
+            ("active", "=", True),
+            ("company_id", "in", [False, company.id]),
+        ], limit=1)
+        if not available:
+            raise UserError(_("Component Event sequence is missing/inactive for company %s. Restore an active sequence with code fleetone.component.event before creating events.") % company.display_name)
+        return company, sequence_model
+
+    def _next_component_event_name(self, company_id=None, seq=None, reserved=None):
+        company, sequence_model = self._check_event_numbering_setup(company_id, seq)
+        reserved = reserved if reserved is not None else set()
+        # Bounded stale-counter reconciliation by consuming normal sequence values.
+        # Never reset number_next or derive production identity from record counts.
+        for attempt in range(128):
+            number = sequence_model.next_by_code("fleetone.component.event")
+            if not number or number in (_("New"), "New"):
+                raise UserError(_("Component Event sequence returned no valid number. The event was not created; no fallback New is allowed."))
+            if (company.id, number) in reserved:
+                continue
+            if not self.with_context(active_test=False).search_count([
+                ("company_id", "=", company.id), ("name", "=", number),
+            ]):
+                return number
+        raise UserError(_("Component Event numbering is still colliding after 128 candidates. Review the configured company sequence/prefix; no event was overwritten and no sequence counter was reset."))
 
     def _normalize_vals(self, vals, seq=None):
         """
@@ -346,8 +395,8 @@ class FleetOneComponentEvent(models.Model):
 
         # Auto sequence for name
         if "name" not in vals or vals.get("name") in (False, None, _("New"), "New"):
-            if seq:
-                vals["name"] = seq.next_by_code("fleetone.component.event") or _("New")
+            if seq is not None:
+                vals["name"] = self._next_component_event_name(vals.get("company_id") or self.env.company.id, seq)
 
         for k in ("description", "external_reference"):
             if vals.get(k):
@@ -464,4 +513,7 @@ class FleetOneComponentEvent(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+
+
+
 

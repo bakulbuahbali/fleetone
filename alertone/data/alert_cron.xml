@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="cron_alertone_evaluate_rules" model="ir.cron">
+            <field name="name">AlertOne: Evaluate Alert Rules</field>
+            <field name="model_id" ref="model_alertone_alert_rule"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_evaluate_rules()</field>
+            <field name="interval_number">15</field>
+            <field name="interval_type">minutes</field>
+            <field name="priority">5</field>
+        </record>
+        <record id="cron_alertone_wake_snoozed" model="ir.cron">
+            <field name="name">AlertOne: Wake Snoozed Alerts</field>
+            <field name="model_id" ref="model_alertone_alert"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_wake_snoozed()</field>
+            <field name="interval_number">15</field>
+            <field name="interval_type">minutes</field>
+            <field name="priority">5</field>
+        </record>
+        <record id="cron_alertone_process_reminders" model="ir.cron">
+            <field name="name">AlertOne: Process Reminders</field>
+            <field name="model_id" ref="model_alertone_alert"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_process_reminders()</field>
+            <field name="interval_number">15</field>
+            <field name="interval_type">minutes</field>
+            <field name="priority">5</field>
+        </record>
+        <record id="cron_alertone_process_escalations" model="ir.cron">
+            <field name="name">AlertOne: Process Escalations</field>
+            <field name="model_id" ref="model_alertone_alert"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_process_escalations()</field>
+            <field name="interval_number">15</field>
+            <field name="interval_type">minutes</field>
+            <field name="priority">5</field>
+        </record>
+        <record id="cron_alertone_cleanup" model="ir.cron">
+            <field name="name">AlertOne: Cleanup / Archive Closed Alerts</field>
+            <field name="model_id" ref="model_alertone_alert"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_cleanup()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="priority">9</field>
+        </record>
+        <record id="cron_alertone_expire_alerts" model="ir.cron">
+            <field name="name">AlertOne: Expire Alerts</field>
+            <field name="model_id" ref="model_alertone_alert"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_expire_alerts()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+            <field name="priority">8</field>
+        </record>
+    </data>
+</odoo>

@@ -3,7 +3,7 @@
     "name": "FleetOne Violations",
     "summary": "Enterprise traffic-violation cases, points, appeals, settlements, and operational provenance.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.0.1",
     "category": "Operations/Fleet",
     "author": "FleetOne",
     "license": "LGPL-3",

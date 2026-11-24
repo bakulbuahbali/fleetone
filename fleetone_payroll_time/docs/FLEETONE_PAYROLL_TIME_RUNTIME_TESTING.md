@@ -14,3 +14,4 @@ Source validation cannot prove Odoo registry loading, database migrations, inher
 8. Only after actual install/upgrade and smoke pass may `WINDOWS_ODOO_INSTALL_VALIDATED`, `WINDOWS_ODOO_UPGRADE_VALIDATED`, or `MOVE_READY` be changed to PASS/YES.
 
 Current release truth: `RUNTIME_EXECUTED: NO`, `WINDOWS_ODOO_INSTALL_VALIDATED: NO`, `WINDOWS_ODOO_UPGRADE_VALIDATED: NO`, `MOVE_READY: NOT_YET_CLAIMED`.
+

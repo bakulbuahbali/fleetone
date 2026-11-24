@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="fleetone_meter.view_fleetone_meter_replacement_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_open_pm_schedules" type="object" class="oe_stat_button" icon="fa-calendar" groups="fleetone_pm.group_fleetone_pm_viewer">
+                <button name="action_open_pm_schedules" type="object" class="oe_stat_button" icon="fa-calendar" groups="fleetone_pm.group_fleetone_pm_viewer" title="Schedule">
                     <field name="pm_schedule_count" widget="statinfo" string="PM Schedules"/>
                 </button>
             </xpath>
@@ -19,4 +19,3 @@
         </field>
     </record>
 </odoo>
-

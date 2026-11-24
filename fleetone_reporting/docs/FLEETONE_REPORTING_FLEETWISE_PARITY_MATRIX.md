@@ -12,3 +12,4 @@ FleetWise V6 repeatedly treats historical facts as reportable evidence: retired/
 | Due/exception reporting | PM, Tickler, License, Insurance, Compliance, Alert, Tool, and Fuel adapters flag exceptions |
 | Cost and utilization analysis | Cost Analytics, Repair/Maintenance, Fuel/Fluid, Tire, Trip, Payroll, Tracker Revenue adapters expose normalized measures |
 
+

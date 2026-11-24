@@ -1,3 +1,7 @@
+
+
+
+
 # -*- coding: utf-8 -*-
 
 from odoo import fields, models, _
@@ -21,3 +25,7 @@ class FleetOneTripSkipStopWizard(models.TransientModel):
         stop.with_context(**internal_context()).write({"state": "skipped", "skip_reason": self.reason.strip()})
         stop.trip_id._create_event("stop", _("Stop skipped: %s") % stop.display_name, reason=self.reason.strip(), stop=stop)
         return {"type": "ir.actions.act_window_close"}
+
+
+
+

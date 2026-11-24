@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
   <record id="view_fleetone_recall_unit_search" model="ir.ui.view">
     <field name="name">fleetone.recall.unit.line.search</field>
@@ -6,7 +6,7 @@
     <field name="arch" type="xml">
       <search string="Recall Units">
         <field name="unit_id_snapshot" string="Unit ID"/>
-        <field name="vehicle_id"/>
+        <field name="current_unit_id"/><field name="vehicle_id"/>
         <field name="campaign_id"/>
         <field name="driver_id"/>
         <field name="department_id"/>
@@ -40,13 +40,10 @@
     <field name="name">fleetone.recall.unit.line.list</field>
     <field name="model">fleetone.recall.unit.line</field>
     <field name="arch" type="xml">
-      <list string="Recall Units"
-            decoration-danger="is_overdue"
-            decoration-success="state == 'completed'"
-            decoration-muted="state in ['skipped','cancelled']">
+      <list string="Recall Units" decoration-danger="is_overdue" decoration-success="state == 'completed'" decoration-muted="state in ['skipped','cancelled']">
         <field name="campaign_id"/>
         <field name="unit_id_snapshot" string="Unit ID"/>
-        <field name="license_plate_snapshot" optional="show"/>
+        <field name="current_unit_id" optional="hide"/><field name="license_plate_snapshot" optional="show"/>
         <field name="model_snapshot" optional="show"/>
         <field name="driver_id" optional="show"/>
         <field name="department_id" optional="show"/>
@@ -58,14 +55,10 @@
         <field name="completed_date" optional="hide"/>
         <field name="company_id" groups="base.group_multi_company" optional="hide"/>
         <field name="is_overdue" column_invisible="True"/>
-        <button name="action_generate_action" type="object" string="Generate" icon="fa-cogs"
-                groups="fleetone_recall.group_fleetone_recall_user" invisible="state != 'pending'"/>
-        <button name="action_open_generated" type="object" string="Open Action" icon="fa-external-link"
-                groups="fleetone_recall.group_fleetone_recall_viewer" invisible="state not in ['action_created','completed']"/>
-        <button name="action_open_vehicle" type="object" string="Unit" icon="fa-truck"
-                groups="fleetone_recall.group_fleetone_recall_viewer"/>
-        <button name="action_open_skip_wizard" type="object" string="Skip" icon="fa-forward"
-                groups="fleetone_recall.group_fleetone_recall_manager" invisible="state != 'pending'"/>
+        <button name="action_generate_action" type="object" string="Generate" icon="fa-cogs" groups="fleetone_recall.group_fleetone_recall_user" invisible="state != 'pending'" title="Generate"/>
+        <button name="action_open_generated" type="object" string="Open Action" icon="fa-external-link" groups="fleetone_recall.group_fleetone_recall_viewer" invisible="state not in ['action_created','completed']" title="Open Action"/>
+        <button name="action_open_vehicle" type="object" string="Unit" icon="fa-truck" groups="fleetone_recall.group_fleetone_recall_viewer" title="Unit"/>
+        <button name="action_open_skip_wizard" type="object" string="Skip" icon="fa-forward" groups="fleetone_recall.group_fleetone_recall_manager" invisible="state != 'pending'" title="Skip"/>
       </list>
     </field>
   </record>
@@ -76,25 +69,18 @@
     <field name="arch" type="xml">
       <form string="Recall Unit">
         <header>
-          <button name="action_generate_action" type="object" string="Generate Action" class="btn-primary"
-                  groups="fleetone_recall.group_fleetone_recall_user" invisible="state != 'pending'"/>
-          <button name="action_sync_status" type="object" string="Sync Status"
-                  groups="fleetone_recall.group_fleetone_recall_viewer" invisible="state not in ['action_created','completed']"/>
-          <button name="action_open_generated" type="object" string="Open Generated Action"
-                  groups="fleetone_recall.group_fleetone_recall_viewer" invisible="state not in ['action_created','completed']"/>
-          <button name="action_open_skip_wizard" type="object" string="Skip"
-                  groups="fleetone_recall.group_fleetone_recall_manager" invisible="state != 'pending'"/>
+          <button name="action_generate_action" type="object" string="Generate Action" class="btn-primary" groups="fleetone_recall.group_fleetone_recall_user" invisible="state != 'pending'"/>
+          <button name="action_sync_status" type="object" string="Sync Status" groups="fleetone_recall.group_fleetone_recall_viewer" invisible="state not in ['action_created','completed']"/>
+          <button name="action_open_generated" type="object" string="Open Generated Action" groups="fleetone_recall.group_fleetone_recall_viewer" invisible="state not in ['action_created','completed']"/>
+          <button name="action_open_skip_wizard" type="object" string="Skip" groups="fleetone_recall.group_fleetone_recall_manager" invisible="state != 'pending'"/>
           <field name="state" widget="statusbar" statusbar_visible="pending,action_created,completed,skipped,cancelled"/>
         </header>
         <sheet>
           <div class="oe_button_box" name="button_box">
-            <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck"
-                    groups="fleetone_recall.group_fleetone_recall_viewer">
+            <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck" groups="fleetone_recall.group_fleetone_recall_viewer" title="Vehicle">
               <div class="o_stat_info"><span class="o_stat_text">Unit</span></div>
             </button>
-            <button name="action_open_generated" type="object" class="oe_stat_button" icon="fa-external-link"
-                    groups="fleetone_recall.group_fleetone_recall_viewer"
-                    invisible="not generated_ro_id and not generated_tickler_id">
+            <button name="action_open_generated" type="object" class="oe_stat_button" icon="fa-external-link" groups="fleetone_recall.group_fleetone_recall_viewer" invisible="not generated_ro_id and not generated_tickler_id" title="Open record">
               <div class="o_stat_info"><span class="o_stat_text">Generated Action</span></div>
             </button>
           </div>
@@ -110,7 +96,7 @@
             <group string="Unit Snapshot">
               <field name="vehicle_id" readonly="1"/>
               <field name="unit_id_snapshot" readonly="1"/>
-              <field name="license_plate_snapshot" readonly="1"/>
+              <field name="current_unit_id"/><field name="license_plate_snapshot" readonly="1"/>
               <field name="model_snapshot" readonly="1"/>
               <field name="driver_id" readonly="1"/>
               <field name="department_id" readonly="1"/>
@@ -183,4 +169,3 @@
     <field name="code">action = records.action_bulk_generate_actions()</field>
   </record>
 </odoo>
-

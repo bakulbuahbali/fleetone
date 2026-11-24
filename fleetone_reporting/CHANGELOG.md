@@ -1,4 +1,18 @@
+
+## 19.0.2.3.0 — 13 Oktober 2026
+
+License dan Permit dibaca sekali dari parent fleetone.unit.license; credential mencakup Medical. Scope expiry memakai tanggal akhir report. Laporan Repair/Maintenance berisi fact per job dengan filter kode, departemen dan lokasi serta alokasi tax.
+
+Static-only release verification; Odoo registry, upgrade, migrations and Windows workflows require runtime UAT.
+
 # 19.0.2.0.3
+
+## 19.0.2.0.4 — 2026-10-12 — Runtime Cleanliness R1
+
+release validation metadata; release version; view accessibility/xpath.
+
+Consolidated source correction. Database, browser UI and business UAT acceptance remain pending on the target Windows instance. See the suite README_UPGRADE_ID.md and VALIDATION_REPORT_ID.md.
+
 - Closed L7 Vehicle License expiry reporting runtime defect proven on 2026-09-28.
 - `fleetone.vehicle.license.expiry_date` remains the canonical expiry-period/due-date semantic, but is no longer sent to SQL ORDER BY on the delegated `_inherits` child model.
 - Vehicle License now searches with stored child order (`unit_license_id, id`) and applies deterministic bounded in-memory expiry sorting.
@@ -38,4 +52,5 @@
 - Added Odoo 19 `models.Constraint` usage; no legacy `_sql_constraints`.
 - Added Enterprise Development Guardrail Hard Gates 0–15, source/predecessor/negative validators, and runtime tests.
 - Kept dedicated custom Dashboard ownership for #37 `fleetone_dashboard`; no later-addon dependency introduced.
+
 

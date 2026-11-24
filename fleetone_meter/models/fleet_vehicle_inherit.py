@@ -26,7 +26,7 @@ class FleetVehicle(models.Model):
             ("other", "Other Meter"),
         ],
         compute="_compute_fleetone_meter_summary",
-        string="Primary Meter Type",
+        string='Current Primary Meter Type',
     )
     fleetone_primary_meter_value = fields.Float(
         compute="_compute_fleetone_meter_summary", string="Primary Physical Reading", digits=(16, 4),

@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 
 from odoo import fields, models, _
@@ -35,4 +34,7 @@ class FleetOneComponentRemoveWizard(models.TransientModel):
             detail.strip(),
         )
         return {"type": "ir.actions.act_window_close"}
+
+
+
 

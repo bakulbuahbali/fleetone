@@ -1,3 +1,4 @@
+
 # FleetOne Contract — Full Structural Inventory
 
 Owned persistent models:

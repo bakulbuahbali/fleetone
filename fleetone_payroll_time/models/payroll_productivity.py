@@ -23,7 +23,7 @@ class FleetOnePayrollProductivity(models.Model):
     payroll_overtime_hours = fields.Float(readonly=True, digits=(16, 2))
     payroll_hours = fields.Float(readonly=True, digits=(16, 2), index=True)
     payroll_cost = fields.Monetary(readonly=True, currency_field="currency_id")
-    repair_hours = fields.Float(readonly=True, digits=(16, 2), help="Canonical employee/mechanic hours from fleetone.repair.labor.")
+    repair_hours = fields.Float(readonly=True, digits=(16, 2), help="Completed employee/mechanic labor from Closed Repair Orders only; excludes draft, cancelled and reopened orders.")
     repair_labor_amount = fields.Monetary(readonly=True, currency_field="currency_id")
     non_repair_hours = fields.Float(readonly=True, digits=(16, 2), help="Approved Time Tracker hours such as training, vacation, sick, admin, or other.")
     accounted_hours = fields.Float(readonly=True, digits=(16, 2), help="Repair hours plus approved non-repair Time Tracker hours. Trip/Assignment context is intentionally not double-counted.")
@@ -67,10 +67,11 @@ class FleetOnePayrollProductivity(models.Model):
         self.ensure_one(); return {"type":"ir.actions.act_window","name":_("Approved Non-Repair Time"),"res_model":"fleetone.driver.time","view_mode":"list,form,calendar,pivot,graph","domain":[("company_id","=",self.company_id.id),("driver_id","=",self.driver_id.id),("date",">=",self.period_id.date_start),("date","<=",self.period_id.date_end),("state","=","approved")]}
 
     def action_view_repair_labor(self):
-        self.ensure_one(); return {"type":"ir.actions.act_window","name":_("Repair Labor"),"res_model":"fleetone.repair.labor","view_mode":"list,form","domain":[("company_id","=",self.company_id.id),("mechanic_id","=",self.driver_id.id),("work_type","=","employee"),("work_date",">=",self.period_id.date_start),("work_date","<=",self.period_id.date_end)]}
+        self.ensure_one(); return {"type":"ir.actions.act_window","name":_("Repair Labor"),"res_model":"fleetone.repair.labor","view_mode":"list,form","domain":[("company_id","=",self.company_id.id),("mechanic_id","=",self.driver_id.id),("work_type","=","employee"),("repair_order_id.state","=","closed"),("job_id.completed","=",True),("work_date",">=",self.period_id.date_start),("work_date","<=",self.period_id.date_end)]}
 
     def action_view_trips(self):
         self.ensure_one()
         start_dt = datetime.combine(self.period_id.date_start, time.min)
         end_dt = datetime.combine(self.period_id.date_end + timedelta(days=1), time.min)
         return {"type":"ir.actions.act_window","name":_("Completed Trips"),"res_model":"fleetone.trip","view_mode":"list,form,calendar","domain":[("company_id","=",self.company_id.id),("driver_id","=",self.driver_id.id),("state","=","completed"),("actual_start","<",end_dt),("actual_end",">",start_dt)]}
+

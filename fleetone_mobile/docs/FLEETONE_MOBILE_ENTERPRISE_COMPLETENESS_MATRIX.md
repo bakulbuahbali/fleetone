@@ -1,3 +1,4 @@
+
 # FleetOne Mobile — Enterprise Completeness Matrix
 
 | Capability | Source result | Runtime status |
@@ -41,3 +42,4 @@ Source/static PASS is intentionally not equivalent to Odoo runtime, production o
 
 
 Runtime repair 19.0.2.0.1: PWA static-resource lookup uses Odoo 19 `odoo.tools.file_open`; removed `get_module_resource` is validator-forbidden. Windows activation must still be rerun before runtime PASS is claimed.
+

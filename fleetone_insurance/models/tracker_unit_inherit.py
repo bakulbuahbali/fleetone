@@ -68,4 +68,3 @@ class FleetoneTrackerUnit(models.Model):
         if not self.vehicle_id:
             return False
         return self.vehicle_id.action_open_fleetone_insurance_claims()
-

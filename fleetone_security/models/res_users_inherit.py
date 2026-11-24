@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # Copyright (C) FleetOne
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0.en.html)
@@ -300,7 +299,7 @@ class ResUsers(models.Model):
                     default=str,
                 )
 
-                self._log_security_change(
+                user._log_security_change(
                     name=_("User security fields updated"),
                     event_type=event_type,
                     severity=severity,
@@ -326,7 +325,7 @@ class ResUsers(models.Model):
         """
         current_user = self.env.user
         for user in self:
-            if user == current_user and not current_user._is_superuser():
+            if user == current_user and not self.env.is_superuser():
                 raise UserError(_("You cannot lock your own account."))
 
             vals = {
@@ -336,7 +335,7 @@ class ResUsers(models.Model):
             }
             user.write(vals)
 
-            self._log_security_change(
+            user._log_security_change(
                 name=_("User account locked"),
                 event_type="access_assignment",
                 severity="high",
@@ -381,7 +380,7 @@ class ResUsers(models.Model):
                 }
             )
 
-            self._log_security_change(
+            user._log_security_change(
                 name=_("User account unlocked"),
                 event_type="access_assignment",
                 severity="medium",
@@ -412,7 +411,7 @@ class ResUsers(models.Model):
                 }
             )
 
-            self._log_security_change(
+            user._log_security_change(
                 name=_("User access review marked as OK"),
                 event_type="config_change",
                 severity="info",

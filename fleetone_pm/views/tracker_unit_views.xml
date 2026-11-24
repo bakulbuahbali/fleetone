@@ -6,11 +6,10 @@
         <field name="inherit_id" ref="fleetone_tracker.view_fleetone_tracker_unit_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_open_due_pm" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" groups="fleetone_pm.group_fleetone_pm_viewer">
+                <button name="action_open_due_pm" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" groups="fleetone_pm.group_fleetone_pm_viewer" title="Exclamation triangle">
                     <field name="pm_due_count" widget="statinfo" string="Due PM"/>
                 </button>
             </xpath>
         </field>
     </record>
 </odoo>
-

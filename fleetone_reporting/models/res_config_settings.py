@@ -28,3 +28,4 @@ class ResConfigSettings(models.TransientModel):
             if not 100 <= record.fleetone_reporting_run_line_limit <= 20000:
                 raise ValidationError(_("Maximum Reporting Lines must be between 100 and 20,000."))
 
+

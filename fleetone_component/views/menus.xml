@@ -40,6 +40,8 @@
         <menuitem id="menu_fleetone_component_configuration" name="Configuration"
                   parent="menu_fleetone_component_root" sequence="20"
                   groups="fleetone_component.group_fleetone_component_manager"/>
+        <menuitem id="component_assembly_menu_act" name="Assembly Codes"
+                  parent="menu_fleetone_component_configuration" action="action_fleetone_assembly_code" sequence="5"/>
         <menuitem id="component_category_menu_act" name="Component Categories"
                   parent="menu_fleetone_component_configuration" action="action_component_category" sequence="10"/>
         <menuitem id="component_brand_menu_act" name="Component Brands"
@@ -64,4 +66,7 @@
                   parent="menu_fleetone_component_analysis" action="fleetone_component_attachment_analysis_action" sequence="40"/>
     </data>
 </odoo>
+
+
+
 

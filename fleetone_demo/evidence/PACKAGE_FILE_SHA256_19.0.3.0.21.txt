@@ -1,5 +1,3 @@
-
-
 FLEETONE_DEMO_PACKAGE_FILE_SHA256
 VERSION: 19.0.3.0.21
 EXCLUDES: this inventory file; generated caches
@@ -351,5 +349,3 @@ ad1a631c38b7650b5571d36bcf6954d6e4f47319bf8d6a1bc38d2e5393d490e3  views/res_conf
 2bb02d1fefa2bddf0d445f3f4c873c74829f0e233053cebaecb04a93852442e6  wizards/demo_reset_preview_views.xml
 6d7d614711f2dcabed106a43c1ab648e0dcaf3d4b27cba20523f9e2787c5230b  wizards/demo_reset_rebuild.py
 68d87674df37fa991f06e59ab3b4b13ae76be335061cda3fe306fd9402de7f20  wizards/demo_reset_rebuild_views.xml
-
-

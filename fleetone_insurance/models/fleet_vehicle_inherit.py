@@ -85,4 +85,3 @@ class FleetVehicle(models.Model):
     def action_register_fleetone_insurance_claim(self):
         self.ensure_one(); require_insurance_user(self.env)
         return {"type": "ir.actions.act_window", "name": _("Register Insurance Claim"), "res_model": "fleetone.insurance.claim.register.wizard", "view_mode": "form", "target": "new", "context": {"default_vehicle_id": self.id, "default_policy_id": self.fleetone_primary_insurance_policy_id.id if self.fleetone_primary_insurance_policy_id else False}}
-

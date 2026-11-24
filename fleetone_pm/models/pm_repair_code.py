@@ -21,6 +21,15 @@ class FleetOnePMRepairCode(models.Model):
     # Odoo 19 view safety: selector domains only filter active choices.
     # Company compatibility remains a backend invariant in _check_business_scope()
     # and visibility remains controlled by record rules.
+    assembly_code_id = fields.Many2one(
+        "fleetone.assembly.code",
+        string="Assembly Code",
+        ondelete="restrict",
+        tracking=True,
+        domain="[('company_id', '=', company_id), ('active', '=', True)]",
+        help="FleetWise major physical Unit assembly used for repair classification and cost analysis.",
+    )
+
     cost_code_id = fields.Many2one(
         "fleetone.cost.code",
         string="Default Cost Code",
@@ -31,7 +40,7 @@ class FleetOnePMRepairCode(models.Model):
     )
     component_category_id = fields.Many2one(
         "fleetone.component.category",
-        string="Assembly / Component Category",
+        string="Component Category (Optional)",
         ondelete="restrict",
         tracking=True,
         domain="[('active', '=', True)]",
@@ -90,9 +99,11 @@ class FleetOnePMRepairCode(models.Model):
             if record.estimated_hours < 0:
                 raise ValidationError(_("Estimated Labor Hours cannot be negative."))
 
-    @api.constrains("company_id", "cost_code_id", "component_category_id")
+    @api.constrains("company_id", "assembly_code_id", "cost_code_id", "component_category_id")
     def _check_business_scope(self):
         for record in self:
+            if record.assembly_code_id and record.assembly_code_id.company_id != record.company_id:
+                raise ValidationError(_("Assembly Code must belong to the PM Repair Code company."))
             if record.cost_code_id and record.cost_code_id.company_id and record.cost_code_id.company_id != record.company_id:
                 raise ValidationError(_("Cost Code must be shared or belong to the PM Repair Code company."))
             if record.component_category_id and record.component_category_id.company_id and record.component_category_id.company_id != record.company_id:
@@ -147,4 +158,3 @@ class FleetOnePMRepairCode(models.Model):
             if self.env["fleetone.vehicle.pm.schedule"].with_context(active_test=False).search_count([("repair_code_id", "=", record.id)]):
                 raise UserError(_("Archive this PM Repair Code instead of deleting it because Unit PM history exists."))
         return super().unlink()
-

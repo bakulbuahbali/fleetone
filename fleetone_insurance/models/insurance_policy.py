@@ -4,6 +4,7 @@
 from datetime import timedelta
 
 from odoo import api, fields, models, _
+from odoo.addons.fleetone_base.tools.domain import boolean_domain
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 from .common import (
@@ -101,7 +102,7 @@ class FleetOneInsurancePolicy(models.Model):
         tracking=True,
         help="How many days before expiry FleetOne should create a renewal review activity.",
     )
-    renewal_notice_date = fields.Date(compute="_compute_date_metrics", store=True, index=True)
+    renewal_notice_date = fields.Date(compute="_compute_renewal_notice_date", store=True, index=True)
     days_to_expire = fields.Integer(compute="_compute_date_metrics")
     is_expiring = fields.Boolean(compute="_compute_date_metrics", search="_search_is_expiring")
     is_expired = fields.Boolean(compute="_compute_date_metrics", search="_search_is_expired")
@@ -135,9 +136,9 @@ class FleetOneInsurancePolicy(models.Model):
         currency_field="currency_id", compute="_compute_totals", store=True
     )
     approved_claim_total = fields.Monetary(
-        currency_field="currency_id", compute="_compute_totals"
+        currency_field="currency_id", compute="_compute_claim_totals"
     )
-    paid_claim_total = fields.Monetary(currency_field="currency_id", compute="_compute_totals")
+    paid_claim_total = fields.Monetary(currency_field="currency_id", compute="_compute_claim_totals")
 
     # Operational children
     coverage_ids = fields.One2many(
@@ -199,15 +200,19 @@ class FleetOneInsurancePolicy(models.Model):
     document_count = fields.Integer(compute="_compute_counts")
     purchase_count = fields.Integer(compute="_compute_counts")
 
-    @api.depends("date_start", "date_end", "renewal_notice_days", "state")
-    def _compute_date_metrics(self):
-        today = fields.Date.context_today(self)
+    @api.depends("date_end", "renewal_notice_days")
+    def _compute_renewal_notice_date(self):
         for policy in self:
             policy.renewal_notice_date = (
                 policy.date_end - timedelta(days=policy.renewal_notice_days)
                 if policy.date_end and policy.renewal_notice_days >= 0
                 else False
             )
+
+    @api.depends("date_end", "renewal_notice_date", "state")
+    def _compute_date_metrics(self):
+        today = fields.Date.context_today(self)
+        for policy in self:
             policy.days_to_expire = (policy.date_end - today).days if policy.date_end else 0
             policy.is_expired = bool(policy.date_end and policy.date_end < today)
             policy.is_expiring = bool(
@@ -219,47 +224,31 @@ class FleetOneInsurancePolicy(models.Model):
             )
 
     def _search_is_expiring(self, operator, value):
-        if operator not in ("=", "!=") or not isinstance(value, bool):
-            raise ValueError("is_expiring only supports Boolean = / != searches")
         today = fields.Date.context_today(self)
-        wanted = value if operator == "=" else not value
-        active_domain = [
+        return boolean_domain(operator, value, [
             ("state", "in", ("active", "suspended")),
             ("date_end", ">=", today),
             ("renewal_notice_date", "!=", False),
             ("renewal_notice_date", "<=", today),
-        ]
-        if wanted:
-            return active_domain
-        return [
-            "|", "|", "|", "|",
-            ("state", "not in", ("active", "suspended")),
-            ("date_end", "=", False),
-            ("date_end", "<", today),
-            ("renewal_notice_date", "=", False),
-            ("renewal_notice_date", ">", today),
-        ]
+        ])
 
     def _search_is_expired(self, operator, value):
-        if operator not in ("=", "!=") or not isinstance(value, bool):
-            raise ValueError("is_expired only supports Boolean = / != searches")
         today = fields.Date.context_today(self)
-        wanted = value if operator == "=" else not value
-        domain = [("date_end", "<", today)]
-        return domain if wanted else ["|", ("date_end", "=", False), ("date_end", ">=", today)]
+        return boolean_domain(operator, value, [("date_end", "<", today)])
 
     @api.depends(
         "premium_ids.amount",
         "premium_ids.paid",
-        "claim_ids.approved_amount",
-        "claim_ids.paid_amount",
-        "claim_ids.state",
     )
     def _compute_totals(self):
         for policy in self:
             policy.premium_total = sum(policy.premium_ids.mapped("amount"))
             policy.paid_premium_total = sum(policy.premium_ids.filtered("paid").mapped("amount"))
             policy.unpaid_premium_total = policy.premium_total - policy.paid_premium_total
+
+    @api.depends("claim_ids.approved_amount", "claim_ids.paid_amount", "claim_ids.state")
+    def _compute_claim_totals(self):
+        for policy in self:
             policy.approved_claim_total = sum(
                 policy.claim_ids.filtered(lambda claim: claim.state in ("approved", "paid", "closed")).mapped("approved_amount")
             )
@@ -621,4 +610,3 @@ class FleetOneInsurancePolicy(models.Model):
             policy._create_event("policy_expired", _("Policy expired automatically by scheduled review."))
             policy.vehicle_ids._sync_vehicle_summary()
         return True
-

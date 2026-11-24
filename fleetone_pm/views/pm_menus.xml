@@ -12,4 +12,3 @@
     <menuitem id="menu_fleetone_pm_repair_codes" name="PM Repair Codes" parent="menu_fleetone_pm_configuration" action="action_fleetone_pm_repair_code" sequence="30" groups="fleetone_pm.group_fleetone_pm_manager"/>
     <menuitem id="menu_fleetone_pm_settings" name="Settings" parent="menu_fleetone_pm_configuration" action="fleetone_base.action_fleetone_settings" sequence="90" groups="fleetone_pm.group_fleetone_pm_manager"/>
 </odoo>
-

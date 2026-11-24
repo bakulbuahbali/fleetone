@@ -52,3 +52,16 @@ class TestFleetOneCostAnalytics(TransactionCase):
             "insurer_id",
         )
 
+
+    def test_06_empty_dimensions_are_exact_in_drilldown(self):
+        row = self.env["fleetone.cost.analytics"].create({
+            "year": 2026, "month": 10,
+            "period_start": "2026-10-01", "period_end": "2026-10-31",
+            "source": "service", "company_id": self.env.company.id,
+        })
+        model, domain = row._source_domain()
+        for name in ("vehicle_id", "cost_code_id", "department_id", "location_id"):
+            self.assertIn((name, "=", False), domain)
+        vendor_field = row._vendor_field(model)
+        if vendor_field:
+            self.assertIn((vendor_field, "=", False), domain)

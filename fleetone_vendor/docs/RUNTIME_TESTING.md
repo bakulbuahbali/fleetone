@@ -1,4 +1,3 @@
-
 # FleetOne Vendor — Windows Runtime Acceptance
 
 This package has been source/static validated only.  ChatGPT has not installed

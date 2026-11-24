@@ -1,0 +1,31 @@
+FLEETONE_COMPONENT_RUNTIME_CORRECTION_19.0.2.1.1
+SOURCE: fleetone(20261006-213852).md
+RUNTIME_DEFECT: XML declaration allowed only at the start of the document
+SCOPE: full fleetone_component addon; same XML-prefix defect family audited globally
+FILES_EXTRACTED: 88
+XML_PREFIXES_NORMALIZED: 29
+PYTHON_FILES_CHECKED: 37
+XML_FILES_CHECKED: 29
+CSV_FILES_CHECKED: 1
+UNIQUE_XML_IDS_SEEN: 244
+CROSS_FILE_XML_ID_REUSE_NOTED: 4
+CROSS_FILE_XML_ID_REUSE:
+  component_category_electrical: data/component_category_data.xml -> data/component_dogfooding_data.xml
+  component_category_engine: data/component_category_data.xml -> data/component_dogfooding_data.xml
+  component_category_powertrain: data/component_category_data.xml -> data/component_dogfooding_data.xml
+  component_category_transmission: data/component_category_data.xml -> data/component_dogfooding_data.xml
+PROVEN_SECURITY_XML_BLOCKER: FIXED
+ALL_XML_DECLARATIONS_AT_BYTE_ZERO: PASS
+ALL_XML_PARSE: PASS
+PYTHON_AST: PASS
+CSV_PARSE: PASS
+MANIFEST_DATA_COMPLETENESS: PASS
+DUPLICATE_XML_ID_WITHIN_FILE_CHECK: PASS
+ODOO19_TREE_CHECK: PASS
+ASSEMBLY_DISTINCT_FROM_COMPONENT_CATEGORY: PRESERVED
+DEPENDENCY_DIRECTION: PASS
+SOURCE_STATIC_VALIDATION: PASS
+WINDOWS_ODOO_UPGRADE: NOT YET CLAIMED
+
+
+

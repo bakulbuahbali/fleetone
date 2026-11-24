@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """PWA shell routes. Business operations remain in the secured Mobile API."""
 
@@ -50,3 +51,4 @@ class FleetOneMobilePWA(http.Controller):
             ("Content-Type", "application/manifest+json; charset=utf-8"),
             ("Cache-Control", "public, max-age=3600"),
         ])
+

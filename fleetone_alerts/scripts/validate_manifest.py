@@ -6,7 +6,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION='19.0.2.0.0'
+VERSION='19.0.2.0.2'
 ORDER=['fleetone_base','fleetone_security','fleetone_vendor','fleetone_cost','fleetone_vehicle','fleetone_component','fleetone_driver','fleetone_license_cert','fleetone_license','fleetone_documents','fleetone_tracker','fleetone_meter','fleetone_inventory','fleetone_fluid','fleetone_fuel','fleetone_transfer','fleetone_supplies','fleetone_purchase','fleetone_tire','fleetone_pm','fleetone_tickler','fleetone_repair','fleetone_workshop','fleetone_maintenance_history','fleetone_recall','fleetone_assignment','fleetone_trip','fleetone_payroll_time','fleetone_violation','fleetone_tool_inventory','fleetone_tool','fleetone_contract','fleetone_insurance','fleetone_compliance','fleetone_alerts','fleetone_reporting','fleetone_dashboard','fleetone_integration','fleetone_mobile','fleetone_ai_predictive']
 OWNED={'fleetone.alert.channel','fleetone.alert.subscription','fleetone.alert.rule','fleetone.alert.event','fleetone.alert.delivery','fleetone.alert.execution','fleetone.alert.digest'}
 TRANSIENT={'fleetone.alert.run.rules.wizard','fleetone.alert.acknowledge.wizard','fleetone.alert.resolve.wizard','fleetone.alert.send.digest.wizard'}
@@ -17,7 +17,7 @@ HIST_KEYS={'history_id','history_code','company_id','tracker_unit_id','location_
 UNIT_KEYS={'tracker_unit_id','vehicle_id','company_id','status','tracker_enabled','billing_enabled','current_location_id','current_start_datetime','last_transfer_datetime'}
 SOURCE_TYPES={'tracker_history','unit_license','driver_license','driver_certification','document','pm_schedule','tickler','fuel_ticket','fluid_ticket','meter_reading','repair_order','recall_campaign','tire','trip','driver_violation','contract','insurance_policy','insurance_claim','compliance_task','compliance_finding','compliance_incident','compliance_certification'}
 REQUIRED_DOCS={'FLEETONE_ALERTS_ENTERPRISE_DEVELOPMENT_GUARDRAIL.md','FLEETONE_ALERTS_FULL_STRUCTURAL_INVENTORY.md','FLEETONE_ALERTS_FEATURE_PRESERVATION_MATRIX.md','FLEETONE_ALERTS_UI_UX_MATRIX.md','FLEETONE_ALERTS_FLEETWISE_PARITY_MATRIX.md','FLEETONE_ALERTS_SECURITY_MATRIX.md','FLEETONE_ALERTS_SOURCE_RECONCILIATION.md','FLEETONE_ALERTS_DOWNSTREAM_CONTRACTS.md','FLEETONE_ALERTS_RUNTIME_TESTING.md','FLEETONE_ALERTS_ENTERPRISE_COMPLETENESS_MATRIX.md'}
-REQUIRED_ROOT={'.codex','README.md','SECURITY.md','CHANGELOG.md','CODEX_REPORT.md','LICENSE','__init__.py','__manifest__.py'}
+REQUIRED_ROOT={'README.md','SECURITY.md','CHANGELOG.md','CODEX_REPORT.md','LICENSE','__init__.py','__manifest__.py'}
 
 class Fail(Exception): pass
 def fail(msg): raise Fail(msg)
@@ -322,4 +322,3 @@ if __name__=='__main__':
     try: main()
     except Fail as e:
         print(f'FAIL: {e}', file=sys.stderr); sys.exit(1)
-

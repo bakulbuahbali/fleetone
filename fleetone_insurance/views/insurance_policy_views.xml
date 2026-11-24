@@ -26,16 +26,16 @@
       <field name="state" widget="statusbar" statusbar_visible="draft,active,suspended,expired,closed,cancelled"/>
     </header><sheet>
       <div class="oe_button_box" name="button_box">
-        <button name="action_view_units" type="object" class="oe_stat_button" icon="fa-truck"><field name="vehicle_count" widget="statinfo" string="Units"/></button>
-        <button name="action_view_coverage" type="object" class="oe_stat_button" icon="fa-shield"><field name="coverage_count" widget="statinfo" string="Coverage"/></button>
-        <button name="action_view_claims" type="object" class="oe_stat_button" icon="fa-clipboard"><field name="claim_count" widget="statinfo" string="Claims"/></button>
-        <button name="action_view_endorsements" type="object" class="oe_stat_button" icon="fa-edit"><field name="endorsement_count" widget="statinfo" string="Endorsements"/></button>
-        <button name="action_view_premiums" type="object" class="oe_stat_button" icon="fa-money"><field name="premium_count" widget="statinfo" string="Premiums"/></button>
-        <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-paperclip"><field name="document_count" widget="statinfo" string="Documents"/></button>
-        <button name="action_view_purchases" type="object" class="oe_stat_button" icon="fa-shopping-cart"><field name="purchase_count" widget="statinfo" string="Purchases"/></button>
-        <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-history"><div class="o_stat_info"><span class="o_stat_text">Audit Trail</span></div></button>
-        <button name="action_view_renewals" type="object" class="oe_stat_button" icon="fa-refresh"><field name="renewal_count" widget="statinfo" string="Renewals"/></button>
-        <button name="action_open_contract" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not contract_id"><div class="o_stat_info"><span class="o_stat_text">Contract</span></div></button>
+        <button name="action_view_units" type="object" class="oe_stat_button" icon="fa-truck" title="Vehicle"><field name="vehicle_count" widget="statinfo" string="Units"/></button>
+        <button name="action_view_coverage" type="object" class="oe_stat_button" icon="fa-shield" title="Shield"><field name="coverage_count" widget="statinfo" string="Coverage"/></button>
+        <button name="action_view_claims" type="object" class="oe_stat_button" icon="fa-clipboard" title="Clipboard"><field name="claim_count" widget="statinfo" string="Claims"/></button>
+        <button name="action_view_endorsements" type="object" class="oe_stat_button" icon="fa-edit" title="Edit"><field name="endorsement_count" widget="statinfo" string="Endorsements"/></button>
+        <button name="action_view_premiums" type="object" class="oe_stat_button" icon="fa-money" title="Money"><field name="premium_count" widget="statinfo" string="Premiums"/></button>
+        <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-paperclip" title="Paperclip"><field name="document_count" widget="statinfo" string="Documents"/></button>
+        <button name="action_view_purchases" type="object" class="oe_stat_button" icon="fa-shopping-cart" title="Shopping cart"><field name="purchase_count" widget="statinfo" string="Purchases"/></button>
+        <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-history" title="History"><div class="o_stat_info"><span class="o_stat_text">Audit Trail</span></div></button>
+        <button name="action_view_renewals" type="object" class="oe_stat_button" icon="fa-refresh" title="Refresh"><field name="renewal_count" widget="statinfo" string="Renewals"/></button>
+        <button name="action_open_contract" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not contract_id" title="File text o"><div class="o_stat_info"><span class="o_stat_text">Contract</span></div></button>
       </div>
       <widget name="web_ribbon" title="EXPIRING" bg_color="text-bg-warning" invisible="not is_expiring or state != 'active'"/>
       <widget name="web_ribbon" title="EXPIRED" bg_color="text-bg-danger" invisible="state != 'expired' and not is_expired"/>
@@ -43,9 +43,9 @@
       <group><group string="Insurance Parties"><field name="company_id"/><field name="insurer_id" options="{'no_create': True}"/><field name="broker_id" options="{'no_create': True}"/><field name="external_policy_number"/><field name="contract_id" options="{'no_create': True}"/></group><group string="Policy Period"><field name="date_start"/><field name="date_end"/><field name="renewal_notice_days"/><field name="renewal_notice_date" readonly="1"/><field name="days_to_expire" readonly="1"/><field name="auto_renew"/><field name="responsible_user_id"/></group></group>
       <group><group string="Financial Summary"><field name="currency_id"/><field name="insured_value"/><field name="premium_total" readonly="1"/><field name="paid_premium_total" readonly="1"/><field name="unpaid_premium_total" readonly="1"/></group><group string="Claim Summary"><field name="open_claim_count" readonly="1"/><field name="approved_claim_total" readonly="1"/><field name="paid_claim_total" readonly="1"/><field name="previous_policy_id" readonly="1"/></group></group>
       <div class="d-flex gap-2 my-2">
-        <button name="action_open_claim_register_wizard" type="object" string="Register Claim" class="btn btn-primary" icon="fa-plus-circle" invisible="state != 'active'" groups="fleetone_insurance.group_fleetone_insurance_user"/>
-        <button name="action_open_endorsement_wizard" type="object" string="Create Endorsement" class="btn btn-secondary" icon="fa-edit" invisible="state not in ('active','suspended')" groups="fleetone_insurance.group_fleetone_insurance_user"/>
-        <button name="action_print_policy" type="object" string="Print Policy Schedule" class="btn btn-secondary" icon="fa-print"/>
+        <button name="action_open_claim_register_wizard" type="object" string="Register Claim" class="btn btn-primary" icon="fa-plus-circle" invisible="state != 'active'" groups="fleetone_insurance.group_fleetone_insurance_user" title="Register Claim"/>
+        <button name="action_open_endorsement_wizard" type="object" string="Create Endorsement" class="btn btn-secondary" icon="fa-edit" invisible="state not in ('active','suspended')" groups="fleetone_insurance.group_fleetone_insurance_user" title="Create Endorsement"/>
+        <button name="action_print_policy" type="object" string="Print Policy Schedule" class="btn btn-secondary" icon="fa-print" title="Print Policy Schedule"/>
       </div>
       <notebook>
         <page string="Covered Units"><field name="vehicle_ids" readonly="state != 'draft'"><list editable="bottom"><field name="vehicle_id"/><field name="insured_value"/><field name="date_start"/><field name="date_end"/><field name="is_primary"/><field name="active"/><button name="action_make_primary" type="object" icon="fa-star" title="Make Primary" invisible="is_primary or not active" groups="fleetone_insurance.group_fleetone_insurance_manager"/><button name="action_open_vehicle" type="object" icon="fa-external-link" title="Open Unit"/></list></field></page>
@@ -60,4 +60,3 @@
   </record>
   <record id="action_insurance_policy" model="ir.actions.act_window"><field name="name">Insurance Policies</field><field name="res_model">fleetone.insurance.policy</field><field name="view_mode">list,kanban,form,calendar,pivot,graph</field><field name="search_view_id" ref="view_insurance_policy_search"/></record>
 </odoo>
-

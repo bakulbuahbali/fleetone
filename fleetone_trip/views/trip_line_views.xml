@@ -7,3 +7,7 @@
   <record id="view_trip_line_graph" model="ir.ui.view"><field name="name">fleetone.trip.line.graph</field><field name="model">fleetone.trip.line</field><field name="arch" type="xml"><graph><field name="trip_id"/><field name="quantity" type="measure"/><field name="weight_kg" type="measure"/></graph></field></record>
   <record id="action_trip_line" model="ir.actions.act_window"><field name="name">Trip Manifest</field><field name="res_model">fleetone.trip.line</field><field name="view_mode">list,form,pivot,graph</field><field name="search_view_id" ref="view_trip_line_search"/></record>
 </odoo>
+
+
+
+

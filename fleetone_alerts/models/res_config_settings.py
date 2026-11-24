@@ -34,4 +34,3 @@ class ResConfigSettings(models.TransientModel):
                 raise ValidationError(_("Alert Evaluation Batch Size must be between 1 and 5000."))
             if settings.fleetone_alerts_default_cooldown_hours < 0 or settings.fleetone_alerts_default_cooldown_hours > 8760:
                 raise ValidationError(_("Default Alert Cooldown Hours must be between 0 and 8760."))
-

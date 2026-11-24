@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Source-backed Sales/Full/Training enterprise master spine and baseline operations.
 
@@ -793,5 +791,3 @@ class FleetOneDemoEnterpriseProfile(models.AbstractModel):
             "presentation_story": "PT Nusantara Logistics Demo / Hero Units A-F",
             "bounded_stage_results": results,
         }
-
-

@@ -1,0 +1,1625 @@
+{
+  "source_file": "fleetone(20261017-064519).md",
+  "source_sha256": "34b38ef91dcf3a0581b971692923d691ef6c0b79d3a14bbca7ad8ac6ef91152f",
+  "models": {
+    "fleet.vehicle": {
+      "fields": [
+        "battery_component_id",
+        "component_attachment_count",
+        "component_attachment_ids",
+        "component_event_count",
+        "component_event_ids",
+        "component_installed_count",
+        "component_meter_count",
+        "component_meter_ids",
+        "component_registry_ids",
+        "component_total_count",
+        "engine_component_id",
+        "fleetone_acquisition_vendor_id",
+        "fleetone_attachment_count",
+        "fleetone_cost_analytics_count",
+        "fleetone_expected_gph_max",
+        "fleetone_expected_gph_min",
+        "fleetone_front_tire_size",
+        "fleetone_in_service_date",
+        "fleetone_meter_anomaly_count",
+        "fleetone_meter_count",
+        "fleetone_meter_ids",
+        "fleetone_meter_reading_count",
+        "fleetone_meter_replacement_count",
+        "fleetone_out_of_service_date",
+        "fleetone_picture_count",
+        "fleetone_picture_ids",
+        "fleetone_primary_lifetime_value",
+        "fleetone_primary_meter_date",
+        "fleetone_primary_meter_id",
+        "fleetone_primary_meter_type_live",
+        "fleetone_primary_meter_value",
+        "fleetone_rear_tire_size",
+        "fleetone_security_audit_count",
+        "fleetone_tire_configuration",
+        "fleetone_unit_type",
+        "fleetone_vehicle_condition_id",
+        "fleetone_vehicle_insurer_id",
+        "fleetone_vehicle_lessor_id",
+        "fleetone_vehicle_lifecycle_note",
+        "fleetone_vehicle_lifecycle_state",
+        "fleetone_vehicle_operator_id",
+        "fleetone_vehicle_owner_id",
+        "fleetone_vehicle_serial_number",
+        "transmission_component_id"
+      ],
+      "methods": [
+        "_check_fleetone_unit_gph_range",
+        "_check_fleetone_vehicle_condition_company",
+        "_check_fleetone_vehicle_lifecycle_dates",
+        "_check_fleetone_vehicle_unit_id_character_set",
+        "_check_fleetone_vehicle_vendor_company",
+        "_check_primary_components_installed",
+        "_compute_component_counts",
+        "_compute_fleetone_meter_summary",
+        "_compute_fleetone_vehicle_counts",
+        "_compute_primary_components",
+        "_fleetone_after_unit_id_change",
+        "_fleetone_find_primary_component",
+        "_fleetone_vehicle_apply_transition",
+        "_fleetone_vehicle_default_native_model",
+        "_fleetone_vehicle_find_status",
+        "_fleetone_vehicle_internal_write",
+        "_fleetone_vehicle_is_internal_write",
+        "_fleetone_vehicle_require_manager",
+        "_fleetone_vehicle_sync_acquisition_vendor_partner",
+        "_onchange_fleetone_acquisition_vendor_id",
+        "_onchange_fleetone_model_efficiency_defaults",
+        "action_create_primary_meter",
+        "action_fleetone_apply_model_efficiency_defaults",
+        "action_fleetone_mark_sold",
+        "action_fleetone_open_attachments",
+        "action_fleetone_open_cost_analytics",
+        "action_fleetone_open_pictures",
+        "action_fleetone_open_security_audit",
+        "action_fleetone_out_of_service",
+        "action_fleetone_put_in_service",
+        "action_fleetone_reactivate",
+        "action_fleetone_retire",
+        "action_record_primary_meter_reading",
+        "action_replace_primary_meter",
+        "action_view_all_related_components",
+        "action_view_component_attachments",
+        "action_view_component_events",
+        "action_view_component_meters",
+        "action_view_fleetone_meter_readings",
+        "action_view_fleetone_meter_replacements",
+        "action_view_fleetone_meters",
+        "action_view_installed_components",
+        "copy",
+        "create",
+        "fleetone_change_unit_id",
+        "unlink",
+        "write"
+      ],
+      "inherits": [
+        "fleet.vehicle",
+        "fleetone.security.audit.mixin"
+      ]
+    },
+    "fleet.vehicle.model": {
+      "fields": [
+        "fleetone_expected_gph_max",
+        "fleetone_expected_gph_min",
+        "fleetone_expected_mpg_max",
+        "fleetone_expected_mpg_min"
+      ],
+      "methods": [
+        "_check_fleetone_efficiency_defaults"
+      ],
+      "inherits": [
+        "fleet.vehicle.model"
+      ]
+    },
+    "fleet.vehicle.odometer": {
+      "fields": [
+        "fleetone_meter_id",
+        "fleetone_meter_reading_id"
+      ],
+      "methods": [
+        "create",
+        "fleetone_meter_unlink_linked",
+        "unlink",
+        "write"
+      ],
+      "inherits": [
+        "fleet.vehicle.odometer"
+      ]
+    },
+    "fleetone.assembly.code": {
+      "fields": [
+        "active",
+        "code",
+        "company_id",
+        "description",
+        "name",
+        "repair_scope_note",
+        "sequence"
+      ],
+      "methods": [
+        "_check_identity",
+        "_require_manager",
+        "action_archive",
+        "action_restore",
+        "create",
+        "unlink",
+        "write"
+      ],
+      "inherits": [
+        "mail.activity.mixin",
+        "mail.thread"
+      ]
+    },
+    "fleetone.component.assembly.link": {
+      "fields": [
+        "child_id",
+        "company_id",
+        "end_date",
+        "open_key",
+        "parent_id",
+        "reference",
+        "start_date",
+        "state"
+      ],
+      "methods": [
+        "_compute_key",
+        "create",
+        "unlink",
+        "write"
+      ],
+      "inherits": []
+    },
+    "fleetone.component.attachment": {
+      "fields": [
+        "active",
+        "attachment_id",
+        "company_id",
+        "description",
+        "display_name_full",
+        "document_date",
+        "document_type",
+        "event_id",
+        "file_name",
+        "file_size",
+        "is_public",
+        "linked_document_ref",
+        "mimetype",
+        "name",
+        "note",
+        "partner_id",
+        "reference",
+        "registry_id",
+        "template_id",
+        "url",
+        "vehicle_id"
+      ],
+      "methods": [
+        "_check_attachment_company",
+        "_check_reference_trim",
+        "_check_target_is_set",
+        "_compute_display_name_full",
+        "_normalize_vals",
+        "_onchange_event_id",
+        "_onchange_registry_id",
+        "_onchange_template_id",
+        "_selection_linked_document_ref",
+        "_sync_ir_attachment_res_model_res_id",
+        "action_open_file",
+        "action_view_event",
+        "action_view_registry",
+        "action_view_template",
+        "action_view_vehicle",
+        "create",
+        "name_get",
+        "write"
+      ],
+      "inherits": [
+        "mail.activity.mixin",
+        "mail.thread"
+      ]
+    },
+    "fleetone.component.brand": {
+      "fields": [
+        "active",
+        "code",
+        "company_id",
+        "description",
+        "logo",
+        "model_count",
+        "name",
+        "note",
+        "registry_count",
+        "sequence",
+        "support_email",
+        "support_phone",
+        "template_count",
+        "website"
+      ],
+      "methods": [
+        "_check_code_format",
+        "_check_website",
+        "_compute_model_count",
+        "_compute_registry_count",
+        "_compute_template_count",
+        "action_view_models",
+        "action_view_registries",
+        "action_view_templates",
+        "create",
+        "name_get",
+        "write"
+      ],
+      "inherits": [
+        "mail.activity.mixin",
+        "mail.thread"
+      ]
+    },
+    "fleetone.component.category": {
+      "fields": [
+        "active",
+        "child_count",
+        "child_ids",
+        "code",
+        "color",
+        "company_id",
+        "complete_name",
+        "description",
+        "name",
+        "note",
+        "parent_id",
+        "parent_path",
+        "sequence",
+        "template_count"
+      ],
+      "methods": [
+        "_check_code_format",
+        "_check_parent_recursion",
+        "_compute_child_count",
+        "_compute_complete_name",
+        "_compute_template_count",
+        "action_view_templates",
+        "create",
+        "name_get",
+        "write"
+      ],
+      "inherits": [
+        "mail.activity.mixin",
+        "mail.thread"
+      ]
+    },
+    "fleetone.component.definition.mixin": {
+      "fields": [
+        "active",
+        "code",
+        "company_id",
+        "name",
+        "note"
+      ],
+      "methods": [
+        "_check_code",
+        "create",
+        "unlink",
+        "write"
+      ],
+      "inherits": []
+    },
+    "fleetone.component.event": {
+      "fields": [
+        "active",
+        "company_id",
+        "cost_code_id",
+        "currency_id",
+        "description",
+        "display_name_full",
+        "event_date",
+        "event_type",
+        "external_reference",
+        "hour_meter",
+        "labor_cost",
+        "linked_document_ref",
+        "name",
+        "note",
+        "odometer_km",
+        "other_cost",
+        "parts_cost",
+        "registry_id",
+        "replaced_registry_id",
+        "template_id",
+        "total_cost",
+        "user_id",
+        "vehicle_id"
+      ],
+      "methods": [
+        "_apply_event_to_registry",
+        "_check_event_numbering_setup",
+        "_check_meter_non_negative",
+        "_check_registry_template_match",
+        "_check_vehicle_required_for_certain_events",
+        "_compute_display_name_full",
+        "_compute_total_cost",
+        "_next_component_event_name",
+        "_normalize_vals",
+        "_normalize_vals_list",
+        "_onchange_event_type",
+        "_onchange_registry_id",
+        "_selection_linked_document_ref",
+        "action_open_event",
+        "action_view_registry",
+        "create",
+        "unlink",
+        "write"
+      ],
+      "inherits": [
+        "fleetone.component.event",
+        "mail.activity.mixin",
+        "mail.thread"
+      ]
+    },
+    "fleetone.component.install.wizard": {
+      "fields": [
+        "company_id",
+        "hour_meter",
+        "install_date",
+        "note",
+        "odometer_km",
+        "position_id",
+        "registry_id",
+        "vehicle_id"
+      ],
+      "methods": [
+        "action_confirm"
+      ],
+      "inherits": []
+    },
+    "fleetone.component.installation": {
+      "fields": [
+        "company_id",
+        "delta_cycles",
+        "delta_hours",
+        "delta_km",
+        "end_cycles",
+        "end_date",
+        "end_hours",
+        "end_km",
+        "open_key",
+        "parent_id",
+        "position_id",
+        "reference",
+        "registry_id",
+        "source_cycles",
+        "source_hours",
+        "source_km",
+        "start_cycles",
+        "start_date",
+        "start_hours",
+        "start_km",
+        "state",
+        "vehicle_id"
+      ],
+      "methods": [
+        "_compute_key",
+        "create",
+        "unlink",
+        "write"
+      ],
+      "inherits": []
+    },
+    "fleetone.component.location": {
+      "fields": [
+        "active",
+        "address",
+        "code",
+        "company_id",
+        "kind",
+        "name",
+        "note",
+        "partner_id",
+        "stock_location_id"
+      ],
+      "methods": [
+        "_check_code",
+        "_check_scope",
+        "create",
+        "unlink",
+        "write"
+      ],
+      "inherits": [
+        "fleetone.component.definition.mixin"
+      ]
+    },
+    "fleetone.component.meter": {
+      "fields": [
+        "active",
+        "company_id",
+        "delta_value",
+        "is_reset",
+        "linked_document_ref",
+        "meter_label",
+        "meter_type",
+        "name",
+        "note",
+        "previous_value",
+        "reading_date",
+        "registry_id",
+        "source",
+        "state",
+        "template_id",
+        "unit",
+        "user_id",
+        "value",
+        "vehicle_id"
+      ],
+      "methods": [
+        "_check_monotonic_reading",
+        "_check_other_meter_label",
+        "_check_value_non_negative",
+        "_compute_delta_value",
+        "_compute_unit",
+        "_cron_meter_validation_reminder",
+        "_get_previous_reading",
+        "_selection_linked_document_ref",
+        "action_open_reading",
+        "action_view_registry",
+        "action_view_vehicle",
+        "create",
+        "get_latest_reading",
+        "get_latest_value",
+        "name_get",
+        "unlink",
+        "write"
+      ],
+      "inherits": [
+        "fleetone.component.meter",
+        "mail.activity.mixin",
+        "mail.thread"
+      ]
+    },
+    "fleetone.component.model": {
+      "fields": [
+        "active",
+        "brand_id",
+        "category_id",
+        "code",
+        "company_id",
+        "description",
+        "display_name_with_brand",
+        "image_1920",
+        "name",
+        "note",
+        "product_id",
+        "registry_count",
+        "sequence",
+        "spec_capacity",
+        "spec_capacity_uom",
+        "spec_life_hours",
+        "spec_life_km",
+        "spec_power",
+        "spec_serial_pattern",
+        "spec_weight_kg",
+        "template_count",
+        "uom_id"
+      ],
+      "methods": [
+        "_check_code_format",
+        "_check_life_values",
+        "_check_positive_specs",
+        "_compute_display_name_with_brand",
+        "_compute_registry_count",
+        "_compute_template_count",
+        "_onchange_product_id",
+        "action_view_registries",
+        "action_view_templates",
+        "create",
+        "name_get",
+        "write"
+      ],
+      "inherits": [
+        "mail.activity.mixin",
+        "mail.thread"
+      ]
+    },
+    "fleetone.component.movement": {
+      "fields": [
+        "company_id",
+        "date",
+        "from_location_id",
+        "reference",
+        "registry_id",
+        "to_location_id",
+        "user_id"
+      ],
+      "methods": [
+        "create",
+        "unlink",
+        "write"
+      ],
+      "inherits": []
+    },
+    "fleetone.component.operation.wizard": {
+      "fields": [
+        "company_id",
+        "date",
+        "installation_date",
+        "location_id",
+        "opening_cycles",
+        "opening_hours",
+        "opening_km",
+        "operation",
+        "parent_id",
+        "position_id",
+        "reference",
+        "registry_id",
+        "start_cycles",
+        "start_hours",
+        "start_km",
+        "vehicle_id"
+      ],
+      "methods": [
+        "_place",
+        "action_confirm"
+      ],
+      "inherits": []
+    },
+    "fleetone.component.policy": {
+      "fields": [
+        "active",
+        "advance_cycles",
+        "advance_days",
+        "advance_hours",
+        "advance_km",
+        "baseline_cycles",
+        "baseline_date",
+        "baseline_hours",
+        "baseline_km",
+        "company_id",
+        "due_date",
+        "due_reason",
+        "due_state",
+        "interval_cycles",
+        "interval_days",
+        "interval_hours",
+        "interval_km",
+        "last_service_id",
+        "name",
+        "registry_id",
+        "remaining_cycles",
+        "remaining_hours",
+        "remaining_km"
+      ],
+      "methods": [
+        "_baseline_from_service",
+        "_check_intervals",
+        "_compute_due",
+        "action_create_service",
+        "action_set_baseline",
+        "create",
+        "cron_component_due",
+        "unlink",
+        "write"
+      ],
+      "inherits": [
+        "mail.activity.mixin",
+        "mail.thread"
+      ]
+    },
+    "fleetone.component.position": {
+      "fields": [
+        "active",
+        "code",
+        "company_id",
+        "name",
+        "note",
+        "type_id"
+      ],
+      "methods": [
+        "_check_code",
+        "_check_scope",
+        "create",
+        "unlink",
+        "write"
+      ],
+      "inherits": [
+        "fleetone.component.definition.mixin"
+      ]
+    },
+    "fleetone.component.registry": {
+      "fields": [
+        "active",
+        "assembly_code_id",
+        "assembly_link_ids",
+        "attachment_count",
+        "attachment_ids",
+        "average_repair_cost",
+        "barcode",
+        "brand_id",
+        "category_id",
+        "child_ids",
+        "company_id",
+        "condition",
+        "cost_review",
+        "current_location_id",
+        "current_vehicle_odometer_km",
+        "display_name_full",
+        "distance_per_failure_km",
+        "downtime_hours",
+        "event_count",
+        "event_ids",
+        "failure_count",
+        "install_date",
+        "install_hours",
+        "install_note",
+        "install_odometer_km",
+        "installation_ids",
+        "internal_part_no",
+        "last_lifecycle_event_id",
+        "lifecycle_cost",
+        "lifecycle_cost_per_km",
+        "lifecycle_currency_id",
+        "manufacturer_part_no",
+        "meter_count",
+        "meter_ids",
+        "model_id",
+        "movement_ids",
+        "mtbf_hours",
+        "name",
+        "opening_cycles",
+        "opening_hours",
+        "opening_km",
+        "opening_reference",
+        "overhaul_count",
+        "owner_partner_id",
+        "parent_id",
+        "policy_ids",
+        "position_id",
+        "product_id",
+        "purchase_cost",
+        "purchase_date",
+        "purchase_reference",
+        "purchase_vendor_id",
+        "remove_date",
+        "remove_hours",
+        "remove_note",
+        "remove_odometer_km",
+        "repair_count",
+        "replacement_count",
+        "replacements_per_100000_km",
+        "report_updated_at",
+        "report_usage_hours",
+        "report_usage_km",
+        "report_warranty_status",
+        "serial_no",
+        "service_ids",
+        "state",
+        "template_id",
+        "tracking_ready",
+        "usage_cycles",
+        "usage_hours",
+        "usage_km",
+        "usage_review",
+        "usage_review_reason",
+        "vehicle_id",
+        "warranty_baseline_set",
+        "warranty_end_date",
+        "warranty_expiry_reason",
+        "warranty_limit_hours",
+        "warranty_limit_km",
+        "warranty_months",
+        "warranty_policy_id",
+        "warranty_start_date",
+        "warranty_status",
+        "warranty_usage_baseline_hours",
+        "warranty_usage_baseline_km"
+      ],
+      "methods": [
+        "_action_install_component",
+        "_action_remove_component",
+        "_action_replace_component",
+        "_check_assembly_scope",
+        "_check_component_company_consistency",
+        "_check_hours_values",
+        "_check_install_remove_dates",
+        "_check_odometer_values",
+        "_check_purchase",
+        "_check_serial_required",
+        "_check_template_company",
+        "_check_warranty_values",
+        "_compute_attachment_count",
+        "_compute_current_vehicle_odometer_km",
+        "_compute_display_name_full",
+        "_compute_event_count",
+        "_compute_last_lifecycle_event",
+        "_compute_meter_count",
+        "_compute_metrics",
+        "_compute_usage",
+        "_compute_warranty_end_date",
+        "_compute_warranty_status",
+        "_create_lifecycle_event",
+        "_cron_component_pm_reminder",
+        "_cron_warranty_expiry_reminder",
+        "_enabled_axes",
+        "_install_one",
+        "_lifecycle_write",
+        "_lock_lifecycle",
+        "_onchange_template_id",
+        "_own_counter",
+        "_remove_one",
+        "_require_component_installer",
+        "_require_component_manager",
+        "_search_warranty_status",
+        "_snapshot",
+        "_tree",
+        "_usage_values",
+        "_validate_managed_vehicle",
+        "action_component_operation",
+        "action_component_service",
+        "action_mark_scrapped",
+        "action_new_meter_reading",
+        "action_open_install_wizard",
+        "action_open_registry",
+        "action_open_remove_wizard",
+        "action_open_replace_wizard",
+        "action_refresh_component_snapshot",
+        "action_set_in_stock",
+        "action_view_attachments",
+        "action_view_events",
+        "action_view_meters",
+        "action_view_vehicle",
+        "create",
+        "cron_component_report_snapshot",
+        "fleetone_evaluate_warranty_at",
+        "name_get",
+        "unlink",
+        "write"
+      ],
+      "inherits": [
+        "fleetone.component.registry",
+        "mail.activity.mixin",
+        "mail.thread"
+      ]
+    },
+    "fleetone.component.remove.wizard": {
+      "fields": [
+        "condition",
+        "hour_meter",
+        "note",
+        "odometer_km",
+        "reason",
+        "registry_id",
+        "remove_date",
+        "vehicle_id"
+      ],
+      "methods": [
+        "action_confirm"
+      ],
+      "inherits": []
+    },
+    "fleetone.component.replace.wizard": {
+      "fields": [
+        "company_id",
+        "event_date",
+        "hour_meter",
+        "new_registry_id",
+        "note",
+        "odometer_km",
+        "old_registry_id",
+        "reason",
+        "vehicle_id"
+      ],
+      "methods": [
+        "action_confirm"
+      ],
+      "inherits": []
+    },
+    "fleetone.component.service": {
+      "fields": [
+        "company_id",
+        "cost_owner",
+        "currency_id",
+        "ended_at",
+        "event_id",
+        "external_reference",
+        "failure_type",
+        "kind",
+        "labor_cost",
+        "name",
+        "other_cost",
+        "parent_id",
+        "parts_cost",
+        "policy_id",
+        "provider_id",
+        "registry_id",
+        "root_cause",
+        "started_at",
+        "state",
+        "total_cost",
+        "usage_cycles",
+        "usage_hours",
+        "usage_km",
+        "vehicle_id",
+        "warranty_assessment",
+        "work_detail"
+      ],
+      "methods": [
+        "_check_work",
+        "_compute_total",
+        "action_complete",
+        "action_start",
+        "create",
+        "unlink",
+        "write"
+      ],
+      "inherits": [
+        "mail.activity.mixin",
+        "mail.thread"
+      ]
+    },
+    "fleetone.component.specification": {
+      "fields": [
+        "active",
+        "attribute_ids",
+        "category_id",
+        "code",
+        "company_id",
+        "name",
+        "note",
+        "technical_reference",
+        "type_id"
+      ],
+      "methods": [
+        "_check_code",
+        "_check_scope",
+        "create",
+        "unlink",
+        "write"
+      ],
+      "inherits": [
+        "fleetone.component.definition.mixin"
+      ]
+    },
+    "fleetone.component.specification.attribute": {
+      "fields": [
+        "company_id",
+        "name",
+        "number_value",
+        "reference",
+        "sequence",
+        "specification_id",
+        "text_value",
+        "unit",
+        "value_type"
+      ],
+      "methods": [
+        "_guard",
+        "create",
+        "unlink",
+        "write"
+      ],
+      "inherits": []
+    },
+    "fleetone.component.template": {
+      "fields": [
+        "active",
+        "assembly_code_id",
+        "attachment_count",
+        "attachment_ids",
+        "brand_id",
+        "category_id",
+        "code",
+        "color",
+        "company_id",
+        "compatible_vehicle_model_ids",
+        "component_type_id",
+        "datasheet",
+        "datasheet_filename",
+        "description",
+        "event_count",
+        "event_ids",
+        "expected_life_cycles",
+        "expected_life_hours",
+        "expected_life_km",
+        "image_1920",
+        "internal_part_no",
+        "manufacturer_name",
+        "manufacturer_part_no",
+        "model_id",
+        "name",
+        "note",
+        "pm_due_advance_days",
+        "pm_due_advance_hours",
+        "pm_due_advance_km",
+        "pm_enabled",
+        "pm_interval_days",
+        "pm_interval_hours",
+        "pm_interval_km",
+        "pm_interval_type",
+        "pm_notes",
+        "product_id",
+        "registry_count",
+        "registry_ids",
+        "sequence",
+        "serial_required",
+        "specification_id",
+        "track_cycles",
+        "track_distance",
+        "track_hours",
+        "track_installation",
+        "uom_id",
+        "usage_basis",
+        "warranty_hours",
+        "warranty_km",
+        "warranty_months",
+        "warranty_notes",
+        "warranty_policy_id"
+      ],
+      "methods": [
+        "_check_assembly_company",
+        "_check_code_format",
+        "_check_definition_chain",
+        "_check_life",
+        "_check_non_negative_values",
+        "_check_pm_interval_logic",
+        "_compute_attachment_count",
+        "_compute_event_count",
+        "_compute_registry_count",
+        "_onchange_model_id",
+        "_onchange_product_id",
+        "_onchange_specification",
+        "action_view_attachments",
+        "action_view_events",
+        "action_view_registries",
+        "create",
+        "name_get",
+        "write"
+      ],
+      "inherits": [
+        "fleetone.component.template",
+        "mail.activity.mixin",
+        "mail.thread"
+      ]
+    },
+    "fleetone.component.type": {
+      "fields": [
+        "active",
+        "category_id",
+        "code",
+        "company_id",
+        "name",
+        "note"
+      ],
+      "methods": [
+        "_check_code",
+        "_check_scope",
+        "create",
+        "unlink",
+        "write"
+      ],
+      "inherits": [
+        "fleetone.component.definition.mixin"
+      ]
+    },
+    "fleetone.component.warranty": {
+      "fields": [
+        "active",
+        "code",
+        "company_id",
+        "description",
+        "display_name_full",
+        "expiry_rule",
+        "has_any_limit",
+        "linked_document_ref",
+        "name",
+        "note",
+        "partner_id",
+        "reminder_activity_type_id",
+        "reminder_days_before",
+        "reminder_enabled",
+        "reminder_hours_before",
+        "reminder_km_before",
+        "reminder_note",
+        "reminder_summary",
+        "require_install_date",
+        "sequence",
+        "start_rule",
+        "warranty_hours",
+        "warranty_km",
+        "warranty_months"
+      ],
+      "methods": [
+        "_check_non_negative_limits",
+        "_check_non_negative_reminders",
+        "_compute_display_name_full",
+        "_compute_has_any_limit",
+        "_selection_linked_document_ref",
+        "compute_end_date",
+        "create",
+        "name_get",
+        "prepare_registry_warranty_vals",
+        "write"
+      ],
+      "inherits": [
+        "mail.activity.mixin",
+        "mail.thread"
+      ]
+    },
+    "fleetone.document": {
+      "fields": [
+        "document_scope",
+        "meter_id",
+        "meter_reading_id",
+        "meter_replacement_id"
+      ],
+      "methods": [
+        "_check_meter_target_consistency",
+        "_onchange_meter_target"
+      ],
+      "inherits": [
+        "fleetone.document"
+      ]
+    },
+    "fleetone.meter.close.gap.wizard": {
+      "fields": [
+        "meter_id",
+        "note",
+        "post_now",
+        "reading_date",
+        "reference",
+        "value"
+      ],
+      "methods": [
+        "action_confirm"
+      ],
+      "inherits": []
+    },
+    "fleetone.meter.recalculate.wizard": {
+      "fields": [
+        "date_from",
+        "date_to",
+        "dry_run",
+        "meter_id",
+        "result_text"
+      ],
+      "methods": [
+        "action_recalculate"
+      ],
+      "inherits": []
+    },
+    "fleetone.meter.replacement": {
+      "fields": [
+        "carry_pm_schedules_requested",
+        "code",
+        "company_id",
+        "copy_recent_readings",
+        "created_by_id",
+        "document_count",
+        "new_meter_id",
+        "new_reading_offset",
+        "new_start_value",
+        "note",
+        "old_close_value",
+        "old_lifetime_value",
+        "old_meter_id",
+        "replacement_date",
+        "state",
+        "vehicle_id"
+      ],
+      "methods": [
+        "_check_replacement_integrity",
+        "_compute_document_count",
+        "action_open_documents",
+        "action_open_new_meter",
+        "action_open_old_meter",
+        "action_open_record",
+        "create",
+        "unlink",
+        "write"
+      ],
+      "inherits": [
+        "mail.activity.mixin",
+        "mail.thread"
+      ]
+    },
+    "fleetone.meter.rule": {
+      "fields": [
+        "active",
+        "allow_backdated",
+        "code",
+        "company_id",
+        "enforce_increase",
+        "jump_is_warning",
+        "max_backdate_days",
+        "max_jump",
+        "meter_type",
+        "name",
+        "note",
+        "scope",
+        "sequence",
+        "vehicle_class_id",
+        "vehicle_id"
+      ],
+      "methods": [
+        "_check_code",
+        "_check_scope",
+        "_get_rule_for_meter",
+        "create",
+        "unlink",
+        "write"
+      ],
+      "inherits": []
+    },
+    "fleetone.tire.data.run": {
+      "fields": [
+        "asset_count",
+        "binding_json",
+        "company_id",
+        "completed_at",
+        "currency_id",
+        "dataset_fingerprint",
+        "heavy_truck_unit_cost",
+        "name",
+        "pack_key",
+        "product_count",
+        "reference_date",
+        "result_summary",
+        "state",
+        "vehicle_id"
+      ],
+      "methods": [
+        "_bindings",
+        "_event_time",
+        "_onchange_company",
+        "_open_model",
+        "_populate",
+        "_preflight",
+        "action_assets",
+        "action_generate",
+        "action_products",
+        "create",
+        "unlink",
+        "write"
+      ],
+      "inherits": []
+    },
+    "fleetone.tracker.history": {
+      "fields": [
+        "meter_bridge_enabled",
+        "meter_delta_variance",
+        "meter_log_reference",
+        "meter_reading_id",
+        "meter_validation_note",
+        "meter_validation_state"
+      ],
+      "methods": [
+        "_check_meter_bridge_values",
+        "_prepare_meter_bridge_payload",
+        "_require_meter_user",
+        "action_create_meter_reading_from_tracker",
+        "action_open_meter_reading",
+        "action_validate_meter_bridge"
+      ],
+      "inherits": [
+        "fleetone.tracker.history"
+      ]
+    },
+    "fleetone.tracker.unit": {
+      "fields": [
+        "meter_count",
+        "primary_meter_date",
+        "primary_meter_id",
+        "primary_meter_lifetime_value",
+        "primary_meter_type",
+        "primary_meter_value"
+      ],
+      "methods": [
+        "_compute_meter_summary",
+        "_prepare_meter_bridge_payload",
+        "action_open_meters",
+        "action_record_meter_reading"
+      ],
+      "inherits": [
+        "fleetone.tracker.unit"
+      ]
+    },
+    "fleetone.transfer.unit.wizard": {
+      "fields": [
+        "meter_bridge_mode"
+      ],
+      "methods": [
+        "action_confirm_transfer"
+      ],
+      "inherits": [
+        "fleetone.transfer.unit.wizard"
+      ]
+    },
+    "fleetone.vehicle.change.unit.id.wizard": {
+      "fields": [
+        "new_unit_id",
+        "old_unit_id",
+        "reason",
+        "vehicle_id"
+      ],
+      "methods": [
+        "_check_new_unit_id",
+        "action_apply",
+        "default_get"
+      ],
+      "inherits": []
+    },
+    "fleetone.vehicle.component": {
+      "fields": [
+        "active",
+        "company_id",
+        "component_type_id",
+        "install_date",
+        "install_meter_id",
+        "install_meter_value",
+        "internal_ref",
+        "manufacturer",
+        "model",
+        "name",
+        "note",
+        "registry_id",
+        "remove_date",
+        "remove_meter_id",
+        "remove_meter_value",
+        "serial_number",
+        "state",
+        "vehicle_id"
+      ],
+      "methods": [
+        "_check_component_type_template",
+        "_check_dates",
+        "_check_meter_values",
+        "_compute_company_id",
+        "_compute_legacy_labels",
+        "_onchange_state_set_dates",
+        "action_mark_installed",
+        "action_mark_removed",
+        "action_mark_scrapped",
+        "create"
+      ],
+      "inherits": [
+        "mail.activity.mixin",
+        "mail.thread"
+      ]
+    },
+    "fleetone.vehicle.component.type": {
+      "fields": [
+        "active",
+        "code",
+        "company_id",
+        "description",
+        "name",
+        "sequence",
+        "template_id"
+      ],
+      "methods": [
+        "_ensure_canonical_template",
+        "create",
+        "write"
+      ],
+      "inherits": []
+    },
+    "fleetone.vehicle.condition": {
+      "fields": [
+        "blocks_operation",
+        "color",
+        "condition_category"
+      ],
+      "methods": [],
+      "inherits": [
+        "fleetone.master.code.mixin"
+      ]
+    },
+    "fleetone.vehicle.meter": {
+      "fields": [
+        "active",
+        "anomaly_count",
+        "company_id",
+        "current_date",
+        "current_effective_value",
+        "current_value",
+        "device_install_date",
+        "device_remove_date",
+        "device_serial",
+        "document_count",
+        "is_primary",
+        "last_line_id",
+        "line_ids",
+        "meter_type",
+        "name",
+        "note",
+        "reading_count",
+        "reading_offset",
+        "replacement_count",
+        "sequence",
+        "state",
+        "sync_to_fleet_odometer",
+        "uom",
+        "vehicle_id"
+      ],
+      "methods": [
+        "_check_device_dates",
+        "_check_meter_uom",
+        "_check_offset_finite",
+        "_check_primary_meter",
+        "_check_vehicle_company_access",
+        "_compute_company_id",
+        "_compute_counts",
+        "_compute_current_value",
+        "_default_uom_for_vehicle",
+        "_get_last_posted_line",
+        "_internal_write",
+        "_is_internal_write",
+        "_lock_for_operation",
+        "_onchange_meter_type_uom",
+        "_prepare_fleet_odometer_vals",
+        "_provision_for_vehicle",
+        "_require_meter_manager",
+        "_require_meter_user",
+        "_search_anomaly_count",
+        "_sync_vehicle_summary",
+        "action_open_documents",
+        "action_open_odometer_entries",
+        "action_open_readings",
+        "action_open_record",
+        "action_open_replacements",
+        "action_open_unit",
+        "action_reactivate",
+        "action_record_reading",
+        "action_replace_meter",
+        "action_retire",
+        "action_set_primary",
+        "action_sync_missing_from_vehicle_master",
+        "create",
+        "create_reading_from_source",
+        "unlink",
+        "write"
+      ],
+      "inherits": [
+        "mail.activity.mixin",
+        "mail.thread"
+      ]
+    },
+    "fleetone.vehicle.meter.line": {
+      "fields": [
+        "company_id",
+        "copied_from_reading_id",
+        "date",
+        "delta",
+        "document_count",
+        "effective_delta",
+        "effective_value",
+        "fleet_odometer_created_by_meter",
+        "fleet_odometer_id",
+        "meter_id",
+        "note",
+        "posted_at",
+        "posted_by_id",
+        "reference",
+        "source",
+        "source_model",
+        "source_res_id",
+        "state",
+        "submitted_by_id",
+        "tracker_history_id",
+        "validation_note",
+        "validation_state",
+        "value",
+        "vehicle_id",
+        "void_reason",
+        "voided_at",
+        "voided_by_id"
+      ],
+      "methods": [
+        "_check_company_scope",
+        "_check_monotonic_when_posted",
+        "_check_source_identity_pair",
+        "_compute_delta",
+        "_compute_document_count",
+        "_compute_effective_value",
+        "_create_bootstrap_posted",
+        "_evaluate_for_post",
+        "_get_next_posted_line",
+        "_get_previous_posted_line",
+        "_internal_write",
+        "_is_internal_write",
+        "_neighbor_domain",
+        "_require_meter_manager",
+        "_require_meter_user",
+        "_resolve_validation_policy",
+        "action_new_document",
+        "action_open_documents",
+        "action_open_meter",
+        "action_open_record",
+        "action_open_tracker_history",
+        "action_post",
+        "action_set_to_draft",
+        "action_void",
+        "create",
+        "unlink",
+        "write"
+      ],
+      "inherits": [
+        "mail.activity.mixin",
+        "mail.thread"
+      ]
+    },
+    "fleetone.vehicle.picture": {
+      "fields": [
+        "active",
+        "company_id",
+        "date_taken",
+        "description",
+        "image_1920",
+        "name",
+        "picture_code",
+        "picture_type",
+        "sequence",
+        "taken_by_id",
+        "vehicle_id"
+      ],
+      "methods": [
+        "_check_company",
+        "_require_manager",
+        "_require_user",
+        "action_open_picture",
+        "create",
+        "unlink",
+        "write"
+      ],
+      "inherits": [
+        "mail.activity.mixin",
+        "mail.thread"
+      ]
+    },
+    "fleetone.wiz.create.new.meter": {
+      "fields": [
+        "carry_pm_schedules",
+        "close_old_date",
+        "close_old_value",
+        "copy_recent_readings",
+        "meter_id",
+        "meter_type",
+        "new_device_serial",
+        "new_is_primary",
+        "new_lifetime_offset",
+        "new_meter_name",
+        "new_sync_to_fleet_odometer",
+        "note",
+        "start_new_date",
+        "start_new_value",
+        "uom",
+        "vehicle_id"
+      ],
+      "methods": [
+        "_compute_new_lifetime_offset",
+        "_validate_cutover",
+        "action_confirm",
+        "default_get"
+      ],
+      "inherits": []
+    },
+    "maintenance.request": {
+      "fields": [
+        "fleetone_component_event_id",
+        "fleetone_component_issue_type",
+        "fleetone_component_meter_id",
+        "fleetone_component_meter_label",
+        "fleetone_component_meter_type",
+        "fleetone_component_meter_value",
+        "fleetone_component_note",
+        "fleetone_component_registry_id",
+        "fleetone_component_template_id",
+        "fleetone_vehicle_id"
+      ],
+      "methods": [
+        "_check_component_template_matches_registry",
+        "_check_meter_label_for_other",
+        "_fleetone_component_post_close",
+        "_fleetone_component_post_create",
+        "_fleetone_component_require_installer",
+        "_fleetone_prepare_meter_vals",
+        "_onchange_fleetone_component_registry_id",
+        "action_open_component_event",
+        "action_open_component_meter",
+        "action_open_component_registry",
+        "create",
+        "write"
+      ],
+      "inherits": [
+        "maintenance.request"
+      ]
+    },
+    "res.company": {
+      "fields": [
+        "fleetone_meter_auto_create_primary",
+        "fleetone_meter_default_max_backdate_days",
+        "fleetone_meter_tracker_transfer_mode",
+        "fleetone_meter_tracker_variance_warning"
+      ],
+      "methods": [
+        "_check_meter_policy_values"
+      ],
+      "inherits": [
+        "res.company"
+      ]
+    },
+    "res.config.settings": {
+      "fields": [
+        "fleetone_component_attachment_default_public",
+        "fleetone_component_attachment_sync_ir_attachment",
+        "fleetone_component_default_company_policy",
+        "fleetone_component_enable_maintenance_integration",
+        "fleetone_component_enable_stock_integration",
+        "fleetone_component_event_auto_sync_registry",
+        "fleetone_component_event_default_timezone_note",
+        "fleetone_component_meter_default_type",
+        "fleetone_component_meter_enforce_monotonic",
+        "fleetone_component_registry_auto_sequence",
+        "fleetone_component_registry_default_state",
+        "fleetone_component_registry_serial_unique_company",
+        "fleetone_component_settings_hint",
+        "fleetone_component_warranty_default_hours",
+        "fleetone_component_warranty_default_km",
+        "fleetone_component_warranty_default_months",
+        "fleetone_component_warranty_expiry_rule",
+        "fleetone_meter_auto_create_primary",
+        "fleetone_meter_default_max_backdate_days",
+        "fleetone_meter_tracker_transfer_mode",
+        "fleetone_meter_tracker_variance_warning"
+      ],
+      "methods": [
+        "_compute_fleetone_component_settings_hint",
+        "get_values",
+        "set_values"
+      ],
+      "inherits": [
+        "res.config.settings"
+      ]
+    },
+    "res.partner": {
+      "fields": [
+        "fleetone_insured_vehicle_ids",
+        "fleetone_leased_vehicle_ids",
+        "fleetone_operated_vehicle_ids",
+        "fleetone_owned_vehicle_ids",
+        "fleetone_related_vehicle_count"
+      ],
+      "methods": [
+        "_compute_fleetone_related_vehicle_count",
+        "_fleetone_related_vehicle_domain",
+        "action_fleetone_open_related_vehicles"
+      ],
+      "inherits": [
+        "res.partner"
+      ]
+    },
+    "stock.move": {
+      "fields": [
+        "fleetone_component_event_id",
+        "fleetone_component_flow",
+        "fleetone_component_note",
+        "fleetone_component_registry_id",
+        "fleetone_component_template_id",
+        "fleetone_vehicle_id"
+      ],
+      "methods": [
+        "_action_done",
+        "_check_component_link_consistency",
+        "_fleetone_component_after_done",
+        "_onchange_component_registry",
+        "action_open_component_event",
+        "action_open_component_registry"
+      ],
+      "inherits": [
+        "stock.move"
+      ]
+    }
+  },
+  "numbering_correction": "fleetone_component 19.0.3.0.2; methods verified against packaged corrected owner source"
+}

@@ -27,4 +27,3 @@
 | Preview low-stock report | Preview action + QWeb Low Stock Review | IMPLEMENTED |
 
 Odoo financial stock valuation/accounting remains authoritative. FleetOne location average cost is operational FleetWise evidence and does not post a parallel journal.
-

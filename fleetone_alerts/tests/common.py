@@ -34,4 +34,3 @@ class AlertsCase(TransactionCase):
         }
         vals.update(extra)
         return self.env['fleetone.alert.event'].sudo().with_context(**internal_context()).create(vals)
-

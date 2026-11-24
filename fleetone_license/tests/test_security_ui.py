@@ -14,7 +14,7 @@ class TestFleetOneLicenseSecurityUI(FleetOneLicenseCommon):
         cls.read_user = cls.env["res.users"].create({
             "name": "Vehicle License Read User",
             "login": "fleetone_vehicle_license_read_user",
-            "groups_id": [Command.set([cls.env.ref("fleetone_license.group_vehicle_license_user").id])],
+            "group_ids": [Command.set([cls.env.ref("fleetone_license.group_vehicle_license_user").id])],
         })
 
     def test_31_read_user_cannot_edit_unit_document(self):

@@ -46,4 +46,3 @@ class TestInsuranceSecurityContracts(InsuranceCase):
         self.assertTrue(self.env.ref("fleetone_insurance.seq_fleetone_insurance_policy"))
         self.assertTrue(self.env.ref("fleetone_insurance.seq_fleetone_insurance_claim"))
         self.assertTrue(self.env.ref("fleetone_insurance.seq_fleetone_insurance_endorsement"))
-

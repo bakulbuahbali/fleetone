@@ -30,4 +30,3 @@ class FleetOnePurchaseCloseRemainingWizard(models.TransientModel):
             raise ValidationError(_("Enter the business reason for closing the remaining quantity."))
         self.purchase_order_id._fleetone_close_remaining(self.reason)
         return {"type": "ir.actions.act_window_close"}
-

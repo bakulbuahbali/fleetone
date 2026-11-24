@@ -1,3 +1,4 @@
+
 # FleetOne Mobile — API Reference
 
 All bearer endpoints use the paired real Odoo User. Mobile roles do not imply owner-domain roles.
@@ -35,3 +36,4 @@ custom lines only when the Trip owner produced no template lines.
 `fleetone.driver.employee_id` because Fuel owns an `hr.employee` field. `source_kind`
 may be `manual` (managed Tank required) or `external_vendor` (Vendor required). Mobile
 never creates `pump_import` evidence; that remains an Integration/Fuel owner concern.
+

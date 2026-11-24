@@ -97,25 +97,25 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_purchase_orders" type="object" class="oe_stat_button" icon="fa-shopping-cart">
+                        <button name="action_view_purchase_orders" type="object" class="oe_stat_button" icon="fa-shopping-cart" title="Shopping cart">
                             <field name="purchase_order_count" widget="statinfo" string="Purchase Orders"/>
                         </button>
-                        <button name="action_view_receipts" type="object" class="oe_stat_button" icon="fa-truck">
+                        <button name="action_view_receipts" type="object" class="oe_stat_button" icon="fa-truck" title="Vehicle">
                             <field name="picking_count" widget="statinfo" string="Receipts"/>
                         </button>
-                        <button name="action_view_contracts" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                        <button name="action_view_contracts" type="object" class="oe_stat_button" icon="fa-file-text-o" title="File text o">
                             <field name="contract_count" widget="statinfo" string="Contracts"/>
                         </button>
-                        <button name="action_view_coverage" type="object" class="oe_stat_button" icon="fa-map-marker">
+                        <button name="action_view_coverage" type="object" class="oe_stat_button" icon="fa-map-marker" title="Location">
                             <field name="coverage_count" widget="statinfo" string="Coverage"/>
                         </button>
-                        <button name="action_view_service_ratings" type="object" class="oe_stat_button" icon="fa-star">
+                        <button name="action_view_service_ratings" type="object" class="oe_stat_button" icon="fa-star" title="Star">
                             <field name="service_rating_count" widget="statinfo" string="Service Ratings"/>
                         </button>
-                        <button name="action_view_history" type="object" class="oe_stat_button" icon="fa-history">
+                        <button name="action_view_history" type="object" class="oe_stat_button" icon="fa-history" title="History">
                             <field name="history_count" widget="statinfo" string="History"/>
                         </button>
-                        <button name="action_view_contacts" type="object" class="oe_stat_button" icon="fa-users">
+                        <button name="action_view_contacts" type="object" class="oe_stat_button" icon="fa-users" title="Users">
                             <field name="contact_count" widget="statinfo" string="Contacts"/>
                         </button>
                     </div>
@@ -145,7 +145,7 @@
                             <field name="is_vehicle_supplier"/>
                             <field name="lead_time_days"/>
                             <button name="action_open_zip_locator" type="object" string="Locate Vendors by ZIP"
-                                    class="btn-secondary" icon="fa-search-location"/>
+                                    class="btn-secondary" icon="fa-search-location" title="Locate Vendors by ZIP"/>
                         </group>
                     </group>
 

@@ -2,7 +2,7 @@
 {
     "name": "FleetOne Preventive Maintenance",
     "summary": "FleetWise-style PM groups, templates, unit schedules, due control and completion history.",
-    "version": "19.0.2.0.3",
+    "version": "19.0.2.4.0",
     "category": "Fleet/Preventive Maintenance",
     "author": "FleetOne Team",
     "license": "LGPL-3",
@@ -15,6 +15,7 @@
         "web",
         "fleet",
         "uom",
+        "product",
         "fleetone_base",
         "fleetone_vehicle",
         "fleetone_component",
@@ -41,6 +42,6 @@
         "report/pm_report_templates.xml",
         "report/pm_reports.xml",
         "views/pm_menus.xml",
+        "views/service_policy_views.xml",
     ],
 }
-

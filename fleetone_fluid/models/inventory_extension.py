@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """FleetOne Inventory forward integration owned by Fluid."""
 
@@ -12,4 +11,5 @@ class FleetOneInventoryTransactionFluid(models.Model):
         selection_add=[("fluid", "Fluid Consumption")],
         ondelete={"fluid": "cascade"},
     )
+
 

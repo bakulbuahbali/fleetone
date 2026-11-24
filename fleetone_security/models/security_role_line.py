@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """Human-readable access matrix lines for FleetOne roles.
 

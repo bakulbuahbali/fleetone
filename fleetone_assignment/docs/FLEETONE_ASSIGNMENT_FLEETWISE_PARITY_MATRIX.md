@@ -1,3 +1,4 @@
+
 # FleetOne Assignment — FleetWise Version 6 Parity
 
 FleetWise V6 page 41–42 establishes the Unit as the canonical vehicle/equipment identity and states that a Unit may be assigned to a **department, location and/or employee**. The completed Driver addon already records that the detailed employee-to-Unit assignment history is owned by addon #26. The Odoo implementation therefore turns that relationship into a controlled operational lifecycle instead of overwriting master fields without history.

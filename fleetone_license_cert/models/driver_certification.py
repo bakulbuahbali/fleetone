@@ -272,11 +272,12 @@ class FleetoneDriverCertification(models.Model):
         help="Kanban color helper.",
     )
 
-    @api.depends("state", "expiry_status", "result_status", "medical_status")
+    @api.depends("active", "state", "expiry_status", "result_status", "medical_status")
     def _compute_compliance_status(self):
         for record in self:
             non_compliant = (
-                record.state in ("cancel", "suspended")
+                not record.active
+                or record.state != "active"
                 or record.expiry_status == "expired"
                 or record.result_status == "fail"
                 or record.medical_status in ("temporary_unfit", "unfit")

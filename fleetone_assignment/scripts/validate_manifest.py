@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 """Deterministic source/static guardrail for FleetOne Assignment #26.
 
@@ -15,7 +16,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_VERSION = "19.0.2.0.2"
+EXPECTED_VERSION = "19.0.2.0.3"
 EXPECTED_ADDON = "fleetone_assignment"
 POSTGRES_IDENTIFIER_MAX = 63
 

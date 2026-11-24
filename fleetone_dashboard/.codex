@@ -17,3 +17,4 @@ candidate, preserve all valid functionality and predecessor contracts, rerun all
 deterministic source gates, and stop after the second failed cycle with explicit
 blockers. Nested Codex, architecture redesign, feature deletion, later-addon
 dependencies, Core247 coupling, Odoo-core patching and infinite retry are forbidden.
+

@@ -26,4 +26,3 @@ A transfer carries the source location's FleetWise average Part cost. Source uni
 ## Validation status
 
 The packaged source includes deterministic source validation and post-install Odoo tests. ChatGPT has not executed the user's Windows Odoo runtime, so source/static PASS and runtime PASS are deliberately separate gates. See `CODEX_REPORT.md` and `docs/RUNTIME_TESTING.md`.
-

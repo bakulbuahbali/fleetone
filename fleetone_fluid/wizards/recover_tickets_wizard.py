@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """Recover/recalculate sequential Fluid Ticket analytics."""
 
@@ -63,4 +62,5 @@ class FleetOneFluidRecoverWizard(models.TransientModel):
             "res_id": run.id,
             "view_mode": "form",
         }
+
 

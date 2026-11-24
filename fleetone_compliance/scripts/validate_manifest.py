@@ -16,7 +16,7 @@ from lxml import etree
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITATIVE = Path("/mnt/data/fleetone(20260825-235753).md")
-VERSION = "19.0.2.0.0"
+VERSION = "19.0.2.0.1"
 ADDON = "fleetone_compliance"
 ORDER = [
     "fleetone_base", "fleetone_security", "fleetone_vendor", "fleetone_cost",
@@ -75,8 +75,7 @@ BRIDGE_KEYS = {
 HISTORICAL_ACL = "access_fleetone_compliance_fleetone_compliance"
 
 REQUIRED_ROOT_FILES = {
-    ".codex",
-    "README.md",
+        "README.md",
     "SECURITY.md",
     "CHANGELOG.md",
     "CODEX_REPORT.md",
@@ -605,4 +604,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

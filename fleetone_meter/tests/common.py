@@ -47,7 +47,7 @@ class FleetOneMeterCase(TransactionCase):
         groups = [cls.env.ref(xmlid).id for xmlid in xmlids]
         return cls.env["res.users"].create({
             "name": "Meter %s" % suffix.title(),
-            "login": "meter.%s@example.invalid" % suffix,
+            "login": "meter.%s@example.test" % suffix,
             "company_id": cls.env.company.id,
             "company_ids": [Command.set(cls.env.company.ids)],
             "group_ids": [Command.set(groups)],

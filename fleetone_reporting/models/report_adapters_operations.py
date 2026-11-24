@@ -6,6 +6,7 @@ Every method below names an owner model and its business evidence explicitly. Th
 user-supplied Python, domain expression, model name, or dynamic code execution.
 """
 
+from datetime import timedelta
 from odoo import fields, models
 
 from .common import field_value, first_text, as_float, fleet_vehicle_id, fleetone_driver_id, business_partner_id
@@ -82,24 +83,17 @@ class FleetoneReportingRunOperations(models.Model):
     def _adapter_vehicle_license(self):
         self.ensure_one()
         rows = []
-        # `expiry_date` is delegated from fleetone.unit.license through `_inherits`.
-        # Odoo exposes it as searchable on the child, but runtime proves it is not SQL-orderable.
-        # Keep expiry-period semantics in the bounded owner search, then sort the fetched
-        # recordset by the live/delegated value in Python.
-        records = self._search_source(
-            "fleetone.vehicle.license",
-            date_field="expiry_date",
-            order="unit_license_id, id",
-        )
-        records = self._sort_live_date_records(records, "expiry_date")
+        # Read the canonical owner once: delegated License and Permit children
+        # share the same parent and must never be counted twice.
+        records = self._search_source("fleetone.unit.license", date_field="expiry_date", order="expiry_date, id")
         for record in records:
-            expired = bool(field_value(record, "is_expired", False)) or bool(field_value(record, "is_suspended", False))
-            expiring = bool(field_value(record, "is_expiring", False) or field_value(record, "is_expiring_soon", False))
+            expired, expiring = self._expiry_flags(record)
+            expired = expired or bool(field_value(record, "is_suspended", False))
             rows.append(self._line_values(
                 record,
                 bucket_date=field_value(record, "issue_date", False) or field_value(record, "effective_date", False),
                 state=field_value(record, "state", False) or field_value(record, "status", False),
-                category=first_text(record, ["license_type_id"], "Vehicle License"),
+                category=first_text(record, ["license_type_id", "permit_type_id"], "Unit License / Permit"),
                 due_date=field_value(record, "expiry_date", False) or field_value(record, "renewal_date", False),
                 severity="critical" if expired else "warning" if expiring else "info",
                 is_exception=expired or expiring,
@@ -110,15 +104,14 @@ class FleetoneReportingRunOperations(models.Model):
     def _adapter_driver_credential(self):
         self.ensure_one()
         rows = []
-        for model_name in ("fleetone.driver.license", "fleetone.driver.certification"):
+        for model_name in ("fleetone.driver.license", "fleetone.driver.certification", "fleetone.driver.medical"):
             model = self.env[model_name]
             date_field = "expiry_date" if "expiry_date" in model._fields else False
             records = self._search_source(model_name, date_field=date_field, order="id")
             for record in records:
-                expired = bool(field_value(record, "is_expired", False) or field_value(record, "is_overdue_for_renewal", False))
-                expiring = bool(field_value(record, "is_expiring", False))
-                compliance = field_value(record, "compliance_status", False)
-                exception = expired or expiring or str(compliance or "").lower() in {"non_compliant", "expired", "blocked"}
+                expired, expiring = self._expiry_flags(record)
+                compliance = field_value(record, "result_state", False) or field_value(record, "compliance_status", False)
+                exception = expired or expiring or str(compliance or "").lower() in {"non_compliant", "expired", "blocked", "unfit", "restricted"}
                 driver_id = fleetone_driver_id(record, self.company_id)
                 if not driver_id and "employee_id" in record._fields and record.employee_id:
                     driver = self.env["fleetone.driver"].sudo().search([("employee_id", "=", record.employee_id.id)], limit=1)
@@ -127,7 +120,7 @@ class FleetoneReportingRunOperations(models.Model):
                     record,
                     bucket_date=field_value(record, "issue_date", False) or field_value(record, "effective_date", False),
                     state=field_value(record, "state", False),
-                    category=first_text(record, ["license_type_id", "certification_type_id"], model_name),
+                    category=first_text(record, ["license_type_id", "certification_type_id", "medical_kind"], model_name),
                     due_date=field_value(record, "expiry_date", False) or field_value(record, "renewal_due_date", False),
                     severity="critical" if expired else "warning" if expiring else "info",
                     is_exception=exception,
@@ -218,24 +211,55 @@ class FleetoneReportingRunOperations(models.Model):
             ))
         return rows
 
+    def _expiry_flags(self, record):
+        expiry = field_value(record, "expiry_date", False)
+        if not expiry:
+            return False, False
+        as_of = self._period_dates()[1]
+        return expiry < as_of, as_of <= expiry <= as_of + timedelta(days=self.expiry_warning_days)
+
     def _adapter_repair(self):
+        return self._repair_detail_rows()
+
+    def _repair_detail_rows(self, maintenance_only=False):
         self.ensure_one()
+        domain = [("state", "=", "closed")] if maintenance_only or self.repair_state_scope == "closed" else [("state", "!=", "cancelled")]
+        if self.department_ids:
+            domain.append(("department_id", "in", self.department_ids.ids))
+        records = self._search_source("fleetone.repair.order", domain,
+            date_field=self.repair_date_basis, order=self.repair_date_basis + " desc, id desc")
         rows = []
-        records = self._search_source("fleetone.repair.order", date_field="open_date", order="open_date desc, id desc")
-        for record in records:
-            state = field_value(record, "state", False)
-            rows.append(self._line_values(
-                record,
-                bucket_date=field_value(record, "close_date", False) or field_value(record, "open_date", False),
-                state=state,
-                category=field_value(record, "repair_type", "Repair"),
-                quantity=field_value(record, "job_count", 0),
-                quantity_secondary=field_value(record, "part_count", 0),
-                amount=field_value(record, "total_amount", 0.0),
-                amount_secondary=field_value(record, "labor_total", 0.0),
-                variance_amount=field_value(record, "part_total", 0.0),
-                is_exception=str(state or "").lower() in {"wait_parts", "wait_vendor", "cancelled"},
-            ))
+        for order in records:
+            jobs = order.job_ids
+            if self.repair_code_ids:
+                jobs = jobs.filtered(lambda j: j.repair_code_id in self.repair_code_ids)
+            if self.assembly_code_ids:
+                jobs = jobs.filtered(lambda j: j.assembly_code_id in self.assembly_code_ids)
+            if self.cost_code_ids:
+                jobs = jobs.filtered(lambda j: j.cost_code_id in self.cost_code_ids)
+            if self.location_ids:
+                jobs = jobs.filtered(lambda j: (j.repair_location_id or order.location_id) in self.location_ids)
+            for job in jobs:
+                tax_base = 0.0
+                if order.tax_code_id.apply_to_labor:
+                    tax_base += job.labor_total
+                if order.tax_code_id.apply_to_parts:
+                    tax_base += sum(job.part_ids.filtered("taxable").mapped("subtotal"))
+                allocated_tax = order.tax_amount * tax_base / order.taxable_amount if order.taxable_amount else 0.0
+                inclusive = bool(order.tax_code_id.price_includes_tax)
+                # Each job is exactly one fact. Never repeat the header total per job.
+                rows.append(self._line_values(job, bucket_date=order[self.repair_date_basis],
+                    state=order.state, category=job.assembly_code_id.display_name or job.repair_code_id.display_name,
+                    quantity=1, quantity_secondary=len(job.part_ids),
+                    amount=job.total_amount + (0 if inclusive else allocated_tax),
+                    amount_secondary=job.labor_total, variance_amount=job.part_total,
+                    hours=(order.actual_downtime_hours / len(order.job_ids)) if maintenance_only and order.job_ids else 0.0,
+                    is_exception=order.state in ("waiting_parts", "waiting_vendor"),
+                    text_value=order.name, note="Tax allocated by taxable job cost; downtime allocated equally across all jobs." +
+                        (" Actual downtime not recorded for legacy service." if maintenance_only and not order.downtime_recorded else ""),
+                    location_id=(job.repair_location_id or order.location_id).id,
+                    repair_code_id=job.repair_code_id.id, assembly_code_id=job.assembly_code_id.id,
+                    cost_code_id=job.cost_code_id.id, department_id=order.department_id.id))
         return rows
 
     def _adapter_workshop(self):
@@ -257,23 +281,8 @@ class FleetoneReportingRunOperations(models.Model):
         return rows
 
     def _adapter_maintenance(self):
-        self.ensure_one()
-        rows = []
-        records = self._search_source("fleetone.maintenance.history", date_field="open_date", order="open_date desc, id desc")
-        for record in records:
-            rows.append(self._line_values(
-                record,
-                bucket_date=field_value(record, "close_date", False) or field_value(record, "completed_datetime", False) or field_value(record, "open_date", False),
-                state=field_value(record, "repair_state", False),
-                category=field_value(record, "repair_type", "Maintenance"),
-                hours=field_value(record, "downtime_hours", 0.0),
-                amount=field_value(record, "total_amount", 0.0),
-                amount_secondary=field_value(record, "labor_total", 0.0),
-                variance_amount=field_value(record, "part_total", 0.0),
-                quantity=field_value(record, "job_count", 0),
-                is_exception=field_value(record, "sync_state", False) not in (False, "synced", "ok"),
-            ))
-        return rows
+        # Closed canonical service evidence, including the selected job dimensions.
+        return self._repair_detail_rows(maintenance_only=True)
 
     def _adapter_recall(self):
         self.ensure_one()
@@ -372,4 +381,5 @@ class FleetoneReportingRunOperations(models.Model):
                 is_exception=overdue or state not in {"closed", "settled", "cancelled", "waived"},
             ))
         return rows
+
 

@@ -1,5 +1,3 @@
-
-
 # FleetOne Demo — Enterprise Development Guardrail Hard Gates 0–15
 
 0. **Identity** — FleetOne standalone; Odoo 19 CE; post-stack `fleetone_demo`; official #1–#40 unchanged; production use/Core247 forbidden; digit-prefixed backups excluded; runtime PASS requires actual execution.
@@ -18,5 +16,3 @@
 13. **Human-friendly Control Center** — statusbar, actions, smart buttons, logs, validation and preview evidence.
 14. **Retry limit** — maximum two bounded repair cycles per proven runtime defect family.
 15. **Runtime truth** — static, install, generate, validate, reset, report/KPI/dashboard and upgrade gates stay separate.
-
-

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Auditable Mobile Inbox / push delivery evidence."""
 
@@ -111,3 +112,4 @@ class FleetOneMobilePush(models.Model):
     def action_open_source(self):
         self.ensure_one()
         return source_action(self.source_model, self.source_res_id, _("Mobile Message Source"))
+

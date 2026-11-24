@@ -1,3 +1,4 @@
+
 FLEETONE_MOBILE_NEGATIVE_GUARDRAIL_VALIDATION
 DIGIT_BACKUP: PASS — validator return=1; FAIL: Digit-prefixed backup artifact is forbidden: 0_runtime_backup.py
 LEGACY_SQL_CONSTRAINT: PASS — validator return=1; FAIL: Legacy _sql_constraints is forbidden: models/mobile_device.py
@@ -36,3 +37,4 @@ REFRESH_ABSOLUTE_EXPIRY_GUARD_LOSS: PASS — validator return=1; FAIL: Refresh r
 PWA_TOKEN_LOCALSTORAGE: PASS — validator return=1; FAIL: PWA access token must use browser-session storage
 NEGATIVE_FAILURE_CLASSES: 35
 NEGATIVE_GUARDRAIL_VALIDATION: PASS
+

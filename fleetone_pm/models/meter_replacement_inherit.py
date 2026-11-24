@@ -41,4 +41,3 @@ class FleetOneMeterReplacement(models.Model):
             "so schedule thresholds remain continuous without rewriting historical physical readings."
         ))
         return self.action_open_pm_schedules()
-

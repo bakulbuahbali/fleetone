@@ -3,7 +3,7 @@
     "name": "FleetOne Tool Inventory",
     "summary": "Enterprise serialized tool inventory, condition, storage, calibration, inspection and audit control.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.0.1",
     "category": "FleetOne/Tools",
     "author": "FleetOne",
     "license": "LGPL-3",

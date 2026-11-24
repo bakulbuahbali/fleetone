@@ -51,4 +51,3 @@ fleetone_transfer/
 │   └── controllers.py
 └── demo/
     └── demo.xml
-

@@ -1,12 +1,10 @@
-
-
 #!/usr/bin/env python3
 from __future__ import annotations
 from pathlib import Path
 import ast, csv, re, sys, xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "19.0.3.0.33"
+VERSION = "19.0.3.0.44"
 CATALOG_VERSION = "2026.09.21.MBM3"
 REQUIRED_STATES = {"waiting","ready","running","pass","partial","blocked","failed"}
 REQUIRED_CLASSIFICATIONS = {"not_checked","adopt","reconcile","rebuild","block","missing","created"}
@@ -576,6 +574,28 @@ def main():
         'L7 positive/non-exception evidence hard gate missing')
     req('Run.search_count(domain)' not in producer.split('def reporting_metrics(self, dataset, spec):',1)[1].split('def execute_reporting_gate',1)[0],
         'Generic any-run Reporting sufficiency heuristic reintroduced')
+    # v34 Final Validation current-reality reconstruction and direct blocker observability.
+    req('engine._refresh_progress_chain(dataset, rows=predecessors)' in validation and
+        'predecessors.invalidate_recordset()' in validation,
+        'Final Validation predecessor progress reconstruction contract missing')
+    req('expected_hero_keys = tuple("HERO-%s" % letter for letter in "ABCDEF")' in validation and
+        '("logical_demo_key", "in", list(expected_hero_keys))' in validation and
+        'row.model_name != "fleet.vehicle"' in validation,
+        'Final Validation exact Hero A-F identity/target contract missing')
+    safety_body = validation.split('def _check_safety(self, dataset, token):',1)[1].split('def _finalize',1)[0]
+    req('row.model_name == "res.company"' in safety_body and
+        'row.model_name == "res.partner"' in safety_body and
+        'row.model_name == "hr.employee"' in safety_body and
+        'safety.assert_safe_email(email)' in safety_body and
+        'display_label' not in safety_body,
+        'Final Validation must validate reserved email on exact owner fields, not display labels')
+    req('"first_blocker": first_blocker.check_code if first_blocker else False' in validation and
+        '"blocking_detail": blocking_detail or False' in validation,
+        'Final Validation exact blocker payload contract missing')
+    batch_body = engine.split('def execute_next_batch(self, dataset, limit=10):',1)[1].split('def generate_full(self, dataset):',1)[0]
+    req('Reason: %s' in batch_body and 'last_message' in batch_body,
+        'Execute Next 10 must surface bounded Journey blocker reason directly')
+
 
     ds=(ROOT/'models/demo_dataset_journeys.py').read_text(encoding='utf-8-sig')
     for method in ('action_reconcile_existing_dataset','action_execute_current','action_execute_next','action_generate_full'):
@@ -764,5 +784,3 @@ if __name__=='__main__':
     try: main()
     except Exception as exc:
         print('FAIL:',exc,file=sys.stderr); raise SystemExit(1)
-
-

@@ -22,4 +22,3 @@ access_fleetone_pm_complete_wizard_line,PM Complete wizard line,model_fleetone_p
 access_fleetone_pm_service_package_wizard,PM Service Package wizard,model_fleetone_pm_service_package_wizard,fleetone_pm.group_fleetone_pm_viewer,1,1,1,1
 access_fleetone_pm_service_package_wizard_line,PM Service Package wizard line,model_fleetone_pm_service_package_wizard_line,fleetone_pm.group_fleetone_pm_viewer,1,1,1,1
 access_fleetone_pm_component_category_support,PM Component Category support,fleetone_component.model_fleetone_component_category,fleetone_pm.group_fleetone_pm_viewer,1,0,0,0
-

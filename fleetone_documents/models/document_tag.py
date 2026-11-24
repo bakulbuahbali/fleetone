@@ -8,6 +8,7 @@ from odoo.exceptions import ValidationError
 
 class FleetoneDocumentTag(models.Model):
     _name = "fleetone.document.tag"
+    _inherit = ["mail.thread"]
     _description = "FleetOne Document Tag"
     _order = "sequence, name, id"
     _rec_name = "display_name"

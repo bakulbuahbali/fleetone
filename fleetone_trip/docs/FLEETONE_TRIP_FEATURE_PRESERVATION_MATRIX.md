@@ -1,3 +1,7 @@
+
+
+
+
 # FleetOne Trip — Feature Preservation Matrix
 
 | Baseline intent | Decision | Corrected implementation |
@@ -20,3 +24,7 @@
 | Tutorial controllers/demo | REJECT_WITH_REASON | Scaffold, not business capability. |
 | Digit-prefixed files | REJECT | Backups excluded and validator-enforced. |
 | `_sql_constraints` | REWRITE | `models.Constraint` only. |
+
+
+
+

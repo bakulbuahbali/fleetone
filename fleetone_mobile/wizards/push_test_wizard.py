@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import fields, models, _
 
@@ -34,3 +35,4 @@ class FleetOneMobilePushTestWizard(models.TransientModel):
             "view_mode": "form",
             "target": "current",
         }
+

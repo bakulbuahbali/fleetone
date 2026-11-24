@@ -95,4 +95,3 @@ SOURCE_READY_FOR_WINDOWS_INSTALL_TEST: YES
 ## Runtime boundary
 
 The status above proves source/static completion only. Fresh install, upgrade, tagged Odoo tests, Stock reservation/posting, QWeb rendering, permissions and production acceptance must still be executed on the user's actual Odoo 19 environment. No runtime PASS is claimed here.
-

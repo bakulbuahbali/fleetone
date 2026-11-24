@@ -149,23 +149,23 @@
         </header>
         <sheet>
           <div class="oe_button_box" name="button_box">
-            <button name="action_open_requirement" type="object" class="oe_stat_button" icon="fa-list-alt">
+            <button name="action_open_requirement" type="object" class="oe_stat_button" icon="fa-list-alt" title="List alt">
               <div class="o_stat_info">
                 <span class="o_stat_text">Requirement</span>
               </div>
             </button>
-            <button name="action_open_target" type="object" class="oe_stat_button" icon="fa-crosshairs" invisible="target_scope == 'organization'">
+            <button name="action_open_target" type="object" class="oe_stat_button" icon="fa-crosshairs" invisible="target_scope == 'organization'" title="Crosshairs">
               <div class="o_stat_info">
                 <span class="o_stat_text">Target</span>
               </div>
             </button>
-            <button name="action_open_audits" type="object" class="oe_stat_button" icon="fa-search">
+            <button name="action_open_audits" type="object" class="oe_stat_button" icon="fa-search" title="Search">
               <field name="audit_count" widget="statinfo" string="Audits"/>
             </button>
-            <button name="action_open_violations" type="object" class="oe_stat_button" icon="fa-exclamation-triangle">
+            <button name="action_open_violations" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" title="Exclamation triangle">
               <field name="violation_count" widget="statinfo" string="Findings"/>
             </button>
-            <button name="action_open_events" type="object" class="oe_stat_button" icon="fa-history">
+            <button name="action_open_events" type="object" class="oe_stat_button" icon="fa-history" title="History">
               <field name="event_count" widget="statinfo" string="Events"/>
             </button>
           </div>
@@ -219,9 +219,9 @@
             </group>
           </group>
           <div class="d-flex gap-2 my-2">
-            <button name="action_evaluate" type="object" string="Refresh Evidence" class="btn btn-primary" icon="fa-refresh" invisible="state in ('waived','closed')" groups="fleetone_compliance.group_fleetone_compliance_officer"/>
-            <button name="action_open_bulk_update_wizard" type="object" string="Governed Action…" class="btn btn-secondary" icon="fa-cogs" groups="fleetone_compliance.group_fleetone_compliance_officer"/>
-            <button name="action_open_violations" type="object" string="Review Findings" class="btn btn-secondary" icon="fa-exclamation-triangle" invisible="violation_count == 0"/>
+            <button name="action_evaluate" type="object" string="Refresh Evidence" class="btn btn-primary" icon="fa-refresh" invisible="state in ('waived','closed')" groups="fleetone_compliance.group_fleetone_compliance_officer" title="Refresh Evidence"/>
+            <button name="action_open_bulk_update_wizard" type="object" string="Governed Action…" class="btn btn-secondary" icon="fa-cogs" groups="fleetone_compliance.group_fleetone_compliance_officer" title="Governed Action…"/>
+            <button name="action_open_violations" type="object" string="Review Findings" class="btn btn-secondary" icon="fa-exclamation-triangle" invisible="violation_count == 0" title="Review Findings"/>
           </div>
           <notebook>
             <page string="Evidence &amp; Review">
@@ -285,4 +285,3 @@
     <field name="search_view_id" ref="view_compliance_task_search"/>
   </record>
 </odoo>
-

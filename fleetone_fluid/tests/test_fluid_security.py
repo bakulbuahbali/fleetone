@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 from odoo.exceptions import AccessError
 from odoo.tests import tagged
@@ -58,4 +57,5 @@ class TestFluidSecurity(FluidCommonCase):
     def test_12_fluid_user_implies_meter_user(self):
         group = self.env.ref("fleetone_fluid.group_fleetone_fluid_user")
         self.assertIn(self.env.ref("fleetone_meter.group_fleetone_meter_user"), group.implied_ids)
+
 

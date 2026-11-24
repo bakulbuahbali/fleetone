@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="privilege_alertone" model="res.groups.privilege">
+            <field name="name">AlertOne</field>
+            <field name="sequence">60</field>
+        </record>
+
+        <record id="group_alertone_user" model="res.groups">
+            <field name="name">AlertOne User</field>
+            <field name="privilege_id" ref="privilege_alertone"/>
+        </record>
+
+        <record id="group_alertone_supervisor" model="res.groups">
+            <field name="name">AlertOne Supervisor</field>
+            <field name="privilege_id" ref="privilege_alertone"/>
+            <field name="implied_ids" eval="[Command.link(ref('alertone.group_alertone_user'))]"/>
+        </record>
+
+        <record id="group_alertone_manager" model="res.groups">
+            <field name="name">AlertOne Manager</field>
+            <field name="privilege_id" ref="privilege_alertone"/>
+            <field name="implied_ids" eval="[Command.link(ref('alertone.group_alertone_supervisor'))]"/>
+        </record>
+
+        <record id="group_alertone_admin" model="res.groups">
+            <field name="name">AlertOne Administrator</field>
+            <field name="privilege_id" ref="privilege_alertone"/>
+            <field name="implied_ids" eval="[Command.link(ref('alertone.group_alertone_manager'))]"/>
+        </record>
+
+        <record id="base.group_system" model="res.groups">
+            <field name="implied_ids" eval="[Command.link(ref('alertone.group_alertone_admin'))]"/>
+        </record>
+
+        <!-- Alert visibility: own responsibility, team membership, ownership, or recipient membership. -->
+        <record id="rule_alert_user" model="ir.rule">
+            <field name="name">AlertOne Alert: user scope</field>
+            <field name="model_id" ref="model_alertone_alert"/>
+            <field name="groups" eval="[Command.link(ref('alertone.group_alertone_user'))]"/>
+            <field name="domain_force">[
+                '&amp;', ('company_id', 'in', company_ids),
+                '|', '|', '|', '|',
+                ('assigned_user_id', '=', user.id),
+                ('owner_user_id', '=', user.id),
+                ('assigned_team_id.member_ids', 'in', [user.id]),
+                ('assigned_team_id.manager_id', '=', user.id),
+                ('recipient_partner_ids', 'in', [user.partner_id.id])
+            ]</field>
+        </record>
+
+        <record id="rule_alert_supervisor" model="ir.rule">
+            <field name="name">AlertOne Alert: supervisor team scope</field>
+            <field name="model_id" ref="model_alertone_alert"/>
+            <field name="groups" eval="[Command.link(ref('alertone.group_alertone_supervisor'))]"/>
+            <field name="domain_force">[
+                '&amp;', ('company_id', 'in', company_ids),
+                '|', '|',
+                ('assigned_user_id', '=', user.id),
+                ('assigned_team_id.manager_id', '=', user.id),
+                ('assigned_team_id.member_ids', 'in', [user.id])
+            ]</field>
+        </record>
+
+        <record id="rule_alert_manager" model="ir.rule">
+            <field name="name">AlertOne Alert: manager company scope</field>
+            <field name="model_id" ref="model_alertone_alert"/>
+            <field name="groups" eval="[Command.link(ref('alertone.group_alertone_manager'))]"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_team_company" model="ir.rule">
+            <field name="name">AlertOne Team: company scope</field>
+            <field name="model_id" ref="model_alertone_team"/>
+            <field name="groups" eval="[Command.link(ref('alertone.group_alertone_user'))]"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_recipient_group_company" model="ir.rule">
+            <field name="name">AlertOne Recipient Group: company scope</field>
+            <field name="model_id" ref="model_alertone_recipient_group"/>
+            <field name="groups" eval="[Command.link(ref('alertone.group_alertone_user'))]"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_alert_rule_company" model="ir.rule">
+            <field name="name">AlertOne Rule: company scope</field>
+            <field name="model_id" ref="model_alertone_alert_rule"/>
+            <field name="groups" eval="[Command.link(ref('alertone.group_alertone_user'))]"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_rule_stage_company" model="ir.rule">
+            <field name="name">AlertOne Rule Stage: company scope</field>
+            <field name="model_id" ref="model_alertone_rule_stage"/>
+            <field name="groups" eval="[Command.link(ref('alertone.group_alertone_user'))]"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_escalation_company" model="ir.rule">
+            <field name="name">AlertOne Escalation: company scope</field>
+            <field name="model_id" ref="model_alertone_escalation_rule"/>
+            <field name="groups" eval="[Command.link(ref('alertone.group_alertone_user'))]"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_history_user" model="ir.rule">
+            <field name="name">AlertOne History: user alert scope</field>
+            <field name="model_id" ref="model_alertone_alert_history"/>
+            <field name="groups" eval="[Command.link(ref('alertone.group_alertone_user'))]"/>
+            <field name="domain_force">[
+                '&amp;', ('alert_id.company_id', 'in', company_ids),
+                '|', '|', '|', '|',
+                ('alert_id.assigned_user_id', '=', user.id),
+                ('alert_id.owner_user_id', '=', user.id),
+                ('alert_id.assigned_team_id.member_ids', 'in', [user.id]),
+                ('alert_id.assigned_team_id.manager_id', '=', user.id),
+                ('alert_id.recipient_partner_ids', 'in', [user.partner_id.id])
+            ]</field>
+        </record>
+
+        <record id="rule_history_supervisor" model="ir.rule">
+            <field name="name">AlertOne History: supervisor team scope</field>
+            <field name="model_id" ref="model_alertone_alert_history"/>
+            <field name="groups" eval="[Command.link(ref('alertone.group_alertone_supervisor'))]"/>
+            <field name="domain_force">[
+                '&amp;', ('alert_id.company_id', 'in', company_ids),
+                '|', '|',
+                ('alert_id.assigned_user_id', '=', user.id),
+                ('alert_id.assigned_team_id.manager_id', '=', user.id),
+                ('alert_id.assigned_team_id.member_ids', 'in', [user.id])
+            ]</field>
+        </record>
+
+        <record id="rule_history_manager" model="ir.rule">
+            <field name="name">AlertOne History: manager company scope</field>
+            <field name="model_id" ref="model_alertone_alert_history"/>
+            <field name="groups" eval="[Command.link(ref('alertone.group_alertone_manager'))]"/>
+            <field name="domain_force">[('alert_id.company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_delivery_supervisor" model="ir.rule">
+            <field name="name">AlertOne Delivery: supervisor team scope</field>
+            <field name="model_id" ref="model_alertone_delivery"/>
+            <field name="groups" eval="[Command.link(ref('alertone.group_alertone_supervisor'))]"/>
+            <field name="domain_force">[
+                '&amp;', ('alert_id.company_id', 'in', company_ids),
+                '|', '|',
+                ('alert_id.assigned_user_id', '=', user.id),
+                ('alert_id.assigned_team_id.manager_id', '=', user.id),
+                ('alert_id.assigned_team_id.member_ids', 'in', [user.id])
+            ]</field>
+        </record>
+
+        <record id="rule_delivery_manager" model="ir.rule">
+            <field name="name">AlertOne Delivery: manager company scope</field>
+            <field name="model_id" ref="model_alertone_delivery"/>
+            <field name="groups" eval="[Command.link(ref('alertone.group_alertone_manager'))]"/>
+            <field name="domain_force">[('alert_id.company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_test_lab_admin_company" model="ir.rule">
+            <field name="name">AlertOne Test Lab: admin company scope</field>
+            <field name="model_id" ref="model_alertone_test_lab"/>
+            <field name="groups" eval="[Command.link(ref('alertone.group_alertone_admin'))]"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_test_result_admin_company" model="ir.rule">
+            <field name="name">AlertOne Test Result: admin company scope</field>
+            <field name="model_id" ref="model_alertone_test_result"/>
+            <field name="groups" eval="[Command.link(ref('alertone.group_alertone_admin'))]"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="severity_info" model="alertone.severity">
+            <field name="name">Info</field><field name="code">info</field><field name="sequence">10</field><field name="level">10</field><field name="color">4</field><field name="requires_acknowledge" eval="False"/><field name="allow_snooze" eval="True"/><field name="default_reminder_minutes">0</field>
+        </record>
+        <record id="severity_low" model="alertone.severity">
+            <field name="name">Low</field><field name="code">low</field><field name="sequence">20</field><field name="level">20</field><field name="color">10</field><field name="requires_acknowledge" eval="False"/><field name="allow_snooze" eval="True"/><field name="default_reminder_minutes">2880</field>
+        </record>
+        <record id="severity_medium" model="alertone.severity">
+            <field name="name">Medium</field><field name="code">medium</field><field name="sequence">30</field><field name="level">30</field><field name="color">3</field><field name="requires_acknowledge" eval="True"/><field name="allow_snooze" eval="True"/><field name="default_reminder_minutes">1440</field>
+        </record>
+        <record id="severity_high" model="alertone.severity">
+            <field name="name">High</field><field name="code">high</field><field name="sequence">40</field><field name="level">40</field><field name="color">2</field><field name="requires_acknowledge" eval="True"/><field name="allow_snooze" eval="True"/><field name="default_reminder_minutes">480</field>
+        </record>
+        <record id="severity_critical" model="alertone.severity">
+            <field name="name">Critical</field><field name="code">critical</field><field name="sequence">50</field><field name="level">50</field><field name="color">1</field><field name="requires_acknowledge" eval="True"/><field name="allow_snooze" eval="False"/><field name="default_reminder_minutes">60</field>
+        </record>
+
+        <record id="type_expiration" model="alertone.alert.type"><field name="name">Expiration</field><field name="code">expiration</field><field name="sequence">10</field></record>
+        <record id="type_maintenance" model="alertone.alert.type"><field name="name">Maintenance</field><field name="code">maintenance</field><field name="sequence">20</field></record>
+        <record id="type_compliance" model="alertone.alert.type"><field name="name">Compliance</field><field name="code">compliance</field><field name="sequence">30</field></record>
+        <record id="type_approval" model="alertone.alert.type"><field name="name">Approval</field><field name="code">approval</field><field name="sequence">40</field></record>
+        <record id="type_financial" model="alertone.alert.type"><field name="name">Financial</field><field name="code">financial</field><field name="sequence">50</field></record>
+        <record id="type_inventory" model="alertone.alert.type"><field name="name">Inventory</field><field name="code">inventory</field><field name="sequence">60</field></record>
+        <record id="type_operational" model="alertone.alert.type"><field name="name">Operational</field><field name="code">operational</field><field name="sequence">70</field></record>
+        <record id="type_safety" model="alertone.alert.type"><field name="name">Safety</field><field name="code">safety</field><field name="sequence">80</field></record>
+        <record id="type_quality" model="alertone.alert.type"><field name="name">Quality</field><field name="code">quality</field><field name="sequence">90</field></record>
+        <record id="type_system" model="alertone.alert.type"><field name="name">System</field><field name="code">system</field><field name="sequence">100</field></record>
+        <record id="type_information" model="alertone.alert.type"><field name="name">Information</field><field name="code">information</field><field name="sequence">110</field></record>
+
+        <record id="channel_in_app" model="alertone.channel"><field name="name">In-App / Alert Center</field><field name="code">in_app</field><field name="sequence">10</field><field name="description">Persistent AlertOne record visibility for internal users.</field></record>
+        <record id="channel_popup" model="alertone.channel"><field name="name">Popup / Toast (Real-Time)</field><field name="code">popup</field><field name="sequence">15</field><field name="description">Real-time interactive Odoo browser popup using the official bus plus AlertOne notification service with guarded action buttons.</field></record>
+        <record id="channel_mail_activity" model="alertone.channel"><field name="name">Odoo Activity</field><field name="code">mail_activity</field><field name="sequence">20</field></record>
+        <record id="channel_chatter" model="alertone.channel"><field name="name">Chatter</field><field name="code">chatter</field><field name="sequence">30</field></record>
+        <record id="channel_email" model="alertone.channel"><field name="name">Email</field><field name="code">email</field><field name="sequence">40</field></record>
+        <record id="channel_webhook" model="alertone.channel"><field name="name">Webhook (Future)</field><field name="code">webhook</field><field name="sequence">50</field><field name="active" eval="False"/></record>
+    </data>
+</odoo>

@@ -18,4 +18,3 @@
   <menuitem id="menu_fleetone_insurance_coverages" name="Coverage Master" parent="menu_fleetone_insurance_configuration" action="action_insurance_coverage" sequence="10"/>
   <menuitem id="menu_fleetone_insurance_policy_coverages" name="Policy Coverage Terms" parent="menu_fleetone_insurance_configuration" action="action_policy_coverage" sequence="20"/>
 </odoo>
-

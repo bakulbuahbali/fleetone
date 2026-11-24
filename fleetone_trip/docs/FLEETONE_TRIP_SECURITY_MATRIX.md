@@ -1,3 +1,7 @@
+
+
+
+
 # FleetOne Trip — Security Matrix
 
 | Role | Trip | Operations | Config | Event evidence | Lifecycle authority |
@@ -12,3 +16,7 @@ Cross-owner rules: Trip cannot mutate Assignment/Driver period/Tracker/Fuel/Mete
 using elevated rights. Tickler creation is allowed only if the operator also has
 Tickler User authority. Internal `sudo()` is confined to immutable Trip Event
 creation after the Trip workflow has authorized the operation.
+
+
+
+

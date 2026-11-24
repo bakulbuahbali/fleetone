@@ -23,7 +23,7 @@ class FleetOneComplianceRequirement(models.Model):
     blocking = fields.Boolean(default=False, tracking=True, help='A failed blocking requirement is an operational compliance blocker.')
     legal_reference = fields.Char(tracking=True)
     authority = fields.Char(tracking=True)
-    responsible_user_id = fields.Many2one('res.users', tracking=True, domain="[('share','=',False)]")
+    responsible_user_id = fields.Many2one('res.users', tracking=True, domain="[('share','=',False)]", string='Compliance Requirement Owner')
     description = fields.Text()
     checklist_ids = fields.One2many('fleetone.compliance.checklist', 'requirement_id', string='Checklist', copy=True)
     checklist_count = fields.Integer(compute='_compute_counts')
@@ -80,4 +80,3 @@ class FleetOneComplianceRequirement(models.Model):
     def action_open_tasks(self):
         self.ensure_one()
         return {'type': 'ir.actions.act_window', 'name': _('Requirement Tasks'), 'res_model': 'fleetone.compliance.task', 'view_mode': 'list,kanban,form,calendar', 'domain': [('requirement_id', '=', self.id)], 'context': {'default_requirement_id': self.id}}
-

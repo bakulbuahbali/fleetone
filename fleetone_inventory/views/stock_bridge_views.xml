@@ -45,7 +45,7 @@
             <form string="FleetOne Inventory Location">
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_fleetone_inventory_profiles" type="object" class="oe_stat_button" icon="fa-cubes"><field name="fleetone_inventory_profile_count" widget="statinfo" string="Parts"/></button>
+                        <button name="action_view_fleetone_inventory_profiles" type="object" class="oe_stat_button" icon="fa-cubes" title="Cubes"><field name="fleetone_inventory_profile_count" widget="statinfo" string="Parts"/></button>
                     </div>
                     <div class="oe_title"><h1><field name="complete_name" readonly="1"/></h1></div>
                     <group>

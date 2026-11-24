@@ -189,4 +189,3 @@ class FleetOneInsurancePolicyVehicle(models.Model):
             "view_mode": "form",
             "target": "current",
         }
-

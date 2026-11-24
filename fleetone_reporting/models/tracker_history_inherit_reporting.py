@@ -74,3 +74,4 @@ class FleetoneTrackerHistory(models.Model):
             self.env["fleetone.tracker.rate.report.bridge"].build_from_tracker_history(ready_records)
         return True
 
+

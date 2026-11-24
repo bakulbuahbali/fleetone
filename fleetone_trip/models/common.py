@@ -1,3 +1,7 @@
+
+
+
+
 # -*- coding: utf-8 -*-
 """Small, explicit authorization and internal-operation helpers for Trip."""
 
@@ -6,6 +10,7 @@ from odoo.exceptions import AccessError
 
 
 _TRIP_INTERNAL_TOKEN = object()
+_GATE_OPERATION_TOKEN = object()
 _INTERNAL_CONTEXT_KEY = "_fleetone_trip_internal_token"
 
 
@@ -25,7 +30,19 @@ def require_trip_viewer(env):
     return True
 
 
+def gate_operation_context():
+    return {'_fleetone_gate_operation_token': _GATE_OPERATION_TOKEN}
+
+
+def require_gate_officer(env):
+    if env.is_superuser() or env.user.has_group('fleetone_trip.group_fleetone_trip_user') or env.user.has_group('fleetone_trip.group_fleetone_gate_officer'):
+        return True
+    raise AccessError(_('You need Trip User or Gate Officer access.'))
+
+
 def require_trip_user(env):
+    if env.context.get('_fleetone_gate_operation_token') is _GATE_OPERATION_TOKEN:
+        return require_gate_officer(env)
     if env.is_superuser():
         return True
     if not env.user.has_group("fleetone_trip.group_fleetone_trip_user"):
@@ -39,3 +56,7 @@ def require_trip_manager(env):
     if not env.user.has_group("fleetone_trip.group_fleetone_trip_manager"):
         raise AccessError(_("You need the Trip Manager role to perform this operation."))
     return True
+
+
+
+

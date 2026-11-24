@@ -122,3 +122,4 @@ class TestReportingCore(ReportingCase):
         self.assertTrue(callable(getattr(self.make_run(), "_assert_line_relation_targets", None)))
 
 
+

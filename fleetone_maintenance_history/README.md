@@ -1,3 +1,13 @@
+# Release Batch 04 — 19.0.2.3.0
+
+Assembly memakai fleetone.assembly.code. Relasi kategori lama dipertahankan terpisah. Current Unit ID mengikuti Unit; Unit ID at Event tetap snapshot. Detail biaya dan actual downtime disalin dari Repair.
+
+Baca `../README_BATCH04_ID.md`, `../GAP_MATRIX_BATCH04_ID.md` dan `../UAT_BATCH04_ID.md` untuk perubahan lintas addon, migrasi dan langkah upgrade. Static validation terbaru ada di `BATCH04_STATIC_VALIDATION.txt`. Tes runtime baru bertag `fleetone_batch04`; belum dieksekusi di lingkungan penyusun paket.
+
+Dokumentasi sumber sebelumnya di bawah dipertahankan sebagai riwayat. Bila berbeda, kontrak release Batch 04 di atas dan dokumen paket adalah acuan terbaru.
+
+---
+
 # FleetOne Maintenance History - Odoo 19 Community
 
 `fleetone_maintenance_history` is addon #24 in the FleetOne development order. It provides a protected, enterprise read model over the canonical Repair Order and Workshop evidence. The transaction owner remains `fleetone_repair`; internal workshop execution remains owned by `fleetone_workshop`. Maintenance History does **not** create a second repair engine.

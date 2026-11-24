@@ -1,0 +1,899 @@
+{
+  "source_sha256": "3eecdb402c6db5fd88d55c4e427f27531af87b2bc181a3cec87e10b5cd421aea",
+  "python_files": 17,
+  "xml_files": 1,
+  "create_field_contracts": [
+    {
+      "file": "fluid.py",
+      "line": 64,
+      "model": "fleetone.fluid.requirement",
+      "fields": [
+        "name",
+        "code",
+        "vehicle_id",
+        "service_point",
+        "fluid_type_id",
+        "specification_id",
+        "uom_id",
+        "capacity",
+        "interval_days",
+        "operating_policy"
+      ]
+    },
+    {
+      "file": "fluid.py",
+      "line": 73,
+      "model": "fleetone.fluid.ticket",
+      "fields": [
+        "vehicle_id",
+        "fluid_type_id",
+        "fluid_product_id",
+        "inventory_mode",
+        "uom_id",
+        "quantity",
+        "meter_id",
+        "meter_reading_value",
+        "external_unit_cost",
+        "transaction_date",
+        "service_kind"
+      ]
+    },
+    {
+      "file": "fluid.py",
+      "line": 31,
+      "model": "fleetone.fluid.category",
+      "fields": [
+        "name",
+        "code"
+      ]
+    },
+    {
+      "file": "fluid.py",
+      "line": 33,
+      "model": "fleetone.fluid.type",
+      "fields": [
+        "name",
+        "code",
+        "category_id",
+        "category",
+        "uom_id",
+        "integration_mode",
+        "meter_required"
+      ]
+    },
+    {
+      "file": "fluid.py",
+      "line": 37,
+      "model": "fleetone.fluid.specification",
+      "fields": [
+        "name",
+        "code",
+        "fluid_type_id",
+        "technical_reference"
+      ]
+    },
+    {
+      "file": "fluid.py",
+      "line": 41,
+      "model": "fleetone.fluid.product",
+      "fields": [
+        "name",
+        "code",
+        "fluid_type_id",
+        "specification_ids",
+        "uom_id",
+        "approved",
+        "approval_reference"
+      ]
+    },
+    {
+      "file": "fluid.py",
+      "line": 46,
+      "model": "fleetone.fluid.requirement",
+      "fields": [
+        "name",
+        "code",
+        "vehicle_id",
+        "target_scope",
+        "service_point",
+        "fluid_type_id",
+        "specification_id",
+        "preferred_product_id",
+        "uom_id",
+        "capacity",
+        "interval_days",
+        "interval_km",
+        "service_timezone",
+        "operating_policy"
+      ]
+    },
+    {
+      "file": "fluid.py",
+      "line": 55,
+      "model": "fleetone.fluid.ticket",
+      "fields": [
+        "requirement_id",
+        "fluid_product_id",
+        "transaction_date",
+        "inventory_mode",
+        "meter_id",
+        "meter_reading_value",
+        "quantity",
+        "external_unit_cost",
+        "external_reference",
+        "service_kind"
+      ]
+    },
+    {
+      "file": "foundation.py",
+      "line": 5,
+      "model": "fleet.vehicle.model.brand",
+      "fields": [
+        "name"
+      ]
+    },
+    {
+      "file": "foundation.py",
+      "line": 6,
+      "model": "fleet.vehicle.model",
+      "fields": [
+        "name",
+        "brand_id"
+      ]
+    },
+    {
+      "file": "foundation.py",
+      "line": 7,
+      "model": "fleet.vehicle",
+      "fields": [
+        "model_id",
+        "fleetone_unit_id",
+        "license_plate",
+        "odometer_unit"
+      ]
+    },
+    {
+      "file": "foundation.py",
+      "line": 12,
+      "model": "res.partner",
+      "fields": [
+        "name",
+        "is_company"
+      ]
+    },
+    {
+      "file": "foundation.py",
+      "line": 13,
+      "model": "hr.employee",
+      "fields": [
+        "name"
+      ]
+    },
+    {
+      "file": "foundation.py",
+      "line": 14,
+      "model": "fleetone.driver",
+      "fields": [
+        "name",
+        "code",
+        "partner_id",
+        "employee_id",
+        "is_driver"
+      ]
+    },
+    {
+      "file": "foundation.py",
+      "line": 18,
+      "model": "fleetone.meter.rule",
+      "fields": [
+        "name",
+        "code",
+        "scope",
+        "vehicle_id",
+        "meter_type",
+        "sequence",
+        "allow_backdated",
+        "max_backdate_days",
+        "enforce_increase",
+        "max_jump",
+        "jump_is_warning"
+      ]
+    },
+    {
+      "file": "foundation.py",
+      "line": 24,
+      "model": "fleetone.vehicle.meter",
+      "fields": [
+        "vehicle_id",
+        "name",
+        "meter_type",
+        "uom",
+        "is_primary"
+      ]
+    },
+    {
+      "file": "foundation.py",
+      "line": 28,
+      "model": "fleetone.vehicle.meter.line",
+      "fields": [
+        "meter_id",
+        "date",
+        "value",
+        "source",
+        "reference"
+      ]
+    },
+    {
+      "file": "foundation.py",
+      "line": 32,
+      "model": "fleetone.vehicle.meter.line",
+      "fields": [
+        "meter_id",
+        "date",
+        "value",
+        "source",
+        "reference"
+      ]
+    },
+    {
+      "file": "tires.py",
+      "line": 7,
+      "model": "fleetone.tire.category",
+      "fields": [
+        "name",
+        "code"
+      ]
+    },
+    {
+      "file": "tires.py",
+      "line": 8,
+      "model": "fleetone.tire.type",
+      "fields": [
+        "name",
+        "code",
+        "category_id",
+        "application"
+      ]
+    },
+    {
+      "file": "tires.py",
+      "line": 10,
+      "model": "fleetone.tire.specification",
+      "fields": [
+        "name",
+        "code",
+        "type_id",
+        "size",
+        "construction",
+        "tube_type"
+      ]
+    },
+    {
+      "file": "tires.py",
+      "line": 13,
+      "model": "fleetone.tire.manufacturer",
+      "fields": [
+        "name",
+        "code"
+      ]
+    },
+    {
+      "file": "tires.py",
+      "line": 15,
+      "model": "fleetone.tire.brand",
+      "fields": [
+        "name",
+        "code",
+        "manufacturer_id"
+      ]
+    },
+    {
+      "file": "tires.py",
+      "line": 17,
+      "model": "fleetone.tire.pattern",
+      "fields": [
+        "name",
+        "code",
+        "brand_id",
+        "application"
+      ]
+    },
+    {
+      "file": "tires.py",
+      "line": 19,
+      "model": "fleetone.tire.definition",
+      "fields": [
+        "name",
+        "code",
+        "size",
+        "application",
+        "new_tread_depth",
+        "minimum_tread_depth",
+        "anticipated_distance"
+      ]
+    },
+    {
+      "file": "tires.py",
+      "line": 24,
+      "model": "fleetone.tire.product",
+      "fields": [
+        "name",
+        "code",
+        "specification_id",
+        "pattern_id",
+        "definition_id",
+        "original_tread_depth",
+        "minimum_tread_depth",
+        "expected_life_km"
+      ]
+    },
+    {
+      "file": "tires.py",
+      "line": 29,
+      "model": "fleetone.tire.location",
+      "fields": [
+        "name",
+        "code",
+        "location_kind",
+        "is_mounted"
+      ]
+    },
+    {
+      "file": "tires.py",
+      "line": 34,
+      "model": "fleetone.tire",
+      "fields": [
+        "tire_id",
+        "tire_product_id",
+        "definition_id",
+        "manufacturer_id",
+        "location_id",
+        "original_tread_depth",
+        "current_tread_depth",
+        "minimum_tread_depth",
+        "purchase_date",
+        "manufacturing_week",
+        "manufacturing_year",
+        "warranty_start",
+        "warranty_end"
+      ]
+    },
+    {
+      "file": "maintenance.py",
+      "line": 28,
+      "model": "fleetone.pm.repair.code",
+      "fields": [
+        "code",
+        "name"
+      ]
+    },
+    {
+      "file": "maintenance.py",
+      "line": 30,
+      "model": "fleetone.vehicle.pm.schedule",
+      "fields": [
+        "vehicle_id",
+        "repair_code_id",
+        "repair_code",
+        "interval_days",
+        "history_confirmed",
+        "responsible_user_id"
+      ]
+    },
+    {
+      "file": "maintenance.py",
+      "line": 11,
+      "model": "fleetone.pm.repair.code",
+      "fields": [
+        "code",
+        "name"
+      ]
+    },
+    {
+      "file": "maintenance.py",
+      "line": 14,
+      "model": "fleetone.vehicle.pm.schedule",
+      "fields": [
+        "vehicle_id",
+        "repair_code_id",
+        "repair_code",
+        "interval_days",
+        "interval_miles",
+        "history_confirmed",
+        "last_service_date",
+        "last_service_miles",
+        "responsible_user_id"
+      ]
+    },
+    {
+      "file": "inspections.py",
+      "line": 7,
+      "model": "fleetone.pm.repair.code",
+      "fields": [
+        "code",
+        "name",
+        "criticality"
+      ]
+    },
+    {
+      "file": "inspections.py",
+      "line": 33,
+      "model": "fleetone.inspection.plan",
+      "fields": [
+        "name",
+        "vehicle_id",
+        "template_id",
+        "inspection_type",
+        "responsible_id",
+        "interval_days",
+        "lead_hours",
+        "next_due"
+      ]
+    },
+    {
+      "file": "inspections.py",
+      "line": 40,
+      "model": "fleetone.inspection.plan",
+      "fields": [
+        "name",
+        "vehicle_id",
+        "template_id",
+        "inspection_type",
+        "responsible_id",
+        "interval_days",
+        "lead_hours",
+        "next_due"
+      ]
+    },
+    {
+      "file": "inspections.py",
+      "line": 46,
+      "model": "fleetone.trip.inspection",
+      "fields": [
+        "vehicle_id",
+        "template_id",
+        "inspection_type",
+        "inspection_datetime",
+        "comment"
+      ]
+    },
+    {
+      "file": "inspections.py",
+      "line": 11,
+      "model": "fleetone.trip.inspection.template",
+      "fields": [
+        "name",
+        "code",
+        "inspection_type",
+        "di_vehicle_ids",
+        "line_ids"
+      ]
+    },
+    {
+      "file": "inspections.py",
+      "line": 18,
+      "model": "fleetone.trip.inspection",
+      "fields": [
+        "vehicle_id",
+        "driver_id",
+        "template_id",
+        "inspection_type",
+        "inspection_datetime",
+        "di_confirmed",
+        "comment"
+      ]
+    },
+    {
+      "file": "operations.py",
+      "line": 7,
+      "model": "fleetone.pm.repair.code",
+      "fields": [
+        "name",
+        "code"
+      ]
+    },
+    {
+      "file": "operations.py",
+      "line": 9,
+      "model": "fleetone.vehicle.tickler",
+      "fields": [
+        "name",
+        "vehicle_id",
+        "repair_code_id",
+        "due_date"
+      ]
+    },
+    {
+      "file": "operations.py",
+      "line": 14,
+      "model": "fleetone.repair.order",
+      "fields": [
+        "vehicle_id",
+        "repair_type",
+        "open_date",
+        "scheduled_date",
+        "estimated_completion_date"
+      ]
+    },
+    {
+      "file": "operations.py",
+      "line": 20,
+      "model": "fleetone.trip",
+      "fields": [
+        "vehicle_id",
+        "driver_id",
+        "planned_start",
+        "planned_end"
+      ]
+    },
+    {
+      "file": "operations.py",
+      "line": 25,
+      "model": "fleetone.tool.inventory",
+      "fields": [
+        "name",
+        "serial_number",
+        "category",
+        "tool_type",
+        "purchase_date",
+        "calibration_due_date",
+        "maintenance_due_date",
+        "warranty_expiry_date"
+      ]
+    },
+    {
+      "file": "operations.py",
+      "line": 34,
+      "model": "fleetone.compliance.category",
+      "fields": [
+        "name",
+        "code",
+        "category_type"
+      ]
+    },
+    {
+      "file": "operations.py",
+      "line": 36,
+      "model": "fleetone.compliance.requirement",
+      "fields": [
+        "name",
+        "code",
+        "category_id",
+        "target_scope",
+        "evidence_source"
+      ]
+    },
+    {
+      "file": "operations.py",
+      "line": 40,
+      "model": "fleetone.compliance.task",
+      "fields": [
+        "title",
+        "vehicle_id",
+        "requirement_id",
+        "due_date"
+      ]
+    },
+    {
+      "file": "operations.py",
+      "line": 45,
+      "model": "fleetone.compliance.audit",
+      "fields": [
+        "title",
+        "planned_date",
+        "scope",
+        "audit_type"
+      ]
+    },
+    {
+      "file": "operations.py",
+      "line": 50,
+      "model": "fleetone.payroll.period",
+      "fields": [
+        "date_start",
+        "date_end",
+        "note"
+      ]
+    },
+    {
+      "file": "operations.py",
+      "line": 55,
+      "model": "fleetone.vehicle.tracker.device",
+      "fields": [
+        "name",
+        "code",
+        "warranty_end_date"
+      ]
+    },
+    {
+      "file": "commercial.py",
+      "line": 7,
+      "model": "res.partner",
+      "fields": [
+        "name",
+        "is_company"
+      ]
+    },
+    {
+      "file": "commercial.py",
+      "line": 8,
+      "model": "fleetone.insurance.coverage",
+      "fields": [
+        "name",
+        "code",
+        "coverage_type"
+      ]
+    },
+    {
+      "file": "commercial.py",
+      "line": 11,
+      "model": "fleetone.insurance.policy",
+      "fields": [
+        "name",
+        "insurer_id",
+        "date_start",
+        "date_end",
+        "vehicle_ids",
+        "coverage_ids"
+      ]
+    },
+    {
+      "file": "commercial.py",
+      "line": 21,
+      "model": "fleetone.insurance.premium",
+      "fields": [
+        "policy_id",
+        "description",
+        "premium_type",
+        "amount",
+        "due_date"
+      ]
+    },
+    {
+      "file": "commercial.py",
+      "line": 26,
+      "model": "res.partner",
+      "fields": [
+        "name",
+        "is_company"
+      ]
+    },
+    {
+      "file": "commercial.py",
+      "line": 27,
+      "model": "fleetone.vendor",
+      "fields": [
+        "partner_id",
+        "code"
+      ]
+    },
+    {
+      "file": "commercial.py",
+      "line": 28,
+      "model": "fleetone.vendor.contract",
+      "fields": [
+        "name",
+        "vendor_id",
+        "date_start",
+        "date_end",
+        "service_scope",
+        "contract_value"
+      ]
+    },
+    {
+      "file": "commercial.py",
+      "line": 35,
+      "model": "fleetone.contract.type",
+      "fields": [
+        "name",
+        "code",
+        "contract_scope",
+        "require_unit_coverage"
+      ]
+    },
+    {
+      "file": "commercial.py",
+      "line": 39,
+      "model": "fleetone.contract",
+      "fields": [
+        "name",
+        "contract_type_id",
+        "partner_id",
+        "date_start",
+        "date_end",
+        "commercial_basis"
+      ]
+    },
+    {
+      "file": "legal.py",
+      "line": 23,
+      "model": "fleetone.license.type",
+      "fields": [
+        "name",
+        "code",
+        "category",
+        "requires_attachment"
+      ]
+    },
+    {
+      "file": "legal.py",
+      "line": 27,
+      "model": "fleetone.unit.license",
+      "fields": [
+        "name",
+        "vehicle_id",
+        "license_type_id",
+        "license_number",
+        "issue_date",
+        "effective_date",
+        "expiry_date"
+      ]
+    },
+    {
+      "file": "context.py",
+      "line": 86,
+      "model": "ir.attachment",
+      "fields": [
+        "name",
+        "res_model",
+        "res_id",
+        "type",
+        "datas",
+        "mimetype"
+      ]
+    },
+    {
+      "file": "test_standalone.py",
+      "line": 99,
+      "model": "x.unit",
+      "fields": []
+    },
+    {
+      "file": "test_standalone.py",
+      "line": 100,
+      "model": "x.unit",
+      "fields": []
+    },
+    {
+      "file": "test_standalone.py",
+      "line": 106,
+      "model": "x.unit",
+      "fields": []
+    },
+    {
+      "file": "test_standalone.py",
+      "line": 107,
+      "model": "x.unit",
+      "fields": []
+    },
+    {
+      "file": "test_standalone.py",
+      "line": 127,
+      "model": "x.unit",
+      "fields": []
+    },
+    {
+      "file": "test_standalone.py",
+      "line": 113,
+      "model": "x.unit",
+      "fields": []
+    },
+    {
+      "file": "test_standalone.py",
+      "line": 118,
+      "model": "x.unit",
+      "fields": []
+    },
+    {
+      "file": "test_standalone.py",
+      "line": 123,
+      "model": "x.unit",
+      "fields": []
+    },
+    {
+      "file": "test_standalone.py",
+      "line": 129,
+      "model": "x.unit",
+      "fields": []
+    },
+    {
+      "file": "test_standalone.py",
+      "line": 140,
+      "model": "x.meter",
+      "fields": []
+    },
+    {
+      "file": "test_standalone.py",
+      "line": 134,
+      "model": "x.meter",
+      "fields": []
+    }
+  ],
+  "errors": [],
+  "presentation_conditions": 50,
+  "catalogue_conditions": 125,
+  "runtime_status": "NOT_RUN",
+  "profiles": {
+    "legal": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      8
+    ],
+    "fluid": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24
+    ],
+    "maintenance": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+    ],
+    "inspections": [
+      117,
+      118,
+      120,
+      121,
+      123
+    ],
+    "commercial": [
+      71,
+      72,
+      73,
+      75,
+      76
+    ],
+    "operations": [
+      53,
+      54,
+      58,
+      61,
+      87,
+      88,
+      92,
+      93,
+      95,
+      98,
+      103
+    ],
+    "tires": [
+      45,
+      51,
+      52
+    ]
+  },
+  "standalone_tests_passed": 25,
+  "sql_queryone_structural_validator_passed": 6,
+  "runtime_uat_cases_not_run": 40,
+  "upstream_addons_replaced": 0,
+  "xml_reference_and_field_check": "PASS",
+  "baseline_versions": {
+    "queryone": "19.0.1.0.3",
+    "alertone": "19.0.1.0.6",
+    "fleetone_alertone_bridge": "19.0.1.0.0"
+  },
+  "dependency_nodes_checked": 61,
+  "package_integrity": "PASS",
+  "tests_and_sql_only_not_odoo_runtime": true,
+  "presentation_version": "19.0.1.0.1",
+  "installation_contract_tests_passed": 6,
+  "install_required_field_check": "PASS",
+  "reported_install_error": "queryone.query.category.code missing in XML"
+}

@@ -32,8 +32,8 @@
                 <field name="message"/>
                 <field name="user_id"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
-                <button name="action_open_assignment" type="object" string="Assignment" icon="fa-external-link"/>
-                <button name="action_open_tool" type="object" string="Tool" icon="fa-wrench" invisible="not tool_inventory_id"/>
+                <button name="action_open_assignment" type="object" string="Assignment" icon="fa-external-link" title="Assignment"/>
+                <button name="action_open_tool" type="object" string="Tool" icon="fa-wrench" invisible="not tool_inventory_id" title="Tool"/>
             </list>
         </field>
     </record>
@@ -44,8 +44,8 @@
             <form string="Tool Assignment Evidence" create="false" edit="false" delete="false">
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_assignment" type="object" class="oe_stat_button" icon="fa-exchange"><div class="o_stat_info"><span class="o_stat_text">Assignment</span></div></button>
-                        <button name="action_open_tool" type="object" class="oe_stat_button" icon="fa-wrench" invisible="not tool_inventory_id"><div class="o_stat_info"><span class="o_stat_text">Tool</span></div></button>
+                        <button name="action_open_assignment" type="object" class="oe_stat_button" icon="fa-exchange" title="Exchange"><div class="o_stat_info"><span class="o_stat_text">Assignment</span></div></button>
+                        <button name="action_open_tool" type="object" class="oe_stat_button" icon="fa-wrench" invisible="not tool_inventory_id" title="Repair"><div class="o_stat_info"><span class="o_stat_text">Tool</span></div></button>
                     </div>
                     <div class="oe_title"><h1><field name="event_type" widget="badge" readonly="1"/></h1></div>
                     <group><group><field name="event_datetime" readonly="1"/><field name="assignment_id" readonly="1"/><field name="line_id" readonly="1"/><field name="tool_inventory_id" readonly="1"/></group><group><field name="user_id" readonly="1"/><field name="company_id" readonly="1"/><field name="old_state" readonly="1"/><field name="new_state" readonly="1"/></group></group>

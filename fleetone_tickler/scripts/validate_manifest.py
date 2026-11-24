@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 """Deterministic source/static validator for FleetOne Tickler."""
 
@@ -46,7 +47,7 @@ def load_manifest():
 
 manifest = load_manifest()
 if manifest.get("name") != "FleetOne Tickler": fail("manifest name")
-if manifest.get("version") != "19.0.2.0.3": fail("manifest version")
+if manifest.get("version") != "19.0.2.0.4": fail("manifest version")
 if manifest.get("depends") != EXPECTED_DEPENDS: fail(f"manifest depends != {EXPECTED_DEPENDS}")
 if manifest.get("installable") is not True or manifest.get("application") is not False or manifest.get("auto_install") is not False:
     fail("manifest flags")

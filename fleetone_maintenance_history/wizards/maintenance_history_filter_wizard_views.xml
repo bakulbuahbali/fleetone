@@ -20,7 +20,7 @@
             <group string="Code Filter">
               <field name="filter_type"/>
               <field name="repair_code_id" invisible="filter_type != 'repair_code'" required="filter_type == 'repair_code'"/>
-              <field name="assembly_id" invisible="filter_type != 'assembly'" required="filter_type == 'assembly'"/>
+              <field name="assembly_code_id" invisible="filter_type != 'assembly'" required="filter_type == 'assembly'"/>
               <field name="cost_code_id" invisible="filter_type != 'cost_code'" required="filter_type == 'cost_code'"/>
             </group>
           </group>

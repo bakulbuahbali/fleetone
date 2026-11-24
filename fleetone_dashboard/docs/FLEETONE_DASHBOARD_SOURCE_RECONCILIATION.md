@@ -10,3 +10,4 @@ module import, implements the business scope promised by the Dashboard summary/d
 structure, and rejects only non-functional tutorial artifacts. Reporting #36's downstream
 contract explicitly assigns custom cards/OWL visualization to Dashboard #37; the final
 addon consumes Reporting rather than recreating its fact engine.
+

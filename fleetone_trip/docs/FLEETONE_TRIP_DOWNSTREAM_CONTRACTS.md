@@ -1,3 +1,7 @@
+
+
+
+
 # FleetOne Trip — Stable Downstream Contracts
 
 Addon #27 exposes `fleetone.trip`, its stops/manifest/inspection/expense/event
@@ -10,3 +14,7 @@ Those addons may reference Trip IDs/evidence without redefining Trip ownership.
 
 Stock Picking mass assignment, accounting posting, portal/API, mobile execution,
 map providers and XLSX are intentionally not executable contracts in #27.
+
+
+
+

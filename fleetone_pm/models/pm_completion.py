@@ -19,7 +19,7 @@ class FleetOnePMCompletion(models.Model):
     vehicle_id = fields.Many2one("fleet.vehicle", required=True, ondelete="restrict", readonly=True, index=True)
     pm_group_id = fields.Many2one("fleetone.pm.group", ondelete="restrict", readonly=True, index=True)
     repair_code_id = fields.Many2one("fleetone.pm.repair.code", ondelete="restrict", readonly=True, index=True)
-    repair_code = fields.Char(required=True, readonly=True, index=True)
+    repair_code = fields.Char(required=True, readonly=True, index=True, string='Repair Code Text')
     service_level = fields.Integer(readonly=True, index=True)
     evidence_type = fields.Selection(
         [("baseline", "Historical Baseline"), ("completion", "PM Completion")],
@@ -46,12 +46,25 @@ class FleetOnePMCompletion(models.Model):
     source_reference = fields.Char(readonly=True, index=True)
     note = fields.Text(readonly=True)
 
+    policy_distance_uom = fields.Char(readonly=True)
+    service_policy_snapshot = fields.Boolean(readonly=True, default=False)
+    policy_product_id = fields.Many2one('product.product', readonly=True, ondelete='restrict')
+    policy_interval_months = fields.Integer(readonly=True)
+    policy_interval_days = fields.Integer(readonly=True)
+    policy_interval_miles = fields.Float(readonly=True)
+    policy_interval_hours = fields.Float(readonly=True)
+    policy_interval_fuel = fields.Float(readonly=True)
+    policy_interval_other = fields.Float(readonly=True)
+
     @api.model
     def _create_from_schedule(self, values):
         schedule = self.env["fleetone.vehicle.pm.schedule"].browse(values.get("schedule_id")).exists()
         if not schedule:
             raise ValidationError(_("A valid Unit PM Schedule is required for PM Completion evidence."))
         vals = dict(values)
+        vals.update(policy_distance_uom=schedule._service_distance_uom(), service_policy_snapshot=schedule.service_policy_enabled, policy_product_id=schedule.service_product_id.id or False)
+        for key in ('months', 'days', 'miles', 'hours', 'fuel', 'other'):
+            vals['policy_interval_' + key] = schedule['interval_' + key]
         vals.update({
             "name": self.env["ir.sequence"].next_by_code("fleetone.pm.completion") or "New",
             "company_id": schedule.company_id.id,
@@ -96,4 +109,3 @@ class FleetOnePMCompletion(models.Model):
             raise UserError(_("The source document no longer exists or is outside your access scope."))
         record.check_access("read")
         return {"type": "ir.actions.act_window", "res_model": self.source_model, "res_id": record.id, "view_mode": "form"}
-

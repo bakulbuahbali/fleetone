@@ -7,3 +7,4 @@
   <record id="view_mobile_gps_graph" model="ir.ui.view"><field name="name">fleetone.mobile.gps.graph</field><field name="model">fleetone.mobile.gps</field><field name="arch" type="xml"><graph string="Mobile GPS Evidence Volume" type="bar"><field name="recorded_at" interval="day"/><field name="id" type="measure"/></graph></field></record>
   <record id="action_mobile_gps" model="ir.actions.act_window"><field name="name">Mobile GPS Evidence</field><field name="res_model">fleetone.mobile.gps</field><field name="view_mode">list,form,pivot,graph</field><field name="search_view_id" ref="view_mobile_gps_search"/></record>
 </odoo>
+

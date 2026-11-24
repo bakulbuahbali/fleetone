@@ -84,17 +84,17 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_lines" type="object" class="oe_stat_button" icon="fa-list"><field name="line_count" widget="statinfo" string="Scope Lines"/></button>
-                        <button name="action_view_units" type="object" class="oe_stat_button" icon="fa-truck"><field name="vehicle_count" widget="statinfo" string="Units"/></button>
-                        <button name="action_view_vehicle_coverage" type="object" class="oe_stat_button" icon="fa-calendar-check-o"><field name="active_vehicle_count" widget="statinfo" string="Active Coverage"/></button>
-                        <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-history"><field name="event_count" widget="statinfo" string="Audit"/></button>
-                        <button name="action_view_renewals" type="object" class="oe_stat_button" icon="fa-repeat"><field name="renewal_count" widget="statinfo" string="Renewals"/></button>
-                        <button name="action_view_assignments" type="object" class="oe_stat_button" icon="fa-users"><field name="assignment_count" widget="statinfo" string="Assignments"/></button>
-                        <button name="action_view_trips" type="object" class="oe_stat_button" icon="fa-road"><field name="trip_count" widget="statinfo" string="Trips"/></button>
-                        <button name="action_view_repairs" type="object" class="oe_stat_button" icon="fa-wrench"><field name="repair_count" widget="statinfo" string="Repairs"/></button>
-                        <button name="action_view_tool_assignments" type="object" class="oe_stat_button" icon="fa-suitcase"><field name="tool_assignment_count" widget="statinfo" string="Tool Custody"/></button>
-                        <button name="action_view_purchase_orders" type="object" class="oe_stat_button" icon="fa-shopping-cart"><field name="purchase_order_count" widget="statinfo" string="Purchase Orders"/></button>
-                        <button name="action_view_tracker_history" type="object" class="oe_stat_button" icon="fa-map-marker"><field name="tracker_history_count" widget="statinfo" string="Tracker Evidence"/></button>
+                        <button name="action_view_lines" type="object" class="oe_stat_button" icon="fa-list" title="List"><field name="line_count" widget="statinfo" string="Scope Lines"/></button>
+                        <button name="action_view_units" type="object" class="oe_stat_button" icon="fa-truck" title="Vehicle"><field name="vehicle_count" widget="statinfo" string="Units"/></button>
+                        <button name="action_view_vehicle_coverage" type="object" class="oe_stat_button" icon="fa-calendar-check-o" title="Calendar check o"><field name="active_vehicle_count" widget="statinfo" string="Active Coverage"/></button>
+                        <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-history" title="History"><field name="event_count" widget="statinfo" string="Audit"/></button>
+                        <button name="action_view_renewals" type="object" class="oe_stat_button" icon="fa-repeat" title="Repeat"><field name="renewal_count" widget="statinfo" string="Renewals"/></button>
+                        <button name="action_view_assignments" type="object" class="oe_stat_button" icon="fa-users" title="Users"><field name="assignment_count" widget="statinfo" string="Assignments"/></button>
+                        <button name="action_view_trips" type="object" class="oe_stat_button" icon="fa-road" title="Road"><field name="trip_count" widget="statinfo" string="Trips"/></button>
+                        <button name="action_view_repairs" type="object" class="oe_stat_button" icon="fa-wrench" title="Repair"><field name="repair_count" widget="statinfo" string="Repairs"/></button>
+                        <button name="action_view_tool_assignments" type="object" class="oe_stat_button" icon="fa-suitcase" title="Suitcase"><field name="tool_assignment_count" widget="statinfo" string="Tool Custody"/></button>
+                        <button name="action_view_purchase_orders" type="object" class="oe_stat_button" icon="fa-shopping-cart" title="Shopping cart"><field name="purchase_order_count" widget="statinfo" string="Purchase Orders"/></button>
+                        <button name="action_view_tracker_history" type="object" class="oe_stat_button" icon="fa-map-marker" title="Location"><field name="tracker_history_count" widget="statinfo" string="Tracker Evidence"/></button>
                     </div>
                     <field name="is_expiring" invisible="1"/><widget name="web_ribbon" title="Expiring" bg_color="text-bg-warning" invisible="not is_expiring"/>
                     <div class="oe_title"><label for="contract_code"/><h1><field name="contract_code" readonly="1"/></h1><h2><field name="name" placeholder="Contract name / purpose..."/></h2></div>

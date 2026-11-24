@@ -1,4 +1,6 @@
 
+
+
 # FleetOne Fuel — Full Structural Inventory
 
 ## Original active baseline
@@ -38,4 +40,3 @@ The supplied original `fleetone_fuel` directory contains 14 files total. Two bas
 - `res.config.settings`
 
 Machine-derived final counts are written into `docs/SOURCE_STATIC_VALIDATION.txt` by `scripts/validate_manifest.py`.
-

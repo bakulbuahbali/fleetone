@@ -1,4 +1,5 @@
 
+
 # -*- coding: utf-8 -*-
 
 from odoo.exceptions import ValidationError
@@ -100,4 +101,22 @@ class TestFleetOneDriverIntegration(TransactionCase):
         })
         if not vehicle._assignment_model_available():
             self.assertFalse(vehicle._fleetone_create_assignment_history(self.env["fleetone.driver"]))
+
+
+    def test_26_mechanic_only_hr_creates_one_profile(self):
+        employee = self.env["hr.employee"].create({
+            "name": "Mechanic Only", "company_id": self.env.company.id,
+            "fleetone_is_driver": False, "fleetone_is_mechanic": True,
+            "fleetone_ro_billing_rate": 150.0,
+        })
+        driver = employee.fleetone_driver_id
+        self.assertTrue(driver)
+        self.assertTrue(driver.is_mechanic)
+        self.assertFalse(driver.is_driver)
+        self.assertEqual(driver.ro_billing_rate, 150.0)
+        employee.action_create_fleetone_driver()
+        self.assertEqual(employee.fleetone_driver_id, driver)
+        self.assertEqual(self.env["fleetone.driver"].search_count([
+            ("employee_id", "=", employee.id)]), 1)
+
 

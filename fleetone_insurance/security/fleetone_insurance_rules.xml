@@ -55,4 +55,3 @@
         <field name="groups" eval="[(4, ref('group_fleetone_insurance_viewer'))]"/>
     </record>
 </odoo>
-

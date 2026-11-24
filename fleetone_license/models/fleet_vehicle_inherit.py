@@ -48,6 +48,7 @@ class FleetVehicle(models.Model):
     fleetone_primary_license_status = fields.Selection(
         related="fleetone_primary_license_id.status",
         readonly=True,
+        depends=['fleetone_license_ids', 'fleetone_license_ids.active', 'fleetone_license_ids.state', 'fleetone_license_ids.expiry_date', 'fleetone_license_ids.status', 'fleetone_license_ids.reminder_days', 'fleetone_license_ids.missing_attachment'],
     )
     fleetone_license_overall_status = fields.Selection(
         [
@@ -89,6 +90,7 @@ class FleetVehicle(models.Model):
     primary_vehicle_license_expiry_date = fields.Date(
         related="primary_vehicle_license_id.expiry_date",
         readonly=True,
+        depends=['vehicle_license_ids', 'vehicle_license_ids.active', 'vehicle_license_ids.expiry_date'],
     )
     primary_permit_id = fields.Many2one(
         "fleetone.permit",
@@ -97,6 +99,7 @@ class FleetVehicle(models.Model):
     primary_permit_expiry_date = fields.Date(
         related="primary_permit_id.expiry_date",
         readonly=True,
+        depends=['permit_ids', 'permit_ids.active', 'permit_ids.expiry_date'], string='Primary Permit Expiry',
     )
 
     fleetone_license_cert_status = fields.Selection(
@@ -123,6 +126,7 @@ class FleetVehicle(models.Model):
         self.ensure_one()
         return self.env["fleetone.unit.license"].search([("vehicle_id", "=", self.id)])
 
+    @api.depends('fleetone_license_ids', 'fleetone_license_ids.active', 'fleetone_license_ids.state', 'fleetone_license_ids.expiry_date', 'fleetone_license_ids.status', 'fleetone_license_ids.reminder_days', 'fleetone_license_ids.missing_attachment')
     def _compute_fleetone_license_summary(self):
         for vehicle in self:
             records = vehicle._unit_document_records()
@@ -182,6 +186,7 @@ class FleetVehicle(models.Model):
             vehicle.has_expired_vehicle_documents = bool(expired_licenses or expired_permits)
             vehicle.has_expiring_vehicle_documents = bool(expiring_licenses or expiring_permits)
 
+    @api.depends("vehicle_license_ids", "vehicle_license_ids.active", "vehicle_license_ids.expiry_date", "permit_ids", "permit_ids.active", "permit_ids.expiry_date")
     def _compute_primary_vehicle_documents(self):
         VehicleLicense = self.env["fleetone.vehicle.license"]
         Permit = self.env["fleetone.permit"]

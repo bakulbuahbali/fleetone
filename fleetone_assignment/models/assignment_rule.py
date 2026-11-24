@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Deterministic candidate-selection rules for Assignment.
 

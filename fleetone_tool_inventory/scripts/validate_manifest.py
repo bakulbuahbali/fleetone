@@ -6,7 +6,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
-EXPECTED_VERSION="19.0.2.0.0"
+EXPECTED_VERSION="19.0.2.0.1"
 ALLOWED_FLEETONE={
 "fleetone_base","fleetone_security","fleetone_vendor","fleetone_cost","fleetone_vehicle","fleetone_component","fleetone_driver","fleetone_license_cert","fleetone_license","fleetone_documents","fleetone_tracker","fleetone_meter","fleetone_inventory","fleetone_fluid","fleetone_fuel","fleetone_transfer","fleetone_supplies","fleetone_purchase","fleetone_tire","fleetone_pm","fleetone_tickler","fleetone_repair","fleetone_workshop","fleetone_maintenance_history","fleetone_recall","fleetone_assignment","fleetone_trip","fleetone_payroll_time","fleetone_violation","fleetone_tool_inventory"}
 TOOL_FIELDS={

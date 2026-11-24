@@ -22,4 +22,3 @@ class FleetVehicle(models.Model):
             "res_model": "fleetone.workshop.order", "view_mode": "list,kanban,form",
             "domain": [("vehicle_id", "=", self.id)],
         }
-

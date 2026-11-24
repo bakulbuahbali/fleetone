@@ -34,21 +34,21 @@
                         <button name="action_view_models"
                                 type="object"
                                 class="oe_stat_button"
-                                icon="fa-cogs">
+                                icon="fa-cogs" title="Cogs">
                             <field name="model_count" widget="statinfo" string="Models"/>
                         </button>
 
                         <button name="action_view_templates"
                                 type="object"
                                 class="oe_stat_button"
-                                icon="fa-layer-group">
+                                icon="fa-layer-group" title="Layer group">
                             <field name="template_count" widget="statinfo" string="Templates"/>
                         </button>
 
                         <button name="action_view_registries"
                                 type="object"
                                 class="oe_stat_button"
-                                icon="fa-list">
+                                icon="fa-list" title="List">
                             <field name="registry_count" widget="statinfo" string="Registries"/>
                         </button>
                     </div>
@@ -220,4 +220,7 @@
     </record>
 
 </odoo>
+
+
+
 

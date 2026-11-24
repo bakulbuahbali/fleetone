@@ -1,3 +1,7 @@
+
+
+
+
 # -*- coding: utf-8 -*-
 """Inspection results and maintenance-finding handoff to Tickler."""
 
@@ -98,3 +102,7 @@ class FleetOneTripInspectionLine(models.Model):
             line.with_context(**internal_context()).write({"tickler_id": tickler.id})
             trip._create_event("inspection", _("Tickler created from failed inspection item: %s") % line.name, inspection=inspection)
         return True
+
+
+
+

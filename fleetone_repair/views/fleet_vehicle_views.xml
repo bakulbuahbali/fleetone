@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo><record id="view_fleet_vehicle_form_inherit_repair" model="ir.ui.view"><field name="name">fleet.vehicle.form.inherit.repair</field><field name="model">fleet.vehicle</field><field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/><field name="priority" eval="220"/><field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside">
- <button name="action_view_repair_orders" type="object" class="oe_stat_button" icon="fa-wrench" groups="fleetone_repair.group_fleetone_repair_viewer"><field name="fleetone_repair_order_count" widget="statinfo" string="Repairs"/></button>
- <button name="action_view_open_repairs" type="object" class="oe_stat_button" icon="fa-exclamation-circle" groups="fleetone_repair.group_fleetone_repair_viewer"><field name="fleetone_open_repair_count" widget="statinfo" string="Open Repairs"/></button>
+ <button name="action_view_repair_orders" type="object" class="oe_stat_button" icon="fa-wrench" groups="fleetone_repair.group_fleetone_repair_viewer" title="Repair"><field name="fleetone_repair_order_count" widget="statinfo" string="Repairs"/></button>
+ <button name="action_view_open_repairs" type="object" class="oe_stat_button" icon="fa-exclamation-circle" groups="fleetone_repair.group_fleetone_repair_viewer" title="Exclamation circle"><field name="fleetone_open_repair_count" widget="statinfo" string="Open Repairs"/></button>
  </xpath><xpath expr="//notebook" position="inside"><page string="Repair History" name="fleetone_repair_history" groups="fleetone_repair.group_fleetone_repair_viewer"><button name="action_create_repair_order" type="object" string="Create Repair Order" class="btn-primary" groups="fleetone_repair.group_fleetone_repair_user"/><button name="action_view_repair_orders" type="object" string="View Repair History" class="btn-secondary ms-1"/></page></xpath></field></record></odoo>
+
 

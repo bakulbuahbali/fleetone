@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="rule_tire_catalogue_category" model="ir.rule">
+    <field name="name">Tire category company</field>
+    <field name="model_id" ref="model_fleetone_tire_category"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+  </record>
+  <record id="rule_tire_catalogue_type" model="ir.rule">
+    <field name="name">Tire type company</field>
+    <field name="model_id" ref="model_fleetone_tire_type"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+  </record>
+  <record id="rule_tire_catalogue_specification" model="ir.rule">
+    <field name="name">Tire specification company</field>
+    <field name="model_id" ref="model_fleetone_tire_specification"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+  </record>
+  <record id="rule_tire_catalogue_brand" model="ir.rule">
+    <field name="name">Tire brand company</field>
+    <field name="model_id" ref="model_fleetone_tire_brand"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+  </record>
+  <record id="rule_tire_catalogue_pattern" model="ir.rule">
+    <field name="name">Tire pattern company</field>
+    <field name="model_id" ref="model_fleetone_tire_pattern"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+  </record>
+  <record id="rule_tire_catalogue_product" model="ir.rule">
+    <field name="name">Tire product company</field>
+    <field name="model_id" ref="model_fleetone_tire_product"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+  </record>
+</odoo>

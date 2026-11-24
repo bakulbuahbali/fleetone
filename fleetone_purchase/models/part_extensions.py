@@ -61,4 +61,3 @@ class FleetOnePart(models.Model):
             "view_mode": "list,form",
             "domain": [("id", "in", prices.ids)],
         }
-

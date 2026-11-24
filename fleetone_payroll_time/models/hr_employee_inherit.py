@@ -17,3 +17,4 @@ class HrEmployee(models.Model):
         self.ensure_one(); return {"type":"ir.actions.act_window","name":_("FleetOne Payroll Time"),"res_model":"fleetone.payroll.time.line","view_mode":"list,form,pivot,graph","domain":[("employee_id","=",self.id)]}
     def action_fleetone_time_tracker(self):
         self.ensure_one(); return {"type":"ir.actions.act_window","name":_("FleetOne Time Tracker"),"res_model":"fleetone.driver.time","view_mode":"list,form,calendar,pivot,graph","domain":[("employee_id","=",self.id)]}
+

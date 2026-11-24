@@ -9,7 +9,7 @@
                 <button name="action_open_fleetone_driver" type="object"
                         class="oe_stat_button" icon="fa-id-card"
                         invisible="not is_fleetone_driver and not fleetone_driver_id"
-                        groups="fleetone_driver.group_driver_user">
+                        groups="fleetone_driver.group_driver_user" title="Id card">
                     <div class="o_stat_info">
                         <span class="o_stat_text">FleetOne Driver</span>
                         <span class="o_stat_value"><field name="fleetone_driver_code"/></span>
@@ -30,7 +30,7 @@
                             <button name="action_open_fleetone_driver" type="object"
                                     string="Open / Create Driver Profile" class="btn-primary"
                                     icon="fa-external-link"
-                                    groups="fleetone_driver.group_driver_manager"/>
+                                    groups="fleetone_driver.group_driver_manager" title="Open / Create Driver Profile"/>
                         </group>
                     </group>
                 </page>
@@ -38,4 +38,6 @@
         </field>
     </record>
 </odoo>
+
+
 

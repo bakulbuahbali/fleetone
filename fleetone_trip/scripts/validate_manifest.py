@@ -1,3 +1,7 @@
+
+
+
+
 #!/usr/bin/env python3
 """Deterministic source guardrail for FleetOne Trip #27.
 
@@ -88,7 +92,7 @@ except Exception as exc:
     fail(f"Manifest cannot be parsed as a literal dict: {exc}")
     manifest = {}
 
-if manifest.get("version") != "19.0.2.0.0":
+if manifest.get("version") != "19.0.2.4.0":
     fail(f"Unexpected manifest version: {manifest.get('version')!r}")
 if not manifest.get("installable"):
     fail("Manifest must be installable")
@@ -411,3 +415,7 @@ print("HISTORICAL_TRIP_ACL_ID_PRESERVED: YES")
 print("SOURCE_READY_FOR_ODOO_RUNTIME_TEST: YES")
 print("WINDOWS_ODOO_INSTALL_VALIDATED: NO")
 print("MOVE_READY: NOT_YET_CLAIMED")
+
+
+
+

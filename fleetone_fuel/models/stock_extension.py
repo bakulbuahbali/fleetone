@@ -1,4 +1,6 @@
 
+
+
 # -*- coding: utf-8 -*-
 """Protected Odoo Stock links for Fuel issue, tank receipt and void flows."""
 
@@ -62,4 +64,3 @@ class StockMoveFuel(models.Model):
         if {"fleetone_fuel_ticket_id", "fleetone_fuel_tank_receipt_id", "fleetone_fuel_flow"}.intersection(vals) and not trusted:
             raise AccessError(_("Fuel stock-move links are controlled by the Fuel owner workflow."))
         return super().write(vals)
-

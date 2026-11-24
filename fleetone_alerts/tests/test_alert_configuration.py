@@ -69,5 +69,3 @@ class TestAlertConfiguration(AlertsCase):
             selection["compliance_certification"],
             "Compliance Certificate Expiry",
         )
-
-

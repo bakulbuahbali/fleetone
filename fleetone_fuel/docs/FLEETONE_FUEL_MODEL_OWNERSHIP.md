@@ -1,4 +1,6 @@
 
+
+
 # FleetOne Fuel — Model Ownership
 
 ## Owned here
@@ -36,4 +38,3 @@
 | Cross-domain enterprise reports | `fleetone_reporting` #36 | DEFER_WITH_CONTRACT; local Fuel pivot/graph/QWeb retained |
 | External pump/API provider transport | `fleetone_integration` #38 | DEFER_WITH_CONTRACT; local file import retained |
 | Driver/field mobile API | `fleetone_mobile` #39 | DEFER_WITH_CONTRACT |
-

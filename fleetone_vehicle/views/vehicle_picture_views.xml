@@ -5,7 +5,7 @@
         <field name="arch" type="xml">
             <list string="Unit Pictures" default_order="date_taken desc">
                 <field name="picture_code"/><field name="vehicle_id"/><field name="name"/><field name="picture_type"/><field name="date_taken"/><field name="taken_by_id" optional="hide"/><field name="company_id" optional="hide"/><field name="active" optional="show"/>
-                <button name="action_open_picture" type="object" string="Open" icon="fa-external-link"/>
+                <button name="action_open_picture" type="object" string="Open" icon="fa-external-link" title="Open"/>
             </list>
         </field>
     </record>
@@ -36,4 +36,8 @@
         <field name="name">Unit Pictures</field><field name="res_model">fleetone.vehicle.picture</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_fleetone_vehicle_picture_search"/>
     </record>
 </odoo>
+
+
+
+
 

@@ -38,4 +38,3 @@ class ResPartner(models.Model):
     def action_open_fleetone_insurance_claims(self):
         self.ensure_one(); require_insurance_viewer(self.env)
         return {"type": "ir.actions.act_window", "name": _("Insurance Claims"), "res_model": "fleetone.insurance.claim", "view_mode": "list,kanban,form", "domain": ["|", ("policy_id.insurer_id", "=", self.id), ("adjuster_partner_id", "=", self.id)]}
-

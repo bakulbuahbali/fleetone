@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="view_vehicle_driver_canonical_inputs" model="ir.ui.view">
+    <field name="name">view.vehicle.driver.canonical.inputs</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+    <field name="priority">9000</field>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet//field[@name='driver_id']" position="replace">
+        <field name="fleetone_driver_id" string="Driver FleetOne" domain="[('company_id','=',company_id),('operational_eligible','=',True)]" options="{'no_create': True, 'no_create_edit': True}" groups="fleetone_driver.group_driver_manager"/>
+        <field name="fleetone_driver_id" string="Driver FleetOne" readonly="1" groups="fleetone_driver.group_driver_user,!fleetone_driver.group_driver_manager"/>
+        <field name="driver_id" invisible="1"/>
+      </xpath>
+      <xpath expr="//sheet//field[@name='future_driver_id']" position="replace">
+        <field name="fleetone_future_driver_id" string="Future Driver FleetOne" domain="[('company_id','=',company_id),('operational_eligible','=',True)]" options="{'no_create': True, 'no_create_edit': True}" groups="fleetone_driver.group_driver_manager"/>
+        <field name="fleetone_future_driver_id" string="Future Driver FleetOne" readonly="1" groups="fleetone_driver.group_driver_user,!fleetone_driver.group_driver_manager"/>
+        <field name="future_driver_id" invisible="1"/>
+      </xpath>
+      <xpath expr="//header/button[@name='action_accept_driver_change']" position="attributes">
+        <attribute name="groups">fleetone_driver.group_driver_manager</attribute>
+      </xpath>
+      <xpath expr="//page[@name='fleetone_driver_unit']//field[@name='driver_id']" position="after">
+        <field name="future_driver_id" readonly="1" string="Native Future Driver Contact"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>
+

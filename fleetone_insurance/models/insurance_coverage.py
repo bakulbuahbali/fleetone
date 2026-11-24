@@ -10,7 +10,7 @@ class FleetOneInsuranceCoverage(models.Model):
     _description = "FleetOne Insurance Coverage"
     _order = "sequence, code, name"
 
-    name = fields.Char(required=True, translate=True, index=True)
+    name = fields.Char(required=True, translate=True, index="trigram")
     code = fields.Char(required=True, index=True)
     sequence = fields.Integer(default=10)
     company_id = fields.Many2one(
@@ -90,4 +90,3 @@ class FleetOneInsuranceCoverage(models.Model):
             ):
                 raise UserError(_("Referenced Coverage definitions cannot be deleted. Archive them instead."))
         return super().unlink()
-

@@ -92,4 +92,3 @@ class StockMove(models.Model):
         if protected.intersection(vals) and not trusted:
             raise AccessError(_("FleetOne Transfer move links are workflow-controlled."))
         return super().write(vals)
-

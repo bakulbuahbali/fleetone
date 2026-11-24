@@ -1,5 +1,3 @@
-
-
 PACKAGE_FILE_SHA256 19.0.3.0.27
 SELF_HASH: EXCLUDED
 f7c44d183884cdae96b31283931f0170f0ecf4230f0015caca63f51e6954bd81  .codex
@@ -415,5 +413,3 @@ fe9b8fd2e0c3ea94881d13387411b7fb0999ad6a45f1d14f555760a815892300  views/demo_val
 316e0a224ae0c26095bb944dd0aa778bbdc6db71d10dfe534386ddab2848015e  wizards/demo_reset_preview_views.xml
 44a33eb960df219585bbe02ca40172e2e46ecc0e1d45fc2c81d89d914054e0cd  wizards/demo_reset_rebuild.py
 b65b9b3f0c259e65421ac1420c1aa3d6836bd2f74df2d70c36187a23959fdf99  wizards/demo_reset_rebuild_views.xml
-
-

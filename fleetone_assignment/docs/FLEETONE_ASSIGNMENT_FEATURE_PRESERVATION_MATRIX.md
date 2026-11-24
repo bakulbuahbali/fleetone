@@ -1,3 +1,4 @@
+
 # FleetOne Assignment — Feature Preservation Matrix
 
 | Baseline / predecessor intent | Decision | Corrected implementation |

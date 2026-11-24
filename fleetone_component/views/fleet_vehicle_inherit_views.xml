@@ -7,23 +7,23 @@
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_view_installed_components" type="object" class="oe_stat_button" icon="fa-cube"
-                        groups="fleetone_component.group_fleetone_component_user">
+                        groups="fleetone_component.group_fleetone_component_user" title="Cube">
                     <field name="component_installed_count" widget="statinfo" string="Installed Components"/>
                 </button>
                 <button name="action_view_all_related_components" type="object" class="oe_stat_button" icon="fa-cubes"
-                        groups="fleetone_component.group_fleetone_component_user">
+                        groups="fleetone_component.group_fleetone_component_user" title="Cubes">
                     <field name="component_total_count" widget="statinfo" string="All Components"/>
                 </button>
                 <button name="action_view_component_events" type="object" class="oe_stat_button" icon="fa-history"
-                        groups="fleetone_component.group_fleetone_component_user">
+                        groups="fleetone_component.group_fleetone_component_user" title="History">
                     <field name="component_event_count" widget="statinfo" string="Component Events"/>
                 </button>
                 <button name="action_view_component_meters" type="object" class="oe_stat_button" icon="fa-tachometer"
-                        groups="fleetone_component.group_fleetone_component_user">
+                        groups="fleetone_component.group_fleetone_component_user" title="Tachometer">
                     <field name="component_meter_count" widget="statinfo" string="Readings"/>
                 </button>
                 <button name="action_view_component_attachments" type="object" class="oe_stat_button" icon="fa-paperclip"
-                        groups="fleetone_component.group_fleetone_component_user">
+                        groups="fleetone_component.group_fleetone_component_user" title="Paperclip">
                     <field name="component_attachment_count" widget="statinfo" string="Component Files"/>
                 </button>
             </xpath>
@@ -53,7 +53,7 @@
                             <field name="category_id"/>
                             <field name="state" widget="badge"/>
                             <field name="warranty_status" widget="badge" optional="show"/>
-                            <button name="action_open_registry" type="object" string="Open" icon="fa-external-link"/>
+                            <button name="action_open_registry" type="object" string="Open" icon="fa-external-link" title="Open"/>
                         </list>
                     </field>
                 </page>
@@ -95,4 +95,7 @@
         </field>
     </record>
 </odoo>
+
+
+
 

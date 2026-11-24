@@ -30,7 +30,8 @@ class FleetOneMaintenanceHistorySavedFilter(models.Model):
         required=True,
     )
     repair_code_id = fields.Many2one("fleetone.pm.repair.code", ondelete="cascade")
-    assembly_id = fields.Many2one("fleetone.component.category", string="Assembly / Component", ondelete="cascade")
+    assembly_id = fields.Many2one("fleetone.component.category", string="Legacy Component Category", ondelete="cascade")
+    assembly_code_id = fields.Many2one("fleetone.assembly.code", string="Assembly Code", ondelete="cascade")
     cost_code_id = fields.Many2one("fleetone.cost.code", ondelete="cascade")
 
     _name_user_company_unique = models.Constraint(
@@ -38,14 +39,14 @@ class FleetOneMaintenanceHistorySavedFilter(models.Model):
         "Saved Filter name must be unique per user and company.",
     )
 
-    @api.constrains("date_from", "date_to", "filter_type", "repair_code_id", "assembly_id", "cost_code_id")
+    @api.constrains("date_from", "date_to", "filter_type", "repair_code_id", "assembly_id", "assembly_code_id", "cost_code_id")
     def _check_filter(self):
         for record in self:
             if record.date_from and record.date_to and record.date_to < record.date_from:
                 raise ValidationError(_("Date To must be on or after Date From."))
             required = {
                 "repair_code": record.repair_code_id,
-                "assembly": record.assembly_id,
+                "assembly": record.assembly_code_id or record.assembly_id,
                 "cost_code": record.cost_code_id,
             }.get(record.filter_type)
             if record.filter_type != "none" and not required:
@@ -71,7 +72,10 @@ class FleetOneMaintenanceHistorySavedFilter(models.Model):
         if self.filter_type == "repair_code":
             domain.append(("repair_code_ids", "in", [self.repair_code_id.id]))
         elif self.filter_type == "assembly":
-            domain.append(("assembly_ids", "in", [self.assembly_id.id]))
+            if self.assembly_code_id:
+                domain.append(("assembly_ids", "in", [self.assembly_code_id.id]))
+            else:
+                domain.append(("legacy_component_category_ids", "in", [self.assembly_id.id]))
         elif self.filter_type == "cost_code":
             domain.append(("cost_code_ids", "in", [self.cost_code_id.id]))
         return domain

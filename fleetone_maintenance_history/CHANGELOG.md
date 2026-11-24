@@ -1,4 +1,17 @@
+## 19.0.2.3.0 — 13 Oktober 2026
+
+Assembly memakai fleetone.assembly.code. Relasi kategori lama dipertahankan terpisah. Current Unit ID mengikuti Unit; Unit ID at Event tetap snapshot. Detail biaya dan actual downtime disalin dari Repair.
+
+Static-only release verification; Odoo registry, upgrade, migrations and Windows workflows require runtime UAT.
+
 # Changelog
+
+## 19.0.2.0.4 — 2026-10-12 — Runtime Cleanliness R1
+
+release validation metadata; release version; unique field labels; view accessibility/xpath.
+
+Consolidated source correction. Database, browser UI and business UAT acceptance remain pending on the target Windows instance. See the suite README_UPGRADE_ID.md and VALIDATION_REPORT_ID.md.
+
 
 ## 19.0.2.0.3
 

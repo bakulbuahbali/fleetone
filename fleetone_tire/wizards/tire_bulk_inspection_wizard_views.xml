@@ -13,7 +13,7 @@
             <field name="inspector_user_id"/>
           </group>
           <group>
-            <button name="action_load_mounted_tires" type="object" string="Load Mounted Tires" class="btn-secondary" icon="fa-refresh"/>
+            <button name="action_load_mounted_tires" type="object" string="Load Mounted Tires" class="btn-secondary" icon="fa-refresh" title="Load Mounted Tires"/>
             <div class="text-muted">Reload after changing the Unit. Only Tires currently mounted on the selected Unit are included.</div>
           </group>
         </group>

@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.0.2.0.1 — 2026-10-12 — Runtime Cleanliness R1
+
+release validation metadata; release version; translated index; unique field labels; view accessibility/xpath.
+
+Consolidated source correction. Database, browser UI and business UAT acceptance remain pending on the target Windows instance. See the suite README_UPGRADE_ID.md and VALIDATION_REPORT_ID.md.
+
+
 ## 19.0.2.0.0
 
 - Rebuilt `fleetone_compliance` #34 from the latest supplied FleetOne composite.
@@ -20,4 +27,3 @@
 - Replaced/forbade legacy `_sql_constraints` with Odoo 19 `models.Constraint`.
 - Added deterministic static, predecessor and negative-mutation guardrails plus
   prepared post-install acceptance tests.
-

@@ -9,6 +9,7 @@ from odoo.exceptions import ValidationError
 
 class FleetoneCertificationType(models.Model):
     _name = "fleetone.certification.type"
+    _inherit = ["mail.thread"]
     _description = "FleetOne Certification Type"
     _order = "sequence, name, id"
     _rec_name = "display_name"

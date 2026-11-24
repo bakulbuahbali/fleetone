@@ -17,3 +17,4 @@ class ResConfigSettings(models.TransientModel):
         for settings in self:
             if settings.fleetone_dashboard_retention_days < 30 or settings.fleetone_dashboard_retention_days > 3650:
                 raise ValidationError(_("Dashboard Snapshot Retention Days must be between 30 and 3650."))
+

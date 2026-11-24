@@ -85,4 +85,3 @@ class FleetOneInsurancePolicyCoverage(models.Model):
             if line.policy_id.state not in ("draft",):
                 raise AccessError(_("Coverage rows can only be removed while the Policy is Draft. Use an Endorsement afterward."))
         return super().unlink()
-

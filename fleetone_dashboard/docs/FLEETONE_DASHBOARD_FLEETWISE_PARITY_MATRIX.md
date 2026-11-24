@@ -19,3 +19,4 @@ an Odoo-native executive/operations command center rather than reproducing the l
 | Criteria/time window | Today/WTD/MTD/QTD/YTD/rolling/custom period workflows | ODOO ADAPTATION |
 | Management print/export | PDF summary + CSV | IMPLEMENTED |
 | Future external/mobile/AI use | stable read facts; ownership remains #38–#40 | DEFERRED WITH CONTRACT |
+

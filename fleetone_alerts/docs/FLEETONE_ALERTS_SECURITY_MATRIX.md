@@ -16,4 +16,3 @@ Manual source execution is fixed-adapter + same-company only. Rule recipients/ch
 Event relational evidence, Delivery/Execution/Digest relationships and Tracker alert-bridge
 opt-out are all validated again in backend model code so UI/RPC manipulation cannot bypass
 the company or monitoring boundary.
-

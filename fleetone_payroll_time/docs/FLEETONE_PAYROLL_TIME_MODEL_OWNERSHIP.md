@@ -26,3 +26,4 @@
 ## Boundary rules
 
 Payroll Time never updates Repair Labor, Workshop Time, Trip, Assignment, Tracker status/location, Driver employment lifecycle, or Training lifecycle. It reads those records or adds scoped navigation. Payroll cost is operational estimate evidence only and does not create payslips/accounting entries.
+

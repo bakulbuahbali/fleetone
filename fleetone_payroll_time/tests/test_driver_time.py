@@ -88,3 +88,4 @@ class TestDriverTime(PayrollTimeCase):
         self.period.action_validate(); self.period._close_period("Closed")
         with self.assertRaises(AccessError):
             row.write({"notes": "late"})
+

@@ -1,3 +1,4 @@
+
 /** @odoo-module **/
 
 /**
@@ -14,3 +15,4 @@ export const fleetOneMobileApi = Object.freeze({
     gps: "/fleetone/mobile/gps",
     media: "/fleetone/mobile/media",
 });
+

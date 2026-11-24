@@ -21,4 +21,3 @@
   <menuitem id="menu_fleetone_fuel_types" name="Fuel Types" parent="menu_fleetone_fuel_configuration" action="action_fleetone_fuel_type" sequence="10"/>
   <menuitem id="menu_fleetone_fuel_settings" name="Settings" parent="menu_fleetone_fuel_configuration" action="fleetone_base.action_fleetone_settings" sequence="90"/>
 </odoo>
-

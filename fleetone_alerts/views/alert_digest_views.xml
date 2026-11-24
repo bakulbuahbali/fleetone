@@ -45,7 +45,7 @@
         </header>
         <sheet>
           <div class="oe_button_box" name="button_box">
-            <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-bell">
+            <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-bell" title="Bell">
               <field name="event_count" widget="statinfo" string="Alerts" />
             </button>
           </div>
@@ -80,7 +80,7 @@
           </field>
           <field name="delivery_note" />
           <div class="mt16">
-            <button name="action_print_digest" type="object" string="Print Digest" class="btn-secondary" icon="fa-print" />
+            <button name="action_print_digest" type="object" string="Print Digest" class="btn-secondary" icon="fa-print"  title="Print Digest"/>
           </div>
         </sheet>
       </form>
@@ -93,4 +93,3 @@
     <field name="search_view_id" ref="view_alert_digest_search" />
   </record>
 </odoo>
-

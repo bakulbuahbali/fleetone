@@ -1,5 +1,3 @@
-
-
 FLEETONE_DEMO_MODEL_BY_MODEL_NEGATIVE_GUARDRAIL
 JOURNEY_STATE_LOSS: PASS — FAIL: Journey state machine drift
 LEGACY_CLASSIFICATION_LOSS: PASS — FAIL: Legacy classification vocabulary drift
@@ -61,5 +59,3 @@ ENTERPRISE_SLICE_DETERMINISTIC_RESOLVER_LOSS: PASS — FAIL: Enterprise split-do
 ENTERPRISE_SLICE_FOREIGN_OWNERSHIP_GUARD_LOSS: PASS — FAIL: Enterprise split-domain adoption must block exact records owned by another Demo Dataset
 NEGATIVE_FAILURE_CLASSES: 58
 MODEL_BY_MODEL_NEGATIVE_GUARDRAIL: PASS
-
-

@@ -17,7 +17,7 @@
                 <field name="unit_permit_count" optional="show"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
                 <field name="active" optional="hide"/>
-                <button name="action_open_unit_permits" type="object" string="Permits" icon="fa-file-text-o"/>
+                <button name="action_open_unit_permits" type="object" string="Permits" icon="fa-file-text-o" title="Permits"/>
             </list>
         </field>
     </record>
@@ -61,10 +61,10 @@
                 <sheet>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_unit_permits" type="object" class="oe_stat_button" icon="fa-truck">
+                        <button name="action_open_unit_permits" type="object" class="oe_stat_button" icon="fa-truck" title="Vehicle">
                             <field name="unit_permit_count" widget="statinfo" string="Unit Permits"/>
                         </button>
-                        <button name="action_open_employee_permits" type="object" class="oe_stat_button" icon="fa-users">
+                        <button name="action_open_employee_permits" type="object" class="oe_stat_button" icon="fa-users" title="Users">
                             <field name="employee_permit_count" widget="statinfo" string="Employee Evidence"/>
                         </button>
                     </div>

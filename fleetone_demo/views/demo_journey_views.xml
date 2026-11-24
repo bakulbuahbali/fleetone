@@ -143,5 +143,3 @@
     <field name="context">{'search_default_not_pass': 1}</field>
   </record>
 </odoo>
-
-

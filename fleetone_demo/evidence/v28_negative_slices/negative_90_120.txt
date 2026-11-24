@@ -1,5 +1,3 @@
-
-
 FLEETONE_DEMO_NEGATIVE_GUARDRAIL_VALIDATION
 NEGATIVE_SLICE: 90:120 of 154
 ODOO19_IR_UI_MENU_LEGACY_GROUPS_ID: PASS — FAIL: Odoo 19 ir.ui.menu invalid groups_id field: views/demo_menu.xml#menu_fleetone_demo
@@ -34,5 +32,3 @@ QUICK_COMPANY_SCOPE_PROPAGATION_LOSS: PASS — FAIL: Quick profile must hand fro
 ENTERPRISE_COMPANY_SCOPE_PROPAGATION_LOSS: PASS — FAIL: Enterprise profile must continue company-bound generation in controlled Demo-company scope
 NEGATIVE_FAILURE_CLASSES_SLICE: 30
 NEGATIVE_GUARDRAIL_VALIDATION: PASS
-
-

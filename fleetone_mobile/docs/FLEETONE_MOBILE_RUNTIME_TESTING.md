@@ -1,3 +1,4 @@
+
 # FleetOne Mobile — Runtime Acceptance
 
 Source/static PASS is not Windows Odoo runtime PASS. Required acceptance after full folder
@@ -16,3 +17,4 @@ without direct evidence.
 ## Runtime repair acceptance — 19.0.2.0.1
 
 Fresh activation must first prove module import/registry load with no `get_module_resource` ImportError. After install, request `/fleetone/mobile/sw.js` and `/fleetone/mobile/manifest.webmanifest` and verify HTTP 200 plus their expected content types. This specifically closes the Odoo 19 static-resource compatibility defect proven on 2026-08-27.
+

@@ -1,0 +1,19 @@
+# FleetOne Fuel — Codex Boundary
+
+This is a bounded runtime correction for FleetOne addon #15 on Odoo 19 CE.
+
+Frozen contracts:
+- latest supplied FleetOne source is technical authority;
+- FleetWise Version 6 is the functional benchmark;
+- Fuel Ticket, Fuel Type, Tank, Pump, pump-import, post/recalculate/recover/update-tank,
+  meter, Inventory/Stock, MPG/GPH, cost and anomaly evidence must be preserved;
+- predecessor ownership remains with Base, Vehicle, Meter, Inventory, Fluid and other prior owners;
+- no dependency to addon #16 or later is allowed;
+- ACL, record-rule and backend workflow controls may not be weakened.
+
+Correction scope:
+- proven XML loader defect family: BOM/blank-prefix before XML declarations;
+- same-family CSV prefix/header loading audit;
+- full Python/XML/CSV/manifest/dependency/business-contract static revalidation.
+
+Windows runtime acceptance is not claimed until this exact package upgrades successfully.

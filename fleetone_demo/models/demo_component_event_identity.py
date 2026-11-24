@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Deterministic Demo-only display identity for Component lifecycle events.
 
@@ -54,5 +52,3 @@ class FleetOneComponentEventDemoIdentity(models.Model):
                 )
             prepared.append(vals)
         return super().create(prepared)
-
-

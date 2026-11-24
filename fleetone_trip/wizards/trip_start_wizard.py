@@ -1,3 +1,7 @@
+
+
+
+
 # -*- coding: utf-8 -*-
 
 from odoo import fields, models
@@ -20,3 +24,7 @@ class FleetOneTripStartWizard(models.TransientModel):
         self.ensure_one(); require_trip_user(self.env)
         self.trip_id._start_trip(start_datetime=self.start_datetime, odometer=self.start_odometer, hour_meter=self.start_hour_meter, inspection=self.inspection_id, note=self.note)
         return {"type": "ir.actions.act_window", "name": self.trip_id.display_name, "res_model": "fleetone.trip", "res_id": self.trip_id.id, "view_mode": "form", "target": "current"}
+
+
+
+

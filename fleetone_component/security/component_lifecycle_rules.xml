@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="rule_component_new_type" model="ir.rule">
+    <field name="name">Component Types company</field>
+    <field name="model_id" ref="model_fleetone_component_type"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_component_new_specification" model="ir.rule">
+    <field name="name">Component Specifications company</field>
+    <field name="model_id" ref="model_fleetone_component_specification"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_component_new_location" model="ir.rule">
+    <field name="name">Component Locations company</field>
+    <field name="model_id" ref="model_fleetone_component_location"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_component_new_position" model="ir.rule">
+    <field name="name">Component Positions company</field>
+    <field name="model_id" ref="model_fleetone_component_position"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_component_new_installation" model="ir.rule">
+    <field name="name">Installation History company</field>
+    <field name="model_id" ref="model_fleetone_component_installation"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_component_new_assembly_link" model="ir.rule">
+    <field name="name">Assembly History company</field>
+    <field name="model_id" ref="model_fleetone_component_assembly_link"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_component_new_movement" model="ir.rule">
+    <field name="name">Custody History company</field>
+    <field name="model_id" ref="model_fleetone_component_movement"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_component_new_service" model="ir.rule">
+    <field name="name">Component Services company</field>
+    <field name="model_id" ref="model_fleetone_component_service"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_component_new_policy" model="ir.rule">
+    <field name="name">Component Maintenance Policies company</field>
+    <field name="model_id" ref="model_fleetone_component_policy"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_component_spec_attribute" model="ir.rule">
+    <field name="name">Specification attributes company</field>
+    <field name="model_id" ref="model_fleetone_component_specification_attribute"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+</odoo>
+
+

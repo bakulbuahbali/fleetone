@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo.tests.common import TransactionCase, tagged
 
@@ -55,3 +56,4 @@ class TestFleetOneMobileSecurity(TransactionCase):
             "rule_mobile_media_user_own", "rule_mobile_gps_user_own",
         ):
             self.assertTrue(self.env.ref("fleetone_mobile.%s" % xmlid))
+

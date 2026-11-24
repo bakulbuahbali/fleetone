@@ -32,3 +32,4 @@ class TestReportingIntegrations(ReportingCase):
     def test_25_compliance_source_model_installed(self): self.assertTrue(self.env.registry.get("fleetone.compliance.violation"))
     def test_26_alert_source_model_installed(self): self.assertTrue(self.env.registry.get("fleetone.alert.event"))
 
+

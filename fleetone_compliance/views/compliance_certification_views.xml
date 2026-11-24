@@ -76,12 +76,12 @@
         </header>
         <sheet>
           <div class="oe_button_box" name="button_box">
-            <button name="action_open_audit" type="object" class="oe_stat_button" icon="fa-search" invisible="not audit_id">
+            <button name="action_open_audit" type="object" class="oe_stat_button" icon="fa-search" invisible="not audit_id" title="Search">
               <div class="o_stat_info">
                 <span class="o_stat_text">Audit</span>
               </div>
             </button>
-            <button name="action_print_certificate" type="object" class="oe_stat_button" icon="fa-print">
+            <button name="action_print_certificate" type="object" class="oe_stat_button" icon="fa-print" title="Print">
               <div class="o_stat_info">
                 <span class="o_stat_text">Print</span>
               </div>
@@ -142,4 +142,3 @@
     <field name="search_view_id" ref="view_compliance_certification_search"/>
   </record>
 </odoo>
-

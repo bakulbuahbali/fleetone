@@ -248,4 +248,3 @@ class TestFleetOneSuppliesSecurityUI(TransactionCase):
         ):
             self.assertTrue(self.env.ref(f"fleetone_supplies.{xmlid}"), xmlid)
 
-

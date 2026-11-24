@@ -26,16 +26,16 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button type="object" name="action_view_events" class="oe_stat_button" icon="fa-history">
+                        <button type="object" name="action_view_events" class="oe_stat_button" icon="fa-history" title="History">
                             <field name="event_count" widget="statinfo" string="Events"/>
                         </button>
-                        <button type="object" name="action_view_meters" class="oe_stat_button" icon="fa-tachometer">
+                        <button type="object" name="action_view_meters" class="oe_stat_button" icon="fa-tachometer" title="Tachometer">
                             <field name="meter_count" widget="statinfo" string="Readings"/>
                         </button>
-                        <button type="object" name="action_view_attachments" class="oe_stat_button" icon="fa-paperclip">
+                        <button type="object" name="action_view_attachments" class="oe_stat_button" icon="fa-paperclip" title="Paperclip">
                             <field name="attachment_count" widget="statinfo" string="Documents"/>
                         </button>
-                        <button type="object" name="action_view_vehicle" class="oe_stat_button" icon="fa-truck" invisible="not vehicle_id">
+                        <button type="object" name="action_view_vehicle" class="oe_stat_button" icon="fa-truck" invisible="not vehicle_id" title="Vehicle">
                             <span class="o_stat_text">Installed Unit</span>
                         </button>
                     </div>
@@ -51,6 +51,7 @@
                         <group string="Physical Component">
                             <field name="template_id" options="{'no_create': True}" readonly="state != 'draft'"/>
                             <field name="category_id"/>
+                            <field name="assembly_code_id"/>
                             <field name="brand_id"/>
                             <field name="model_id"/>
                             <field name="product_id"/>
@@ -67,7 +68,7 @@
                     </group>
 
                     <group string="Quick Operations" groups="fleetone_component.group_fleetone_component_installer">
-                        <button name="action_new_meter_reading" type="object" string="Record Component Reading" class="btn-secondary" icon="fa-tachometer"/>
+                        <button name="action_new_meter_reading" type="object" string="Record Component Reading" class="btn-secondary" icon="fa-tachometer" title="Record Component Reading"/>
                     </group>
 
                     <notebook>
@@ -110,7 +111,7 @@
                                     <field name="delta_value"/>
                                     <field name="unit"/>
                                     <field name="vehicle_id" optional="show"/>
-                                    <button name="action_open_reading" type="object" string="Open" icon="fa-external-link"/>
+                                    <button name="action_open_reading" type="object" string="Open" icon="fa-external-link" title="Open"/>
                                 </list>
                             </field>
                         </page>
@@ -142,7 +143,7 @@
                                     <field name="odometer_km" optional="show"/>
                                     <field name="hour_meter" optional="show"/>
                                     <field name="total_cost" optional="show"/>
-                                    <button name="action_open_event" type="object" string="Open" icon="fa-external-link"/>
+                                    <button name="action_open_event" type="object" string="Open" icon="fa-external-link" title="Open"/>
                                 </list>
                             </field>
                         </page>
@@ -155,7 +156,7 @@
                                     <field name="document_date"/>
                                     <field name="reference" optional="show"/>
                                     <field name="file_name" optional="show"/>
-                                    <button name="action_open_file" type="object" string="Open" icon="fa-download"/>
+                                    <button name="action_open_file" type="object" string="Open" icon="fa-download" title="Open"/>
                                 </list>
                             </field>
                         </page>
@@ -175,6 +176,7 @@
                 <field name="template_id"/>
                 <field name="serial_no"/>
                 <field name="category_id" optional="show"/>
+                <field name="assembly_code_id" optional="show"/>
                 <field name="brand_id" optional="show"/>
                 <field name="state" widget="badge"/>
                 <field name="vehicle_id"/>
@@ -196,6 +198,7 @@
                 <field name="serial_no"/>
                 <field name="template_id"/>
                 <field name="category_id"/>
+                <field name="assembly_code_id"/>
                 <field name="brand_id"/>
                 <field name="model_id"/>
                 <field name="vehicle_id"/>
@@ -214,6 +217,7 @@
                 <group>
                     <filter name="group_state" string="Lifecycle" context="{'group_by': 'state'}"/>
                     <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                    <filter name="group_assembly" string="Assembly" context="{'group_by': 'assembly_code_id'}"/>
                     <filter name="group_template" string="Component Code" context="{'group_by': 'template_id'}"/>
                     <filter name="group_brand" string="Brand" context="{'group_by': 'brand_id'}"/>
                     <filter name="group_vehicle" string="Unit" context="{'group_by': 'vehicle_id'}"/>
@@ -223,4 +227,7 @@
         </field>
     </record>
 </odoo>
+
+
+
 

@@ -80,4 +80,3 @@ def main():
     print("WINDOWS_ODOO_RUNTIME_VALIDATED: NO")
 
 if __name__ == "__main__": main()
-

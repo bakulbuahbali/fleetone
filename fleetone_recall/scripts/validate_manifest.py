@@ -141,7 +141,7 @@ def main():
         errors.append(f"Manifest parse failed: {exc}")
         manifest = {}
 
-    if manifest.get("version") != "19.0.2.0.0":
+    if manifest.get("version") != "19.0.2.3.0":
         errors.append(f"Unexpected version: {manifest.get('version')!r}")
     if manifest.get("installable") is not True:
         errors.append("Manifest installable must be True.")

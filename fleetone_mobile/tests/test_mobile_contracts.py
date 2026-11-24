@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests.common import TransactionCase, tagged
@@ -101,3 +102,4 @@ class TestFleetOneMobileContracts(TransactionCase):
     def test_20_device_lifecycle_selection(self):
         values = dict(self.env["fleetone.mobile.device"]._fields["state"].selection)
         self.assertEqual(set(values), {"draft", "pairing", "paired", "suspended", "revoked"})
+

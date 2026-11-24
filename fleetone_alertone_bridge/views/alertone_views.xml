@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <record id="view_alertone_bridge_source" model="ir.ui.view">
+        <field name="name">alertone.alert.fleetone.bridge.source</field>
+        <field name="model">alertone.alert</field>
+        <field name="inherit_id" ref="alertone.view_alertone_alert_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="FleetOne Reminder Traceability" invisible="not fleetone_bridge_binding_id" groups="fleetone_alertone_bridge.group_bridge_viewer">
+                    <field name="fleetone_bridge_binding_id" readonly="True"/>
+                    <field name="fleetone_bridge_episode_id" readonly="True"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

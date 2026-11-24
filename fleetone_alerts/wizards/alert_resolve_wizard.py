@@ -16,4 +16,3 @@ class FleetOneAlertResolveWizard(models.TransientModel):
         else:
             require_alert_operator(self.env); self.event_id._resolve(self.note)
         return {"type":"ir.actions.act_window_close"}
-

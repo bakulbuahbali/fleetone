@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """Installation compatibility hooks for FleetOne Security."""
 

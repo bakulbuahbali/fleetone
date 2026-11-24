@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo.tests.common import TransactionCase, tagged
 
@@ -63,3 +64,4 @@ class TestFleetOneMobileOwnerContracts(TransactionCase):
         self.assertIn("fleetone_mobile_sync_count", self.env["fleetone.trip"]._fields)
         self.assertIn("fleetone_mobile_device_count", self.env["fleet.vehicle"]._fields)
         self.assertIn("fleetone_mobile_gps_count", self.env["fleetone.driver"]._fields)
+

@@ -43,7 +43,7 @@
       <form string="Compliance Category">
         <sheet>
           <div class="oe_button_box" name="button_box">
-            <button name="action_open_requirements" type="object" class="oe_stat_button" icon="fa-list">
+            <button name="action_open_requirements" type="object" class="oe_stat_button" icon="fa-list" title="List">
               <field name="requirement_count" widget="statinfo" string="Requirements"/>
             </button>
           </div>
@@ -79,4 +79,3 @@
     <field name="search_view_id" ref="view_compliance_category_search"/>
   </record>
 </odoo>
-

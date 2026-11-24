@@ -26,7 +26,7 @@ class FleetoneEmployeeLicense(models.Model):
         ],
         readonly=True,
     )
-    source_id = fields.Integer(readonly=True)
+    source_id = fields.Integer(readonly=True, string="Source Record ID")
     employee_id = fields.Many2one("hr.employee", readonly=True, index=True)
     company_id = fields.Many2one("res.company", readonly=True, index=True)
     license_type_id = fields.Many2one("fleetone.license.type", readonly=True, index=True)

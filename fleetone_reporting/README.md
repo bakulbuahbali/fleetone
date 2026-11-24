@@ -1,3 +1,14 @@
+
+# Release Batch 04 — 19.0.2.3.0
+
+License dan Permit dibaca sekali dari parent fleetone.unit.license; credential mencakup Medical. Scope expiry memakai tanggal akhir report. Laporan Repair/Maintenance berisi fact per job dengan filter kode, departemen dan lokasi serta alokasi tax.
+
+Baca `../README_BATCH04_ID.md`, `../GAP_MATRIX_BATCH04_ID.md` dan `../UAT_BATCH04_ID.md` untuk perubahan lintas addon, migrasi dan langkah upgrade. Static validation terbaru ada di `BATCH04_STATIC_VALIDATION.txt`. Tes runtime baru bertag `fleetone_batch04`; belum dieksekusi di lingkungan penyusun paket.
+
+Dokumentasi sumber sebelumnya di bawah dipertahankan sebagai riwayat. Bila berbeda, kontrak release Batch 04 di atas dan dokumen paket adalah acuan terbaru.
+
+---
+
 # FleetOne Reporting — Odoo 19 Community
 
 ## 19.0.2.0.3 — delegated Vehicle License expiry ordering closure
@@ -64,3 +75,9 @@ The old design document mentioned a custom OWL/dashboard client action. The auth
 
 Static/source validation is not an Odoo registry test. Before production use, execute a real fresh install and upgrade on the target Odoo 19 CE database and run the prepared test suite. See `docs/FLEETONE_REPORTING_RUNTIME_TESTING.md`.
 
+
+
+
+## Digital Inspections 19.0.3.0.0
+
+This full addon is included in the seven-addon Digital Inspections batch. Read README_UPGRADE_ID.md, MANUAL_DIGITAL_INSPECTIONS_ID.md and UAT_DIGITAL_INSPECTIONS_ID.md in the package root. AlertOne integration is deferred. Runtime acceptance on the target Odoo 19 database is required.

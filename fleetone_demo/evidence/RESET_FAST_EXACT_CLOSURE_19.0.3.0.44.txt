@@ -1,0 +1,17 @@
+FleetOne Demo 19.0.3.0.44
+Reset Fast Exact Closure
+
+Purpose: shorten the acceptance path by eliminating cascade/projection-specific reset failures without weakening exact Dataset ownership.
+
+Rules:
+- Transaction roots still use owner workflow/API before unlink where required.
+- Exact registry identity is destructive authority for created_owned/side_effect_owned rows.
+- Parent provenance is validation evidence, not a second deletion authority.
+- Parent cascade is accepted as fast path.
+- If an exact registered side effect survives, only that exact registered record is unlinked and verified absent.
+- reference_only rows are never deleted.
+- RESET_UNSUPPORTED Enterprise master anchors remain preserved.
+- cross-Dataset active references remain protected.
+- Runtime Build Identity is shown from loaded Python code.
+
+Windows/Odoo runtime acceptance: NOT_RUN in this build environment.

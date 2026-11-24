@@ -1,0 +1,17 @@
+
+
+
+
+# FleetOne Vehicle — Codex Boundary
+
+Codex is a bounded implementation worker only.
+Architecture, model ownership, FleetWise parity, security and acceptance gates are frozen.
+This correction addresses the proven CSV leading-row/import-schema defect and XML declaration-prefix
+defect across the entire addon. Codex may not replace canonical Odoo vehicle/model ownership,
+remove features, weaken ACL/rules, rename published XML IDs, or simplify the Model Code MPG/GPH
+contract. Maximum two bounded correction cycles per proven runtime defect family. Nested Codex is forbidden.
+
+
+
+
+

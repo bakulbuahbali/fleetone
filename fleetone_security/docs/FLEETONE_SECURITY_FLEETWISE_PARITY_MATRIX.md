@@ -1,4 +1,3 @@
-
 # FleetOne Security — FleetWise V6 Parity Matrix
 
 | FleetWise V6 function | FleetOne Security mapping | Enforcement / UI | Status |

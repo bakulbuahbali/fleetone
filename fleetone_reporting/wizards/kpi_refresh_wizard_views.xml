@@ -4,3 +4,4 @@
   <record id="action_reporting_kpi_refresh_wizard" model="ir.actions.act_window"><field name="name">Refresh KPI Snapshots</field><field name="res_model">fleetone.reporting.kpi.refresh.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>
 </odoo>
 
+

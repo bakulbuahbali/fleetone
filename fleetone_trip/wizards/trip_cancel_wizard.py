@@ -1,3 +1,7 @@
+
+
+
+
 # -*- coding: utf-8 -*-
 
 from odoo import fields, models
@@ -16,3 +20,7 @@ class FleetOneTripCancelWizard(models.TransientModel):
         self.ensure_one(); require_trip_manager(self.env)
         self.trip_id._cancel_trip(self.reason)
         return {"type": "ir.actions.act_window", "name": self.trip_id.display_name, "res_model": "fleetone.trip", "res_id": self.trip_id.id, "view_mode": "form", "target": "current"}
+
+
+
+

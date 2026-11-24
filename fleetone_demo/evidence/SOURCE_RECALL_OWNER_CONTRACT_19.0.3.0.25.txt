@@ -1,5 +1,3 @@
-
-
 FLEETONE_DEMO_SOURCE_RECALL_OWNER_CONTRACT
 VERSION: 19.0.3.0.25
 AUTHORITATIVE_COMPOSITE: fleetone(20260924-105140).md
@@ -25,5 +23,3 @@ V25 SOURCE COMPATIBILITY:
 CONCLUSION:
 The prior Demo request for fleetone.repair.code was implementation drift.
 Canonical PM/Repair/Recall work-code owner is fleetone.pm.repair.code.
-
-

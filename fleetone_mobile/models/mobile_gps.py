@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Immutable GPS/heartbeat evidence from Mobile Devices; Tracker lifecycle remains owner."""
 
@@ -62,3 +63,4 @@ class FleetOneMobileGPS(models.Model):
                 raise ValidationError(_("GPS heading must be between 0 and 360 degrees."))
             if record.battery_percent < 0 or record.battery_percent > 100:
                 raise ValidationError(_("Battery percent must be between 0 and 100."))
+

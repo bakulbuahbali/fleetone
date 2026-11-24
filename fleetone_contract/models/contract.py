@@ -1,9 +1,11 @@
+
 # -*- coding: utf-8 -*-
 """Enterprise FleetOne Contract header and protected lifecycle."""
 
 from datetime import timedelta
 
 from odoo import api, fields, models, _
+from odoo.addons.fleetone_base.tools.domain import boolean_domain
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 from .common import (
@@ -251,20 +253,13 @@ class FleetOneContract(models.Model):
 
     @api.model
     def _search_is_expiring(self, operator, value):
-        if operator not in ("=", "!=") or not isinstance(value, bool):
-            raise ValidationError(_("Unsupported search operator for Expiring."))
         today = fields.Date.context_today(self)
-        positive = [
+        return boolean_domain(operator, value, [
             ("state", "in", ("active", "on_hold")),
             ("notice_date", "!=", False),
             ("notice_date", "<=", today),
             ("date_end", ">=", today),
-        ]
-        wants_positive = (operator == "=" and value) or (operator == "!=" and not value)
-        if wants_positive:
-            return positive
-        positive_ids = self.search(positive).ids
-        return [("id", "not in", positive_ids)]
+        ])
 
     @api.depends("line_ids", "vehicle_ids", "vehicle_ids.active", "vehicle_ids.date_start", "vehicle_ids.date_end", "event_ids", "renewal_ids")
     def _compute_counts(self):

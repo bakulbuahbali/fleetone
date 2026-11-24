@@ -1,3 +1,7 @@
+
+
+
+
 # -*- coding: utf-8 -*-
 """Generic Trip manifest/load lines without pulling later logistics ownership backward."""
 
@@ -98,3 +102,7 @@ class FleetOneTripLine(models.Model):
                 raise UserError(_("Delivered manifest items cannot be cancelled."))
             line._internal_write({"state": "cancelled"})
         return True
+
+
+
+

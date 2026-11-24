@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Reusable defaults for recurring non-essential maintenance findings."""
 

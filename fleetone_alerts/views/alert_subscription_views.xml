@@ -44,7 +44,7 @@
       <form string="Alert Subscription">
         <sheet>
           <div class="oe_button_box" name="button_box">
-            <button name="action_open_user" type="object" class="oe_stat_button" icon="fa-user">
+            <button name="action_open_user" type="object" class="oe_stat_button" icon="fa-user" title="Employee">
               <div class="o_stat_info">
                 <span class="o_stat_text">User</span>
               </div>
@@ -82,4 +82,3 @@
     <field name="search_view_id" ref="view_alert_subscription_search" />
   </record>
 </odoo>
-

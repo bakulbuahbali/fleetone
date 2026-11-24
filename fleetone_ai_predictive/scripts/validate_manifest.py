@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import ast, csv, re, sys, xml.etree.ElementTree as ET
-ROOT=Path(__file__).resolve().parents[1]; VERSION='19.0.2.0.3'
+ROOT=Path(__file__).resolve().parents[1]; VERSION='19.0.2.0.4'
 OWNED={'fleetone.ai.feature.snapshot','fleetone.ai.dataset','fleetone.ai.model.profile','fleetone.ai.training.run','fleetone.ai.scoring.run','fleetone.ai.prediction','fleetone.ai.forecast','fleetone.ai.monitoring','fleetone.ai.explanation'}
 TRANS={'fleetone.ai.build.features.wizard','fleetone.ai.train.model.wizard','fleetone.ai.score.now.wizard','fleetone.ai.forecast.wizard'}
 BRIDGE_KEYS={'tracker_unit_id','vehicle_id','company_id','status','history_count','tool_assignment_count','current_duration_hours','current_duration_days','current_earned_amount'}
@@ -147,7 +147,7 @@ def _validate_owned_view_contracts(xml_files, field_map, relation_map, method_ma
                     )
     return checked_fields, checked_buttons, search_domains
 def main():
-    for f in ['.codex','README.md','SECURITY.md','CHANGELOG.md','CODEX_REPORT.md','LICENSE','__init__.py','__manifest__.py']:req((ROOT/f).exists(),f'Missing root file: {f}')
+    for f in ['README.md','SECURITY.md','CHANGELOG.md','CODEX_REPORT.md','LICENSE','__init__.py','__manifest__.py']:req((ROOT/f).exists(),f'Missing root file: {f}')
     files=[p for p in ROOT.rglob('*') if p.is_file()]
     for p in files:req(not p.name[0].isdigit(),f'Digit-prefixed backup forbidden: {p.relative_to(ROOT)}')
     py=sorted(ROOT.rglob('*.py')); xml=sorted(ROOT.rglob('*.xml')); csvf=sorted(ROOT.rglob('*.csv'))

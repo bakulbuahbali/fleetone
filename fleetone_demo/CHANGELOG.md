@@ -1,3 +1,70 @@
+# Changelog
+
+## 19.0.3.0.45 — 2026-10-12 — Runtime Cleanliness R1
+
+canonical compute dependency; release validation metadata; release version; view accessibility/xpath.
+
+Consolidated source correction. Database, browser UI and business UAT acceptance remain pending on the target Windows instance. See the suite README_UPGRADE_ID.md and VALIDATION_REPORT_ID.md.
+
+
+## 19.0.3.0.44 — Reset Fast Exact Closure
+- Simplified Reset closure without reducing authoritative dataset scope.
+- Purchase and protected child cascades are now a fast path, not a fragile acceptance dependency.
+- Any surviving exact `side_effect_owned` registry target is deleted by exact record identity with ACL and post-delete verification; parent registry projection is provenance evidence, not duplicate destructive authority.
+- Removed the Purchase parent-registry drift failure family from deferred reset closure.
+- Added Runtime Build Identity, Runtime Python Source, and Runtime Reset Contract directly to the Dataset UI so the loaded Python worker is visible.
+- Preserved owner workflow for transaction roots, exact registry ownership, cross-dataset reference protection, deterministic generation, Journey Engine, idempotency and final validation.
+
+## 19.0.3.0.44 — Purchase aggregate relation-truth reset closure
+
+Reset no longer uses `parent_logical_key` as destructive routing authority for Purchase children. The exact active Purchase line registry rows are reconciled against their current literal `purchase.order.line.order_id`; only children belonging to the exact registered Purchase parent enter that bounded aggregate. Deferred finalization is now a safety net that can re-enter the same exact aggregate only when the surviving line resolves to an exact active `created_owned` Purchase parent. Unresolved ownership drift fails closed with a new diagnostic. No broad Purchase search or unregistered child deletion is allowed.
+
+
+## 19.0.3.0.44 — Purchase bounded-aggregate reset + full-path closure
+
+Windows runtime proved that the installed Odoo/FleetOne Purchase aggregate cannot be accepted on an assumed parent database cascade alone. Reset now treats the exact registered `purchase.order` plus its exact registered `purchase.order.line` rows as one bounded transactional aggregate: cancel the exact parent through `button_cancel()`, prove each registered child still belongs to that parent, unlink only those exact children under normal ACL/rules, unlink the exact parent, then prove both parent and children absent before terminal ownership evidence is accepted. No heuristic lookup, broad delete, sudo bypass, or unregistered child deletion is introduced. Deferred verification remains verification-only. The surrounding Reset Preview → Confirmation → Safe Reset → clean-state verification → Rebuild/Generate Full → Validate Dataset path remains on the existing shared deterministic engine.
+
+
+
+## 19.0.3.0.44 — Purchase deferred-cascade database-truth closure
+
+Windows runtime on v40 still stopped at `Purchase line expected cascade deletion but still exists.` after the Purchase owner lifecycle had reached deferred child verification. The deferred verifier now flushes/invalidates the fixed `purchase.order.line` model and checks the exact registered child id directly in the fixed PostgreSQL `purchase_order_line` table. This removes ORM record/cache ambiguity from the destructive acceptance gate while preserving the owner contract: Purchase Order remains `OWNER_ACTION_THEN_RESETTABLE`, Purchase Order Line remains `side_effect_owned / CASCADE_RESETTABLE`, and no direct child-unlink fallback is introduced. The verifier is fail-closed for any model other than the fixed Purchase line owner.
+
+## 19.0.3.0.40 — DB-cascade cache coherence + clean-state closure
+
+Windows runtime on v39 reached destructive execution and proved the Purchase root owner lifecycle ran far enough to enter deferred child verification, but the Purchase Order Line verification still used a prefetched `browse().exists()` view immediately after parent deletion. v40 invalidates the literal child model before every deferred parent-cascade verification, for Purchase Line and the complete protected baseline cascade family. Clean-state verification is also strengthened: every terminal `reset_deleted` / `cascade_deleted` owned row must resolve to an actually absent target before Reset can be declared clean or Rebuild can proceed. No direct child unlink fallback is introduced; parent ownership/cascade semantics remain authoritative.
+
+## 19.0.3.0.39 — Enterprise Reset → Clean-State → Rebuild closure
+
+Full/Sales/Training Reset Preview no longer classifies the exact non-destructive Enterprise master spine as a blocking defect. `RESET_UNSUPPORTED` master rows are preserved only when their fixed literal adapter proves the exact registered target; resettable transactional rows still execute their owner-safe adapters and fail closed on drift. Retained Demo-company owner sequences are accepted as exact rebuild infrastructure, clean-state verification distinguishes preserved master anchors from resettable payload, and Rebuild continues through the same shared Journey Engine. The confirmation action remains visible; backend fresh-preview, typed-confirmation, authority, fingerprint, and blocker checks remain authoritative.
+
+# FleetOne Enterprise Demo Dataset — 19.0.3.0.39
+
+## 19.0.3.0.39 — Foundation Company multi-projection reset closure
+
+Reset Preview/Reset/Rebuild now treat the validated reusable Foundation binding as the canonical Demo Company provenance. Multiple Dataset-local active registry projections that resolve to that same exact `res.company` target are valid when every projection is `reference_only`; cardinality alone is no longer treated as ownership ambiguity. Any destructive ownership projection still fails closed. No Dataset reset or regeneration is required.
+
+
+# FleetOne Enterprise Demo Dataset — 19.0.3.0.36
+
+Final Journey UI synchronization closure. Execute Next 10 now chains an Odoo client form reload after its diagnostic notification so non-stored Journey Progress counters and controller/validation badges are refreshed from committed database reality in the same operator action. The shared Journey Engine, MBM3 51-Journey catalog, fail-closed Final Validation, Hero A-F exact namespace contract, Dataset identity, and all existing PASS evidence remain unchanged. No Dataset reset or regeneration is required.
+
+
+# FleetOne Enterprise Demo Dataset — 19.0.3.0.35
+
+Final Hero A-F namespace closure. Final Enterprise Dataset Validation now uses Odoo exact-pattern operator `=like` for the `HERO-%` namespace when detecting unexpected Hero registry rows. Reusable Foundation evidence such as `FOUNDATION/FND-HERO-A` is therefore no longer misclassified as an extra enterprise Hero, while exact `HERO-A` through `HERO-F` target validation remains fail-closed. No Dataset reset or regeneration is required.
+
+
+# FleetOne Enterprise Demo Dataset — 19.0.3.0.34
+
+Final Enterprise Dataset Validation current-reality closure. Windows runtime v33 reached the final Journey after one PASS Journey and returned BLOCKED without a Python traceback. v34 preserves catalog `2026.09.21.MBM3`, all 51 Journeys, Reporting 19.0.2.0.3, AI Predictive 19.0.2.0.3, and the same Dataset. Final acceptance now reconstructs the 50 predecessor Journey states from current database reality before validation; validates Hero A–F by six exact logical keys and live `fleet.vehicle` targets; validates reserved Demo email domains on exact Company/Partner/Employee owner fields rather than presentation labels; and returns/surfaces the exact blocking check detail through Execute Next 10. Fail-closed final acceptance and L1–L8 reporting requirements remain unchanged.
+
+Authoritative source SHA-256: `dbbba351eefbc690c4b4abbbf097e9dad7ea635980f436085d61780cb06d7605`  
+Governing Model-by-Model SHA-256: `1483896df0fcdf326139c1828008dc3b110b816dd93041d28bd53e6fa036d61b`  
+Runtime log SHA-256: `bade7508652443cb4f8791ea612da3d153e497d0450d60950a1d235a741f7456`  
+FleetWise V6 SHA-256: `c6779b431bdea8a105902211bb41b0bd117d6be214708e1f9b3ea13f1fe06024`  
+Windows Odoo runtime acceptance for v34: NOT YET CLAIMED.
+
 # 19.0.3.0.33
 
 Runtime L7 evidence-density closure. Windows runtime v32 reached L7 without an owner Reporting exception, but the gate correctly remained fail-closed at `current_lines=1<5`. v33 preserves Reporting 19.0.2.0.3 and broadens L7 acceptance only through real owner-derived compliance/governance reports: Compliance, Vehicle License, Driver Credential, Documents, Insurance Policy, Contract, Violation, Alerts, Unit Overview and Driver Overview. L7 now requires at least 7 Done runs, 10 current lines, 3 source models, 3 categories, at least one exception and at least one non-exception. No threshold is weakened and no filler Reporting line is created.
@@ -732,5 +799,3 @@ No dataset reset, catalog reset, sudo/SQL bypass, predecessor mutation, ownershi
 ### Phase22 separation-of-duties correction
 
 `Demo Dataset Manager` does **not** imply any FleetOne functional Manager role. Quick E4 continues to require its 13 explicit source-owner Manager roles; Source Compatibility reports any missing role before generation. The 19.0.1.0.1 upgrade uses exact `implied_ids` replacement so stale role escalation from 19.0.1.0.0 is removed.
-
-

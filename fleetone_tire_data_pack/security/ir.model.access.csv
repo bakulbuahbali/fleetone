@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tire_data_run_manager,Tire Data Pack Manager,model_fleetone_tire_data_run,fleetone_tire.group_fleetone_tire_manager,1,1,1,1

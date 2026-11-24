@@ -61,24 +61,24 @@
                 <button name="action_fleetone_check_receipt" type="object" string="Check FleetOne Receipt"
                         class="btn-secondary" icon="fa-check-circle"
                         groups="fleetone_purchase.group_fleetone_purchase_user"
-                        invisible="not fleetone_is_purchase_receipt or state in ('done','cancel')"/>
+                        invisible="not fleetone_is_purchase_receipt or state in ('done','cancel')" title="Check FleetOne Receipt"/>
                 <button name="action_fleetone_receive_po" type="object" string="Receive PO"
                         class="btn-primary" icon="fa-download"
                         groups="fleetone_purchase.group_fleetone_purchase_user"
-                        invisible="not fleetone_is_purchase_receipt or state in ('done','cancel')"/>
+                        invisible="not fleetone_is_purchase_receipt or state in ('done','cancel')" title="Receive PO"/>
                 <button name="action_fleetone_sync_receipt" type="object" string="Sync FleetOne Evidence"
                         class="btn-secondary" icon="fa-refresh"
                         groups="fleetone_purchase.group_fleetone_purchase_user"
-                        invisible="not fleetone_is_purchase_receipt or state != 'done' or fleetone_receipt_finalized"/>
+                        invisible="not fleetone_is_purchase_receipt or state != 'done' or fleetone_receipt_finalized" title="Sync FleetOne Evidence"/>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_open_fleetone_purchase_order" type="object" class="oe_stat_button" icon="fa-shopping-cart"
-                        groups="fleetone_purchase.group_fleetone_purchase_viewer" invisible="not fleetone_is_purchase_receipt">
+                        groups="fleetone_purchase.group_fleetone_purchase_viewer" invisible="not fleetone_is_purchase_receipt" title="Shopping cart">
                     <div class="o_stat_info"><span class="o_stat_text">FleetOne PO</span></div>
                 </button>
                 <button name="action_view_fleetone_purchase_transactions" type="object" class="oe_stat_button" icon="fa-exchange"
                         groups="fleetone_purchase.group_fleetone_purchase_viewer"
-                        invisible="not fleetone_is_purchase_receipt or fleetone_purchase_inventory_transaction_count == 0">
+                        invisible="not fleetone_is_purchase_receipt or fleetone_purchase_inventory_transaction_count == 0" title="Exchange">
                     <field name="fleetone_purchase_inventory_transaction_count" widget="statinfo" string="Inventory Tx"/>
                 </button>
             </xpath>
@@ -130,7 +130,7 @@
                     <div class="mt-3" invisible="state != 'done'">
                         <button name="action_print_fleetone_receipt" type="object" string="Print Receipt Evidence"
                                 class="btn-secondary" icon="fa-print"
-                                groups="fleetone_purchase.group_fleetone_purchase_viewer"/>
+                                groups="fleetone_purchase.group_fleetone_purchase_viewer" title="Print Receipt Evidence"/>
                     </div>
                 </page>
             </xpath>
@@ -157,4 +157,3 @@
         <field name="act_window_id" ref="action_fleetone_purchase_receipts"/>
     </record>
 </odoo>
-

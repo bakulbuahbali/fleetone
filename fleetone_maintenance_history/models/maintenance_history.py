@@ -54,7 +54,8 @@ class FleetOneMaintenanceHistory(models.Model):
     )
     company_id = fields.Many2one("res.company", required=True, readonly=True, index=True)
     vehicle_id = fields.Many2one("fleet.vehicle", string="Unit", required=True, readonly=True, index=True)
-    unit_id_snapshot = fields.Char(string="Unit ID", readonly=True, index=True)
+    unit_id_snapshot = fields.Char(string="Unit ID at Event", readonly=True, index=True)
+    current_unit_id = fields.Char(related="vehicle_id.fleetone_unit_id", store=True, readonly=True, index=True)
     license_plate_snapshot = fields.Char(string="License Plate", readonly=True)
     vehicle_model_snapshot = fields.Char(string="Vehicle Model", readonly=True)
 
@@ -68,6 +69,8 @@ class FleetOneMaintenanceHistory(models.Model):
     completed_datetime = fields.Datetime(string="Completed", readonly=True, index=True)
     open_date = fields.Datetime(readonly=True, index=True)
     close_date = fields.Datetime(readonly=True, index=True)
+    legacy_elapsed_hours = fields.Float(readonly=True, string="Legacy Elapsed Hours (not actual downtime)")
+    downtime_recorded = fields.Boolean(related="repair_order_id.downtime_recorded", store=True, readonly=True)
     downtime_hours = fields.Float(readonly=True, digits=(16, 2))
 
     department_id = fields.Many2one("fleetone.department", readonly=True, ondelete="restrict", index=True)
@@ -94,12 +97,15 @@ class FleetOneMaintenanceHistory(models.Model):
         string="Repair Codes",
         readonly=True,
     )
+    legacy_component_category_ids = fields.Many2many(
+        "fleetone.component.category", "fo_mh_assembly_rel", "history_id", "assembly_id",
+        string="Legacy Component Categories", readonly=True)
     assembly_ids = fields.Many2many(
-        "fleetone.component.category",
-        "fo_mh_assembly_rel",
+        "fleetone.assembly.code",
+        "fo_mh_assembly_code_rel",
         "history_id",
         "assembly_id",
-        string="Assemblies / Components",
+        string="Assembly Codes",
         readonly=True,
     )
     cost_code_ids = fields.Many2many(
@@ -127,7 +133,7 @@ class FleetOneMaintenanceHistory(models.Model):
         readonly=True,
     )
 
-    job_line_ids = fields.One2many("fleetone.maintenance.history.job", "history_id", string="Repair Codes", readonly=True)
+    job_line_ids = fields.One2many("fleetone.maintenance.history.job", "history_id", string='Repair History Job Lines', readonly=True)
     labor_line_ids = fields.One2many("fleetone.maintenance.history.labor", "history_id", string="Labor / Vendor", readonly=True)
     part_line_ids = fields.One2many("fleetone.maintenance.history.part", "history_id", string="Parts", readonly=True)
     job_count = fields.Integer(readonly=True)
@@ -195,6 +201,7 @@ class FleetOneMaintenanceHistory(models.Model):
     @api.model
     def sync_from_repair_orders(self, repair_orders):
         """Create or refresh one protected read-model row per Repair Order."""
+        repair_orders.check_access("read")
         orders = repair_orders.exists()
         if not orders:
             return self.browse()
@@ -214,11 +221,11 @@ class FleetOneMaintenanceHistory(models.Model):
         now = fields.Datetime.now()
         for order in orders:
             workshop = order.workshop_order_id if "workshop_order_id" in order._fields else False
-            scheduled = workshop.planned_start if workshop and workshop.planned_start else order.open_date
+            scheduled = order.scheduled_date or (workshop.planned_start if workshop and workshop.planned_start else order.open_date)
             completed = order.close_date or (workshop.actual_end if workshop else False)
-            downtime = 0.0
-            if order.open_date and order.close_date:
-                downtime = max((order.close_date - order.open_date).total_seconds() / 3600.0, 0.0)
+            downtime = order.actual_downtime_hours
+            self.env.cr.execute("SELECT pg_advisory_xact_lock(hashtext(%s), %s)", ("fleetone.maintenance.history", order.id))
+            existing_history = History.search([("repair_order_id", "=", order.id)], limit=1)
 
             vehicle = order.vehicle_id
             model_name = False
@@ -231,7 +238,7 @@ class FleetOneMaintenanceHistory(models.Model):
                 "repair_order_id": order.id,
                 "company_id": order.company_id.id,
                 "vehicle_id": vehicle.id,
-                "unit_id_snapshot": vehicle.fleetone_unit_id or vehicle.name,
+                "unit_id_snapshot": existing_history.unit_id_snapshot if existing_history else vehicle.fleetone_unit_id or vehicle.name,
                 "license_plate_snapshot": vehicle.license_plate,
                 "vehicle_model_snapshot": model_name,
                 "repair_state": order.state,
@@ -255,7 +262,8 @@ class FleetOneMaintenanceHistory(models.Model):
                 "tax_amount": order.tax_amount,
                 "total_amount": order.total_amount,
                 "repair_code_ids": [Command.set(jobs.mapped("repair_code_id").ids)],
-                "assembly_ids": [Command.set(jobs.mapped("component_category_id").ids)],
+                "assembly_ids": [Command.set(jobs.mapped("assembly_code_id").ids)],
+                "legacy_component_category_ids": [Command.set(jobs.mapped("component_category_id").ids)],
                 "cost_code_ids": [Command.set(jobs.mapped("cost_code_id").ids)],
                 "pm_schedule_ids": [Command.set(order.pm_schedule_ids.ids)],
                 "tickler_ids": [Command.set(order.tickler_ids.ids)],
@@ -312,6 +320,10 @@ class FleetOneMaintenanceHistory(models.Model):
                     "repair_code_id": job.repair_code_id.id,
                     "cost_code_id": job.cost_code_id.id or False,
                     "component_category_id": job.component_category_id.id or False,
+                    "assembly_code_id": job.assembly_code_id.id or False,
+                    "repair_type": job.repair_type,
+                    "repair_location_id": job.repair_location_id.id or False,
+                    "vendor_id": job.vendor_id.id or False,
                     "pm_schedule_id": job.pm_schedule_id.id or False,
                     "tickler_id": job.tickler_id.id or False,
                     "description": job.description,
@@ -341,6 +353,7 @@ class FleetOneMaintenanceHistory(models.Model):
                     "amount": labor.amount,
                     "currency_id": order.currency_id.id,
                     "vendor_reference": labor.vendor_reference,
+                    "amount_mode": labor.amount_mode, "fixed_amount": labor.fixed_amount,
                     "note": labor.note,
                 })
 
@@ -355,6 +368,10 @@ class FleetOneMaintenanceHistory(models.Model):
                     "quantity": part.quantity,
                     "unit_cost": part.unit_cost,
                     "subtotal": part.subtotal,
+                    "freight_cost": part.freight_cost, "markup_percent": part.markup_percent,
+                    "taxable": part.taxable, "charge_amount": part.charge_amount,
+                    "serial_reference": part.serial_reference, "description_snapshot": part.description_snapshot,
+                    "part_date": part.part_date,
                     "currency_id": order.currency_id.id,
                     "from_vendor": part.from_vendor,
                     "vendor_id": part.vendor_id.id or False,
@@ -543,6 +560,10 @@ class FleetOneMaintenanceHistoryJob(models.Model):
     sequence = fields.Integer(readonly=True)
     repair_code_id = fields.Many2one("fleetone.pm.repair.code", required=True, readonly=True, ondelete="restrict", index=True)
     cost_code_id = fields.Many2one("fleetone.cost.code", readonly=True, ondelete="restrict", index=True)
+    assembly_code_id = fields.Many2one("fleetone.assembly.code", readonly=True, ondelete="restrict")
+    repair_type = fields.Selection([("inside", "Inside Repair"), ("outside", "Outside Repair")], readonly=True)
+    repair_location_id = fields.Many2one("fleetone.location", readonly=True, ondelete="restrict")
+    vendor_id = fields.Many2one("fleetone.vendor", readonly=True, ondelete="restrict")
     component_category_id = fields.Many2one("fleetone.component.category", string="Assembly / Component", readonly=True, ondelete="restrict", index=True)
     pm_schedule_id = fields.Many2one("fleetone.vehicle.pm.schedule", readonly=True, ondelete="set null")
     tickler_id = fields.Many2one("fleetone.vehicle.tickler", readonly=True, ondelete="set null")
@@ -613,6 +634,8 @@ class FleetOneMaintenanceHistoryLabor(models.Model):
     rate = fields.Monetary(readonly=True, currency_field="currency_id")
     amount = fields.Monetary(readonly=True, currency_field="currency_id")
     currency_id = fields.Many2one("res.currency", required=True, readonly=True)
+    amount_mode = fields.Selection([("hourly", "Hours × Rate"), ("fixed", "Fixed Vendor Invoice")], readonly=True)
+    fixed_amount = fields.Monetary(readonly=True, currency_field="currency_id")
     vendor_reference = fields.Char(readonly=True)
     note = fields.Text(readonly=True)
 
@@ -649,6 +672,7 @@ class FleetOneMaintenanceHistoryPart(models.Model):
     history_job_id = fields.Many2one("fleetone.maintenance.history.job", ondelete="cascade", index=True)
     company_id = fields.Many2one(related="history_id.company_id", store=True, readonly=True, index=True)
     vehicle_id = fields.Many2one(related="history_id.vehicle_id", store=True, readonly=True, index=True)
+    current_unit_id = fields.Char(related="vehicle_id.fleetone_unit_id", store=True, readonly=True, index=True)
     unit_id_snapshot = fields.Char(related="history_id.unit_id_snapshot", store=True, readonly=True, index=True)
     vehicle_model_id = fields.Many2one(related="vehicle_id.model_id", store=True, readonly=True, index=True)
     repair_open_date = fields.Datetime(related="history_id.open_date", store=True, readonly=True, index=True)
@@ -659,6 +683,13 @@ class FleetOneMaintenanceHistoryPart(models.Model):
     uom_id = fields.Many2one("uom.uom", readonly=True, ondelete="restrict")
     quantity = fields.Float(readonly=True, digits=(16, 3))
     unit_cost = fields.Monetary(readonly=True, currency_field="currency_id")
+    freight_cost = fields.Monetary(readonly=True, currency_field="currency_id")
+    markup_percent = fields.Float(readonly=True)
+    taxable = fields.Boolean(readonly=True)
+    charge_amount = fields.Monetary(readonly=True, currency_field="currency_id")
+    serial_reference = fields.Char(readonly=True)
+    description_snapshot = fields.Char(readonly=True)
+    part_date = fields.Date(readonly=True)
     subtotal = fields.Monetary(readonly=True, currency_field="currency_id")
     currency_id = fields.Many2one("res.currency", required=True, readonly=True)
     from_vendor = fields.Boolean(readonly=True)

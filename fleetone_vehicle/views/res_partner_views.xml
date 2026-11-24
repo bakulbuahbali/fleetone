@@ -8,11 +8,15 @@
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_fleetone_open_related_vehicles" type="object"
                         class="oe_stat_button" icon="fa-truck"
-                        groups="fleetone_base.group_fleetone_user">
+                        groups="fleetone_base.group_fleetone_user" title="Vehicle">
                     <field name="fleetone_related_vehicle_count" widget="statinfo" string="FleetOne Units"/>
                 </button>
             </xpath>
         </field>
     </record>
 </odoo>
+
+
+
+
 

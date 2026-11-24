@@ -15,6 +15,13 @@ class FleetOneTransferUnitWizard(models.TransientModel):
 
     def action_confirm_transfer(self):
         self.ensure_one()
+        if self.result_history_id:
+            return super().action_confirm_transfer()
+        self.env.cr.execute("SELECT pg_advisory_xact_lock(hashtext(%s), %s)",
+                            ("fleetone.tracker.unit.transfer", self.tracker_unit_id.id))
+        self.invalidate_recordset()
+        if self.result_history_id:
+            return super().action_confirm_transfer()
         previous_history = self.env["fleetone.tracker.history"].search([
             ("tracker_unit_id", "=", self.tracker_unit_id.id),
             ("state", "=", "open"),

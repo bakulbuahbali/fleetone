@@ -21,3 +21,4 @@ class FleetOneDriver(models.Model):
         self.ensure_one(); return {"type":"ir.actions.act_window","name":_("Time Tracker"),"res_model":"fleetone.driver.time","view_mode":"list,form,calendar,pivot,graph","domain":[("driver_id","=",self.id)]}
     def action_view_payroll_productivity(self):
         self.ensure_one(); return {"type":"ir.actions.act_window","name":_("Productivity"),"res_model":"fleetone.payroll.productivity","view_mode":"list,form,pivot,graph","domain":[("driver_id","=",self.id)]}
+

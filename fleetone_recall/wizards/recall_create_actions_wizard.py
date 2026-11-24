@@ -59,7 +59,7 @@ class FleetOneRecallCreateActionsWizard(models.TransientModel):
         if not self.line_ids:
             raise UserError(_("Select at least one Recall Unit."))
         wrong = self.line_ids.filtered(
-            lambda line: line.campaign_id != campaign or line.state != "pending"
+            lambda line: line.campaign_id != campaign or (line.state != "pending" and not (line.generated_ro_id or line.generated_tickler_id))
         )
         if wrong:
             raise UserError(_("Only Pending Units from this Recall Campaign can generate actions."))
@@ -141,11 +141,20 @@ class FleetOneRecallCreateActionsWizard(models.TransientModel):
         return tickler
 
     def action_generate(self):
+        self.ensure_one()
+        self.campaign_id.check_access("write")
+        self.env.cr.execute("SELECT pg_advisory_xact_lock(hashtext(%s), %s)", ("fleetone.recall.campaign", self.campaign_id.id))
+        self.campaign_id.invalidate_recordset()
+        self.line_ids.invalidate_recordset()
         self._validate_selection()
         campaign = self.campaign_id
         generated = self.env["fleetone.repair.order"] if campaign.action_type == "repair_order" else self.env["fleetone.vehicle.tickler"]
 
         for line in self.line_ids.sorted(lambda record: record.id):
+            existing = line.generated_ro_id if campaign.action_type == "repair_order" else line.generated_tickler_id
+            if existing:
+                generated |= existing
+                continue
             source = (
                 self._create_repair_order(line)
                 if campaign.action_type == "repair_order"
@@ -173,6 +182,8 @@ class FleetOneRecallCreateActionsWizard(models.TransientModel):
 
         if campaign.state == "ready":
             campaign._internal_write({"state": "active"})
+        if generated and not campaign.generation_sealed:
+            campaign._internal_write({"generation_sealed": True, "generation_sealed_at": fields.Datetime.now()})
         campaign._try_mark_ready_to_close()
 
         if len(generated) == 1:

@@ -3,7 +3,7 @@
     "name": "FleetOne Insurance",
     "summary": "Enterprise vehicle insurance policy, coverage, premium, endorsement, claim, evidence, and renewal governance for FleetOne.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.0.1",
     "category": "Operations/Fleet",
     "author": "FleetOne",
     "license": "LGPL-3",
@@ -53,4 +53,3 @@
         "report/insurance_report_templates.xml",
     ],
 }
-

@@ -1,3 +1,4 @@
+
 # FleetOne Contract — Runtime Acceptance
 
 After replacing the complete addon folder, restart Odoo, update Apps List, then

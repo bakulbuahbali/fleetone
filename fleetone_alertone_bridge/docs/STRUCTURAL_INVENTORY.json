@@ -1,0 +1,281 @@
+[
+  {
+    "class": "CompanySetup",
+    "name": "fleetone.alertone.setup",
+    "inherit": null,
+    "file": "wizards/setup.py",
+    "fields": [
+      "company_id",
+      "evaluator_id",
+      "assigned_user_id",
+      "recipient_group_ids",
+      "catalogue_ids",
+      "timezone",
+      "external_reminder_reviewed",
+      "overlap_note"
+    ],
+    "actions": [
+      "action_prepare"
+    ]
+  },
+  {
+    "class": "ReminderBinding",
+    "name": "fleetone.alertone.binding",
+    "inherit": [
+      "mail.thread"
+    ],
+    "file": "models/binding.py",
+    "fields": [
+      "name",
+      "catalogue_id",
+      "code",
+      "category",
+      "source_model",
+      "source_gap",
+      "company_id",
+      "timezone",
+      "evaluator_id",
+      "assigned_user_id",
+      "recipient_group_ids",
+      "recipient_user_ids",
+      "channel_ids",
+      "state",
+      "selector_domain",
+      "service_point_values",
+      "license_type_ids",
+      "repair_code_ids",
+      "date_basis",
+      "lead_days",
+      "soon_days",
+      "sla_hours",
+      "distance_margin",
+      "hours_margin",
+      "tread_margin",
+      "age_days",
+      "variance_percent",
+      "evaluation_minutes",
+      "reminder_minutes",
+      "reopen_after_hours",
+      "external_reminder_reviewed",
+      "overlap_note",
+      "activated_catalogue_digest",
+      "activated_at",
+      "next_run_at",
+      "cursor_id",
+      "reconcile_cursor_id",
+      "last_success_at",
+      "last_run_at",
+      "last_run_state",
+      "validation_message",
+      "alert_rule_id",
+      "episode_ids",
+      "run_ids",
+      "episode_count",
+      "alert_count",
+      "run_count"
+    ],
+    "actions": []
+  },
+  {
+    "class": "AlertOneRule",
+    "name": null,
+    "inherit": "alertone.alert.rule",
+    "file": "models/alertone_extension.py",
+    "fields": [
+      "fleetone_bridge_binding_id"
+    ],
+    "actions": []
+  },
+  {
+    "class": "AlertOneAlert",
+    "name": null,
+    "inherit": "alertone.alert",
+    "file": "models/alertone_extension.py",
+    "fields": [
+      "fleetone_bridge_binding_id",
+      "fleetone_bridge_episode_id",
+      "fleetone_bridge_vehicle_id"
+    ],
+    "actions": []
+  },
+  {
+    "class": "BindingRunner",
+    "name": null,
+    "inherit": "fleetone.alertone.binding",
+    "file": "models/runner.py",
+    "fields": [],
+    "actions": []
+  },
+  {
+    "class": "ReminderCatalogue",
+    "name": "fleetone.alertone.catalogue",
+    "inherit": null,
+    "file": "models/catalogue.py",
+    "fields": [
+      "name",
+      "code",
+      "category",
+      "source_model",
+      "priority",
+      "profile",
+      "owner_role",
+      "trigger_note",
+      "resolution_note",
+      "approved_fields",
+      "spec_json",
+      "adapter_kind",
+      "requires_selector",
+      "source_gap",
+      "binding_ids",
+      "binding_count"
+    ],
+    "actions": [
+      "action_prepare_binding",
+      "action_view_bindings"
+    ]
+  },
+  {
+    "class": "BindingWorkflow",
+    "name": null,
+    "inherit": "fleetone.alertone.binding",
+    "file": "models/binding_actions.py",
+    "fields": [],
+    "actions": [
+      "action_validate",
+      "action_pause",
+      "action_activate",
+      "action_preview",
+      "action_run_now",
+      "action_view_alerts",
+      "action_view_runs",
+      "action_open_alert_rule"
+    ]
+  },
+  {
+    "class": "ImmutableEvidence",
+    "name": "fleetone.alertone.evidence.mixin",
+    "inherit": null,
+    "file": "models/audit.py",
+    "fields": [],
+    "actions": []
+  },
+  {
+    "class": "EvaluationRun",
+    "name": "fleetone.alertone.run",
+    "inherit": [
+      "fleetone.alertone.evidence.mixin"
+    ],
+    "file": "models/audit.py",
+    "fields": [
+      "name",
+      "binding_id",
+      "company_id",
+      "started_at",
+      "finished_at",
+      "mode",
+      "state",
+      "evaluated_count",
+      "candidate_count",
+      "alerted_count",
+      "resolved_count",
+      "error_count",
+      "evaluator_id",
+      "message",
+      "line_ids"
+    ],
+    "actions": [
+      "action_open_binding"
+    ]
+  },
+  {
+    "class": "EvaluationLine",
+    "name": "fleetone.alertone.run.line",
+    "inherit": [
+      "fleetone.alertone.evidence.mixin"
+    ],
+    "file": "models/audit.py",
+    "fields": [
+      "run_id",
+      "company_id",
+      "source_model",
+      "source_res_id",
+      "result",
+      "level",
+      "detail",
+      "alert_id"
+    ],
+    "actions": [
+      "action_open_source"
+    ]
+  },
+  {
+    "class": "ConditionEpisode",
+    "name": "fleetone.alertone.episode",
+    "inherit": [
+      "fleetone.alertone.evidence.mixin"
+    ],
+    "file": "models/audit.py",
+    "fields": [
+      "binding_id",
+      "company_id",
+      "source_model",
+      "source_res_id",
+      "source_reference",
+      "vehicle_id",
+      "generation",
+      "revision",
+      "cycle_key",
+      "level",
+      "state",
+      "first_seen_at",
+      "last_seen_at",
+      "resolved_at",
+      "current_alert_id",
+      "alert_ids"
+    ],
+    "actions": [
+      "action_open_source",
+      "action_open_alert"
+    ]
+  },
+  {
+    "class": "BindingEpisodeEngine",
+    "name": null,
+    "inherit": "fleetone.alertone.binding",
+    "file": "models/episode_engine.py",
+    "fields": [],
+    "actions": []
+  },
+  {
+    "class": "Vehicle",
+    "name": null,
+    "inherit": "fleet.vehicle",
+    "file": "models/source_links.py",
+    "fields": [
+      "fleetone_alertone_count"
+    ],
+    "actions": [
+      "action_fleetone_alertone_reminders"
+    ]
+  },
+  {
+    "class": "Trip",
+    "name": null,
+    "inherit": "fleetone.trip",
+    "file": "models/source_links.py",
+    "fields": [
+      "fleetone_alertone_count"
+    ],
+    "actions": [
+      "action_fleetone_alertone_reminders"
+    ]
+  },
+  {
+    "class": "BindingSourceContract",
+    "name": null,
+    "inherit": "fleetone.alertone.binding",
+    "file": "models/binding_contract.py",
+    "fields": [],
+    "actions": []
+  }
+]

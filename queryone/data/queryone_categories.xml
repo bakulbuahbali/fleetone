@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="category_reporting" model="queryone.query.category">
+        <field name="name">Reporting</field><field name="code">REPORTING</field><field name="sequence">10</field>
+    </record>
+    <record id="category_demo_data" model="queryone.query.category">
+        <field name="name">Demo Data</field><field name="code">DEMO</field><field name="sequence">20</field>
+    </record>
+    <record id="category_diagnostics" model="queryone.query.category">
+        <field name="name">Diagnostics</field><field name="code">DIAGNOSTICS</field><field name="sequence">30</field>
+    </record>
+    <record id="category_data_repair" model="queryone.query.category">
+        <field name="name">Data Repair</field><field name="code">REPAIR</field><field name="sequence">40</field>
+    </record>
+    <record id="category_migration" model="queryone.query.category">
+        <field name="name">Migration</field><field name="code">MIGRATION</field><field name="sequence">50</field>
+    </record>
+    <record id="category_maintenance" model="queryone.query.category">
+        <field name="name">Maintenance</field><field name="code">MAINTENANCE</field><field name="sequence">60</field>
+    </record>
+    <record id="category_integration" model="queryone.query.category">
+        <field name="name">Integration</field><field name="code">INTEGRATION</field><field name="sequence">70</field>
+    </record>
+</odoo>

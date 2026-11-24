@@ -1,3 +1,7 @@
+
+
+
+
 # FleetOne Trip — Runtime Acceptance
 
 The package is source/static validated only. On the user's Odoo 19 Windows
@@ -16,3 +20,7 @@ with that owner role. Verify Trip Event immutability and company boundaries.
 Then run one upgrade/idempotency cycle. On failure, repair only the earliest
 proven Trip-owned root-cause family and rerun the same gate. Do not patch a
 predecessor or Odoo core without direct evidence.
+
+
+
+

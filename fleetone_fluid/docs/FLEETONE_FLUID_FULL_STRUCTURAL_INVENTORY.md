@@ -1,4 +1,3 @@
-
 # FleetOne Fluid — Full Structural Inventory
 
 ## Persistent models owned by #14
@@ -43,4 +42,5 @@
 - deterministic source/static validator and evidence documentation.
 
 Machine-derived final counts are written by `scripts/validate_manifest.py` and `docs/SOURCE_STATIC_VALIDATION.txt` after final packaging checks.
+
 

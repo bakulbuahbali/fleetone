@@ -13,4 +13,3 @@
 | `fleetone.insurance.claim.event` | Yes | Yes read-only | Yes read-only | — | Open Policy / Claim only |
 | Renewal / Claim / Endorse wizards | — | — | modal | — | explicit Confirm/Cancel |
 | Unit, Partner, Tracker, Document, Repair, Contract, Purchase | inherited | inherited | inherited | predecessor-owned | contextual Insurance smart/body navigation only |
-

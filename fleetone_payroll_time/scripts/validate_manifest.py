@@ -6,7 +6,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION="19.0.2.0.0"
+VERSION="19.0.2.3.0"
 ORDER=[
 "fleetone_base","fleetone_security","fleetone_vendor","fleetone_cost","fleetone_vehicle","fleetone_component","fleetone_driver","fleetone_license_cert","fleetone_license","fleetone_documents","fleetone_tracker","fleetone_meter","fleetone_inventory","fleetone_fluid","fleetone_fuel","fleetone_transfer","fleetone_supplies","fleetone_purchase","fleetone_tire","fleetone_pm","fleetone_tickler","fleetone_repair","fleetone_workshop","fleetone_maintenance_history","fleetone_recall","fleetone_assignment","fleetone_trip","fleetone_payroll_time","fleetone_violation","fleetone_tool_inventory","fleetone_tool","fleetone_contract","fleetone_insurance","fleetone_compliance","fleetone_alerts","fleetone_reporting","fleetone_dashboard","fleetone_integration","fleetone_mobile","fleetone_ai_predictive"]
 LATER=set(ORDER[28:])
@@ -220,3 +220,4 @@ print(f'TEST_METHOD_COUNT: {test_methods}')
 print('TRACKER_PAYROLL_BRIDGE_PRESERVED: YES')
 print('HISTORICAL_PAYROLL_ACL_ID_PRESERVED: YES')
 print('SOURCE_READY_FOR_ODOO_RUNTIME_TEST: YES')
+

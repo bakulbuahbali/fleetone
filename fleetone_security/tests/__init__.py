@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 from . import test_role_assignment
 from . import test_access_review

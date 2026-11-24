@@ -1,0 +1,44 @@
+
+
+
+
+{
+  "addon": "fleetone_vehicle",
+  "version": "19.0.2.1.1",
+  "source": "fleetone(20261006-220226).md",
+  "proven_defects": [
+    "leading blank row before ACL CSV canonical header",
+    "XML declaration prefix/BOM/leading whitespace"
+  ],
+  "files_extracted": 44,
+  "xml_prefixes_normalized": 11,
+  "csv_prefixes_normalized": 1,
+  "normalized_xml_files": [
+    "data/fleetone_vehicle_condition_data.xml",
+    "data/fleetone_vehicle_native_defaults.xml",
+    "data/fleetone_vehicle_sequence.xml",
+    "security/fleetone_vehicle_rules.xml",
+    "views/fleet_vehicle_views.xml",
+    "views/menu.xml",
+    "views/res_partner_views.xml",
+    "views/vehicle_condition_views.xml",
+    "views/vehicle_model_efficiency_views.xml",
+    "views/vehicle_picture_views.xml",
+    "wizards/change_unit_id_wizard_views.xml"
+  ],
+  "normalized_csv_files": [
+    "security/ir.model.access.csv"
+  ],
+  "acl_schema_reconstructed": false,
+  "python_files_checked": 15,
+  "xml_files_checked": 11,
+  "csv_files_checked": 1,
+  "unique_xml_ids_seen": 34,
+  "cross_file_xml_id_reuse": {},
+  "source_static_validation": "PASS",
+  "windows_odoo_upgrade": "NOT_YET_CLAIMED"
+}
+
+
+
+

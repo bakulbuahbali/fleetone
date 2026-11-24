@@ -3,7 +3,7 @@
     "name": "FleetOne Maintenance History",
     "summary": "Enterprise maintenance-history read model over Repair and Workshop evidence.",
     "description": "file:README.md",
-    "version": "19.0.2.0.3",
+    "version": "19.0.2.3.0",
     "category": "Fleet/Maintenance",
     "author": "FleetOne Team",
     "license": "LGPL-3",

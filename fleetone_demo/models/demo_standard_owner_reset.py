@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Literal-model reset helpers for standard/E1 Quick roots."""
 from odoo import api, models, _
@@ -101,29 +99,149 @@ class FleetOneDemoStandardOwnerReset(models.AbstractModel):
         if key == "standard_parent_cascade_verify":
             return {"deferred": True}
         if key == "standard_purchase_cancel_then_unlink":
-            if rec.state not in ("draft", "cancel"):
-                raise ValidationError(_("Quick purchase root must remain Draft/Cancelled before reset."))
-            if rec.state != "cancel":
-                if not hasattr(rec, "button_cancel"):
-                    raise ValidationError(_("Purchase Order owner button_cancel() is required for safe Demo reset."))
-                rec.button_cancel()
-                rec.invalidate_recordset(["state"])
-                if rec.state != "cancel":
-                    raise ValidationError(_("Purchase Order did not reach Cancelled state before Demo unlink."))
+            return self._execute_purchase_aggregate(row, rec)
         rec.unlink()
         row.with_context(_fleetone_demo_reset_internal=True).write({"registry_state":"reset_deleted","reset_result":"deleted","reset_note":"Exact registered target deleted through fixed adapter."})
         return True
 
     @api.model
-    def finalize_deferred_cascades(self, dataset):
-        rows = self.env["fleetone.demo.record"].search([
-            ("dataset_id","=",dataset.id),("registry_state","=","active"),
-            ("model_key","=","standard.purchase.order.line")])
-        for row in rows:
-            adapter = self.env["fleetone.demo.reset.adapter.registry"].get_fixed_adapter(row.model_key)
-            if self.record_exists(row, adapter):
-                raise ValidationError(_("Purchase line expected cascade deletion but still exists."))
-            row.with_context(_fleetone_demo_reset_internal=True).write({"registry_state":"cascade_deleted","reset_result":"cascade_deleted","reset_note":"Deleted by parent Purchase Order cascade."})
+    def _execute_purchase_aggregate(self, root_row, purchase):
+        """Reset the exact Purchase aggregate through one owner-bounded contract.
+
+        Windows runtime proved that assuming database cascade for the registered
+        ``purchase.order.line`` is not a safe contract in the installed FleetOne
+        stack.  Treat Purchase Order + its registered lines as one bounded
+        business aggregate: cancel the exact owner first, prove every registered
+        child still belongs to that owner, unlink only those exact child records,
+        then unlink the exact parent and prove both sides are absent.
+
+        This deliberately does not search by name/date/vendor and never touches
+        an unregistered Purchase line.
+        """
+        if purchase.state not in ("draft", "cancel"):
+            raise ValidationError(_("Quick purchase root must remain Draft/Cancelled before reset."))
+        if purchase.state != "cancel":
+            if not hasattr(purchase, "button_cancel"):
+                raise ValidationError(_("Purchase Order owner button_cancel() is required for safe Demo reset."))
+            purchase.button_cancel()
+            purchase.invalidate_recordset(["state"])
+            if purchase.state != "cancel":
+                raise ValidationError(_("Purchase Order did not reach Cancelled state before Demo unlink."))
+
+        # Registry parent_logical_key is provenance evidence, not destructive
+        # authority.  Resolve the aggregate from database truth: every active
+        # registered Purchase line for this Dataset is inspected, and only the
+        # exact lines whose current order_id is this exact registered parent are
+        # admitted to this aggregate.  This closes legacy/projection rows whose
+        # parent_logical_key differs while preserving exact-record ownership.
+        candidate_rows = self.env["fleetone.demo.record"].search([
+            ("dataset_id", "=", root_row.dataset_id.id),
+            ("registry_state", "=", "active"),
+            ("model_key", "=", "standard.purchase.order.line"),
+        ], order="id")
+        candidate_lines = self.env["purchase.order.line"].browse(candidate_rows.mapped("record_id")).exists()
+        line_by_id = {line.id: line for line in candidate_lines}
+        child_rows = candidate_rows.filtered(
+            lambda r: r.record_id in line_by_id and line_by_id[r.record_id].order_id.id == purchase.id
+        )
+        if not child_rows:
+            raise ValidationError(_("Purchase aggregate has no exact registered line ownership evidence for this parent."))
+
+        children = self.env["purchase.order.line"].browse(child_rows.mapped("record_id")).exists()
+        found_ids = set(children.ids)
+        missing_rows = child_rows.filtered(lambda r: r.record_id not in found_ids)
+        if missing_rows:
+            raise ValidationError(_("Purchase aggregate child disappeared before owner-bounded reset verification."))
+        foreign = children.filtered(lambda line: line.order_id.id != purchase.id)
+        if foreign:
+            raise ValidationError(_("Purchase aggregate child ownership drift detected."))
+
+        children.check_access("unlink")
+        children.unlink()
+        self.env["purchase.order.line"].flush_model()
+        self.env["purchase.order.line"].invalidate_model()
+        if self.env["purchase.order.line"].browse(child_rows.mapped("record_id")).exists():
+            raise ValidationError(_("Purchase aggregate line deletion did not complete."))
+
+        child_rows.with_context(_fleetone_demo_reset_internal=True).write({
+            "registry_state": "cascade_deleted",
+            "reset_result": "aggregate_deleted",
+            "reset_note": "Exact registered Purchase child deleted inside cancelled owner aggregate reset.",
+        })
+
+        purchase.unlink()
+        self.env["purchase.order"].flush_model()
+        self.env["purchase.order"].invalidate_model()
+        if self.env["purchase.order"].browse(root_row.record_id).exists():
+            raise ValidationError(_("Purchase aggregate parent deletion did not complete."))
+        root_row.with_context(_fleetone_demo_reset_internal=True).write({
+            "registry_state": "reset_deleted",
+            "reset_result": "aggregate_deleted",
+            "reset_note": "Cancelled Purchase aggregate deleted through exact owner-bounded reset.",
+        })
         return True
 
+    @api.model
+    def _fresh_record_exists_after_parent_cascade(self, row, adapter):
+        """Verify deferred Purchase child deletion from database truth.
 
+        Reset Preview and owner execution can prefetch ``purchase.order.line``.
+        After ``purchase.order.unlink()`` the child is removed by PostgreSQL FK
+        cascade, below the child ORM unlink path.  An ORM ``browse().exists()``
+        probe is therefore not authoritative enough for this destructive gate on
+        all Odoo/psycopg cache paths.  Flush/invalidate the fixed literal model,
+        then query the fixed Purchase line table by the exact registered id.
+
+        This is verification only: it never deletes the child directly and never
+        weakens the parent-owned CASCADE_RESETTABLE contract.
+        """
+        if adapter.get("model_name") != "purchase.order.line":
+            raise ValidationError(_("Unsupported deferred cascade verification model: %s") % adapter.get("model_name"))
+        Model = self.env["purchase.order.line"]
+        Model.flush_model()
+        Model.invalidate_model()
+        self.env.cr.execute(
+            'SELECT 1 FROM "purchase_order_line" WHERE id = %s LIMIT 1',
+            (int(row.record_id),),
+        )
+        return bool(self.env.cr.fetchone())
+
+    @api.model
+    def finalize_deferred_cascades(self, dataset):
+        """Close exact registered Purchase side effects without parent-registry coupling.
+
+        Reset authority is the exact active Demo registry row itself.  Parent
+        provenance remains validation evidence, but is no longer a second
+        destructive gate.  If Odoo/DB already removed the line, mark the row
+        terminal.  If the exact registered line remains, delete only that exact
+        Demo-owned line.  No name/date/vendor search and no foreign row is ever
+        admitted.
+        """
+        rows = self.env["fleetone.demo.record"].search([
+            ("dataset_id", "=", dataset.id),
+            ("registry_state", "=", "active"),
+            ("model_key", "=", "standard.purchase.order.line"),
+            ("ownership_type", "=", "side_effect_owned"),
+        ], order="id")
+        for row in rows:
+            line = self.env["purchase.order.line"].browse(row.record_id).exists()
+            if line:
+                line.check_access("unlink")
+                line.unlink()
+                self.env["purchase.order.line"].flush_model()
+                self.env["purchase.order.line"].invalidate_model()
+                if self.env["purchase.order.line"].browse(row.record_id).exists():
+                    raise ValidationError(_(
+                        "Exact registered Purchase demo line could not be deleted during reset."
+                    ))
+                result = "exact_side_effect_deleted"
+                note = "Exact registered Purchase side effect deleted; parent registry projection is not destructive authority."
+            else:
+                result = "cascade_deleted"
+                note = "Exact registered Purchase side effect already disappeared with its owner aggregate."
+            row.with_context(_fleetone_demo_reset_internal=True).write({
+                "registry_state": "cascade_deleted",
+                "reset_result": result,
+                "reset_note": note,
+            })
+        return True

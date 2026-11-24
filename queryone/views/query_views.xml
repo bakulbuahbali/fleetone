@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_queryone_query_list" model="ir.ui.view">
+        <field name="name">queryone.query.list</field>
+        <field name="model">queryone.query</field>
+        <field name="arch" type="xml">
+            <list string="QueryOne Definitions" default_order="sequence,name"
+                  decoration-success="state == 'approved'"
+                  decoration-warning="state == 'validated'"
+                  decoration-muted="state == 'disabled'"
+                  decoration-danger="risk_level == 'critical'">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category_id" optional="show"/>
+                <field name="execution_mode"/>
+                <field name="operation_type"/>
+                <field name="risk_level" widget="badge"/>
+                <field name="state" widget="badge"/>
+                <field name="owner_id" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="last_executed_at" optional="show"/>
+                <button name="action_preview" type="object" icon="fa-search" title="Preview" invisible="state != 'approved'" groups="queryone.group_queryone_user"/>
+                <button name="action_execute" type="object" icon="fa-play" title="Execute" invisible="state != 'approved'" groups="queryone.group_queryone_user"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_queryone_query_form" model="ir.ui.view">
+        <field name="name">queryone.query.form</field>
+        <field name="model">queryone.query</field>
+        <field name="arch" type="xml">
+            <form string="QueryOne Definition">
+                <header>
+                    <button name="action_validate" type="object" string="Validate" class="btn-primary" invisible="state not in ['draft','validated']" groups="queryone.group_queryone_manager"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'validated'" groups="queryone.group_queryone_manager"/>
+                    <button name="action_preview" type="object" string="Preview" invisible="state != 'approved'" groups="queryone.group_queryone_user"/>
+                    <button name="action_execute" type="object" string="Execute" class="btn-primary" invisible="state != 'approved'" groups="queryone.group_queryone_user"/>
+                    <button name="action_reopen_draft" type="object" string="Reopen Draft" invisible="state not in ['validated','approved','disabled']" groups="queryone.group_queryone_manager"/>
+                    <button name="action_disable" type="object" string="Disable" invisible="state == 'disabled'" groups="queryone.group_queryone_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,validated,approved,disabled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_executions" type="object" class="oe_stat_button" icon="fa-history">
+                            <field name="execution_count" widget="statinfo" string="Executions"/>
+                        </button>
+                        <button name="action_open_scenario_steps" type="object" class="oe_stat_button" icon="fa-sitemap">
+                            <field name="scenario_step_count" widget="statinfo" string="Scenario Steps"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Disabled" bg_color="text-bg-secondary" invisible="state != 'disabled'"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Active Fleet Vehicles"/></h1>
+                        <div class="text-muted"><field name="code" readonly="1" class="oe_inline"/> · Version <field name="version" readonly="1" class="oe_inline"/></div>
+                    </div>
+                    <group>
+                        <group string="Definition">
+                            <field name="category_id"/>
+                            <field name="tag_ids" widget="many2many_tags"/>
+                            <field name="execution_mode"/>
+                            <field name="operation_type"/>
+                            <field name="risk_level" readonly="1"/>
+                        </group>
+                        <group string="Ownership &amp; Scope">
+                            <field name="owner_id"/>
+                            <field name="visibility"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="is_demo_query"/>
+                            <field name="allow_production" groups="queryone.group_queryone_admin"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Definition" name="definition">
+                            <group invisible="execution_mode != 'sql'" string="SQL">
+                                <field name="sql_text" nolabel="1" placeholder="SELECT id, name FROM res_partner WHERE company_id = [parameter: company_id]"/>
+                            </group>
+                            <group invisible="execution_mode != 'orm'" string="Odoo ORM">
+                                <group><field name="orm_model"/><field name="domain_json"/></group>
+                                <group><field name="orm_values_json"/><field name="allow_sensitive_model" groups="queryone.group_queryone_admin"/></group>
+                            </group>
+                            <group invisible="execution_mode != 'handler'" string="Registered Handler">
+                                <field name="handler_code"/>
+                                <div class="text-muted">Handler implementation must be registered in Python by a trusted bridge addon; database-stored Python is never executed.</div>
+                            </group>
+                            <group string="Purpose"><field name="description" nolabel="1"/></group>
+                        </page>
+                        <page string="Parameters" name="parameters">
+                            <field name="parameter_ids" context="{'default_query_id': id}">
+                                <list editable="bottom" default_order="sequence">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="label"/>
+                                    <field name="data_type"/>
+                                    <field name="required"/>
+                                    <field name="default_value" optional="show"/>
+                                    <field name="model_name" optional="show"/>
+                                    <field name="sensitive" optional="show"/>
+                                    <field name="help" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Safety" name="safety">
+                            <group>
+                                <group>
+                                    <field name="require_confirmation"/>
+                                    <field name="max_rows"/>
+                                    <field name="timeout_ms"/>
+                                </group>
+                                <group groups="queryone.group_queryone_admin">
+                                    <field name="allow_full_table_write"/>
+                                    <field name="checksum" readonly="1"/>
+                                    <field name="last_execution_id" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Technical Notes" name="notes"><field name="note" nolabel="1"/></page>
+                        <page string="Execution History" name="history">
+                            <field name="execution_ids" readonly="1">
+                                <list create="false" edit="false" delete="false" default_order="started_at desc">
+                                    <field name="name"/>
+                                    <field name="started_at"/>
+                                    <field name="user_id"/>
+                                    <field name="operation_type"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="duration_ms"/>
+                                    <field name="affected_rows"/>
+                                    <button name="action_open_result" type="object" icon="fa-table" title="Open Result" invisible="not result_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_queryone_query_search" model="ir.ui.view">
+        <field name="name">queryone.query.search</field>
+        <field name="model">queryone.query</field>
+        <field name="arch" type="xml">
+            <search string="Search QueryOne Definitions">
+                <field name="name"/><field name="code"/><field name="category_id"/><field name="tag_ids"/><field name="owner_id"/>
+                <filter string="Approved" name="approved" domain="[('state','=','approved')]"/>
+                <filter string="Draft" name="draft" domain="[('state','=','draft')]"/>
+                <filter string="SQL" name="sql" domain="[('execution_mode','=','sql')]"/>
+                <filter string="ORM" name="orm" domain="[('execution_mode','=','orm')]"/>
+                <filter string="Handler" name="handler" domain="[('execution_mode','=','handler')]"/>
+                <filter string="Demo" name="demo" domain="[('is_demo_query','=',True)]"/>
+                <filter string="High Risk" name="high_risk" domain="[('risk_level','in',['high','critical'])]"/>
+                <filter string="My Definitions" name="mine" domain="[('owner_id','=',uid)]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active','=',False)]"/>
+                <group>
+                    <filter string="State" name="group_state" context="{'group_by':'state'}"/>
+                    <filter string="Mode" name="group_mode" context="{'group_by':'execution_mode'}"/>
+                    <filter string="Operation" name="group_operation" context="{'group_by':'operation_type'}"/>
+                    <filter string="Risk" name="group_risk" context="{'group_by':'risk_level'}"/>
+                    <filter string="Category" name="group_category" context="{'group_by':'category_id'}"/>
+                    <filter string="Owner" name="group_owner" context="{'group_by':'owner_id'}"/>
+                    <filter string="Company" name="group_company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_queryone_query" model="ir.actions.act_window">
+        <field name="name">Queries</field>
+        <field name="res_model">queryone.query</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_queryone_query_search"/>
+        <field name="context">{'search_default_approved': 0}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create a controlled QueryOne definition</p><p>Definitions must be validated and approved before execution.</p></field>
+    </record>
+</odoo>

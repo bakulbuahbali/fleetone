@@ -1,0 +1,17 @@
+FleetOne Demo 19.0.3.0.39 — Enterprise Reset/Rebuild source closure
+
+Source/static scope validated:
+- Reset Preview preserves exact RESET_UNSUPPORTED Enterprise master-spine targets only after fixed-adapter existence proof.
+- Resettable owned/side-effect payload still uses existing owner-safe adapters and remains fail-closed.
+- Retained immutable infrastructure is accepted only for exact ir.sequence targets in non-Quick profiles.
+- Clean-state verification excludes preserved non-destructive master anchors but rejects missing preserved targets, invalid retained evidence, active resettable payload, blocked rows, and reference drift.
+- Rebuild retained-safety gate accepts only exact retained ir.sequence evidence.
+- Confirmation action remains visible; backend authority, fresh fingerprint, exact typed phrase and blocked-count checks remain authoritative.
+- Rebuild calls dataset.action_generate(), whose active Model-by-Model override routes to action_generate_full() and the shared Journey Engine.
+
+Validation executed in this build environment:
+- scripts/validate_manifest.py: PASS
+- scripts/validate_model_by_model.py: PASS
+- scripts/validate_n7_reconciliation.py: PASS
+- negative_model_by_model_guardrail.py: attempted but timed out; no PASS claimed.
+- Windows Odoo runtime: NOT RUN / NOT CLAIMED.

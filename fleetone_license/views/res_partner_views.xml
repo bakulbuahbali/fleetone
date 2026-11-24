@@ -8,12 +8,12 @@
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_view_vehicle_licenses" type="object" class="oe_stat_button" icon="fa-truck"
                         groups="fleetone_license.group_vehicle_license_user"
-                        invisible="vehicle_license_count == 0">
+                        invisible="vehicle_license_count == 0" title="Vehicle">
                     <field name="vehicle_license_count" widget="statinfo" string="Vehicle Licenses"/>
                 </button>
                 <button name="action_view_permits" type="object" class="oe_stat_button" icon="fa-file-text-o"
                         groups="fleetone_license.group_vehicle_license_user"
-                        invisible="permit_count == 0">
+                        invisible="permit_count == 0" title="File text o">
                     <field name="permit_count" widget="statinfo" string="Permits"/>
                 </button>
             </xpath>

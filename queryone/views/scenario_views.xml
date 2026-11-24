@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_queryone_scenario_list" model="ir.ui.view">
+        <field name="name">queryone.scenario.list</field><field name="model">queryone.scenario</field>
+        <field name="arch" type="xml">
+            <list string="QueryOne Scenarios" decoration-success="state == 'active'" decoration-warning="state == 'validated'" decoration-muted="state == 'disabled'">
+                <field name="code"/><field name="name"/><field name="scenario_type"/><field name="state" widget="badge"/><field name="risk_level" widget="badge"/><field name="rerun_policy"/><field name="atomicity" optional="show"/><field name="company_id" groups="base.group_multi_company" optional="show"/><field name="run_count" optional="show"/>
+                <button name="action_run" type="object" icon="fa-play" title="Run Scenario" invisible="state != 'active'" groups="queryone.group_queryone_operator"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_queryone_scenario_form" model="ir.ui.view">
+        <field name="name">queryone.scenario.form</field><field name="model">queryone.scenario</field>
+        <field name="arch" type="xml">
+            <form string="QueryOne Scenario">
+                <header>
+                    <button name="action_validate" type="object" string="Validate" class="btn-primary" invisible="state not in ['draft','validated']" groups="queryone.group_queryone_manager"/>
+                    <button name="action_activate" type="object" string="Activate" class="btn-primary" invisible="state != 'validated'" groups="queryone.group_queryone_manager"/>
+                    <button name="action_run" type="object" string="Run Scenario" class="btn-primary" invisible="state != 'active'" groups="queryone.group_queryone_operator"/>
+                    <button name="action_reset_demo" type="object" string="Reset Demo Data" invisible="state == 'draft' or not allow_reset or active_demo_record_count == 0" groups="queryone.group_queryone_operator"/>
+                    <button name="action_reopen_draft" type="object" string="Reopen Draft" invisible="state not in ['validated','active','disabled']" groups="queryone.group_queryone_manager"/>
+                    <button name="action_disable" type="object" string="Disable" invisible="state == 'disabled'" groups="queryone.group_queryone_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,validated,active,disabled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_runs" type="object" class="oe_stat_button" icon="fa-history"><field name="run_count" widget="statinfo" string="Runs"/></button>
+                        <button name="action_open_demo_records" type="object" class="oe_stat_button" icon="fa-database"><field name="demo_record_count" widget="statinfo" string="Provenance"/></button>
+                    </div>
+                    <widget name="web_ribbon" title="Active" bg_color="text-bg-success" invisible="state != 'active'"/>
+                    <div class="oe_title"><label for="name"/><h1><field name="name"/></h1><div class="text-muted"><field name="code" readonly="1" class="oe_inline"/></div></div>
+                    <group>
+                        <group string="Scenario"><field name="scenario_type"/><field name="risk_level"/><field name="company_id" groups="base.group_multi_company"/></group>
+                        <group string="Run Policy"><field name="rerun_policy"/><field name="atomicity"/><field name="allow_reset"/><field name="active_demo_record_count" readonly="1"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Steps">
+                            <field name="step_ids" context="{'default_scenario_id': id}">
+                                <list editable="bottom" default_order="sequence">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="query_id"/>
+                                    <field name="query_state" widget="badge" optional="show"/>
+                                    <field name="query_risk_level" widget="badge" optional="show"/>
+                                    <field name="required"/>
+                                    <field name="stop_on_error"/>
+                                    <field name="condition_type" optional="show"/>
+                                    <field name="condition_parameter_name" optional="hide"/>
+                                    <field name="condition_value_text" optional="hide"/>
+                                    <field name="rollback_strategy" optional="show"/>
+                                    <button name="action_open_query" type="object" icon="fa-external-link" title="Open Query Definition"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Purpose"><field name="description" nolabel="1"/></page>
+                        <page string="Documentation"><field name="documentation" nolabel="1"/></page>
+                        <page string="Run History">
+                            <field name="run_ids" readonly="1"><list create="false" edit="false" delete="false"><field name="name"/><field name="started_at"/><field name="user_id"/><field name="state" widget="badge"/><field name="created_record_count"/><field name="duration_ms"/></list></field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_queryone_scenario_search" model="ir.ui.view">
+        <field name="name">queryone.scenario.search</field><field name="model">queryone.scenario</field>
+        <field name="arch" type="xml">
+            <search string="Search QueryOne Scenarios">
+                <field name="name"/><field name="code"/>
+                <filter string="Active" name="active_state" domain="[('state','=','active')]"/><filter string="Demo" name="demo" domain="[('scenario_type','=','demo')]"/><filter string="High Risk" name="high" domain="[('risk_level','=','high')]"/>
+                <group><filter string="State" name="group_state" context="{'group_by':'state'}"/><filter string="Type" name="group_type" context="{'group_by':'scenario_type'}"/><filter string="Company" name="group_company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/></group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_queryone_scenario_step_list" model="ir.ui.view">
+        <field name="name">queryone.scenario.step.list</field><field name="model">queryone.scenario.step</field>
+        <field name="arch" type="xml"><list string="Scenario Steps" default_order="scenario_id,sequence"><field name="scenario_id"/><field name="sequence"/><field name="name"/><field name="query_id"/><field name="required"/><field name="query_state" widget="badge"/><button name="action_open_query" type="object" icon="fa-external-link" title="Open Query"/></list></field>
+    </record>
+    <record id="view_queryone_scenario_step_search" model="ir.ui.view">
+        <field name="name">queryone.scenario.step.search</field><field name="model">queryone.scenario.step</field>
+        <field name="arch" type="xml"><search string="Search Scenario Steps"><field name="scenario_id"/><field name="name"/><field name="query_id"/><filter string="Required" name="required" domain="[('required','=',True)]"/><group><filter string="Scenario" name="group_scenario" context="{'group_by':'scenario_id'}"/><filter string="Query" name="group_query" context="{'group_by':'query_id'}"/></group></search></field>
+    </record>
+    <record id="action_queryone_scenario_step" model="ir.actions.act_window">
+        <field name="name">Scenario Steps</field><field name="res_model">queryone.scenario.step</field><field name="view_mode">list</field><field name="search_view_id" ref="view_queryone_scenario_step_search"/>
+    </record>
+
+    <record id="action_queryone_scenario" model="ir.actions.act_window">
+        <field name="name">Scenarios</field><field name="res_model">queryone.scenario</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_queryone_scenario_search"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Build a controlled QueryOne scenario</p><p>Use registered handlers for idempotent business demo generation.</p></field>
+    </record>
+</odoo>

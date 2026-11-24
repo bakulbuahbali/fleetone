@@ -21,3 +21,4 @@ class FleetoneTrackerUnit(models.Model):
             "current_earned_amount": self.current_earned_amount,
         }
 
+

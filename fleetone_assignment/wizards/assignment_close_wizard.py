@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Close / cancel Assignment with explicit handover reason."""
 

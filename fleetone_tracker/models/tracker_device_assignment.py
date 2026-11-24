@@ -110,12 +110,34 @@ class FleetOneVehicleTrackerAssignment(models.Model):
             raise UserError(_("Only a Tracker Manager may manage tracker-device assignments."))
         return True
 
+    def _lock_assignment_targets(self, device_ids=None, vehicle_ids=None):
+        for device_id in sorted(set(device_ids or self.mapped("device_id").ids)):
+            self.env.cr.execute("SELECT pg_advisory_xact_lock(hashtext(%s), %s)",
+                                ("fleetone.tracker.device", device_id))
+        for vehicle_id in sorted(set(vehicle_ids or self.mapped("vehicle_id").ids)):
+            self.env.cr.execute("SELECT pg_advisory_xact_lock(hashtext(%s), %s)",
+                                ("fleetone.tracker.assignment.unit", vehicle_id))
+        self.invalidate_recordset()
+        return True
+
     @api.model_create_multi
     def create(self, vals_list):
         self._check_tracker_manager()
+        self._lock_assignment_targets([v.get("device_id") for v in vals_list if v.get("device_id")],
+                                      [v.get("vehicle_id") for v in vals_list if v.get("vehicle_id")])
         for vals in vals_list:
+            if vals.get("date_end") or vals.get("active") is False:
+                raise UserError(_("Create an open assignment, then remove it through the controlled workflow."))
+            if vals.get("date_start") and fields.Date.to_date(vals["date_start"]) > fields.Date.context_today(self):
+                raise ValidationError(_("Installation date cannot be in the future."))
             device = self.env["fleetone.vehicle.tracker.device"].browse(vals.get("device_id"))
             vehicle = self.env["fleet.vehicle"].browse(vals.get("vehicle_id"))
+            device.check_access("read")
+            vehicle.check_access("read")
+            if not self.env.su and vehicle.company_id not in self.env.companies:
+                raise UserError(_("Tracker assignment Unit is outside your allowed companies."))
+            if not device.active or device.state == "retired":
+                raise ValidationError(_("Only an active, non-retired Tracker Device can be installed."))
             if device and vehicle and device.company_id != vehicle.company_id:
                 raise ValidationError(_("Tracker Device and Vehicle must use the same company."))
             if vehicle:
@@ -137,7 +159,10 @@ class FleetOneVehicleTrackerAssignment(models.Model):
         return records
 
     def write(self, vals):
+        self._check_tracker_manager()
         vals = dict(vals)
+        if "active" in vals and any(record.is_active_assignment for record in self):
+            raise UserError(_("Remove the open assignment before archiving it."))
         if self._WORKFLOW_FIELDS.intersection(vals) and not (
             self.env.su and self.env.context.get("fleetone_tracker_assignment_workflow")
         ):
@@ -155,6 +180,8 @@ class FleetOneVehicleTrackerAssignment(models.Model):
 
     def action_remove(self):
         self._check_tracker_manager()
+        self.check_access("write")
+        self._lock_assignment_targets()
         today = fields.Date.context_today(self)
         actor_id = self.env.user.id
         for record in self:

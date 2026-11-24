@@ -1,22 +1,21 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <odoo noupdate="1">
     <record id="fluid_type_engine_oil" model="fleetone.fluid.type">
         <field name="code">ENGINE_OIL</field><field name="name">Engine Oil</field><field name="category">engine_oil</field><field name="uom_id" ref="uom.product_uom_litre"/><field name="integration_mode">stock</field><field name="company_id" eval="False"/>
-    </record>
+    <field name="category_id" ref="fluid_category_lubricant"/></record>
     <record id="fluid_type_transmission" model="fleetone.fluid.type">
         <field name="code">TRANS_FLUID</field><field name="name">Transmission Fluid</field><field name="category">transmission</field><field name="uom_id" ref="uom.product_uom_litre"/><field name="integration_mode">stock</field><field name="company_id" eval="False"/>
-    </record>
+    <field name="category_id" ref="fluid_category_lubricant"/></record>
     <record id="fluid_type_coolant" model="fleetone.fluid.type">
         <field name="code">COOLANT</field><field name="name">Coolant</field><field name="category">coolant</field><field name="uom_id" ref="uom.product_uom_litre"/><field name="integration_mode">stock</field><field name="company_id" eval="False"/>
-    </record>
+    <field name="category_id" ref="fluid_category_coolant"/></record>
     <record id="fluid_type_hydraulic" model="fleetone.fluid.type">
         <field name="code">HYDRAULIC</field><field name="name">Hydraulic Fluid</field><field name="category">hydraulic</field><field name="uom_id" ref="uom.product_uom_litre"/><field name="integration_mode">stock</field><field name="company_id" eval="False"/>
-    </record>
+    <field name="category_id" ref="fluid_category_hydraulic"/></record>
     <record id="fluid_type_gear_oil" model="fleetone.fluid.type">
         <field name="code">GEAR_OIL</field><field name="name">Gear / Differential Oil</field><field name="category">gear_oil</field><field name="uom_id" ref="uom.product_uom_litre"/><field name="integration_mode">stock</field><field name="company_id" eval="False"/>
-    </record>
+    <field name="category_id" ref="fluid_category_lubricant"/></record>
     <record id="fluid_type_def" model="fleetone.fluid.type">
         <field name="code">DEF</field><field name="name">DEF / Urea</field><field name="category">def</field><field name="uom_id" ref="uom.product_uom_litre"/><field name="integration_mode">stock</field><field name="company_id" eval="False"/>
-    </record>
+    <field name="category_id" ref="fluid_category_def"/></record>
 </odoo>
-

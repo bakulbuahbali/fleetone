@@ -1,4 +1,3 @@
-
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_fleetone_vendor_user,fleetone.vendor user,model_fleetone_vendor,base.group_user,1,1,1,1
 access_fleetone_vendor_price_level_user,fleetone.vendor.price.level user,model_fleetone_vendor_price_level,base.group_user,1,1,1,1

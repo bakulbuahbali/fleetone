@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -106,4 +105,7 @@ class TestFleetOneComponentLifecycle(ComponentCase):
         ).create({"fleetone_unit_id": "CMP-018", "company_id": other_company.id})
         with self.assertRaises(ValidationError):
             registry._action_install_component(vehicle)
+
+
+
 

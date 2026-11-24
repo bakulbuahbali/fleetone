@@ -217,3 +217,4 @@ def normalize_severity(value):
         return "warning"
     return "info"
 
+

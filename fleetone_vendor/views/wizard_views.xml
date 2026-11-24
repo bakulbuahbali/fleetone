@@ -12,6 +12,7 @@
                     <group>
                         <group string="Search">
                             <field name="company_id" options="{'no_create': True}"/>
+                            <field name="search_scope"/>
                             <field name="zip_query" placeholder="Enter all or part of ZIP/postal code"/>
                             <field name="limit"/>
                         </group>
@@ -24,7 +25,7 @@
                     </group>
 
                     <button name="action_search" type="object" string="Find Vendors"
-                            class="btn-primary" icon="fa-search"/>
+                            class="btn-primary" icon="fa-search" title="Find Vendors"/>
 
                     <separator string="Matching Vendors"/>
                     <field name="result_line_ids" nolabel="1" readonly="1">
@@ -36,8 +37,13 @@
                             <field name="phone"/>
                             <field name="compliance_status"/>
                             <field name="rating_avg"/>
+                            <field name="maintenance_count"/>
+                            <field name="last_service_date"/>
+                            <field name="unit_summary" optional="show"/>
+                            <button name="action_open_history" type="object" string="Service History"/>
+                            <button name="action_open_repairs" type="object" string="Repair Orders"/>
                             <button name="action_open_vendor" type="object" string="Open"
-                                    class="btn-link" icon="fa-external-link"/>
+                                    class="btn-link" icon="fa-external-link" title="Open"/>
                         </list>
                     </field>
                 </sheet>

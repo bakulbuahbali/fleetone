@@ -157,7 +157,7 @@ class FleetOneHighwayTaxCode(models.Model):
     )
     monthly_rate_count = fields.Integer(
         compute="_compute_monthly_rate_count",
-        string="Monthly Rates",
+        string="Monthly Rate Count",
     )
 
     @api.depends("monthly_rate_ids")

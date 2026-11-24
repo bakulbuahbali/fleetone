@@ -1,5 +1,3 @@
-
-
 # FleetOne Client Demo Storyboard
 
 1. Demo Dataset Control Center
@@ -26,5 +24,3 @@
 
 Full is the primary 21-step presentation profile. Quick is a developer/reset smoke
 profile and does not pretend to cover the 21-step storyboard.
-
-

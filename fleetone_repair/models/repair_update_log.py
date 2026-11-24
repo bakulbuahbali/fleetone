@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError
@@ -33,6 +35,8 @@ class FleetOneRepairUpdateLog(models.Model):
 
     @api.model
     def _create_from_order(self, order, event_type, message):
+        if not order.company_id.fleetone_ro_update_logging:
+            return self.browse()
         return self.with_context(_fleetone_repair_evidence_token=_REPAIR_EVIDENCE_TOKEN).create({
             "repair_order_id": order.id,
             "company_id": order.company_id.id,
@@ -56,4 +60,5 @@ class FleetOneRepairUpdateLog(models.Model):
         self.ensure_one()
         require_repair_viewer(self.env)
         return {"type": "ir.actions.act_window", "res_model": "fleetone.repair.order", "res_id": self.repair_order_id.id, "view_mode": "form"}
+
 

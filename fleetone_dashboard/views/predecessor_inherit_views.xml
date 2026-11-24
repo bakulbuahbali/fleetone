@@ -3,6 +3,7 @@
   <record id="view_fleetone_tracker_unit_form_inherit_dashboard" model="ir.ui.view">
     <field name="name">fleetone.tracker.unit.form.inherit.dashboard</field><field name="model">fleetone.tracker.unit</field>
     <field name="inherit_id" ref="fleetone_tracker.view_fleetone_tracker_unit_form"/><field name="priority" eval="370"/>
-    <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_fleetone_dashboard" type="object" class="oe_stat_button" icon="fa-gauge-high" groups="fleetone_dashboard.group_fleetone_dashboard_viewer"><div class="o_stat_info"><span class="o_stat_text">Fleet Dashboard</span></div></button></xpath></field>
+    <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_fleetone_dashboard" type="object" class="oe_stat_button" icon="fa-tachometer" groups="fleetone_dashboard.group_fleetone_dashboard_viewer" title="Meters"><div class="o_stat_info"><span class="o_stat_text">Fleet Dashboard</span></div></button></xpath></field>
   </record>
 </odoo>
+

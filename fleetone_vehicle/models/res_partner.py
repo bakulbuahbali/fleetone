@@ -1,4 +1,7 @@
 
+
+
+
 # -*- coding: utf-8 -*-
 """Reverse Unit navigation from Odoo partners.
 
@@ -54,4 +57,8 @@ class ResPartner(models.Model):
         action["name"] = _("FleetOne Units - %s") % self.display_name
         action["domain"] = self._fleetone_related_vehicle_domain()
         return action
+
+
+
+
 

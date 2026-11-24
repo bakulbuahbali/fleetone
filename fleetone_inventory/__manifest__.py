@@ -3,7 +3,7 @@
     "name": "FleetOne Inventory",
     "summary": "Enterprise spare-parts inventory control for FleetOne on Odoo 19 Community.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.2.0",
     "category": "Inventory/Inventory",
     "author": "FleetOne",
     "license": "LGPL-3",
@@ -40,6 +40,7 @@
         "views/fleet_vehicle_inventory_views.xml",
         "views/res_config_settings_views.xml",
         "report/inventory_reports.xml",
+        "views/location_mapping_views.xml",
         "views/inventory_menu.xml",
     ],
 }

@@ -55,14 +55,14 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_current_units" type="object" class="oe_stat_button" icon="fa-truck">
+                        <button name="action_open_current_units" type="object" class="oe_stat_button" icon="fa-truck" title="Vehicle">
                             <field name="tracker_unit_count" widget="statinfo" string="Current Units"/>
                         </button>
-                        <button name="action_open_history" type="object" class="oe_stat_button" icon="fa-history">
+                        <button name="action_open_history" type="object" class="oe_stat_button" icon="fa-history" title="History">
                             <field name="history_count" widget="statinfo" string="History"/>
                         </button>
                         <button name="action_open_partner" type="object" class="oe_stat_button" icon="fa-address-card"
-                                invisible="not partner_id">
+                                invisible="not partner_id" title="Address card">
                             <div class="o_stat_info"><span class="o_stat_text">Partner</span></div>
                         </button>
                     </div>

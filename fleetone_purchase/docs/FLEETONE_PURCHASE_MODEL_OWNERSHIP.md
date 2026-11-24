@@ -19,4 +19,3 @@
 | `stock.quant` | REUSE_NOT_MUTATE | Odoo physical quantity authority; Purchase never directly mutates it. |
 | Later Repair/PM/Tire/Tool/Fluid purchase context | DEFER_WITH_CONTRACT | Later owners #19+ may extend standard PO lines/links; Purchase does not hard-depend on them. |
 | Parallel `fleetone.purchase.order` | REJECT | Would duplicate Odoo Purchase and create synchronization/security defects. |
-

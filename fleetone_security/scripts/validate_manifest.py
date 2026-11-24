@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 """Static source validator for FleetOne Security.
 
@@ -125,7 +124,7 @@ def main():
         fail("Manifest is not a dictionary.")
     if manifest.get("name") != "FleetOne Security":
         fail("Unexpected manifest name.")
-    if manifest.get("version") != "19.0.2.0.0":
+    if manifest.get("version") != "19.0.2.1.0":
         fail("Unexpected manifest version.")
     if manifest.get("installable") is not True:
         fail("Addon must be installable.")
@@ -170,7 +169,7 @@ def main():
 
     missing_fields = {}
     for identity, expected in baseline["model_fields"].items():
-        missing = sorted(set(expected) - fields_by_model.get(identity, set()))
+        missing = sorted(set(expected) - fields_by_model.get(identity.split("|")[0], set()))
         if missing:
             missing_fields[identity] = missing
     if missing_fields:
@@ -178,7 +177,7 @@ def main():
 
     missing_methods = {}
     for identity, expected in baseline["model_methods"].items():
-        missing = sorted(set(expected) - methods_by_model.get(identity, set()))
+        missing = sorted(set(expected) - methods_by_model.get(identity.split("|")[0], set()))
         if missing:
             missing_methods[identity] = missing
     if missing_methods:

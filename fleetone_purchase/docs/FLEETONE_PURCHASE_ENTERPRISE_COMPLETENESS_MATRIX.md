@@ -34,4 +34,3 @@
 | Production readiness | PENDING | requires runtime/environment evidence | NOT CLAIMED |
 
 Canonical source phase status: **SOURCE_READY_FOR_WINDOWS_INSTALL_TEST**. This does not mean runtime PASS, FINAL/FROZEN, or production-ready.
-

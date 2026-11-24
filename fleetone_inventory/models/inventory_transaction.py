@@ -7,7 +7,7 @@ owner API instead of writing historical rows directly.
 """
 
 from odoo import api, fields, models, _
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, ValidationError
 
 from .common import _LEDGER_CREATE_TOKEN
 
@@ -65,6 +65,20 @@ class FleetOneInventoryTransaction(models.Model):
         "UNIQUE(source_model, source_res_id, part_id, stock_move_id)",
         "The same source/part/stock-move evidence can only be recorded once.",
     )
+
+    @api.constrains("company_id", "part_id", "vehicle_id", "vendor_id", "stock_move_id", "picking_id", "location_from_id", "location_to_id")
+    def _check_evidence_company(self):
+        for record in self:
+            if record.part_id.company_id != record.company_id:
+                raise ValidationError(_("Inventory ledger Part must belong to the ledger company."))
+            for linked in (record.vehicle_id, record.vendor_id, record.stock_move_id,
+                           record.picking_id, record.location_from_id, record.location_to_id):
+                if linked and linked.company_id and linked.company_id != record.company_id:
+                    raise ValidationError(_("Inventory ledger evidence must belong to the same company."))
+            if record.stock_move_id and record.stock_move_id.product_id != record.product_id:
+                raise ValidationError(_("Inventory ledger Stock Move must match its Part product."))
+            if record.source_res_id <= 0:
+                raise ValidationError(_("Inventory ledger requires a positive source record identity."))
 
     @api.depends("quantity", "unit_cost")
     def _compute_transaction_value(self):

@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 """Mutation tests proving that critical Contract guardrail classes fail closed."""
 

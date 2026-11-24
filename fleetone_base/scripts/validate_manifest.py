@@ -179,7 +179,7 @@ def validate_manifest() -> dict:
         return {}
     if manifest.get("name") != "FleetOne Base":
         fail(f"Unexpected manifest name: {manifest.get('name')!r}")
-    if manifest.get("version") != "19.0.2.0.0":
+    if manifest.get("version") != "19.0.2.1.2":
         fail(f"Unexpected version: {manifest.get('version')!r}")
     if not manifest.get("installable") or not manifest.get("application"):
         fail("FleetOne Base must be installable and application=True.")

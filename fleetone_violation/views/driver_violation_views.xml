@@ -49,16 +49,16 @@
                 <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                 <widget name="web_ribbon" title="FINE OVERDUE" bg_color="text-bg-warning" invisible="not is_fine_overdue"/>
                 <div class="oe_button_box" name="button_box">
-                    <button name="action_view_details" type="object" class="oe_stat_button" icon="fa-list"><field name="detail_count" widget="statinfo" string="Details"/></button>
-                    <button name="action_view_appeals" type="object" class="oe_stat_button" icon="fa-balance-scale"><field name="appeal_count" widget="statinfo" string="Appeals"/></button>
-                    <button name="action_view_settlements" type="object" class="oe_stat_button" icon="fa-money"><field name="settlement_count" widget="statinfo" string="Settlements"/></button>
-                    <button name="action_view_points" type="object" class="oe_stat_button" icon="fa-tachometer"><field name="point_entry_count" widget="statinfo" string="Point Entries"/></button>
-                    <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-history"><field name="event_count" widget="statinfo" string="Audit Events"/></button>
-                    <button name="action_open_driver" type="object" class="oe_stat_button" icon="fa-user"><div class="o_stat_info"><span class="o_stat_text">Driver</span></div></button>
-                    <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-car" invisible="not vehicle_id"><div class="o_stat_info"><span class="o_stat_text">Unit</span></div></button>
-                    <button name="action_open_trip" type="object" class="oe_stat_button" icon="fa-road" invisible="not trip_id"><div class="o_stat_info"><span class="o_stat_text">Trip</span></div></button>
-                    <button name="action_open_assignment" type="object" class="oe_stat_button" icon="fa-link" invisible="not assignment_id"><div class="o_stat_info"><span class="o_stat_text">Assignment</span></div></button>
-                    <button name="action_open_tracker" type="object" class="oe_stat_button" icon="fa-map-marker" invisible="not tracker_unit_id"><div class="o_stat_info"><span class="o_stat_text">Tracker</span></div></button>
+                    <button name="action_view_details" type="object" class="oe_stat_button" icon="fa-list" title="List"><field name="detail_count" widget="statinfo" string="Details"/></button>
+                    <button name="action_view_appeals" type="object" class="oe_stat_button" icon="fa-balance-scale" title="Balance scale"><field name="appeal_count" widget="statinfo" string="Appeals"/></button>
+                    <button name="action_view_settlements" type="object" class="oe_stat_button" icon="fa-money" title="Money"><field name="settlement_count" widget="statinfo" string="Settlements"/></button>
+                    <button name="action_view_points" type="object" class="oe_stat_button" icon="fa-tachometer" title="Tachometer"><field name="point_entry_count" widget="statinfo" string="Point Entries"/></button>
+                    <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-history" title="History"><field name="event_count" widget="statinfo" string="Audit Events"/></button>
+                    <button name="action_open_driver" type="object" class="oe_stat_button" icon="fa-user" title="Employee"><div class="o_stat_info"><span class="o_stat_text">Driver</span></div></button>
+                    <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-car" invisible="not vehicle_id" title="Car"><div class="o_stat_info"><span class="o_stat_text">Unit</span></div></button>
+                    <button name="action_open_trip" type="object" class="oe_stat_button" icon="fa-road" invisible="not trip_id" title="Road"><div class="o_stat_info"><span class="o_stat_text">Trip</span></div></button>
+                    <button name="action_open_assignment" type="object" class="oe_stat_button" icon="fa-link" invisible="not assignment_id" title="Link"><div class="o_stat_info"><span class="o_stat_text">Assignment</span></div></button>
+                    <button name="action_open_tracker" type="object" class="oe_stat_button" icon="fa-map-marker" invisible="not tracker_unit_id" title="Location"><div class="o_stat_info"><span class="o_stat_text">Tracker</span></div></button>
                 </div>
                 <div class="oe_title"><label for="name"/><h1><field name="name"/></h1><field name="citation_number" placeholder="Citation / ticket number"/></div>
                 <group>

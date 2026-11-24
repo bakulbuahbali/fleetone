@@ -101,3 +101,4 @@ class TestPayrollPeriod(PayrollTimeCase):
         self.assertTrue(self.period.closed_at)
         with self.assertRaises(AccessError):
             self.period.write({"note": "late edit"})
+

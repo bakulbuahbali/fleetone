@@ -52,4 +52,3 @@ def require_insurance_manager(env):
     if not env.user.has_group("fleetone_insurance.group_fleetone_insurance_manager"):
         raise AccessError(_("You need the Insurance Manager role to perform this operation."))
     return True
-

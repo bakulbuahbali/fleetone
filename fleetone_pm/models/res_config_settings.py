@@ -22,4 +22,3 @@ class ResConfigSettings(models.TransientModel):
         config_parameter="fleetone_pm.auto_sync_group_change",
         default=True,
     )
-

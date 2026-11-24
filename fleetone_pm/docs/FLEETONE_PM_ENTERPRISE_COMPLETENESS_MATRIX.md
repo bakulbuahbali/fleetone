@@ -31,4 +31,3 @@
 Canonical repaired source status: **SOURCE_READY_FOR_WINDOWS_INSTALL_RETRY: YES**. The first user activation failed on the PM Group Schedule relational-domain/view-validation family and `19.0.2.0.1` repaired it. The second activation progressed farther and failed on `default_period="this_month"` in PM History; `19.0.2.0.2` repaired it. The third activation progressed farther again and failed because Meter Replacement inheritance selected a group by its translatable `string`; `19.0.2.0.3` replaces that with a stable technical-field anchor and audits all inherited PM views. This is not a runtime PASS, production, frozen, or move-ready claim.
 
 Runtime evidence 2026-08-20: `USER_WINDOWS_INSTALL_ATTEMPT_1: FAIL`; `USER_WINDOWS_INSTALL_ATTEMPT_2: FAIL`; `USER_WINDOWS_INSTALL_ATTEMPT_3: FAIL`; `REPAIR_CYCLE_3_SOURCE_STATUS: READY_FOR_FINAL_RETRY`; `CODEX_RETRY_BUDGET: EXHAUSTED_AFTER_CYCLE_3`; `WINDOWS_ODOO_INSTALL_VALIDATED: NO`.
-

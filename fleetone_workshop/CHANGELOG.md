@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.0.2.0.3 — 2026-10-12 — Runtime Cleanliness R1
+
+Odoo 19 normalized search operators; canonical compute dependency; release validation metadata; release version; view accessibility/xpath.
+
+Consolidated source correction. Database, browser UI and business UAT acceptance remain pending on the target Windows instance. See the suite README_UPGRADE_ID.md and VALIDATION_REPORT_ID.md.
+
+
 ## 19.0.2.0.2 — Runtime Repair Cycle 2
 
 - Fixed Odoo 19 Windows view validation failure in `views/workshop_order_views.xml`.
@@ -34,4 +41,3 @@
 - Corrected technician skill validation and multi-unit Bay capacity semantics.
 - Preserved the historical Workshop ACL XML ID on the real Workshop Order model with hardened permissions.
 - Added explicit Workshop feature-preservation matrix.
-

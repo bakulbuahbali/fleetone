@@ -25,11 +25,12 @@
     <field name="priority" eval="360"/>
     <field name="arch" type="xml">
       <xpath expr="//div[@name='button_box']" position="inside">
-        <button name="action_open_fleetone_reporting_runs" type="object" class="oe_stat_button" icon="fa-bar-chart" groups="fleetone_reporting.group_fleetone_reporting_viewer" invisible="fleetone_reporting_run_count == 0">
+        <button name="action_open_fleetone_reporting_runs" type="object" class="oe_stat_button" icon="fa-bar-chart" groups="fleetone_reporting.group_fleetone_reporting_viewer" invisible="fleetone_reporting_run_count == 0" title="Bar chart">
           <field name="fleetone_reporting_run_count" widget="statinfo" string="Reports"/>
         </button>
       </xpath>
     </field>
   </record>
 </odoo>
+
 

@@ -14,6 +14,4 @@ access_tickler_close_wizard,Tickler Close wizard,model_fleetone_tickler_close_wi
 access_tickler_pretrip_wizard,Tickler Pretrip wizard,model_fleetone_tickler_pretrip_wizard,fleetone_tickler.group_fleetone_tickler_user,1,1,1,1
 access_tickler_repair_package_wizard,Tickler Repair Package wizard,model_fleetone_tickler_repair_package_wizard,fleetone_tickler.group_fleetone_tickler_user,1,1,1,1
 access_tickler_repair_package_line,Tickler Repair Package line,model_fleetone_tickler_repair_package_wizard_line,fleetone_tickler.group_fleetone_tickler_user,1,1,1,1
-
-
-
+access_di_review,Inspection Review,model_fleetone_inspection_finding_review,group_fleetone_tickler_manager,1,1,1,1

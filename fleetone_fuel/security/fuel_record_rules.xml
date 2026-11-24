@@ -9,4 +9,3 @@
     <record id="rule_fleetone_fuel_import_line_company" model="ir.rule"><field name="name">FleetOne Fuel Import Line - Allowed Companies</field><field name="model_id" ref="model_fleetone_fuel_import_line"/><field name="domain_force">[('company_id', 'in', company_ids)]</field><field name="groups" eval="[(4, ref('fleetone_fuel.group_fleetone_fuel_viewer'))]"/></record>
     <record id="rule_fleetone_fuel_recovery_company" model="ir.rule"><field name="name">FleetOne Fuel Recovery - Allowed Companies</field><field name="model_id" ref="model_fleetone_fuel_recovery_run"/><field name="domain_force">[('company_id', 'in', company_ids)]</field><field name="groups" eval="[(4, ref('fleetone_fuel.group_fleetone_fuel_viewer'))]"/></record>
 </odoo>
-

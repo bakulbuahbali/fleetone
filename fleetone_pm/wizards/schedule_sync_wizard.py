@@ -69,4 +69,3 @@ class FleetOnePMScheduleSyncWizard(models.TransientModel):
             "tag": "display_notification",
             "params": {"title": _("PM Schedule Synchronization"), "message": self.result_message, "type": "success", "sticky": False},
         }
-

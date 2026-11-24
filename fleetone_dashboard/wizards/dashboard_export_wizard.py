@@ -27,3 +27,4 @@ class FleetoneDashboardExportWizard(models.TransientModel):
             return self.env.ref("fleetone_dashboard.action_report_dashboard_workspace").report_action(self.workspace_id,data={"period":self.period_key,"date_from":fields.Date.to_string(self.date_from) if self.date_from else False,"date_to":fields.Date.to_string(self.date_to) if self.date_to else False})
         attachment=self.workspace_id._csv_attachment(self.period_key,self.date_from,self.date_to)
         return {"type":"ir.actions.act_url","url":f"/web/content/{attachment.id}?download=true","target":"self"}
+

@@ -1,4 +1,6 @@
 
+
+
 # -*- coding: utf-8 -*-
 """FleetWise Update Tank adapted as controlled Odoo Stock receipt + WAC evidence."""
 
@@ -193,4 +195,3 @@ class FleetOneFuelTankReceipt(models.Model):
         self.ensure_one(); return {"type": "ir.actions.act_window", "res_model": "stock.picking", "res_id": self.picking_id.id, "view_mode": "form"} if self.picking_id else False
     def action_view_inventory_transactions(self):
         self.ensure_one(); return {"type": "ir.actions.act_window", "res_model": "fleetone.inventory.transaction", "view_mode": "list,form", "domain": [("source_model", "=", self._name), ("source_res_id", "=", self.id)]}
-

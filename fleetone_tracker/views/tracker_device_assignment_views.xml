@@ -60,10 +60,10 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_device" type="object" class="oe_stat_button" icon="fa-microchip">
+                        <button name="action_open_device" type="object" class="oe_stat_button" icon="fa-microchip" title="Microchip">
                             <div class="o_stat_info"><span class="o_stat_text">Device</span></div>
                         </button>
-                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck">
+                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck" title="Vehicle">
                             <div class="o_stat_info"><span class="o_stat_text">Vehicle</span></div>
                         </button>
                     </div>

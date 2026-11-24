@@ -19,19 +19,19 @@
       <field name="state" widget="statusbar" statusbar_visible="draft,submitted,survey,approved,paid,closed,rejected"/>
     </header><sheet>
       <div class="oe_button_box" name="button_box">
-        <button name="action_open_policy" type="object" class="oe_stat_button" icon="fa-shield"><div class="o_stat_info"><span class="o_stat_text">Policy</span></div></button>
-        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck"><div class="o_stat_info"><span class="o_stat_text">Unit</span></div></button>
-        <button name="action_open_repair" type="object" class="oe_stat_button" icon="fa-wrench" invisible="not repair_order_id"><div class="o_stat_info"><span class="o_stat_text">Repair Order</span></div></button>
-        <button name="action_view_costs" type="object" class="oe_stat_button" icon="fa-money"><field name="cost_count" widget="statinfo" string="Costs"/></button>
-        <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-paperclip"><field name="document_count" widget="statinfo" string="Documents"/></button>
-        <button name="action_view_purchases" type="object" class="oe_stat_button" icon="fa-shopping-cart"><field name="purchase_count" widget="statinfo" string="Purchases"/></button>
-        <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-history"><field name="event_count" widget="statinfo" string="Audit"/></button>
+        <button name="action_open_policy" type="object" class="oe_stat_button" icon="fa-shield" title="Shield"><div class="o_stat_info"><span class="o_stat_text">Policy</span></div></button>
+        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck" title="Vehicle"><div class="o_stat_info"><span class="o_stat_text">Unit</span></div></button>
+        <button name="action_open_repair" type="object" class="oe_stat_button" icon="fa-wrench" invisible="not repair_order_id" title="Repair"><div class="o_stat_info"><span class="o_stat_text">Repair Order</span></div></button>
+        <button name="action_view_costs" type="object" class="oe_stat_button" icon="fa-money" title="Money"><field name="cost_count" widget="statinfo" string="Costs"/></button>
+        <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-paperclip" title="Paperclip"><field name="document_count" widget="statinfo" string="Documents"/></button>
+        <button name="action_view_purchases" type="object" class="oe_stat_button" icon="fa-shopping-cart" title="Shopping cart"><field name="purchase_count" widget="statinfo" string="Purchases"/></button>
+        <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-history" title="History"><field name="event_count" widget="statinfo" string="Audit"/></button>
       </div>
       <widget name="web_ribbon" title="REJECTED" bg_color="text-bg-danger" invisible="state != 'rejected'"/>
       <widget name="web_ribbon" title="PAID" bg_color="text-bg-success" invisible="state != 'paid'"/>
       <div class="oe_title"><label for="claim_number"/><h1><field name="claim_number" readonly="1"/></h1><h2><field name="external_claim_number" placeholder="Insurer claim number..."/></h2></div>
       <group><group string="Policy / Unit"><field name="company_id"/><field name="policy_id" options="{'no_create': True}"/><field name="vehicle_id" options="{'no_create': True}"/><field name="driver_id"/><field name="contract_id" readonly="1"/></group><group string="Incident"><field name="incident_datetime"/><field name="claim_type"/><field name="severity"/><field name="incident_location_id"/><field name="incident_location_text"/></group></group>
-      <div class="alert alert-warning" invisible="state not in ('submitted','survey')"><strong>Adjuster:</strong> enter a clear Rejection Reason before pressing Reject, or complete approved cost amounts before Approve.</div>
+      <div class="alert alert-warning" invisible="state not in ('submitted','survey')" role="status"><strong>Adjuster:</strong> enter a clear Rejection Reason before pressing Reject, or complete approved cost amounts before Approve.</div>
       <group><group string="Operational Provenance"><field name="repair_order_id"/><field name="assignment_id"/><field name="trip_id"/><field name="tracker_unit_id" readonly="1"/></group><group string="Claim Management"><field name="responsible_user_id"/><field name="adjuster_user_id"/><field name="adjuster_partner_id"/><field name="police_report_number"/></group></group>
       <notebook>
         <page string="Narrative"><field name="description" placeholder="What happened, sequence of events, visible damage, immediate actions..."/><field name="third_party_details" placeholder="Third-party identities, vehicles, contacts, and observations..."/></page>
@@ -43,4 +43,3 @@
   </record>
   <record id="action_insurance_claim" model="ir.actions.act_window"><field name="name">Insurance Claims</field><field name="res_model">fleetone.insurance.claim</field><field name="view_mode">list,kanban,form,calendar,pivot,graph</field><field name="search_view_id" ref="view_insurance_claim_search"/></record>
 </odoo>
-

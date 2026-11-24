@@ -1,5 +1,3 @@
-
-
 FLEETONE_DEMO_MODEL_BY_MODEL_NEGATIVE_GUARDRAIL
 JOURNEY_STATE_LOSS: PASS — FAIL: Journey state machine drift
 LEGACY_CLASSIFICATION_LOSS: PASS — FAIL: Legacy classification vocabulary drift
@@ -20,5 +18,3 @@ POST_PASS_PROGRESS_PROPAGATION_LOSS: PASS — FAIL: PASS Journey must immediatel
 CREATED_METRIC_ORDERING_LOSS: PASS — FAIL: Created metric must be persisted before post-execution Journey validation
 NEGATIVE_FAILURE_CLASSES: 17
 MODEL_BY_MODEL_NEGATIVE_GUARDRAIL: PASS
-
-

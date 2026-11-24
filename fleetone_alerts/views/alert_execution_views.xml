@@ -43,7 +43,7 @@
       <form string="Alert Rule Execution" create="false" edit="false" delete="false">
         <sheet>
           <div class="oe_button_box" name="button_box">
-            <button name="action_open_rule" type="object" class="oe_stat_button" icon="fa-cogs">
+            <button name="action_open_rule" type="object" class="oe_stat_button" icon="fa-cogs" title="Cogs">
               <div class="o_stat_info">
                 <span class="o_stat_text">Rule</span>
               </div>
@@ -107,4 +107,3 @@
     <field name="search_view_id" ref="view_alert_execution_search" />
   </record>
 </odoo>
-

@@ -12,4 +12,3 @@
 | `fleetone.meter.replacement` extension | inherited | inherited | inherited | N/A | N/A | PM Schedules smart button + Check PM Continuity body action |
 | `res.config.settings` extension | N/A | N/A | inherited | N/A | N/A | Fuel/Other buffers + group-change auto-sync |
 | Sync / Complete / History Baseline / Service Package wizards | N/A | embedded where applicable | modal forms | N/A | N/A | bounded operations; completion/package One2many row navigation |
-

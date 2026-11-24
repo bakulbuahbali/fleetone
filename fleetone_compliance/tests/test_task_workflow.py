@@ -73,4 +73,3 @@ class TestComplianceTaskWorkflow(ComplianceCase):
 
     def test_16_task_events_action(self):
         self.assertEqual(self.task.action_open_events()['res_model'], 'fleetone.compliance.event')
-

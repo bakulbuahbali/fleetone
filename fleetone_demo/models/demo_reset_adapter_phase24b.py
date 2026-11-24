@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Fixed reset-adapter registry. No registry/user supplied model dispatch."""
 from odoo import api, models, _
@@ -90,5 +88,3 @@ class FleetOneDemoResetAdapterRegistry(models.AbstractModel):
     @api.model
     def meter_parent_cascade_verify(self, record):
         return not record.exists()
-
-

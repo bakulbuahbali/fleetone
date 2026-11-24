@@ -1,5 +1,3 @@
-
-
 # FleetOne Demo Capability Matrix
 
 | # | Addon | Demo consumption | Primary readiness/reset boundary |
@@ -44,5 +42,3 @@
 |38|fleetone_integration|Safe integration evidence|Real transport forbidden|
 |39|fleetone_mobile|Safe mobile evidence|Protected session/sync tokens not fabricated|
 |40|fleetone_ai_predictive|Feature/scoring/forecast owner|AI owner service only; private token import forbidden|
-
-

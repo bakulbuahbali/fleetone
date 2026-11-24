@@ -1,0 +1,18 @@
+test_approve_refresh_is_preserved (__main__.ParameterContractTests.test_approve_refresh_is_preserved) ... ok
+test_boolean_false_is_valid (__main__.ParameterContractTests.test_boolean_false_is_valid) ... ok
+test_confirmation_reference_is_force_saved (__main__.ParameterContractTests.test_confirmation_reference_is_force_saved) ... ok
+test_correct_identity_set_passes (__main__.ParameterContractTests.test_correct_identity_set_passes) ... ok
+test_duplicate_identity_set_rejected (__main__.ParameterContractTests.test_duplicate_identity_set_rejected) ... ok
+test_empty_query_accepts_empty_parameters (__main__.ParameterContractTests.test_empty_query_accepts_empty_parameters) ... ok
+test_foreign_identity_set_rejected (__main__.ParameterContractTests.test_foreign_identity_set_rejected) ... ok
+test_integer_value_keeps_type (__main__.ParameterContractTests.test_integer_value_keeps_type) ... ok
+test_json_is_validated (__main__.ParameterContractTests.test_json_is_validated) ... ok
+test_missing_identity_set_rejected (__main__.ParameterContractTests.test_missing_identity_set_rejected) ... ok
+test_required_string_stays_required_despite_client_flag (__main__.ParameterContractTests.test_required_string_stays_required_despite_client_flag) ... ok
+test_string_value_uses_canonical_definition (__main__.ParameterContractTests.test_string_value_uses_canonical_definition) ... ok
+test_x2many_parameter_reference_is_force_saved (__main__.ParameterContractTests.test_x2many_parameter_reference_is_force_saved) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.003s
+
+OK

@@ -24,4 +24,3 @@ addon folder.
 If runtime fails, fix only the earliest proven Compliance-owned root-cause family.
 Do not modify predecessor addons or Odoo core without direct evidence. Codex, if used,
 gets at most two bounded correction cycles for one failure family under Hard Gate 14.
-

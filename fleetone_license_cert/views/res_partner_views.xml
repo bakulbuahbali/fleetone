@@ -6,8 +6,8 @@
         <field name="inherit_id" ref="fleetone_driver.res_partner_view_form_inherit_fleetone_driver"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_view_driver_licenses" type="object" class="oe_stat_button" icon="fa-id-card" groups="fleetone_license_cert.group_license_cert_user" invisible="driver_license_count == 0"><field name="driver_license_count" widget="statinfo" string="Licenses"/></button>
-                <button name="action_view_driver_certifications" type="object" class="oe_stat_button" icon="fa-certificate" groups="fleetone_license_cert.group_license_cert_user" invisible="driver_certification_count == 0"><field name="driver_certification_count" widget="statinfo" string="Certifications"/></button>
+                <button name="action_view_driver_licenses" type="object" class="oe_stat_button" icon="fa-id-card" groups="fleetone_license_cert.group_license_cert_user" invisible="driver_license_count == 0" title="Id card"><field name="driver_license_count" widget="statinfo" string="Licenses"/></button>
+                <button name="action_view_driver_certifications" type="object" class="oe_stat_button" icon="fa-certificate" groups="fleetone_license_cert.group_license_cert_user" invisible="driver_certification_count == 0" title="Certificate"><field name="driver_certification_count" widget="statinfo" string="Certifications"/></button>
             </xpath>
             <xpath expr="//notebook" position="inside">
                 <page name="fleetone_license_cert_partner" string="License / Certification" groups="fleetone_license_cert.group_license_cert_officer">

@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError
@@ -527,32 +526,30 @@ class FleetOneVendor(models.Model):
     # Business helper
     # -------------------------------------------------------------------------
     @api.model
-    def find_vendors_by_zip(self, zip_code, limit=50):
+    def _zip_locator_domain(self, zip_code):
+        """One domain allows company/capability/history filters BEFORE limit."""
+        return [
+            ("active", "=", True),
+            "|", "|",
+            ("zip", "=ilike", zip_code + "%"),
+            ("zip_coverage_ids.zip", "=ilike", zip_code + "%"),
+            "&", "&",
+            ("coverage_zip_min", "!=", False),
+            ("coverage_zip_max", "!=", False),
+            "&",
+            ("coverage_zip_min", "<=", zip_code),
+            ("coverage_zip_max", ">=", zip_code),
+        ]
+
+    @api.model
+    def find_vendors_by_zip(self, zip_code, limit=50, domain=None):
         zip_code = (zip_code or "").strip()
         if not zip_code:
             return self.browse()
-
-        domain = [
-            ("active", "=", True),
-            "|",
-            ("zip", "=ilike", zip_code + "%"),
-            ("zip_coverage_ids.zip", "=ilike", zip_code + "%"),
-        ]
-        vendors = self.search(domain, limit=limit)
-
-        if len(vendors) < limit:
-            extra = self.search(
-                [
-                    ("active", "=", True),
-                    ("coverage_zip_min", "!=", False),
-                    ("coverage_zip_max", "!=", False),
-                    ("coverage_zip_min", "<=", zip_code),
-                    ("coverage_zip_max", ">=", zip_code),
-                ],
-                limit=max(0, limit - len(vendors)),
-            )
-            vendors |= extra
-        return vendors
+        if not isinstance(limit, int) or not 1 <= limit <= 500:
+            raise ValidationError(_("Result limit must be between 1 and 500."))
+        return self.search(self._zip_locator_domain(zip_code) + list(domain or []),
+                           limit=limit, order="code, id")
 
 
 

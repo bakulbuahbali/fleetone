@@ -1,9 +1,5 @@
-
-
 # FleetOne Demo Codex Boundary
 Codex is a bounded implementation worker only. Architecture, ownership, security,
 reset semantics, source truth, and acceptance gates are frozen by the FleetOne Demo
 Enterprise Development Guardrail. Nested Codex is forbidden. Runtime fixes are limited
 to two bounded cycles per proven defect family using the earliest exact traceback.
-
-

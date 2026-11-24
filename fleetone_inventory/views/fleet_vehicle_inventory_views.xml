@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="fleetone_vehicle.fleet_vehicle_view_form_inherit_fleetone_vehicle"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_view_fleetone_inventory_moves" type="object" class="oe_stat_button" icon="fa-cubes" groups="fleetone_inventory.group_fleetone_inventory_viewer">
+                <button name="action_view_fleetone_inventory_moves" type="object" class="oe_stat_button" icon="fa-cubes" groups="fleetone_inventory.group_fleetone_inventory_viewer" title="Cubes">
                     <field name="fleetone_inventory_move_count" widget="statinfo" string="Inventory Moves"/>
                 </button>
             </xpath>

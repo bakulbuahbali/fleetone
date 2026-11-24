@@ -40,3 +40,15 @@ excluded as user-declared backup.
 This source package is statically validated and contains prepared Odoo tests. Fresh
 install, upgrade, OWL rendering, client-action RPC, scheduler, PDF rendering, CSV download,
 security matrix and browser workflow must still be proven in the user's Odoo 19 CE runtime.
+
+
+
+## Digital Inspections 19.0.3.0.0
+
+This full addon is included in the seven-addon Digital Inspections batch. Read README_UPGRADE_ID.md, MANUAL_DIGITAL_INSPECTIONS_ID.md and UAT_DIGITAL_INSPECTIONS_ID.md in the package root. AlertOne integration is deferred. Runtime acceptance on the target Odoo 19 database is required.
+
+
+## Import recovery 19.0.3.0.1
+
+Removes a dangling Python import from models/__init__.py. Digital Inspection OWL assets and Reporting-owned analysis are retained. See README_PERBAIKAN_ID.md in this delivery package.
+

@@ -4,9 +4,8 @@
     <field name="name">fleetone.driver.form.inherit.workshop</field><field name="model">fleetone.driver</field>
     <field name="inherit_id" ref="fleetone_driver.view_fleetone_driver_form"/><field name="priority" eval="230"/>
     <field name="arch" type="xml">
-      <xpath expr="//div[@name='button_box']" position="inside"><button name="action_view_workshop_assignments" type="object" class="oe_stat_button" icon="fa-wrench" groups="fleetone_workshop.group_fleetone_workshop_viewer" invisible="not is_mechanic"><field name="workshop_assignment_count" widget="statinfo" string="Workshop"/></button></xpath>
+      <xpath expr="//div[@name='button_box']" position="inside"><button name="action_view_workshop_assignments" type="object" class="oe_stat_button" icon="fa-wrench" groups="fleetone_workshop.group_fleetone_workshop_viewer" invisible="not is_mechanic" title="Repair"><field name="workshop_assignment_count" widget="statinfo" string="Workshop"/></button></xpath>
       <xpath expr="//notebook" position="inside"><page string="Workshop" name="fleetone_workshop_skills" groups="fleetone_workshop.group_fleetone_workshop_viewer" invisible="not is_mechanic"><group><field name="workshop_skill_ids" widget="many2many_tags"/><field name="workshop_approved_hours" readonly="True"/></group><button name="action_view_workshop_assignments" type="object" string="View Workshop Assignments" class="btn btn-secondary"/></page></xpath>
     </field>
   </record>
 </odoo>
-

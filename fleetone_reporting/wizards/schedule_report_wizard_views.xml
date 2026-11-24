@@ -4,3 +4,4 @@
   <record id="action_reporting_schedule_wizard" model="ir.actions.act_window"><field name="name">Schedule Report</field><field name="res_model">fleetone.reporting.schedule.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>
 </odoo>
 
+

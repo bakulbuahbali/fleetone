@@ -12,7 +12,7 @@ class ResConfigSettings(models.TransientModel):
     )
     fleetone_document_default_reminder_days = fields.Integer(
         related="company_id.fleetone_document_default_reminder_days", readonly=False
-    )
+    , string='FleetOne Document Reminder Days')
     fleetone_document_warning_days = fields.Integer(
         related="company_id.fleetone_document_warning_days", readonly=False
     )
@@ -59,7 +59,7 @@ class ResConfigSettings(models.TransientModel):
     )
     fleetone_document_default_priority = fields.Selection(
         related="company_id.fleetone_document_default_priority", readonly=False
-    )
+    , string='FleetOne Document Default Priority')
     fleetone_document_default_confidentiality = fields.Selection(
         related="company_id.fleetone_document_default_confidentiality", readonly=False
     )
@@ -68,7 +68,7 @@ class ResConfigSettings(models.TransientModel):
     )
     fleetone_document_force_attachment = fields.Boolean(
         related="company_id.fleetone_document_force_attachment", readonly=False
-    )
+    , string='Require FleetOne Document Attachment')
     fleetone_document_force_responsible_user = fields.Boolean(
         related="company_id.fleetone_document_force_responsible_user", readonly=False
     )
@@ -78,10 +78,10 @@ class ResConfigSettings(models.TransientModel):
 
     fleetone_document_auto_archive_expired = fields.Boolean(
         related="company_id.fleetone_document_auto_archive_expired", readonly=False
-    )
+    , string='Auto Archive Expired FleetOne Documents')
     fleetone_document_auto_archive_cancelled = fields.Boolean(
         related="company_id.fleetone_document_auto_archive_cancelled", readonly=False
-    )
+    , string='Auto Archive Cancelled FleetOne Documents')
     fleetone_document_archive_only_if_attachment_exists = fields.Boolean(
         related="company_id.fleetone_document_archive_only_if_attachment_exists", readonly=False
     )

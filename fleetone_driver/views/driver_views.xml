@@ -1,13 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
     <record id="view_fleetone_driver_list" model="ir.ui.view">
         <field name="name">fleetone.driver.list</field>
         <field name="model">fleetone.driver</field>
         <field name="arch" type="xml">
-            <list string="FleetOne Drivers"
-                  decoration-success="state == 'active'"
-                  decoration-warning="state in ('on_leave', 'suspended')"
-                  decoration-muted="not active or state == 'terminated'">
+            <list string="FleetOne Drivers" decoration-success="state == 'active'" decoration-warning="state in ('on_leave', 'suspended')" decoration-muted="not active or state == 'terminated'">
                 <field name="code"/>
                 <field name="name"/>
                 <field name="state" widget="badge"/>
@@ -23,7 +20,7 @@
                 <field name="vehicle_count" optional="show"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
                 <field name="active" optional="hide"/>
-                <button name="action_open_vehicles" type="object" string="Units" icon="fa-truck"/>
+                <button name="action_open_vehicles" type="object" string="Units" icon="fa-truck" title="Units"/>
             </list>
         </field>
     </record>
@@ -42,37 +39,22 @@
                 <field name="home_location_id"/>
                 <field name="state"/>
                 <separator/>
-                <filter name="filter_operational" string="Operationally Eligible"
-                        domain="[('operational_eligible', '=', True)]"/>
-                <filter name="filter_drivers" string="Drivers"
-                        domain="[('is_driver', '=', True)]"/>
-                <filter name="filter_mechanics" string="Mechanics"
-                        domain="[('is_mechanic', '=', True)]"/>
-                <filter name="filter_active_state" string="Active Status"
-                        domain="[('state', '=', 'active')]"/>
-                <filter name="filter_on_leave" string="On Leave"
-                        domain="[('state', '=', 'on_leave')]"/>
-                <filter name="filter_suspended" string="Suspended"
-                        domain="[('state', '=', 'suspended')]"/>
-                <filter name="filter_terminated" string="Terminated"
-                        domain="[('state', '=', 'terminated')]"/>
-                <filter name="filter_archived" string="Archived"
-                        domain="[('active', '=', False)]"/>
+                <filter name="filter_operational" string="Operationally Eligible" domain="[('operational_eligible', '=', True)]"/>
+                <filter name="filter_drivers" string="Drivers" domain="[('is_driver', '=', True)]"/>
+                <filter name="filter_mechanics" string="Mechanics" domain="[('is_mechanic', '=', True)]"/>
+                <filter name="filter_active_state" string="Active Status" domain="[('state', '=', 'active')]"/>
+                <filter name="filter_on_leave" string="On Leave" domain="[('state', '=', 'on_leave')]"/>
+                <filter name="filter_suspended" string="Suspended" domain="[('state', '=', 'suspended')]"/>
+                <filter name="filter_terminated" string="Terminated" domain="[('state', '=', 'terminated')]"/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
                 <separator/>
-                <filter name="filter_my_employee" string="My Driver Profile"
-                        domain="[('employee_id.user_id', '=', uid)]"/>
+                <filter name="filter_my_employee" string="My Driver Profile" domain="[('employee_id.user_id', '=', uid)]"/>
                 <group>
-                    <filter name="group_state" string="Status"
-                            context="{'group_by': 'state'}"/>
-                    <filter name="group_type" string="Driver Type"
-                            context="{'group_by': 'driver_type'}"/>
-                    <filter name="group_department" string="Department"
-                            context="{'group_by': 'department_id'}"/>
-                    <filter name="group_location" string="Home Location"
-                            context="{'group_by': 'home_location_id'}"/>
-                    <filter name="group_company" string="Company"
-                            context="{'group_by': 'company_id'}"
-                            groups="base.group_multi_company"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_type" string="Driver Type" context="{'group_by': 'driver_type'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_location" string="Home Location" context="{'group_by': 'home_location_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
                 </group>
             </search>
         </field>
@@ -82,62 +64,39 @@
         <field name="name">fleetone.driver.form</field>
         <field name="model">fleetone.driver</field>
         <field name="arch" type="xml">
-            <form string="FleetOne Driver">
+            <form string="Personel Fleet — Driver &amp; Mekanik">
                 <header>
-                    <button name="action_activate" type="object" string="Activate"
-                            class="btn-primary"
-                            invisible="state != 'draft'"
-                            groups="fleetone_driver.group_driver_manager"/>
-                    <button name="action_open_leave_wizard" type="object" string="On Leave"
-                            invisible="state != 'active'"
-                            groups="fleetone_driver.group_driver_manager"/>
-                    <button name="action_open_suspend_wizard" type="object" string="Suspend"
-                            invisible="state not in ('active', 'on_leave')"
-                            groups="fleetone_driver.group_driver_manager"/>
-                    <button name="action_reinstate" type="object" string="Reinstate"
-                            class="btn-primary"
-                            invisible="state not in ('on_leave', 'suspended')"
-                            groups="fleetone_driver.group_driver_manager"/>
-                    <button name="action_open_terminate_wizard" type="object" string="Terminate"
-                            invisible="state not in ('draft', 'active', 'on_leave', 'suspended')"
-                            groups="fleetone_driver.group_driver_manager"/>
-                    <field name="state" widget="statusbar"
-                           statusbar_visible="draft,active,on_leave,suspended,terminated"/>
+                    <button name="action_activate" type="object" string="Activate" class="btn-primary" invisible="state != 'draft'" groups="fleetone_driver.group_driver_manager"/>
+                    <button name="action_open_leave_wizard" type="object" string="On Leave" invisible="state != 'active'" groups="fleetone_driver.group_driver_manager"/>
+                    <button name="action_open_suspend_wizard" type="object" string="Suspend" invisible="state not in ('active', 'on_leave')" groups="fleetone_driver.group_driver_manager"/>
+                    <button name="action_reinstate" type="object" string="Reinstate" class="btn-primary" invisible="state not in ('on_leave', 'suspended')" groups="fleetone_driver.group_driver_manager"/>
+                    <button name="action_open_terminate_wizard" type="object" string="Terminate" invisible="state not in ('draft', 'active', 'on_leave', 'suspended')" groups="fleetone_driver.group_driver_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,on_leave,suspended,terminated"/>
                 </header>
 
                 <sheet>
-                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
-                            invisible="active"/>
+                    <div class="alert alert-info" role="status">Profil ini dapat digunakan untuk Driver, Mekanik, atau keduanya. Peran Driver menentukan eligibility penugasan kendaraan; peran Mekanik dipakai pada Repair Order.</div><widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_vehicles" type="object"
-                                class="oe_stat_button" icon="fa-truck">
+                        <button name="action_open_vehicles" type="object" class="oe_stat_button" icon="fa-truck" title="Vehicle">
                             <field name="vehicle_count" widget="statinfo" string="Units"/>
                         </button>
-                        <button name="action_open_employee" type="object"
-                                class="oe_stat_button" icon="fa-id-badge"
-                                invisible="not employee_id">
+                        <button name="action_open_employee" type="object" class="oe_stat_button" icon="fa-id-badge" invisible="not employee_id" title="Id badge">
                             <div class="o_stat_info">
                                 <span class="o_stat_text">HR Employee</span>
                             </div>
                         </button>
-                        <button name="action_open_contact" type="object"
-                                class="oe_stat_button" icon="fa-address-card"
-                                invisible="not partner_id and not employee_id">
+                        <button name="action_open_contact" type="object" class="oe_stat_button" icon="fa-address-card" invisible="not partner_id and not employee_id" title="Address card">
                             <div class="o_stat_info">
                                 <span class="o_stat_text">Contact</span>
                             </div>
                         </button>
-                        <button name="action_open_notes" type="object"
-                                class="oe_stat_button" icon="fa-sticky-note">
+                        <button name="action_open_notes" type="object" class="oe_stat_button" icon="fa-sticky-note" title="Sticky note">
                             <field name="note_count" widget="statinfo" string="Notes"/>
                         </button>
-                        <button name="action_open_status_history" type="object"
-                                class="oe_stat_button" icon="fa-history">
+                        <button name="action_open_status_history" type="object" class="oe_stat_button" icon="fa-history" title="History">
                             <field name="status_history_count" widget="statinfo" string="History"/>
                         </button>
-                        <button name="action_view_audit_logs" type="object"
-                                class="oe_stat_button" icon="fa-shield"
-                                groups="fleetone_base.group_fleetone_audit_manager">
+                        <button name="action_view_audit_logs" type="object" class="oe_stat_button" icon="fa-shield" groups="fleetone_base.group_fleetone_audit_manager" title="Shield">
                             <field name="audit_log_count" widget="statinfo" string="Audit"/>
                         </button>
                     </div>
@@ -169,9 +128,7 @@
                     </group>
 
                     <div class="d-flex gap-2 my-2" groups="fleetone_driver.group_driver_manager">
-                        <button name="action_sync_profile_links" type="object"
-                                string="Synchronize HR / Contact Links"
-                                class="btn-secondary" icon="fa-refresh"/>
+                        <button name="action_sync_profile_links" type="object" string="Synchronize HR / Contact Links" class="btn-secondary" icon="fa-refresh" title="Synchronize HR / Contact Links"/>
                     </div>
 
                     <notebook>
@@ -224,8 +181,7 @@
                                     <field name="note_type"/>
                                     <field name="subject"/>
                                     <field name="author_id"/>
-                                    <button name="action_open_note" type="object"
-                                            string="Open" icon="fa-external-link"/>
+                                    <button name="action_open_note" type="object" string="Open" icon="fa-external-link" title="Open"/>
                                 </list>
                             </field>
                         </page>
@@ -239,14 +195,12 @@
                                     <field name="to_state"/>
                                     <field name="changed_by_id"/>
                                     <field name="reason"/>
-                                    <button name="action_open_history" type="object"
-                                            string="Open" icon="fa-external-link"/>
+                                    <button name="action_open_history" type="object" string="Open" icon="fa-external-link" title="Open"/>
                                 </list>
                             </field>
                         </page>
 
-                        <page name="audit_control" string="Audit"
-                              groups="fleetone_base.group_fleetone_audit_manager">
+                        <page name="audit_control" string="Audit" groups="fleetone_base.group_fleetone_audit_manager">
                             <group>
                                 <group>
                                     <field name="audit_source"/>

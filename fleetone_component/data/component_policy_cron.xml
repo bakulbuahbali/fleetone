@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="cron_component_lifetime_policy" model="ir.cron">
+    <field name="name">Component lifetime policy review</field>
+    <field name="model_id" ref="model_fleetone_component_policy"/>
+    <field name="state">code</field>
+    <field name="code">model.cron_component_due()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">days</field>
+    <field name="active" eval="False"/>
+  </record>
+</odoo>
+
+

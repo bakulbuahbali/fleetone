@@ -89,7 +89,7 @@ except Exception as exc:
 
 if manifest.get("name") != "FleetOne - Tracker":
     fail(f"Unexpected manifest name: {manifest.get('name')!r}")
-if manifest.get("version") != "19.0.2.0.0":
+if manifest.get("version") != "19.0.2.2.0":
     fail(f"Unexpected manifest version: {manifest.get('version')!r}")
 if manifest.get("license") != "LGPL-3":
     fail("Manifest license must be LGPL-3.")

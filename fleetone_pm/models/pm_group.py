@@ -140,4 +140,3 @@ class FleetOnePMGroup(models.Model):
             "target": "new",
             "context": {"default_pm_group_id": self.id, "default_scope": "group"},
         }
-

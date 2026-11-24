@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 from odoo import fields
 from odoo.exceptions import AccessError, ValidationError
@@ -100,3 +99,20 @@ class TestFleetOneVendorWorkflows(TransactionCase):
         wizard.action_search()
         self.assertIn(self.vendor, wizard.result_line_ids.mapped("vendor_id"))
 
+
+    def test_09_zip_filters_before_limit(self):
+        self.vendor.write({"is_outside_repair_vendor": True})
+        vendors = self.env["fleetone.vendor"].find_vendors_by_zip("401", limit=1, domain=[
+            ("id", "=", self.vendor.id), ("is_outside_repair_vendor", "=", True)])
+        self.assertEqual(vendors, self.vendor)
+
+    def test_10_locator_counts_only_confirmed_service_evidence(self):
+        self.vendor.write({"is_outside_repair_vendor": True})
+        History = self.env["fleetone.vendor.history"]
+        History.log_event(self.vendor, event_type="service", summary="Confirmed repair")
+        History.log_event(self.vendor, event_type="service", state="cancelled")
+        wizard = self.env["fleetone.vendor.lookup.wizard"].create({"zip_query": "401"})
+        wizard.action_search()
+        line = wizard.result_line_ids.filtered(lambda rec: rec.vendor_id == self.vendor)
+        self.assertEqual(line.maintenance_count, 1)
+        self.assertTrue(line.last_service_date)

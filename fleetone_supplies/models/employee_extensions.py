@@ -32,4 +32,3 @@ class FleetOneDriver(models.Model):
             "domain": [("recipient_id", "=", self.id)],
             "context": {"default_recipient_id": self.id, "default_company_id": self.company_id.id},
         }
-

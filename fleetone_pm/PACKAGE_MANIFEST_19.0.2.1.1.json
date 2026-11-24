@@ -1,0 +1,44 @@
+{
+  "addon": "fleetone_pm",
+  "version": "19.0.2.1.1",
+  "source": "fleetone(20261007-001104).md",
+  "proven_defect": "XML declaration prefix/BOM/leading whitespace",
+  "files_extracted": 60,
+  "xml_prefixes_normalized": [
+    "data/pm_cron.xml",
+    "data/pm_sequence.xml",
+    "report/pm_report_templates.xml",
+    "report/pm_reports.xml",
+    "security/pm_record_rules.xml",
+    "security/pm_security.xml",
+    "views/fleet_vehicle_views.xml",
+    "views/meter_replacement_views.xml",
+    "views/pm_completion_views.xml",
+    "views/pm_group_line_views.xml",
+    "views/pm_group_views.xml",
+    "views/pm_menus.xml",
+    "views/pm_repair_code_views.xml",
+    "views/pm_wizard_views.xml",
+    "views/res_config_settings_views.xml",
+    "views/tracker_unit_views.xml",
+    "views/unit_pm_schedule_views.xml"
+  ],
+  "csv_prefixes_normalized": [
+    "security/ir.model.access.csv"
+  ],
+  "acl_schema_rebuilt": false,
+  "python_files_checked": 25,
+  "xml_files_checked": 17,
+  "csv_files_checked": 1,
+  "fleetwise_pm_contract": {
+    "pm_group": "PRESERVED",
+    "pm_group_schedule": "PRESERVED",
+    "unit_pm_schedule": "PRESERVED",
+    "each_at": "PRESERVED",
+    "floating_regular": "PRESERVED",
+    "service_level": "PRESERVED",
+    "days_miles_hours_fuel_other": "PRESERVED"
+  },
+  "source_static_validation": "PASS",
+  "windows_odoo_upgrade": "NOT_YET_CLAIMED"
+}

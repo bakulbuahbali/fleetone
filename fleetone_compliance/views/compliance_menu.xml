@@ -18,4 +18,3 @@
   <menuitem id="menu_compliance_checklists" name="Checklist Library" parent="menu_compliance_configuration" action="action_compliance_checklist" sequence="30"/>
   <menuitem id="menu_compliance_import_template" name="Import Requirement Template" parent="menu_compliance_configuration" action="action_import_compliance_template_wizard" sequence="40"/>
 </odoo>
-

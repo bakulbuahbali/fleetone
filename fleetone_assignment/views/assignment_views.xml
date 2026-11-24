@@ -68,7 +68,7 @@
                 <field name="sla_deadline" optional="hide"/>
                 <field name="responsible_user_id" optional="show"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
-                <button name="action_print_assignment" type="object" string="Print" icon="fa-print"/>
+                <button name="action_print_assignment" type="object" string="Print" icon="fa-print" title="Print"/>
             </list>
         </field>
     </record>
@@ -99,10 +99,10 @@
                         </div>
                         <div class="fw-bold mt-1"><field name="title"/></div>
                         <div class="text-muted mt-2" t-if="record.partner_id.raw_value">
-                            <i class="fa fa-building-o me-1"/> <field name="partner_id"/>
+                            <i class="fa fa-building-o me-1" title="Company"/> <field name="partner_id"/>
                         </div>
                         <div class="text-muted" t-if="record.location_id.raw_value">
-                            <i class="fa fa-map-marker me-1"/> <field name="location_id"/>
+                            <i class="fa fa-map-marker me-1" title="Location"/> <field name="location_id"/>
                         </div>
                         <div class="mt-2">
                             <span class="badge text-bg-secondary"><field name="state"/></span>
@@ -168,7 +168,7 @@
                     <button name="action_open_reassign_wizard" type="object" string="Reassign"
                             icon="fa-random"
                             invisible="state not in ('active','on_hold')"
-                            groups="fleetone_assignment.group_fleetone_assignment_manager"/>
+                            groups="fleetone_assignment.group_fleetone_assignment_manager" title="Reassign"/>
                     <button name="action_open_close_wizard" type="object" string="Close / Handover"
                             invisible="state not in ('approved','active','on_hold')"
                             groups="fleetone_assignment.group_fleetone_assignment_manager"/>
@@ -182,23 +182,23 @@
                             invisible="not is_overdue or state in ('done','cancelled')"/>
 
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_lines" type="object" class="oe_stat_button" icon="fa-list">
+                        <button name="action_view_lines" type="object" class="oe_stat_button" icon="fa-list" title="List">
                             <field name="line_count" widget="statinfo" string="Lines"/>
                         </button>
-                        <button name="action_view_units" type="object" class="oe_stat_button" icon="fa-truck">
+                        <button name="action_view_units" type="object" class="oe_stat_button" icon="fa-truck" title="Vehicle">
                             <field name="unit_count" widget="statinfo" string="Units"/>
                         </button>
-                        <button name="action_view_drivers" type="object" class="oe_stat_button" icon="fa-users">
+                        <button name="action_view_drivers" type="object" class="oe_stat_button" icon="fa-users" title="Users">
                             <field name="driver_count" widget="statinfo" string="Drivers"/>
                         </button>
-                        <button name="action_view_driver_periods" type="object" class="oe_stat_button" icon="fa-exchange">
+                        <button name="action_view_driver_periods" type="object" class="oe_stat_button" icon="fa-exchange" title="Exchange">
                             <field name="driver_assignment_count" widget="statinfo" string="Driver Periods"/>
                         </button>
-                        <button name="action_view_history" type="object" class="oe_stat_button" icon="fa-history">
+                        <button name="action_view_history" type="object" class="oe_stat_button" icon="fa-history" title="History">
                             <field name="history_count" widget="statinfo" string="History"/>
                         </button>
                         <button name="action_open_partner" type="object" class="oe_stat_button" icon="fa-building-o"
-                                invisible="not partner_id">
+                                invisible="not partner_id" title="Company">
                             <div class="o_stat_info"><span class="o_stat_text">Partner</span></div>
                         </button>
                     </div>
@@ -234,16 +234,16 @@
                                 string="Quick Assign Unit / Driver"
                                 class="btn-primary" icon="fa-plus-circle"
                                 invisible="state in ('done','cancelled')"
-                                groups="fleetone_assignment.group_fleetone_assignment_user"/>
+                                groups="fleetone_assignment.group_fleetone_assignment_user" title="Quick Assign Unit / Driver"/>
                         <button name="action_preview_candidate_drivers" type="object"
                                 string="Preview Candidate Drivers"
                                 class="btn-secondary" icon="fa-users"
                                 invisible="not selection_rule_id"
-                                groups="fleetone_assignment.group_fleetone_assignment_viewer"/>
+                                groups="fleetone_assignment.group_fleetone_assignment_viewer" title="Preview Candidate Drivers"/>
                         <button name="action_print_assignment" type="object"
                                 string="Print Assignment / Handover"
                                 class="btn-secondary" icon="fa-print"
-                                groups="fleetone_assignment.group_fleetone_assignment_viewer"/>
+                                groups="fleetone_assignment.group_fleetone_assignment_viewer" title="Print Assignment / Handover"/>
                     </div>
 
                     <notebook>
@@ -265,13 +265,13 @@
                                     <field name="operational_rate" optional="hide"/>
                                     <field name="tracker_unit_id" column_invisible="True"/>
                                     <field name="tracker_current_location" optional="hide"/>
-                                    <button name="action_open_vehicle" type="object" string="Unit" icon="fa-truck"/>
-                                    <button name="action_open_driver" type="object" string="Driver" icon="fa-user"/>
+                                    <button name="action_open_vehicle" type="object" string="Unit" icon="fa-truck" title="Unit"/>
+                                    <button name="action_open_driver" type="object" string="Driver" icon="fa-user" title="Driver"/>
                                     <button name="action_open_tracker" type="object" string="Tracker" icon="fa-map-marker"
-                                            invisible="not tracker_unit_id"/>
+                                            invisible="not tracker_unit_id" title="Tracker"/>
                                     <button name="action_reassign" type="object" string="Reassign" icon="fa-random"
                                             invisible="state != 'active'"
-                                            groups="fleetone_assignment.group_fleetone_assignment_manager"/>
+                                            groups="fleetone_assignment.group_fleetone_assignment_manager" title="Reassign"/>
                                 </list>
                                 <form string="Assignment Line">
                                     <group>
@@ -358,7 +358,7 @@
                                     <field name="to_driver_id" optional="show"/>
                                     <field name="message"/>
                                     <button name="action_open_line" type="object" string="Line" icon="fa-external-link"
-                                            invisible="not line_id"/>
+                                            invisible="not line_id" title="Line"/>
                                 </list>
                             </field>
                         </page>
@@ -372,8 +372,8 @@
                                     <field name="driver_id"/>
                                     <field name="state" widget="badge"/>
                                     <field name="source" widget="badge"/>
-                                    <button name="action_open_vehicle" type="object" string="Unit" icon="fa-truck"/>
-                                    <button name="action_open_driver" type="object" string="Driver" icon="fa-user"/>
+                                    <button name="action_open_vehicle" type="object" string="Unit" icon="fa-truck" title="Unit"/>
+                                    <button name="action_open_driver" type="object" string="Driver" icon="fa-user" title="Driver"/>
                                 </list>
                             </field>
                         </page>

@@ -24,3 +24,4 @@ class FleetoneReportingKpiRefreshWizard(models.TransientModel):
         action["domain"] = [("id", "in", snapshots.ids)]
         return action
 
+

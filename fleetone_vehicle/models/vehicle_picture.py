@@ -1,4 +1,7 @@
 
+
+
+
 # -*- coding: utf-8 -*-
 """Vehicle picture gallery owned by FleetOne Vehicle."""
 
@@ -92,4 +95,8 @@ class FleetOneVehiclePicture(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+
+
+
+
 

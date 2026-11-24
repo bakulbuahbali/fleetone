@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """Bridges FleetWise-style vendor references to Odoo accounting masters.
 

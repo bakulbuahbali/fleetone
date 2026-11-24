@@ -1,12 +1,10 @@
-
-
 #!/usr/bin/env python3
 from __future__ import annotations
 from pathlib import Path
 import ast,csv,re,sys,xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION='19.0.3.0.33'
+VERSION='19.0.3.0.45'
 OFFICIAL=[
 'fleetone_base','fleetone_security','fleetone_vendor','fleetone_cost','fleetone_vehicle','fleetone_component','fleetone_driver','fleetone_license_cert','fleetone_license','fleetone_documents','fleetone_tracker','fleetone_meter','fleetone_inventory','fleetone_fluid','fleetone_fuel','fleetone_transfer','fleetone_supplies','fleetone_purchase','fleetone_tire','fleetone_pm','fleetone_tickler','fleetone_repair','fleetone_workshop','fleetone_maintenance_history','fleetone_recall','fleetone_assignment','fleetone_trip','fleetone_payroll_time','fleetone_violation','fleetone_tool_inventory','fleetone_tool','fleetone_contract','fleetone_insurance','fleetone_compliance','fleetone_alerts','fleetone_reporting','fleetone_dashboard','fleetone_integration','fleetone_mobile','fleetone_ai_predictive']
 REQUIRED_MODELS={'fleetone.demo.dataset','fleetone.demo.journey','fleetone.demo.record','fleetone.demo.generation.log','fleetone.demo.validation.line','fleetone.demo.foundation','fleetone.demo.foundation.record'}
@@ -229,7 +227,7 @@ def main():
  planned_emitters=set()
  for rel in ('models/demo_reset_preview_terminal_phase25.py','models/demo_standard_owner_reset.py','models/demo_quick_transaction_reset_phase25e4.py'):
   planned_emitters |= _collect_planned_action_emitters(trees[ROOT/rel])
- expected_planned={'reference_only','retain','blocked','missing_verify','cascade_verify','owner_reset_unlink','owner_cancel_then_unlink','exact_unlink','already_reset'}
+ expected_planned={'reference_only','retain','blocked','missing_verify','cascade_verify','owner_reset_unlink','owner_cancel_then_unlink','exact_unlink','already_reset','preserve_owned_master'}
  req(expected_planned <= planned_selection,f'Reset Preview planned_action Selection incomplete: {sorted(expected_planned-planned_selection)}')
  req(planned_emitters <= planned_selection,f'Reset Preview producer emits unregistered planned_action values: {sorted(planned_emitters-planned_selection)}')
  req('owner_cancel_then_unlink' in planned_emitters,'Purchase owner-cancel Preview semantic is not emitted')
@@ -447,16 +445,27 @@ def main():
  req('"adapter_key":"standard_purchase_cancel_then_unlink"' in reset_adapter_source,
      'Quick Purchase root must use cancel-then-unlink owner lifecycle adapter')
  req('if key == "standard_purchase_cancel_then_unlink":' in standard_reset_source and
-     'rec.button_cancel()' in standard_reset_source and
-     standard_reset_source.find('rec.button_cancel()') < standard_reset_source.find('rec.unlink()'),
-     'Quick Purchase reset must invoke owner button_cancel before exact unlink')
+     'return self._execute_purchase_aggregate(row, rec)' in standard_reset_source and
+     'purchase.button_cancel()' in standard_reset_source and
+     'children.unlink()' in standard_reset_source and
+     'purchase.unlink()' in standard_reset_source and
+     standard_reset_source.find('purchase.button_cancel()') < standard_reset_source.find('children.unlink()') < standard_reset_source.find('purchase.unlink()'),
+     'Quick Purchase bounded aggregate must cancel owner, delete exact registered children, then delete exact parent')
+ req('("model_key", "=", "standard.purchase.order.line")' in standard_reset_source and
+     'line_by_id[r.record_id].order_id.id == purchase.id' in standard_reset_source and
+     'line.order_id.id != purchase.id' in standard_reset_source and
+     'Purchase aggregate child ownership drift detected.' in standard_reset_source,
+     'Quick Purchase aggregate must resolve exact child-to-parent ownership from current relation truth before mutation')
+ req('Purchase aggregate line deletion did not complete.' in standard_reset_source and
+     'Purchase aggregate parent deletion did not complete.' in standard_reset_source,
+     'Quick Purchase aggregate must prove child and parent absence after reset')
  req('"purchase.order":("button_cancel",)' in compatibility_v19,
      'Source Compatibility must preflight Purchase Order button_cancel owner method')
  req('adapter.get("adapter_key") == "standard_purchase_cancel_then_unlink" and record.state != "cancel"' in standard_reset_source and
      'record.check_access("write")' in standard_reset_source,
      'Quick Purchase runtime readiness must preflight write authority before owner cancellation')
- req('                if rec.state != "cancel":\n                    raise ValidationError(_("Purchase Order did not reach Cancelled state before Demo unlink."))' in standard_reset_source,
-     'Quick Purchase reset must verify Cancelled state before unlink')
+ req('            if purchase.state != "cancel":\n                raise ValidationError(_("Purchase Order did not reach Cancelled state before Demo unlink."))' in standard_reset_source,
+     'Quick Purchase reset must verify Cancelled state before aggregate unlink')
  req('EXPECTED_ACTIVE_CREATED_TOTAL' in acceptance_source and
      'EXPECTED_ACTIVE_SIDE_EFFECT_TOTAL' in acceptance_source and
      'created_total:expected=' in acceptance_source and
@@ -785,6 +794,21 @@ def main():
      'self.env["fleetone.tickler.event"].search([' in phase_reset_v26 and
      ').check_access("unlink")' in phase_reset_v26,
      'Tickler owner explicit child ORM-unlink ACL preflight missing')
+ req('def finalize_deferred_cascades(self, dataset):' in standard_reset_v26 and
+     '("ownership_type", "=", "side_effect_owned")' in standard_reset_v26 and
+     'line.check_access("unlink")' in standard_reset_v26 and
+     'line.unlink()' in standard_reset_v26 and
+     'parent registry projection is not destructive authority' in standard_reset_v26,
+     'Purchase exact side-effect closure must not depend on parent-registry projection')
+ req('def finalize_deferred_cascades(self, dataset):' in phase_reset_v26 and
+     '("ownership_type", "=", "side_effect_owned")' in phase_reset_v26 and
+     'child.check_access("unlink")' in phase_reset_v26 and
+     'child.unlink()' in phase_reset_v26,
+     'Protected baseline side-effect closure must support exact fallback deletion after parent cascade fast-path')
+ req('terminal_still_present = terminal_deleted.filtered(' in reset_source_v19 and
+     'and not terminal_still_present' in reset_source_v19 and
+     '"terminal_still_present": len(terminal_still_present)' in reset_source_v19,
+     'Clean-state verification must prove terminal owned targets are actually absent before Rebuild')
  req('issues += quick_contract.protected_child_source_issues()' in compatibility_v19 and
      'fleetone_tickler.access_tickler_event_manager' in compatibility_v19 and
      '19.0.2.0.3' in compatibility_v19,
@@ -1087,6 +1111,26 @@ def main():
      'L7 positive/non-exception evidence hard gate missing')
  req('Run.search_count(domain)' not in producer_v317.split('def reporting_metrics(self, dataset, spec):',1)[1].split('def execute_reporting_gate',1)[0],
      'Generic any-run Reporting sufficiency heuristic reintroduced')
+ # v34 final acceptance must reconstruct current predecessor reality and avoid display-label heuristics.
+ req('engine._refresh_progress_chain(dataset, rows=predecessors)' in validation_v28 and
+     'predecessors.invalidate_recordset()' in validation_v28,
+     'Final Validation predecessor progress reconstruction contract missing')
+ req('expected_hero_keys = tuple("HERO-%s" % letter for letter in "ABCDEF")' in validation_v28 and
+     '("logical_demo_key", "in", list(expected_hero_keys))' in validation_v28 and
+     'row.model_name != "fleet.vehicle"' in validation_v28,
+     'Final Validation exact Hero A-F identity/target contract missing')
+ req('row.model_name == "res.company"' in validation_v28 and
+     'row.model_name == "res.partner"' in validation_v28 and
+     'row.model_name == "hr.employee"' in validation_v28 and
+     'safety.assert_safe_email(email)' in validation_v28 and
+     'display_label' not in validation_v28.split('def _check_safety(self, dataset, token):',1)[1].split('def _finalize',1)[0],
+     'Final Validation must validate reserved email on exact owner fields, not display labels')
+ req('"first_blocker": first_blocker.check_code if first_blocker else False' in validation_v28 and
+     '"blocking_detail": blocking_detail or False' in validation_v28,
+     'Final Validation exact blocker payload contract missing')
+ req('Reason: %s' in engine_v28 and 'last_message' in engine_v28.split('def execute_next_batch',1)[1].split('def generate_full',1)[0],
+     'Execute Next 10 must surface bounded Final/Journey blocker reason')
+
 
  print('FLEETONE_DEMO_SOURCE_STATIC_VALIDATION')
  print(f'VERSION: {VERSION}')
@@ -1211,5 +1255,3 @@ if __name__=='__main__':
  try:main()
  except Exception as e:
   print('FAIL:',e,file=sys.stderr);sys.exit(1)
-
-

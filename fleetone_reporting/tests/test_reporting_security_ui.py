@@ -85,3 +85,4 @@ class TestReportingSecurityUI(ReportingCase):
         snap = self.Snapshot.sudo().with_context(**internal_context()).create({"kpi_id": kpi.id, "company_id": self.company.id, "snapshot_date": self.today, "direction_snapshot": "neutral"})
         with self.assertRaises(AccessError): snap.sudo().with_context(**internal_context()).unlink()
 
+

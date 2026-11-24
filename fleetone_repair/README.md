@@ -1,3 +1,15 @@
+
+
+# Release Batch 04 — 19.0.2.3.0
+
+Inside/Outside, lokasi dan vendor tersedia per job. Vendor dapat memakai fixed invoice amount. Biaya part neto mengecualikan Returned/Cancelled, dengan freight, markup, taxability dan serial. Close mencatat actual timestamp/downtime, posting seluruh dimensi meter, serta PM idempotent. Reopen menyiapkan return Stock; reissue memakai line baru. Audit vendor draft dan toggle detail logging diaktifkan.
+
+Baca `../README_BATCH04_ID.md`, `../GAP_MATRIX_BATCH04_ID.md` dan `../UAT_BATCH04_ID.md` untuk perubahan lintas addon, migrasi dan langkah upgrade. Static validation terbaru ada di `BATCH04_STATIC_VALIDATION.txt`. Tes runtime baru bertag `fleetone_batch04`; belum dieksekusi di lingkungan penyusun paket.
+
+Dokumentasi sumber sebelumnya di bawah dipertahankan sebagai riwayat. Bila berbeda, kontrak release Batch 04 di atas dan dokumen paket adalah acuan terbaru.
+
+---
+
 # FleetOne Repair Management — Odoo 19 Community
 
 `fleetone_repair` is FleetOne addon **#22**. It owns FleetWise-style Repair Orders
@@ -47,3 +59,9 @@ The delivered source has deterministic static validation and independent predece
 contract auditing. Windows Odoo activation and Odoo post-install/upgrade tests remain
 separate runtime gates and are not claimed by source validation.
 
+
+
+
+## Digital Inspections 19.0.3.0.0
+
+This full addon is included in the seven-addon Digital Inspections batch. Read README_UPGRADE_ID.md, MANUAL_DIGITAL_INSPECTIONS_ID.md and UAT_DIGITAL_INSPECTIONS_ID.md in the package root. AlertOne integration is deferred. Runtime acceptance on the target Odoo 19 database is required.

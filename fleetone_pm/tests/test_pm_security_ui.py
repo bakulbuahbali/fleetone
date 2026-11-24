@@ -179,4 +179,3 @@ class TestFleetOnePMSecurityUI(FleetOnePMCase):
         arch = self.env.ref("fleetone_pm.view_fleetone_meter_replacement_form_inherit_pm").arch_db
         self.assertIn("//group[field[@name='carry_pm_schedules_requested']]", arch)
         self.assertNotIn("@string=", arch)
-

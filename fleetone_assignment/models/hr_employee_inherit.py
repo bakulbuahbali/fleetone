@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Read-only Assignment navigation for HR Employee."""
 

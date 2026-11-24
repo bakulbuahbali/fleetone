@@ -1,3 +1,13 @@
+# Release Batch 04 — 19.0.2.3.0
+
+Scope dan instruksi campaign tersegel setelah generation pertama, terpisah dari status completion. Retry generation menggunakan kembali action yang sudah terkait. Delimiter ekspor common.py yang rusak diperbaiki.
+
+Baca `../README_BATCH04_ID.md`, `../GAP_MATRIX_BATCH04_ID.md` dan `../UAT_BATCH04_ID.md` untuk perubahan lintas addon, migrasi dan langkah upgrade. Static validation terbaru ada di `BATCH04_STATIC_VALIDATION.txt`. Tes runtime baru bertag `fleetone_batch04`; belum dieksekusi di lingkungan penyusun paket.
+
+Dokumentasi sumber sebelumnya di bawah dipertahankan sebagai riwayat. Bila berbeda, kontrak release Batch 04 di atas dan dokumen paket adalah acuan terbaru.
+
+---
+
 # FleetOne Recall Management — Odoo 19 Community
 
 `fleetone_recall` is FleetOne addon **#25**. This release was reconciled against the latest user-supplied all-FleetOne source `fleetone(20260821-014018).md`. It implements FleetWise-style mass Recall Campaigns on top of the already-authoritative Unit, PM Repair Code, Tickler, Repair Order, Workshop/Maintenance History contracts. It does not create a second vehicle, repair, tickler, workshop, or maintenance-history engine.

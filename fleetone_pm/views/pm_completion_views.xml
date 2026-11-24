@@ -65,9 +65,9 @@
             <form string="PM Completion" create="false" edit="false" delete="false">
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_schedule" type="object" class="oe_stat_button" icon="fa-calendar"><div class="o_stat_info"><span class="o_stat_text">PM Schedule</span></div></button>
-                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck"><div class="o_stat_info"><span class="o_stat_text">Unit</span></div></button>
-                        <button name="action_open_source" type="object" class="oe_stat_button" icon="fa-link"><div class="o_stat_info"><span class="o_stat_text">Source</span></div></button>
+                        <button name="action_open_schedule" type="object" class="oe_stat_button" icon="fa-calendar" title="Schedule"><div class="o_stat_info"><span class="o_stat_text">PM Schedule</span></div></button>
+                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck" title="Vehicle"><div class="o_stat_info"><span class="o_stat_text">Unit</span></div></button>
+                        <button name="action_open_source" type="object" class="oe_stat_button" icon="fa-link" title="Link"><div class="o_stat_info"><span class="o_stat_text">Source</span></div></button>
                     </div>
                     <div class="oe_title"><label for="name"/><h1><field name="name"/></h1></div>
                     <group>
@@ -143,4 +143,3 @@
         <field name="search_view_id" ref="view_fleetone_pm_completion_search"/>
     </record>
 </odoo>
-

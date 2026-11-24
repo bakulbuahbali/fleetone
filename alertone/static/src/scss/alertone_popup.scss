@@ -1,0 +1,11 @@
+.o_notification.o_alertone_interactive_popup {
+    .o_notification_buttons {
+        width: 100% !important;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    .o_notification_buttons .btn {
+        white-space: nowrap;
+    }
+}

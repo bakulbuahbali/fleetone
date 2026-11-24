@@ -40,7 +40,7 @@
         <field name="source_res_id" column_invisible="True"/>
         <field name="company_id" groups="base.group_multi_company" optional="hide"/>
         <button name="action_open_source" type="object" string="Source" icon="fa-external-link"
-                invisible="not source_model or not source_res_id"/>
+                invisible="not source_model or not source_res_id" title="Source"/>
       </list>
     </field>
   </record>

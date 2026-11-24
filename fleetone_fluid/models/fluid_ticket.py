@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """FleetOne Fluid Ticket workflow.
 
@@ -8,6 +7,7 @@ by ``fleetone_fuel`` (#15).
 """
 
 from datetime import timedelta
+import math
 
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -264,10 +264,23 @@ class FleetOneFluidTicket(models.Model):
         copy=False,
         ondelete="restrict",
     )
+    meter_lifetime_value = fields.Float(
+        string="Lifetime Meter Snapshot", compute="_compute_lifetime_meter_value", store=True,
+        digits=(16, 4), readonly=True,
+        help="Physical snapshot plus continuity offset, so consumption analysis continues after meter replacement.",
+    )
+
+    @api.depends("meter_reading_value", "meter_id", "meter_id.reading_offset")
+    def _compute_lifetime_meter_value(self):
+        for record in self:
+            record.meter_lifetime_value = record.meter_reading_value + (record.meter_id.reading_offset if record.meter_id else 0.0)
+
     meter_type_snapshot = fields.Selection(
         [
             ("odometer", "Odometer"),
-            ("hour", "Hour Meter"),
+            ("hour", "Hour Meter (Legacy)"),
+            ("hours", "Hour Meter"),
+            ("cycles", "Cycle Meter"),
             ("other", "Other Meter"),
         ],
         readonly=True,
@@ -385,7 +398,7 @@ class FleetOneFluidTicket(models.Model):
             self._require_fluid_user()
         clean_values = []
         for source in vals_list:
-            vals = dict(source)
+            vals = self._prepare_ticket_defaults(dict(source))
             if vals.get("name", "New") == "New":
                 vals["name"] = self.env["ir.sequence"].next_by_code(
                     "fleetone.fluid.ticket"
@@ -410,7 +423,7 @@ class FleetOneFluidTicket(models.Model):
                 "quantity_before",
                 "quantity_after",
                 "unit_cost",
-                "meter_type_snapshot",
+                "meter_type_snapshot", "meter_lifetime_value",
                 "previous_ticket_id",
                 "meter_delta",
                 "consumption_per_100",
@@ -450,7 +463,7 @@ class FleetOneFluidTicket(models.Model):
                 "quantity_before",
                 "quantity_after",
                 "unit_cost",
-                "meter_type_snapshot",
+                "meter_type_snapshot", "meter_lifetime_value",
                 "previous_ticket_id",
                 "meter_delta",
                 "consumption_per_100",
@@ -513,6 +526,43 @@ class FleetOneFluidTicket(models.Model):
     # ------------------------------------------------------------------
     # Onchange / validation
     # ------------------------------------------------------------------
+    @api.model
+    def _prepare_ticket_defaults(self, vals):
+        vehicle = self.env["fleet.vehicle"].browse(vals.get("vehicle_id")).exists()
+        company = vehicle.company_id if vehicle else self.env.company
+        vals.setdefault("company_id", company.id)
+        company = self.env["res.company"].browse(vals["company_id"])
+        fluid_type = self.env["fleetone.fluid.type"].browse(vals.get("fluid_type_id")).exists()
+        explicit_uom = "uom_id" in vals
+        if fluid_type:
+            vals.setdefault("inventory_mode", fluid_type.integration_mode)
+            vals.setdefault("part_id", fluid_type.default_part_id.id or False)
+            vals.setdefault("uom_id", fluid_type.uom_id.id)
+            vals.setdefault("cost_code_id", (fluid_type.cost_code_id or company.fleetone_fluid_default_cost_code_id).id or False)
+        part = self.env["fleetone.part"].browse(vals.get("part_id")).exists()
+        if part and not explicit_uom:
+            vals["uom_id"] = part.uom_id.id
+        if vals.get("inventory_mode", "stock") == "stock" and "source_location_id" not in vals:
+            operational = vehicle.fleetone_location_id if vehicle else False
+            if operational:
+                vals["source_location_id"] = operational._get_inventory_source_location(required=True).id
+            else:
+                vals["source_location_id"] = company.fleetone_fluid_default_source_location_id.id or False
+        if vehicle and "meter_id" not in vals:
+            vals["meter_id"] = vehicle.fleetone_primary_meter_id.id or False
+        if "meter_reading_value" not in vals and vals.get("meter_id"):
+            vals["meter_reading_value"] = self.env["fleetone.vehicle.meter"].browse(vals["meter_id"]).current_value
+        return vals
+
+    def _lock_ticket_operation(self):
+        self.check_access("write")
+        self.flush_recordset()
+        for record_id in sorted(self.ids):
+            self.env.cr.execute("SELECT pg_advisory_xact_lock(hashtext(%s), %s)",
+                                ("fleetone.fluid.ticket", record_id))
+        self.invalidate_recordset()
+        return True
+
     @api.onchange("vehicle_id")
     def _onchange_vehicle_id(self):
         for record in self:
@@ -534,7 +584,9 @@ class FleetOneFluidTicket(models.Model):
             record.uom_id = fluid_type.uom_id
             record.cost_code_id = fluid_type.cost_code_id or record.company_id.fleetone_fluid_default_cost_code_id
             if record.inventory_mode == "stock" and not record.source_location_id:
-                record.source_location_id = record.company_id.fleetone_fluid_default_source_location_id
+                operational = record.vehicle_id.fleetone_location_id
+                record.source_location_id = (operational.fleetone_inventory_source_location_id if operational
+                                             else record.company_id.fleetone_fluid_default_source_location_id)
 
     @api.onchange("part_id")
     def _onchange_part_id(self):
@@ -561,7 +613,7 @@ class FleetOneFluidTicket(models.Model):
             if record.component_id:
                 if record.component_id.company_id != company:
                     raise ValidationError(_("Serviced Component must belong to the Fluid Ticket company."))
-                if record.component_id.vehicle_id != record.vehicle_id or record.component_id.state != "installed":
+                if record.state in {"draft", "validated", "waiting_stock"} and (record.component_id.vehicle_id != record.vehicle_id or record.component_id.state != "installed"):
                     raise ValidationError(_("Serviced Component must be installed on the selected Unit."))
             if record.fluid_type_id.company_id and record.fluid_type_id.company_id != company:
                 raise ValidationError(_("Fluid Type is not available for this company."))
@@ -598,11 +650,15 @@ class FleetOneFluidTicket(models.Model):
             ("company_id", "=", self.company_id.id),
             ("vehicle_id", "=", self.vehicle_id.id),
             ("fluid_type_id", "=", self.fluid_type_id.id),
+            ("component_id", "=", self.component_id.id or False),
             ("state", "=", "posted"),
             ("transaction_date", "<=", self.transaction_date),
         ]
         if self.meter_id:
-            domain.append(("meter_id", "=", self.meter_id.id))
+            domain.extend([("meter_id.meter_type", "=", self.meter_id.meter_type),
+                           ("meter_id.uom", "=", self.meter_id.uom)])
+        else:
+            domain.append(("meter_id", "=", False))
         candidates = self.search(domain, order="transaction_date desc, id desc")
         # For equal timestamps only a lower database id is chronologically prior.
         return candidates.filtered(
@@ -620,17 +676,18 @@ class FleetOneFluidTicket(models.Model):
         messages = []
         warning = False
 
-        if self.quantity <= 0:
+        if not math.isfinite(self.quantity) or self.quantity <= 0:
             return "error", _("Fluid quantity must be greater than zero.")
+        if not math.isfinite(self.meter_reading_value) or self.meter_reading_value < 0:
+            return "error", _("Meter snapshot must be finite and non-negative.")
+        if not math.isfinite(self.external_unit_cost) or self.external_unit_cost < 0:
+            return "error", _("External Unit Cost must be finite and non-negative.")
         if self._meter_is_required() and not self.meter_id:
             return "error", _("A Unit Meter is required for this Fluid Type/company policy.")
         if self.meter_id and self.meter_id.vehicle_id != self.vehicle_id:
             return "error", _("Selected Meter does not belong to the Unit.")
-        if self.meter_id and not self.meter_id.is_primary:
-            return "error", _(
-                "Fluid Tickets use the Unit's active primary Meter because fleetone_meter's "
-                "published downstream service records the primary Meter."
-            )
+        if self.meter_id and (not self.meter_id.active or self.meter_id.state != "active"):
+            return "error", _("Selected Meter must be active.")
 
         fluid_type = self.fluid_type_id
         if fluid_type.max_quantity_per_ticket and self.quantity > fluid_type.max_quantity_per_ticket:
@@ -643,12 +700,12 @@ class FleetOneFluidTicket(models.Model):
             messages.append(message)
 
         previous = self._previous_comparable_ticket()
-        if previous and self.meter_id and previous.meter_id == self.meter_id:
-            delta = self.meter_reading_value - previous.meter_reading_value
+        if previous and self.meter_id:
+            delta = self.meter_lifetime_value - previous.meter_lifetime_value
             if delta < 0:
                 return "error", _(
                     "Meter Reading cannot be lower than the previous comparable Fluid Ticket (%s)."
-                ) % previous.meter_reading_value
+                ) % previous.meter_lifetime_value
             if fluid_type.minimum_meter_delta and delta < fluid_type.minimum_meter_delta:
                 warning = True
                 messages.append(_(
@@ -671,7 +728,7 @@ class FleetOneFluidTicket(models.Model):
                 self.source_location_id,
                 token=_INVENTORY_MASTER_OWNER_TOKEN,
             )
-            available = profile.quantity_on_hand
+            available = profile.available_quantity
             if self.company_id.fleetone_fluid_prevent_negative_stock and available < self.quantity:
                 return "error", _(
                     "Insufficient stock. On Hand is %.4f and this ticket requires %.4f."
@@ -775,7 +832,7 @@ class FleetOneFluidTicket(models.Model):
             self.source_location_id,
             token=_INVENTORY_MASTER_OWNER_TOKEN,
         )
-        if self.company_id.fleetone_fluid_prevent_negative_stock and profile.quantity_on_hand < self.quantity:
+        if self.company_id.fleetone_fluid_prevent_negative_stock and profile.available_quantity < self.quantity:
             raise ValidationError(_(
                 "Insufficient stock at posting time. On Hand is %.4f and this ticket requires %.4f."
             ) % (profile.quantity_on_hand, self.quantity))
@@ -833,6 +890,7 @@ class FleetOneFluidTicket(models.Model):
 
     def action_post(self):
         self._require_fluid_user()
+        self._lock_ticket_operation()
         for record in self:
             if record.state == "posted":
                 continue
@@ -868,6 +926,7 @@ class FleetOneFluidTicket(models.Model):
 
     def action_sync_stock_result(self):
         self._require_fluid_user()
+        self._lock_ticket_operation()
         for record in self:
             if record.state == "waiting_stock":
                 if not record.picking_id or record.picking_id.state != "done":
@@ -892,11 +951,13 @@ class FleetOneFluidTicket(models.Model):
             source="fluid",
             reference=self.name,
             post=self.company_id.fleetone_fluid_post_meter_reading,
+            meter=self.meter_id, source_model=self._name, source_res_id=self.id,
         )
         self._internal_write({"meter_reading_id": reading.id})
         return reading
 
-    def _append_inventory_ledger(self, move, quantity, quantity_before, quantity_after, note=False):
+    def _append_inventory_ledger(self, move, quantity, quantity_before, quantity_after, note=False,
+                                 cost_before=None, cost_after=None):
         self.ensure_one()
         if not move:
             return False
@@ -918,8 +979,8 @@ class FleetOneFluidTicket(models.Model):
             "quantity_before": quantity_before,
             "quantity_after": quantity_after,
             "unit_cost": self.unit_cost,
-            "cost_before": self.unit_cost,
-            "cost_after": self.unit_cost,
+            "cost_before": self.unit_cost if cost_before is None else cost_before,
+            "cost_after": self.unit_cost if cost_after is None else cost_after,
             "vehicle_id": self.vehicle_id.id,
             "picking_id": move.picking_id.id,
             "stock_move_id": move.id,
@@ -947,9 +1008,10 @@ class FleetOneFluidTicket(models.Model):
                     "Fluid Ticket is an all-at-once stock issue. Odoo completed %.4f but the ticket requires %.4f."
                 ) % (actual_qty, self.quantity))
             profile = self.inventory_master_id
+            profile._lock_cost_profile()
             quantity_after = profile.quantity_on_hand
             profile.apply_controlled_average_cost(
-                self.unit_cost,
+                profile.average_cost,
                 quantity_after,
                 token=_INVENTORY_MASTER_OWNER_TOKEN,
             )
@@ -969,6 +1031,7 @@ class FleetOneFluidTicket(models.Model):
             "posted_at": fields.Datetime.now(),
         })
         self._recompute_analysis_from_history()
+        self._recover_neighbors_after_change()
         self.message_post(body=_("Fluid Ticket posted with controlled stock/cost/meter evidence."))
         return True
 
@@ -992,6 +1055,9 @@ class FleetOneFluidTicket(models.Model):
     def _void_with_reason(self, reason):
         self.ensure_one()
         self._require_fluid_manager()
+        self._lock_ticket_operation()
+        if self.state == "voided":
+            return True
         reason = (reason or "").strip()
         if not reason:
             raise ValidationError(_("Void Reason is required."))
@@ -1070,20 +1136,24 @@ class FleetOneFluidTicket(models.Model):
         if not move or move.state != "done":
             raise UserError(_("Completed Void Reversal Stock Move evidence is missing."))
         actual_qty = move.quantity
+        if self.uom_id.compare(actual_qty, self.quantity) != 0:
+            raise UserError(_("Void reversal must return the full Fluid Ticket quantity."))
         profile = self.inventory_master_id
+        profile._lock_cost_profile()
         quantity_before = profile.quantity_on_hand - actual_qty
         quantity_after = profile.quantity_on_hand
+        old_cost = profile.average_cost
+        new_cost = profile._weighted_cost_after_receipt(
+            max(quantity_before, 0.0), old_cost, actual_qty, self.unit_cost)
         profile.apply_controlled_average_cost(
-            self.unit_cost,
-            quantity_after,
-            token=_INVENTORY_MASTER_OWNER_TOKEN,
-        )
+            new_cost, quantity_after, token=_INVENTORY_MASTER_OWNER_TOKEN)
         self._append_inventory_ledger(
             move,
             actual_qty,
             quantity_before,
             quantity_after,
             note=_("Fluid Ticket Void Reversal: %s") % self.void_reason,
+            cost_before=old_cost, cost_after=new_cost,
         )
         self._internal_write({
             "state": "voided",
@@ -1107,8 +1177,8 @@ class FleetOneFluidTicket(models.Model):
             meter_delta = 0.0
             consumption_per_100 = 0.0
             cost_per_meter_unit = 0.0
-            if previous and record.meter_id and previous.meter_id == record.meter_id:
-                meter_delta = record.meter_reading_value - previous.meter_reading_value
+            if previous and record.meter_id:
+                meter_delta = record.meter_lifetime_value - previous.meter_lifetime_value
                 if meter_delta > 0:
                     consumption_per_100 = record.quantity * 100.0 / meter_delta
                     cost_per_meter_unit = record.total_cost / meter_delta
@@ -1134,6 +1204,9 @@ class FleetOneFluidTicket(models.Model):
 
     @api.model
     def recover_ticket_sequence(self, company, vehicle=False, date_from=False, date_to=False):
+        self._require_fluid_manager()
+        if not self.env.su and company not in self.env.companies:
+            raise AccessError(_("Recovery company is outside your allowed companies."))
         domain = [("company_id", "=", company.id), ("state", "=", "posted")]
         if vehicle:
             domain.append(("vehicle_id", "=", vehicle.id))
@@ -1303,4 +1376,5 @@ class FleetOneFluidTicket(models.Model):
                 note=ticket.validation_note or _("Fluid Ticket requires operational review."),
             )
         return True
+
 

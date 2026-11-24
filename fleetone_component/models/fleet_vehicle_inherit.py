@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -21,7 +20,7 @@ class FleetVehicle(models.Model):
     )
 
     component_installed_count = fields.Integer(
-        string="Installed Components",
+        string='Installed Component Count',
         compute="_compute_component_counts",
         help="Jumlah komponen yang sedang terpasang (status installed).",
     )
@@ -41,7 +40,7 @@ class FleetVehicle(models.Model):
     )
 
     component_event_count = fields.Integer(
-        string="Component Events",
+        string='Component Event Count',
         compute="_compute_component_counts",
         help="Jumlah event komponen terkait kendaraan ini.",
     )
@@ -56,7 +55,7 @@ class FleetVehicle(models.Model):
     )
 
     component_meter_count = fields.Integer(
-        string="Component Meters",
+        string='Component Meter Count',
         compute="_compute_component_counts",
         help="Jumlah meter readings komponen terkait kendaraan ini.",
     )
@@ -70,7 +69,7 @@ class FleetVehicle(models.Model):
     )
 
     component_attachment_count = fields.Integer(
-        string="Component Attachments",
+        string='Component Attachment Count',
         compute="_compute_component_counts",
         help="Jumlah lampiran/dokumen komponen terkait kendaraan ini.",
     )
@@ -234,4 +233,7 @@ class FleetVehicle(models.Model):
                         _("%s harus mengacu pada component registry yang statusnya Installed pada kendaraan ini.")
                         % label
                     )
+
+
+
 

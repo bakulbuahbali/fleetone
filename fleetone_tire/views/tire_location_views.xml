@@ -27,7 +27,7 @@
       <form string="Tire Location">
         <sheet>
           <div class="oe_button_box" name="button_box">
-            <button name="action_view_tires" type="object" class="oe_stat_button" icon="fa-map-marker">
+            <button name="action_view_tires" type="object" class="oe_stat_button" icon="fa-map-marker" title="Location">
               <field name="tire_count" widget="statinfo" string="Tires"/>
             </button>
           </div>

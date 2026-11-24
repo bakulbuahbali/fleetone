@@ -1,4 +1,11 @@
 
+## 19.0.2.0.1 — 2026-10-12 — Runtime Cleanliness R1
+
+release version; view accessibility/xpath.
+
+Consolidated source correction. Database, browser UI and business UAT acceptance remain pending on the target Windows instance. See the suite README_UPGRADE_ID.md and VALIDATION_REPORT_ID.md.
+
+
 # Changelog
 
 ## 19.0.2.0.0
@@ -21,4 +28,3 @@
 - Hardened managed-PO boundary so generic Odoo Purchase users cannot enter FleetOne governance or edit FleetOne commercial content without the dedicated FleetOne role.
 - Corrected receipt and Automated PO cost basis to Odoo 19 discounted supplier/PO unit price.
 - Made FleetOne issued evidence/chatter idempotent across nested Odoo confirm/approve hooks.
-

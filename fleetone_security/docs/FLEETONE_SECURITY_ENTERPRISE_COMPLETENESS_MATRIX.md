@@ -1,4 +1,3 @@
-
 # FleetOne Security — Enterprise Completeness Matrix
 
 | Gate | Source/static status | Runtime status | Notes |

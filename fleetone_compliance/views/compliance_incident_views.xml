@@ -127,7 +127,7 @@
             </group>
           </group>
           <div class="d-flex gap-2 my-2">
-            <button name="action_open_repair" type="object" string="Open Repair Order" class="btn btn-secondary" icon="fa-wrench" invisible="not repair_order_id"/>
+            <button name="action_open_repair" type="object" string="Open Repair Order" class="btn btn-secondary" icon="fa-wrench" invisible="not repair_order_id" title="Open Repair Order"/>
           </div>
           <notebook>
             <page string="Incident">
@@ -155,4 +155,3 @@
     <field name="search_view_id" ref="view_compliance_incident_search"/>
   </record>
 </odoo>
-

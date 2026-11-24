@@ -14,3 +14,5 @@ from . import product_extensions
 from . import res_company
 from . import res_config_settings
 
+
+from . import location_mapping

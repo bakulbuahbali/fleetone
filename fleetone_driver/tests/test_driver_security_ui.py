@@ -1,4 +1,5 @@
 
+
 # -*- coding: utf-8 -*-
 
 from odoo import Command
@@ -17,12 +18,12 @@ class TestFleetOneDriverSecurityUI(TransactionCase):
         cls.user = cls.env["res.users"].create({
             "name": "FleetOne Driver User Test",
             "login": "fleetone_driver_user_test",
-            "groups_id": [Command.set([cls.env.ref("fleetone_driver.group_driver_user").id])],
+            "group_ids": [Command.set([cls.env.ref("fleetone_driver.group_driver_user").id])],
         })
         cls.compliance = cls.env["res.users"].create({
             "name": "FleetOne Driver Compliance Test",
             "login": "fleetone_driver_compliance_test",
-            "groups_id": [Command.set([cls.env.ref("fleetone_driver.group_compliance_officer").id])],
+            "group_ids": [Command.set([cls.env.ref("fleetone_driver.group_compliance_officer").id])],
         })
 
     def test_26_driver_user_cannot_edit_master(self):
@@ -79,4 +80,6 @@ class TestFleetOneDriverSecurityUI(TransactionCase):
             ("model_id.model", "=", "fleetone.driver.status.history"),
         ])
         self.assertFalse(any(a.perm_write or a.perm_create or a.perm_unlink for a in access))
+
+
 

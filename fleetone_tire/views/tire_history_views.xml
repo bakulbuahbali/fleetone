@@ -29,17 +29,17 @@
       <form string="Tire Movement" create="0" edit="0" delete="0">
         <sheet>
           <div class="oe_button_box" name="button_box">
-            <button name="action_open_tire" type="object" class="oe_stat_button" icon="fa-circle-o">
+            <button name="action_open_tire" type="object" class="oe_stat_button" icon="fa-circle-o" title="Circle o">
               <div class="o_stat_info">
                 <span class="o_stat_text">Tire</span>
               </div>
             </button>
-            <button name="action_open_from_unit" type="object" class="oe_stat_button" icon="fa-truck" invisible="not from_vehicle_id">
+            <button name="action_open_from_unit" type="object" class="oe_stat_button" icon="fa-truck" invisible="not from_vehicle_id" title="Vehicle">
               <div class="o_stat_info">
                 <span class="o_stat_text">From Unit</span>
               </div>
             </button>
-            <button name="action_open_to_unit" type="object" class="oe_stat_button" icon="fa-truck" invisible="not to_vehicle_id">
+            <button name="action_open_to_unit" type="object" class="oe_stat_button" icon="fa-truck" invisible="not to_vehicle_id" title="Vehicle">
               <div class="o_stat_info">
                 <span class="o_stat_text">To Unit</span>
               </div>
@@ -151,12 +151,12 @@
         <sheet>
           <field name="currency_id" invisible="1"/>
           <div class="oe_button_box" name="button_box">
-            <button name="action_open_tire" type="object" class="oe_stat_button" icon="fa-circle-o">
+            <button name="action_open_tire" type="object" class="oe_stat_button" icon="fa-circle-o" title="Circle o">
               <div class="o_stat_info">
                 <span class="o_stat_text">Tire</span>
               </div>
             </button>
-            <button name="action_open_vendor" type="object" class="oe_stat_button" icon="fa-building" invisible="not vendor_id">
+            <button name="action_open_vendor" type="object" class="oe_stat_button" icon="fa-building" invisible="not vendor_id" title="Building">
               <div class="o_stat_info">
                 <span class="o_stat_text">Vendor</span>
               </div>
@@ -280,12 +280,12 @@
         <sheet>
           <field name="currency_id" invisible="1"/>
           <div class="oe_button_box" name="button_box">
-            <button name="action_open_tire" type="object" class="oe_stat_button" icon="fa-circle-o">
+            <button name="action_open_tire" type="object" class="oe_stat_button" icon="fa-circle-o" title="Circle o">
               <div class="o_stat_info">
                 <span class="o_stat_text">Tire</span>
               </div>
             </button>
-            <button name="action_open_vendor" type="object" class="oe_stat_button" icon="fa-building">
+            <button name="action_open_vendor" type="object" class="oe_stat_button" icon="fa-building" title="Building">
               <div class="o_stat_info">
                 <span class="o_stat_text">Vendor</span>
               </div>
@@ -403,7 +403,7 @@
         </header>
         <sheet>
           <div class="oe_button_box" name="button_box">
-            <button name="action_open_tire" type="object" class="oe_stat_button" icon="fa-circle-o">
+            <button name="action_open_tire" type="object" class="oe_stat_button" icon="fa-circle-o" title="Circle o">
               <div class="o_stat_info">
                 <span class="o_stat_text">Tire</span>
               </div>

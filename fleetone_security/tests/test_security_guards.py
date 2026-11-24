@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 from odoo import Command
 from odoo.exceptions import AccessError
@@ -55,3 +54,21 @@ class TestFleetOneSecurityGuards(TransactionCase):
         ])
         self.assertFalse(acl)
 
+
+    def test_audit_context_flags_cannot_authorize_tampering(self):
+        log = self.env["fleetone.security.audit.log"].create_log(name="Original")
+        Audit = self.env["fleetone.security.audit.log"].with_user(self.manager).with_context(
+            fleetone_security_audit_internal=True, fleetone_security_audit_maintenance=True)
+        with self.assertRaises(AccessError):
+            Audit.create({"name": "Forged"})
+        with self.assertRaises(AccessError):
+            Audit.browse(log.id).write({"summary": "Forged"})
+        with self.assertRaises(AccessError):
+            Audit.browse(log.id).unlink()
+
+    def test_audit_mixin_accepts_explicit_review_target(self):
+        review = self.env["fleetone.security.access.review"].create({
+            "name": "Target Regression", "company_id": self.env.company.id})
+        logs = review._log_security_event(name="Target", target=self.manager)
+        self.assertEqual(logs.target_model, "res.users")
+        self.assertEqual(logs.target_res_id, self.manager.id)

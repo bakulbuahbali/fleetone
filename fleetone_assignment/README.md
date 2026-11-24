@@ -1,3 +1,4 @@
+
 # FleetOne Assignment — Odoo 19 Community
 
 `fleetone_assignment` is addon #26 in the FleetOne development order. It owns
@@ -96,3 +97,4 @@ validation and exposed one inline One2many field mismatch in
 `state`. Version 19.0.2.0.2 changes that child column to `state`, preserves the
 predecessor API, and adds a static inline-relational-view contract gate. Runtime
 acceptance remains pending until the corrected package is activated again.
+

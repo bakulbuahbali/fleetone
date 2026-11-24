@@ -1,10 +1,12 @@
 
+
+
 # -*- coding: utf-8 -*-
 {
     "name": "FleetOne Fuel Management",
     "summary": "Enterprise fuel tickets, tanks, pumps, pump import, MPG/GPH, tank WAC and anomaly control for FleetOne.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.1.2",
     "category": "Operations/Fleet",
     "author": "FleetOne",
     "license": "LGPL-3",
@@ -46,4 +48,3 @@
         "views/fuel_menu.xml"
     ],
 }
-

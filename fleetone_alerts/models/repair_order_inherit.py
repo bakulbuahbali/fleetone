@@ -37,4 +37,3 @@ class FleetOneRepairOrder(models.Model):
                 ("source_res_id", "=", self.id),
             ],
         }
-

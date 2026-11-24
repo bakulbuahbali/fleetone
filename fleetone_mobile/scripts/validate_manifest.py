@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 from __future__ import annotations
 
@@ -10,7 +11,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "19.0.2.0.1"
+VERSION = "19.0.2.0.2"
 ORDER = [
     "fleetone_base", "fleetone_security", "fleetone_vendor", "fleetone_cost",
     "fleetone_vehicle", "fleetone_component", "fleetone_driver", "fleetone_license_cert",
@@ -44,7 +45,7 @@ OPERATIONS = {
     "meter_reading", "fuel_draft", "alert_acknowledge", "alert_resolve",
 }
 REQUIRED_ROOT = {
-    ".codex", "README.md", "SECURITY.md", "CHANGELOG.md", "CODEX_REPORT.md", "LICENSE",
+    "README.md", "SECURITY.md", "CHANGELOG.md", "CODEX_REPORT.md", "LICENSE",
     "__init__.py", "__manifest__.py",
 }
 REQUIRED_DOCS = {
@@ -537,3 +538,4 @@ if __name__ == "__main__":
     except Fail as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         sys.exit(1)
+

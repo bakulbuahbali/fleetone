@@ -26,9 +26,9 @@
                 <field name="state" widget="badge"/>
                 <field name="responsible_user_id" optional="hide"/>
                 <field name="company_id" groups="base.group_multi_company" optional="hide"/>
-                <button name="action_validate" type="object" string="Validate" icon="fa-check" invisible="state != 'draft'" groups="fleetone_fluid.group_fleetone_fluid_user"/>
-                <button name="action_post" type="object" string="Post" icon="fa-cloud-upload" invisible="state not in ('draft','validated')" groups="fleetone_fluid.group_fleetone_fluid_user"/>
-                <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+                <button name="action_validate" type="object" string="Validate" icon="fa-check" invisible="state != 'draft'" groups="fleetone_fluid.group_fleetone_fluid_user" title="Validate"/>
+                <button name="action_post" type="object" string="Post" icon="fa-cloud-upload" invisible="state not in ('draft','validated')" groups="fleetone_fluid.group_fleetone_fluid_user" title="Post"/>
+                <button name="action_open_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
             </list>
         </field>
     </record>
@@ -51,7 +51,7 @@
                 <field name="total_cost" sum="Total Cost"/>
                 <field name="validation_state" widget="badge"/>
                 <field name="state" widget="badge"/>
-                <button name="action_open_record" type="object" string="Open" icon="fa-external-link"/>
+                <button name="action_open_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
             </list>
         </field>
     </record>
@@ -111,13 +111,13 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck"><span class="o_stat_text">Unit</span></button>
-                        <button name="action_open_component" type="object" class="oe_stat_button" icon="fa-cogs" invisible="not component_id"><span class="o_stat_text">Component</span></button>
-                        <button name="action_open_picking" type="object" class="oe_stat_button" icon="fa-exchange" invisible="not picking_id"><span class="o_stat_text">Stock Issue</span></button>
-                        <button name="action_open_void_picking" type="object" class="oe_stat_button" icon="fa-undo" invisible="not void_picking_id"><span class="o_stat_text">Void Stock</span></button>
-                        <button name="action_open_meter_reading" type="object" class="oe_stat_button" icon="fa-tachometer" invisible="not meter_reading_id"><span class="o_stat_text">Meter Evidence</span></button>
-                        <button name="action_view_inventory_transactions" type="object" class="oe_stat_button" icon="fa-history" invisible="not inventory_transaction_count"><field name="inventory_transaction_count" widget="statinfo" string="Inventory Txns"/></button>
-                        <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-files-o" groups="fleetone_documents.group_document_user,fleetone_documents.group_document_auditor"><field name="document_count" widget="statinfo" string="Documents"/></button>
+                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck" title="Vehicle"><span class="o_stat_text">Unit</span></button>
+                        <button name="action_open_component" type="object" class="oe_stat_button" icon="fa-cogs" invisible="not component_id" title="Cogs"><span class="o_stat_text">Component</span></button>
+                        <button name="action_open_picking" type="object" class="oe_stat_button" icon="fa-exchange" invisible="not picking_id" title="Exchange"><span class="o_stat_text">Stock Issue</span></button>
+                        <button name="action_open_void_picking" type="object" class="oe_stat_button" icon="fa-undo" invisible="not void_picking_id" title="Undo"><span class="o_stat_text">Void Stock</span></button>
+                        <button name="action_open_meter_reading" type="object" class="oe_stat_button" icon="fa-tachometer" invisible="not meter_reading_id" title="Tachometer"><span class="o_stat_text">Meter Evidence</span></button>
+                        <button name="action_view_inventory_transactions" type="object" class="oe_stat_button" icon="fa-history" invisible="not inventory_transaction_count" title="History"><field name="inventory_transaction_count" widget="statinfo" string="Inventory Txns"/></button>
+                        <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-files-o" groups="fleetone_documents.group_document_user,fleetone_documents.group_document_auditor" title="Files o"><field name="document_count" widget="statinfo" string="Documents"/></button>
                     </div>
 
                     <widget name="web_ribbon" title="Validation Warning" bg_color="text-bg-warning" invisible="validation_state != 'warning'"/>
@@ -193,6 +193,7 @@
                                     <field name="meter_id" readonly="state != 'draft'"/>
                                     <field name="meter_reading_value" readonly="state != 'draft'"/>
                                     <field name="meter_type_snapshot" readonly="1"/>
+                                    <field name="meter_lifetime_value" readonly="1"/>
                                     <field name="meter_reading_id" readonly="1"/>
                                 </group>
                                 <group string="Sequential Analysis">
@@ -274,4 +275,5 @@
         <field name="context">{'create': False}</field>
     </record>
 </odoo>
+
 

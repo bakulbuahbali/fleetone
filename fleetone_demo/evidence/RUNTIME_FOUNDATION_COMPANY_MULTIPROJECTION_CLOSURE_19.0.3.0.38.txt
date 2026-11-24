@@ -1,0 +1,8 @@
+FLEETONE_DEMO_RUNTIME_FOUNDATION_COMPANY_MULTIPROJECTION_CLOSURE
+VERSION: 19.0.3.0.39
+RUNTIME_PROVEN_BLOCKER: Foundation-backed Demo Company registry evidence is ambiguous.
+ROOT_CAUSE: Reset safety incorrectly treated multiple Dataset-local reference_only registry projections of the same canonical Foundation Company as ownership ambiguity.
+FIX: Foundation binding remains canonical provenance; all active Dataset-local rows targeting the exact Demo Company are permitted only when every row is reference_only.
+DESTRUCTIVE_OWNERSHIP_WIDENED: NO
+DATASET_RESET_REQUIRED: NO
+WINDOWS_ODOO_RUNTIME_VALIDATED: NO

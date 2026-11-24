@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_alertone_recipient_group_list" model="ir.ui.view">
+        <field name="name">alertone.recipient.group.list</field>
+        <field name="model">alertone.recipient.group</field>
+        <field name="arch" type="xml">
+            <list string="Recipient Groups">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="manager_user_id"/>
+                <field name="member_count"/>
+                <field name="default_channel_ids" widget="many2many_tags"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_alertone_recipient_group_form" model="ir.ui.view">
+        <field name="name">alertone.recipient.group.form</field>
+        <field name="model">alertone.recipient.group</field>
+        <field name="arch" type="xml">
+            <form string="Recipient Group">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><label for="name"/><h1><field name="name"/></h1></div>
+                    <group>
+                        <group><field name="code"/><field name="manager_user_id"/><field name="sequence"/><field name="active"/></group>
+                        <group><field name="company_id" groups="base.group_multi_company"/><field name="default_channel_ids" widget="many2many_tags"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Members">
+                            <field name="member_partner_ids" widget="many2many_tags" options="{'no_create': False}"/>
+                        </page>
+                        <page string="Description"><field name="description"/></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_alertone_recipient_groups" model="ir.actions.act_window">
+        <field name="name">Recipient Groups</field>
+        <field name="res_model">alertone.recipient.group</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

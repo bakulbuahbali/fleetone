@@ -1,3 +1,7 @@
+
+
+
+
 # -*- coding: utf-8 -*-
 """Inspection checklist items."""
 
@@ -21,3 +25,7 @@ class FleetOneTripInspectionTemplateLine(models.Model):
     required = fields.Boolean(default=True)
     repair_code_id = fields.Many2one("fleetone.pm.repair.code", string="Repair Code on Failure", ondelete="restrict", domain="[('active', '=', True)]")
     instructions = fields.Text()
+
+
+
+

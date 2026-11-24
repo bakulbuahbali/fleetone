@@ -1,3 +1,7 @@
+
+
+
+
 # -*- coding: utf-8 -*-
 """Reusable route templates for Trip planning."""
 
@@ -96,3 +100,7 @@ class FleetOneTripRoute(models.Model):
             "domain": [("route_id", "=", self.id)],
             "context": {"default_route_id": self.id},
         }
+
+
+
+

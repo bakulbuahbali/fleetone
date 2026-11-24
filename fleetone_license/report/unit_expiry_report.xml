@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_unit_expiry" model="ir.actions.report">
+        <field name="name">Unit License / Permit Expiration Report</field><field name="model">fleetone.unit.expiry.report</field>
+        <field name="report_type">qweb-pdf</field><field name="report_name">fleetone_license.report_unit_expiry</field>
+    </record>
+    <template id="report_unit_expiry">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="o">
+            <t t-set="company" t-value="o.company_id"/>
+            <t t-call="web.external_layout"><div class="page">
+                <h2>Unit License / Permit Expiration Report</h2>
+                <p><strong>Company: </strong><span t-field="o.company_id"/><br/>
+                    <strong>As Of: </strong><span t-field="o.as_of_date"/>
+                    <strong> Warning Days: </strong><span t-field="o.warning_days"/><br/>
+                    <strong>Scope: </strong><span t-field="o.expiry_scope"/>
+                    <span t-if="o.expiry_scope == 'range'"> — <span t-field="o.date_from"/> to <span t-field="o.date_to"/></span></p>
+                <t t-set="records" t-value="o._records_for_report()"/>
+                <table class="table table-sm" style="font-size:10px">
+                    <thead><tr><th>Unit</th><th>Type</th><th>Number</th><th>Expiry</th><th>Days</th><th>Expiry Status</th><th>Workflow</th></tr></thead>
+                    <tbody><tr t-foreach="records" t-as="record"><td><span t-field="record.vehicle_id"/></td>
+                        <td><span t-field="record.type_name"/></td><td><span t-field="record.license_number"/></td>
+                        <td><span t-field="record.expiry_date"/></td><td><span t-esc="o._days_remaining(record)"/></td>
+                        <td><span t-esc="o._status_label(record)"/></td><td><span t-field="record.state"/></td></tr></tbody>
+                </table>
+                <p t-if="not records">No documents match the selected scope.</p>
+                <p>One combined-register record per License or Permit; results follow source access and the selected As Of Date.</p>
+            </div></t>
+        </t></t>
+    </template>
+</odoo>

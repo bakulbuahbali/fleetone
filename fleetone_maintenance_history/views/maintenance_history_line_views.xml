@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
   <!-- Repair Code snapshot -->
   <record id="view_mh_job_search" model="ir.ui.view">
@@ -9,7 +9,7 @@
         <field name="history_id"/>
         <field name="vehicle_id"/>
         <field name="repair_code_id"/>
-        <field name="component_category_id"/>
+        <field name="assembly_code_id" readonly="1"/><field name="repair_type" readonly="1"/><field name="repair_location_id" readonly="1"/><field name="vendor_id" readonly="1"/><field name="component_category_id"/>
         <field name="cost_code_id"/>
         <filter name="completed" string="Completed" domain="[('completed','=',True)]"/>
         <filter name="open_job" string="Not Completed" domain="[('completed','=',False)]"/>
@@ -30,7 +30,7 @@
         <field name="history_id"/>
         <field name="vehicle_id" optional="show"/>
         <field name="repair_code_id"/>
-        <field name="component_category_id"/>
+        <field name="assembly_code_id" optional="hide" readonly="1"/><field name="repair_type" optional="hide" readonly="1"/><field name="repair_location_id" optional="hide" readonly="1"/><field name="vendor_id" optional="hide" readonly="1"/><field name="component_category_id"/>
         <field name="cost_code_id"/>
         <field name="standard_hours" optional="show"/>
         <field name="is_tire_procedure" optional="hide"/>
@@ -39,9 +39,9 @@
         <field name="total_amount" sum="Total"/>
         <field name="completed"/>
         <field name="currency_id" column_invisible="True"/>
-        <button name="action_open_history" type="object" string="History" icon="fa-history"/>
-        <button name="action_open_review" type="object" string="Review" icon="fa-eye"/>
-        <button name="action_open_source_job" type="object" string="Source" icon="fa-external-link"/>
+        <button name="action_open_history" type="object" string="History" icon="fa-history" title="History"/>
+        <button name="action_open_review" type="object" string="Review" icon="fa-eye" title="Review"/>
+        <button name="action_open_source_job" type="object" string="Source" icon="fa-external-link" title="Source"/>
       </list>
     </field>
   </record>
@@ -60,7 +60,7 @@
               <field name="history_id"/>
               <field name="vehicle_id"/>
               <field name="repair_code_id"/>
-              <field name="component_category_id"/>
+              <field name="assembly_code_id" readonly="1"/><field name="repair_type" readonly="1"/><field name="repair_location_id" readonly="1"/><field name="vendor_id" readonly="1"/><field name="component_category_id"/>
               <field name="cost_code_id"/>
               <field name="pm_schedule_id"/>
               <field name="tickler_id"/>
@@ -88,7 +88,7 @@
                   <field name="hours" sum="Hours"/>
                   <field name="amount" sum="Total"/>
                   <field name="currency_id" column_invisible="True"/>
-                  <button name="action_open_source_labor" type="object" string="Source" icon="fa-external-link"/>
+                  <button name="action_open_source_labor" type="object" string="Source" icon="fa-external-link" title="Source"/>
                 </list>
               </field>
             </page>
@@ -102,7 +102,7 @@
                   <field name="warranty_part"/>
                   <field name="part_state" widget="badge"/>
                   <field name="currency_id" column_invisible="True"/>
-                  <button name="action_open_source_part" type="object" string="Source" icon="fa-external-link"/>
+                  <button name="action_open_source_part" type="object" string="Source" icon="fa-external-link" title="Source"/>
                 </list>
               </field>
             </page>
@@ -126,7 +126,7 @@
         <field name="history_id"/>
         <field name="vehicle_id"/>
         <field name="work_type"/>
-        <field name="mechanic_id"/>
+        <field name="amount_mode" readonly="1"/><field name="fixed_amount" readonly="1"/><field name="mechanic_id"/>
         <field name="employee_id"/>
         <field name="vendor_id"/>
         <filter name="work_date" string="Work Date" date="work_date"/>
@@ -148,15 +148,15 @@
         <field name="vehicle_id"/>
         <field name="work_date"/>
         <field name="work_type" widget="badge"/>
-        <field name="mechanic_id" optional="show"/>
+        <field name="amount_mode" optional="hide" readonly="1"/><field name="fixed_amount" optional="hide" readonly="1"/><field name="mechanic_id" optional="show"/>
         <field name="employee_id" optional="hide"/>
         <field name="vendor_id" optional="show"/>
         <field name="hours" sum="Hours"/>
         <field name="rate" optional="hide"/>
         <field name="amount" sum="Amount"/>
         <field name="currency_id" column_invisible="True"/>
-        <button name="action_open_history" type="object" string="History" icon="fa-history"/>
-        <button name="action_open_source_labor" type="object" string="Source" icon="fa-external-link"/>
+        <button name="action_open_history" type="object" string="History" icon="fa-history" title="History"/>
+        <button name="action_open_source_labor" type="object" string="Source" icon="fa-external-link" title="Source"/>
       </list>
     </field>
   </record>
@@ -176,7 +176,7 @@
               <field name="history_job_id"/>
               <field name="vehicle_id"/>
               <field name="work_type"/>
-              <field name="work_date"/>
+              <field name="amount_mode" readonly="1"/><field name="fixed_amount" readonly="1"/><field name="work_date"/>
             </group>
             <group>
               <field name="mechanic_id"/>
@@ -211,7 +211,7 @@
         <field name="vehicle_id"/>
         <field name="vehicle_model_id"/>
         <field name="part_id"/>
-        <field name="vendor_id"/>
+        <field name="part_date" readonly="1"/><field name="description_snapshot" readonly="1"/><field name="serial_reference" readonly="1"/><field name="freight_cost" readonly="1"/><field name="markup_percent" readonly="1"/><field name="taxable" readonly="1"/><field name="charge_amount" readonly="1"/><field name="vendor_id"/>
         <field name="part_state"/>
         <filter name="repair_date" string="Repair Date" date="repair_open_date"/>
         <filter name="warranty" string="Warranty Part" domain="[('warranty_part','=',True)]"/>
@@ -237,7 +237,7 @@
         <field name="vehicle_model_id" optional="show"/>
         <field name="repair_open_date" optional="show"/>
         <field name="part_id"/>
-        <field name="quantity" sum="Qty"/>
+        <field name="part_date" optional="hide" readonly="1"/><field name="description_snapshot" optional="hide" readonly="1"/><field name="serial_reference" optional="hide" readonly="1"/><field name="freight_cost" optional="hide" readonly="1"/><field name="markup_percent" optional="hide" readonly="1"/><field name="taxable" optional="hide" readonly="1"/><field name="charge_amount" optional="hide" readonly="1"/><field name="quantity" sum="Qty"/>
         <field name="uom_id" optional="show"/>
         <field name="unit_cost" optional="hide"/>
         <field name="subtotal" sum="Amount"/>
@@ -246,9 +246,9 @@
         <field name="warranty_part" optional="show"/>
         <field name="part_state" widget="badge"/>
         <field name="currency_id" column_invisible="True"/>
-        <button name="action_open_history" type="object" string="History" icon="fa-history"/>
-        <button name="action_open_source_part" type="object" string="Source" icon="fa-external-link"/>
-        <button name="action_open_picking" type="object" string="Stock" icon="fa-cubes" invisible="not picking_id"/>
+        <button name="action_open_history" type="object" string="History" icon="fa-history" title="History"/>
+        <button name="action_open_source_part" type="object" string="Source" icon="fa-external-link" title="Source"/>
+        <button name="action_open_picking" type="object" string="Stock" icon="fa-cubes" invisible="not picking_id" title="Stock"/>
       </list>
     </field>
   </record>
@@ -269,7 +269,7 @@
               <field name="history_job_id"/>
               <field name="vehicle_id"/>
               <field name="part_id"/>
-              <field name="product_id"/>
+              <field name="part_date" readonly="1"/><field name="description_snapshot" readonly="1"/><field name="serial_reference" readonly="1"/><field name="freight_cost" readonly="1"/><field name="markup_percent" readonly="1"/><field name="taxable" readonly="1"/><field name="charge_amount" readonly="1"/><field name="product_id"/>
               <field name="uom_id"/>
             </group>
             <group>
@@ -326,11 +326,11 @@
         <field name="state_scope"/>
         <field name="filter_type"/>
         <field name="repair_code_id" optional="show"/>
-        <field name="assembly_id" optional="show"/>
+        <field name="assembly_code_id" optional="show"/>
         <field name="cost_code_id" optional="show"/>
         <field name="user_id" groups="fleetone_maintenance_history.group_fleetone_mh_manager" optional="show"/>
         <field name="active"/>
-        <button name="action_open_results" type="object" string="Review" class="btn-link" icon="fa-search"/>
+        <button name="action_open_results" type="object" string="Review" class="btn-link" icon="fa-search" title="Review"/>
       </list>
     </field>
   </record>
@@ -361,7 +361,7 @@
             <group>
               <field name="filter_type"/>
               <field name="repair_code_id" invisible="filter_type != 'repair_code'" required="filter_type == 'repair_code'"/>
-              <field name="assembly_id" invisible="filter_type != 'assembly'" required="filter_type == 'assembly'"/>
+              <field name="assembly_code_id" invisible="filter_type != 'assembly'" required="filter_type == 'assembly'"/>
               <field name="cost_code_id" invisible="filter_type != 'cost_code'" required="filter_type == 'cost_code'"/>
               <field name="active"/>
             </group>
@@ -378,4 +378,3 @@
     <field name="context">{'default_user_id': uid}</field>
   </record>
 </odoo>
-

@@ -1,3 +1,5 @@
+
+
 # FleetOne Repair — FleetWise Version 6 Parity
 
 | FleetWise target | FleetOne Repair adaptation | Source status |
@@ -26,4 +28,5 @@
 | Workshop technician capacity | named owner `fleetone_workshop` #23 | DEFERRED WITH CONTRACT |
 | Consolidated Maintenance History | named owner #24 | DEFERRED WITH CONTRACT |
 | Recall campaign RO generation | named owner #25 | DEFERRED WITH CONTRACT |
+
 

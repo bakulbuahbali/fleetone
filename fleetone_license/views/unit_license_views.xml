@@ -22,7 +22,7 @@
                 <field name="priority" widget="badge" optional="show"/>
                 <field name="responsible_user_id" optional="hide"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
-                <button name="action_open_specialized_record" type="object" string="Open" icon="fa-external-link"/>
+                <button name="action_open_specialized_record" type="object" string="Open" icon="fa-external-link" title="Open"/>
             </list>
         </field>
     </record>
@@ -71,13 +71,13 @@
                 <sheet>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck">
+                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck" title="Vehicle">
                             <span class="o_stat_text">Unit</span>
                         </button>
-                        <button name="action_view_attachments" type="object" class="oe_stat_button" icon="fa-paperclip">
+                        <button name="action_view_attachments" type="object" class="oe_stat_button" icon="fa-paperclip" title="Paperclip">
                             <field name="attachment_count" widget="statinfo" string="Files"/>
                         </button>
-                        <button name="action_open_activities" type="object" class="oe_stat_button" icon="fa-clock-o">
+                        <button name="action_open_activities" type="object" class="oe_stat_button" icon="fa-clock-o" title="Clock o">
                             <field name="activity_count" widget="statinfo" string="Activities"/>
                         </button>
                     </div>

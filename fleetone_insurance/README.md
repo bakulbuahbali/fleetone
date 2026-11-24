@@ -29,4 +29,3 @@ FleetWise Documentation Version 6 is the functional blueprint. FleetOne adapts i
 ## Validation boundary
 
 This package is source/static validated only. It does **not** claim Windows Odoo install, upgrade, registry, database, report-rendering or permission-runtime PASS until the user executes those gates in the real Odoo 19 environment.
-

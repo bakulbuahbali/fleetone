@@ -1,4 +1,3 @@
-
 # FleetOne Security — UI/UX Matrix
 
 | Model / extension | List | Form | Search | Statusbar | Action button | Smart button | Body/O2M button | Decision |

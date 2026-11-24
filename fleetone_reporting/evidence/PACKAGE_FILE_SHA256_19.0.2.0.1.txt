@@ -84,3 +84,4 @@ a72b975261d10180bd83855676db3c73dad98236bf90536c419f1e6d8a25094b  wizards/kpi_re
 7c07a170ac27c8a539f26e634c5a5c89745822989661578cd11512914b949ff5  wizards/schedule_report_wizard.py
 7fbdfcadf27b5076b96dfdc55b564da3d2bfbe4d56053e5ddecddb4c4899db2d  wizards/schedule_report_wizard_views.xml
 
+

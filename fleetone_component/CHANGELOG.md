@@ -1,3 +1,34 @@
+## 19.0.2.2.2 — 2026-10-12 — Runtime Cleanliness R2
+
+Effective label and unsupported tracking parameter corrections. R1 business changes preserved. Source checks strengthened to include False-valued parameters and related metadata. Target Windows runtime/UI validation pending.
+
+## 19.0.2.2.1 — 2026-10-12 — Runtime Cleanliness R1
+
+release validation metadata; release version; tracking/stock.move; translated index; unique field labels; view accessibility/xpath.
+
+Consolidated source correction. Database, browser UI and business UAT acceptance remain pending on the target Windows instance. See the suite README_UPGRADE_ID.md and VALIDATION_REPORT_ID.md.
+
+## 19.0.2.2.0 — FleetWise gap batch 01
+- Linked Component Templates/Registries to the canonical Assembly Code without conflating Assembly with Component Category.
+- Added repair-time warranty evaluation using date, installation odometer, and installation hour evidence with an explicit review state for missing evidence.
+- Added Assembly search/grouping and company-consistency validation.
+
+# Changelog
+
+## 19.0.2.1.1
+- Runtime-proven Odoo XML loader correction.
+- Removed BOM/blank prefixes before XML declarations across the entire active `fleetone_component` addon, not only the first failing security XML.
+- Preserved the FleetWise pages 1–34 Assembly Code correction and kept Component Category as a distinct classification authority.
+- Re-audited manifest assets, Python AST, XML parseability, CSV parseability, XML declaration byte position, Odoo 19 `<tree>` usage, and dependency direction.
+- Windows Odoo runtime upgrade remains pending until this exact package is tested.
+
+
+# Changelog
+
+## 19.0.2.1.0
+- Added dedicated `fleetone.assembly.code`; Component Category remains a separate classification authority.
+
+
 
 # Changelog
 
@@ -24,4 +55,7 @@
 - Prevented production loading of dogfooding/sample records.
 - Added professional Component Registry workflow UI, smart buttons, body action, One2many row actions, Unit integration, settings, search/list quality, and analysis continuity.
 - Added 28 meaningful Odoo test methods plus deterministic source/static validation and enterprise evidence documents.
+
+
+
 

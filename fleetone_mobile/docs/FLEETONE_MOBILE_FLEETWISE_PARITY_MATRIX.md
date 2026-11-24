@@ -1,3 +1,4 @@
+
 # FleetOne Mobile — FleetWise Version 6 Parity
 
 FleetWise Version 6 explicitly documents Pre Trip Inspection with Unit and Employee,
@@ -18,3 +19,4 @@ inspection model.
 
 Mobile security, offline synchronization and token governance are modern enterprise
 extensions; they are not claimed as pixel-for-pixel legacy FleetWise features.
+

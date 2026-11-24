@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 from odoo import Command, fields
 from odoo.tests.common import TransactionCase

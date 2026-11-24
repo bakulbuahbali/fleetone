@@ -1,0 +1,20 @@
+{
+  "version": "19.0.1.0.4",
+  "baseline": "QueryOne 19.0.1.0.3 from fleetone(20261102-005900).md",
+  "changed_or_added": [
+    "__manifest__.py",
+    "CHANGELOG.md",
+    "scripts/verify_guardrails.py",
+    "models/query.py",
+    "tests/test_approval_refresh.py",
+    "tests/__init__.py",
+    "docs/APPROVAL_REFRESH_FIX_19.0.1.0.4_ID.md",
+    "docs/APPROVAL_REFRESH_CONTROL_FLOW_TESTS_19.0.1.0.4.txt",
+    "docs/ENTERPRISE_COMPLETENESS_MATRIX.md"
+  ],
+  "standalone_control_flow_checks_passed": 8,
+  "new_orm_tests_not_run": 4,
+  "native_runtime": "NOT_RUN",
+  "business_dependencies_added": [],
+  "security_and_policies_changed": false
+}

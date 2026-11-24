@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.0.2.0.1 — 2026-10-12 — Runtime Cleanliness R1
+
+FontAwesome icon names; release validation metadata; release version; view accessibility/xpath.
+
+Consolidated source correction. Database, browser UI and business UAT acceptance remain pending on the target Windows instance. See the suite README_UPGRADE_ID.md and VALIDATION_REPORT_ID.md.
+
+
 ## 19.0.2.0.0
 
 - Rebuilt `fleetone_dashboard` #37 from the latest supplied FleetOne composite.
@@ -14,3 +21,4 @@
 - Replaced legacy constraint patterns with Odoo 19 `models.Constraint` where applicable.
 - Added Enterprise Development Guardrail Hard Gates 0–15, deterministic validators,
   negative mutation tests and prepared runtime tests.
+

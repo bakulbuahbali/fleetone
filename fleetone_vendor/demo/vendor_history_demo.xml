@@ -6,6 +6,8 @@
         <record id="fleetone_vendor_history_demo_alpha_001" model="fleetone.vendor.history">
             <field name="vendor_id" ref="fleetone_vendor_demo_alpha"/>
             <field name="date">2025-01-10 09:15:00</field>
+            <field name="event_type">service</field>
+            <field name="summary">DEMO: preventive maintenance service</field>
         </record>
 
         <record id="fleetone_vendor_history_demo_alpha_002" model="fleetone.vendor.history">
@@ -15,7 +17,7 @@
 
         <!-- Vendor Beta: history entries -->
         <record id="fleetone_vendor_history_demo_beta_001" model="fleetone.vendor.history">
-            <field name="vendor_id" ref="fleetone_vendor_demo_beta"/>
+            <field name="vendor_id" ref="fleetone_vendor_demo_bravo"/>
             <field name="date">2025-03-05 10:00:00</field>
         </record>
 

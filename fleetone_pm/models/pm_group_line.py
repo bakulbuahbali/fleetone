@@ -116,6 +116,7 @@ class FleetOnePMGroupLine(models.Model):
     @api.constrains(
         "service_level",
         "interval_days",
+        "interval_months",
         "interval_miles",
         "interval_hours",
         "interval_fuel",
@@ -126,7 +127,7 @@ class FleetOnePMGroupLine(models.Model):
         for line in self:
             if line.service_level <= 0:
                 raise ValidationError(_("Service Level must be greater than zero."))
-            values = [line.interval_days, line.interval_miles, line.interval_hours, line.interval_fuel, line.interval_other]
+            values = [line.interval_months, line.interval_days, line.interval_miles, line.interval_hours, line.interval_fuel, line.interval_other]
             if any(value < 0 for value in values):
                 raise ValidationError(_("PM service intervals cannot be negative."))
             if not any(value > 0 for value in values):
@@ -216,4 +217,3 @@ class FleetOnePMGroupLine(models.Model):
             if self.env["fleetone.vehicle.pm.schedule"].with_context(active_test=False).search_count([("group_line_id", "=", line.id)]):
                 raise UserError(_("Archive this PM template line instead of deleting it because Unit schedules reference it."))
         return super().unlink()
-

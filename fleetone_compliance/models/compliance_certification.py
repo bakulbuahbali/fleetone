@@ -180,4 +180,3 @@ class FleetOneComplianceCertification(models.Model):
             rec._iw({'state': 'expired'})
             rec._event(_('Compliance Certificate expired automatically.'))
         return True
-

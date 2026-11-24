@@ -1,3 +1,7 @@
+
+
+
+
 # -*- coding: utf-8 -*-
 """Protected Trip-inspection provenance on canonical Tickler records."""
 
@@ -33,3 +37,7 @@ class FleetOneVehicleTickler(models.Model):
             return False
         require_trip_viewer(self.env)
         return {"type": "ir.actions.act_window", "name": _("Trip"), "res_model": "fleetone.trip", "res_id": self.trip_id.id, "view_mode": "form", "target": "current"}
+
+
+
+

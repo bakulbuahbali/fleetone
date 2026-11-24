@@ -153,7 +153,7 @@ class FleetOneInsuranceClaim(models.Model):
     settlement_note = fields.Text(copy=False, help="Settlement explanation or reconciliation note; this does not post accounting.")
     responsible_user_id = fields.Many2one(
         "res.users", required=True, default=lambda self: self.env.user, ondelete="restrict", tracking=True
-    )
+    , string='Insurance Claim Owner')
 
     _uniq_claim_number_company = models.Constraint(
         "UNIQUE(claim_number, company_id)",
@@ -407,4 +407,3 @@ class FleetOneInsuranceClaim(models.Model):
     def action_print_claim(self):
         self.ensure_one(); require_insurance_viewer(self.env)
         return self.env.ref("fleetone_insurance.action_report_insurance_claim").report_action(self)
-

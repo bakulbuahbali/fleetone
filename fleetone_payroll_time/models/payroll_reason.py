@@ -58,3 +58,4 @@ class FleetOnePayrollReason(models.Model):
         if self.env["fleetone.driver.time"].search_count([("reason_id", "in", self.ids)]):
             raise ValidationError(_("Reason codes already used by Time Tracker records must be archived, not deleted."))
         return super().unlink()
+

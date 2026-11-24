@@ -42,4 +42,3 @@ class FleetoneTrackerUnit(models.Model):
             "view_mode": "list,kanban,form",
             "domain": [("vehicle_id", "=", self.vehicle_id.id), ("due_status", "in", ["due_soon", "due", "overdue"])],
         }
-

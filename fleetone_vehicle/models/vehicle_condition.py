@@ -1,4 +1,7 @@
 
+
+
+
 # -*- coding: utf-8 -*-
 """Vehicle condition master.
 
@@ -34,4 +37,8 @@ class FleetOneVehicleCondition(models.Model):
         help="If enabled, this condition indicates the unit should not be dispatched.",
     )
     color = fields.Integer(string="Color Index")
+
+
+
+
 

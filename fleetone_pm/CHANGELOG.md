@@ -1,3 +1,33 @@
+## 19.0.2.3.0 — 13 Oktober 2026
+
+PM completion dari identitas RO yang sama dipakai ulang; nilai meter berbeda ditolak sebagai koreksi terpisah. Konversi distance saat handoff mengikuti UOM meter PM.
+
+Static-only release verification; Odoo registry, upgrade, migrations and Windows workflows require runtime UAT.
+
+# Changelog
+
+## 19.0.2.1.2 — 2026-10-12 — Runtime Cleanliness R1
+
+release validation metadata; release version; unique field labels; view accessibility/xpath.
+
+Consolidated source correction. Database, browser UI and business UAT acceptance remain pending on the target Windows instance. See the suite README_UPGRADE_ID.md and VALIDATION_REPORT_ID.md.
+
+
+## 19.0.2.1.1
+- Runtime-proven Odoo 19 XML loader correction for `fleetone_pm`.
+- Removed BOM/blank prefixes before XML declarations across every active PM XML file, including `security/pm_security.xml`.
+- Normalized CSV prefixes so ACL headers are the first logical row.
+- Re-audited Python AST, XML parseability, CSV/ACL structure, manifest assets, dependency direction, Odoo 19 `<list>` compatibility, and core PM business contracts as one bounded runtime family.
+- Preserved FleetWise PM Group, PM Group Schedule, Unit PM Schedule template propagation, EACH/AT, FLOATING/REGULAR, service-level hierarchy, and Days/Miles/Hours/Fuel/Other Meter semantics.
+- Windows Odoo runtime upgrade remains pending until this exact package upgrades successfully.
+
+
+# Changelog
+
+## 19.0.2.1.0
+- Added real Assembly Code linkage to PM Repair Code while preserving Component Category separately.
+
+
 # Changelog
 
 ## 19.0.2.0.3 — Odoo 19 inherited-view selector repair
@@ -49,4 +79,3 @@
 - Added 50 prepared Odoo tests and deterministic source validation.
 - Replaced legacy `_sql_constraints` style with Odoo 19 `models.Constraint` only.
 - No Core247 dependency and no executable dependency on FleetOne addon #21 or later.
-

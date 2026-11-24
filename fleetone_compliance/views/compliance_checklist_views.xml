@@ -61,7 +61,7 @@
             <field name="evidence_instruction" nolabel="1"/>
           </group>
           <div class="d-flex gap-2 my-2">
-            <button name="action_open_requirement" type="object" string="Open Requirement" class="btn btn-secondary" icon="fa-external-link"/>
+            <button name="action_open_requirement" type="object" string="Open Requirement" class="btn btn-secondary" icon="fa-external-link" title="Open Requirement"/>
           </div>
         </sheet>
       </form>
@@ -74,4 +74,3 @@
     <field name="search_view_id" ref="view_compliance_checklist_search"/>
   </record>
 </odoo>
-

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_assembly_code_search" model="ir.ui.view">
+        <field name="name">fleetone.assembly.code.search</field>
+        <field name="model">fleetone.assembly.code</field>
+        <field name="arch" type="xml">
+            <search string="Search Assembly Codes">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter name="active" string="Active" domain="[('active','=',True)]"/>
+                <filter name="archived" string="Archived" domain="[('active','=',False)]"/>
+                <group>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_fleetone_assembly_code_list" model="ir.ui.view">
+        <field name="name">fleetone.assembly.code.list</field>
+        <field name="model">fleetone.assembly.code</field>
+        <field name="arch" type="xml">
+            <list string="Assembly Codes" default_order="sequence,code">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleetone_assembly_code_form" model="ir.ui.view">
+        <field name="name">fleetone.assembly.code.form</field>
+        <field name="model">fleetone.assembly.code</field>
+        <field name="arch" type="xml">
+            <form string="Assembly Code">
+                <header>
+                    <button name="action_archive" type="object" string="Archive"
+                            groups="fleetone_component.group_fleetone_component_manager"
+                            invisible="not active"/>
+                    <button name="action_restore" type="object" string="Restore" class="btn-primary"
+                            groups="fleetone_component.group_fleetone_component_manager"
+                            invisible="active"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Engine, Transmission, Body, Hydraulics..."/></h1>
+                        <div class="o_row"><field name="code" class="oe_inline" placeholder="ENGINE"/></div>
+                    </div>
+                    <group>
+                        <group string="Master Identity">
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Business Definition">
+                            <field name="description"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Repair Scope Guidance">
+                            <field name="repair_scope_note" nolabel="1"
+                                   placeholder="Explain which repair work belongs to this major Unit assembly."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fleetone_assembly_code" model="ir.actions.act_window">
+        <field name="name">Assembly Codes</field>
+        <field name="res_model">fleetone.assembly.code</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleetone_assembly_code_search"/>
+        <field name="context">{'search_default_active': 1}</field>
+    </record>
+</odoo>
+
+
+

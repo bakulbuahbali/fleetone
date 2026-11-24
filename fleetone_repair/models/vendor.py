@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 from odoo import fields, models, _
 from .common import require_repair_viewer
@@ -21,4 +23,5 @@ class FleetOneVendor(models.Model):
         return {"type":"ir.actions.act_window","name":_("Vendor Repair Orders"),
                 "res_model":"fleetone.repair.order","view_mode":"list,form",
                 "domain":["|",("vendor_id","=",self.id),("id","in",labor_order_ids)]}
+
 

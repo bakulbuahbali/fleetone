@@ -206,7 +206,15 @@ class FleetOneCostAnalytics(models.Model):
         if not company:
             raise UserError(_("Company does not exist."))
 
-        start, end = self._period_bounds(year, month)
+        if not self.env.su and company not in self.env.companies:
+            raise AccessError(_("Cost recompute is restricted to your allowed companies."))
+        if not 1900 <= int(year) <= 9999 or not 1 <= int(month) <= 12:
+            raise ValidationError(_("Select a valid calendar year and month."))
+        # Serialize same-period rebuilds; repeated or concurrent calls cannot
+        # manufacture duplicate rows when dimensions are NULL.
+        self.env.cr.execute("SELECT pg_advisory_xact_lock(%s, %s)",
+                            (company.id, int(year) * 12 + int(month)))
+        start, end = self._period_bounds(int(year), int(month))
         amount_map = defaultdict(float)
         count_map = defaultdict(int)
         distance_map = defaultdict(float)
@@ -295,6 +303,8 @@ class FleetOneCostAnalytics(models.Model):
         self._require_recompute_manager()
         date_from = fields.Date.to_date(date_from)
         date_to = fields.Date.to_date(date_to)
+        if not date_from or not date_to:
+            raise UserError(_("Start date and End date are required."))
         if date_from > date_to:
             raise UserError(_("Start date must be on or before End date."))
         company = self.env["res.company"].browse(company_id) if company_id else self.env.company
@@ -307,10 +317,12 @@ class FleetOneCostAnalytics(models.Model):
 
     @api.model
     def cron_recompute_cost_kpi(self, months_back: int = 6):
-        # Cron elevates only this bounded recompute operation.
+        # Public API retains its name, but cannot grant arbitrary callers sudo.
+        self._require_recompute_manager()
         fallback = max(1, min(int(months_back or 6), 60))
         today = fields.Date.context_today(self)
-        for company in self.env["res.company"].sudo().search([]):
+        companies = self.env["res.company"].sudo().search([]) if self.env.su else self.env.companies
+        for company in companies:
             window = max(
                 1,
                 min(int(company.fleetone_cost_analytics_months_back or fallback), 60),
@@ -343,17 +355,11 @@ class FleetOneCostAnalytics(models.Model):
         start, end = self._period_bounds(self.year, self.month)
         model = self._src_models()[self.source]
         domain = self._domain_for_period(model, self.company_id.id, start, end)
-        if self.vehicle_id:
-            domain.append(("vehicle_id", "=", self.vehicle_id.id))
-        if self.cost_code_id:
-            domain.append(("cost_code_id", "=", self.cost_code_id.id))
-        if self.department_id:
-            domain.append(("department_id", "=", self.department_id.id))
-        if self.location_id:
-            domain.append(("location_id", "=", self.location_id.id))
+        for field_name in ("vehicle_id", "cost_code_id", "department_id", "location_id"):
+            domain.append((field_name, "=", self[field_name].id or False))
         vendor_field = self._vendor_field(model)
-        if self.vendor_id and vendor_field:
-            domain.append((vendor_field, "=", self.vendor_id.id))
+        if vendor_field:
+            domain.append((vendor_field, "=", self.vendor_id.id or False))
         return model, domain
 
     def _compute_source_record_count(self):

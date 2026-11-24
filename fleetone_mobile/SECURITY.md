@@ -1,3 +1,4 @@
+
 # FleetOne Mobile Security
 
 ## Identity and token boundary
@@ -27,3 +28,4 @@
 - Record rules isolate own-user evidence and allowed companies; Supervisor/Auditor/Manager visibility expands only within allowed companies.
 - Fuel Draft maps FleetOne Driver to the linked Fuel `hr.employee`; unmapped drivers are rejected.
 - Mobile refuses Fuel `pump_import`, preserving Integration/Fuel ownership.
+

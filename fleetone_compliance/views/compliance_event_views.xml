@@ -71,7 +71,7 @@
             <field name="detail" nolabel="1"/>
           </group>
           <div class="d-flex gap-2 my-2">
-            <button name="action_open_source" type="object" string="Open Source Record" class="btn btn-secondary" icon="fa-external-link"/>
+            <button name="action_open_source" type="object" string="Open Source Record" class="btn btn-secondary" icon="fa-external-link" title="Open Source Record"/>
           </div>
         </sheet>
       </form>
@@ -84,4 +84,3 @@
     <field name="search_view_id" ref="view_compliance_event_search"/>
   </record>
 </odoo>
-

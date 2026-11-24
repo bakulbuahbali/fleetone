@@ -7,6 +7,7 @@ one-to-one with an Inside Repair Order instead of creating a competing RO engine
 """
 
 from odoo import api, fields, models, _
+from odoo.addons.fleetone_base.tools.domain import boolean_domain
 from odoo.exceptions import AccessError, UserError, ValidationError
 from .common import require_workshop_manager, require_workshop_planner, require_workshop_supervisor
 
@@ -113,35 +114,12 @@ class FleetOneWorkshopOrder(models.Model):
 
     @api.model
     def _search_overdue(self, operator, value):
-        """Translate the live overdue flag into stored-field search criteria.
-
-        ``overdue`` cannot be stored safely because it changes as wall-clock time
-        passes even when no Workshop Order is written.  Odoo 19 therefore needs a
-        search method whenever a search-view filter references this computed field.
-        """
-        if operator not in ("=", "!="):
-            raise NotImplementedError(_("Overdue supports only '=' and '!=' searches."))
-
-        want_overdue = bool(value)
-        if operator == "!=":
-            want_overdue = not want_overdue
-
         now = fields.Datetime.now()
-        if want_overdue:
-            return [
-                ("promised_date", "!=", False),
-                ("promised_date", "<", now),
-                ("state", "not in", ["done", "cancelled"]),
-            ]
-
-        # NOT overdue = no promise, promise not yet passed, or lifecycle already final.
-        return [
-            "|",
-            ("promised_date", "=", False),
-            "|",
-            ("promised_date", ">=", now),
-            ("state", "in", ["done", "cancelled"]),
-        ]
+        return boolean_domain(operator, value, [
+            ("promised_date", "!=", False),
+            ("promised_date", "<", now),
+            ("state", "not in", ["done", "cancelled"]),
+        ])
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -413,4 +391,3 @@ class FleetOneWorkshopOrder(models.Model):
             if not duplicate:
                 order.activity_schedule("mail.mail_activity_data_todo", user_id=user.id, summary="Workshop order overdue", note=_("Promised ready date has passed. Review bay, technician and parts blockers."))
         return True
-

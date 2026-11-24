@@ -103,3 +103,4 @@ class FleetoneReportingReport(models.Model):
         action["context"] = {"default_report_id": self.id, "default_company_id": self.company_id.id or self.env.company.id}
         return action
 
+

@@ -1,3 +1,7 @@
+
+
+
+
 # FleetOne Trip — FleetWise V6 Parity Matrix
 
 FleetWise V6 does **not** document a dedicated Trip module. Its direct functional
@@ -17,3 +21,7 @@ FleetOne adapts that behavior without bypassing canonical predecessor owners.
 | Failed finding follow-up | owner-safe optional canonical Tickler | ENTERPRISE EXTENSION |
 | Update Unit Meter | Trip does not bypass Meter owner; canonical Meter records remain separate | OWNER-SAFE ODOO ADAPTATION |
 | Route/stops/dispatch/KPI | Current FleetOne Trip structure, not stated as FleetWise parity | FLEETONE ENTERPRISE EXTENSION |
+
+
+
+

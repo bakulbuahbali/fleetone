@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError
@@ -10,13 +12,13 @@ class FleetOneRepairPartTransaction(models.Model):
 
     name = fields.Char(required=True, readonly=True, copy=False, index=True)
     repair_order_id = fields.Many2one("fleetone.repair.order", required=True, readonly=True, ondelete="restrict", index=True)
-    part_line_id = fields.Many2one("fleetone.repair.part", required=True, readonly=True, ondelete="restrict", index=True)
+    part_line_id = fields.Many2one("fleetone.repair.part", readonly=True, ondelete="set null", index=True)
     job_id = fields.Many2one("fleetone.repair.job", required=True, readonly=True, ondelete="restrict", index=True)
     company_id = fields.Many2one("res.company", required=True, readonly=True, index=True)
     vehicle_id = fields.Many2one("fleet.vehicle", required=True, readonly=True, ondelete="restrict", index=True)
     transaction_date = fields.Datetime(required=True, readonly=True, index=True)
     transaction_type = fields.Selection(
-        [("issue","Stock Issue"),("return","Stock Return"),("vendor_issue","Vendor Part Issue"),("vendor_return","Vendor Part Return")],
+        [("issue","Stock Issue"),("return","Stock Return"),("vendor_issue","Vendor Part Issue"),("vendor_return","Vendor Part Return"),("vendor_added","Vendor Line Added"),("vendor_changed","Vendor Line Changed"),("vendor_removed","Vendor Line Removed")],
         required=True, readonly=True, index=True,
     )
     part_id = fields.Many2one("fleetone.part", required=True, readonly=True, ondelete="restrict", index=True)
@@ -29,6 +31,8 @@ class FleetOneRepairPartTransaction(models.Model):
     stock_move_id = fields.Many2one("stock.move", readonly=True, ondelete="restrict")
     user_id = fields.Many2one("res.users", required=True, readonly=True)
     note = fields.Text(readonly=True)
+    before_values = fields.Text(readonly=True)
+    after_values = fields.Text(readonly=True)
 
     _name_company_unique = models.Constraint(
         "UNIQUE(name, company_id)",
@@ -84,4 +88,5 @@ class FleetOneRepairPartTransaction(models.Model):
         if not self.picking_id:
             return False
         return {"type": "ir.actions.act_window", "res_model": "stock.picking", "res_id": self.picking_id.id, "view_mode": "form"}
+
 

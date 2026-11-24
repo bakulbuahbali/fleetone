@@ -99,4 +99,3 @@ class FleetOnePMCase(TransactionCase):
         }
         values.update(extra)
         return self.env["fleetone.vehicle.pm.schedule"].with_user(self.pm_user).create(values)
-

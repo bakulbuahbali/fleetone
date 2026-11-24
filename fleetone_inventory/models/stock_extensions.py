@@ -65,6 +65,10 @@ class StockLocation(models.Model):
             or "company_id" in vals
         )
         if location_contract_change:
+            mapped = self.env["fleetone.location"].search_count([
+                ("fleetone_inventory_source_location_id", "in", self.ids)], limit=1)
+            if mapped:
+                raise ValidationError(_("This stock location is mapped as an operational Inventory Source. Remove the mapping first."))
             Master = self.env["fleetone.inventory.master"]
             for location in self:
                 active_profiles = Master.search_count([

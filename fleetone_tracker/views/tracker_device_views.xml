@@ -73,13 +73,13 @@
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_open_current_vehicle" type="object" class="oe_stat_button"
-                                icon="fa-truck" invisible="not current_vehicle_id">
+                                icon="fa-truck" invisible="not current_vehicle_id" title="Vehicle">
                             <div class="o_stat_info"><span class="o_stat_text">Current Vehicle</span></div>
                         </button>
-                        <button name="action_open_assignments" type="object" class="oe_stat_button" icon="fa-link">
+                        <button name="action_open_assignments" type="object" class="oe_stat_button" icon="fa-link" title="Link">
                             <div class="o_stat_info"><span class="o_stat_text">Assignments</span></div>
                         </button>
-                        <button name="action_open_device_history" type="object" class="oe_stat_button" icon="fa-history">
+                        <button name="action_open_device_history" type="object" class="oe_stat_button" icon="fa-history" title="History">
                             <div class="o_stat_info"><span class="o_stat_text">Device History</span></div>
                         </button>
                     </div>
@@ -127,7 +127,7 @@
                                     <field name="date_end"/>
                                     <field name="reason"/>
                                     <field name="is_active_assignment"/>
-                                    <button name="action_open_vehicle" type="object" string="Vehicle" icon="fa-truck"/>
+                                    <button name="action_open_vehicle" type="object" string="Vehicle" icon="fa-truck" title="Vehicle"/>
                                     <button name="action_remove" type="object" string="Remove"
                                             invisible="not is_active_assignment"
                                             groups="fleetone_tracker.group_fleetone_tracker_manager"/>

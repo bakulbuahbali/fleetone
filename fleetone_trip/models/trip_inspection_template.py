@@ -1,3 +1,7 @@
+
+
+
+
 # -*- coding: utf-8 -*-
 """Reusable pre/post-trip inspection templates."""
 
@@ -63,3 +67,7 @@ class FleetOneTripInspectionTemplate(models.Model):
     def action_open_inspections(self):
         self.ensure_one()
         return {"type": "ir.actions.act_window", "name": _("Inspections"), "res_model": "fleetone.trip.inspection", "view_mode": "list,form", "domain": [("template_id", "=", self.id)]}
+
+
+
+

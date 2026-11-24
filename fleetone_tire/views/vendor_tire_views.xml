@@ -6,13 +6,13 @@
     <field name="inherit_id" ref="fleetone_vendor.view_fleetone_vendor_form"/>
     <field name="arch" type="xml">
       <xpath expr="//div[@name='button_box']" position="inside">
-        <button name="action_view_fleetone_purchased_tires" type="object" class="oe_stat_button" icon="fa-circle-o" groups="fleetone_tire.group_fleetone_tire_viewer" invisible="fleetone_tire_purchase_count == 0">
+        <button name="action_view_fleetone_purchased_tires" type="object" class="oe_stat_button" icon="fa-circle-o" groups="fleetone_tire.group_fleetone_tire_viewer" invisible="fleetone_tire_purchase_count == 0" title="Circle o">
           <field name="fleetone_tire_purchase_count" widget="statinfo" string="Purchased Tires"/>
         </button>
-        <button name="action_view_fleetone_tire_flats" type="object" class="oe_stat_button" icon="fa-wrench" groups="fleetone_tire.group_fleetone_tire_viewer" invisible="fleetone_tire_flat_count == 0">
+        <button name="action_view_fleetone_tire_flats" type="object" class="oe_stat_button" icon="fa-wrench" groups="fleetone_tire.group_fleetone_tire_viewer" invisible="fleetone_tire_flat_count == 0" title="Repair">
           <field name="fleetone_tire_flat_count" widget="statinfo" string="Tire Repairs"/>
         </button>
-        <button name="action_view_fleetone_tire_retreads" type="object" class="oe_stat_button" icon="fa-refresh" groups="fleetone_tire.group_fleetone_tire_viewer" invisible="fleetone_tire_retread_count == 0">
+        <button name="action_view_fleetone_tire_retreads" type="object" class="oe_stat_button" icon="fa-refresh" groups="fleetone_tire.group_fleetone_tire_viewer" invisible="fleetone_tire_retread_count == 0" title="Refresh">
           <field name="fleetone_tire_retread_count" widget="statinfo" string="Retreads"/>
         </button>
       </xpath>

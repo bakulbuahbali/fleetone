@@ -6,3 +6,4 @@
     <field name="arch" type="xml"><xpath expr="//app[@name='fleetone']" position="inside"><block title="Enterprise Dashboard &amp; Visualization"><setting string="Automatic Dashboard Snapshots" help="Refresh active Dashboard Workspaces on the governed scheduler."><field name="fleetone_dashboard_auto_refresh"/></setting><setting string="Dashboard Snapshot Retention" help="Retention policy for analytical Dashboard snapshots."><field name="fleetone_dashboard_retention_days"/></setting><setting string="Default Dashboard Period" help="Default date period for newly opened Dashboard clients."><field name="fleetone_dashboard_default_period"/></setting></block></xpath></field>
   </record>
 </odoo>
+

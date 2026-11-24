@@ -130,4 +130,3 @@ class ProductSupplierInfo(models.Model):
                     raise ValidationError(
                         _("FleetOne Part and supplier price must belong to the same company.")
                     )
-

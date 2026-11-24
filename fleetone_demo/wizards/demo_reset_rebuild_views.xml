@@ -32,13 +32,10 @@
         </sheet>
         <footer>
           <button name="action_refresh_preview" type="object" string="Refresh Preview" class="btn-secondary"/>
-          <button name="action_confirm" type="object" string="Confirm Reset / Rebuild" class="btn-danger"
-                  invisible="blocked_count != 0"/>
+          <button name="action_confirm" type="object" string="Confirm Reset / Rebuild" class="btn-danger"/>
           <button string="Cancel" special="cancel"/>
         </footer>
       </form>
     </field>
   </record>
 </odoo>
-
-

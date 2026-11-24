@@ -1,0 +1,25 @@
+{
+  "version": "19.0.1.0.5",
+  "baseline": "19.0.1.0.4",
+  "source_snapshot": "fleetone(20261102-050541).md",
+  "source_sha256": "a5f40a9db44fcc299c4c73bf60ad92ca55164981955a20d5426939468337c15e",
+  "changes": [
+    "CHANGELOG.md",
+    "__manifest__.py",
+    "wizard/execute_query_wizard.py",
+    "views/execute_query_wizard_views.xml",
+    "views/confirm_write_wizard_views.xml",
+    "docs/ENTERPRISE_COMPLETENESS_MATRIX.md",
+    "docs/UI_UX_MATRIX.md",
+    "docs/PARAMETER_WIZARD_FIX_19.0.1.0.5_ID.md",
+    "docs/PARAMETER_WIZARD_TEST_RESULT_19.0.1.0.5.txt",
+    "tests/test_wizard_parameter_binding.py",
+    "tests/__init__.py",
+    "scripts/verify_guardrails.py"
+  ],
+  "isolated_checks_passed": 13,
+  "new_orm_tests_provided_not_run": 8,
+  "runtime_status": "NOT_RUN",
+  "approval_refresh_preserved": true,
+  "security_policy_files_modified": false
+}

@@ -1,4 +1,3 @@
-
 # FleetOne Vendor Security
 
 FleetOne Vendor treats ACLs, record rules, and backend method checks as the

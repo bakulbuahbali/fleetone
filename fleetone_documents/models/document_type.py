@@ -8,6 +8,7 @@ from odoo.exceptions import ValidationError
 
 class FleetoneDocumentType(models.Model):
     _name = "fleetone.document.type"
+    _inherit = ["mail.thread"]
     _description = "FleetOne Document Type"
     _order = "sequence, name, id"
     _rec_name = "display_name"

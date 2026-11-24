@@ -1,3 +1,13 @@
+## 19.0.2.2.0 — 2026-10-13
+
+Batch03 berdasarkan export 20261013-012107; rincian ada pada README_BATCH03_ID.md.
+
+## 19.0.2.0.1 — 2026-10-12 — Runtime Cleanliness R1
+
+release validation metadata; release version; translated index; view accessibility/xpath.
+
+Consolidated source correction. Database, browser UI and business UAT acceptance remain pending on the target Windows instance. See the suite README_UPGRADE_ID.md and VALIDATION_REPORT_ID.md.
+
 
 # Changelog
 
@@ -13,4 +23,5 @@
 - Preserved legacy ACL external ID as a safe compatibility alias.
 - Legacy `_sql_constraints`: zero; Odoo 19 `models.Constraint` used instead.
 - Added Odoo 19 UoM common-reference compatibility guard; removed legacy `uom.uom.category_id` assumption.
+
 

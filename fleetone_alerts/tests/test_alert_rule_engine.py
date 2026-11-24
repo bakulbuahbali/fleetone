@@ -63,4 +63,3 @@ class TestAlertRuleEngine(AlertsCase):
     def test_14_auto_resolve_flag_present(self):
         self.assertIn('auto_resolve',self.rule._fields)
         self.assertTrue(self.rule.auto_resolve)
-

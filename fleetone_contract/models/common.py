@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Small authorization/internal-operation helpers for FleetOne Contract."""
 

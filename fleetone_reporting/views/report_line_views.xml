@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
   <record id="view_reporting_line_search" model="ir.ui.view">
     <field name="name">fleetone.reporting.line.search</field><field name="model">fleetone.reporting.line</field>
     <field name="arch" type="xml">
       <search string="Analytical Lines">
-        <field name="source_reference"/><field name="source_model"/><field name="report_id"/><field name="report_type"/><field name="company_id"/><field name="vehicle_id"/><field name="driver_id"/><field name="partner_id"/><field name="state_key"/><field name="category"/><field name="severity"/>
+        <field name="source_reference"/><field name="source_model"/><field name="report_id"/><field name="report_type"/><field name="company_id"/><field name="vehicle_id"/><field name="driver_id"/><field name="partner_id"/><field name="state_key"/><field name="category"/><field name="repair_code_id" readonly="1"/><field name="assembly_code_id" readonly="1"/><field name="cost_code_id" readonly="1"/><field name="department_id" readonly="1"/><field name="severity"/>
         <filter name="exceptions" string="Exceptions" domain="[('is_exception','=',True)]"/>
         <filter name="current_period" string="Current Period" domain="[('period_key','=','current')]"/>
         <filter name="previous_period" string="Previous Period" domain="[('period_key','=','previous')]"/>
@@ -28,11 +28,11 @@
     <field name="arch" type="xml">
       <list string="Analytical Lines" create="0" delete="0" edit="0" decoration-danger="is_exception">
         <field name="period_key"/><field name="bucket_date"/><field name="report_type"/><field name="source_reference"/><field name="vehicle_id" optional="show"/><field name="driver_id" optional="hide"/>
-        <field name="state_key"/><field name="category" optional="show"/><field name="severity" widget="badge"/>
+        <field name="state_key"/><field name="category" optional="show"/><field name="repair_code_id" optional="hide" readonly="1"/><field name="assembly_code_id" optional="hide" readonly="1"/><field name="cost_code_id" optional="hide" readonly="1"/><field name="department_id" optional="hide" readonly="1"/><field name="severity" widget="badge"/>
         <field name="quantity" optional="show"/><field name="quantity_secondary" optional="hide"/><field name="hours" optional="hide"/><field name="distance" optional="hide"/>
         <field name="amount" optional="show" sum="Total"/><field name="amount_secondary" optional="hide"/><field name="variance_amount" optional="show" sum="Variance"/><field name="percent_value" optional="hide"/>
         <field name="due_date" optional="hide"/><field name="is_exception"/>
-        <button name="action_open_source" type="object" string="Source" icon="fa-external-link"/>
+        <button name="action_open_source" type="object" string="Source" icon="fa-external-link" title="Source"/>
       </list>
     </field>
   </record>
@@ -48,7 +48,7 @@
             <group string="Lineage"><field name="run_id" readonly="1"/><field name="report_id" readonly="1"/><field name="report_type" readonly="1"/><field name="period_key" readonly="1"/><field name="bucket_date" readonly="1"/><field name="company_id" readonly="1"/></group>
             <group string="Source"><field name="source_model" readonly="1"/><field name="source_res_id" readonly="1"/><field name="vehicle_id" readonly="1"/><field name="driver_id" readonly="1"/><field name="partner_id" readonly="1"/><field name="location_id" readonly="1"/></group>
           </group>
-          <group string="Classification"><field name="state_key"/><field name="category"/><field name="severity" widget="badge"/><field name="due_date"/><field name="is_exception"/></group>
+          <group string="Classification"><field name="state_key"/><field name="category"/><field name="repair_code_id" readonly="1"/><field name="assembly_code_id" readonly="1"/><field name="cost_code_id" readonly="1"/><field name="department_id" readonly="1"/><field name="severity" widget="badge"/><field name="due_date"/><field name="is_exception"/></group>
           <group string="Measures"><field name="quantity"/><field name="quantity_secondary"/><field name="hours"/><field name="distance"/><field name="amount"/><field name="amount_secondary"/><field name="variance_amount"/><field name="percent_value"/></group>
           <notebook><page string="Text"><field name="text_value"/></page><page string="Notes"><field name="note"/></page></notebook>
         </sheet>

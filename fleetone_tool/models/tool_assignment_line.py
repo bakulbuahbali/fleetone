@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Serialized custody lines for FleetOne Tool Assignment."""
 from odoo import api, fields, models, _
+from odoo.addons.fleetone_base.tools.domain import boolean_domain
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 from .common import (
@@ -68,16 +69,12 @@ class FleetOneToolAssignmentLine(models.Model):
 
     @api.model
     def _search_is_overdue(self, operator, value):
-        if operator not in ("=", "!="):
-            raise NotImplementedError(_("Overdue supports only '=' and '!=' searches."))
-        want = bool(value)
-        if operator == "!=":
-            want = not want
         now = fields.Datetime.now()
-        overdue_domain = [("state", "=", "issued"), ("expected_return_datetime", "!=", False), ("expected_return_datetime", "<", now)]
-        if want:
-            return overdue_domain
-        return ["|", ("state", "!=", "issued"), "|", ("expected_return_datetime", "=", False), ("expected_return_datetime", ">=", now)]
+        return boolean_domain(operator, value, [
+            ("state", "=", "issued"),
+            ("expected_return_datetime", "!=", False),
+            ("expected_return_datetime", "<", now),
+        ])
 
     @api.depends("issue_datetime", "return_datetime", "state")
     def _compute_custody_hours(self):

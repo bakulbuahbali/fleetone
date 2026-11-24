@@ -38,4 +38,3 @@ The authoritative source baseline is the active `fleetone_purchase` content from
 This package is source/static validated. It has **not** been installed or executed in the user's Windows Odoo database by ChatGPT. Fresh install, upgrade, receipt posting and permission tests remain a separate runtime gate.
 
 See `docs/FLEETONE_PURCHASE_ENTERPRISE_DEVELOPMENT_GUARDRAIL.md` and `docs/FLEETONE_PURCHASE_ENTERPRISE_COMPLETENESS_MATRIX.md`.
-

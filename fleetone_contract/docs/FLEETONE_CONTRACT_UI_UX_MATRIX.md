@@ -1,3 +1,4 @@
+
 # FleetOne Contract — UI/UX Matrix
 
 | Model / extension | List | Form | Search | Extra | Enterprise interaction |

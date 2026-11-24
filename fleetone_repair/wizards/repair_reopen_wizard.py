@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 from odoo import fields, models, _
 from odoo.exceptions import ValidationError
@@ -13,6 +15,9 @@ class FleetOneRepairReopenWizard(models.TransientModel):
         self.ensure_one()
         if not (self.reason or "").strip():
             raise ValidationError(_("Reopen Reason is required."))
-        self.repair_order_id._reopen_from_wizard(self)
+        result = self.repair_order_id._reopen_from_wizard(self)
+        if isinstance(result, dict):
+            return result
         return {"type":"ir.actions.act_window_close"}
+
 

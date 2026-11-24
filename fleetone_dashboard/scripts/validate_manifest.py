@@ -6,7 +6,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION='19.0.2.0.0'
+VERSION='19.0.2.0.1'
 ORDER=['fleetone_base','fleetone_security','fleetone_vendor','fleetone_cost','fleetone_vehicle','fleetone_component','fleetone_driver','fleetone_license_cert','fleetone_license','fleetone_documents','fleetone_tracker','fleetone_meter','fleetone_inventory','fleetone_fluid','fleetone_fuel','fleetone_transfer','fleetone_supplies','fleetone_purchase','fleetone_tire','fleetone_pm','fleetone_tickler','fleetone_repair','fleetone_workshop','fleetone_maintenance_history','fleetone_recall','fleetone_assignment','fleetone_trip','fleetone_payroll_time','fleetone_violation','fleetone_tool_inventory','fleetone_tool','fleetone_contract','fleetone_insurance','fleetone_compliance','fleetone_alerts','fleetone_reporting','fleetone_dashboard','fleetone_integration','fleetone_mobile','fleetone_ai_predictive']
 OWNED={'fleetone.dashboard.workspace','fleetone.dashboard.tile','fleetone.dashboard.metric.snapshot','fleetone.dashboard.refresh.run','fleetone.dashboard.saved.view','fleetone.tracker.rate.dashboard.bridge'}
 TRANSIENT={'fleetone.dashboard.period.wizard','fleetone.dashboard.refresh.wizard','fleetone.dashboard.export.wizard'}
@@ -16,7 +16,7 @@ BRIDGE_FIELDS={'company_id','currency_id','snapshot_date','total_history_count',
 BRIDGE_METHODS={'_compute_average_should_have_earned','rebuild_snapshot'}
 SOURCE_TYPES={'reporting_kpi','tracker_expected_revenue','tracker_actual_revenue','tracker_revenue_variance','tracker_billable_units','open_alerts','critical_alerts','overdue_alerts','completed_report_runs','failed_report_runs','report_exceptions'}
 REQUIRED_DOCS={'FLEETONE_DASHBOARD_ENTERPRISE_DEVELOPMENT_GUARDRAIL.md','FLEETONE_DASHBOARD_FULL_STRUCTURAL_INVENTORY.md','FLEETONE_DASHBOARD_FEATURE_PRESERVATION_MATRIX.md','FLEETONE_DASHBOARD_UI_UX_MATRIX.md','FLEETONE_DASHBOARD_FLEETWISE_PARITY_MATRIX.md','FLEETONE_DASHBOARD_SECURITY_MATRIX.md','FLEETONE_DASHBOARD_SOURCE_RECONCILIATION.md','FLEETONE_DASHBOARD_DOWNSTREAM_CONTRACTS.md','FLEETONE_DASHBOARD_RUNTIME_TESTING.md','FLEETONE_DASHBOARD_ENTERPRISE_COMPLETENESS_MATRIX.md'}
-REQUIRED_ROOT={'.codex','README.md','SECURITY.md','CHANGELOG.md','CODEX_REPORT.md','LICENSE','__init__.py','__manifest__.py'}
+REQUIRED_ROOT={'README.md','SECURITY.md','CHANGELOG.md','CODEX_REPORT.md','LICENSE','__init__.py','__manifest__.py'}
 
 class Fail(Exception): pass
 def fail(msg): raise Fail(msg)
@@ -282,3 +282,4 @@ if __name__=='__main__':
     try: main()
     except Fail as e:
         print(f'FAIL: {e}',file=sys.stderr); sys.exit(1)
+

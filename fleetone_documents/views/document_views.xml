@@ -95,23 +95,23 @@
 
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_document_lines" type="object" class="oe_stat_button" icon="fa-files-o">
+                        <button name="action_view_document_lines" type="object" class="oe_stat_button" icon="fa-files-o" title="Files o">
                             <field name="line_count" widget="statinfo" string="Versions"/>
                         </button>
                         <button name="action_open_latest_attachment" type="object" class="oe_stat_button" icon="fa-paperclip"
-                                invisible="not latest_attachment_id">
+                                invisible="not latest_attachment_id" title="Paperclip">
                             <field name="attachment_count" widget="statinfo" string="Files"/>
                         </button>
                         <button name="action_view_vehicle" type="object" class="oe_stat_button" icon="fa-truck"
-                                invisible="not vehicle_id">
+                                invisible="not vehicle_id" title="Vehicle">
                             <span class="o_stat_text">Unit</span>
                         </button>
                         <button name="action_view_driver" type="object" class="oe_stat_button" icon="fa-user"
-                                invisible="not driver_id">
+                                invisible="not driver_id" title="Employee">
                             <span class="o_stat_text">Employee</span>
                         </button>
                         <button name="action_view_driver_profile" type="object" class="oe_stat_button" icon="fa-id-card"
-                                invisible="not driver_profile_id">
+                                invisible="not driver_profile_id" title="Id card">
                             <span class="o_stat_text">Driver</span>
                         </button>
                     </div>
@@ -221,10 +221,14 @@
                                     <field name="is_current"/>
                                     <field name="file_size" optional="hide"/>
                                     <button name="action_open_attachment" type="object" string="Open" icon="fa-external-link"
-                                            invisible="not attachment_id"/>
+                                            invisible="not attachment_id" title="Open"/>
                                     <button name="action_set_as_current" type="object" string="Set Current"
                                             invisible="is_current"
                                             groups="fleetone_documents.group_document_officer"/>
+                                    <button name="action_unlink_keep_attachment" type="object" string="Unlink (Keep File)"
+                                            icon="fa-unlink"
+                                            confirm="Remove this document-version reference while preserving the underlying attachment file?"
+                                            groups="fleetone_documents.group_document_manager" title="Unlink (Keep File)"/>
                                 </list>
                             </field>
                         </page>

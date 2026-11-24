@@ -2,7 +2,7 @@
 <odoo>
     <record id="view_fleetone_pm_repair_code_form_inherit_tickler" model="ir.ui.view">
         <field name="name">fleetone.pm.repair.code.form.inherit.tickler</field><field name="model">fleetone.pm.repair.code</field><field name="inherit_id" ref="fleetone_pm.view_fleetone_pm_repair_code_form"/>
-        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_ticklers" type="object" class="oe_stat_button" icon="fa-thumb-tack" groups="fleetone_tickler.group_fleetone_tickler_viewer"><field name="tickler_count" widget="statinfo" string="Ticklers"/></button></xpath></field>
+        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_ticklers" type="object" class="oe_stat_button" icon="fa-thumb-tack" groups="fleetone_tickler.group_fleetone_tickler_viewer" title="Thumb tack"><field name="tickler_count" widget="statinfo" string="Ticklers"/></button></xpath></field>
     </record>
 </odoo>
 

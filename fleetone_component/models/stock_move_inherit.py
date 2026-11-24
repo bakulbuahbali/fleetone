@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 # Part of FleetOne. See LICENSE file for full copyright and licensing details.
 
@@ -17,7 +16,6 @@ class StockMove(models.Model):
         string="Component Registry",
         index=True,
         ondelete="set null",
-        tracking=True,
         help="Opsional: jika stock move ini memindahkan unit komponen tertentu (serial/registry).",
     )
 
@@ -26,7 +24,6 @@ class StockMove(models.Model):
         string="Component Template",
         index=True,
         ondelete="set null",
-        tracking=True,
         help="Opsional: jika stock move ini terkait template komponen (tanpa serial).",
     )
 
@@ -35,7 +32,6 @@ class StockMove(models.Model):
         string="Component Event",
         index=True,
         ondelete="set null",
-        tracking=False,
         help="Opsional: event FleetOne yang dibuat/dikaitkan saat stock move selesai.",
     )
 
@@ -50,7 +46,6 @@ class StockMove(models.Model):
         string="Component Flow",
         default="none",
         index=True,
-        tracking=True,
         help="Klasifikasi flow komponen untuk memudahkan otomatisasi event registry.",
     )
 
@@ -58,7 +53,6 @@ class StockMove(models.Model):
         "fleet.vehicle",
         string="Related Vehicle",
         index=True,
-        tracking=True,
         ondelete="set null",
         help="Opsional: jika komponen ditransfer/di-issue untuk kendaraan tertentu.",
     )
@@ -193,4 +187,7 @@ class StockMove(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+
+
+
 

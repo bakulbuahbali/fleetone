@@ -37,3 +37,4 @@
     <field name="groups" eval="[(4, ref('group_fleetone_dashboard_viewer'))]"/>
   </record>
 </odoo>
+

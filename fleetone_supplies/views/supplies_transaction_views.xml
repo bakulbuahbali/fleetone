@@ -62,29 +62,29 @@
         <field name="arch" type="xml">
             <form string="Supplies Issue">
                 <header>
-                    <button name="action_check_availability" type="object" string="Check Availability" class="btn-secondary" icon="fa-search" invisible="state != 'draft'" groups="fleetone_supplies.group_fleetone_supplies_user"/>
-                    <button name="action_mark_ready" type="object" string="Mark Ready" class="btn-primary" icon="fa-check" invisible="state != 'draft'" groups="fleetone_supplies.group_fleetone_supplies_user"/>
-                    <button name="action_post_issue" type="object" string="Post Supplies Issue" class="btn-primary" icon="fa-arrow-circle-right" invisible="state != 'ready'" groups="fleetone_supplies.group_fleetone_supplies_user"/>
-                    <button name="action_sync_stock_result" type="object" string="Sync Stock Result" class="btn-primary" icon="fa-refresh" invisible="state != 'waiting_stock'" groups="fleetone_supplies.group_fleetone_supplies_user"/>
-                    <button name="action_cancel" type="object" string="Cancel" class="btn-secondary" icon="fa-times" invisible="state in ['posted', 'cancelled']" groups="fleetone_supplies.group_fleetone_supplies_manager"/>
-                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" class="btn-secondary" icon="fa-undo" invisible="state not in ['ready', 'cancelled']" groups="fleetone_supplies.group_fleetone_supplies_manager"/>
+                    <button name="action_check_availability" type="object" string="Check Availability" class="btn-secondary" icon="fa-search" invisible="state != 'draft'" groups="fleetone_supplies.group_fleetone_supplies_user" title="Check Availability"/>
+                    <button name="action_mark_ready" type="object" string="Mark Ready" class="btn-primary" icon="fa-check" invisible="state != 'draft'" groups="fleetone_supplies.group_fleetone_supplies_user" title="Mark Ready"/>
+                    <button name="action_post_issue" type="object" string="Post Supplies Issue" class="btn-primary" icon="fa-arrow-circle-right" invisible="state != 'ready'" groups="fleetone_supplies.group_fleetone_supplies_user" title="Post Supplies Issue"/>
+                    <button name="action_sync_stock_result" type="object" string="Sync Stock Result" class="btn-primary" icon="fa-refresh" invisible="state != 'waiting_stock'" groups="fleetone_supplies.group_fleetone_supplies_user" title="Sync Stock Result"/>
+                    <button name="action_cancel" type="object" string="Cancel" class="btn-secondary" icon="fa-times" invisible="state in ['posted', 'cancelled']" groups="fleetone_supplies.group_fleetone_supplies_manager" title="Cancel"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" class="btn-secondary" icon="fa-undo" invisible="state not in ['ready', 'cancelled']" groups="fleetone_supplies.group_fleetone_supplies_manager" title="Reset to Draft"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,ready,waiting_stock,posted,cancelled"/>
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_picking" type="object" class="oe_stat_button" icon="fa-exchange" invisible="not picking_id" groups="fleetone_supplies.group_fleetone_supplies_user">
+                        <button name="action_open_picking" type="object" class="oe_stat_button" icon="fa-exchange" invisible="not picking_id" groups="fleetone_supplies.group_fleetone_supplies_user" title="Exchange">
                             <div class="o_stat_info"><span class="o_stat_text">Odoo Stock Issue</span></div>
                         </button>
-                        <button name="action_view_transactions" type="object" class="oe_stat_button" icon="fa-list-alt">
+                        <button name="action_view_transactions" type="object" class="oe_stat_button" icon="fa-list-alt" title="List alt">
                             <field name="transaction_count" widget="statinfo" string="Transactions"/>
                         </button>
-                        <button name="action_view_source_inventory" type="object" class="oe_stat_button" icon="fa-cubes">
+                        <button name="action_view_source_inventory" type="object" class="oe_stat_button" icon="fa-cubes" title="Cubes">
                             <field name="source_inventory_count" widget="statinfo" string="Source Inventory"/>
                         </button>
-                        <button name="action_open_recipient" type="object" class="oe_stat_button" icon="fa-user" invisible="not recipient_id">
+                        <button name="action_open_recipient" type="object" class="oe_stat_button" icon="fa-user" invisible="not recipient_id" title="Employee">
                             <div class="o_stat_info"><span class="o_stat_text">Employee / Driver</span></div>
                         </button>
-                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck" invisible="not vehicle_id">
+                        <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck" invisible="not vehicle_id" title="Vehicle">
                             <div class="o_stat_info"><span class="o_stat_text">Unit / Vehicle</span></div>
                         </button>
                     </div>
@@ -178,8 +178,8 @@
                     </group>
 
                     <div class="mt16 d-flex gap-2" invisible="state != 'posted'">
-                        <button name="action_duplicate_as_draft" type="object" string="Create Similar Issue" class="btn-secondary" icon="fa-copy" groups="fleetone_supplies.group_fleetone_supplies_user"/>
-                        <button name="%(action_report_fleetone_supplies_issue)d" type="action" string="Print Issue Note" class="btn-secondary" icon="fa-print"/>
+                        <button name="action_duplicate_as_draft" type="object" string="Create Similar Issue" class="btn-secondary" icon="fa-copy" groups="fleetone_supplies.group_fleetone_supplies_user" title="Create Similar Issue"/>
+                        <button name="%(action_report_fleetone_supplies_issue)d" type="action" string="Print Issue Note" class="btn-secondary" icon="fa-print" title="Print Issue Note"/>
                     </div>
                 </sheet>
                 <chatter/>
@@ -278,9 +278,9 @@
                             <strong class="fs-5"><field name="name"/></strong>
                             <field name="state" widget="badge"/>
                         </div>
-                        <div><i class="fa fa-user me-1"/><field name="recipient_id"/></div>
-                        <div invisible="not vehicle_id"><i class="fa fa-truck me-1"/><field name="vehicle_id"/></div>
-                        <div><i class="fa fa-archive me-1"/><field name="source_location_id"/></div>
+                        <div><i class="fa fa-user me-1" title="Employee"/><field name="recipient_id"/></div>
+                        <div invisible="not vehicle_id"><i class="fa fa-truck me-1" title="Vehicle"/><field name="vehicle_id"/></div>
+                        <div><i class="fa fa-archive me-1" title="Archive"/><field name="source_location_id"/></div>
                         <div class="mt-2 text-muted">
                             <span><field name="transaction_date"/></span>
                             <span class="float-end"><field name="total_quantity"/> qty</span>
@@ -306,4 +306,3 @@
         <field name="context">{'create': False}</field>
     </record>
 </odoo>
-

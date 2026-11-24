@@ -1,4 +1,7 @@
 
+
+
+
 # -*- coding: utf-8 -*-
 """FleetOne Vehicle / Unit Master enterprise controls.
 
@@ -19,6 +22,7 @@ _INTERNAL_WRITE_TOKEN = object()
 
 
 class FleetVehicle(models.Model):
+    _name = 'fleet.vehicle'
     _inherit = ["fleet.vehicle", "fleetone.security.audit.mixin"]
 
     # ------------------------------------------------------------------
@@ -150,6 +154,8 @@ class FleetVehicle(models.Model):
         "fleetone_front_tire_size",
         "fleetone_rear_tire_size",
         "fleetone_tire_configuration",
+        "fleetone_expected_gph_min",
+        "fleetone_expected_gph_max",
         "fleetone_vehicle_owner_id",
         "fleetone_vehicle_operator_id",
         "fleetone_vehicle_lessor_id",
@@ -202,12 +208,27 @@ class FleetVehicle(models.Model):
         "fleetone_warranty_start",
         "fleetone_warranty_end",
         "fleetone_warranty_notes",
+        "fleetone_standard_warranty_start",
+        "fleetone_standard_warranty_end",
+        "fleetone_standard_warranty_odometer_limit",
+        "fleetone_standard_warranty_hour_limit",
+        "fleetone_standard_warranty_reference",
+        "fleetone_standard_warranty_terms",
+        "fleetone_extended_warranty_start",
+        "fleetone_extended_warranty_end",
+        "fleetone_extended_warranty_odometer_limit",
+        "fleetone_extended_warranty_hour_limit",
+        "fleetone_extended_warranty_reference",
+        "fleetone_extended_warranty_terms",
         "fleetone_udf_unit_1",
         "fleetone_udf_unit_2",
         "fleetone_udf_unit_3",
         "fleetone_udf_unit_4",
         "fleetone_udf_unit_5",
         "fleetone_udf_unit_6",
+        "fleetone_udf_unit_7",
+        "fleetone_udf_unit_8",
+        "fleetone_udf_unit_9",
         "fleetone_internal_notes",
     })
 
@@ -530,6 +551,15 @@ class FleetVehicle(models.Model):
     # ------------------------------------------------------------------
     # Controlled Unit ID action used only by the wizard
     # ------------------------------------------------------------------
+    def _fleetone_after_unit_id_change(self, old_unit_id, new_unit_id, reason):
+        """Stable downstream hook for snapshot/projection owners.
+
+        Later addons (Maintenance History, Recall, etc.) may override this
+        method and refresh their own current-ID projections without Vehicle
+        writing into immutable predecessor tables directly.
+        """
+        return True
+
     def fleetone_change_unit_id(self, new_unit_id, reason):
         self.ensure_one()
         self._fleetone_vehicle_require_manager()
@@ -555,6 +585,7 @@ class FleetVehicle(models.Model):
             raise ValidationError(_("Unit ID must be unique per company."))
 
         self._fleetone_vehicle_internal_write({"fleetone_unit_id": new_unit_id})
+        self._fleetone_after_unit_id_change(old_unit_id, new_unit_id, reason)
         if old_unit_id:
             message = _("Unit ID changed from %s to %s. Reason: %s") % (old_unit_id, new_unit_id, reason)
             event_name = "FleetOne Unit ID changed"
@@ -591,8 +622,9 @@ class FleetVehicle(models.Model):
             "fleetone_security.group_fleetone_security_manager",
             "fleetone_security.group_fleetone_security_admin",
         ))
+        can_picture = Picture.has_access("read")
         for record in self:
-            record.fleetone_picture_count = Picture.search_count([("vehicle_id", "=", record.id)])
+            record.fleetone_picture_count = (Picture.search_count([("vehicle_id", "=", record.id)]) if can_picture else 0)
             record.fleetone_attachment_count = Attachment.search_count([
                 ("res_model", "=", "fleet.vehicle"), ("res_id", "=", record.id)
             ])
@@ -646,4 +678,8 @@ class FleetVehicle(models.Model):
             "domain": [("target_model", "=", "fleet.vehicle"), ("target_res_id", "=", self.id)],
             "context": {"create": False, "edit": False, "delete": False},
         }
+
+
+
+
 

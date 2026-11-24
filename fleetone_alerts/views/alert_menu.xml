@@ -14,4 +14,3 @@
   <menuitem id="menu_fleetone_alert_channels" name="Channels" parent="menu_fleetone_alert_configuration" action="action_alert_channel" sequence="30" />
   <menuitem id="menu_fleetone_alert_settings" name="Settings" parent="menu_fleetone_alert_configuration" action="fleetone_base.action_fleetone_settings" sequence="40" />
 </odoo>
-

@@ -26,4 +26,3 @@
 - Transfer Evidence QWeb PDF action/template;
 - post-install core/security/UI tests;
 - deterministic source validator and enterprise evidence docs.
-

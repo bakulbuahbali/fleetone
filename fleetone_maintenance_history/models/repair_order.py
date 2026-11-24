@@ -33,17 +33,10 @@ class FleetOneRepairOrder(models.Model):
 
     def action_view_maintenance_history(self):
         self.ensure_one()
-        history = self.env["fleetone.maintenance.history"].search([("repair_order_id", "=", self.id)], limit=1)
-        if not history:
-            history = self.env["fleetone.maintenance.history"].sync_from_repair_orders(self)
-        return {
-            "type": "ir.actions.act_window",
-            "name": _("Maintenance History"),
-            "res_model": "fleetone.maintenance.history",
-            "res_id": history.id,
-            "view_mode": "form",
-            "target": "current",
-        }
+        self.check_access("read")
+        return {"type": "ir.actions.act_window", "name": _("All Maintenance History for Unit"),
+                "res_model": "fleetone.maintenance.history", "view_mode": "list,form",
+                "domain": [("vehicle_id", "=", self.vehicle_id.id)], "target": "current"}
 
     def action_refresh_maintenance_history(self):
         self.env["fleetone.maintenance.history"].sync_from_repair_orders(self)

@@ -30,4 +30,3 @@ class TestWorkshopContracts(TransactionCase):
         self.assertTrue(acl)
         self.assertEqual(acl.model_id.model, "fleetone.workshop.order")
         self.assertFalse(acl.perm_unlink)
-

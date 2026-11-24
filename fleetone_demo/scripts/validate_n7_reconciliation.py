@@ -1,5 +1,3 @@
-
-
 #!/usr/bin/env python3
 from pathlib import Path
 import ast, xml.etree.ElementTree as ET
@@ -76,7 +74,7 @@ else:
             errors.append('runtime/XML canonical menu parity drift: '+xmlid)
 
 mt=manifest.read_text(encoding='utf-8-sig')
-if "'version': '19.0.3.0.33'" not in mt: errors.append('version mismatch')
+if "'version': '19.0.3.0.44'" not in mt: errors.append('version mismatch')
 if "'fleetone_base'" not in mt: errors.append('fleetone_base dependency missing')
 if errors:
     print('N7_DETERMINISTIC_RECONCILIATION: FAIL')
@@ -89,5 +87,3 @@ print('MODEL_BY_MODEL_JOURNEY_MENU: PASS')
 print('LEGACY_RECOVERY_XMLIDS_RETIRED: 2')
 print('MUTABLE_SEQUENCE_DEPENDENCY: 0')
 print('PREDECESSOR_MUTATION: 0')
-
-

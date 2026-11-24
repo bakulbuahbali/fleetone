@@ -34,5 +34,3 @@
         <field name="implied_ids" eval="[(6, 0, [ref('group_demo_viewer')])]"/>
     </record>
 </odoo>
-
-

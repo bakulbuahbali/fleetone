@@ -18,3 +18,4 @@
 | Odoo 19 ORM | `models.Constraint`; no legacy `_sql_constraints` | COMPLETE |
 | Source validation | Deterministic source + predecessor + negative gates | COMPLETE |
 | Runtime validation | Must be executed in user's actual Odoo 19 database | PENDING RUNTIME |
+

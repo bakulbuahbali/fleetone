@@ -1,0 +1,57 @@
+
+
+{
+  "addon": "fleetone_repair",
+  "version": "19.0.2.1.1",
+  "source": "fleetone(20261007-024619).md",
+  "proven_defect": "XML declaration prefix/BOM/leading whitespace",
+  "files_extracted": 70,
+  "xml_prefixes_normalized": [
+    "data/repair_cron.xml",
+    "data/repair_sequence.xml",
+    "report/repair_report_actions.xml",
+    "report/repair_report_templates.xml",
+    "security/repair_record_rules.xml",
+    "security/repair_security.xml",
+    "views/fleet_vehicle_views.xml",
+    "views/part_views.xml",
+    "views/pm_repair_code_views.xml",
+    "views/pm_schedule_views.xml",
+    "views/repair_analysis_views.xml",
+    "views/repair_labor_views.xml",
+    "views/repair_menus.xml",
+    "views/repair_order_views.xml",
+    "views/repair_part_transaction_views.xml",
+    "views/repair_part_views.xml",
+    "views/repair_update_log_views.xml",
+    "views/repair_wizard_views.xml",
+    "views/res_config_settings_views.xml",
+    "views/tickler_package_views.xml",
+    "views/tickler_views.xml",
+    "views/vendor_views.xml"
+  ],
+  "csv_prefixes_normalized": [
+    "security/ir.model.access.csv"
+  ],
+  "acl_schema_rebuilt": false,
+  "python_files_checked": 29,
+  "xml_files_checked": 22,
+  "csv_files_checked": 1,
+  "fleetwise_repair_contract": {
+    "general_information": "PRESERVED",
+    "repair_codes": "PRESERVED",
+    "labor_vendor": "PRESERVED",
+    "part_information": "PRESERVED",
+    "close_reopen": "PRESERVED",
+    "assembly_cost_code_defaults": "PRESERVED",
+    "standard_hours": "PRESERVED",
+    "tire_procedure_context": "PRESERVED",
+    "part_warranty_evidence": "PRESERVED",
+    "due_pm_tickler": "PRESERVED",
+    "stock_meter_vendor_handoffs": "PRESERVED"
+  },
+  "source_static_validation": "PASS",
+  "windows_odoo_upgrade": "NOT_YET_CLAIMED"
+}
+
+

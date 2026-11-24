@@ -45,4 +45,3 @@ class FleetoneTrackerUnit(models.Model):
             "view_mode": "list,form,kanban",
             "domain": [("tracker_unit_id", "=", self.id)],
         }
-

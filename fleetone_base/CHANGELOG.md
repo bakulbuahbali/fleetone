@@ -1,8 +1,28 @@
+
+
+## 19.0.2.1.2 — 2026-10-12 — Runtime Cleanliness R2
+
+Effective label and unsupported tracking parameter corrections. R1 business changes preserved. Source checks strengthened to include False-valued parameters and related metadata. Target Windows runtime/UI validation pending.
+
+## 19.0.2.1.1 — 2026-10-12 — Runtime Cleanliness R1
+
+Odoo 19 normalized search operators; release validation metadata; release version; unique field labels; view accessibility/xpath.
+
+Consolidated source correction. Database, browser UI and business UAT acceptance remain pending on the target Windows instance. See the suite README_UPGRADE_ID.md and VALIDATION_REPORT_ID.md.
+
+## 19.0.2.1.0 — FleetWise gap batch 01
+- Added independent Standard and Extended Unit warranty limits by date, odometer, and hour meter while preserving legacy warranty data.
+- Added deterministic Unit warranty evaluation for downstream Repair snapshots.
+- Expanded Unit User Defined Fields and company labels from six to nine and exposed company-specific labels on the Unit form.
+- Added validation for new warranty ranges and limits.
+- Added upgrade migration from legacy Unit warranty dates/notes into the initial Standard coverage tier without deleting legacy evidence.
+- Removed a redundant unmanifested duplicate navigation XML artifact and corrected the source validator regex so the shipped addon validates deterministically.
+
 ## 19.0.2.0.3 — Upgrade-Safe Foundation
 
 - Removed the whole-stack navigation reconciler from the module data load path.
 - Base upgrade no longer performs broad `ir.ui.menu` writes across installed FleetOne addons.
-- Canonical nine Home Menu roots remain defined in `fleetone_menus.xml` / `fleetone_navigation_contract.xml`; downstream addon menu ownership must be corrected explicitly in their own source.
+- Canonical nine Home Menu roots remain defined in `fleetone_menus.xml`; downstream addon menu ownership must be corrected explicitly in their own source.
 - This release does not and cannot clear a pre-existing Odoo module-operation lock in the database; that is runtime state and must be cleared before any upgrade attempt.
 
 ## 19.0.2.0.2 — Home Menu Navigation Contract Correction

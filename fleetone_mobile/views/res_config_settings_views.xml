@@ -5,3 +5,4 @@
     <field name="arch" type="xml"><xpath expr="//form" position="inside"><app string="FleetOne Mobile" name="fleetone_mobile"><block title="Trusted Device &amp; Session Security"><setting string="Access Token Lifetime" help="Short-lived signed bearer token lifetime. Raw tokens are never persisted."><field name="fleetone_mobile_access_ttl_seconds"/></setting><setting string="Refresh Token Lifetime" help="Maximum period before the paired Device must authenticate again."><field name="fleetone_mobile_refresh_ttl_seconds"/></setting></block><block title="Offline Field Operations"><setting string="Maximum Sync Attempts" help="Bounded retries before an operation becomes Dead Letter evidence."><field name="fleetone_mobile_sync_max_attempts"/></setting><setting string="Maximum Media Upload" help="Backend size limit per Mobile photo/document evidence."><field name="fleetone_mobile_media_max_mb"/></setting></block></app></xpath></field>
   </record>
 </odoo>
+

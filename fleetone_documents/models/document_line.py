@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 
 from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 
 
 class FleetoneDocumentLine(models.Model):
     _name = "fleetone.document.line"
+    _inherit = ["mail.thread"]
     _description = "FleetOne Document Line"
     _order = "sequence, id"
     _rec_name = "display_name"
@@ -294,13 +295,6 @@ class FleetoneDocumentLine(models.Model):
     )
 
     state = fields.Selection(
-        selection=[
-            ("draft", "Draft"),
-            ("active", "Active"),
-            ("expired", "Expired"),
-            ("archived", "Archived"),
-            ("cancel", "Cancelled"),
-        ],
         string="Document Status",
         related="document_id.state",
         store=True,
@@ -626,6 +620,36 @@ class FleetoneDocumentLine(models.Model):
             if siblings:
                 siblings.write({"is_current": False})
             record.write({"is_current": True})
+
+    def action_unlink_keep_attachment(self):
+        """Remove only the document-version link; never delete the binary.
+
+        FleetWise distinguishes removing a PDF reference from destroying the
+        underlying file.  ``attachment_id`` is already ``ondelete=restrict``;
+        this explicit action makes that business contract visible to users and
+        keeps ordinary unlink safeguards (for example Current Version on an
+        active document).
+        """
+        if not self.env.user.has_group("fleetone_documents.group_document_manager"):
+            raise AccessError(_("Document Manager access is required to unlink a file reference."))
+        attachments = self.mapped("attachment_id")
+        line_count = len(self)
+        attachment_count = len(attachments)
+        self.unlink()
+        # Intentionally do not call attachments.unlink(): only the FleetOne
+        # document-version reference is removed.
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {
+                "title": _("Document Reference Removed"),
+                "message": _(
+                    "%s document reference(s) were removed; %s attachment file(s) were preserved."
+                ) % (line_count, attachment_count),
+                "type": "success",
+                "sticky": False,
+            },
+        }
 
     def action_archive_line(self):
         self.write({"active": False})

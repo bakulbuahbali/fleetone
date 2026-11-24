@@ -1,4 +1,6 @@
 
+
+
 # -*- coding: utf-8 -*-
 """Pump-interface import audit evidence.
 
@@ -103,4 +105,3 @@ class FleetOneFuelImportLine(models.Model):
     def action_open_ticket(self):
         self.ensure_one()
         return {"type": "ir.actions.act_window", "res_model": "fleetone.fuel.ticket", "res_id": self.ticket_id.id, "view_mode": "form"} if self.ticket_id else False
-

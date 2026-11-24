@@ -23,4 +23,3 @@ class FleetoneTrackerUnit(models.Model):
             "last_transfer_datetime": self.last_transfer_datetime,
             "last_transfer_note": self.last_transfer_note,
         }
-

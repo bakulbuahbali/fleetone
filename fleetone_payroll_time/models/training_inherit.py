@@ -37,3 +37,4 @@ class FleetOneDriverTraining(models.Model):
                 time_record=internal(Time).create(vals)
                 record.write({"time_id":time_record.id})
         return True
+

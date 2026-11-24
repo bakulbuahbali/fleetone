@@ -1,10 +1,9 @@
-
 # -*- coding: utf-8 -*-
 {
     "name": "FleetOne Base",
     "summary": "Standalone enterprise foundation for FleetOne on Odoo 19 Community.",
     "description": "file:README.md",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.1.2",
     "category": "Operations/Fleet",
     "author": "FleetOne",
     "license": "LGPL-3",

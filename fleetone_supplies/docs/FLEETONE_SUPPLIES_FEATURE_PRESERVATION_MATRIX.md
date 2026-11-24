@@ -29,4 +29,3 @@
 | Legacy `_sql_constraints` | REWRITE | Odoo 19 `models.Constraint`; zero legacy blocks. |
 
 `ORIGINAL_ACTIVE_FEATURE_LOSS: NONE` means every meaningful active business intent is implemented, merged without loss, or explicitly rejected/moved with a named reason. It is not a runtime claim.
-

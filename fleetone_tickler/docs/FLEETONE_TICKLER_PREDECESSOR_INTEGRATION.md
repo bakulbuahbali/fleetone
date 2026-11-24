@@ -1,3 +1,4 @@
+
 # FleetOne Tickler — Predecessor Integration
 
 The manifest directly depends only on contracts it executes: `fleetone_base`, `fleetone_vehicle`, and `fleetone_pm` plus Odoo core.

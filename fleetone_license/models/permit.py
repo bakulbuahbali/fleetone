@@ -12,6 +12,7 @@ _CHILD_CREATE_CONTEXT = "_fleetone_unit_license_child_create"
 
 class FleetonePermit(models.Model):
     _name = "fleetone.permit"
+    _inherit = ["mail.thread"]
     _description = "FleetOne Vehicle / Unit Permit"
     _inherits = {"fleetone.unit.license": "unit_license_id"}
     _order = "expiry_date asc, id desc"
@@ -21,7 +22,6 @@ class FleetonePermit(models.Model):
         string="Unit License Master",
         required=True,
         ondelete="cascade",
-        auto_join=True,
         index=True,
         copy=False,
     )

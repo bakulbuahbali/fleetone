@@ -72,4 +72,3 @@ fleetone_purchase/
 ```
 
 The structure is deliberately explicit. Business logic is not hidden behind a generic meta-framework so a maintainer can modify Purchase manually.
-

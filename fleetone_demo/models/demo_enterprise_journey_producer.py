@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Bounded enterprise journey producers for Model-by-Model generation.
 
@@ -2537,5 +2535,3 @@ class FleetOneDemoEnterpriseJourneyProducer(models.AbstractModel):
             ))
         after_ids = set(self._reporting_gate_runs(dataset, gate).ids)
         return {"created": max(len(after_ids - before_ids), 0), "reconciled": 0}
-
-

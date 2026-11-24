@@ -44,4 +44,3 @@ Canonical repair status:
 6. If another traceback appears, **do not start repair cycle 4**. Hard Gate 14 is exhausted for this install gate; perform architecture/root-cause review of the remaining runtime surface first.
 
 A successful activation alone is not a production-ready claim.
-

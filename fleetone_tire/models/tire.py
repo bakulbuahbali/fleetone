@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """FleetWise-style serialized Tire master with controlled placement and mileage."""
 
@@ -382,6 +381,8 @@ class FleetOneTire(models.Model):
             elif rec.state == "scrapped" and rec.vehicle_id:
                 raise ValidationError(_("Scrapped Tires cannot remain mounted on a Unit."))
 
+    @api.depends('move_ids', 'flat_ids.state', 'flat_ids.cost', 'retread_ids.state', 'retread_ids.cost',
+                 'inspection_ids.state', 'inspection_ids.inspection_date', 'purchase_cost')
     def _compute_history_totals(self):
         for rec in self:
             flats = rec.flat_ids.filtered(lambda x: x.state == "posted")
@@ -406,6 +407,9 @@ class FleetOneTire(models.Model):
         delta = max(current_value - self.mount_meter_lifetime_value, 0.0)
         return convert_distance(delta, source_uom, self.distance_uom)
 
+    @api.depends('state', 'vehicle_id', 'distance_accumulated', 'mount_meter_lifetime_value', 'mount_meter_uom',
+                 'anticipated_distance', 'original_tread_depth', 'current_tread_depth', 'minimum_tread_depth',
+                 'purchase_cost', 'flat_ids.state', 'flat_ids.cost', 'retread_ids.state', 'retread_ids.cost')
     def _compute_live_metrics(self):
         for rec in self:
             actual = rec.distance_accumulated + rec._live_distance_delta()
@@ -427,7 +431,7 @@ class FleetOneTire(models.Model):
             rec.estimated_remaining_life_percent = remaining
             if rec.state == "scrapped":
                 rec.condition_state = "replace"
-            elif rec.current_tread_depth and rec.minimum_tread_depth and rec.current_tread_depth <= rec.minimum_tread_depth:
+            elif rec.minimum_tread_depth and rec.current_tread_depth <= rec.minimum_tread_depth:
                 rec.condition_state = "replace"
             elif remaining_candidates and remaining <= 20.0:
                 rec.condition_state = "warning"

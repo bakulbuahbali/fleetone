@@ -1,3 +1,4 @@
+
 # FleetOne Assignment — Runtime Acceptance
 
 This package is source/static validated only. Real acceptance must use the
@@ -38,3 +39,4 @@ canonical child model `fleetone.driver.assignment` exposes `state`. Version
 relational field-contract validator. Re-run activation from the beginning; do
 not alter predecessor addons or the database for this rolled-back install
 attempt.
+

@@ -20,4 +20,3 @@
 | fleetone_fuel | COMPATIBILITY | Fuel tank/pump/MPG/GPH workflows remain Fuel-owned; no reverse mutation. |
 
 No later FleetOne addon is a hard dependency or executable reference.
-

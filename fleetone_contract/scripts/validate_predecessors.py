@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 """Validate #32 source assumptions against the supplied FleetOne composite."""
 

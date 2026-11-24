@@ -1,4 +1,3 @@
-
 # FleetOne Tire — Runtime Testing
 
 This delivered package is source/static validated only. It is not yet runtime-validated on the user's Windows Odoo database.

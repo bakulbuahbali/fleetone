@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 """Repair settings without duplicating FleetOne Base System Control fields."""
 
@@ -18,8 +20,9 @@ class ResConfigSettings(models.TransientModel):
     )
     fleetone_repair_base_inventory_location_id = fields.Many2one(
         "stock.location",
-        string="Default Parts Inventory Location",
+        string='Repair Default Parts Inventory Location',
         related="company_id.fleetone_default_inventory_location_id",
         readonly=False,
     )
+
 

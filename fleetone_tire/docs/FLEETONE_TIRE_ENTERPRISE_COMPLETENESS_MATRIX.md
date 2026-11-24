@@ -1,4 +1,3 @@
-
 # FleetOne Tire — Enterprise Completeness Matrix
 
 | Dimension | Source/static status | Evidence | Runtime status |

@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Canonical Phase22 safety firewall preserved by Phase24B/25."""
 from odoo import api, models, _
@@ -122,11 +120,33 @@ class FleetOneDemoSafety(models.AbstractModel):
         dataset.ensure_one()
         if not dataset.demo_company_id:
             raise ValidationError(_("Dataset has no exact Demo Company identity."))
-        if dataset.profile == "quick" and dataset.foundation_id:
+        if dataset.foundation_id:
+            # A bound reusable Foundation is the canonical ownership/provenance
+            # proof for its Demo Company.  Enterprise datasets deliberately
+            # reference that Company; they do not acquire delete ownership.
+            # Do not make destructive-path admission depend on a duplicate
+            # Dataset registry projection that may legitimately be absent after
+            # reconciliation/migration.
             self.env["fleetone.demo.foundation.service"].assert_dataset_binding(dataset)
             if dataset.foundation_id.company_id != dataset.demo_company_id:
-                raise ValidationError(_("Quick Foundation Company binding drift detected."))
+                raise ValidationError(_("Foundation Company binding drift detected."))
+
+            company_rows = self.env["fleetone.demo.record"].search([
+                ("dataset_id", "=", dataset.id),
+                ("registry_state", "=", "active"),
+                ("model_name", "=", "res.company"),
+                ("record_id", "=", dataset.demo_company_id.id),
+            ])
+            # Multiple active registry rows may legitimately project the same
+            # reusable Foundation Company under different deterministic logical
+            # keys (for example Foundation and Enterprise adoption evidence).
+            # Cardinality is therefore not ownership ambiguity: the Foundation
+            # binding is canonical.  Every Dataset-local projection must remain
+            # non-destructive reference_only evidence.
+            if company_rows.filtered(lambda row: row.ownership_type != "reference_only"):
+                raise ValidationError(_("Foundation-backed Demo Company must remain reference-only for this Dataset."))
             return True
+
         rows = self.env["fleetone.demo.record"].search([
             ("dataset_id", "=", dataset.id),
             ("registry_state", "=", "active"),
@@ -154,5 +174,3 @@ class FleetOneDemoSafety(models.AbstractModel):
         if not self._is_demo_manager():
             raise AccessError(_("FleetOne Demo Manager access is required."))
         return True
-
-

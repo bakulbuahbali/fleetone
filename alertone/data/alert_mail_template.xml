@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="mail_template_alert_notification" model="mail.template">
+            <field name="name">AlertOne: Alert Notification</field>
+            <field name="model_id" ref="model_alertone_alert"/>
+            <field name="subject">[{{ object.severity_id.name }}] {{ object.reference }} - {{ object.name }}</field>
+            <field name="email_from">{{ user.email_formatted }}</field>
+            <field name="use_default_to" eval="False"/>
+            <field name="body_html" type="html">
+                <div>
+                    <h3>AlertOne Notification</h3>
+                    <p><strong>Reference:</strong> <t t-out="object.reference"/></p>
+                    <p><strong>Alert:</strong> <t t-out="object.name"/></p>
+                    <p><strong>Severity:</strong> <t t-out="object.severity_id.name"/></p>
+                    <p><strong>Status:</strong> <t t-out="object.state"/></p>
+                    <p t-if="object.res_name"><strong>Source:</strong> <t t-out="object.res_name"/></p>
+                    <p t-if="object.due_datetime"><strong>Due:</strong> <t t-out="object.due_datetime"/></p>
+                    <p t-if="object.alert_message"><t t-out="object.alert_message"/></p>
+                    <p t-if="object.recommended_action"><strong>Recommended Action:</strong> <t t-out="object.recommended_action"/></p>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

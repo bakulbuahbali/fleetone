@@ -1,4 +1,6 @@
 
+
+
 # -*- coding: utf-8 -*-
 from odoo.tests import TransactionCase, tagged
 
@@ -41,4 +43,3 @@ class TestFuelSecurityContracts(TransactionCase):
     def test_10_company_rules_exist(self):
         for xmlid in ("rule_fleetone_fuel_type_company", "rule_fleetone_fuel_tank_company", "rule_fleetone_fuel_pump_company", "rule_fleetone_fuel_ticket_company", "rule_fleetone_fuel_receipt_company", "rule_fleetone_fuel_import_batch_company", "rule_fleetone_fuel_recovery_company"):
             self.assertTrue(self.env.ref("fleetone_fuel.%s" % xmlid))
-

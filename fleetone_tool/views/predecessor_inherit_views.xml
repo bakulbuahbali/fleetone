@@ -8,13 +8,13 @@
         <field name="priority" eval="310"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_open_assignment_history" type="object" class="oe_stat_button" icon="fa-exchange" groups="fleetone_tool.group_fleetone_tool_viewer">
+                <button name="action_open_assignment_history" type="object" class="oe_stat_button" icon="fa-exchange" groups="fleetone_tool.group_fleetone_tool_viewer" title="Exchange">
                     <field name="assignment_count" widget="statinfo" string="Custody"/>
                 </button>
-                <button name="action_open_current_assignment" type="object" class="oe_stat_button" icon="fa-user-circle" groups="fleetone_tool.group_fleetone_tool_viewer" invisible="not current_assignment_id">
+                <button name="action_open_current_assignment" type="object" class="oe_stat_button" icon="fa-user-circle" groups="fleetone_tool.group_fleetone_tool_viewer" invisible="not current_assignment_id" title="User circle">
                     <div class="o_stat_info"><span class="o_stat_text">Current Custody</span></div>
                 </button>
-                <button name="action_quick_issue_tool" type="object" class="oe_stat_button" icon="fa-share-square-o" groups="fleetone_tool.group_fleetone_tool_user" invisible="state != 'available' or not can_be_assigned">
+                <button name="action_quick_issue_tool" type="object" class="oe_stat_button" icon="fa-share-square-o" groups="fleetone_tool.group_fleetone_tool_user" invisible="state != 'available' or not can_be_assigned" title="Share square o">
                     <div class="o_stat_info"><span class="o_stat_text">Quick Issue</span></div>
                 </button>
             </xpath>
@@ -32,13 +32,13 @@
         <field name="priority" eval="310"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_open_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer">
+                <button name="action_open_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer" title="Assignment">
                     <field name="tool_assignment_count" widget="statinfo" string="Custody"/>
                 </button>
-                <button name="action_open_fleetone_tool_overdue" type="object" class="oe_stat_button" icon="fa-clock-o" groups="fleetone_tool.group_fleetone_tool_viewer" invisible="not fleetone_tool_overdue_count">
+                <button name="action_open_fleetone_tool_overdue" type="object" class="oe_stat_button" icon="fa-clock-o" groups="fleetone_tool.group_fleetone_tool_viewer" invisible="not fleetone_tool_overdue_count" title="Clock o">
                     <field name="fleetone_tool_overdue_count" widget="statinfo" string="Overdue"/>
                 </button>
-                <button name="action_open_fleetone_tool_quick_issue" type="object" class="oe_stat_button" icon="fa-share-square-o" groups="fleetone_tool.group_fleetone_tool_user">
+                <button name="action_open_fleetone_tool_quick_issue" type="object" class="oe_stat_button" icon="fa-share-square-o" groups="fleetone_tool.group_fleetone_tool_user" title="Share square o">
                     <div class="o_stat_info"><span class="o_stat_text">Quick Issue</span></div>
                 </button>
             </xpath>
@@ -52,13 +52,13 @@
         <field name="priority" eval="310"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_open_fleetone_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer">
+                <button name="action_open_fleetone_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer" title="Assignment">
                     <field name="fleetone_tool_assignment_count" widget="statinfo" string="Custody"/>
                 </button>
-                <button name="action_open_fleetone_tool_kits" type="object" class="oe_stat_button" icon="fa-suitcase" groups="fleetone_tool.group_fleetone_tool_viewer">
+                <button name="action_open_fleetone_tool_kits" type="object" class="oe_stat_button" icon="fa-suitcase" groups="fleetone_tool.group_fleetone_tool_viewer" title="Suitcase">
                     <field name="fleetone_tool_kit_count" widget="statinfo" string="Tool Kits"/>
                 </button>
-                <button name="action_open_fleetone_tool_quick_issue" type="object" class="oe_stat_button" icon="fa-share-square-o" groups="fleetone_tool.group_fleetone_tool_user">
+                <button name="action_open_fleetone_tool_quick_issue" type="object" class="oe_stat_button" icon="fa-share-square-o" groups="fleetone_tool.group_fleetone_tool_user" title="Share square o">
                     <div class="o_stat_info"><span class="o_stat_text">Quick Issue</span></div>
                 </button>
             </xpath>
@@ -72,7 +72,7 @@
         <field name="priority" eval="310"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_open_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer">
+                <button name="action_open_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer" title="Assignment">
                     <field name="tool_assignment_count" widget="statinfo" string="Tool Custody"/>
                 </button>
             </xpath>
@@ -86,7 +86,7 @@
         <field name="priority" eval="310"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_open_fleetone_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer">
+                <button name="action_open_fleetone_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer" title="Assignment">
                     <field name="tool_assignment_count" widget="statinfo" string="Tool Custody"/>
                 </button>
             </xpath>
@@ -100,7 +100,7 @@
         <field name="priority" eval="310"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_open_fleetone_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer">
+                <button name="action_open_fleetone_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer" title="Assignment">
                     <field name="tool_assignment_count" widget="statinfo" string="Tool Custody"/>
                 </button>
             </xpath>
@@ -114,7 +114,7 @@
         <field name="priority" eval="310"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_open_fleetone_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer">
+                <button name="action_open_fleetone_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer" title="Assignment">
                     <field name="tool_assignment_count" widget="statinfo" string="Tool Custody"/>
                 </button>
             </xpath>
@@ -128,7 +128,7 @@
         <field name="priority" eval="310"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_open_fleetone_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer">
+                <button name="action_open_fleetone_tool_assignments" type="object" class="oe_stat_button" icon="fa-briefcase" groups="fleetone_tool.group_fleetone_tool_viewer" title="Assignment">
                     <field name="tool_assignment_count" widget="statinfo" string="Tool Custody"/>
                 </button>
             </xpath>

@@ -15,3 +15,4 @@ access_payroll_event_viewer,Payroll Event Viewer,model_fleetone_payroll_event,gr
 access_payroll_import_wizard,Payroll Import Wizard,model_fleetone_payroll_import_wizard,group_fleetone_payroll_time_user,1,1,1,1
 access_payroll_close_wizard,Payroll Close Wizard,model_fleetone_payroll_close_wizard,group_fleetone_payroll_time_manager,1,1,1,1
 access_payroll_productivity_wizard,Payroll Productivity Wizard,model_fleetone_payroll_productivity_wizard,group_fleetone_payroll_time_user,1,1,1,1
+

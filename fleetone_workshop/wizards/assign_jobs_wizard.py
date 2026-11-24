@@ -64,4 +64,3 @@ class FleetOneWorkshopAssignWizard(models.TransientModel):
                 "planned_hours": job.standard_hours if self.distribute_standard_hours else 0.0,
             })
         return {"type": "ir.actions.act_window", "res_model": "fleetone.workshop.order", "res_id": self.workshop_order_id.id, "view_mode": "form", "target": "current"}
-

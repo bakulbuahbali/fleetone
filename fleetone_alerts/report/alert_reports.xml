@@ -3,4 +3,3 @@
   <record id="action_report_alert_event" model="ir.actions.report"><field name="name">Alert Brief</field><field name="model">fleetone.alert.event</field><field name="report_type">qweb-pdf</field><field name="report_name">fleetone_alerts.report_alert_event_document</field><field name="report_file">fleetone_alerts.report_alert_event_document</field><field name="binding_model_id" ref="model_fleetone_alert_event"/><field name="binding_type">report</field></record>
   <record id="action_report_alert_digest" model="ir.actions.report"><field name="name">Alert Digest</field><field name="model">fleetone.alert.digest</field><field name="report_type">qweb-pdf</field><field name="report_name">fleetone_alerts.report_alert_digest_document</field><field name="report_file">fleetone_alerts.report_alert_digest_document</field><field name="binding_model_id" ref="model_fleetone_alert_digest"/><field name="binding_type">report</field></record>
 </odoo>
-

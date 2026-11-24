@@ -1,5 +1,3 @@
-
-
 FLEETONE_DEMO_MODEL_BY_MODEL_NEGATIVE_GUARDRAIL
 JOURNEY_STATE_LOSS: PASS — FAIL: Journey state machine drift
 LEGACY_CLASSIFICATION_LOSS: PASS — FAIL: Legacy classification vocabulary drift
@@ -37,5 +35,3 @@ RECONCILED_METRIC_PROPAGATION_LOSS: PASS — FAIL: Shared Journey Engine does no
 RECONCILED_ADOPT_SEPARATION_LOSS: PASS — FAIL: Journey reconciled/adopted metric separation contract missing
 NEGATIVE_FAILURE_CLASSES: 34
 MODEL_BY_MODEL_NEGATIVE_GUARDRAIL: PASS
-
-

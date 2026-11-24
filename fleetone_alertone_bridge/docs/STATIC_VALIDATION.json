@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "checks": {
+    "python_files": 23,
+    "xml_files": 10,
+    "manifest_version": "19.0.1.0.0",
+    "acl_rows": 7,
+    "catalogue_rows": 125,
+    "concrete_rule_definitions": 121,
+    "source_gap_rows": 4,
+    "upstream_addons_replaced": 0,
+    "dependency_nodes_checked": 58,
+    "standalone_policy_tests_passed": 42,
+    "orm_tests_provided_not_run": 22
+  },
+  "errors": [],
+  "runtime_pending": [
+    "Odoo registry, PostgreSQL, real user ACL, cron and SMTP/browser execution were not available and are not marked PASS."
+  ],
+  "baseline_sha256": "84bf4c20f6c03c7a16822fcd0bf85d6d355eeaaf9eca405ad64cdc5698981eda"
+}

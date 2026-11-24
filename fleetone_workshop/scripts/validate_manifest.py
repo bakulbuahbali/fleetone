@@ -58,7 +58,7 @@ except Exception as exc:
     errors.append(f"MANIFEST_LITERAL: {exc}")
 
 require(manifest.get("name") == "FleetOne Workshop Management", "Unexpected addon name")
-require(manifest.get("version") == "19.0.2.0.2", "Manifest version must be 19.0.2.0.2")
+require(manifest.get("version") == "19.0.2.0.3", "Manifest version must be 19.0.2.0.3")
 require(manifest.get("license") == "LGPL-3", "License must be LGPL-3")
 require(manifest.get("installable") is True, "Addon must be installable")
 require(manifest.get("application") is False, "Workshop #23 must not become a second FleetOne root app")
@@ -411,4 +411,3 @@ if errors:
     for err in errors: print(" -", err)
     sys.exit(1)
 print("ERRORS: None")
-

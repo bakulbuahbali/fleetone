@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 import uuid
 from odoo import api, fields, models, _
@@ -222,6 +220,11 @@ class FleetOneDemoValidationService(models.AbstractModel):
         engine = self.env["fleetone.demo.journey.engine"]
         rows = engine.ensure_catalog(dataset)
         predecessors = rows.filtered(lambda row: row.journey_key != "final.validation")
+        # Final acceptance must use current database reality, not stale Journey
+        # scalar states from an earlier execution/reconciliation request.  Rebuild
+        # only predecessor progress; never touch the currently RUNNING Final row.
+        engine._refresh_progress_chain(dataset, rows=predecessors)
+        predecessors.invalidate_recordset()
         non_pass = predecessors.filtered(lambda row: row.state != "pass")
         if non_pass:
             detail = ", ".join(
@@ -314,17 +317,45 @@ class FleetOneDemoValidationService(models.AbstractModel):
     @api.model
     def _check_safety(self, dataset, token):
         self.env["fleetone.demo.safety"].require_control_authority()
+        safety = self.env["fleetone.demo.safety"]
+        rows = self.env["fleetone.demo.record"].search([
+            ("dataset_id", "=", dataset.id),
+            ("registry_state", "=", "active"),
+        ])
         unsafe = []
-        for row in self.env["fleetone.demo.record"].search([("dataset_id","=",dataset.id)]):
-            label = (row.display_label or "").lower()
-            if "@" in label and not label.endswith("@example.invalid"):
-                unsafe.append(row.logical_demo_key)
+        # Never infer email safety from presentation-label formatting.
+        # Validate the actual owner fields on the fixed identity-bearing models.
+        for row in rows:
+            email = False
+            if row.model_name == "res.company":
+                record = self.env["res.company"].browse(row.record_id).exists()
+                email = record.email if record else False
+            elif row.model_name == "res.partner":
+                record = self.env["res.partner"].browse(row.record_id).exists()
+                email = record.email if record else False
+            elif row.model_name == "hr.employee":
+                record = self.env["hr.employee"].browse(row.record_id).exists()
+                email = record.work_email if record else False
+            if not email:
+                continue
+            try:
+                safety.assert_safe_email(email)
+            except ValidationError:
+                unsafe.append("%s=%s" % (row.logical_demo_key, email))
         if unsafe:
-            self._line(dataset, token, "Safety", "SAFE-IDENTITY",
-                       "fail", "Potential non-reserved email identity found.", "blocking")
+            self._line(
+                dataset, token, "Safety", "SAFE-IDENTITY",
+                "fail",
+                "Non-reserved Demo email identity found on exact owner fields: %s"
+                % ", ".join(sorted(unsafe)[:20]),
+                "blocking",
+            )
         else:
-            self._line(dataset, token, "Safety", "SAFE-IDENTITY",
-                       "pass", "No unsafe identity evidence was detected in registry labels.")
+            self._line(
+                dataset, token, "Safety", "SAFE-IDENTITY",
+                "pass",
+                "All active registered Company/Partner/Employee email identities use example.invalid.",
+            )
         self._line(
             dataset, token, "Safety", "SAFE-EXTERNAL-SIDE-EFFECT-FIREWALL",
             "pass",
@@ -409,6 +440,9 @@ class FleetOneDemoValidationService(models.AbstractModel):
             "gap": gap_count,
             "blocking_gap": blocking_gap_count,
             "validation_token": token,
+            "first_blocker": first_blocker.check_code if first_blocker else False,
+            "blocking_detail": blocking_detail or False,
+            "readiness_summary": readiness_summary,
         }
 
     @api.model
@@ -441,19 +475,43 @@ class FleetOneDemoValidationService(models.AbstractModel):
             else:
                 self._line(dataset, token, "Master", "MASTER-DEMO-COMPANY",
                            "pass", "Enterprise Demo Company exists.")
-            hero_count = self.env["fleetone.demo.record"].search_count([
-                ("dataset_id","=",dataset.id),("registry_state","=","active"),
-                ("logical_demo_key","like","HERO-"),
+            expected_hero_keys = tuple("HERO-%s" % letter for letter in "ABCDEF")
+            hero_rows = self.env["fleetone.demo.record"].search([
+                ("dataset_id", "=", dataset.id),
+                ("registry_state", "=", "active"),
+                ("logical_demo_key", "in", list(expected_hero_keys)),
             ])
+            hero_by_key = {row.logical_demo_key: row for row in hero_rows}
+            hero_issues = []
+            for logical_key in expected_hero_keys:
+                row = hero_by_key.get(logical_key)
+                if not row:
+                    hero_issues.append("missing:%s" % logical_key)
+                    continue
+                if row.model_name != "fleet.vehicle":
+                    hero_issues.append("model:%s=%s" % (logical_key, row.model_name))
+                    continue
+                vehicle = self.env["fleet.vehicle"].browse(row.record_id).exists()
+                if not vehicle or vehicle.company_id != dataset.demo_company_id:
+                    hero_issues.append("target:%s" % logical_key)
+            extra_hero_rows = self.env["fleetone.demo.record"].search([
+                ("dataset_id", "=", dataset.id),
+                ("registry_state", "=", "active"),
+                ("logical_demo_key", "=like", "HERO-%"),
+                ("logical_demo_key", "not in", list(expected_hero_keys)),
+            ])
+            if extra_hero_rows:
+                hero_issues.append(
+                    "unexpected:%s" % ",".join(sorted(extra_hero_rows.mapped("logical_demo_key"))[:10])
+                )
             self._line(
                 dataset, token, "Relational Continuity", "HERO-A-F-MASTER-SPINE",
-                "pass" if hero_count == 6 else "fail",
-                "Six Hero Unit master anchors exist." if hero_count == 6
-                else "Expected 6 Hero Unit master anchors; found %s." % hero_count,
-                "info" if hero_count == 6 else "blocking",
+                "pass" if not hero_issues else "fail",
+                "Six exact Hero A-F Unit anchors exist and resolve to the Demo Company."
+                if not hero_issues else
+                "Hero A-F exact master-spine validation failed: %s" % "; ".join(hero_issues),
+                "info" if not hero_issues else "blocking",
             )
         self._check_journey_and_reporting_readiness(dataset, token)
         self._check_safety(dataset, token)
         return self._finalize(dataset, token)
-
-

@@ -38,3 +38,4 @@ Meaningful original business intent is preserved: payroll period + detail lines,
 - Daily bounded follow-up for ended periods still Validated.
 - Two QWeb PDF reports: Payroll Time Register and Mechanic Productivity.
 - Deterministic source validator, predecessor-contract validator, negative guardrail suite, and Odoo runtime tests.
+

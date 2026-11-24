@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Phase25E4 exact Quick transactional producer — no private predecessor tokens."""
 from odoo import api, models, _
@@ -451,5 +449,3 @@ class FleetOneDemoQuickTransactionGenerator(models.AbstractModel):
                 dataset, clock, group_key, prerequisites
             )
         return created
-
-

@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Contract obligations for reusable Tool Kits."""
 

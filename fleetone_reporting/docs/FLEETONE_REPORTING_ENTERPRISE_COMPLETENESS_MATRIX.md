@@ -29,3 +29,4 @@
 
 **Move-ready:** NO until all runtime-required rows are proven on the target Odoo 19 environment.
 
+

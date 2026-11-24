@@ -26,4 +26,3 @@ The authoritative implementation baseline is the latest active `fleetone_worksho
 | Generic tutorial model / views / demo | REJECT_WITH_REASON | No real business ORM existed; replaced by enterprise models and operational UI without retaining fake tutorial authority. |
 
 `ORIGINAL_ACTIVE_FEATURE_LOSS: NONE` means source/design intent is accounted for. It does **not** mean the Windows Odoo runtime has already passed.
-

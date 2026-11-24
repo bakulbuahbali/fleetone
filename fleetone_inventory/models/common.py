@@ -136,13 +136,13 @@ class FleetOneInventoryDocumentMixin(models.AbstractModel):
         return super().unlink()
 
     def _require_inventory_user(self):
-        if not self.env.user.has_group(
+        if not self.env.su and not self.env.user.has_group(
             "fleetone_inventory.group_fleetone_inventory_user"
         ):
             raise AccessError(_("FleetOne Inventory User access is required."))
 
     def _require_inventory_manager(self):
-        if not self.env.user.has_group(
+        if not self.env.su and not self.env.user.has_group(
             "fleetone_inventory.group_fleetone_inventory_manager"
         ):
             raise AccessError(_("FleetOne Inventory Manager access is required."))

@@ -57,19 +57,19 @@
       <form string="Maintenance Recall Checkpoint" create="0" edit="0" delete="0">
         <sheet>
           <div class="oe_button_box" name="button_box">
-            <button name="action_open_campaign" type="object" class="oe_stat_button" icon="fa-bullhorn">
+            <button name="action_open_campaign" type="object" class="oe_stat_button" icon="fa-bullhorn" title="Bullhorn">
               <div class="o_stat_info"><span class="o_stat_text">Campaign</span></div>
             </button>
-            <button name="action_view_workshop_orders" type="object" class="oe_stat_button" icon="fa-wrench">
+            <button name="action_view_workshop_orders" type="object" class="oe_stat_button" icon="fa-wrench" title="Repair">
               <field name="workshop_order_count" widget="statinfo" string="Workshop"/>
             </button>
-            <button name="action_view_alerts" type="object" class="oe_stat_button" icon="fa-bell">
+            <button name="action_view_alerts" type="object" class="oe_stat_button" icon="fa-bell" title="Bell">
               <field name="alert_count" widget="statinfo" string="Alerts"/>
             </button>
-            <button name="action_view_ai_predictions" type="object" class="oe_stat_button" icon="fa-line-chart">
+            <button name="action_view_ai_predictions" type="object" class="oe_stat_button" icon="fa-line-chart" title="Line chart">
               <field name="ai_prediction_count" widget="statinfo" string="AI Predictions"/>
             </button>
-            <button name="action_view_integration_events" type="object" class="oe_stat_button" icon="fa-exchange">
+            <button name="action_view_integration_events" type="object" class="oe_stat_button" icon="fa-exchange" title="Exchange">
               <field name="integration_event_count" widget="statinfo" string="Integration"/>
             </button>
           </div>

@@ -44,3 +44,4 @@ runs and Tracker revenue dashboard; statusbar/header/smart/body/One2many row but
 period/refresh/export wizards; Settings; Tracker smart navigation; PDF summary; native CSV;
 hourly refresh cron; security groups/ACL/rules; docs; deterministic validators; negative
 mutation tests; prepared Odoo tests.
+

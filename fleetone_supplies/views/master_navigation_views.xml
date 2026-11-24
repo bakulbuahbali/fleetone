@@ -9,7 +9,7 @@
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_view_supplies_issues" type="object"
                         class="oe_stat_button" icon="fa-shopping-basket"
-                        groups="fleetone_supplies.group_fleetone_supplies_viewer">
+                        groups="fleetone_supplies.group_fleetone_supplies_viewer" title="Shopping basket">
                     <field name="supplies_issue_count" widget="statinfo" string="Supplies Issues"/>
                 </button>
             </xpath>
@@ -24,7 +24,7 @@
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_view_supplies_issue_lines" type="object"
                         class="oe_stat_button" icon="fa-shopping-basket"
-                        groups="fleetone_supplies.group_fleetone_supplies_viewer">
+                        groups="fleetone_supplies.group_fleetone_supplies_viewer" title="Shopping basket">
                     <field name="supplies_issue_line_count" widget="statinfo" string="Supplies Issues"/>
                 </button>
             </xpath>
@@ -40,11 +40,10 @@
                 <button name="action_view_fleetone_supplies_issues" type="object"
                         class="oe_stat_button" icon="fa-shopping-basket"
                         invisible="not fleetone_unit_id"
-                        groups="fleetone_supplies.group_fleetone_supplies_viewer">
+                        groups="fleetone_supplies.group_fleetone_supplies_viewer" title="Shopping basket">
                     <field name="fleetone_supplies_issue_count" widget="statinfo" string="Supplies Issues"/>
                 </button>
             </xpath>
         </field>
     </record>
 </odoo>
-

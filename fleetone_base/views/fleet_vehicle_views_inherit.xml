@@ -59,11 +59,38 @@
                 <page string="FleetOne Warranty &amp; Insurance" name="fleetone_warranty_insurance">
                     <group>
                         <group string="Insurance"><field name="fleetone_insured_value" widget="monetary"/><field name="fleetone_insurance_expiry"/></group>
-                        <group string="Warranty"><field name="fleetone_warranty_start"/><field name="fleetone_warranty_end"/><field name="fleetone_warranty_notes"/></group>
+                        <group string="Standard Warranty">
+                            <field name="fleetone_standard_warranty_start"/><field name="fleetone_standard_warranty_end"/>
+                            <field name="fleetone_standard_warranty_odometer_limit"/><field name="fleetone_standard_warranty_hour_limit"/>
+                            <field name="fleetone_standard_warranty_reference"/><field name="fleetone_standard_warranty_terms"/>
+                        </group>
+                        <group string="Extended Warranty">
+                            <field name="fleetone_extended_warranty_start"/><field name="fleetone_extended_warranty_end"/>
+                            <field name="fleetone_extended_warranty_odometer_limit"/><field name="fleetone_extended_warranty_hour_limit"/>
+                            <field name="fleetone_extended_warranty_reference"/><field name="fleetone_extended_warranty_terms"/>
+                        </group>
+                        <group string="Legacy Warranty (Preserved)" colspan="2">
+                            <field name="fleetone_warranty_start"/><field name="fleetone_warranty_end"/><field name="fleetone_warranty_notes"/>
+                        </group>
                     </group>
                 </page>
                 <page string="FleetOne User Fields" name="fleetone_user_fields">
-                    <group><group><field name="fleetone_udf_unit_1"/><field name="fleetone_udf_unit_2"/><field name="fleetone_udf_unit_3"/></group><group><field name="fleetone_udf_unit_4"/><field name="fleetone_udf_unit_5"/><field name="fleetone_udf_unit_6"/></group></group>
+                    <group>
+                        <group>
+                            <label for="fleetone_udf_unit_1" string="User Field 1" invisible="1"/>
+                            <field name="fleetone_udf_unit_label_1_display" nolabel="1" readonly="1" class="oe_inline"/><field name="fleetone_udf_unit_1" nolabel="1"/>
+                            <field name="fleetone_udf_unit_label_2_display" nolabel="1" readonly="1" class="oe_inline"/><field name="fleetone_udf_unit_2" nolabel="1"/>
+                            <field name="fleetone_udf_unit_label_3_display" nolabel="1" readonly="1" class="oe_inline"/><field name="fleetone_udf_unit_3" nolabel="1"/>
+                            <field name="fleetone_udf_unit_label_4_display" nolabel="1" readonly="1" class="oe_inline"/><field name="fleetone_udf_unit_4" nolabel="1"/>
+                            <field name="fleetone_udf_unit_label_5_display" nolabel="1" readonly="1" class="oe_inline"/><field name="fleetone_udf_unit_5" nolabel="1"/>
+                        </group>
+                        <group>
+                            <field name="fleetone_udf_unit_label_6_display" nolabel="1" readonly="1" class="oe_inline"/><field name="fleetone_udf_unit_6" nolabel="1"/>
+                            <field name="fleetone_udf_unit_label_7_display" nolabel="1" readonly="1" class="oe_inline"/><field name="fleetone_udf_unit_7" nolabel="1"/>
+                            <field name="fleetone_udf_unit_label_8_display" nolabel="1" readonly="1" class="oe_inline"/><field name="fleetone_udf_unit_8" nolabel="1"/>
+                            <field name="fleetone_udf_unit_label_9_display" nolabel="1" readonly="1" class="oe_inline"/><field name="fleetone_udf_unit_9" nolabel="1"/>
+                        </group>
+                    </group>
                     <field name="fleetone_internal_notes" placeholder="FleetOne internal notes..."/>
                 </page>
             </xpath>

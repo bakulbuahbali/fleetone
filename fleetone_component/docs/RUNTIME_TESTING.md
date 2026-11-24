@@ -1,4 +1,3 @@
-
 # FleetOne Component — Windows Odoo 19 Runtime Acceptance
 
 This package is source/static validated only. Runtime must be proven separately on the user's Odoo 19 Community installation.
@@ -17,4 +16,7 @@ Required acceptance sequence:
 10. Upgrade the addon and repeat a second upgrade/idempotency test before declaring runtime completion.
 
 Any traceback must be repaired against the proven root cause only. Codex, if explicitly used, remains bounded by Hard Gate 14.
+
+
+
 

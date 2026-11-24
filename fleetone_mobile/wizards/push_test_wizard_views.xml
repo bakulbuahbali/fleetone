@@ -1,2 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo><record id="view_mobile_push_test_wizard_form" model="ir.ui.view"><field name="name">fleetone.mobile.push.test.wizard.form</field><field name="model">fleetone.mobile.push.test.wizard</field><field name="arch" type="xml"><form string="Send Test Mobile Message"><group><field name="device_id"/><field name="title"/><field name="body"/></group><footer><button name="action_send" type="object" string="Send to Mobile Inbox" class="btn-primary"/><button string="Cancel" special="cancel" class="btn-secondary"/></footer></form></field></record></odoo>
+

@@ -10,4 +10,3 @@ record rules remain the primary authorization boundary.
 _TRANSFER_INTERNAL_TOKEN = object()
 _TRANSFER_LINE_INTERNAL_TOKEN = object()
 _TRANSFER_STOCK_LINK_TOKEN = object()
-

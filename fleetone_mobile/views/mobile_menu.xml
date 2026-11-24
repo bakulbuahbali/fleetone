@@ -15,3 +15,4 @@
   <menuitem id="menu_mobile_gps" name="GPS Evidence" parent="menu_fleetone_mobile_root" action="action_mobile_gps" sequence="60"/>
   <menuitem id="menu_mobile_settings" name="Settings" parent="menu_fleetone_mobile_root" action="fleetone_base.action_fleetone_settings" sequence="90" groups="fleetone_mobile.group_fleetone_mobile_manager"/>
 </odoo>
+

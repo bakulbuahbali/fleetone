@@ -13,3 +13,4 @@
 | Productivity Wizard | N/A | N/A | Modal | N/A | Refresh/open/print scoped analysis |
 
 One2many rows on Payroll Period expose contextual action buttons instead of forcing users to leave the form and manually search related records. Buttons remain subject to backend authorization.
+

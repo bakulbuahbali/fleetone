@@ -1,9 +1,10 @@
-
-
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
 from .demo_internal import internal_context, is_internal, require_demo_viewer
+
+RUNTIME_BUILD_ID = "FLEETONE-DEMO/19.0.3.0.44/RESET-FAST-EXACT-V1"
+RUNTIME_RESET_CONTRACT = "EXACT-REGISTRY / OWNER-ROOT-FIRST / EXACT-SIDE-EFFECT-CLOSE"
 
 _PROFILE_DEFAULTS = {
     "quick": {"historical_period_days": 30, "volume_scale": 1, "deterministic_seed": 4101},
@@ -49,6 +50,15 @@ class FleetOneDemoDataset(models.Model):
         default="fleetone(20260921-003140).md", readonly=True
     )
     source_fingerprint = fields.Char(readonly=True)
+    runtime_build_identity = fields.Char(
+        string="Runtime Build Identity", compute="_compute_runtime_build_identity"
+    )
+    runtime_source_module = fields.Char(
+        string="Runtime Python Source", compute="_compute_runtime_build_identity"
+    )
+    runtime_reset_contract = fields.Char(
+        string="Runtime Reset Contract", compute="_compute_runtime_build_identity"
+    )
 
     state = fields.Selection([
         ("draft", "Draft"), ("preflight", "Preflight"),
@@ -172,6 +182,16 @@ class FleetOneDemoDataset(models.Model):
                 record.historical_period_days = defaults["historical_period_days"]
                 record.volume_scale = defaults["volume_scale"]
                 record.deterministic_seed = defaults["deterministic_seed"]
+
+    @api.depends_context("uid")
+    def _compute_runtime_build_identity(self):
+        # Values come from the Python module currently loaded in the Odoo
+        # worker.  They therefore prove runtime code identity, not merely the
+        # database manifest value.
+        for record in self:
+            record.runtime_build_identity = RUNTIME_BUILD_ID
+            record.runtime_source_module = __file__
+            record.runtime_reset_contract = RUNTIME_RESET_CONTRACT
 
     def _compute_demo_safety_status(self):
         safety = self.env["fleetone.demo.safety"]
@@ -396,5 +416,3 @@ class FleetOneDemoDataset(models.Model):
 
     def action_open_rebuild(self):
         return self._open_reset_rebuild_confirmation("rebuild")
-
-

@@ -10,4 +10,3 @@ UI visibility is convenience, never authorization. ACLs, record rules and Python
 - **Insurance Administrator**: Manager plus FleetOne administrative scope.
 
 Policy/Claim lifecycle fields and immutable audit events cannot be forged through ordinary RPC/import. Internal evidence uses a module-private non-serializable object token. Record rules limit persistent Insurance records to allowed companies. Cross-model summary synchronization is narrow and never used to bypass authorization or rewrite predecessor ownership.
-

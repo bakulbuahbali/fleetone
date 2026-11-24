@@ -11,7 +11,7 @@ class FleetOneLicenseCommon(TransactionCase):
         super().setUpClass()
 
         manager_group = cls.env.ref("fleetone_license.group_vehicle_license_manager")
-        cls.env.user.write({"groups_id": [Command.link(manager_group.id)]})
+        cls.env.user.write({"group_ids": [Command.link(manager_group.id)]})
 
         cls.license_type = cls.env["fleetone.license.type"].create({
             "name": "Vehicle Registration Test",

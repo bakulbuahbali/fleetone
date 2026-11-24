@@ -7,23 +7,23 @@
     <field name="arch" type="xml">
       <xpath expr="//div[@name='button_box']" position="inside">
         <button name="action_view_maintenance_checkpoints" type="object" class="oe_stat_button" icon="fa-check-square-o"
-                groups="fleetone_recall.group_fleetone_recall_viewer">
+                groups="fleetone_recall.group_fleetone_recall_viewer" title="Check square o">
           <field name="maintenance_checkpoint_count" widget="statinfo" string="Reviews"/>
         </button>
         <button name="action_view_maintenance_workshop_orders" type="object" class="oe_stat_button" icon="fa-wrench"
-                groups="fleetone_recall.group_fleetone_recall_viewer">
+                groups="fleetone_recall.group_fleetone_recall_viewer" title="Repair">
           <field name="maintenance_workshop_order_count" widget="statinfo" string="Workshop"/>
         </button>
         <button name="action_view_maintenance_alerts" type="object" class="oe_stat_button" icon="fa-bell"
-                groups="fleetone_recall.group_fleetone_recall_viewer">
+                groups="fleetone_recall.group_fleetone_recall_viewer" title="Bell">
           <field name="maintenance_alert_count" widget="statinfo" string="Alerts"/>
         </button>
         <button name="action_view_maintenance_ai_predictions" type="object" class="oe_stat_button" icon="fa-line-chart"
-                groups="fleetone_recall.group_fleetone_recall_viewer">
+                groups="fleetone_recall.group_fleetone_recall_viewer" title="Line chart">
           <field name="maintenance_ai_prediction_count" widget="statinfo" string="AI Risk"/>
         </button>
         <button name="action_view_maintenance_integration_events" type="object" class="oe_stat_button" icon="fa-exchange"
-                groups="fleetone_recall.group_fleetone_recall_viewer">
+                groups="fleetone_recall.group_fleetone_recall_viewer" title="Exchange">
           <field name="maintenance_integration_event_count" widget="statinfo" string="Integration"/>
         </button>
       </xpath>

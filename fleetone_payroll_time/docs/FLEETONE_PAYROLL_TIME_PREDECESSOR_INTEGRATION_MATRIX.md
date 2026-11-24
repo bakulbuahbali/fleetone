@@ -13,3 +13,4 @@
 | Trip | completed Trip actual start/end | Informational operating overlap |
 
 Dependencies stop at addon #27. Traffic Violation #29 and later owners are never imported, referenced by executable XML/Python, or placed in the manifest.
+

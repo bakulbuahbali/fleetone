@@ -1,0 +1,30 @@
+test_all_query_codes_are_distinct (test_install_contract.InstallationContractTests.test_all_query_codes_are_distinct) ... ok
+test_category_code_is_nonempty_and_explicit (test_install_contract.InstallationContractTests.test_category_code_is_nonempty_and_explicit) ... ok
+test_every_installation_record_satisfies_required_fields (test_install_contract.InstallationContractTests.test_every_installation_record_satisfies_required_fields) ... ok
+test_missing_parameter_label_is_detected (test_install_contract.InstallationContractTests.test_missing_parameter_label_is_detected) ... ok
+test_missing_query_name_is_detected (test_install_contract.InstallationContractTests.test_missing_query_name_is_detected) ... ok
+test_regression_missing_category_code_is_detected (test_install_contract.InstallationContractTests.test_regression_missing_category_code_is_detected) ... ok
+test_adopt_owner_provisioned_meter_does_not_create_second (test_standalone.OwnershipTests.test_adopt_owner_provisioned_meter_does_not_create_second) ... ok
+test_adopt_wrong_model_rejected (test_standalone.OwnershipTests.test_adopt_wrong_model_rejected) ... ok
+test_callbacks_only_on_first_creation (test_standalone.OwnershipTests.test_callbacks_only_on_first_creation) ... ok
+test_code_fits_unit_identity_length (test_standalone.OwnershipTests.test_code_fits_unit_identity_length) ... ok
+test_code_separates_batches (test_standalone.OwnershipTests.test_code_separates_batches) ... ok
+test_code_separates_companies (test_standalone.OwnershipTests.test_code_separates_companies) ... ok
+test_codes_stable_across_new_context (test_standalone.OwnershipTests.test_codes_stable_across_new_context) ... ok
+test_cross_company_identity_rejected (test_standalone.OwnershipTests.test_cross_company_identity_rejected) ... ok
+test_missing_owned_record_rejected (test_standalone.OwnershipTests.test_missing_owned_record_rejected) ... ok
+test_relative_due_date_uses_runtime (test_standalone.OwnershipTests.test_relative_due_date_uses_runtime) ... ok
+test_row_limit_rolls_back_instead_of_silent_skip (test_standalone.OwnershipTests.test_row_limit_rolls_back_instead_of_silent_skip) ... ok
+test_same_key_reuses_record (test_standalone.OwnershipTests.test_same_key_reuses_record) ... ok
+test_stale_anchor_uses_runtime (test_standalone.OwnershipTests.test_stale_anchor_uses_runtime) ... ok
+test_wrong_model_identity_rejected (test_standalone.OwnershipTests.test_wrong_model_identity_rejected) ... ok
+test_batch_length_rejected (test_standalone.PreviewTests.test_batch_length_rejected) ... ok
+test_inadequate_record_limit_rejected (test_standalone.PreviewTests.test_inadequate_record_limit_rejected) ... ok
+test_invalid_batch_rejected (test_standalone.PreviewTests.test_invalid_batch_rejected) ... ok
+test_preview_has_no_create_side_effect (test_standalone.PreviewTests.test_preview_has_no_create_side_effect) ... ok
+test_preview_propagates_security_denial (test_standalone.PreviewTests.test_preview_propagates_security_denial) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.016s
+
+OK

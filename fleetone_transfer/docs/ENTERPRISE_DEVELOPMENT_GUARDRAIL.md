@@ -64,4 +64,3 @@ Codex is not part of the normal build loop. If runtime produces a concrete defec
 See `ENTERPRISE_COMPLETENESS_MATRIX.md`. Source/static completion and runtime completion are separate columns and may never be conflated.
 
 > Note: the user's permanent gate numbering intentionally contains no HARD GATE 11; this document preserves that numbering rather than inventing a new requirement.
-

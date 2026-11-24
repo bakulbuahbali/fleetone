@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """FleetOne Meter Reading evidence."""
 
+import math
+
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
 
@@ -151,6 +153,13 @@ class FleetOneVehicleMeterLine(models.Model):
         ondelete="set null",
     )
 
+    source_model = fields.Char(index=True, readonly=True, copy=False)
+    source_res_id = fields.Integer(index=True, readonly=True, copy=False)
+    _source_meter_uniq = models.Constraint(
+        "UNIQUE(meter_id, source_model, source_res_id)",
+        "One meter evidence row is allowed per source document and Meter.",
+    )
+
     submitted_by_id = fields.Many2one(
         "res.users",
         string="Recorded By",
@@ -168,12 +177,12 @@ class FleetOneVehicleMeterLine(models.Model):
     # Security / internal control
     # -------------------------------------------------------------------------
     def _require_meter_user(self):
-        if not self.env.user.has_group("fleetone_meter.group_fleetone_meter_user"):
+        if not self.env.su and not self.env.user.has_group("fleetone_meter.group_fleetone_meter_user"):
             raise AccessError(_("FleetOne Meter User access is required."))
         return True
 
     def _require_meter_manager(self):
-        if not self.env.user.has_group("fleetone_meter.group_fleetone_meter_manager"):
+        if not self.env.su and not self.env.user.has_group("fleetone_meter.group_fleetone_meter_manager"):
             raise AccessError(_("FleetOne Meter Manager access is required."))
         return True
 
@@ -242,6 +251,12 @@ class FleetOneVehicleMeterLine(models.Model):
                 raise ValidationError(_("Meter Reading value cannot be negative."))
             if not internal and vals.get("state", "draft") != "draft":
                 raise UserError(_("Create the reading in Draft and use Post."))
+            if not internal and any(key in vals for key in (
+                "fleet_odometer_id", "fleet_odometer_created_by_meter", "posted_by_id", "posted_at",
+                "voided_by_id", "voided_at", "void_reason", "validation_state", "validation_note")):
+                raise AccessError(_("Meter posting audit fields are workflow-controlled."))
+            if not math.isfinite(float(vals.get("value", 0.0))):
+                raise ValidationError(_("Meter Reading must be finite."))
             vals.pop("vehicle_id", None)
             vals.pop("company_id", None)
             clean_vals.append(vals)
@@ -256,6 +271,10 @@ class FleetOneVehicleMeterLine(models.Model):
 
         if not internal:
             self._require_meter_user()
+            system_fields = {"fleet_odometer_id", "fleet_odometer_created_by_meter", "posted_by_id", "posted_at",
+                             "voided_by_id", "voided_at", "void_reason", "validation_state", "validation_note"}
+            if system_fields.intersection(vals):
+                raise AccessError(_("Meter posting audit fields are workflow-controlled."))
 
             if "state" in vals and any(rec.state != vals["state"] for rec in self):
                 raise UserError(_("Use Post, Void, or Reset to Draft actions; direct state editing is blocked."))
@@ -267,6 +286,7 @@ class FleetOneVehicleMeterLine(models.Model):
                 "date",
                 "value",
                 "source",
+                "source_model", "source_res_id",
                 "reference",
                 "tracker_history_id",
                 "fleet_odometer_id",
@@ -305,28 +325,31 @@ class FleetOneVehicleMeterLine(models.Model):
     # -------------------------------------------------------------------------
     # Reading chain / validation
     # -------------------------------------------------------------------------
+    def _neighbor_domain(self, previous=True):
+        self.ensure_one()
+        domain = [("meter_id", "=", self.meter_id.id), ("state", "=", "posted")]
+        origin_id = self._origin.id if self._origin else self.id
+        saved_id = origin_id if isinstance(origin_id, int) and origin_id > 0 else False
+        if saved_id:
+            op = "<" if previous else ">"
+            domain.extend(["|", ("date", op, self.date),
+                           "&", ("date", "=", self.date), ("id", op, saved_id)])
+        else:
+            # New form rows sort after persisted rows at the same timestamp.
+            domain.append(("date", "<=" if previous else ">", self.date))
+        return domain
+
     def _get_previous_posted_line(self):
         self.ensure_one()
         if not self.meter_id or not self.date:
             return self.browse()
-        domain = [
-            ("meter_id", "=", self.meter_id.id),
-            ("state", "=", "posted"),
-            ("id", "!=", self.id),
-            ("date", "<=", self.date),
-        ]
-        return self.search(domain, order="date desc, id desc", limit=1)
+        return self.search(self._neighbor_domain(previous=True), order="date desc, id desc", limit=1)
 
     def _get_next_posted_line(self):
         self.ensure_one()
         if not self.meter_id or not self.date:
             return self.browse()
-        return self.search([
-            ("meter_id", "=", self.meter_id.id),
-            ("state", "=", "posted"),
-            ("id", "!=", self.id),
-            ("date", ">", self.date),
-        ], order="date asc, id asc", limit=1)
+        return self.search(self._neighbor_domain(previous=False), order="date asc, id asc", limit=1)
 
     def _resolve_validation_policy(self):
         self.ensure_one()
@@ -360,8 +383,8 @@ class FleetOneVehicleMeterLine(models.Model):
     def _evaluate_for_post(self):
         """Return `(validation_state, note)` without changing business values."""
         self.ensure_one()
-        if self.value < 0:
-            return "error", _("Meter Reading value cannot be negative.")
+        if not math.isfinite(self.value) or self.value < 0:
+            return "error", _("Meter Reading must be a finite non-negative number.")
         if not self.date:
             return "error", _("Meter Reading Date is required.")
 
@@ -383,7 +406,7 @@ class FleetOneVehicleMeterLine(models.Model):
                 "A back-dated Meter Reading cannot exceed the next Posted reading (%s)."
             ) % next_line.value
 
-        if previous and not policy["allow_backdated"] and self.date < previous.date:
+        if next_line and not policy["allow_backdated"]:
             return "error", _("Back-dated Meter Readings are disabled by the active Meter Rule.")
 
         if policy["max_backdate_days"]:
@@ -409,6 +432,14 @@ class FleetOneVehicleMeterLine(models.Model):
             )
         return "valid", _("Meter Reading validation completed successfully.")
 
+    @api.constrains("source_model", "source_res_id")
+    def _check_source_identity_pair(self):
+        for reading in self:
+            if bool(reading.source_model) != bool(reading.source_res_id):
+                raise ValidationError(_("Meter source model and record identity must be provided together."))
+            if reading.source_res_id and reading.source_res_id < 0:
+                raise ValidationError(_("Meter source record identity must be positive."))
+
     @api.constrains("meter_id", "date", "value", "state")
     def _check_monotonic_when_posted(self):
         """Backend safety net preserving the predecessor Posted-reading contract."""
@@ -422,7 +453,10 @@ class FleetOneVehicleMeterLine(models.Model):
     # -------------------------------------------------------------------------
     def action_post(self):
         self._require_meter_user()
-        for reading in self:
+        self.check_access("write")
+        self.mapped("meter_id")._lock_for_operation()
+        self.invalidate_recordset()
+        for reading in self.sorted(lambda row: (row.date, row.id)):
             if reading.state == "posted":
                 continue
             if reading.state == "void":
@@ -471,11 +505,16 @@ class FleetOneVehicleMeterLine(models.Model):
 
     def action_void(self):
         self._require_meter_user()
+        self.check_access("write")
+        self.mapped("meter_id")._lock_for_operation()
+        self.invalidate_recordset()
         for reading in self:
             if reading.state == "void":
                 continue
             if reading.state == "posted":
                 reading._require_meter_manager()
+                if reading.source == "replacement":
+                    raise UserError(_("Replacement closing/opening evidence is immutable. Record a correction instead."))
 
             if reading.fleet_odometer_id and reading.fleet_odometer_created_by_meter:
                 reading.fleet_odometer_id.fleetone_meter_unlink_linked()
@@ -494,7 +533,12 @@ class FleetOneVehicleMeterLine(models.Model):
     def action_set_to_draft(self):
         """Preserved legacy method; restricted to the latest Posted reading and Manager."""
         self._require_meter_manager()
+        self.check_access("write")
+        self.mapped("meter_id")._lock_for_operation()
+        self.invalidate_recordset()
         for reading in self:
+            if reading.source not in ("manual", "adjustment", "api", "import"):
+                raise UserError(_("Owner-linked/replacement meter evidence cannot return to Draft. Use a correction event."))
             if reading.state != "posted":
                 raise UserError(_("Only a Posted reading can be reset to Draft."))
 

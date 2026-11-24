@@ -1,5 +1,3 @@
-
-
 # -*- coding: utf-8 -*-
 """Control Center actions for the Model-by-Model / Bounded-Journey engine."""
 from odoo import api, fields, models, _
@@ -34,7 +32,7 @@ class FleetOneDemoDatasetJourneys(models.Model):
     )
     current_journey_state = fields.Selection(
         related="current_journey_id.state", string="Current Journey State", readonly=True
-    )
+    , depends=['journey_ids.state', 'journey_ids.active_catalog', 'journey_ids.sequence'])
 
     @api.depends("journey_ids.state", "journey_ids.active_catalog", "journey_ids.sequence")
     def _compute_journey_progress(self):
@@ -191,5 +189,3 @@ class FleetOneDemoDatasetJourneys(models.Model):
         """Legacy compatibility: source validation is Journey 01, never a second engine."""
         self.ensure_one()
         return self.env["fleetone.demo.journey.engine"].validate_source_contract(self)
-
-

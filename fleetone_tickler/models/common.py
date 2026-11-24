@@ -1,3 +1,4 @@
+
 # -*- coding: utf-8 -*-
 """Small Tickler security helpers and private process capabilities."""
 

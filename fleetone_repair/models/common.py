@@ -1,3 +1,5 @@
+
+
 # -*- coding: utf-8 -*-
 from odoo import SUPERUSER_ID, _
 from odoo.exceptions import AccessError
@@ -19,4 +21,5 @@ def require_repair_user(env):
 def require_repair_manager(env):
     if not _has_group(env, "fleetone_repair.group_fleetone_repair_manager"):
         raise AccessError(_("FleetOne Repair Manager access is required."))
+
 

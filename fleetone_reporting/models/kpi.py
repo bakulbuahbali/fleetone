@@ -249,3 +249,4 @@ class FleetoneReportingKpi(models.Model):
                 kpi.with_context(**internal_context()).refresh_snapshot(today, kpi.company_id or self.env.company)
         return True
 
+

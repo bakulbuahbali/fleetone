@@ -72,4 +72,3 @@ class FleetOneWorkshopBay(models.Model):
     def action_view_orders(self):
         self.ensure_one()
         return {"type": "ir.actions.act_window", "name": _("Bay Workshop Orders"), "res_model": "fleetone.workshop.order", "view_mode": "list,kanban,form", "domain": [("bay_id", "=", self.id)], "context": {"default_site_id": self.site_id.id, "default_bay_id": self.id}}
-

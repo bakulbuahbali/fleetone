@@ -57,4 +57,3 @@
     <field name="domain_force">[('company_id','in',company_ids)]</field><field name="groups" eval="[(4, ref('group_fleetone_workshop_viewer'))]"/>
   </record>
 </odoo>
-

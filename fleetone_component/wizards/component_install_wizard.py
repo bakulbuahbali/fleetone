@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 
 from odoo import fields, models, _
@@ -17,6 +16,7 @@ class FleetOneComponentInstallWizard(models.TransientModel):
         domain="[('company_id', '=', company_id), ('fleetone_unit_id', '!=', False), ('fleetone_vehicle_lifecycle_state', 'not in', ['retired', 'sold'])]",
     )
     company_id = fields.Many2one(related="registry_id.company_id", readonly=True)
+    position_id = fields.Many2one("fleetone.component.position", string="Installation Position")
     install_date = fields.Date(default=fields.Date.context_today, required=True)
     odometer_km = fields.Float(string="Odometer Snapshot (km)")
     hour_meter = fields.Float(string="Hour Meter Snapshot")
@@ -26,6 +26,10 @@ class FleetOneComponentInstallWizard(models.TransientModel):
         self.ensure_one()
         if self.odometer_km < 0 or self.hour_meter < 0:
             raise ValidationError(_("Meter snapshots cannot be negative."))
+        from ..models.component_lifecycle_common import scope
+        self.registry_id._lock_lifecycle()
+        scope(self.registry_id,self.position_id)
+        self.registry_id._lifecycle_write({'position_id':self.position_id.id})
         self.registry_id._action_install_component(
             self.vehicle_id,
             self.install_date,
@@ -34,4 +38,7 @@ class FleetOneComponentInstallWizard(models.TransientModel):
             self.note,
         )
         return {"type": "ir.actions.act_window_close"}
+
+
+
 

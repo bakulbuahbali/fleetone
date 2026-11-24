@@ -39,4 +39,3 @@ class FleetOneWorkshopSkill(models.Model):
         if self.env["fleetone.workshop.assignment"].search_count([("skill_ids", "in", self.ids)]):
             raise AccessError(_("Workshop Skills used by assignments cannot be deleted. Archive them instead."))
         return super().unlink()
-

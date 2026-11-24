@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
   <record id="view_maintenance_history_search" model="ir.ui.view">
     <field name="name">fleetone.maintenance.history.search</field>
@@ -8,7 +8,7 @@
         <field name="name" string="Repair Order"/>
         <field name="vehicle_id"/>
         <field name="unit_id_snapshot"/>
-        <field name="vendor_id"/>
+        <field name="current_unit_id" readonly="1"/><field name="vendor_id"/>
         <field name="department_id"/>
         <field name="location_id"/>
         <field name="repair_code_ids"/>
@@ -46,15 +46,11 @@
     <field name="name">fleetone.maintenance.history.list</field>
     <field name="model">fleetone.maintenance.history</field>
     <field name="arch" type="xml">
-      <list create="false" edit="false" delete="false"
-            decoration-success="repair_state == 'closed'"
-            decoration-danger="repair_state == 'cancelled'"
-            decoration-warning="repair_state in ['waiting_parts','waiting_vendor']"
-            default_order="scheduled_datetime desc">
+      <list create="false" edit="false" delete="false" decoration-success="repair_state == 'closed'" decoration-danger="repair_state == 'cancelled'" decoration-warning="repair_state in ['waiting_parts','waiting_vendor']" default_order="scheduled_datetime desc">
         <field name="name"/>
         <field name="vehicle_id"/>
         <field name="unit_id_snapshot" optional="hide"/>
-        <field name="repair_state" widget="badge"/>
+        <field name="current_unit_id" optional="hide" readonly="1"/><field name="repair_state" widget="badge"/>
         <field name="repair_type" optional="show"/>
         <field name="scheduled_datetime"/>
         <field name="completed_datetime" optional="show"/>
@@ -66,7 +62,7 @@
         <field name="total_amount" sum="Total Cost"/>
         <field name="currency_id" column_invisible="True"/>
         <field name="company_id" groups="base.group_multi_company" optional="hide"/>
-        <button name="action_open_repair_order" type="object" string="RO" icon="fa-external-link"/>
+        <button name="action_open_repair_order" type="object" string="RO" icon="fa-external-link" title="RO"/>
       </list>
     </field>
   </record>
@@ -90,7 +86,7 @@
               <div class="text-muted"><field name="vehicle_id"/></div>
               <div><field name="scheduled_datetime"/></div>
               <div class="mt-2"><field name="total_amount" widget="monetary"/></div>
-              <div t-if="record.workshop_name.raw_value" class="text-muted mt-1"><i class="fa fa-wrench me-1"/><field name="workshop_name"/></div>
+              <div t-if="record.workshop_name.raw_value" class="text-muted mt-1"><i class="fa fa-wrench me-1" title="Repair"/><field name="workshop_name"/></div>
             </div>
           </t>
         </templates>
@@ -141,25 +137,25 @@
         </header>
         <sheet>
           <div class="oe_button_box" name="button_box">
-            <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck">
+            <button name="action_open_vehicle" type="object" class="oe_stat_button" icon="fa-truck" title="Vehicle">
               <div class="o_stat_info"><span class="o_stat_text">Unit</span></div>
             </button>
-            <button name="action_view_jobs" type="object" class="oe_stat_button" icon="fa-tasks">
+            <button name="action_view_jobs" type="object" class="oe_stat_button" icon="fa-tasks" title="Tasks">
               <field name="job_count" widget="statinfo" string="Repair Codes"/>
             </button>
-            <button name="action_view_labor" type="object" class="oe_stat_button" icon="fa-users">
+            <button name="action_view_labor" type="object" class="oe_stat_button" icon="fa-users" title="Users">
               <field name="labor_count" widget="statinfo" string="Labor"/>
             </button>
-            <button name="action_view_parts" type="object" class="oe_stat_button" icon="fa-cogs">
+            <button name="action_view_parts" type="object" class="oe_stat_button" icon="fa-cogs" title="Cogs">
               <field name="part_count" widget="statinfo" string="Parts"/>
             </button>
-            <button name="action_view_part_transactions" type="object" class="oe_stat_button" icon="fa-exchange" invisible="part_transaction_count == 0">
+            <button name="action_view_part_transactions" type="object" class="oe_stat_button" icon="fa-exchange" invisible="part_transaction_count == 0" title="Exchange">
               <field name="part_transaction_count" widget="statinfo" string="Part Tx"/>
             </button>
-            <button name="action_view_update_logs" type="object" class="oe_stat_button" icon="fa-history" invisible="update_log_count == 0">
+            <button name="action_view_update_logs" type="object" class="oe_stat_button" icon="fa-history" invisible="update_log_count == 0" title="History">
               <field name="update_log_count" widget="statinfo" string="Updates"/>
             </button>
-            <button name="action_view_meter_readings" type="object" class="oe_stat_button" icon="fa-tachometer" invisible="meter_reading_count == 0">
+            <button name="action_view_meter_readings" type="object" class="oe_stat_button" icon="fa-tachometer" invisible="meter_reading_count == 0" title="Tachometer">
               <field name="meter_reading_count" widget="statinfo" string="Meter Readings"/>
             </button>
           </div>
@@ -175,10 +171,10 @@
           </div>
 
           <group string="Source &amp; Output" col="4">
-            <button name="action_open_repair_order" type="object" string="Open Repair Order" class="btn-secondary" icon="fa-external-link"/>
-            <button name="action_open_workshop_order" type="object" string="Open Workshop" class="btn-secondary" icon="fa-wrench" invisible="not workshop_order_id"/>
-            <button name="action_print_detail" type="object" string="Detailed History" class="btn-secondary" icon="fa-print"/>
-            <button name="action_rebuild_snapshot" type="object" string="Rebuild Snapshot" class="btn-secondary" icon="fa-refresh" groups="fleetone_maintenance_history.group_fleetone_mh_manager"/>
+            <button name="action_open_repair_order" type="object" string="Open Repair Order" class="btn-secondary" icon="fa-external-link" title="Open Repair Order"/>
+            <button name="action_open_workshop_order" type="object" string="Open Workshop" class="btn-secondary" icon="fa-wrench" invisible="not workshop_order_id" title="Open Workshop"/>
+            <button name="action_print_detail" type="object" string="Detailed History" class="btn-secondary" icon="fa-print" title="Detailed History"/>
+            <button name="action_rebuild_snapshot" type="object" string="Rebuild Snapshot" class="btn-secondary" icon="fa-refresh" groups="fleetone_maintenance_history.group_fleetone_mh_manager" title="Rebuild Snapshot"/>
           </group>
 
           <notebook>
@@ -221,8 +217,8 @@
                   <field name="part_total" sum="Parts" optional="hide"/>
                   <field name="total_amount" sum="Total"/>
                   <field name="currency_id" column_invisible="True"/>
-                  <button name="action_open_review" type="object" string="Review" icon="fa-eye"/>
-                  <button name="action_open_source_job" type="object" string="Source" icon="fa-external-link"/>
+                  <button name="action_open_review" type="object" string="Review" icon="fa-eye" title="Review"/>
+                  <button name="action_open_source_job" type="object" string="Source" icon="fa-external-link" title="Source"/>
                 </list>
               </field>
 
@@ -237,7 +233,7 @@
                       <field name="hours" sum="Hours"/>
                       <field name="amount" sum="Labor"/>
                       <field name="currency_id" column_invisible="True"/>
-                      <button name="action_open_source_labor" type="object" string="Open" icon="fa-external-link"/>
+                      <button name="action_open_source_labor" type="object" string="Open" icon="fa-external-link" title="Open"/>
                     </list>
                   </field>
                 </group>
@@ -251,7 +247,7 @@
                       <field name="warranty_part" optional="show"/>
                       <field name="part_state" widget="badge" optional="show"/>
                       <field name="currency_id" column_invisible="True"/>
-                      <button name="action_open_source_part" type="object" string="Open" icon="fa-external-link"/>
+                      <button name="action_open_source_part" type="object" string="Open" icon="fa-external-link" title="Open"/>
                     </list>
                   </field>
                 </group>
@@ -316,4 +312,3 @@
     <field name="context">{}</field>
   </record>
 </odoo>
-

@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 from . import common
 from . import tire_definition
@@ -17,3 +16,6 @@ from . import fuel_extension
 from . import vendor_extension
 from . import models
 
+
+from . import tire_catalogue
+from . import tire_catalogue_asset
