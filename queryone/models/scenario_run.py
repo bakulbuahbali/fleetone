@@ -142,3 +142,31 @@ class QueryOneScenarioRun(models.Model):
         action = self.env["ir.actions.actions"]._for_xml_id("queryone.action_queryone_demo_record")
         action["domain"] = [("scenario_run_id", "=", self.id)]
         return action
+
+    guided_error = fields.Text(compute="_compute_guided_error", compute_sudo=False)
+
+    def _compute_guided_error(self):
+        # Never elevate rights to show errors from another user's execution.
+        Execution = self.env["queryone.query.execution"]
+        for run in self:
+            failed = Execution.search([("scenario_run_id", "=", run.id),
+                                       ("state", "in", ["failed", "blocked", "rolled_back"])], order="id", limit=20)
+            details = ["%s | %s | %s\n%s: %s" % (
+                item.name, item.scenario_step_id.name or item.query_name_snapshot,
+                item.state, item.error_type or "", item.error_message or item.message or "—")
+                for item in failed]
+            run.guided_error = "\n\n".join(details) or run.error_message or _("No visible detailed execution error. Ask a QueryOne Manager to review this run.")
+
+    def action_guided_results(self):
+        self.ensure_one()
+        self.check_access("read")
+        results = self.env["queryone.query.result"].search([
+            ("execution_id.scenario_run_id", "=", self.id),
+            ("execution_id.state", "=", "success"),
+        ])
+        if len(results) == 1:
+            return {"type": "ir.actions.act_window", "res_model": "queryone.query.result",
+                    "res_id": results.id, "view_mode": "form", "target": "current"}
+        action = self.env["ir.actions.actions"]._for_xml_id("queryone.action_queryone_result")
+        action["domain"] = [("id", "in", results.ids)]
+        return action

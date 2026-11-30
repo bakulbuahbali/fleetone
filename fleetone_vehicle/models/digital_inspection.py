@@ -12,3 +12,4 @@ class Vehicle(models.Model):
     def _compute_fleetone_inspection_hold(self):
         for vehicle in self:
             vehicle.fleetone_inspection_hold = vehicle._fleetone_has_inspection_hold()
+

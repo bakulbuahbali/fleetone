@@ -1,7 +1,3 @@
-
-
-
-
 # FleetOne — FleetWise Pages 1–34 Enterprise Development Guardrail
 
 Scope: FleetWise V6 pages 1–34 master-table parity correction on Odoo 19 CE.
@@ -109,6 +105,7 @@ The final matrix must distinguish:
 - Print Repair Order and confirm Assembly output.
 - Run multi-company and unauthorized RPC/import tests.
 - Upgrade a second time and confirm no duplicate records/XML IDs and no source loss.
+
 
 
 

@@ -74,3 +74,81 @@ class QueryOneQueryResult(models.Model):
         if expired:
             expired.with_context(queryone_retention_cleanup=True).unlink()
         return True
+
+    guided_is_preview = fields.Boolean(related="execution_id.is_preview", readonly=True)
+    guided_has_scenario = fields.Boolean(compute="_compute_guided_has_scenario", compute_sudo=False)
+
+    def _compute_guided_has_scenario(self):
+        for result in self:
+            result.guided_has_scenario = bool(result.execution_id.scenario_run_id)
+
+    def action_guided_run(self):
+        self.ensure_one()
+        self.check_access("read")
+        self.execution_id.check_access("read")
+        self.execution_id.scenario_run_id.check_access("read")
+        return self.execution_id.action_open_scenario_run()
+
+    guided_table = fields.Html(compute="_compute_guided_table", sanitize=True, compute_sudo=False)
+
+    @api.depends("column_metadata_json", "preview_json")
+    def _compute_guided_table(self):
+        from html import escape
+        import json
+
+        def cell(value):
+            if value is None:
+                return "—"
+            if isinstance(value, (dict, list)):
+                value = json.dumps(value, ensure_ascii=False)
+            value = str(value)
+            return escape(value[:1000] + ("…" if len(value) > 1000 else ""))
+
+        for result in self:
+            columns = result.column_metadata_json or []
+            rows = result.preview_json or []
+            if not isinstance(columns, list) or not isinstance(rows, list):
+                result.guided_table = "<p>Result format unavailable. See raw JSON tabs.</p>"
+                continue
+            headers = [c.get("name", "") if isinstance(c, dict) else c for c in columns[:50]]
+            parts = ["<p>Showing up to 200 stored rows, 50 columns and 1,000 characters per cell. Full stored JSON remains below.</p>",
+                     '<table class="table table-sm table-bordered"><thead><tr>']
+            parts.extend("<th>" + cell(c) + "</th>" for c in headers)
+            parts.append("</tr></thead><tbody>")
+            for row in rows[:200]:
+                if not isinstance(row, (list, tuple)):
+                    continue
+                parts.append("<tr>")
+                parts.extend("<td>" + cell(row[i] if i < len(row) else None) + "</td>" for i in range(len(headers)))
+                parts.append("</tr>")
+            parts.append("</tbody></table>")
+            result.guided_table = "".join(parts)
+
+    def action_guided_definition(self):
+        self.ensure_one()
+        self.check_access("read")
+        self.execution_id.check_access("read")
+        self.query_id.check_access("read")
+        return self.execution_id.action_open_query()
+
+    def action_guided_scenarios(self):
+        self.ensure_one()
+        self.check_access("read")
+        return self.query_id.action_guided_scenarios()
+
+    def action_guided_execution(self):
+        self.ensure_one()
+        self.check_access("read")
+        self.execution_id.check_access("read")
+        return {"type": "ir.actions.act_window", "res_model": "queryone.query.execution",
+                "res_id": self.execution_id.id, "view_mode": "form", "target": "current"}
+
+    def action_guided_execute(self):
+        self.ensure_one()
+        self.check_access("read")
+        self.query_id.check_access("read")
+        if not self.execution_id.is_preview or self.execution_id.state != "success":
+            from odoo.exceptions import UserError
+            raise UserError(_("Open the definition to start a new execution."))
+        # Always reopen the existing parameter and confirmation workflow.
+        return self.query_id.action_execute()

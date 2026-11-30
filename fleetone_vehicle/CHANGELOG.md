@@ -1,6 +1,3 @@
-
-
-
 # 19.0.2.3.0 — 29 Oktober 2026
 
 FO-001: foto utama unit individual dan jalur New foto melalui form lengkap.
@@ -51,6 +48,7 @@ Consolidated source correction. Database, browser UI and business UAT acceptance
 - Added backend authorization, multi-company rules, Odoo tests, guardrail documents, and a deterministic static validator.
 - Hardened managed Unit history: direct unlink is blocked, archive requires terminal lifecycle, company reassignment is blocked, and key native Unit Master fields become FleetOne Manager-controlled after Unit ID assignment.
 - Legacy `_sql_constraints` are absent; Odoo 19 `models.Constraint` is used where this addon owns SQL invariants.
+
 
 
 

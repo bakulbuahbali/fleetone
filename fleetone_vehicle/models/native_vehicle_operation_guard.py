@@ -1,4 +1,3 @@
-
 from odoo import api, models
 
 
@@ -30,4 +29,5 @@ class NativeService(models.Model):
         if 'vehicle_id' in vals:
             (self.vehicle_id | self.env['fleet.vehicle'].browse(vals.get('vehicle_id')))._fleetone_require_not_sold()
         return super().write(vals)
+
 

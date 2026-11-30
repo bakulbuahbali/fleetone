@@ -1,0 +1,9 @@
+PASS query: 4 status explanations
+PASS scenario: 4 status explanations
+PASS query_execution: 7 status explanations
+PASS scenario_run: 7 status explanations
+PASS demo_record: 4 status explanations
+PASS total: 26 status explanations; native Odoo UI not tested
+QUERYONE_GUARDRAILS: PASS
+Static gates passed. Native Odoo 19 install/upgrade/tests are still required before runtime PASS.
+PASS runtime models/services/security/data/wizard unchanged versus 19.0.1.1.0

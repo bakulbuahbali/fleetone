@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Draft definitions. Never bypass QueryOne Validate / Approve / Activate gates. -->
+    <data noupdate="1">
+        <record id="query_ad04_vehicle_dataset" model="queryone.query">
+            <field name="name">FO-AD-04 | Vehicle Form Detail | Preview / ORM Enrichment</field>
+            <field name="code">FO-AD04-VEHICLE-DETAIL-V1</field>
+            <field name="description">Enrich existing FO-TRK-001 in demo company; preserve existing values and post authoritative meter evidence.</field>
+            <field name="execution_mode">handler</field>
+            <field name="operation_type">handler</field>
+            <field name="handler_code">fleetone.ad04.vehicle_detail_v1</field>
+            <field name="visibility">system</field>
+            <field name="is_demo_query" eval="True"/>
+            <field name="allow_production" eval="False"/>
+            <field name="max_rows">50</field>
+            <field name="require_confirmation" eval="True"/>
+            <field name="company_id" eval="False"/>
+            <field name="note">For demo only. First Preview the Query and inspect the detail plan, then approve and run the scenario. Actual company = selected Odoo company at execution time. No automatic reset: fleet.vehicle managed-unit deletion is prohibited.</field>
+        </record>
+        <record id="scenario_ad04_vehicle_dataset" model="queryone.scenario">
+            <field name="name">FO-AD-04 | Vehicle Management Form Detail</field>
+            <field name="code">FO-AD04-SCENARIO-V1</field>
+            <field name="scenario_type">demo</field>
+            <field name="company_id" eval="False"/>
+            <field name="allow_reset" eval="False"/>
+            <field name="rerun_policy">skip</field>
+            <field name="atomicity">scenario</field>
+            <field name="description">Enrich existing AD03 vehicle with missing specifications and posted odometer evidence.</field>
+            <field name="documentation">Requires QueryOne Demo, Test or Development environment and FleetOne Manager, Meter Manager/User, QueryOne Manager/Operator. Run Preview first. Existing nonempty vehicle fields and posted history are preserved.</field>
+        </record>
+        <record id="scenario_step_ad04_vehicles" model="queryone.scenario.step">
+            <field name="scenario_id" ref="scenario_ad04_vehicle_dataset"/>
+            <field name="query_id" ref="query_ad04_vehicle_dataset"/>
+            <field name="name">01 — Enrich FO-TRK-001 and post meter reading</field>
+            <field name="sequence">10</field>
+            <field name="required" eval="True"/>
+            <field name="stop_on_error" eval="True"/>
+            <field name="rollback_strategy">registry</field>
+            <field name="note">No reset (managed vehicles cannot be unlinked). Existing vehicle is enriched only where fields are empty.</field>
+        </record>
+    </data>
+</odoo>

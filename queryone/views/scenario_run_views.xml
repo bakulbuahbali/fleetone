@@ -1,10 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
     <record id="view_queryone_scenario_run_list" model="ir.ui.view">
         <field name="name">queryone.scenario.run.list</field><field name="model">queryone.scenario.run</field>
         <field name="arch" type="xml">
-            <list string="Scenario Runs" create="false" edit="false" delete="false" default_order="started_at desc"
-                  decoration-success="state == 'success'" decoration-warning="state == 'partial'" decoration-danger="state == 'failed'" decoration-muted="state == 'reset'">
+            <list string="Scenario Runs" create="false" edit="false" delete="false" default_order="started_at desc" decoration-success="state == 'success'" decoration-warning="state == 'partial'" decoration-danger="state == 'failed'" decoration-muted="state == 'reset'">
                 <field name="name"/><field name="scenario_id"/><field name="started_at"/><field name="user_id"/><field name="state" widget="badge"/><field name="environment_type"/><field name="atomicity" optional="show"/><field name="created_record_count" optional="show"/><field name="updated_record_count" optional="show"/><field name="execution_count" optional="show"/><field name="demo_record_count" optional="show"/><field name="failed_execution_count" optional="show"/><field name="duration_ms" optional="show"/>
                 <button name="action_open_executions" type="object" icon="fa-history" title="Open Executions"/>
             </list>
@@ -21,8 +20,161 @@
                         <button name="action_open_demo_records" type="object" class="oe_stat_button" icon="fa-database"><field name="demo_record_count" widget="statinfo" string="Provenance"/></button>
                     </div>
                     <div class="oe_title"><h1><field name="name"/></h1><h2><field name="scenario_id"/></h2></div>
-                    <group><group string="Run"><field name="user_id"/><field name="company_id"/><field name="database_name"/><field name="environment_type"/><field name="atomicity"/><field name="rerun_policy"/></group><group string="Timing &amp; Volume"><field name="started_at"/><field name="finished_at"/><field name="duration_ms"/><field name="created_record_count"/><field name="updated_record_count"/><field name="failed_execution_count"/><field name="reset_at"/><field name="reset_by"/></group></group>
-                    <notebook><page string="Executions"><field name="execution_ids" readonly="1"><list create="false" edit="false" delete="false"><field name="name"/><field name="scenario_step_id"/><field name="query_id"/><field name="state" widget="badge"/><field name="affected_rows"/><field name="duration_ms"/></list></field></page><page string="Runtime Parameters"><field name="parameter_snapshot" nolabel="1"/></page><page string="Message"><field name="message" nolabel="1"/><field name="error_message" nolabel="1"/></page></notebook>
+                    <group string="Penyebab kegagalan — Execution Error" invisible="state not in ['failed','partial']"><field name="guided_error" nolabel="1" readonly="1"/></group><div class="border rounded p-3 mb-3" name="status_aware_workflow">
+                        <h4>WORKFLOW ASSISTANT — Panduan Status</h4>
+                        <div invisible="state != 'draft'">
+                            <div class="mb-1">
+                                <strong>Current Status: </strong>Draft</div>
+                            <div class="mb-1">
+                                <strong>Workflow Progress: </strong>Persiapan run</div>
+                            <div class="mb-1">
+                                <strong>What This Status Means: </strong>Catatan Run belum berjalan.</div>
+                            <div class="mb-1">
+                                <strong>Database Impact: </strong>Belum ada bukti perubahan bisnis dari Run ini.</div>
+                            <div class="mb-1">
+                                <strong>Next Action: </strong>Klik Open Scenario untuk memeriksa Steps dan parameter.</div>
+                        </div>
+                        <div invisible="state != 'running'">
+                            <div class="mb-1">
+                                <strong>Current Status: </strong>Running</div>
+                            <div class="mb-1">
+                                <strong>Workflow Progress: </strong>Sedang berjalan</div>
+                            <div class="mb-1">
+                                <strong>What This Status Means: </strong>Scenario sedang memproses langkah.</div>
+                            <div class="mb-1">
+                                <strong>Database Impact: </strong>Transaksi mungkin masih berjalan; belum ada kepastian hasil akhir.</div>
+                            <div class="mb-1">
+                                <strong>Next Action: </strong>Tunggu dan refresh. Jangan menjalankan Scenario yang sama lagi.</div>
+                        </div>
+                        <div invisible="state != 'success'">
+                            <div class="mb-1">
+                                <strong>Current Status: </strong>Success</div>
+                            <div class="mb-1">
+                                <strong>Workflow Progress: </strong>Verifikasi hasil</div>
+                            <div class="mb-1">
+                                <strong>What This Status Means: </strong>Scenario selesai secara teknis. Langkah bersyarat dapat dilewati.</div>
+                            <div class="mb-1">
+                                <strong>Database Impact: </strong>Langkah sukses dapat menyimpan data; nol Created/Updated tidak membuktikan tidak ada perubahan (provenance hanya menghitung yang tercatat).</div>
+                            <div class="mb-1">
+                                <strong>Next Action: </strong>Klik Review Results. Periksa Acceptance, data bisnis dan Provenance. Jika INCOMPLETE, lengkapi dahulu.</div>
+                        </div>
+                        <div invisible="state != 'partial'">
+                            <div class="mb-1">
+                                <strong>Current Status: </strong>Partial</div>
+                            <div class="mb-1">
+                                <strong>Workflow Progress: </strong>Sebagian berhasil</div>
+                            <div class="mb-1">
+                                <strong>What This Status Means: </strong>Ada kegagalan langkah opsional tanpa kegagalan required yang menentukan status Failed.</div>
+                            <div class="mb-1">
+                                <strong>Database Impact: </strong>Langkah sukses dapat tetap tersimpan, termasuk pada Atomic Whole Scenario tanpa abort.</div>
+                            <div class="mb-1">
+                                <strong>Next Action: </strong>Klik Executions, periksa Failed/Blocked; Review Results dan Provenance untuk data yang berhasil. Perbaiki sebelum rerun.</div>
+                        </div>
+                        <div invisible="state != 'failed'">
+                            <div class="mb-1">
+                                <strong>Current Status: </strong>Failed</div>
+                            <div class="mb-1">
+                                <strong>Workflow Progress: </strong>Perbaiki error</div>
+                            <div class="mb-1">
+                                <strong>What This Status Means: </strong>Scenario memiliki kegagalan required atau dihentikan oleh aturan stop on error.</div>
+                            <div class="mb-1">
+                                <strong>Database Impact: </strong>Atomic per Step: langkah sukses sebelumnya dapat tersimpan. Atomic Whole Scenario: abort membatalkan langkah sukses sebelumnya (Rolled Back); tanpa abort, langkah sukses dapat tetap tersimpan.</div>
+                            <div class="mb-1">
+                                <strong>Next Action: </strong>Baca Execution Error di atas, klik Executions untuk status tiap langkah. Periksa atomicity, stop on error, data aktual dan rerun policy sebelum mencoba lagi.</div>
+                        </div>
+                        <div invisible="state != 'reset'">
+                            <div class="mb-1">
+                                <strong>Current Status: </strong>Reset</div>
+                            <div class="mb-1">
+                                <strong>Workflow Progress: </strong>Verifikasi reset</div>
+                            <div class="mb-1">
+                                <strong>What This Status Means: </strong>Run ditandai Reset setelah tidak ada lagi provenance Created yang aktif.</div>
+                            <div class="mb-1">
+                                <strong>Database Impact: </strong>Reset hanya menghapus record Created yang eligible melalui ORM; bukan pemulihan seluruh database atau histori update.</div>
+                            <div class="mb-1">
+                                <strong>Next Action: </strong>Klik Provenance, periksa Deleted/Missing dan data existing; Open Scenario bila ingin menjalankan kembali.</div>
+                        </div>
+                        <div invisible="state != 'cancelled'">
+                            <div class="mb-1">
+                                <strong>Current Status: </strong>Cancelled</div>
+                            <div class="mb-1">
+                                <strong>Workflow Progress: </strong>Dibatalkan</div>
+                            <div class="mb-1">
+                                <strong>What This Status Means: </strong>Run ditandai dibatalkan; status saja tidak menjelaskan seluruh outcome.</div>
+                            <div class="mb-1">
+                                <strong>Database Impact: </strong>Periksa Execution dan Provenance sebelum menyimpulkan perubahan data.</div>
+                            <div class="mb-1">
+                                <strong>Next Action: </strong>Periksa alasan di Message, buka Executions, lalu Open Scenario jika perlu menjalankan kembali.</div>
+                        </div>
+                        <button name="action_guided_results" type="object" string="Review Results" class="btn-primary mt-2" invisible="state not in ['success','partial']"/>
+                        <div class="text-muted mt-2" invisible="state not in ['failed','partial','success','reset']">Rerun policy: Block menolak run setelah sukses/partial; Skip Existing dan Update Existing bergantung implementasi handler; Recreate dapat menjalankan reset terlebih dahulu. Jangan rerun tanpa memeriksa data.</div>
+                    </div><group><group string="Run"><field name="user_id"/><field name="company_id"/><field name="database_name"/><field name="environment_type"/><field name="atomicity"/><field name="rerun_policy"/></group><group string="Timing &amp; Volume"><field name="started_at"/><field name="finished_at"/><field name="duration_ms"/><field name="created_record_count"/><field name="updated_record_count"/><field name="failed_execution_count"/><field name="reset_at"/><field name="reset_by"/></group></group>
+                    <notebook><page string="Executions"><field name="execution_ids" readonly="1"><list create="false" edit="false" delete="false"><field name="name"/><field name="scenario_step_id"/><field name="query_id"/><field name="state" widget="badge"/><field name="affected_rows"/><field name="duration_ms"/></list></field></page><page string="Runtime Parameters"><field name="parameter_snapshot" nolabel="1"/></page><page string="Message"><field name="message" nolabel="1"/><field name="error_message" nolabel="1"/></page><page string="Status Guide" name="status_dictionary">
+                        <h4>Status Dictionary — Arti, Dampak, Tindakan</h4>
+                        <div class="border-bottom pb-2 mb-3">
+                            <h5>Draft</h5>
+                            <div class="mb-1">
+                                <strong>Arti: </strong>Catatan Run belum berjalan.</div>
+                            <div class="mb-1">
+                                <strong>Dampak: </strong>Belum ada bukti perubahan bisnis dari Run ini.</div>
+                            <div class="mb-1">
+                                <strong>Tindakan: </strong>Klik Open Scenario untuk memeriksa Steps dan parameter.</div>
+                        </div>
+                        <div class="border-bottom pb-2 mb-3">
+                            <h5>Running</h5>
+                            <div class="mb-1">
+                                <strong>Arti: </strong>Scenario sedang memproses langkah.</div>
+                            <div class="mb-1">
+                                <strong>Dampak: </strong>Transaksi mungkin masih berjalan; belum ada kepastian hasil akhir.</div>
+                            <div class="mb-1">
+                                <strong>Tindakan: </strong>Tunggu dan refresh. Jangan menjalankan Scenario yang sama lagi.</div>
+                        </div>
+                        <div class="border-bottom pb-2 mb-3">
+                            <h5>Success</h5>
+                            <div class="mb-1">
+                                <strong>Arti: </strong>Scenario selesai secara teknis. Langkah bersyarat dapat dilewati.</div>
+                            <div class="mb-1">
+                                <strong>Dampak: </strong>Langkah sukses dapat menyimpan data; nol Created/Updated tidak membuktikan tidak ada perubahan (provenance hanya menghitung yang tercatat).</div>
+                            <div class="mb-1">
+                                <strong>Tindakan: </strong>Klik Review Results. Periksa Acceptance, data bisnis dan Provenance. Jika INCOMPLETE, lengkapi dahulu.</div>
+                        </div>
+                        <div class="border-bottom pb-2 mb-3">
+                            <h5>Partial</h5>
+                            <div class="mb-1">
+                                <strong>Arti: </strong>Ada kegagalan langkah opsional tanpa kegagalan required yang menentukan status Failed.</div>
+                            <div class="mb-1">
+                                <strong>Dampak: </strong>Langkah sukses dapat tetap tersimpan, termasuk pada Atomic Whole Scenario tanpa abort.</div>
+                            <div class="mb-1">
+                                <strong>Tindakan: </strong>Klik Executions, periksa Failed/Blocked; Review Results dan Provenance untuk data yang berhasil. Perbaiki sebelum rerun.</div>
+                        </div>
+                        <div class="border-bottom pb-2 mb-3">
+                            <h5>Failed</h5>
+                            <div class="mb-1">
+                                <strong>Arti: </strong>Scenario memiliki kegagalan required atau dihentikan oleh aturan stop on error.</div>
+                            <div class="mb-1">
+                                <strong>Dampak: </strong>Atomic per Step: langkah sukses sebelumnya dapat tersimpan. Atomic Whole Scenario: abort membatalkan langkah sukses sebelumnya (Rolled Back); tanpa abort, langkah sukses dapat tetap tersimpan.</div>
+                            <div class="mb-1">
+                                <strong>Tindakan: </strong>Baca Execution Error di atas, klik Executions untuk status tiap langkah. Periksa atomicity, stop on error, data aktual dan rerun policy sebelum mencoba lagi.</div>
+                        </div>
+                        <div class="border-bottom pb-2 mb-3">
+                            <h5>Reset</h5>
+                            <div class="mb-1">
+                                <strong>Arti: </strong>Run ditandai Reset setelah tidak ada lagi provenance Created yang aktif.</div>
+                            <div class="mb-1">
+                                <strong>Dampak: </strong>Reset hanya menghapus record Created yang eligible melalui ORM; bukan pemulihan seluruh database atau histori update.</div>
+                            <div class="mb-1">
+                                <strong>Tindakan: </strong>Klik Provenance, periksa Deleted/Missing dan data existing; Open Scenario bila ingin menjalankan kembali.</div>
+                        </div>
+                        <div class="border-bottom pb-2 mb-3">
+                            <h5>Cancelled</h5>
+                            <div class="mb-1">
+                                <strong>Arti: </strong>Run ditandai dibatalkan; status saja tidak menjelaskan seluruh outcome.</div>
+                            <div class="mb-1">
+                                <strong>Dampak: </strong>Periksa Execution dan Provenance sebelum menyimpulkan perubahan data.</div>
+                            <div class="mb-1">
+                                <strong>Tindakan: </strong>Periksa alasan di Message, buka Executions, lalu Open Scenario jika perlu menjalankan kembali.</div>
+                        </div>
+                    </page></notebook>
                 </sheet>
             </form>
         </field>

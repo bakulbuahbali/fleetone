@@ -1,7 +1,3 @@
-
-
-
-
 # FleetOne Vehicle — Original Active Contract Inventory
 
 This preservation ledger is generated from the user-supplied full FleetOne source export. Any file whose basename begins with a digit is excluded as backup/history. It inventories the original contract before ownership reconciliation; it does not require incorrect later-domain engines to remain executable in addon #5.
@@ -377,6 +373,7 @@ Every target below has an explicit preservation/ownership decision. `MOVE_TO_NAM
 - Canonical Odoo/Base contracts are reused instead of duplicated.
 - Later-domain contracts remain explicitly assigned to the published downstream owner addons.
 - The corrected addon contains **zero** legacy `_sql_constraints` declarations; addon-owned SQL invariants use Odoo 19 `models.Constraint`.
+
 
 
 

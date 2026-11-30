@@ -1,7 +1,3 @@
-
-
-
-
 # -*- coding: utf-8 -*-
 
 from . import vehicle_condition
@@ -22,3 +18,4 @@ from . import native_vehicle_operation_guard
 
 
 from . import digital_inspection
+

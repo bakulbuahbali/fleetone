@@ -1,7 +1,3 @@
-
-
-
-
 # FleetOne Vehicle Full Structural Inventory
 
 ## Original active source inventory
@@ -44,6 +40,7 @@ Predecessor executable integrations:
 - Cost: vehicle Cost Analytics smart button.
 
 No executable reference to a later FleetOne addon exists.
+
 
 
 

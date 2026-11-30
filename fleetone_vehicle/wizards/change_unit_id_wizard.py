@@ -1,7 +1,3 @@
-
-
-
-
 # -*- coding: utf-8 -*-
 """Controlled FleetWise-style Change Unit ID wizard."""
 
@@ -40,6 +36,7 @@ class FleetOneVehicleChangeUnitIdWizard(models.TransientModel):
         self.ensure_one()
         self.vehicle_id.fleetone_change_unit_id(self.new_unit_id, self.reason)
         return {"type": "ir.actions.act_window_close"}
+
 
 
 

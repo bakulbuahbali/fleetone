@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
     <record id="view_queryone_execute_wizard_form" model="ir.ui.view">
         <field name="name">queryone.execute.wizard.form</field>
@@ -27,8 +27,8 @@
                             <button name="action_use_default" type="object" icon="fa-undo" title="Restore Parameter Default"/>
                         </list>
                     </field>
-                    <div class="alert alert-info" role="alert" invisible="not is_preview">Preview never writes data. Raw SQL write definitions do not support automatic dry-run preview.</div>
-                </sheet>
+                    <div class="alert alert-info" role="alert" invisible="not is_preview">Preview tidak menyimpan perubahan database. Jika Runtime Parameters kosong, tidak perlu mengisi apa pun. Klik Preview di bawah, lalu periksa hasil. Raw SQL write tidak mendukung dry-run otomatis.</div>
+                <div class="alert alert-warning" role="alert" invisible="is_preview">Actual Execution: isi parameter bila diperlukan, klik Continue. Jika dialog konfirmasi muncul, periksa database dan konfirmasi sebelum Execute. Setelah itu periksa Execution History / Result.</div></sheet>
                 <footer><button name="action_continue" type="object" string="Preview" class="btn-primary" invisible="not is_preview"/><button name="action_continue" type="object" string="Continue" class="btn-primary" invisible="is_preview"/><button string="Cancel" special="cancel"/></footer>
             </form>
         </field>

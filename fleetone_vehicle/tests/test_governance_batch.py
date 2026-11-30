@@ -1,4 +1,3 @@
-
 from odoo import fields
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
@@ -86,6 +85,16 @@ class TestVehicleGovernance(TransactionCase):
         self.lifecycle(vehicle, 'sold', buyer_id=self.buyer.id, reference='SALE-001', sale_date=fields.Date.today())
         self.assertEqual(vehicle.fleetone_disposal_date, vehicle.fleetone_sale_date)
         self.assertTrue(vehicle.fleetone_sold)
+        # Native contract indicators are computed on list/form reads of SOLD units.
+        display_fields = ['contract_renewal_due_soon', 'contract_renewal_overdue', 'contract_state']
+        vehicle.invalidate_recordset(display_fields)
+        result = vehicle.read(['fleetone_unit_id', 'fleetone_vehicle_lifecycle_state'] + display_fields)
+        self.assertEqual(result[0]['fleetone_vehicle_lifecycle_state'], 'sold')
+        mixed = vehicle | self.vehicle(fleetone_unit_id='GOV-READ')
+        mixed.invalidate_recordset(display_fields)
+        self.assertEqual(len(mixed.read(display_fields)), 2)
+        with self.assertRaises(UserError):
+            vehicle.write({'contract_renewal_due_soon': False, 'color': 'red'})
         with self.assertRaises(UserError):
             vehicle.write({'color': 'red'})
         with self.assertRaises(UserError):
@@ -183,4 +192,5 @@ class TestVehicleGovernance(TransactionCase):
         vehicle = self.vehicle(fleetone_unit_id='GOV-007')
         with self.assertRaises(AccessError):
             vehicle.with_user(user).action_fleetone_retire()
+
 

@@ -1,0 +1,101 @@
+/* Main Vehicle header only. Photo source and model data remain unchanged. */
+.o_form_view .fleetone_vehicle_photo_header {
+    display: grid;
+    grid-template-columns: minmax(220px, 320px) minmax(0, 1fr) 112px;
+    gap: 24px;
+    align-items: start;
+    width: 100%;
+    margin: 16px 0 24px;
+    clear: both;
+}
+.o_form_view .fleetone_vehicle_header_photo {
+    min-width: 0;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    box-sizing: border-box;
+    border: 1px solid var(--border-color, #dee2e6);
+    border-radius: 8px;
+    background: var(--o-view-background-color, #fff);
+    padding: 8px;
+    overflow: hidden;
+}
+.o_form_view .fleetone_vehicle_header_photo .o_field_image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+}
+.o_form_view .fleetone_vehicle_header_photo img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+.o_form_view .fleetone_vehicle_header_identity { min-width: 0; }
+.o_form_view .fleetone_vehicle_header_identity .oe_title {
+    float: none !important;
+    width: 100%;
+    max-width: none !important;
+    margin: 0;
+}
+.o_form_view .fleetone_vehicle_header_identity h1,
+.o_form_view .fleetone_vehicle_header_identity h2,
+.o_form_view .fleetone_vehicle_header_identity .o_field_widget {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+.o_form_view .fleetone_vehicle_header_manufacturer {
+    justify-self: end;
+    width: 112px;
+    min-width: 0;
+}
+.o_form_view .fleetone_vehicle_header_manufacturer .o_field_image {
+    display: block;
+    width: 112px;
+    max-width: 100%;
+    margin: 0;
+}
+.o_form_view .fleetone_vehicle_header_manufacturer img {
+    width: 112px;
+    height: 112px;
+    max-width: 100%;
+    object-fit: contain;
+}
+@media (max-width: 991.98px) {
+    .o_form_view .fleetone_vehicle_photo_header {
+        grid-template-columns: minmax(180px, 260px) minmax(0, 1fr) 96px;
+        gap: 16px;
+    }
+    .o_form_view .fleetone_vehicle_header_manufacturer,
+    .o_form_view .fleetone_vehicle_header_manufacturer .o_field_image,
+    .o_form_view .fleetone_vehicle_header_manufacturer img { width: 96px; }
+    .o_form_view .fleetone_vehicle_header_manufacturer img { height: 96px; }
+}
+@media (max-width: 767.98px) {
+    .o_form_view .fleetone_vehicle_photo_header {
+        grid-template-columns: minmax(0, 1fr) 88px;
+        gap: 16px;
+    }
+    .o_form_view .fleetone_vehicle_header_photo {
+        grid-column: 1;
+        grid-row: 1;
+        max-width: 260px;
+    }
+    .o_form_view .fleetone_vehicle_header_manufacturer {
+        grid-column: 2;
+        grid-row: 1;
+        width: 88px;
+    }
+    .o_form_view .fleetone_vehicle_header_manufacturer .o_field_image,
+    .o_form_view .fleetone_vehicle_header_manufacturer img { width: 88px; }
+    .o_form_view .fleetone_vehicle_header_manufacturer img { height: 88px; }
+    .o_form_view .fleetone_vehicle_header_identity {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}

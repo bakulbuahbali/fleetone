@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function model="fleet.vehicle" name="action_fleetone_ops_preflight"/>
+    <!-- Root sibling after all normal addon branches and the driver guard (9000),
+         before SOLD governance (11000). Move existing nodes; preserve modifiers. -->
+    <record id="fleet_vehicle_view_form_operational_snapshot" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.operational.snapshot</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+        <field name="priority">10000</field>
+        <field name="active" eval="True"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook[1]/page[1]" position="before">
+                <page name="fleetone_ops_original_settings" string="Vehicle &amp; Driver Settings">
+                    <div class="alert alert-info" role="status">Master settings and driver planning are maintained here. The upper panel shows readonly operational evidence.</div>
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='fleetone_ops_original_settings']" position="inside">
+                <xpath expr="//sheet/group[1]" position="move"/>
+                <xpath expr="//sheet/field[@name='vehicle_properties']" position="move"/>
+            </xpath>
+            <xpath expr="//page[@name='fleetone_ops_original_settings']" position="inside">
+                <group string="Snapshot Requirements (display only)" name="fleetone_ops_requirements" groups="fleetone_base.group_fleetone_user">
+                    <field name="fleetone_ops_required_license_type_id" domain="[('company_id', '=', company_id), ('category', 'in', ['driver', 'mixed'])]" options="{'no_create': True, 'no_create_edit': True}" groups="fleetone_base.group_fleetone_manager"/>
+                    <field name="fleetone_ops_required_license_type_id" readonly="1" groups="fleetone_base.group_fleetone_user,!fleetone_base.group_fleetone_manager"/>
+                    <field name="fleetone_ops_required_certification_type_ids" widget="many2many_tags" domain="[('company_id', '=', company_id)]" options="{'no_create': True, 'no_create_edit': True}" groups="fleetone_base.group_fleetone_manager"/>
+                    <field name="fleetone_ops_required_certification_type_ids" widget="many2many_tags" readonly="1" groups="fleetone_base.group_fleetone_user,!fleetone_base.group_fleetone_manager"/>
+                </group>
+                <div class="text-muted" groups="fleetone_base.group_fleetone_user">Choose the required driving license type and training/certification types to evaluate this snapshot. Empty requirements remain Unknown. Existing dispatch policy remains authoritative.</div>
+            </xpath>
+            <xpath expr="//sheet/notebook[1]" position="before">
+                <group name="fleetone_ops_snapshot" col="2" groups="fleetone_base.group_fleetone_user">
+                    <group name="fleetone_ops_driver_information" string="Driver Information" col="2">
+                        <field name="fleetone_driver_id" string="Assigned Driver" readonly="not fleetone_ops_can_manage_driver or fleetone_sold" domain="[('company_id', '=', company_id), ('operational_eligible', '=', True)]" options="{'no_create': True, 'no_create_edit': True}"/>
+                        <field name="fleetone_ops_driver_status" readonly="1"/>
+                        <field name="fleetone_ops_driver_phone" readonly="1"/>
+                        <field name="fleetone_ops_driver_license_class" readonly="1"/>
+                        <field name="fleetone_ops_driver_license_expiry_display" readonly="1"/>
+                        <field name="fleetone_ops_driver_medical_status" readonly="1"/>
+                        <field name="fleetone_ops_driver_cert_status" readonly="1"/>
+                        <field name="fleetone_ops_driver_duty_hours_display" readonly="1"/>
+                        <field name="fleetone_ops_driver_safety_summary" readonly="1"/>
+                    </group>
+                    <group name="fleetone_ops_vehicle_information" string="Vehicle Information" col="2">
+                        <field name="fleetone_ops_vehicle_status" readonly="1"/>
+                        <field name="fleetone_ops_last_odometer_display" readonly="1"/>
+                        <field name="fleetone_ops_gate_summary" readonly="1"/>
+                        <field name="fleetone_ops_trip_summary" readonly="1"/>
+                        <field name="fleetone_ops_location_summary" readonly="1"/>
+                        <field name="fleetone_ops_next_pm_summary" readonly="1"/>
+                        <field name="fleetone_ops_open_repair_summary" readonly="1"/>
+                        <field name="fleetone_ops_vehicle_compliance_summary" readonly="1"/>
+                        <field name="fleetone_ops_fuel_efficiency_summary" readonly="1"/>
+                    </group>
+                </group>
+            </xpath>
+            <!-- One visible current-driver selector; compatibility fields remain technical. -->
+            <xpath expr="//sheet" position="inside">
+                <field name="fleetone_ops_can_manage_driver" invisible="1"/>
+            </xpath>
+            <xpath expr="(//page[@name='fleetone_ops_original_settings']//field[@name='fleetone_driver_id'])[1]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="(//page[@name='fleetone_ops_original_settings']//field[@name='fleetone_driver_id'])[2]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="(//page[@name='fleetone_driver_unit']//field[@name='fleetone_driver_id'])[1]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="(//page[@name='fleetone_driver_unit']//field[@name='fleetone_driver_id'])[2]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='fleetone_driver_unit']//field[@name='driver_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='fleetone_driver_unit']//field[@name='future_driver_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='fleetone_driver_unit']/group/group[field[@name='driver_id']]" position="attributes">
+                <attribute name="string">Driver Profile</attribute>
+            </xpath>
+            <xpath expr="//page[@name='fleetone_ops_original_settings']//group[field[@name='fleetone_driver_id']]" position="attributes">
+                <attribute name="string">Driver Planning &amp; Company</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

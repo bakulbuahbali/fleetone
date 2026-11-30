@@ -1,3 +1,7 @@
+# 19.0.1.2.0 — Status-aware workflow
+
+Contextual meanings, database impact, next actions, progress labels and status dictionaries. Result and wizard guidance. No execution engine or policy change.
+
 # 19.0.1.0.5 — Execute wizard parameter persistence
 
 Preserve readonly parameter identity across browser saves, derive canonical metadata on line creation, validate query ownership/completeness and carry confirmation wizard identity explicitly. Approval refresh retained. Eight ORM regression tests added; runtime pending.
@@ -55,3 +59,11 @@ Initial enterprise baseline for Odoo 19 CE.
 - reset-safe registered-handler contract and provenance enforcement;
 - conservative SELECT side-effect guards;
 - generic ORM x2many side effects routed to registered bridge handlers.
+
+## 19.0.1.1.0 — Guided Workflow
+- Persistent state-aware guidance on definition, scenario, execution, result and run forms.
+- Related Scenarios and Review Results navigation under existing ACLs and record rules.
+- Escaped bounded result table; retain raw JSON.
+- Visible execution failure details on run and execution forms; no privilege escalation.
+- Confirmation and parameter instructions in Indonesian; no runtime security policy changes.
+- Native regression tests supplied; runtime verification pending.

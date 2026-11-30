@@ -1,5 +1,3 @@
-
-
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
@@ -18,5 +16,6 @@ class TestPictureAclRepair(TransactionCase):
             self.assertEqual(tuple(bool(acl[f]) for f in (
                 'perm_read', 'perm_write', 'perm_create', 'perm_unlink'
             )), permissions)
+
 
 

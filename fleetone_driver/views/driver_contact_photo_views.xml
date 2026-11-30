@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetone_driver_form_contact_photo" model="ir.ui.view">
+        <field name="name">fleetone.driver.form.contact.photo</field>
+        <field name="model">fleetone.driver</field>
+        <field name="inherit_id" ref="fleetone_driver.view_fleetone_driver_form"/>
+        <field name="priority">10000</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[contains(concat(' ', normalize-space(@class), ' '), ' oe_title ')]" position="before">
+                <div name="fleetone_driver_photo_header" class="fleetone_driver_photo_header">
+                    <div name="fleetone_driver_header_photo" class="fleetone_driver_header_photo" invisible="not partner_id">
+                        <field name="contact_photo_url" widget="fleetone_contact_photo" readonly="1" nolabel="1" class="fleetone_driver_contact_photo"/>
+                    </div>
+                    <div name="fleetone_driver_header_identity" class="fleetone_driver_header_identity"/>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='fleetone_driver_header_identity']" position="inside">
+                <xpath expr="//sheet/div[contains(concat(' ', normalize-space(@class), ' '), ' oe_title ')]" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='fleetone_driver_header_identity']//div[field[@name='code']]" position="before">
+                <label for="code" string="Driver Code"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

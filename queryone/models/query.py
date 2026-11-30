@@ -349,7 +349,7 @@ class QueryOneQuery(models.Model):
         validator = self.env["queryone.validator"]
         result = validator._validate_definition(self)
         self.write({"state": "validated", "risk_level": result["risk_level"]})
-        return self._notification(_("Validation passed"), result["message"], "success")
+        return self._notification(_("Validation passed"), result["message"] + "\n" + _("Next: click Approve."), "success")
 
     def action_approve(self):
         self.ensure_one()
@@ -367,7 +367,7 @@ class QueryOneQuery(models.Model):
         self.write({"state": "approved", "risk_level": risk})
         return self._notification(
             _("Definition approved"),
-            _("The definition is ready for policy-controlled execution."),
+            _("Next: click Preview, then Preview again in the dialog. Review the results before Execute or Related Scenarios."),
             "success",
         )
 
@@ -466,3 +466,19 @@ class QueryOneQuery(models.Model):
                 "next": {"type": "ir.actions.client", "tag": "reload"},
             },
         }
+
+    def action_guided_scenarios(self):
+        """Navigate only to scenarios visible under the caller's existing rules."""
+        self.ensure_one()
+        self.check_access("read")
+        if not self.env.user.has_group("queryone.group_queryone_operator"):
+            raise AccessError(_("QueryOne Operator access is required."))
+        scenarios = self.env["queryone.scenario"].search([
+            ("step_ids.query_id", "=", self.id),
+        ])
+        if len(scenarios) == 1:
+            return {"type": "ir.actions.act_window", "res_model": "queryone.scenario",
+                    "res_id": scenarios.id, "view_mode": "form", "target": "current"}
+        action = self.env["ir.actions.actions"]._for_xml_id("queryone.action_queryone_scenario")
+        action["domain"] = [("id", "in", scenarios.ids)]
+        return action

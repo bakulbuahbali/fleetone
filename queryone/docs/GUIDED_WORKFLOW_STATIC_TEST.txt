@@ -1,0 +1,2 @@
+QUERYONE_GUARDRAILS: PASS
+Static gates passed. Native Odoo 19 install/upgrade/tests are still required before runtime PASS.

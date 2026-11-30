@@ -1,4 +1,3 @@
-
 from odoo import fields, models, _
 from odoo.exceptions import ValidationError
 from ..models.vehicle_governance import history_context
@@ -44,4 +43,5 @@ class VehicleHistoryWizard(models.TransientModel):
                                        new_values={'log_id': log.id, 'driver_id': self.driver_id.id,
                                                    'start': str(self.date_start), 'end': str(self.date_end)})
         return {'type': 'ir.actions.act_window_close'}
+
 

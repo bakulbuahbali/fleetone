@@ -1,7 +1,7 @@
-
 {'name': 'FleetOne Vehicle 360 Access',
- 'summary': 'Akses Vehicle 360 di bagian atas form; histori dan tindakan owner tetap tersedia',
- 'version': '19.0.1.1.1',
+ 'summary': 'Vehicle 360 navigation and Driver/Vehicle operational information '
+            'on the existing Vehicle form',
+ 'version': '19.0.1.4.1',
  'category': 'Fleet',
  'license': 'LGPL-3',
  'depends': ['fleetone_component',
@@ -15,11 +15,15 @@
              'fleetone_tickler',
              'fleetone_tire',
              'fleetone_tracker',
-             'fleetone_vehicle'],
- 'data': ['views/relation_list_views.xml',
+             'fleetone_vehicle',
+             'fleetone_driver',
+             'fleetone_license_cert'],
+ 'data': ['views/operational_snapshot_views.xml',
+          'views/relation_list_views.xml',
           'views/section_form_views.xml',
-          'views/vehicle_access_views.xml'],
+          'views/vehicle_access_views.xml',
+          'views/vehicle_header_views.xml'],
  'installable': True,
  'application': False,
- 'auto_install': False}
-
+ 'auto_install': False,
+ 'assets': {'web.assets_backend': ['fleetone_vehicle_360_access/static/src/css/vehicle_header.css']}}

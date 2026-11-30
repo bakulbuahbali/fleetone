@@ -8,3 +8,4 @@ access_fleetone_vehicle_picture_manager,Unit Picture Manager,model_fleetone_vehi
 access_fleetone_vehicle_change_unit_id_manager,Change Unit ID Wizard Manager,model_fleetone_vehicle_change_unit_id_wizard,fleetone_base.group_fleetone_manager,1,1,1,1
 access_vehicle_governance_wizard,Vehicle Governance Wizard,model_fleetone_vehicle_governance_wizard,fleetone_base.group_fleetone_manager,1,1,1,1
 access_vehicle_history_wizard,Vehicle History Wizard,model_fleetone_vehicle_history_wizard,fleetone_base.group_fleetone_manager,1,1,1,1
+

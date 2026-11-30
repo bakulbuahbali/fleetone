@@ -6,3 +6,5 @@ from . import test_scenario
 from . import test_reset
 from . import test_approval_refresh
 from . import test_wizard_parameter_binding
+
+from . import test_guided_workflow

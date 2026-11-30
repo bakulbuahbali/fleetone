@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """Contract evidence on Trip execution without moving Trip ownership."""
 
@@ -34,7 +33,7 @@ class FleetOneTrip(models.Model):
         return {"type": "ir.actions.act_window", "name": _("Contract"), "res_model": "fleetone.contract", "res_id": self.contract_id.id, "view_mode": "form", "target": "current"}
 
 
-    def _start_trip(self, *, start_datetime, odometer, hour_meter, inspection=None, note=None):
+    def _start_trip(self, *, start_datetime, odometer, hour_meter, inspection=None, note=None, capture_hours=False):
         self.ensure_one()
         if self.contract_id:
             check_date = start_datetime.date() if start_datetime else None
@@ -45,5 +44,5 @@ class FleetOneTrip(models.Model):
             hour_meter=hour_meter,
             inspection=inspection,
             note=note,
+            capture_hours=capture_hours,
         )
-

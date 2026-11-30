@@ -1,4 +1,3 @@
-
 from odoo import api, models
 
 
@@ -18,4 +17,5 @@ class VehiclePicture(models.Model):
     def unlink(self):
         self.vehicle_id._fleetone_require_not_sold()
         return super().unlink()
+
 

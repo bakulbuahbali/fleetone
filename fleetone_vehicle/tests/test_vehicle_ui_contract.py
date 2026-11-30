@@ -1,7 +1,3 @@
-
-
-
-
 # -*- coding: utf-8 -*-
 
 from odoo.tests.common import TransactionCase
@@ -30,6 +26,7 @@ class TestFleetOneVehicleUIContract(TransactionCase):
     def test_22_partner_reverse_navigation_view_exists(self):
         view = self.env.ref("fleetone_vehicle.res_partner_view_form_inherit_fleetone_vehicle")
         self.assertEqual(view.model, "res.partner")
+
 
 
 

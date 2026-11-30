@@ -1,7 +1,3 @@
-
-
-
-
 # FleetOne Vehicle — Odoo 19 Community
 
 `fleetone_vehicle` is addon #5 in the FleetOne standalone development order. It completes the **vehicle-owned Unit Master layer** on top of the canonical Odoo model `fleet.vehicle`; it does not create a second operational vehicle master.
@@ -61,3 +57,4 @@ Source/static validation is included and has been executed for this generated pa
 ## Digital Inspections 19.0.3.0.0
 
 This full addon is included in the seven-addon Digital Inspections batch. Read README_UPGRADE_ID.md, MANUAL_DIGITAL_INSPECTIONS_ID.md and UAT_DIGITAL_INSPECTIONS_ID.md in the package root. AlertOne integration is deferred. Runtime acceptance on the target Odoo 19 database is required.
+

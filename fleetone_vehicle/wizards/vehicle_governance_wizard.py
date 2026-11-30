@@ -1,4 +1,3 @@
-
 from odoo import fields, models, _
 from odoo.exceptions import ValidationError
 
@@ -30,4 +29,5 @@ class VehicleGovernanceWizard(models.TransientModel):
         with self.env.cr.savepoint():
             self.vehicle_id._fleetone_commit_governance(self)
         return {'type': 'ir.actions.act_window_close'}
+
 

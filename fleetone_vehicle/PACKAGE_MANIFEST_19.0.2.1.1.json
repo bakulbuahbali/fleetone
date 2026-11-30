@@ -1,7 +1,3 @@
-
-
-
-
 {
   "addon": "fleetone_vehicle",
   "version": "19.0.2.1.1",
@@ -38,6 +34,7 @@
   "source_static_validation": "PASS",
   "windows_odoo_upgrade": "NOT_YET_CLAIMED"
 }
+
 
 
 

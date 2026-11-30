@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Draft definitions. Never bypass QueryOne Validate / Approve / Activate gates. -->
+    <data noupdate="1">
+        <record id="query_ad03_vehicle_dataset" model="queryone.query">
+            <field name="name">FO-AD-03 | 8 Vehicle List | Preview / ORM Seed</field>
+            <field name="code">FO-AD03-VEHICLE-8-V1</field>
+            <field name="description">Preview or create 8 FleetOne Unit Masters for the AD-03 screenshot. Uses governed vehicle transitions; demo database only. Fills missing fields; preserves existing plates and nonempty values.</field>
+            <field name="execution_mode">handler</field>
+            <field name="operation_type">handler</field>
+            <field name="handler_code">fleetone.ad03.vehicle_seed_v1</field>
+            <field name="visibility">system</field>
+            <field name="is_demo_query" eval="True"/>
+            <field name="allow_production" eval="False"/>
+            <field name="max_rows">50</field>
+            <field name="require_confirmation" eval="True"/>
+            <field name="company_id" eval="False"/>
+            <field name="note">For demo only. First Preview the Query and inspect the 8-row result, then approve and run the scenario. Actual company = selected Odoo company at execution time. No automatic reset: fleet.vehicle managed-unit deletion is prohibited.</field>
+        </record>
+        <record id="scenario_ad03_vehicle_dataset" model="queryone.scenario">
+            <field name="name">FO-AD-03 | Vehicle Management List | 8 Units</field>
+            <field name="code">FO-AD03-SCENARIO-V1</field>
+            <field name="scenario_type">demo</field>
+            <field name="company_id" eval="False"/>
+            <field name="allow_reset" eval="False"/>
+            <field name="rerun_policy">skip</field>
+            <field name="atomicity">scenario</field>
+            <field name="description">8 managed fleet.vehicle records for screenshot 03, with master brands/models and approved lifecycle wizard transitions.</field>
+            <field name="documentation">Requires QueryOne demo/development/test environment, FleetOne Manager + QueryOne Manager/Operator, vehicle seed masters and mapped Fleet stages. Run Preview first. Scenario never deletes vehicles or overwrites populated master fields. All work is atomic and auditable.</field>
+        </record>
+        <record id="scenario_step_ad03_vehicles" model="queryone.scenario.step">
+            <field name="scenario_id" ref="scenario_ad03_vehicle_dataset"/>
+            <field name="query_id" ref="query_ad03_vehicle_dataset"/>
+            <field name="name">01 — Create / reuse 8 demo fleet vehicles</field>
+            <field name="sequence">10</field>
+            <field name="required" eval="True"/>
+            <field name="stop_on_error" eval="True"/>
+            <field name="rollback_strategy">registry</field>
+            <field name="note">No reset (managed vehicles cannot be unlinked). Existing nonempty values preserved; missing fields may be enriched.</field>
+        </record>
+    </data>
+</odoo>

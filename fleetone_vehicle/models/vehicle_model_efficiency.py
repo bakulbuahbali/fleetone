@@ -1,7 +1,3 @@
-
-
-
-
 # -*- coding: utf-8 -*-
 """FleetWise Model Code efficiency defaults on Odoo's canonical fleet.vehicle.model."""
 
@@ -102,6 +98,7 @@ class FleetVehicle(models.Model):
                 "sticky": False,
             },
         }
+
 
 
 

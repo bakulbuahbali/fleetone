@@ -59,3 +59,71 @@ The package includes deterministic static validation and meaningful Odoo test so
 
 
 
+
+
+# FleetOne Driver — Perbaikan Foto Contact V2
+
+26 November 2026 · addon existing `fleetone_driver` · versi `19.0.2.2.3`.
+Baseline source: `fleetone(2).zip`, addon Driver `19.0.2.2.1`.
+Paket lengkap ini menggantikan paket Contact Photo V1 (`19.0.2.2.2`).
+
+## Perbaikan
+
+Foto Driver dibaca langsung dari **Contact yang dipilih pada field Contact (`partner_id`)**, memakai `res.partner.image_1920`. Foto tetap di sebelah kiri Driver Name dan Driver Code: bingkai desktop 220 px, tinggi gambar maksimal 260 px, proporsional tanpa pemotongan. Ukuran menyesuaikan layar kecil.
+
+Widget image pada binary milik Driver dapat menggunakan `write_date` Driver sebagai penanda cache. Mengganti foto Contact tidak selalu mengubah `write_date` Driver. V2 menghindari jalur cache tersebut: URL mengarah langsung ke foto Contact, dengan fingerprint isi foto. Foto baru mendapat URL berbeda walaupun Driver tidak disimpan ulang dan ukuran file foto sama.
+
+Renderer membaca ulang sumber saat form Driver dibuka, Contact diganti, nilai sumber diperbarui pada form, atau jendela mendapat fokus kembali. Tidak memakai polling/timer berkala. Respons permintaan lama tidak boleh menimpa foto Contact yang baru dipilih.
+
+Screenshot menunjukkan foto pada Contact sudah tersimpan, sedangkan Driver masih menampilkan inisial. Source/DB yang berjalan pada localhost tidak dapat diperiksa dari sini; cache dan form yang dipulihkan merupakan jalur yang diperbaiki, bukan diagnosis runtime yang sudah dikonfirmasi.
+
+## Ketentuan sumber foto
+
+| Keadaan | Hasil |
+|---|---|
+| Contact dipilih dan mempunyai foto yang boleh dibaca | Foto tampil di kiri nama dan kode |
+| Contact kosong atau tidak memiliki foto | Area foto disembunyikan |
+| Foto Contact diganti | Foto dibaca ulang dengan penanda cache baru |
+| Foto Contact dihapus | Foto hilang setelah pembacaan ulang |
+| Contact diganti | Foto mengikuti Contact baru |
+| Contact tidak boleh dibaca / sudah dihapus | Foto disembunyikan |
+| Hanya HR Employee terisi | Tidak memakai fallback foto Employee |
+
+Tidak memakai `avatar_1920`/inisial otomatis. Foto readonly pada Driver; penggantian foto dilakukan di Contact. Tidak ada penyalinan attachment, pembuatan Contact, perubahan assignment Driver/Vehicle, addon baru, atau dependency tambahan. Hak akses Contact tetap memakai pengguna aktif, tanpa `sudo`.
+
+Field V1 `contact_image_1920` tetap tersedia agar view tersimpan dari versi sebelumnya tetap valid selama upgrade. View V2 menggunakan field tampilan `contact_photo_url` dan renderer readonly di addon Driver yang sama. Field URL adalah elemen tampilan, bukan master atau relasi Driver baru.
+
+## Pemasangan
+
+1. Stop service Odoo yang menjalankan FleetOne.
+2. Salin **seluruh folder `fleetone_driver`** dari ZIP ini ke folder addons existing, misalnya `D:\projects\fleetone\fleetone_driver`, menggantikan versi sebelumnya. Sertakan folder `static/src/js`, CSS, Python, dan XML.
+3. Start kembali service Odoo.
+4. Pada **Apps**, cari technical name **`fleetone_driver`** / **FleetOne - Driver Management** dan klik **Upgrade**. Hapus filter Apps bawaan bila perlu.
+5. Setelah upgrade berhasil, tekan **Ctrl+F5** untuk memuat asset JavaScript/CSS terbaru.
+6. Buka ulang Driver Ardi Pratama. Periksa field **Contact** pada Organization: harus menunjuk Contact Ardi Pratama yang fotonya sudah tersimpan. Nama yang sama saja tidak menghubungkan dua record.
+
+Tidak perlu mengunggah foto lagi atau menyimpan ulang identitas Driver hanya untuk menyegarkan foto. Paket ini memperbarui addon Driver; addon Vehicle 360 dan addon lain tidak disertakan/diubah.
+
+## Pemeriksaan setelah upgrade
+
+- Ardi Pratama dengan Contact berfoto: foto tampil di kiri Driver Name/Code, bukan huruf A.
+- Ganti foto pada Contact, simpan, lalu kembali/buka ulang Driver: foto terbaru tampil.
+- Contact tanpa foto atau Contact dikosongkan: tidak ada kotak foto besar kosong.
+- Ganti Contact: sumber foto berubah mengikuti relasi baru.
+
+## Validasi paket
+
+- 10 pemeriksaan Python atas helper/compute produksi, cache berdasarkan isi foto, pergantian sumber, penghapusan, dan pembatasan akses: lulus melalui objek ORM pengganti.
+- 12 pemeriksaan metode renderer JavaScript: lulus melalui pengganti OWL/service; mencakup pemulihan form, fokus, pergantian Contact, respons terlambat, dan kegagalan akses.
+- Komposisi view minimal dan seluruh extension source: lulus, masing-masing 1 dan 13 inherited views. Field/modifier existing dan urutan foto–identitas terpelihara.
+- Sintaks Python/XML/JavaScript, manifest, serta asset paths diperiksa.
+- Tiga pengujian Odoo TransactionCase disertakan. **Belum dijalankan pada server Odoo/PostgreSQL atau browser Odoo nyata.** Verifikasi runtime dilakukan setelah upgrade pada instalasi Anda.
+
+Dari root hasil ekstraksi ZIP, pemeriksaan standalone dapat dijalankan dengan:
+
+```bash
+python3 -m unittest discover -s validation -p 'test_*.py' -v
+node validation/test_contact_photo_widget.cjs
+```
+
+Pengujian Odoo pada database development memakai selector `--test-tags /fleetone_driver:TestDriverContactPhoto` bersama `--test-enable --stop-after-init` saat upgrade, sesuai interpreter/konfigurasi instalasi Anda.

@@ -1,4 +1,3 @@
-
 """Pure policy shared by ORM and standalone regression tests."""
 import re
 
@@ -33,4 +32,5 @@ def transition_allowed(source, target, kind='lifecycle', correction=False):
     if kind == 'lifecycle':
         return target in LIFECYCLE_TRANSITIONS.get(source, set())
     return bool(target and (correction or target in STAGE_TRANSITIONS.get(source, set())))
+
 

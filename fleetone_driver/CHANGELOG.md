@@ -1,3 +1,11 @@
+# 19.0.2.2.3 — 26 November 2026
+
+Perbaikan foto Contact yang belum mengikuti perubahan pada form Driver: renderer readonly memakai endpoint foto Contact langsung dengan fingerprint isi foto, bukan endpoint binary Driver dengan cache key write_date Driver. Compute membaca isi foto dengan bin_size=False, mempertahankan field V1 untuk kompatibilitas upgrade, dan tetap tanpa sudo/penyalinan attachment. Field baru merupakan URL tampilan, bukan identitas atau master Contact tambahan.
+
+# 19.0.2.2.2 — 26 November 2026
+
+Foto readonly dari Contact pada form Driver. Hanya tampil bila partner_id dan foto Contact tersedia. Foto besar proporsional di kiri judul asli Driver Name/Code. Field computed non-stored, tanpa sudo/duplikasi attachment; master dan Vehicle bridge existing tetap. Dependency tidak berubah.
+
 
 # 19.0.2.2.0 — 29 Oktober 2026
 

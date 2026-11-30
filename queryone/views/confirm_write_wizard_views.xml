@@ -5,7 +5,7 @@
         <field name="arch" type="xml">
             <form string="Confirm QueryOne Execution">
                 <sheet>
-                    <field name="execute_wizard_id" invisible="1" force_save="1"/><div class="alert alert-warning" role="alert"><strong>Database write confirmation.</strong> QueryOne will re-check server-side security and policy after this dialog.</div>
+                    <field name="execute_wizard_id" invisible="1" force_save="1"/><div class="alert alert-warning" role="alert"><strong>Database write confirmation.</strong> Periksa database dan ringkasan. Centang persetujuan, ketik EXECUTE jika kolom konfirmasi muncul, lalu klik Execute. QueryOne tetap memeriksa policy dan hak akses di server.</div>
                     <field name="summary" nolabel="1" readonly="1"/>
                     <group><field name="database_name" readonly="1"/><field name="environment_type" readonly="1"/></group>
                     <field name="acknowledged"/>

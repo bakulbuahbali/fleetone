@@ -1,4 +1,3 @@
-
 """FO-001..004: authoritative identity, lifecycle, stage and native history guards."""
 from psycopg2 import IntegrityError
 from odoo import api, fields, models, _
@@ -9,6 +8,27 @@ _GOVERNANCE_TOKEN = object()
 _HISTORY_TOKEN = object()
 _INDEX = 'fleetone_vehicle_plate_company_normalized_uniq'
 _KEY_SQL = "upper(regexp_replace(coalesce(license_plate, ''), '[[:space:]]+', '', 'g'))"
+
+
+
+def _sold_business_fields(vals, model_fields):
+    """Separate read-time cache assignments from persistent business changes.
+
+    Nonstored, readonly computed fields without an inverse cannot change the
+    vehicle master. Native Fleet computes contract reminders through assignment
+    during list reads, which passes through write(). Never exempt writable,
+    stored, inverse-enabled, or unknown fields.
+    """
+    business = set()
+    for name in vals:
+        if name.startswith('message_') or name in ('activity_ids', 'activity_state'):
+            continue
+        field = model_fields.get(name)
+        if (field and field.compute and not field.store
+                and field.readonly and not field.inverse):
+            continue
+        business.add(name)
+    return business
 
 
 def history_context():
@@ -136,7 +156,7 @@ class FleetVehicle(models.Model):
     def write(self, vals):
         self._fleetone_lock_identity()
         trusted = self.env.context.get('_fleetone_governance_token') is _GOVERNANCE_TOKEN
-        business = {f for f in vals if not f.startswith('message_') and f not in ('activity_ids', 'activity_state')}
+        business = _sold_business_fields(vals, self._fields)
         if business and any(v.fleetone_vehicle_lifecycle_state == 'sold' for v in self):
             raise UserError(_('Data kendaraan SOLD terkunci. Histori tetap dapat dibaca; perubahan master dan reaktivasi ditolak.'))
         if not trusted and 'fleetone_vehicle_lifecycle_state' in vals and any(v.fleetone_vehicle_lifecycle_state != vals['fleetone_vehicle_lifecycle_state'] for v in self):
@@ -327,4 +347,5 @@ class FleetVehicle(models.Model):
     def action_accept_driver_change(self):
         self._fleetone_require_not_sold()
         return super(FleetVehicle, self.with_context(**history_context())).action_accept_driver_change()
+
 

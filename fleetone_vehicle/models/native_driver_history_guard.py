@@ -1,4 +1,3 @@
-
 """Native history is a dated legacy log, never a second FleetOne assignment engine."""
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, ValidationError
@@ -92,4 +91,5 @@ class FleetVehicle(models.Model):
         return {'type': 'ir.actions.act_window', 'name': _('Pencatatan/Koreksi Histori Lama'),
                 'res_model': 'fleetone.vehicle.history.wizard', 'view_mode': 'form', 'target': 'new',
                 'context': {'default_vehicle_id': self.id}}
+
 

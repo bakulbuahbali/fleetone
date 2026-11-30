@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Preserve the blue Vehicle 360 entry above the existing header area.
+         Move the original fields/title so their permissions and behavior remain. -->
+    <record id="fleet_vehicle_view_form_photo_header" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.photo.header</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+        <field name="priority">10010</field>
+        <field name="active" eval="True"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/field[@name='fleetone_image_1920']" position="before">
+                <div name="fleetone_vehicle_photo_header" class="fleetone_vehicle_photo_header">
+                    <div name="fleetone_vehicle_header_photo" class="fleetone_vehicle_header_photo"/>
+                    <div name="fleetone_vehicle_header_identity" class="fleetone_vehicle_header_identity"/>
+                    <div name="fleetone_vehicle_header_manufacturer" class="fleetone_vehicle_header_manufacturer"/>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='fleetone_vehicle_header_photo']" position="inside">
+                <xpath expr="//sheet/field[@name='fleetone_image_1920']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='fleetone_vehicle_header_identity']" position="inside">
+                <xpath expr="//sheet/div[contains(concat(' ', normalize-space(@class), ' '), ' oe_title ')]" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='fleetone_vehicle_header_manufacturer']" position="inside">
+                <xpath expr="//sheet/field[@name='image_128']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='fleetone_vehicle_header_photo']/field[@name='fleetone_image_1920']" position="attributes">
+                <attribute name="class">fleetone_vehicle_header_unit_image</attribute>
+                <attribute name="options">{'accepted_file_extensions': '.jpg,.jpeg,.png,.webp', 'size': [320, 240]}</attribute>
+            </xpath>
+            <xpath expr="//div[@name='fleetone_vehicle_header_manufacturer']/field[@name='image_128']" position="attributes">
+                <attribute name="class">fleetone_vehicle_header_brand_image</attribute>
+                <attribute name="options">{'size': [112, 112]}</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

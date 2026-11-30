@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Draft definitions. Never bypass QueryOne Validate / Approve / Activate gates. -->
+    <data noupdate="1">
+        <record id="query_ad05_driver_dataset" model="queryone.query">
+            <field name="name">FO-AD-05 | Driver Management | Preview / ORM Seed</field>
+            <field name="code">FO-AD05-DRIVER-V1</field>
+            <field name="description">Reuse marked synthetic driver or create separate synthetic profile; preserve other drivers.</field>
+            <field name="execution_mode">handler</field>
+            <field name="operation_type">handler</field>
+            <field name="handler_code">fleetone.ad05.driver_v1</field>
+            <field name="visibility">system</field>
+            <field name="is_demo_query" eval="True"/>
+            <field name="allow_production" eval="False"/>
+            <field name="max_rows">50</field>
+            <field name="require_confirmation" eval="True"/>
+            <field name="company_id" eval="False"/>
+            <field name="note">Demo only. Validate → Approve → Preview → Related Scenarios → Validate → Activate → Run. No parameters. No reset.</field>
+        </record>
+        <record id="scenario_ad05_driver_dataset" model="queryone.scenario">
+            <field name="name">FO-AD-05 | Driver Management</field>
+            <field name="code">FO-AD05-SCENARIO-V1</field>
+            <field name="scenario_type">demo</field>
+            <field name="company_id" eval="False"/>
+            <field name="allow_reset" eval="False"/>
+            <field name="rerun_policy">skip</field>
+            <field name="atomicity">scenario</field>
+            <field name="description">Prepare driver profile, license and certification for screenshot.</field>
+            <field name="documentation">Requires isolated Demo environment, Driver Manager, License Cert Manager, FleetOne Manager, QueryOne Manager/Operator. Preview first.</field>
+        </record>
+        <record id="scenario_step_ad05_driver" model="queryone.scenario.step">
+            <field name="scenario_id" ref="scenario_ad05_driver_dataset"/>
+            <field name="query_id" ref="query_ad05_driver_dataset"/>
+            <field name="name">01 — Prepare synthetic Driver and qualifications</field>
+            <field name="sequence">10</field>
+            <field name="required" eval="True"/>
+            <field name="stop_on_error" eval="True"/>
+            <field name="rollback_strategy">registry</field>
+            <field name="note">No automatic reset. Preserve existing driver and qualification history.</field>
+        </record>
+    </data>
+</odoo>

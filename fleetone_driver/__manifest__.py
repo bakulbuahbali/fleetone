@@ -1,8 +1,8 @@
-
 {'name': 'FleetOne - Driver Management',
- 'summary': 'Enterprise driver and employee master for FleetOne on Odoo 19 Community.',
+ 'summary': 'Enterprise driver and employee master for FleetOne on Odoo 19 '
+            'Community.',
  'description': 'file:README.md',
- 'version': '19.0.2.2.1',
+ 'version': '19.0.2.2.3',
  'category': 'Operations/Fleet',
  'author': 'FleetOne Project',
  'license': 'LGPL-3',
@@ -27,6 +27,8 @@
           'views/fleet_vehicle_views.xml',
           'wizards/driver_status_wizard_views.xml',
           'views/menus.xml',
-          'views/vehicle_driver_guard_views.xml'],
- 'demo': ['demo/demo.xml']}
-
+          'views/vehicle_driver_guard_views.xml',
+          'views/driver_contact_photo_views.xml'],
+ 'demo': ['demo/demo.xml'],
+ 'assets': {'web.assets_backend': ['fleetone_driver/static/src/js/contact_photo_field.js',
+                                   'fleetone_driver/static/src/css/driver_contact_photo.css']}}

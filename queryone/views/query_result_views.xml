@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
     <record id="view_queryone_result_list" model="ir.ui.view">
         <field name="name">queryone.query.result.list</field>
@@ -13,10 +13,10 @@
         <field name="name">queryone.query.result.form</field><field name="model">queryone.query.result</field>
         <field name="arch" type="xml">
             <form string="QueryOne Result Preview" create="false" edit="false" delete="false">
-                <sheet>
+                <header><button name="action_guided_definition" type="object" string="Back to Definition"/><button name="action_guided_scenarios" type="object" string="Related Scenarios" groups="queryone.group_queryone_operator" invisible="guided_has_scenario"/><button name="action_guided_execute" type="object" string="Execute Query" groups="queryone.group_queryone_user" invisible="not guided_is_preview or guided_has_scenario"/><button name="action_guided_execution" type="object" string="Execution History"/><button name="action_guided_run" type="object" string="Back to Scenario Run" groups="queryone.group_queryone_operator" invisible="not guided_has_scenario"/></header><sheet><field name="guided_is_preview" invisible="1"/><field name="guided_has_scenario" invisible="1"/>
                     <div class="oe_title"><h1><field name="name"/></h1></div>
-                    <group><group><field name="execution_id"/><field name="query_id"/></group><group><field name="row_count"/><field name="truncated"/><field name="expires_at"/></group></group>
-                    <notebook><page string="Columns"><field name="column_metadata_json" nolabel="1"/></page><page string="Rows"><field name="preview_json" nolabel="1"/></page></notebook>
+                    <div class="border rounded p-3 mb-3"><h4>WORKFLOW ASSISTANT — Result</h4><div invisible="not guided_is_preview"><div class="mb-1"><strong>Current Mode: </strong>Preview Result</div><div class="mb-1"><strong>Arti: </strong>Hasil pemeriksaan sebelum Execute.</div><div class="mb-1"><strong>Database Impact: </strong>Preview dirancang tidak menulis data bisnis; handler harus mematuhi kontraknya.</div><div class="mb-1"><strong>Next Action: </strong>Periksa Result Table, pilih Related Scenarios untuk paket data atau Execute Query untuk query mandiri.</div></div><div invisible="guided_is_preview"><div class="mb-1"><strong>Current Mode: </strong>Actual Execution Result</div><div class="mb-1"><strong>Arti: </strong>Snapshot hasil yang tersimpan, bukan tampilan live database.</div><div class="mb-1"><strong>Database Impact: </strong>Eksekusi aktual dapat menulis sesuai operation type; outcome akhir Scenario menentukan perubahan yang bertahan.</div><div class="mb-1"><strong>Next Action: </strong>Jika terkait Scenario klik Back to Scenario Run; periksa status dan data bisnis. Jika mandiri klik Execution History.</div></div><div class="mt-2" invisible="not truncated">Truncated: hasil dibatasi; jangan anggap tabel mencakup semua record.</div><div class="mt-2" invisible="row_count != 0">Row Count 0 bukan otomatis gagal. Periksa Execution History, affected rows dan pesan handler.</div></div><group><group><field name="execution_id"/><field name="query_id"/></group><group><field name="row_count"/><field name="truncated"/><field name="expires_at"/></group></group>
+                    <notebook><page string="Result Table"><field name="guided_table" widget="html" readonly="1" nolabel="1"/></page><page string="Columns"><field name="column_metadata_json" nolabel="1"/></page><page string="Rows"><field name="preview_json" nolabel="1"/></page></notebook>
                 </sheet>
             </form>
         </field>

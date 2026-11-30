@@ -1,14 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
     <record id="view_queryone_execution_list" model="ir.ui.view">
         <field name="name">queryone.query.execution.list</field>
         <field name="model">queryone.query.execution</field>
         <field name="arch" type="xml">
-            <list string="QueryOne Execution History" create="false" edit="false" delete="false" default_order="started_at desc"
-                  decoration-success="state == 'success'"
-                  decoration-danger="state in ['failed','blocked']"
-                  decoration-warning="state == 'rolled_back'"
-                  decoration-muted="state == 'cancelled'">
+            <list string="QueryOne Execution History" create="false" edit="false" delete="false" default_order="started_at desc" decoration-success="state == 'success'" decoration-danger="state in ['failed','blocked']" decoration-warning="state == 'rolled_back'" decoration-muted="state == 'cancelled'">
                 <field name="name"/>
                 <field name="started_at"/>
                 <field name="query_id"/>
@@ -45,7 +41,95 @@
                     <widget name="web_ribbon" title="Failed" bg_color="text-bg-danger" invisible="state != 'failed'"/>
                     <widget name="web_ribbon" title="Rolled Back" bg_color="text-bg-warning" invisible="state != 'rolled_back'"/>
                     <div class="oe_title"><h1><field name="name"/></h1><h2><field name="query_name_snapshot"/></h2></div>
-                    <group>
+                    <group string="Penyebab kegagalan" invisible="state not in ['failed','blocked','rolled_back']"><field name="error_type"/><field name="error_message" nolabel="1"/><field name="message" nolabel="1"/></group><div class="border rounded p-3 mb-3" name="status_aware_workflow">
+                        <h4>WORKFLOW ASSISTANT — Panduan Status</h4>
+                        <div invisible="state != 'queued'">
+                            <div class="mb-1">
+                                <strong>Current Status: </strong>Queued</div>
+                            <div class="mb-1">
+                                <strong>Workflow Progress: </strong>Menunggu</div>
+                            <div class="mb-1">
+                                <strong>What This Status Means: </strong>Catatan eksekusi menunggu proses.</div>
+                            <div class="mb-1">
+                                <strong>Database Impact: </strong>Belum ada bukti perubahan berhasil dari status ini.</div>
+                            <div class="mb-1">
+                                <strong>Next Action: </strong>Refresh dan periksa waktu serta status; jangan membuat eksekusi duplikat. Jika menetap, hubungi Manager.</div>
+                        </div>
+                        <div invisible="state != 'running'">
+                            <div class="mb-1">
+                                <strong>Current Status: </strong>Running</div>
+                            <div class="mb-1">
+                                <strong>Workflow Progress: </strong>Sedang berjalan</div>
+                            <div class="mb-1">
+                                <strong>What This Status Means: </strong>Eksekusi sedang berlangsung.</div>
+                            <div class="mb-1">
+                                <strong>Database Impact: </strong>Perubahan mungkin masih dalam transaksi; jangan anggap sudah tersimpan.</div>
+                            <div class="mb-1">
+                                <strong>Next Action: </strong>Tunggu proses selesai, refresh bila perlu. Jangan menjalankan ulang.</div>
+                        </div>
+                        <div invisible="state != 'success'">
+                            <div class="mb-1">
+                                <strong>Current Status: </strong>Success</div>
+                            <div class="mb-1">
+                                <strong>Workflow Progress: </strong>Verifikasi hasil</div>
+                            <div class="mb-1">
+                                <strong>What This Status Means: </strong>Eksekusi selesai secara teknis; bukan jaminan kelengkapan data bisnis.</div>
+                            <div class="mb-1">
+                                <strong>Database Impact: </strong>Preview dimaksudkan hanya membaca; handler wajib mematuhi kontrak preview. Eksekusi aktual dapat menulis sesuai operation type; hasil Scenario masih bergantung pada outcome run.</div>
+                            <div class="mb-1">
+                                <strong>Next Action: </strong>Klik Open Result jika tersedia. Untuk Preview, kembali ke Definition atau Related Scenarios; untuk eksekusi aktual, verifikasi data bisnis. Jika terkait Scenario, periksa Open Scenario Run.</div>
+                            <div invisible="not is_preview" class="text-muted">Mode saat ini: Preview — bukan eksekusi aktual.</div>
+                            <div invisible="is_preview" class="text-muted">Mode saat ini: Actual Execution — cek operation type dan hasil run.</div>
+                        </div>
+                        <div invisible="state != 'failed'">
+                            <div class="mb-1">
+                                <strong>Current Status: </strong>Failed</div>
+                            <div class="mb-1">
+                                <strong>Workflow Progress: </strong>Perbaiki error</div>
+                            <div class="mb-1">
+                                <strong>What This Status Means: </strong>Eksekusi menemui exception saat diproses.</div>
+                            <div class="mb-1">
+                                <strong>Database Impact: </strong>Perubahan langkah yang gagal dibatalkan pada savepoint normal; langkah lain dapat tetap tersimpan.</div>
+                            <div class="mb-1">
+                                <strong>Next Action: </strong>Baca Penyebab kegagalan. Jika terkait Scenario, buka Open Scenario Run. Perbaiki error sebelum mengulang dari Definition atau Scenario.</div>
+                        </div>
+                        <div invisible="state != 'blocked'">
+                            <div class="mb-1">
+                                <strong>Current Status: </strong>Blocked</div>
+                            <div class="mb-1">
+                                <strong>Workflow Progress: </strong>Periksa penolakan</div>
+                            <div class="mb-1">
+                                <strong>What This Status Means: </strong>Persiapan eksekusi ditolak, atau Scenario mencatat AccessError/UserError pada langkah.</div>
+                            <div class="mb-1">
+                                <strong>Database Impact: </strong>Langkah yang ditolak tidak menyelesaikan transaksi bisnis; langkah lain mungkin berhasil.</div>
+                            <div class="mb-1">
+                                <strong>Next Action: </strong>Baca Error Message: periksa approval, policy, environment, akses, parameter atau aturan bisnis. Jangan menonaktifkan pengamanan hanya untuk memaksa berhasil.</div>
+                        </div>
+                        <div invisible="state != 'rolled_back'">
+                            <div class="mb-1">
+                                <strong>Current Status: </strong>Rolled Back</div>
+                            <div class="mb-1">
+                                <strong>Workflow Progress: </strong>Transaksi dibatalkan</div>
+                            <div class="mb-1">
+                                <strong>What This Status Means: </strong>Langkah sempat berhasil tetapi dibatalkan karena kegagalan Scenario.</div>
+                            <div class="mb-1">
+                                <strong>Database Impact: </strong>Perubahan langkah ini dibatalkan; audit tetap tersedia.</div>
+                            <div class="mb-1">
+                                <strong>Next Action: </strong>Klik Open Scenario Run, cari langkah penyebab Failed/Blocked, koreksi lalu jalankan ulang sesuai rerun policy.</div>
+                        </div>
+                        <div invisible="state != 'cancelled'">
+                            <div class="mb-1">
+                                <strong>Current Status: </strong>Cancelled</div>
+                            <div class="mb-1">
+                                <strong>Workflow Progress: </strong>Tidak dijalankan / dibatalkan</div>
+                            <div class="mb-1">
+                                <strong>What This Status Means: </strong>Langkah dapat dilewati karena kondisi parameter tidak terpenuhi.</div>
+                            <div class="mb-1">
+                                <strong>Database Impact: </strong>Status ini tidak membuktikan adanya perubahan bisnis; periksa langkah lain.</div>
+                            <div class="mb-1">
+                                <strong>Next Action: </strong>Periksa parameter dan kondisi Step melalui Open Scenario Run. Ulang hanya jika memang diperlukan.</div>
+                        </div>
+                    </div><group>
                         <group string="Execution">
                             <field name="query_id"/>
                             <field name="query_code_snapshot"/>
@@ -76,7 +160,72 @@
                         <page string="Parameters"><field name="parameter_snapshot" nolabel="1"/></page>
                         <page string="Error" invisible="not error_message"><field name="error_type"/><field name="error_message" nolabel="1"/></page>
                         <page string="Technical Trace" groups="queryone.group_queryone_admin" invisible="not technical_trace"><field name="technical_trace" nolabel="1"/></page>
-                    </notebook>
+                    <page string="Status Guide" name="status_dictionary">
+                        <h4>Status Dictionary — Arti, Dampak, Tindakan</h4>
+                        <div class="border-bottom pb-2 mb-3">
+                            <h5>Queued</h5>
+                            <div class="mb-1">
+                                <strong>Arti: </strong>Catatan eksekusi menunggu proses.</div>
+                            <div class="mb-1">
+                                <strong>Dampak: </strong>Belum ada bukti perubahan berhasil dari status ini.</div>
+                            <div class="mb-1">
+                                <strong>Tindakan: </strong>Refresh dan periksa waktu serta status; jangan membuat eksekusi duplikat. Jika menetap, hubungi Manager.</div>
+                        </div>
+                        <div class="border-bottom pb-2 mb-3">
+                            <h5>Running</h5>
+                            <div class="mb-1">
+                                <strong>Arti: </strong>Eksekusi sedang berlangsung.</div>
+                            <div class="mb-1">
+                                <strong>Dampak: </strong>Perubahan mungkin masih dalam transaksi; jangan anggap sudah tersimpan.</div>
+                            <div class="mb-1">
+                                <strong>Tindakan: </strong>Tunggu proses selesai, refresh bila perlu. Jangan menjalankan ulang.</div>
+                        </div>
+                        <div class="border-bottom pb-2 mb-3">
+                            <h5>Success</h5>
+                            <div class="mb-1">
+                                <strong>Arti: </strong>Eksekusi selesai secara teknis; bukan jaminan kelengkapan data bisnis.</div>
+                            <div class="mb-1">
+                                <strong>Dampak: </strong>Preview dimaksudkan hanya membaca; handler wajib mematuhi kontrak preview. Eksekusi aktual dapat menulis sesuai operation type; hasil Scenario masih bergantung pada outcome run.</div>
+                            <div class="mb-1">
+                                <strong>Tindakan: </strong>Klik Open Result jika tersedia. Untuk Preview, kembali ke Definition atau Related Scenarios; untuk eksekusi aktual, verifikasi data bisnis. Jika terkait Scenario, periksa Open Scenario Run.</div>
+                        </div>
+                        <div class="border-bottom pb-2 mb-3">
+                            <h5>Failed</h5>
+                            <div class="mb-1">
+                                <strong>Arti: </strong>Eksekusi menemui exception saat diproses.</div>
+                            <div class="mb-1">
+                                <strong>Dampak: </strong>Perubahan langkah yang gagal dibatalkan pada savepoint normal; langkah lain dapat tetap tersimpan.</div>
+                            <div class="mb-1">
+                                <strong>Tindakan: </strong>Baca Penyebab kegagalan. Jika terkait Scenario, buka Open Scenario Run. Perbaiki error sebelum mengulang dari Definition atau Scenario.</div>
+                        </div>
+                        <div class="border-bottom pb-2 mb-3">
+                            <h5>Blocked</h5>
+                            <div class="mb-1">
+                                <strong>Arti: </strong>Persiapan eksekusi ditolak, atau Scenario mencatat AccessError/UserError pada langkah.</div>
+                            <div class="mb-1">
+                                <strong>Dampak: </strong>Langkah yang ditolak tidak menyelesaikan transaksi bisnis; langkah lain mungkin berhasil.</div>
+                            <div class="mb-1">
+                                <strong>Tindakan: </strong>Baca Error Message: periksa approval, policy, environment, akses, parameter atau aturan bisnis. Jangan menonaktifkan pengamanan hanya untuk memaksa berhasil.</div>
+                        </div>
+                        <div class="border-bottom pb-2 mb-3">
+                            <h5>Rolled Back</h5>
+                            <div class="mb-1">
+                                <strong>Arti: </strong>Langkah sempat berhasil tetapi dibatalkan karena kegagalan Scenario.</div>
+                            <div class="mb-1">
+                                <strong>Dampak: </strong>Perubahan langkah ini dibatalkan; audit tetap tersedia.</div>
+                            <div class="mb-1">
+                                <strong>Tindakan: </strong>Klik Open Scenario Run, cari langkah penyebab Failed/Blocked, koreksi lalu jalankan ulang sesuai rerun policy.</div>
+                        </div>
+                        <div class="border-bottom pb-2 mb-3">
+                            <h5>Cancelled</h5>
+                            <div class="mb-1">
+                                <strong>Arti: </strong>Langkah dapat dilewati karena kondisi parameter tidak terpenuhi.</div>
+                            <div class="mb-1">
+                                <strong>Dampak: </strong>Status ini tidak membuktikan adanya perubahan bisnis; periksa langkah lain.</div>
+                            <div class="mb-1">
+                                <strong>Tindakan: </strong>Periksa parameter dan kondisi Step melalui Open Scenario Run. Ulang hanya jika memang diperlukan.</div>
+                        </div>
+                    </page></notebook>
                 </sheet>
             </form>
         </field>

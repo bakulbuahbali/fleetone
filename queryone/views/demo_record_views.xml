@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
     <record id="view_queryone_demo_record_list" model="ir.ui.view">
         <field name="name">queryone.demo.record.list</field><field name="model">queryone.demo.record</field>
@@ -6,7 +6,98 @@
     </record>
     <record id="view_queryone_demo_record_form" model="ir.ui.view">
         <field name="name">queryone.demo.record.form</field><field name="model">queryone.demo.record</field>
-        <field name="arch" type="xml"><form string="Demo Provenance" create="false" edit="false" delete="false"><header><button name="action_open_business_record" type="object" string="Open Business Record" invisible="reset_state != 'active'"/><field name="reset_state" widget="statusbar" statusbar_visible="active,deleted,missing,skipped"/></header><sheet><group><group><field name="scenario_id"/><field name="scenario_run_id"/><field name="step_id"/><field name="execution_id"/></group><group><field name="model_name"/><field name="res_id"/><field name="external_key"/><field name="ownership_type"/><field name="created_by"/><field name="created_at"/></group></group><group string="Reset"><field name="reset_at"/><field name="reset_by"/></group><field name="note"/></sheet></form></field>
+        <field name="arch" type="xml"><form string="Demo Provenance" create="false" edit="false" delete="false"><header><button name="action_open_business_record" type="object" string="Open Business Record" invisible="reset_state != 'active'"/><field name="reset_state" widget="statusbar" statusbar_visible="active,deleted,missing,skipped"/></header><sheet><div class="border rounded p-3 mb-3" name="status_aware_workflow">
+                        <h4>WORKFLOW ASSISTANT — Panduan Status</h4>
+                        <div invisible="reset_state != 'active'">
+                            <div class="mb-1">
+                                <strong>Current Status: </strong>Active</div>
+                            <div class="mb-1">
+                                <strong>Workflow Progress: </strong>Provenance aktif</div>
+                            <div class="mb-1">
+                                <strong>What This Status Means: </strong>Referensi provenance masih aktif, bukan jaminan record bisnis masih ada.</div>
+                            <div class="mb-1">
+                                <strong>Database Impact: </strong>Ownership menentukan apakah record eligible untuk reset.</div>
+                            <div class="mb-1">
+                                <strong>Next Action: </strong>Klik Open Business Record jika tersedia; periksa Ownership sebelum reset.</div>
+                        </div>
+                        <div invisible="reset_state != 'deleted'">
+                            <div class="mb-1">
+                                <strong>Current Status: </strong>Deleted by Reset</div>
+                            <div class="mb-1">
+                                <strong>Workflow Progress: </strong>Dihapus</div>
+                            <div class="mb-1">
+                                <strong>What This Status Means: </strong>Record tercatat dihapus oleh reset.</div>
+                            <div class="mb-1">
+                                <strong>Database Impact: </strong>Penghapusan target dilakukan melalui ORM; audit tetap ada.</div>
+                            <div class="mb-1">
+                                <strong>Next Action: </strong>Periksa hasil reset; jangan menghapus audit.</div>
+                        </div>
+                        <div invisible="reset_state != 'missing'">
+                            <div class="mb-1">
+                                <strong>Current Status: </strong>Already Missing</div>
+                            <div class="mb-1">
+                                <strong>Workflow Progress: </strong>Tidak ditemukan</div>
+                            <div class="mb-1">
+                                <strong>What This Status Means: </strong>Target sudah tidak ditemukan saat reset.</div>
+                            <div class="mb-1">
+                                <strong>Database Impact: </strong>Tidak ada penghapusan tambahan untuk target ini.</div>
+                            <div class="mb-1">
+                                <strong>Next Action: </strong>Periksa identitas dan histori jika diperlukan.</div>
+                        </div>
+                        <div invisible="reset_state != 'skipped'">
+                            <div class="mb-1">
+                                <strong>Current Status: </strong>Skipped</div>
+                            <div class="mb-1">
+                                <strong>Workflow Progress: </strong>Dilewati</div>
+                            <div class="mb-1">
+                                <strong>What This Status Means: </strong>Provenance ditandai dilewati.</div>
+                            <div class="mb-1">
+                                <strong>Database Impact: </strong>Tidak dapat menyimpulkan target dihapus dari status ini.</div>
+                            <div class="mb-1">
+                                <strong>Next Action: </strong>Periksa Note dan record bisnis sebelum tindakan lanjut.</div>
+                        </div>
+                        <div invisible="ownership_type != 'created'">Created by Scenario: eligible untuk reset jika policy dan hak akses mengizinkan.</div>
+                        <div invisible="ownership_type != 'reused'">Existing Record Reused: bukan milik Scenario; tidak eligible untuk penghapusan reset.</div>
+                        <div invisible="ownership_type != 'updated'">Existing Record Updated: reset bukan undo perubahan existing.</div>
+                    </div><group><group><field name="scenario_id"/><field name="scenario_run_id"/><field name="step_id"/><field name="execution_id"/></group><group><field name="model_name"/><field name="res_id"/><field name="external_key"/><field name="ownership_type"/><field name="created_by"/><field name="created_at"/></group></group><group string="Reset"><field name="reset_at"/><field name="reset_by"/></group><field name="note"/><notebook><page string="Status Guide" name="status_dictionary">
+                        <h4>Status Dictionary — Arti, Dampak, Tindakan</h4>
+                        <div class="border-bottom pb-2 mb-3">
+                            <h5>Active</h5>
+                            <div class="mb-1">
+                                <strong>Arti: </strong>Referensi provenance masih aktif, bukan jaminan record bisnis masih ada.</div>
+                            <div class="mb-1">
+                                <strong>Dampak: </strong>Ownership menentukan apakah record eligible untuk reset.</div>
+                            <div class="mb-1">
+                                <strong>Tindakan: </strong>Klik Open Business Record jika tersedia; periksa Ownership sebelum reset.</div>
+                        </div>
+                        <div class="border-bottom pb-2 mb-3">
+                            <h5>Deleted by Reset</h5>
+                            <div class="mb-1">
+                                <strong>Arti: </strong>Record tercatat dihapus oleh reset.</div>
+                            <div class="mb-1">
+                                <strong>Dampak: </strong>Penghapusan target dilakukan melalui ORM; audit tetap ada.</div>
+                            <div class="mb-1">
+                                <strong>Tindakan: </strong>Periksa hasil reset; jangan menghapus audit.</div>
+                        </div>
+                        <div class="border-bottom pb-2 mb-3">
+                            <h5>Already Missing</h5>
+                            <div class="mb-1">
+                                <strong>Arti: </strong>Target sudah tidak ditemukan saat reset.</div>
+                            <div class="mb-1">
+                                <strong>Dampak: </strong>Tidak ada penghapusan tambahan untuk target ini.</div>
+                            <div class="mb-1">
+                                <strong>Tindakan: </strong>Periksa identitas dan histori jika diperlukan.</div>
+                        </div>
+                        <div class="border-bottom pb-2 mb-3">
+                            <h5>Skipped</h5>
+                            <div class="mb-1">
+                                <strong>Arti: </strong>Provenance ditandai dilewati.</div>
+                            <div class="mb-1">
+                                <strong>Dampak: </strong>Tidak dapat menyimpulkan target dihapus dari status ini.</div>
+                            <div class="mb-1">
+                                <strong>Tindakan: </strong>Periksa Note dan record bisnis sebelum tindakan lanjut.</div>
+                        </div>
+                    </page></notebook></sheet></form></field>
     </record>
     <record id="view_queryone_demo_record_search" model="ir.ui.view">
         <field name="name">queryone.demo.record.search</field><field name="model">queryone.demo.record</field>
