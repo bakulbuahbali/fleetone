@@ -22,8 +22,8 @@ def fail(message: str) -> None:
 def verify_manifest() -> None:
     manifest = ROOT / "__manifest__.py"
     data = ast.literal_eval(manifest.read_text(encoding="utf-8"))
-    if data.get("version") != "19.0.1.2.0":
-        fail("Manifest version must be 19.0.1.2.0 for this corrected runtime baseline.")
+    if data.get("version") != "19.0.2.0.0":
+        fail("Manifest version must be 19.0.2.0.0 for this corrected runtime baseline.")
     if "base" not in data.get("depends", []):
         fail("Manifest must depend on base.")
     forbidden = {"fleetone", "clinicone", "onehr", "manufactureone"}

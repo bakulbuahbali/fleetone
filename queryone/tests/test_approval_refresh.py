@@ -21,8 +21,8 @@ class TestQueryOneApprovalRefresh(QueryOneTestCommon):
         self.assert_form_reload(query.action_approve())
         self.assertEqual(query.state, 'approved')
         preview = query.action_preview()
-        self.assertEqual(preview['res_model'], 'queryone.execute.wizard')
-        self.assertTrue(preview['context']['default_is_preview'])
+        self.assertEqual(preview['res_model'], 'queryone.query.execution')
+        self.assertTrue(self.env['queryone.query.execution'].browse(preview['res_id']).is_preview)
 
     def test_refresh_does_not_approve_draft(self):
         query = self._create_query().with_user(self.admin_user)

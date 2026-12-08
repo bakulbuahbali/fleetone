@@ -11,7 +11,7 @@ class TestGuidedWorkflow(QueryOneTestCommon):
         self.assertTrue(result.guided_is_preview)
         self.assertIn('&lt;b&gt;safe&lt;/b&gt;', str(result.guided_table))
         self.assertEqual(result.action_guided_scenarios()['res_id'], scenario.id)
-        self.assertEqual(result.action_guided_execute()['res_model'], 'queryone.execute.wizard')
+        self.assertEqual(result.action_guided_execute()['res_model'], 'queryone.query.execution')
 
     def test_run_failure_shows_visible_error(self):
         query = self._approve(self._create_query(sql_text='SELECT 1 / 0 AS failure'))

@@ -32,7 +32,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Belum ada bukti perubahan bisnis dari Run ini.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Klik Open Scenario untuk memeriksa Steps dan parameter.</div>
+                                <strong>Next Action: </strong><strong>Klik Open Scenario untuk memeriksa Steps dan parameter.</strong></div>
                         </div>
                         <div invisible="state != 'running'">
                             <div class="mb-1">
@@ -44,7 +44,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Transaksi mungkin masih berjalan; belum ada kepastian hasil akhir.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Tunggu dan refresh. Jangan menjalankan Scenario yang sama lagi.</div>
+                                <strong>Next Action: </strong><strong>Tunggu dan refresh. Jangan menjalankan Scenario yang sama lagi.</strong></div>
                         </div>
                         <div invisible="state != 'success'">
                             <div class="mb-1">
@@ -56,7 +56,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Langkah sukses dapat menyimpan data; nol Created/Updated tidak membuktikan tidak ada perubahan (provenance hanya menghitung yang tercatat).</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Klik Review Results. Periksa Acceptance, data bisnis dan Provenance. Jika INCOMPLETE, lengkapi dahulu.</div>
+                                <strong>Next Action: </strong><strong>Klik Review Results. Periksa Acceptance, data bisnis dan Provenance. Jika INCOMPLETE, lengkapi dahulu.</strong></div>
                         </div>
                         <div invisible="state != 'partial'">
                             <div class="mb-1">
@@ -68,7 +68,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Langkah sukses dapat tetap tersimpan, termasuk pada Atomic Whole Scenario tanpa abort.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Klik Executions, periksa Failed/Blocked; Review Results dan Provenance untuk data yang berhasil. Perbaiki sebelum rerun.</div>
+                                <strong>Next Action: </strong><strong>Klik Executions, periksa Failed/Blocked; Review Results dan Provenance untuk data yang berhasil. Perbaiki sebelum rerun.</strong></div>
                         </div>
                         <div invisible="state != 'failed'">
                             <div class="mb-1">
@@ -80,7 +80,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Atomic per Step: langkah sukses sebelumnya dapat tersimpan. Atomic Whole Scenario: abort membatalkan langkah sukses sebelumnya (Rolled Back); tanpa abort, langkah sukses dapat tetap tersimpan.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Baca Execution Error di atas, klik Executions untuk status tiap langkah. Periksa atomicity, stop on error, data aktual dan rerun policy sebelum mencoba lagi.</div>
+                                <strong>Next Action: </strong><strong>Baca Execution Error di atas, klik Executions untuk status tiap langkah. Periksa atomicity, stop on error, data aktual dan rerun policy sebelum mencoba lagi.</strong></div>
                         </div>
                         <div invisible="state != 'reset'">
                             <div class="mb-1">
@@ -92,7 +92,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Reset hanya menghapus record Created yang eligible melalui ORM; bukan pemulihan seluruh database atau histori update.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Klik Provenance, periksa Deleted/Missing dan data existing; Open Scenario bila ingin menjalankan kembali.</div>
+                                <strong>Next Action: </strong><strong>Klik Provenance, periksa Deleted/Missing dan data existing; Open Scenario bila ingin menjalankan kembali.</strong></div>
                         </div>
                         <div invisible="state != 'cancelled'">
                             <div class="mb-1">
@@ -104,7 +104,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Periksa Execution dan Provenance sebelum menyimpulkan perubahan data.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Periksa alasan di Message, buka Executions, lalu Open Scenario jika perlu menjalankan kembali.</div>
+                                <strong>Next Action: </strong><strong>Periksa alasan di Message, buka Executions, lalu Open Scenario jika perlu menjalankan kembali.</strong></div>
                         </div>
                         <button name="action_guided_results" type="object" string="Review Results" class="btn-primary mt-2" invisible="state not in ['success','partial']"/>
                         <div class="text-muted mt-2" invisible="state not in ['failed','partial','success','reset']">Rerun policy: Block menolak run setelah sukses/partial; Skip Existing dan Update Existing bergantung implementasi handler; Recreate dapat menjalankan reset terlebih dahulu. Jangan rerun tanpa memeriksa data.</div>

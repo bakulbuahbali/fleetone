@@ -75,6 +75,7 @@ class QueryOneQueryResult(models.Model):
             expired.with_context(queryone_retention_cleanup=True).unlink()
         return True
 
+    guided_can_execute = fields.Boolean(related="execution_id.can_continue_preview", compute_sudo=False)
     guided_is_preview = fields.Boolean(related="execution_id.is_preview", readonly=True)
     guided_has_scenario = fields.Boolean(compute="_compute_guided_has_scenario", compute_sudo=False)
 
@@ -151,4 +152,4 @@ class QueryOneQueryResult(models.Model):
             from odoo.exceptions import UserError
             raise UserError(_("Open the definition to start a new execution."))
         # Always reopen the existing parameter and confirmation workflow.
-        return self.query_id.action_execute()
+        return self.execution_id.action_execute_preview()

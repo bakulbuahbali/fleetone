@@ -99,6 +99,7 @@ class QueryOneExecutionService(models.AbstractModel):
                 "result_truncated": result.get("truncated", False),
                 "message": result.get("message") or _("Execution completed successfully."),
                 "result_id": result_record.id if result_record else False,
+                "business_readiness": result.get("readiness", "unknown") if preview else "unknown",
             }
         )
         query._set_last_execution(audit)
@@ -106,6 +107,8 @@ class QueryOneExecutionService(models.AbstractModel):
 
     def _prepare(self, query, raw_parameters, *, preview=False):
         validation = self.env["queryone.validator"]._validate_definition(query)
+        if validation["risk_level"] == "critical":
+            raise AccessError(_("Critical definitions are blocked from normal QueryOne runtime."))
         normalized = self._normalize_parameters(query, raw_parameters)
         policy = self.env["queryone.policy.service"]._check_execution(query, preview=preview)
         limits = {
@@ -172,6 +175,7 @@ class QueryOneExecutionService(models.AbstractModel):
                     "result_truncated": result.get("truncated", False),
                     "message": result.get("message") or audit.message,
                     "result_id": result_record.id if result_record else False,
+                    "business_readiness": result.get("readiness", "unknown") if preview else "unknown",
                 }
             )
         query._set_last_execution(audit)

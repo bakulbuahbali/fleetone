@@ -64,8 +64,32 @@ class QueryOneHandlerRegistry(models.AbstractModel):
             "message": result.get("message") or _("Registered handler completed."),
             "provenance": result.get("provenance", []) or [],
         }
+        readiness = result.get("readiness", self._legacy_readiness(normalized["columns"], normalized["rows"], normalized["truncated"]) if preview else "unknown")
+        if readiness not in ("ready", "blocked", "unknown"):
+            raise ValidationError(_("Invalid handler readiness value."))
+        normalized["readiness"] = readiness
+        if not preview and readiness == "blocked":
+            raise ValidationError(_("Handler reported blocked readiness."))
         if normalized["affected_rows"] > limits["max_rows"]:
             raise AccessError(
                 _("Registered handler reported more affected rows than the active QueryOne policy allows.")
             )
         return normalized
+
+    @staticmethod
+    def _legacy_readiness(columns, rows, truncated=False):
+        """Compatibility for explicit decision columns; never infer from Success."""
+        if truncated or not isinstance(columns, list) or not isinstance(rows, list):
+            return "unknown"
+        names = [c.get("name") if isinstance(c, dict) else c for c in columns]
+        if names.count("decision") != 1 or not rows:
+            return "unknown"
+        index = names.index("decision")
+        if any(not isinstance(row, (list, tuple)) or len(row) <= index for row in rows):
+            return "unknown"
+        decisions = [row[index] for row in rows]
+        if "BLOCKED" in decisions:
+            return "blocked"
+        if all(value == "READY" for value in decisions):
+            return "ready"
+        return "unknown"

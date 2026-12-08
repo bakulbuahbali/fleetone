@@ -367,9 +367,15 @@ class QueryOneQuery(models.Model):
         self.write({"state": "approved", "risk_level": risk})
         return self._notification(
             _("Definition approved"),
-            _("Next: click Preview, then Preview again in the dialog. Review the results before Execute or Related Scenarios."),
+            _("Next: click Preview. Enter parameters only when required. Review the result and click Execute."),
             "success",
         )
+
+    def action_prepare(self):
+        """Validate and authorize in one action, with existing approval checks."""
+        self.ensure_one()
+        self.action_validate()
+        return self.action_approve()
 
     def action_reopen_draft(self):
         self.ensure_one()
@@ -394,8 +400,14 @@ class QueryOneQuery(models.Model):
         return self._open_execution_wizard(preview=False)
 
     def _open_execution_wizard(self, preview=False):
+        self.check_access("read")
         if self.state != "approved":
             raise UserError(_("Only approved definitions can be executed."))
+        if not self.parameter_ids:
+            wizard = self.env["queryone.execute.wizard"].create({
+                "query_id": self.id, "is_preview": preview,
+            })
+            return wizard.action_continue()
         return {
             "type": "ir.actions.act_window",
             "name": _("Preview Query") if preview else _("Execute Query"),

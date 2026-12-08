@@ -1,0 +1,1 @@
+PASS: Python compileall; static guardrail verifier; 26 status guide explanations; 9 isolated legacy readiness cases. Native Odoo runtime/upgrade/browser and TransactionCase tests NOT RUN.

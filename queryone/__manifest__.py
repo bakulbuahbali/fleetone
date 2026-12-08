@@ -1,6 +1,6 @@
 {
     "name": "QueryOne",
-    "version": "19.0.1.2.0",
+    "version": "19.0.2.0.0",
     "summary": "Enterprise SQL Query, Data Utility and Demo Data Engine",
     "description": """
 QueryOne is a controlled technical data platform for Odoo 19 CE.

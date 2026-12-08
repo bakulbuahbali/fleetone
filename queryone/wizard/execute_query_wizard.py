@@ -12,6 +12,7 @@ class QueryOneExecuteWizard(models.TransientModel):
 
     query_id = fields.Many2one("queryone.query", required=True, readonly=True)
     is_preview = fields.Boolean(default=False, readonly=True)
+    preview_execution_id = fields.Many2one("queryone.query.execution", readonly=True, ondelete="set null")
     execution_mode = fields.Selection(related="query_id.execution_mode", readonly=True)
     operation_type = fields.Selection(related="query_id.operation_type", readonly=True)
     risk_level = fields.Selection(related="query_id.risk_level", readonly=True)
@@ -116,6 +117,8 @@ class QueryOneExecuteWizard(models.TransientModel):
             preview=self.is_preview,
             origin="manual",
         )
+        if self.is_preview:
+            self.preview_execution_id = execution.id
         return {
             "type": "ir.actions.act_window",
             "res_model": "queryone.query.execution",
@@ -238,6 +241,6 @@ class QueryOneExecuteWizardLine(models.TransientModel):
         else:
             value = self.value_text
 
-        if parameter.required and value in (False, None, "") and parameter.data_type != "boolean":
+        if parameter.required and (value is None or value == "" or (value is False and parameter.data_type != "boolean") or (parameter.data_type == "many2one" and not value)):
             raise UserError(_("Required parameter '%s' is empty.") % parameter.label)
         return value

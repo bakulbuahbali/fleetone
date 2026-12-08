@@ -18,7 +18,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Ownership menentukan apakah record eligible untuk reset.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Klik Open Business Record jika tersedia; periksa Ownership sebelum reset.</div>
+                                <strong>Next Action: </strong><strong>Klik Open Business Record jika tersedia; periksa Ownership sebelum reset.</strong></div>
                         </div>
                         <div invisible="reset_state != 'deleted'">
                             <div class="mb-1">
@@ -30,7 +30,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Penghapusan target dilakukan melalui ORM; audit tetap ada.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Periksa hasil reset; jangan menghapus audit.</div>
+                                <strong>Next Action: </strong><strong>Periksa hasil reset; jangan menghapus audit.</strong></div>
                         </div>
                         <div invisible="reset_state != 'missing'">
                             <div class="mb-1">
@@ -42,7 +42,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Tidak ada penghapusan tambahan untuk target ini.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Periksa identitas dan histori jika diperlukan.</div>
+                                <strong>Next Action: </strong><strong>Periksa identitas dan histori jika diperlukan.</strong></div>
                         </div>
                         <div invisible="reset_state != 'skipped'">
                             <div class="mb-1">
@@ -54,7 +54,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Tidak dapat menyimpulkan target dihapus dari status ini.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Periksa Note dan record bisnis sebelum tindakan lanjut.</div>
+                                <strong>Next Action: </strong><strong>Periksa Note dan record bisnis sebelum tindakan lanjut.</strong></div>
                         </div>
                         <div invisible="ownership_type != 'created'">Created by Scenario: eligible untuk reset jika policy dan hak akses mengizinkan.</div>
                         <div invisible="ownership_type != 'reused'">Existing Record Reused: bukan milik Scenario; tidak eligible untuk penghapusan reset.</div>

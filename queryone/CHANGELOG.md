@@ -1,3 +1,7 @@
+## 19.0.2.0.0 — 2026-12-08
+
+- Unified preview results, explicit readiness, direct continuation, simplified preparation and confirmation, wider forms and bold next actions. See docs/V2_WORKSPACE_UPGRADE_ID.md.
+
 # 19.0.1.2.0 — Status-aware workflow
 
 Contextual meanings, database impact, next actions, progress labels and status dictionaries. Result and wizard guidance. No execution engine or policy change.

@@ -28,7 +28,7 @@
         <field name="arch" type="xml">
             <form string="QueryOne Definition">
                 <header>
-                    <button name="action_validate" type="object" string="Validate" class="btn-primary" invisible="state not in ['draft','validated']" groups="queryone.group_queryone_manager"/>
+                    <button name="action_prepare" type="object" string="Prepare Query" class="btn-primary" invisible="state not in ['draft','validated']" groups="queryone.group_queryone_manager"/><button name="action_validate" type="object" string="Validate Only" invisible="state not in ['draft','validated']" groups="queryone.group_queryone_manager"/>
                     <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'validated'" groups="queryone.group_queryone_manager"/>
                     <button name="action_preview" type="object" string="Preview" invisible="state != 'approved'" groups="queryone.group_queryone_user"/>
                     <button name="action_execute" type="object" string="Execute" class="btn-primary" invisible="state != 'approved'" groups="queryone.group_queryone_user"/>
@@ -63,7 +63,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Save hanya menyimpan konfigurasi QueryOne; belum menjalankan query bisnis.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Isi Definition dan Parameters, Save, lalu Validate. Jika tombol tidak ada, hubungi Manager.</div>
+                                <strong>Next Action: </strong><strong>Isi Definition dan Parameters, Save, lalu Prepare Query. Jika tombol tidak ada, hubungi Manager.</strong></div>
                         </div>
                         <div invisible="state != 'validated'">
                             <div class="mb-1">
@@ -75,7 +75,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Validasi tidak menjalankan query bisnis.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Klik Approve (Manager). Jika definisi perlu diubah, Reopen Draft lalu validasi ulang.</div>
+                                <strong>Next Action: </strong><strong>Klik Approve (Manager). Jika definisi perlu diubah, Reopen Draft lalu validasi ulang.</strong></div>
                         </div>
                         <div invisible="state != 'approved'">
                             <div class="mb-1">
@@ -87,7 +87,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Approval bukan eksekusi. Preview dan Execute adalah tindakan berbeda.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Klik Preview, klik Preview lagi pada wizard, lalu periksa Result Table. Untuk paket data pilih Related Scenarios; untuk query mandiri pilih Execute dan konfirmasi.</div>
+                                <strong>Next Action: </strong><strong>Klik Preview, isi parameter hanya jika diperlukan. Periksa hasil pada halaman Execution, lalu klik Execute dan konfirmasi.</strong></div>
                         </div>
                         <div invisible="state != 'disabled'">
                             <div class="mb-1">
@@ -99,7 +99,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Disable tidak menghapus data bisnis atau histori.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Jika perlu digunakan lagi, Manager memilih Reopen Draft, Validate, Approve.</div>
+                                <strong>Next Action: </strong><strong>Jika perlu digunakan lagi, Manager memilih Reopen Draft, Validate, Approve.</strong></div>
                         </div>
                         <button name="action_guided_scenarios" type="object" string="Related Scenarios" class="btn-secondary mt-2" groups="queryone.group_queryone_operator" invisible="state != 'approved'"/>
                     </div><group>
@@ -121,17 +121,17 @@
                     <notebook>
                         <page string="Definition" name="definition">
                             <group invisible="execution_mode != 'sql'" string="SQL">
-                                <field name="sql_text" nolabel="1" placeholder="SELECT id, name FROM res_partner WHERE company_id = [parameter: company_id]"/>
+                                <field name="sql_text" colspan="2" nolabel="1" placeholder="SELECT id, name FROM res_partner WHERE company_id = [parameter: company_id]"/>
                             </group>
                             <group invisible="execution_mode != 'orm'" string="Odoo ORM">
                                 <group><field name="orm_model"/><field name="domain_json"/></group>
                                 <group><field name="orm_values_json"/><field name="allow_sensitive_model" groups="queryone.group_queryone_admin"/></group>
                             </group>
-                            <group invisible="execution_mode != 'handler'" string="Registered Handler">
-                                <field name="handler_code"/>
-                                <div class="text-muted">Handler implementation must be registered in Python by a trusted bridge addon; database-stored Python is never executed.</div>
+                            <group invisible="execution_mode != 'handler'" string="Registered Handler" col="2">
+                                <field name="handler_code" colspan="2"/>
+                                <div class="text-muted" colspan="2">Handler implementation must be registered in Python by a trusted bridge addon; database-stored Python is never executed.</div>
                             </group>
-                            <group string="Purpose"><field name="description" nolabel="1"/></group>
+                            <group string="Purpose" col="2"><field name="description" nolabel="1" colspan="2"/></group>
                         </page>
                         <page string="Parameters" name="parameters">
                             <field name="parameter_ids" context="{'default_query_id': id}">
@@ -186,7 +186,7 @@
                             <div class="mb-1">
                                 <strong>Dampak: </strong>Save hanya menyimpan konfigurasi QueryOne; belum menjalankan query bisnis.</div>
                             <div class="mb-1">
-                                <strong>Tindakan: </strong>Isi Definition dan Parameters, Save, lalu Validate. Jika tombol tidak ada, hubungi Manager.</div>
+                                <strong>Tindakan: </strong>Isi Definition dan Parameters, Save, lalu Prepare Query. Jika tombol tidak ada, hubungi Manager.</div>
                         </div>
                         <div class="border-bottom pb-2 mb-3">
                             <h5>Validated</h5>
@@ -204,7 +204,7 @@
                             <div class="mb-1">
                                 <strong>Dampak: </strong>Approval bukan eksekusi. Preview dan Execute adalah tindakan berbeda.</div>
                             <div class="mb-1">
-                                <strong>Tindakan: </strong>Klik Preview, klik Preview lagi pada wizard, lalu periksa Result Table. Untuk paket data pilih Related Scenarios; untuk query mandiri pilih Execute dan konfirmasi.</div>
+                                <strong>Tindakan: </strong>Klik Preview, isi parameter hanya jika diperlukan. Periksa hasil pada halaman Execution, lalu klik Execute dan konfirmasi.</div>
                         </div>
                         <div class="border-bottom pb-2 mb-3">
                             <h5>Disabled</h5>

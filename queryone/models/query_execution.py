@@ -1,5 +1,5 @@
 from odoo import _, api, fields, models
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, UserError
 
 
 class QueryOneQueryExecution(models.Model):
@@ -166,6 +166,68 @@ class QueryOneQueryExecution(models.Model):
 
     def _write_internal(self, values):
         return self.sudo().with_context(queryone_internal_audit=True).write(values)
+
+    business_readiness = fields.Selection(
+        [("unknown", "UNKNOWN"), ("ready", "READY"), ("blocked", "BLOCKED")],
+        default="unknown", readonly=True,
+    )
+    preview_table = fields.Html(related="result_id.guided_table", readonly=True, compute_sudo=False)
+    effective_readiness = fields.Selection(
+        [("unknown", "UNKNOWN"), ("ready", "READY"), ("blocked", "BLOCKED")],
+        compute="_compute_effective_readiness", compute_sudo=False,
+    )
+
+    @api.depends("business_readiness", "result_id.preview_json", "result_id.column_metadata_json", "result_id.truncated", "state", "is_preview", "execution_mode")
+    def _compute_effective_readiness(self):
+        registry = self.env["queryone.handler.registry"]
+        for record in self:
+            value = record.business_readiness or "unknown"
+            if record.is_preview and record.state in ("failed", "blocked", "rolled_back"):
+                value = "blocked"
+            elif record.is_preview and record.state == "success" and record.execution_mode == "handler" and value == "unknown" and record.result_id:
+                value = registry._legacy_readiness(record.result_id.column_metadata_json, record.result_id.preview_json, record.result_id.truncated)
+            record.effective_readiness = value
+    can_continue_preview = fields.Boolean(compute="_compute_can_continue_preview")
+
+    @api.depends("is_preview", "state", "effective_readiness", "scenario_run_id", "request_origin", "user_id", "company_id", "environment_type", "query_id.state", "query_id.checksum", "query_id.version", "query_checksum", "query_version")
+    @api.depends_context("uid", "company")
+    def _compute_can_continue_preview(self):
+        for record in self:
+            record.can_continue_preview = bool(
+                record.is_preview and record.state == "success"
+                and record.effective_readiness != "blocked"
+                and not record.scenario_run_id and record.request_origin == "manual"
+                and record.user_id == self.env.user and record.company_id == self.env.company
+                and record.environment_type == self.env["queryone.policy.service"]._environment()
+                and self.env.user.has_group("queryone.group_queryone_user")
+                and record.query_id.state == "approved"
+                and record.query_checksum == record.query_id.checksum
+                and record.query_version == record.query_id.version
+            )
+
+    def action_refresh_preview(self):
+        self.ensure_one()
+        self.check_access("read")
+        self.query_id.check_access("read")
+        return self.query_id.action_preview()
+
+    def action_execute_preview(self):
+        self.ensure_one()
+        self.check_access("read")
+        self.query_id.check_access("read")
+        self.query_id._check_execute_authority()
+        if not self.can_continue_preview:
+            raise UserError(_("Preview is blocked, stale or belongs to another user/company. Run a new preview."))
+        wizard = self.env["queryone.execute.wizard"].search([
+            ("preview_execution_id", "=", self.id), ("create_uid", "=", self.env.uid),
+            ("query_id", "=", self.query_id.id), ("is_preview", "=", True),
+        ], limit=1)
+        if wizard:
+            wizard._check_parameter_lines()
+            wizard.write({"is_preview": False})
+            return wizard.action_continue()
+        # Historical or expired transient: ask for parameters again, never use masked audit values.
+        return self.query_id.action_execute()
 
     def action_open_query(self):
         self.ensure_one()

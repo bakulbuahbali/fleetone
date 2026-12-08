@@ -31,7 +31,7 @@
         <field name="arch" type="xml">
             <form string="QueryOne Execution" create="false" edit="false" delete="false">
                 <header>
-                    <button name="action_open_query" type="object" string="Open Definition"/>
+                    <button name="action_execute_preview" type="object" string="Execute" class="btn-primary" groups="queryone.group_queryone_user" invisible="not can_continue_preview"/><button name="action_refresh_preview" type="object" string="Refresh Preview" groups="queryone.group_queryone_user" invisible="not is_preview or scenario_run_id"/><button name="action_open_query" type="object" string="Open Definition"/>
                     <button name="action_open_result" type="object" string="Open Result" invisible="not result_id"/>
                     <button name="action_open_scenario_run" type="object" string="Open Scenario Run" invisible="not scenario_run_id"/>
                     <field name="state" widget="statusbar" statusbar_visible="queued,running,success,failed,blocked,rolled_back,cancelled"/>
@@ -41,7 +41,18 @@
                     <widget name="web_ribbon" title="Failed" bg_color="text-bg-danger" invisible="state != 'failed'"/>
                     <widget name="web_ribbon" title="Rolled Back" bg_color="text-bg-warning" invisible="state != 'rolled_back'"/>
                     <div class="oe_title"><h1><field name="name"/></h1><h2><field name="query_name_snapshot"/></h2></div>
-                    <group string="Penyebab kegagalan" invisible="state not in ['failed','blocked','rolled_back']"><field name="error_type"/><field name="error_message" nolabel="1"/><field name="message" nolabel="1"/></group><div class="border rounded p-3 mb-3" name="status_aware_workflow">
+                    <field name="can_continue_preview" invisible="1"/>
+                    <group string="Penyebab kegagalan" invisible="state not in ['failed','blocked','rolled_back']" col="2">
+                        <field name="error_type" colspan="2"/>
+                        <group string="Error Description"><field name="error_message" nolabel="1" colspan="2"/></group>
+                        <group string="Database Impact"><field name="message" nolabel="1" colspan="2"/></group>
+                    </group>
+                    <group string="Preview Result" invisible="not is_preview or state != 'success'" col="2">
+                        <field name="effective_readiness"/>
+                        <field name="message" nolabel="1" colspan="2"/>
+                        <field name="preview_table" widget="html" nolabel="1" colspan="2"/>
+                    </group>
+                    <div class="alert alert-warning" invisible="not is_preview or state != 'success' or effective_readiness != 'unknown'">UNKNOWN: hasil belum menyatakan kesiapan bisnis secara eksplisit. Periksa tabel dan pesan sebelum Execute; validasi aktual tetap berlaku.</div><div class="border rounded p-3 mb-3" name="status_aware_workflow">
                         <h4>WORKFLOW ASSISTANT — Panduan Status</h4>
                         <div invisible="state != 'queued'">
                             <div class="mb-1">
@@ -53,7 +64,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Belum ada bukti perubahan berhasil dari status ini.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Refresh dan periksa waktu serta status; jangan membuat eksekusi duplikat. Jika menetap, hubungi Manager.</div>
+                                <strong>Next Action: </strong><strong>Refresh dan periksa waktu serta status; jangan membuat eksekusi duplikat. Jika menetap, hubungi Manager.</strong></div>
                         </div>
                         <div invisible="state != 'running'">
                             <div class="mb-1">
@@ -65,7 +76,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Perubahan mungkin masih dalam transaksi; jangan anggap sudah tersimpan.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Tunggu proses selesai, refresh bila perlu. Jangan menjalankan ulang.</div>
+                                <strong>Next Action: </strong><strong>Tunggu proses selesai, refresh bila perlu. Jangan menjalankan ulang.</strong></div>
                         </div>
                         <div invisible="state != 'success'">
                             <div class="mb-1">
@@ -77,7 +88,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Preview dimaksudkan hanya membaca; handler wajib mematuhi kontrak preview. Eksekusi aktual dapat menulis sesuai operation type; hasil Scenario masih bergantung pada outcome run.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Klik Open Result jika tersedia. Untuk Preview, kembali ke Definition atau Related Scenarios; untuk eksekusi aktual, verifikasi data bisnis. Jika terkait Scenario, periksa Open Scenario Run.</div>
+                                <strong>Next Action: </strong><strong>Untuk Preview, periksa Preview Result di atas, lalu klik Execute jika sesuai. Untuk eksekusi aktual, verifikasi data bisnis. Jika terkait Scenario, periksa Open Scenario Run.</strong></div>
                             <div invisible="not is_preview" class="text-muted">Mode saat ini: Preview — bukan eksekusi aktual.</div>
                             <div invisible="is_preview" class="text-muted">Mode saat ini: Actual Execution — cek operation type dan hasil run.</div>
                         </div>
@@ -91,7 +102,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Perubahan langkah yang gagal dibatalkan pada savepoint normal; langkah lain dapat tetap tersimpan.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Baca Penyebab kegagalan. Jika terkait Scenario, buka Open Scenario Run. Perbaiki error sebelum mengulang dari Definition atau Scenario.</div>
+                                <strong>Next Action: </strong><strong>Baca Penyebab kegagalan. Jika terkait Scenario, buka Open Scenario Run. Perbaiki error sebelum mengulang dari Definition atau Scenario.</strong></div>
                         </div>
                         <div invisible="state != 'blocked'">
                             <div class="mb-1">
@@ -103,7 +114,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Langkah yang ditolak tidak menyelesaikan transaksi bisnis; langkah lain mungkin berhasil.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Baca Error Message: periksa approval, policy, environment, akses, parameter atau aturan bisnis. Jangan menonaktifkan pengamanan hanya untuk memaksa berhasil.</div>
+                                <strong>Next Action: </strong><strong>Baca Error Message: periksa approval, policy, environment, akses, parameter atau aturan bisnis. Jangan menonaktifkan pengamanan hanya untuk memaksa berhasil.</strong></div>
                         </div>
                         <div invisible="state != 'rolled_back'">
                             <div class="mb-1">
@@ -115,7 +126,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Perubahan langkah ini dibatalkan; audit tetap tersedia.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Klik Open Scenario Run, cari langkah penyebab Failed/Blocked, koreksi lalu jalankan ulang sesuai rerun policy.</div>
+                                <strong>Next Action: </strong><strong>Klik Open Scenario Run, cari langkah penyebab Failed/Blocked, koreksi lalu jalankan ulang sesuai rerun policy.</strong></div>
                         </div>
                         <div invisible="state != 'cancelled'">
                             <div class="mb-1">
@@ -127,7 +138,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Status ini tidak membuktikan adanya perubahan bisnis; periksa langkah lain.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Periksa parameter dan kondisi Step melalui Open Scenario Run. Ulang hanya jika memang diperlukan.</div>
+                                <strong>Next Action: </strong><strong>Periksa parameter dan kondisi Step melalui Open Scenario Run. Ulang hanya jika memang diperlukan.</strong></div>
                         </div>
                     </div><group>
                         <group string="Execution">
@@ -187,7 +198,7 @@
                             <div class="mb-1">
                                 <strong>Dampak: </strong>Preview dimaksudkan hanya membaca; handler wajib mematuhi kontrak preview. Eksekusi aktual dapat menulis sesuai operation type; hasil Scenario masih bergantung pada outcome run.</div>
                             <div class="mb-1">
-                                <strong>Tindakan: </strong>Klik Open Result jika tersedia. Untuk Preview, kembali ke Definition atau Related Scenarios; untuk eksekusi aktual, verifikasi data bisnis. Jika terkait Scenario, periksa Open Scenario Run.</div>
+                                <strong>Tindakan: </strong>Untuk Preview, periksa Preview Result di atas, lalu klik Execute jika sesuai. Untuk eksekusi aktual, verifikasi data bisnis. Jika terkait Scenario, periksa Open Scenario Run.</div>
                         </div>
                         <div class="border-bottom pb-2 mb-3">
                             <h5>Failed</h5>

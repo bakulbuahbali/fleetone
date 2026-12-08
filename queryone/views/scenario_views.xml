@@ -42,7 +42,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Penyimpanan konfigurasi tidak membuat data bisnis.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Periksa Steps dan query Approved, lalu Validate (Manager).</div>
+                                <strong>Next Action: </strong><strong>Periksa Steps dan query Approved, lalu Validate (Manager).</strong></div>
                         </div>
                         <div invisible="state != 'validated'">
                             <div class="mb-1">
@@ -54,7 +54,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Belum menjalankan langkah bisnis.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Klik Activate (Manager). Jika perlu mengubah Steps, Reopen Draft.</div>
+                                <strong>Next Action: </strong><strong>Klik Activate (Manager). Jika perlu mengubah Steps, Reopen Draft.</strong></div>
                         </div>
                         <div invisible="state != 'active'">
                             <div class="mb-1">
@@ -66,7 +66,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Aktivasi sendiri tidak menulis data bisnis; Run dapat membuat atau mengubah data.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Klik Run Scenario, periksa database dan environment, isi parameter bila diperlukan, centang persetujuan, ketik RUN, klik Run Scenario. Periksa halaman run.</div>
+                                <strong>Next Action: </strong><strong>Klik Run Scenario, periksa database dan environment, isi parameter bila diperlukan, centang persetujuan, ketik RUN, klik Run Scenario. Periksa halaman run.</strong></div>
                         </div>
                         <div invisible="state != 'disabled'">
                             <div class="mb-1">
@@ -78,7 +78,7 @@
                             <div class="mb-1">
                                 <strong>Database Impact: </strong>Data bisnis dan histori sebelumnya tidak dihapus oleh Disable.</div>
                             <div class="mb-1">
-                                <strong>Next Action: </strong>Manager dapat Reopen Draft, Validate, Activate jika dibutuhkan.</div>
+                                <strong>Next Action: </strong><strong>Manager dapat Reopen Draft, Validate, Activate jika dibutuhkan.</strong></div>
                         </div>
                     </div><group>
                         <group string="Scenario"><field name="scenario_type"/><field name="risk_level"/><field name="company_id" groups="base.group_multi_company"/></group>

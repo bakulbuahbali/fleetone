@@ -1,3 +1,7 @@
+# V2 workspace upgrade
+
+See [upgrade and acceptance notes](docs/V2_WORKSPACE_UPGRADE_ID.md) for 19.0.2.0.0.
+
 # QueryOne for Odoo 19 CE
 
 QueryOne is a **controlled technical data platform** for Odoo 19 Community Edition. It is intentionally separated from business applications such as FleetOne, ClinicOne, OneHR, EAM, and ManufactureOne.

@@ -24,7 +24,8 @@ class QueryOneConfirmWriteWizard(models.TransientModel):
             query = record.query_id
             record.environment_type = policy._environment()
             record.database_name = self.env.cr.dbname
-            record.requires_phrase = bool(query and query.risk_level in {"high", "critical"})
+            record.requires_phrase = bool(query and (query.risk_level == "critical" or
+                (query.risk_level == "high" and policy._environment() in {"production", "staging"})))
             record.summary = _(
                 "Database: %(db)s\n"
                 "Environment: %(environment)s\n"
